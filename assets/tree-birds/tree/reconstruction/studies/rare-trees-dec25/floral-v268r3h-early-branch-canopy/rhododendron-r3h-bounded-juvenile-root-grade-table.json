@@ -1,0 +1,622 @@
+{
+  "root_face_constraint_receipts": [
+    {
+      "active_root_face_radius_envelope_m": 0.054632499999999994,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 0,
+      "after_outside_grade_max_m": -1000000000.0,
+      "frame": 65,
+      "max_extra_ring_burial_m": 0.0,
+      "prior_outside_grade_positive_samples": 0,
+      "young_bole_radius_m": 0.013325
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.06350818,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 0,
+      "after_outside_grade_max_m": -0.009944604744446688,
+      "frame": 73,
+      "max_extra_ring_burial_m": 0.0,
+      "prior_outside_grade_positive_samples": 0,
+      "young_bole_radius_m": 0.0154898
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.07722513999999998,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 4,
+      "after_outside_grade_max_m": -8.202608381177763e-05,
+      "frame": 81,
+      "max_extra_ring_burial_m": 0.0058941845001378255,
+      "prior_outside_grade_positive_samples": 1334,
+      "young_bole_radius_m": 0.0188354
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.07984749999999999,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 6,
+      "after_outside_grade_max_m": -0.0002729942514424024,
+      "frame": 85,
+      "max_extra_ring_burial_m": 0.006126674373762851,
+      "prior_outside_grade_positive_samples": 1769,
+      "young_bole_radius_m": 0.019475
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.0818896037037037,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 9,
+      "after_outside_grade_max_m": -1.6719543059232674e-05,
+      "frame": 89,
+      "max_extra_ring_burial_m": 0.0062096504676208125,
+      "prior_outside_grade_positive_samples": 1665,
+      "young_bole_radius_m": 0.019973074074074074
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.09464029999999998,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 10,
+      "after_outside_grade_max_m": -0.00046249626492379315,
+      "frame": 97,
+      "max_extra_ring_burial_m": 0.005238435862332873,
+      "prior_outside_grade_positive_samples": 1148,
+      "young_bole_radius_m": 0.023083
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.10085999999999998,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 9,
+      "after_outside_grade_max_m": -4.601556660450458e-05,
+      "frame": 100,
+      "max_extra_ring_burial_m": 0.005289113411427707,
+      "prior_outside_grade_positive_samples": 1639,
+      "young_bole_radius_m": 0.024599999999999997
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.11097712962962962,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 11,
+      "after_outside_grade_max_m": -0.00019438331440970163,
+      "frame": 105,
+      "max_extra_ring_burial_m": 0.003629630024335368,
+      "prior_outside_grade_positive_samples": 1212,
+      "young_bole_radius_m": 0.02706759259259259
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.12133707037037035,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 11,
+      "after_outside_grade_max_m": -0.00027162876598029796,
+      "frame": 113,
+      "max_extra_ring_burial_m": 0.0022852527001321265,
+      "prior_outside_grade_positive_samples": 710,
+      "young_bole_radius_m": 0.029594407407407406
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.12187249999999997,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 11,
+      "after_outside_grade_max_m": -0.000246192242869796,
+      "frame": 115,
+      "max_extra_ring_burial_m": 0.002281272620295265,
+      "prior_outside_grade_positive_samples": 705,
+      "young_bole_radius_m": 0.029724999999999994
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.12919251535999995,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 12,
+      "after_outside_grade_max_m": -1.1083512546639085e-05,
+      "frame": 121,
+      "max_extra_ring_burial_m": 0.0022614716825787302,
+      "prior_outside_grade_positive_samples": 568,
+      "young_bole_radius_m": 0.03151036959999999
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.15160441423999996,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 9,
+      "after_outside_grade_max_m": -0.0013987622351665618,
+      "frame": 129,
+      "max_extra_ring_burial_m": 0.0019558793736279816,
+      "prior_outside_grade_positive_samples": 578,
+      "young_bole_radius_m": 0.03697668639999999
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.15455113999999998,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 9,
+      "after_outside_grade_max_m": -0.0015,
+      "frame": 130,
+      "max_extra_ring_burial_m": 0.001989973745956253,
+      "prior_outside_grade_positive_samples": 505,
+      "young_bole_radius_m": 0.0376954
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.17029821007999998,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 9,
+      "after_outside_grade_max_m": -0.0009052028808790983,
+      "frame": 137,
+      "max_extra_ring_burial_m": 0.004957976143207258,
+      "prior_outside_grade_positive_samples": 1094,
+      "young_bole_radius_m": 0.0415361488
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.17230249999999997,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 10,
+      "after_outside_grade_max_m": -0.0007439147222203127,
+      "frame": 140,
+      "max_extra_ring_burial_m": 0.006813664553466291,
+      "prior_outside_grade_positive_samples": 1427,
+      "young_bole_radius_m": 0.04202499999999999
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.17790036132812495,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 10,
+      "after_outside_grade_max_m": -0.00046797121184000644,
+      "frame": 145,
+      "max_extra_ring_burial_m": 0.007649766008634739,
+      "prior_outside_grade_positive_samples": 1412,
+      "young_bole_radius_m": 0.04339033203124999
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.20463981820312493,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 6,
+      "after_outside_grade_max_m": -7.605622108999995e-06,
+      "frame": 153,
+      "max_extra_ring_burial_m": 0.006716499777922621,
+      "prior_outside_grade_positive_samples": 1169,
+      "young_bole_radius_m": 0.04991215078124999
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.23744124999999994,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 4,
+      "after_outside_grade_max_m": -0.0012116108103588153,
+      "frame": 160,
+      "max_extra_ring_burial_m": 0.007581338902962342,
+      "prior_outside_grade_positive_samples": 1194,
+      "young_bole_radius_m": 0.05791249999999999
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.24232258507812496,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 4,
+      "after_outside_grade_max_m": -0.0012964433645441809,
+      "frame": 161,
+      "max_extra_ring_burial_m": 0.007614368642783108,
+      "prior_outside_grade_positive_samples": 1166,
+      "young_bole_radius_m": 0.059103069531249997
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.27844202195312495,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 3,
+      "after_outside_grade_max_m": -0.0014999999999999996,
+      "frame": 169,
+      "max_extra_ring_burial_m": 0.005939632029905509,
+      "prior_outside_grade_positive_samples": 1056,
+      "young_bole_radius_m": 0.06791268828125
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.3004914888281249,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 3,
+      "after_outside_grade_max_m": -0.0014999999999999996,
+      "frame": 177,
+      "max_extra_ring_burial_m": 0.006165125895128286,
+      "prior_outside_grade_positive_samples": 1177,
+      "young_bole_radius_m": 0.07329060703124998
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.30257999999999996,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 3,
+      "after_outside_grade_max_m": -0.0015000000000000005,
+      "frame": 180,
+      "max_extra_ring_burial_m": 0.006220158242332156,
+      "prior_outside_grade_positive_samples": 1275,
+      "young_bole_radius_m": 0.07379999999999999
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.31569179999999997,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 3,
+      "after_outside_grade_max_m": -0.0015000000000000005,
+      "frame": 185,
+      "max_extra_ring_burial_m": 0.006681466819242338,
+      "prior_outside_grade_positive_samples": 1280,
+      "young_bole_radius_m": 0.076998
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.36939773279999993,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 3,
+      "after_outside_grade_max_m": -0.0015000000000000005,
+      "frame": 193,
+      "max_extra_ring_burial_m": 0.0066433386749261865,
+      "prior_outside_grade_positive_samples": 660,
+      "young_bole_radius_m": 0.09009700799999999
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.42000524639999987,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 2,
+      "after_outside_grade_max_m": -0.0011745895143991832,
+      "frame": 201,
+      "max_extra_ring_burial_m": 0.002129763168451569,
+      "prior_outside_grade_positive_samples": 210,
+      "young_bole_radius_m": 0.10244030399999998
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.4286549999999999,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 2,
+      "after_outside_grade_max_m": -0.0009520748908473256,
+      "frame": 205,
+      "max_extra_ring_burial_m": 0.0019838591397248516,
+      "prior_outside_grade_positive_samples": 135,
+      "young_bole_radius_m": 0.10454999999999999
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.44008233042454126,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 2,
+      "after_outside_grade_max_m": -0.0008155505345248925,
+      "frame": 209,
+      "max_extra_ring_burial_m": 0.0008384163105191093,
+      "prior_outside_grade_positive_samples": 51,
+      "young_bole_radius_m": 0.1053871806962155
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.4819130638671193,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 3,
+      "after_outside_grade_max_m": -0.00019775148941383706,
+      "frame": 217,
+      "max_extra_ring_burial_m": 0.0002514432237619231,
+      "prior_outside_grade_positive_samples": 46,
+      "young_bole_radius_m": 0.11135839722825865
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.5439894490379353,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 0,
+      "after_outside_grade_max_m": -0.0005900485860445958,
+      "frame": 225,
+      "max_extra_ring_burial_m": 0.0,
+      "prior_outside_grade_positive_samples": 0,
+      "young_bole_radius_m": 0.12144491164049366
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.619216144764245,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 0,
+      "after_outside_grade_max_m": -0.007456208260168138,
+      "frame": 233,
+      "max_extra_ring_burial_m": 0.0,
+      "prior_outside_grade_positive_samples": 0,
+      "young_bole_radius_m": 0.13371011316577147
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.6391341612880878,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 0,
+      "after_outside_grade_max_m": -0.0070237380405201175,
+      "frame": 235,
+      "max_extra_ring_burial_m": 0.0,
+      "prior_outside_grade_positive_samples": 0,
+      "young_bole_radius_m": 0.13688988683422856
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.6993224874766888,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 0,
+      "after_outside_grade_max_m": -0.011357459592451883,
+      "frame": 241,
+      "max_extra_ring_burial_m": 0.0,
+      "prior_outside_grade_positive_samples": 0,
+      "young_bole_radius_m": 0.14621739103694287
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.7748624912092931,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 0,
+      "after_outside_grade_max_m": -0.03484049962015537,
+      "frame": 249,
+      "max_extra_ring_burial_m": 0.0,
+      "prior_outside_grade_positive_samples": 0,
+      "young_bole_radius_m": 0.15703013448685885
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.835214847599469,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 0,
+      "after_outside_grade_max_m": -0.06636829826017238,
+      "frame": 257,
+      "max_extra_ring_burial_m": 0.0,
+      "prior_outside_grade_positive_samples": 0,
+      "young_bole_radius_m": 0.16421173274837017
+    },
+    {
+      "active_root_face_radius_envelope_m": 0.8411162880594841,
+      "actual_both_triangle_samples": 363420,
+      "actual_unresolved_parent_only_samples": 0,
+      "adjusted_raw_root_rings": 0,
+      "after_outside_grade_max_m": -0.06678545739460572,
+      "frame": 258,
+      "max_extra_ring_burial_m": 0.0,
+      "prior_outside_grade_positive_samples": 0,
+      "young_bole_radius_m": 0.1647576653409324
+    }
+  ],
+  "scope": "Raw source root face sampled both quad diagonals and exact lower grade at f65..262 established juvenile shape dates. f1..64 original early-root solution retained; initial attempted constraint mistakenly captured parent-only aerial stem samples and is separately held. Max physical per-ring burial cap 20mm. Not native subdivision or rendered optics. Mature f263+ no correction.",
+  "shape_frame_root_ring_translation_table": {
+    "100": {
+      "2,0": 0.0018796854956809605,
+      "2,1": 0.0018796854956809605,
+      "3,0": 0.0040060482023354,
+      "3,1": 0.0040060482023354,
+      "5,0": 0.005289113411427707,
+      "5,1": 0.005289113411427707,
+      "5,2": 0.0006846520238065444,
+      "5,3": 0.0024001893513512763,
+      "5,4": 0.0024001893513512763
+    },
+    "105": {
+      "2,0": 0.0019890879497241783,
+      "2,1": 0.0019890879497241783,
+      "2,2": 0.0005262906288394987,
+      "2,3": 0.0005262906288394987,
+      "3,0": 0.0033641427680261363,
+      "3,1": 0.0033641427680261363,
+      "5,0": 0.003629630024335368,
+      "5,1": 0.003629630024335368,
+      "5,2": 0.0012145794884884918,
+      "5,3": 0.0018403488512948652,
+      "5,4": 0.0018403488512948652
+    },
+    "113": {
+      "2,0": 0.0019450403103975216,
+      "2,1": 0.0019450403103975216,
+      "2,2": 6.78864812747777e-05,
+      "2,3": 6.78864812747777e-05,
+      "3,0": 0.0022852527001321265,
+      "3,1": 0.0022852527001321265,
+      "5,0": 0.0014443302976341471,
+      "5,1": 0.0014443302976341471,
+      "5,2": 0.0016289800999180106,
+      "5,3": 0.0016289800999180106,
+      "5,4": 0.0011517341766387325
+    },
+    "115": {
+      "2,0": 0.001964017900690527,
+      "2,1": 0.001964017900690527,
+      "2,2": 7.135064852916155e-05,
+      "2,3": 7.135064852916155e-05,
+      "3,0": 0.002281272620295265,
+      "3,1": 0.002281272620295265,
+      "5,0": 0.0014321480720553444,
+      "5,1": 0.0014321480720553444,
+      "5,2": 0.0016470437205564092,
+      "5,3": 0.0016470437205564092,
+      "5,4": 0.0011738008834352351
+    },
+    "121": {
+      "2,0": 0.0012742215239788812,
+      "2,1": 0.0012742215239788812,
+      "2,2": 2.7122384241037075e-05,
+      "2,3": 2.7122384241037075e-05,
+      "3,0": 0.0022614716825787302,
+      "3,1": 0.0022614716825787302,
+      "5,0": 0.0012893407455653659,
+      "5,1": 0.0012893407455653659,
+      "5,2": 0.0018740913382373563,
+      "5,3": 0.0018740913382373563,
+      "5,4": 0.000606994899789211,
+      "5,5": 0.00012373776996533635
+    },
+    "129": {
+      "2,2": 9.379974381706641e-05,
+      "2,3": 0.0007211699693399401,
+      "2,4": 0.0007211699693399401,
+      "3,2": 0.00016884822467078077,
+      "3,3": 0.00016884822467078077,
+      "5,2": 0.0019558793736279816,
+      "5,3": 0.0019558793736279816,
+      "5,5": 0.0009201863494288512,
+      "5,6": 0.0009201863494288512
+    },
+    "130": {
+      "2,2": 0.00011358037804455774,
+      "2,3": 0.0006563246241751341,
+      "2,4": 0.0006563246241751341,
+      "3,2": 5.928797406710724e-05,
+      "3,3": 5.928797406710724e-05,
+      "5,2": 0.001989973745956253,
+      "5,3": 0.001989973745956253,
+      "5,5": 0.0008514609635096528,
+      "5,6": 0.0008514609635096528
+    },
+    "137": {
+      "2,3": 0.0005682079250953695,
+      "2,4": 0.0005682079250953695,
+      "3,3": 0.001505880234642713,
+      "3,4": 0.001505880234642713,
+      "5,2": 0.001460243176613738,
+      "5,3": 0.001460243176613738,
+      "5,4": 0.0010991423479505716,
+      "5,5": 0.004957976143207258,
+      "5,6": 0.004957976143207258
+    },
+    "140": {
+      "2,3": 0.0004888872299836848,
+      "2,4": 0.0004888872299836848,
+      "3,3": 0.0010162707259787,
+      "3,4": 0.0010162707259787,
+      "5,2": 0.0014262900186399084,
+      "5,3": 0.0014262900186399084,
+      "5,4": 0.001683803854094321,
+      "5,5": 0.006813664553466291,
+      "5,6": 0.006813664553466291,
+      "5,7": 0.0014267574425455656
+    },
+    "145": {
+      "2,3": 0.00036151425391534866,
+      "2,4": 0.00036151425391534866,
+      "3,3": 0.0001107417462643469,
+      "3,4": 0.0001107417462643469,
+      "5,2": 0.0014551881561203938,
+      "5,3": 0.0014551881561203938,
+      "5,4": 0.0025954109532662036,
+      "5,5": 0.007649766008634739,
+      "5,6": 0.007649766008634739,
+      "5,7": 0.002048099204693774
+    },
+    "153": {
+      "5,2": 0.00030708268390590866,
+      "5,3": 0.00030708268390590866,
+      "5,4": 0.0024756868783925704,
+      "5,5": 0.006716499777922621,
+      "5,6": 0.006716499777922621,
+      "5,7": 0.004117614430474389
+    },
+    "160": {
+      "5,4": 0.0010319553831711888,
+      "5,5": 0.007581338902962342,
+      "5,6": 0.007581338902962342,
+      "5,7": 0.0052638039546127665
+    },
+    "161": {
+      "5,4": 0.0005487103206868471,
+      "5,5": 0.007614368642783108,
+      "5,6": 0.007614368642783108,
+      "5,7": 0.005389008408718054
+    },
+    "169": {
+      "5,5": 0.005939632029905509,
+      "5,6": 0.005939632029905509,
+      "5,7": 0.0054657491094734
+    },
+    "177": {
+      "5,5": 0.005738694857336059,
+      "5,6": 0.006165125895128286,
+      "5,7": 0.006165125895128286
+    },
+    "180": {
+      "5,5": 0.006220158242332156,
+      "5,6": 0.006220158242332156,
+      "5,7": 0.006112429387725212
+    },
+    "185": {
+      "5,5": 0.005567698827738709,
+      "5,6": 0.006681466819242338,
+      "5,7": 0.006681466819242338
+    },
+    "193": {
+      "5,5": 0.0011440870622794186,
+      "5,6": 0.0066433386749261865,
+      "5,7": 0.0066433386749261865
+    },
+    "201": {
+      "5,6": 0.002129763168451569,
+      "5,7": 0.002129763168451569
+    },
+    "205": {
+      "5,6": 0.0019838591397248516,
+      "5,7": 0.0019838591397248516
+    },
+    "209": {
+      "5,6": 0.0008384163105191093,
+      "5,7": 0.0008384163105191093
+    },
+    "217": {
+      "5,6": 0.0002514432237619231,
+      "5,7": 0.0002427691172136254,
+      "5,8": 0.0002427691172136254
+    },
+    "225": {},
+    "233": {},
+    "235": {},
+    "241": {},
+    "249": {},
+    "257": {},
+    "258": {},
+    "65": {},
+    "73": {},
+    "81": {
+      "2,0": 0.0013966179865920218,
+      "2,1": 0.0013966179865920218,
+      "5,0": 0.0058941845001378255,
+      "5,1": 0.0058941845001378255
+    },
+    "85": {
+      "2,0": 0.0019228466360390636,
+      "2,1": 0.0019228466360390636,
+      "5,0": 0.006126674373762851,
+      "5,1": 0.006126674373762851,
+      "5,2": 0.0006000444275957055,
+      "5,3": 0.0006000444275957055
+    },
+    "89": {
+      "2,0": 0.0011864788697980846,
+      "2,1": 0.0011864788697980846,
+      "2,2": 4.519683749262013e-05,
+      "3,0": 0.00367973072677679,
+      "3,1": 0.00367973072677679,
+      "5,0": 0.0062096504676208125,
+      "5,1": 0.0062096504676208125,
+      "5,2": 0.0005084039159035845,
+      "5,3": 0.0005084039159035845
+    },
+    "97": {
+      "2,0": 0.0016002692289769657,
+      "2,1": 0.0016002692289769657,
+      "2,2": 0.0003099500060667331,
+      "3,0": 0.0037568891145050775,
+      "3,1": 0.0037568891145050775,
+      "5,0": 0.005238435862332873,
+      "5,1": 0.005238435862332873,
+      "5,2": 0.00028596004094908964,
+      "5,3": 0.0006334451308271441,
+      "5,4": 0.0006334451308271441
+    }
+  },
+  "species": "rhododendron-arboreum"
+}

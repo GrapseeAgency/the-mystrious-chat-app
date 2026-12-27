@@ -1,0 +1,57 @@
+{
+  "actual_native_diagnostic_ready_record": {
+    "body_bounds": {
+      "max_m": [
+        0.3804085850715637,
+        0.49978533387184143,
+        1.4382579326629639
+      ],
+      "min_m": [
+        -0.34296029806137085,
+        -0.3183450996875763,
+        -0.017774397507309914
+      ]
+    },
+    "details": {
+      "actual_visible_live_organ_actors_in_fit": 47,
+      "actual_visible_minor_wood_axes_in_fit": 0,
+      "seasonal_camera_mode": "separate current-fit biological age inspection, not equal-scale seasonal comparison"
+    },
+    "frame": 115,
+    "projection": {
+      "actual_fit_point_count": 138534,
+      "camera_lens_mm": 43.0,
+      "minimum_depth_m": 15.48919215798378,
+      "projected_x_range": [
+        0.3739881704805985,
+        0.6106074762158676
+      ],
+      "projected_y_range": [
+        0.07571924771790067,
+        0.9380344523590569
+      ]
+    },
+    "shot": "young-whole",
+    "tree_census": {
+      "Advancing main apical vegetative bud": 1,
+      "Evergreen leaf cohort ": 6,
+      "Initial juvenile true leaves": 1,
+      "Juvenile pioneer foliage ": 7,
+      "Resting bud ": 14,
+      "True individual upper photosynthetic leaf ": 18
+    }
+  },
+  "actual_source_bud_clock_audit_sha256": "c1e4f563488e3aae8195953f33a2006dca4230f7e6a575284148dcd9dadb340d",
+  "actual_source_native_sha256": "48be416614f85107f785e3f4a536949b3e80206ba8a1dd3356e3e67d0b603b22",
+  "actual_stock_receipt_sha256": "6a63cb83f28ecd125bd0168dfa03e6ebb67074b84880e8d5ec9e36be80b31e01",
+  "corrected_render_source_sha256": "7113bc7a0853e6958d31377e1d20bccb088ce510b6f20e8f424c729283a00656",
+  "failed_render_source_sha256": "bfc1a6db0a171c255d71113541278f6142f31e5290d141aae2250f0a3cf20e65",
+  "frame": 115,
+  "held_native_png_bytes": 289776,
+  "held_native_png_sha256": "a308846ba68fae564498f1b613e46166aa4a97c441a9edb4e84d339e94a5baa3",
+  "original_guard_result": "exit1, final visibility hash invariant failed; no complete.json",
+  "scope": "Actual native R3d1 diagnostic PNG rendered but original visibility seal was not accepted. Preserve successful source/native stock independently; no optic/art acceptance.",
+  "source_visibility_diagnosis": "Hash was recorded before adding temporary local camera and later recomputed with the new camera still present. This guarantees registry hash differs; original actor mutation is not proved, corrected actual registry comparison pending.",
+  "species": "rhododendron-arboreum",
+  "visual_diagnostic": "Plant appears tiny bottom center, empty sky dominates; root tripod-like and foliage sparse. Source fixes not native/pixel accepted yet."
+}

@@ -1,0 +1,910 @@
+{
+  "all_targeted_actual_dates": [
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0004949765945040851,
+        0.0004950156396263175
+      ],
+      "frame": 85,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0003561438732045565,
+        0.000355898286072206
+      ],
+      "frame": 85,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0005992937131183215,
+        0.000599339864264096
+      ],
+      "frame": 89,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0004312009172962004,
+        0.000430904358874016
+      ],
+      "frame": 89,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499297876093015,
+        0.0013500189141718456
+      ],
+      "frame": 97,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.001034480225483295,
+        0.0010337839019282456
+      ],
+      "frame": 97,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.00134991869667562,
+        0.001350020440176821
+      ],
+      "frame": 100,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013501995241686235,
+        0.001349298494986735
+      ],
+      "frame": 100,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499169313499339,
+        0.0013500205042062687
+      ],
+      "frame": 105,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502089905857771,
+        0.001349263738909343
+      ],
+      "frame": 105,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499167560322926,
+        0.001350020505308405
+      ],
+      "frame": 113,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502100019984263,
+        0.0013492600161127298
+      ],
+      "frame": 113,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499167028152952,
+        0.001350020505422173
+      ],
+      "frame": 115,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502103120029618,
+        0.0013492588746851946
+      ],
+      "frame": 115,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499165226030295,
+        0.0013500205050148131
+      ],
+      "frame": 121,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502113725436275,
+        0.0013492549685029049
+      ],
+      "frame": 121,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499162392078313,
+        0.0013500205017738661
+      ],
+      "frame": 129,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502130755810977,
+        0.0013492486916465343
+      ],
+      "frame": 129,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499162006965686,
+        0.0013500205010759472
+      ],
+      "frame": 130,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502133105050436,
+        0.0013492478253809429
+      ],
+      "frame": 130,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499159144829721,
+        0.001350020493835487
+      ],
+      "frame": 137,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502150842971965,
+        0.0013492412814238828
+      ],
+      "frame": 137,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499157838693602,
+        0.001350020489269632
+      ],
+      "frame": 140,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.001350215910882742,
+        0.0013492382299962664
+      ],
+      "frame": 140,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499155573341165,
+        0.0013500204793401045
+      ],
+      "frame": 145,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502173717826057,
+        0.0013492328338877376
+      ],
+      "frame": 145,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.001349915176733739,
+        0.0013500204564020307
+      ],
+      "frame": 153,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502199111042404,
+        0.0013492234451338476
+      ],
+      "frame": 153,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499148314364278,
+        0.0013500204279587949
+      ],
+      "frame": 160,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502223184530013,
+        0.0013492145333700674
+      ],
+      "frame": 160,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499147815345686,
+        0.001350020423184132
+      ],
+      "frame": 161,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502226753710936,
+        0.0013492132111823658
+      ],
+      "frame": 161,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499143803016216,
+        0.0013500203779667661
+      ],
+      "frame": 169,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502256377934967,
+        0.0013492022278700144
+      ],
+      "frame": 169,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.001349913981160711,
+        0.0013500203192086736
+      ],
+      "frame": 177,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502287717367608,
+        0.0013491905907537694
+      ],
+      "frame": 177,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499138335847517,
+        0.0013500202934079001
+      ],
+      "frame": 180,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502299857834255,
+        0.0013491860777184576
+      ],
+      "frame": 180,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499135916650682,
+        0.0013500202456013157
+      ],
+      "frame": 185,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502320507684056,
+        0.001349178395025375
+      ],
+      "frame": 185,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499132186785977,
+        0.0013500201561156319
+      ],
+      "frame": 193,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.001350235448699369,
+        0.0013491657354370318
+      ],
+      "frame": 193,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499128682776646,
+        0.0013500200500425024
+      ],
+      "frame": 201,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.001350238939618964,
+        0.0013491527062380177
+      ],
+      "frame": 201,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499127032096437,
+        0.001350019990659592
+      ],
+      "frame": 205,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502407119357425,
+        0.0013491460823367935
+      ],
+      "frame": 205,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499125456689846,
+        0.0013500199270251908
+      ],
+      "frame": 209,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502424979237658,
+        0.0013491394011224624
+      ],
+      "frame": 209,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499122551259275,
+        0.0013500197870855244
+      ],
+      "frame": 217,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502460983405129,
+        0.0013491259131882792
+      ],
+      "frame": 217,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.00134991199994152,
+        0.0013500196306425298
+      ],
+      "frame": 225,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.001350249715942666,
+        0.0013491123349069255
+      ],
+      "frame": 225,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499117823987936,
+        0.0013500194585241857
+      ],
+      "frame": 233,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.001350253326161011,
+        0.0013490987581044034
+      ],
+      "frame": 233,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499117340648726,
+        0.001350019413181773
+      ],
+      "frame": 235,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502542247171103,
+        0.0013490953748334612
+      ],
+      "frame": 235,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499116037586877,
+        0.0013500192719722373
+      ],
+      "frame": 241,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502569047881543,
+        0.0013490852739531777
+      ],
+      "frame": 241,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499114642651874,
+        0.001350019072640184
+      ],
+      "frame": 249,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.001350260427976768,
+        0.0013490719729751287
+      ],
+      "frame": 249,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499113631670612,
+        0.0013500188625836674
+      ],
+      "frame": 257,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502638722318837,
+        0.001349058945055497
+      ],
+      "frame": 257,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499113531546532,
+        0.001350018835690228
+      ],
+      "frame": 258,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502642960568911,
+        0.0013490573402176451
+      ],
+      "frame": 258,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499113115483987,
+        0.0013500186994587343
+      ],
+      "frame": 263,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502663896808914,
+        0.0013490494070360856
+      ],
+      "frame": 263,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499112987579256,
+        0.0013500186442450977
+      ],
+      "frame": 265,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502672143971082,
+        0.0013490462794679336
+      ],
+      "frame": 265,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499112684319625,
+        0.0013500184204298111
+      ],
+      "frame": 273,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        -0.0004391833196125041,
+        -0.0004418979366894159
+      ],
+      "frame": 273,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.001349911268758128,
+        0.0012924522355036016
+      ],
+      "frame": 281,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.001350273501399486,
+        0.0013490223895523035
+      ],
+      "frame": 281,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013499112955706516,
+        0.0009602354573519331
+      ],
+      "frame": 289,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502764014068677,
+        0.0013490113410919377
+      ],
+      "frame": 289,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0011360100339614645,
+        0.0006194574613460054
+      ],
+      "frame": 297,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.001350279109594681,
+        0.0013490010068259273
+      ],
+      "frame": 297,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0008237857416079579,
+        0.0002890327385158997
+      ],
+      "frame": 305,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.001350281604079029,
+        0.0013489914737288423
+      ],
+      "frame": 305,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0005339360565907598,
+        -1.782318041310862e-05
+      ],
+      "frame": 313,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502838631039773,
+        0.0013489828285440338
+      ],
+      "frame": 313,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0002746189962804922,
+        -0.0002924525961756065
+      ],
+      "frame": 321,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.001350285864985093,
+        0.0013489751578852666
+      ],
+      "frame": 321,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0002446319490016209,
+        -0.00032421652613263166
+      ],
+      "frame": 322,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502860960606527,
+        0.001348974271886609
+      ],
+      "frame": 322,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        5.098831102895303e-05,
+        -0.0005293660249699197
+      ],
+      "frame": 329,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.001350287588047296,
+        0.0013489685483497513
+      ],
+      "frame": 329,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        -0.00043394136560963,
+        -0.0010433365578488955
+      ],
+      "frame": 365,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502913045886041,
+        0.0013489542690060417
+      ],
+      "frame": 365,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        -0.0004584100859584743,
+        -0.0010693988349254543
+      ],
+      "frame": 407,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502917149388392,
+        0.0013489526904602988
+      ],
+      "frame": 407,
+      "sequence": 37,
+      "site": 3788
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        -0.0004897088391639757,
+        -0.0011027386154983656
+      ],
+      "frame": 430,
+      "sequence": 36,
+      "site": 3787
+    },
+    {
+      "actual_raw_face_signed_depth_m": [
+        0.0013502922410646196,
+        0.0013489506659796326
+      ],
+      "frame": 430,
+      "sequence": 37,
+      "site": 3788
+    }
+  ],
+  "exact_candidate_actual_raw_triangle_rays": 184,
+  "raw_triangle_holds": [
+    {
+      "actual_signed_raw_face_depth_m": -0.0004391833196125041,
+      "frame": 273,
+      "new_lateral": true,
+      "site": 3788,
+      "triangulation": 0
+    },
+    {
+      "actual_signed_raw_face_depth_m": -0.0004418979366894159,
+      "frame": 273,
+      "new_lateral": true,
+      "site": 3788,
+      "triangulation": 1
+    },
+    {
+      "actual_signed_raw_face_depth_m": -0.0005293660249699197,
+      "frame": 329,
+      "new_lateral": true,
+      "site": 3787,
+      "triangulation": 1
+    },
+    {
+      "actual_signed_raw_face_depth_m": -0.00043394136560963,
+      "frame": 365,
+      "new_lateral": true,
+      "site": 3787,
+      "triangulation": 0
+    },
+    {
+      "actual_signed_raw_face_depth_m": -0.0010433365578488955,
+      "frame": 365,
+      "new_lateral": true,
+      "site": 3787,
+      "triangulation": 1
+    },
+    {
+      "actual_signed_raw_face_depth_m": -0.0004584100859584743,
+      "frame": 407,
+      "new_lateral": true,
+      "site": 3787,
+      "triangulation": 0
+    },
+    {
+      "actual_signed_raw_face_depth_m": -0.0010693988349254543,
+      "frame": 407,
+      "new_lateral": true,
+      "site": 3787,
+      "triangulation": 1
+    },
+    {
+      "actual_signed_raw_face_depth_m": -0.0004897088391639757,
+      "frame": 430,
+      "new_lateral": true,
+      "site": 3787,
+      "triangulation": 0
+    },
+    {
+      "actual_signed_raw_face_depth_m": -0.0011027386154983656,
+      "frame": 430,
+      "new_lateral": true,
+      "site": 3787,
+      "triangulation": 1
+    }
+  ],
+  "scope": "Actual source raw faces two quad diagonals; no renderer/subdivision or native proof. Source mount holds retained if found.",
+  "signed_depth_ranges_by_triangulation_m": [
+    [
+      -0.0004897088391639757,
+      0.0013502922410646196
+    ],
+    [
+      -0.0011027386154983656,
+      0.001350020505422173
+    ]
+  ],
+  "species": "camellia-japonica"
+}

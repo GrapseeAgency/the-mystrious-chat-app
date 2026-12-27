@@ -1,0 +1,1057 @@
+{
+  "actual_interpolated_native_input_root_face_scopes": [
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 67.0,
+      "outside_envelope_max_gap_m": -1000000000.0,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        65,
+        73
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 69.0,
+      "outside_envelope_max_gap_m": -1000000000.0,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        65,
+        73
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 71.0,
+      "outside_envelope_max_gap_m": -1000000000.0,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        65,
+        73
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 75.0,
+      "outside_envelope_max_gap_m": -1000000000.0,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        73,
+        81
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 77.0,
+      "outside_envelope_max_gap_m": -1000000000.0,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        73,
+        81
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 79.0,
+      "outside_envelope_max_gap_m": -1000000000.0,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        73,
+        81
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 82.0,
+      "outside_envelope_max_gap_m": -0.0021131163016297663,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        81,
+        85
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 83.0,
+      "outside_envelope_max_gap_m": -0.0019114839163135436,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        81,
+        85
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 84.0,
+      "outside_envelope_max_gap_m": -0.0010677301998699438,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        81,
+        85
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 86.0,
+      "outside_envelope_max_gap_m": -0.0005648343090273434,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        85,
+        89
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 87.0,
+      "outside_envelope_max_gap_m": -0.000932740641660006,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        85,
+        89
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 88.0,
+      "outside_envelope_max_gap_m": -0.0013006469742926708,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        85,
+        89
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 91.0,
+      "outside_envelope_max_gap_m": -4.140923392555694e-06,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        89,
+        97
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 93.0,
+      "outside_envelope_max_gap_m": -4.617515153087885e-06,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        89,
+        97
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 95.0,
+      "outside_envelope_max_gap_m": 0.00012512054738763895,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        89,
+        97
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 97.75,
+      "outside_envelope_max_gap_m": -0.0004405852791603661,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        97,
+        100
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 98.5,
+      "outside_envelope_max_gap_m": -0.00044012148508751,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        97,
+        100
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 99.25,
+      "outside_envelope_max_gap_m": -0.0004396576910146539,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        97,
+        100
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 101.25,
+      "outside_envelope_max_gap_m": -6.64008715524798e-05,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        100,
+        105
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 102.5,
+      "outside_envelope_max_gap_m": 0.00037178467041038433,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        100,
+        105
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 103.75,
+      "outside_envelope_max_gap_m": -0.0001886355826399102,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        100,
+        105
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 107.0,
+      "outside_envelope_max_gap_m": -9.863706339932263e-05,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        105,
+        113
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 109.0,
+      "outside_envelope_max_gap_m": 0.0003148593715515302,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        105,
+        113
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 111.0,
+      "outside_envelope_max_gap_m": 0.00039955209772011896,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        105,
+        113
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 113.5,
+      "outside_envelope_max_gap_m": -0.00025778860415356843,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        113,
+        115
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 114.0,
+      "outside_envelope_max_gap_m": -0.0002492386749429229,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        113,
+        115
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 114.5,
+      "outside_envelope_max_gap_m": -0.00024068874573227733,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        113,
+        115
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 116.5,
+      "outside_envelope_max_gap_m": 0.0002501447082476557,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        115,
+        121
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 118.0,
+      "outside_envelope_max_gap_m": 0.0007324282330169428,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        115,
+        121
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 119.5,
+      "outside_envelope_max_gap_m": 0.0009836567986516078,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        115,
+        121
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 123.0,
+      "outside_envelope_max_gap_m": -6.788018936818626e-05,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        121,
+        129
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 125.0,
+      "outside_envelope_max_gap_m": -0.001401060370435689,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        121,
+        129
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 127.0,
+      "outside_envelope_max_gap_m": -0.0013518974719372123,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        121,
+        129
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 129.25,
+      "outside_envelope_max_gap_m": -0.0014259815502184752,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        129,
+        130
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 129.5,
+      "outside_envelope_max_gap_m": -0.001373027435854406,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        129,
+        130
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 129.75,
+      "outside_envelope_max_gap_m": -0.001480048880993558,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        129,
+        130
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 131.75,
+      "outside_envelope_max_gap_m": -0.0013786170195451447,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        130,
+        137
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 133.5,
+      "outside_envelope_max_gap_m": -0.0012087046609800143,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        130,
+        137
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 135.25,
+      "outside_envelope_max_gap_m": -0.001038792302414882,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        130,
+        137
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 137.75,
+      "outside_envelope_max_gap_m": -0.0007289066799540783,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        137,
+        140
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 138.5,
+      "outside_envelope_max_gap_m": -0.0007955257488828279,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        137,
+        140
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 139.25,
+      "outside_envelope_max_gap_m": -0.0006599051291018246,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        137,
+        140
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 141.25,
+      "outside_envelope_max_gap_m": -0.00048735358889150484,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        140,
+        145
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 142.5,
+      "outside_envelope_max_gap_m": -0.00045042266846218775,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        140,
+        145
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 143.75,
+      "outside_envelope_max_gap_m": -0.0007928066276481861,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        140,
+        145
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 147.0,
+      "outside_envelope_max_gap_m": -0.001166582753528411,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        145,
+        153
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 149.0,
+      "outside_envelope_max_gap_m": -0.0011174061435600857,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        145,
+        153
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 151.0,
+      "outside_envelope_max_gap_m": -0.0011472878527644824,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        145,
+        153
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 154.75,
+      "outside_envelope_max_gap_m": -0.0009595747122900194,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        153,
+        160
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 156.5,
+      "outside_envelope_max_gap_m": -0.000856629163977077,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        153,
+        160
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 158.25,
+      "outside_envelope_max_gap_m": -0.0008791996172832796,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        153,
+        160
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 160.25,
+      "outside_envelope_max_gap_m": -0.0011694724354849775,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        160,
+        161
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 160.5,
+      "outside_envelope_max_gap_m": -0.0013752282506155576,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        160,
+        161
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 160.75,
+      "outside_envelope_max_gap_m": -0.0013708082109077974,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        160,
+        161
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 163.0,
+      "outside_envelope_max_gap_m": -0.0016640921863814162,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        161,
+        169
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 165.0,
+      "outside_envelope_max_gap_m": -0.0017304543149563784,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        161,
+        169
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 167.0,
+      "outside_envelope_max_gap_m": -0.0017608517192482902,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        161,
+        169
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 171.0,
+      "outside_envelope_max_gap_m": -0.0017578223773598595,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        169,
+        177
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 173.0,
+      "outside_envelope_max_gap_m": -0.0017243956311795133,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        169,
+        177
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 175.0,
+      "outside_envelope_max_gap_m": -0.001690968884999167,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        169,
+        177
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 177.75,
+      "outside_envelope_max_gap_m": -0.0015911458830528361,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        177,
+        180
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 178.5,
+      "outside_envelope_max_gap_m": -0.0015483431442124048,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        177,
+        180
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 179.25,
+      "outside_envelope_max_gap_m": -0.0015055404053719748,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        177,
+        180
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 181.25,
+      "outside_envelope_max_gap_m": -0.0014268623869393166,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        180,
+        185
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 182.5,
+      "outside_envelope_max_gap_m": -0.0013909871073470867,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        180,
+        185
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 183.75,
+      "outside_envelope_max_gap_m": -0.0013551118277548586,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        180,
+        185
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 187.0,
+      "outside_envelope_max_gap_m": -0.0014811719988775535,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        185,
+        193
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 189.0,
+      "outside_envelope_max_gap_m": -0.0014598708617468764,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        185,
+        193
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 191.0,
+      "outside_envelope_max_gap_m": -0.0021221545158136967,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        185,
+        193
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 195.0,
+      "outside_envelope_max_gap_m": -0.0020810307677400757,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        193,
+        201
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 197.0,
+      "outside_envelope_max_gap_m": -0.002008297131833137,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        193,
+        201
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 199.0,
+      "outside_envelope_max_gap_m": -0.0019355634959261968,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        193,
+        201
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 202.0,
+      "outside_envelope_max_gap_m": -0.0023137022561295663,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        201,
+        205
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 203.0,
+      "outside_envelope_max_gap_m": -0.0024597792109974756,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        201,
+        205
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 204.0,
+      "outside_envelope_max_gap_m": -0.002605856165865386,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        201,
+        205
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 206.0,
+      "outside_envelope_max_gap_m": -0.0028430031057919162,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        205,
+        209
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 207.0,
+      "outside_envelope_max_gap_m": -0.004357633301628963,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        205,
+        209
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 208.0,
+      "outside_envelope_max_gap_m": -0.004447266248905594,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        205,
+        209
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 211.0,
+      "outside_envelope_max_gap_m": -0.00521286484236318,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        209,
+        217
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 213.0,
+      "outside_envelope_max_gap_m": -0.005406653814616004,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        209,
+        217
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 215.0,
+      "outside_envelope_max_gap_m": -0.004974937603283059,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        209,
+        217
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 219.0,
+      "outside_envelope_max_gap_m": -0.0061138864271593,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        217,
+        225
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 221.0,
+      "outside_envelope_max_gap_m": -0.00995294463161389,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        217,
+        225
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 223.0,
+      "outside_envelope_max_gap_m": -0.012018007844286669,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        217,
+        225
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 227.0,
+      "outside_envelope_max_gap_m": -0.013509092492645251,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        225,
+        233
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 229.0,
+      "outside_envelope_max_gap_m": -0.02079596483645215,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        225,
+        233
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 231.0,
+      "outside_envelope_max_gap_m": -0.024321659893570668,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        225,
+        233
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 233.5,
+      "outside_envelope_max_gap_m": -0.026437623620646382,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        233,
+        235
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 234.0,
+      "outside_envelope_max_gap_m": -0.027338880937185013,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        233,
+        235
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 234.5,
+      "outside_envelope_max_gap_m": -0.028750065446396345,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        233,
+        235
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 236.5,
+      "outside_envelope_max_gap_m": -0.03385566267420858,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        235,
+        241
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 238.0,
+      "outside_envelope_max_gap_m": -0.03830230328093022,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        235,
+        241
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 239.5,
+      "outside_envelope_max_gap_m": -0.04524714752323705,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        235,
+        241
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 243.0,
+      "outside_envelope_max_gap_m": -0.06106432472163445,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        241,
+        249
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 245.0,
+      "outside_envelope_max_gap_m": -0.06925850459631638,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        241,
+        249
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 247.0,
+      "outside_envelope_max_gap_m": -0.07729980837064668,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        241,
+        249
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 251.0,
+      "outside_envelope_max_gap_m": -0.09334109487216018,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        249,
+        257
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 253.0,
+      "outside_envelope_max_gap_m": -0.098203798711178,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        249,
+        257
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 255.0,
+      "outside_envelope_max_gap_m": -0.10306665763564198,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        249,
+        257
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 257.25,
+      "outside_envelope_max_gap_m": -0.10548327434820444,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        257,
+        258
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 257.5,
+      "outside_envelope_max_gap_m": -0.105615381216921,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        257,
+        258
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 257.75,
+      "outside_envelope_max_gap_m": -0.10791629962025134,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        257,
+        258
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 259.25,
+      "outside_envelope_max_gap_m": -0.10787843420662832,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        258,
+        263
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 260.5,
+      "outside_envelope_max_gap_m": -0.11028711576523126,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        258,
+        263
+      ]
+    },
+    {
+      "actual_both_triangle_samples": 310950,
+      "frame": 261.75,
+      "outside_envelope_max_gap_m": -0.11269592203921673,
+      "outside_envelope_positive_over_1mm_count": 0,
+      "source_native_shape_key_interval": [
+        258,
+        263
+      ]
+    }
+  ],
+  "actual_strict_hold_count": 0,
+  "scope": "Independent raw shape key interpolation, both triangle diagonals, quarter/half/three-quarter dates; exact original lower grade. No native float32/subdivision or art claim.",
+  "species": "camellia-japonica"
+}

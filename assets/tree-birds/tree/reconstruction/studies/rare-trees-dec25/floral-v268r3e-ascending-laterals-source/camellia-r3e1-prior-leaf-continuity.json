@@ -1,0 +1,16 @@
+{
+  "candidate_changed_ring_owner_max_source_drift_m": 0.01255527616916924,
+  "candidate_ring_holds": [],
+  "existing_visible_actual_source_ring_samples": 1094,
+  "new_petiole_inset_m": [
+    0.00011985677160080899,
+    0.0006500000000000507
+  ],
+  "old_individual_site_ids_and_graph_exact": true,
+  "scope": "Source-only raw ring continuity after new lateral collar topology; no Blender or rendered pixel check",
+  "species": "camellia-japonica",
+  "worst_site_frame": [
+    3759,
+    105
+  ]
+}

@@ -1,0 +1,200 @@
+[
+  {
+    "earliest_actual_reproductive_bud_onset": 299,
+    "flower_actuator_count": 524,
+    "old_flower_and_fruit_and_actual_local_corolla_rows_exact": true,
+    "scope": "Pure actual source schedule, zero premature visible young reproductive buds; native proof pending.",
+    "source_actor_counts": [
+      {
+        "frame": 1,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 0
+      },
+      {
+        "frame": 36,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 14
+      },
+      {
+        "frame": 85,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 14
+      },
+      {
+        "frame": 115,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 14
+      },
+      {
+        "frame": 140,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 14
+      },
+      {
+        "frame": 180,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 14
+      },
+      {
+        "frame": 205,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 14
+      },
+      {
+        "frame": 235,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 23
+      },
+      {
+        "frame": 263,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 117
+      },
+      {
+        "frame": 280,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 204
+      },
+      {
+        "frame": 300,
+        "new_visible_reproductive_bud_actors": 8,
+        "old_visible_reproductive_bud_actors": 298
+      },
+      {
+        "frame": 320,
+        "new_visible_reproductive_bud_actors": 306,
+        "old_visible_reproductive_bud_actors": 418
+      },
+      {
+        "frame": 365,
+        "new_visible_reproductive_bud_actors": 524,
+        "old_visible_reproductive_bud_actors": 524
+      },
+      {
+        "frame": 390,
+        "new_visible_reproductive_bud_actors": 418,
+        "old_visible_reproductive_bud_actors": 418
+      },
+      {
+        "frame": 407,
+        "new_visible_reproductive_bud_actors": 165,
+        "old_visible_reproductive_bud_actors": 165
+      },
+      {
+        "frame": 533,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 524
+      },
+      {
+        "frame": 648,
+        "new_visible_reproductive_bud_actors": 524,
+        "old_visible_reproductive_bud_actors": 524
+      },
+      {
+        "frame": 720,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 0
+      }
+    ],
+    "species": "rhododendron-arboreum"
+  },
+  {
+    "earliest_actual_reproductive_bud_onset": 275,
+    "flower_actuator_count": 559,
+    "old_flower_and_fruit_and_actual_local_corolla_rows_exact": true,
+    "scope": "Pure actual source schedule, zero premature visible young reproductive buds; native proof pending.",
+    "source_actor_counts": [
+      {
+        "frame": 1,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 0
+      },
+      {
+        "frame": 36,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 66
+      },
+      {
+        "frame": 85,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 66
+      },
+      {
+        "frame": 115,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 66
+      },
+      {
+        "frame": 140,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 66
+      },
+      {
+        "frame": 180,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 66
+      },
+      {
+        "frame": 205,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 68
+      },
+      {
+        "frame": 235,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 109
+      },
+      {
+        "frame": 263,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 216
+      },
+      {
+        "frame": 280,
+        "new_visible_reproductive_bud_actors": 42,
+        "old_visible_reproductive_bud_actors": 298
+      },
+      {
+        "frame": 300,
+        "new_visible_reproductive_bud_actors": 292,
+        "old_visible_reproductive_bud_actors": 412
+      },
+      {
+        "frame": 320,
+        "new_visible_reproductive_bud_actors": 555,
+        "old_visible_reproductive_bud_actors": 505
+      },
+      {
+        "frame": 365,
+        "new_visible_reproductive_bud_actors": 544,
+        "old_visible_reproductive_bud_actors": 544
+      },
+      {
+        "frame": 390,
+        "new_visible_reproductive_bud_actors": 210,
+        "old_visible_reproductive_bud_actors": 210
+      },
+      {
+        "frame": 407,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 0
+      },
+      {
+        "frame": 533,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 559
+      },
+      {
+        "frame": 648,
+        "new_visible_reproductive_bud_actors": 559,
+        "old_visible_reproductive_bud_actors": 559
+      },
+      {
+        "frame": 720,
+        "new_visible_reproductive_bud_actors": 0,
+        "old_visible_reproductive_bud_actors": 0
+      }
+    ],
+    "species": "camellia-japonica"
+  }
+]

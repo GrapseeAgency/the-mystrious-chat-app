@@ -1,0 +1,24 @@
+{
+  "exact_candidate_actual_raw_triangle_rays": 2950,
+  "raw_triangle_holds": [
+    {
+      "actual_signed_raw_face_depth_m": -0.00047475710918466535,
+      "frame": 305,
+      "new_lateral": true,
+      "site": 4661,
+      "triangulation": 0
+    }
+  ],
+  "scope": "Actual source raw faces two quad diagonals; no renderer/subdivision or native proof. Source mount holds retained if found.",
+  "signed_depth_ranges_by_triangulation_m": [
+    [
+      -0.00047475710918466535,
+      0.0007567458480896526
+    ],
+    [
+      -0.00026124569648075687,
+      0.0007479863710143205
+    ]
+  ],
+  "species": "rhododendron-arboreum"
+}

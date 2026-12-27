@@ -1,0 +1,1158 @@
+[
+  {
+    "frame": 1,
+    "live_basal_bole_radius_m": 0.00533,
+    "root": [
+      {
+        "axis": 1,
+        "root_front": 0.035,
+        "root_depth": 0.075,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.03310052848257758,
+        "root_tip_high_m": -0.033112825096050805,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      },
+      {
+        "axis": 2,
+        "root_front": 0.035,
+        "root_depth": 0.075,
+        "root_birth_ring_u": 0.2160029269,
+        "max_raise_m": -0.03167751699059214,
+        "root_tip_high_m": -0.0319967768886085,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      },
+      {
+        "axis": 3,
+        "root_front": 0.035,
+        "root_depth": 0.075,
+        "root_birth_ring_u": 0.2414539389,
+        "max_raise_m": -0.0324124281420934,
+        "root_tip_high_m": -0.03242763682204326,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      },
+      {
+        "axis": 4,
+        "root_front": 0.035,
+        "root_depth": 0.075,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.03296749340003802,
+        "root_tip_high_m": -0.032979688242838215,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      },
+      {
+        "axis": 5,
+        "root_front": 0.035,
+        "root_depth": 0.075,
+        "root_birth_ring_u": 0.1971542517,
+        "max_raise_m": -0.029913833409081436,
+        "root_tip_high_m": -0.03150599645577032,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      },
+      {
+        "axis": 6,
+        "root_front": 0.035,
+        "root_depth": 0.075,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.03264107271332532,
+        "root_tip_high_m": -0.0326537603681964,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      },
+      {
+        "axis": 7,
+        "root_front": 0.035,
+        "root_depth": 0.075,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.03289507279449038,
+        "root_tip_high_m": -0.03290762286096305,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      }
+    ]
+  },
+  {
+    "frame": 36,
+    "live_basal_bole_radius_m": 0.008829699259259258,
+    "root": [
+      {
+        "axis": 1,
+        "root_front": 0.11880510460392117,
+        "root_depth": 0.10514666666666667,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.03400283423372771,
+        "root_tip_high_m": -0.03401513142115545,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      },
+      {
+        "axis": 2,
+        "root_front": 0.11880510460392117,
+        "root_depth": 0.10514666666666667,
+        "root_birth_ring_u": 0.2160029269,
+        "max_raise_m": -0.029250073843441388,
+        "root_tip_high_m": -0.02955945234659319,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      },
+      {
+        "axis": 3,
+        "root_front": 0.11880510460392117,
+        "root_depth": 0.10514666666666667,
+        "root_birth_ring_u": 0.2414539389,
+        "max_raise_m": -0.03154046572126314,
+        "root_tip_high_m": -0.031555674700876585,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      },
+      {
+        "axis": 4,
+        "root_front": 0.11880510460392117,
+        "root_depth": 0.10514666666666667,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.03354403773641855,
+        "root_tip_high_m": -0.0335562331601323,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      },
+      {
+        "axis": 5,
+        "root_front": 0.11880510460392117,
+        "root_depth": 0.10514666666666667,
+        "root_birth_ring_u": 0.1971542517,
+        "max_raise_m": -0.025407734362542973,
+        "root_tip_high_m": -0.026948581165529492,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      },
+      {
+        "axis": 6,
+        "root_front": 0.11880510460392117,
+        "root_depth": 0.10514666666666667,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.032359784082408624,
+        "root_tip_high_m": -0.032372472139558364,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      },
+      {
+        "axis": 7,
+        "root_front": 0.11880510460392117,
+        "root_depth": 0.10514666666666667,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.03331355565802836,
+        "root_tip_high_m": -0.03332610606245076,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      }
+    ]
+  },
+  {
+    "frame": 65,
+    "live_basal_bole_radius_m": 0.013325,
+    "root": [
+      {
+        "axis": 1,
+        "root_front": 0.215,
+        "root_depth": 0.15,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.03441338887598899,
+        "root_tip_high_m": -0.034425686722156984,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      },
+      {
+        "axis": 2,
+        "root_front": 0.215,
+        "root_depth": 0.15,
+        "root_birth_ring_u": 0.2160029269,
+        "max_raise_m": -0.02537817680249154,
+        "root_tip_high_m": -0.02567286204792497,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      },
+      {
+        "axis": 3,
+        "root_front": 0.215,
+        "root_depth": 0.15,
+        "root_birth_ring_u": 0.2414539389,
+        "max_raise_m": -0.029572643938823428,
+        "root_tip_high_m": -0.029587858585901926,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      },
+      {
+        "axis": 4,
+        "root_front": 0.215,
+        "root_depth": 0.15,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.03354095752103611,
+        "root_tip_high_m": -0.033553153611418675,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      },
+      {
+        "axis": 5,
+        "root_front": 0.215,
+        "root_depth": 0.15,
+        "root_birth_ring_u": 0.1971542517,
+        "max_raise_m": -0.017383472642127706,
+        "root_tip_high_m": -0.026231124937270922,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 1
+      },
+      {
+        "axis": 6,
+        "root_front": 0.215,
+        "root_depth": 0.15,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.031140957334323028,
+        "root_tip_high_m": -0.03115364585312426,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      },
+      {
+        "axis": 7,
+        "root_front": 0.215,
+        "root_depth": 0.15,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.033184410108050774,
+        "root_tip_high_m": -0.033196960900321044,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      }
+    ]
+  },
+  {
+    "frame": 85,
+    "live_basal_bole_radius_m": 0.019475,
+    "root": [
+      {
+        "axis": 1,
+        "root_front": 0.26780000000000004,
+        "root_depth": 0.18344,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.002002902109719714,
+        "root_tip_high_m": -0.002002902109719714,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      },
+      {
+        "axis": 2,
+        "root_front": 0.26780000000000004,
+        "root_depth": 0.18344,
+        "root_birth_ring_u": 0.2160029269,
+        "max_raise_m": 0.005380598302435932,
+        "root_tip_high_m": -0.0020185031398257725,
+        "max_exposed_radius_m": 0.05116787535897385,
+        "exposed_rings": [
+          0.2160029269
+        ],
+        "actual_ring_count": 2
+      },
+      {
+        "axis": 3,
+        "root_front": 0.26780000000000004,
+        "root_depth": 0.18344,
+        "root_birth_ring_u": 0.2414539389,
+        "max_raise_m": 0.010432503933414133,
+        "root_tip_high_m": -0.0020126397455177314,
+        "max_exposed_radius_m": 0.042218128376568645,
+        "exposed_rings": [
+          0.2414539389
+        ],
+        "actual_ring_count": 1
+      },
+      {
+        "axis": 4,
+        "root_front": 0.26780000000000004,
+        "root_depth": 0.18344,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.001999999999999999,
+        "root_tip_high_m": -0.001999999999999999,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      },
+      {
+        "axis": 5,
+        "root_front": 0.26780000000000004,
+        "root_depth": 0.18344,
+        "root_birth_ring_u": 0.1971542517,
+        "max_raise_m": 0.017461879422463977,
+        "root_tip_high_m": -0.0023354946731406197,
+        "max_exposed_radius_m": 0.025866545773815208,
+        "exposed_rings": [
+          0.1971542517
+        ],
+        "actual_ring_count": 3
+      },
+      {
+        "axis": 6,
+        "root_front": 0.26780000000000004,
+        "root_depth": 0.18344,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.0019999999999999966,
+        "root_tip_high_m": -0.0020000000000000013,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      },
+      {
+        "axis": 7,
+        "root_front": 0.26780000000000004,
+        "root_depth": 0.18344,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.001999999999999999,
+        "root_tip_high_m": -0.0019999999999999996,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 0
+      }
+    ]
+  },
+  {
+    "frame": 115,
+    "live_basal_bole_radius_m": 0.029724999999999994,
+    "root": [
+      {
+        "axis": 1,
+        "root_front": 0.365,
+        "root_depth": 0.245,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": 0.010665624564497257,
+        "root_tip_high_m": -0.026704305166173434,
+        "max_exposed_radius_m": 0.052413318454217935,
+        "exposed_rings": [
+          0.32
+        ],
+        "actual_ring_count": 2
+      },
+      {
+        "axis": 2,
+        "root_front": 0.365,
+        "root_depth": 0.245,
+        "root_birth_ring_u": 0.2160029269,
+        "max_raise_m": 0.010009175986154346,
+        "root_tip_high_m": -0.03117712607647515,
+        "max_exposed_radius_m": 0.07480735514936328,
+        "exposed_rings": [
+          0.2160029269
+        ],
+        "actual_ring_count": 5
+      },
+      {
+        "axis": 3,
+        "root_front": 0.365,
+        "root_depth": 0.245,
+        "root_birth_ring_u": 0.2414539389,
+        "max_raise_m": 0.01492302501889645,
+        "root_tip_high_m": -0.0396901070211796,
+        "max_exposed_radius_m": 0.06615371191722524,
+        "exposed_rings": [
+          0.2414539389
+        ],
+        "actual_ring_count": 5
+      },
+      {
+        "axis": 4,
+        "root_front": 0.365,
+        "root_depth": 0.245,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": 0.013667076128355478,
+        "root_tip_high_m": -0.022445274762542565,
+        "max_exposed_radius_m": 0.03648107202657116,
+        "exposed_rings": [
+          0.32
+        ],
+        "actual_ring_count": 2
+      },
+      {
+        "axis": 5,
+        "root_front": 0.365,
+        "root_depth": 0.245,
+        "root_birth_ring_u": 0.1971542517,
+        "max_raise_m": 0.02484845014483681,
+        "root_tip_high_m": -0.010161245788589188,
+        "max_exposed_radius_m": 0.046001650327951914,
+        "exposed_rings": [
+          0.1971542517
+        ],
+        "actual_ring_count": 6
+      },
+      {
+        "axis": 6,
+        "root_front": 0.365,
+        "root_depth": 0.245,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": 0.02437926564933923,
+        "root_tip_high_m": -0.01154589882298477,
+        "max_exposed_radius_m": 0.04672926174192914,
+        "exposed_rings": [
+          0.32
+        ],
+        "actual_ring_count": 2
+      },
+      {
+        "axis": 7,
+        "root_front": 0.365,
+        "root_depth": 0.245,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": 0.01374295397637763,
+        "root_tip_high_m": -0.02073955682139937,
+        "max_exposed_radius_m": 0.049397088909565394,
+        "exposed_rings": [
+          0.32
+        ],
+        "actual_ring_count": 2
+      }
+    ]
+  },
+  {
+    "frame": 140,
+    "live_basal_bole_radius_m": 0.04202499999999999,
+    "root": [
+      {
+        "axis": 1,
+        "root_front": 0.4845130315500686,
+        "root_depth": 0.3237037037037037,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": 0.006091810110121781,
+        "root_tip_high_m": -0.0945084091465592,
+        "max_exposed_radius_m": 0.07309474687412051,
+        "exposed_rings": [
+          0.32
+        ],
+        "actual_ring_count": 6
+      },
+      {
+        "axis": 2,
+        "root_front": 0.4845130315500686,
+        "root_depth": 0.3237037037037037,
+        "root_birth_ring_u": 0.2160029269,
+        "max_raise_m": 0.01885632741887148,
+        "root_tip_high_m": -0.029019406946407453,
+        "max_exposed_radius_m": 0.09736099288616824,
+        "exposed_rings": [
+          0.2160029269
+        ],
+        "actual_ring_count": 8
+      },
+      {
+        "axis": 3,
+        "root_front": 0.4845130315500686,
+        "root_depth": 0.3237037037037037,
+        "root_birth_ring_u": 0.2414539389,
+        "max_raise_m": 0.024292786410438263,
+        "root_tip_high_m": -0.05161125547664004,
+        "max_exposed_radius_m": 0.08767698333674868,
+        "exposed_rings": [
+          0.2414539389
+        ],
+        "actual_ring_count": 7
+      },
+      {
+        "axis": 4,
+        "root_front": 0.4845130315500686,
+        "root_depth": 0.3237037037037037,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": 0.009987415841186533,
+        "root_tip_high_m": -0.08523608851445084,
+        "max_exposed_radius_m": 0.05616952383694755,
+        "exposed_rings": [
+          0.32
+        ],
+        "actual_ring_count": 6
+      },
+      {
+        "axis": 5,
+        "root_front": 0.4845130315500686,
+        "root_depth": 0.3237037037037037,
+        "root_birth_ring_u": 0.1971542517,
+        "max_raise_m": 0.03265508484661868,
+        "root_tip_high_m": -0.022791441834260656,
+        "max_exposed_radius_m": 0.0711864538039269,
+        "exposed_rings": [
+          0.1971542517
+        ],
+        "actual_ring_count": 8
+      },
+      {
+        "axis": 6,
+        "root_front": 0.4845130315500686,
+        "root_depth": 0.3237037037037037,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": 0.022097900409325733,
+        "root_tip_high_m": -0.06652133960757753,
+        "max_exposed_radius_m": 0.0733121745493591,
+        "exposed_rings": [
+          0.32
+        ],
+        "actual_ring_count": 6
+      },
+      {
+        "axis": 7,
+        "root_front": 0.4845130315500686,
+        "root_depth": 0.3237037037037037,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": 0.011474546465076764,
+        "root_tip_high_m": -0.07311907636089907,
+        "max_exposed_radius_m": 0.07249191999422921,
+        "exposed_rings": [
+          0.32
+        ],
+        "actual_ring_count": 6
+      }
+    ]
+  },
+  {
+    "frame": 180,
+    "live_basal_bole_radius_m": 0.07379999999999999,
+    "root": [
+      {
+        "axis": 1,
+        "root_front": 0.6825925925925925,
+        "root_depth": 0.43421124828532237,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.012616538480601087,
+        "root_tip_high_m": -0.14082242101664336,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 10
+      },
+      {
+        "axis": 2,
+        "root_front": 0.6825925925925925,
+        "root_depth": 0.43421124828532237,
+        "root_birth_ring_u": 0.2160029269,
+        "max_raise_m": 0.04305293498745932,
+        "root_tip_high_m": -0.09677315364623737,
+        "max_exposed_radius_m": 0.2153042666104731,
+        "exposed_rings": [
+          0.2160029269,
+          0.2580029269,
+          0.2682693984
+        ],
+        "actual_ring_count": 11
+      },
+      {
+        "axis": 3,
+        "root_front": 0.6825925925925925,
+        "root_depth": 0.43421124828532237,
+        "root_birth_ring_u": 0.2414539389,
+        "max_raise_m": 0.02723503253850826,
+        "root_tip_high_m": -0.10954508109638998,
+        "max_exposed_radius_m": 0.23491918031934989,
+        "exposed_rings": [
+          0.2414539389,
+          0.2834539389,
+          0.2920236763,
+          0.3264539389
+        ],
+        "actual_ring_count": 11
+      },
+      {
+        "axis": 4,
+        "root_front": 0.6825925925925925,
+        "root_depth": 0.43421124828532237,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.00814389572166388,
+        "root_tip_high_m": -0.12731436891883105,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 10
+      },
+      {
+        "axis": 5,
+        "root_front": 0.6825925925925925,
+        "root_depth": 0.43421124828532237,
+        "root_birth_ring_u": 0.1971542517,
+        "max_raise_m": 0.052984983097538595,
+        "root_tip_high_m": -0.08669308067394223,
+        "max_exposed_radius_m": 0.2127030714500431,
+        "exposed_rings": [
+          0.1971542517,
+          0.2391542517,
+          0.2506773016
+        ],
+        "actual_ring_count": 12
+      },
+      {
+        "axis": 6,
+        "root_front": 0.6825925925925925,
+        "root_depth": 0.43421124828532237,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": 0.005920370111800359,
+        "root_tip_high_m": -0.10698737249327585,
+        "max_exposed_radius_m": 0.13378681787221475,
+        "exposed_rings": [
+          0.32
+        ],
+        "actual_ring_count": 10
+      },
+      {
+        "axis": 7,
+        "root_front": 0.6825925925925925,
+        "root_depth": 0.43421124828532237,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.005125062470969776,
+        "root_tip_high_m": -0.12797515206722457,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 10
+      }
+    ]
+  },
+  {
+    "frame": 205,
+    "live_basal_bole_radius_m": 0.10454999999999999,
+    "root": [
+      {
+        "axis": 1,
+        "root_front": 0.84,
+        "root_depth": 0.51,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.03423047296343654,
+        "root_tip_high_m": -0.18472568373193526,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 14
+      },
+      {
+        "axis": 2,
+        "root_front": 0.84,
+        "root_depth": 0.51,
+        "root_birth_ring_u": 0.2160029269,
+        "max_raise_m": 0.03413212322644619,
+        "root_tip_high_m": -0.17295005399354366,
+        "max_exposed_radius_m": 0.3032932703457176,
+        "exposed_rings": [
+          0.2160029269,
+          0.2580029269,
+          0.2682693984,
+          0.3010029269
+        ],
+        "actual_ring_count": 14
+      },
+      {
+        "axis": 3,
+        "root_front": 0.84,
+        "root_depth": 0.51,
+        "root_birth_ring_u": 0.2414539389,
+        "max_raise_m": 0.021034756104910922,
+        "root_tip_high_m": -0.17259761588229433,
+        "max_exposed_radius_m": 0.25150371136251576,
+        "exposed_rings": [
+          0.2414539389,
+          0.2834539389,
+          0.2920236763
+        ],
+        "actual_ring_count": 14
+      },
+      {
+        "axis": 4,
+        "root_front": 0.84,
+        "root_depth": 0.51,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.02524075689165174,
+        "root_tip_high_m": -0.1696935095357652,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 14
+      },
+      {
+        "axis": 5,
+        "root_front": 0.84,
+        "root_depth": 0.51,
+        "root_birth_ring_u": 0.1971542517,
+        "max_raise_m": 0.05717421123978648,
+        "root_tip_high_m": -0.17749640967845767,
+        "max_exposed_radius_m": 0.3428912788366596,
+        "exposed_rings": [
+          0.1971542517,
+          0.2391542517,
+          0.2506773016,
+          0.2821542517,
+          0.3042003515
+        ],
+        "actual_ring_count": 15
+      },
+      {
+        "axis": 6,
+        "root_front": 0.84,
+        "root_depth": 0.51,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.013289781471117324,
+        "root_tip_high_m": -0.17063156575323496,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 14
+      },
+      {
+        "axis": 7,
+        "root_front": 0.84,
+        "root_depth": 0.51,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.02492135583661991,
+        "root_tip_high_m": -0.19088159705127,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 14
+      }
+    ]
+  },
+  {
+    "frame": 235,
+    "live_basal_bole_radius_m": 0.13688988683422856,
+    "root": [
+      {
+        "axis": 1,
+        "root_front": 0.9716289664978743,
+        "root_depth": 0.6334021560917573,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.03527244626450559,
+        "root_tip_high_m": -0.2365026043628196,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 17
+      },
+      {
+        "axis": 2,
+        "root_front": 0.9649701284163659,
+        "root_depth": 0.627159495390343,
+        "root_birth_ring_u": 0.2160029269,
+        "max_raise_m": 0.03609634499675373,
+        "root_tip_high_m": -0.22439539930415894,
+        "max_exposed_radius_m": 0.3504517300485446,
+        "exposed_rings": [
+          0.2160029269,
+          0.2580029269,
+          0.2682693984,
+          0.3010029269,
+          0.32053587
+        ],
+        "actual_ring_count": 17
+      },
+      {
+        "axis": 3,
+        "root_front": 0.9585185185185185,
+        "root_depth": 0.6211111111111112,
+        "root_birth_ring_u": 0.2414539389,
+        "max_raise_m": 0.02362886941410914,
+        "root_tip_high_m": -0.2013977497245017,
+        "max_exposed_radius_m": 0.27763804439405904,
+        "exposed_rings": [
+          0.2414539389,
+          0.2834539389,
+          0.2920236763
+        ],
+        "actual_ring_count": 17
+      },
+      {
+        "axis": 4,
+        "root_front": 0.9523450487849513,
+        "root_depth": 0.6153234832358919,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.028151959542965746,
+        "root_tip_high_m": -0.205357342453992,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 16
+      },
+      {
+        "axis": 5,
+        "root_front": 0.9464862429769909,
+        "root_depth": 0.609830852790929,
+        "root_birth_ring_u": 0.1971542517,
+        "max_raise_m": 0.052951635871317015,
+        "root_tip_high_m": -0.2232395866213255,
+        "max_exposed_radius_m": 0.5792869737698167,
+        "exposed_rings": [
+          0.1971542517,
+          0.2391542517,
+          0.2506773016,
+          0.2821542517,
+          0.3042003515,
+          0.3577234014,
+          0.4112464513,
+          0.4647695012
+        ],
+        "actual_ring_count": 17
+      },
+      {
+        "axis": 6,
+        "root_front": 0.9409566456340321,
+        "root_depth": 0.6046468552819052,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.01574613946295332,
+        "root_tip_high_m": -0.19350509056393514,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 16
+      },
+      {
+        "axis": 7,
+        "root_front": 0.9783705052344105,
+        "root_depth": 0.6397223486572599,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.022388402928157164,
+        "root_tip_high_m": -0.24757477620488996,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 17
+      }
+    ]
+  },
+  {
+    "frame": 263,
+    "live_basal_bole_radius_m": 0.16605,
+    "root": [
+      {
+        "axis": 1,
+        "root_front": 1.0,
+        "root_depth": 0.6768950437317784,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.03312524468344813,
+        "root_tip_high_m": -0.246691763842921,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 18
+      },
+      {
+        "axis": 2,
+        "root_front": 1.0,
+        "root_depth": 0.6737540248486994,
+        "root_birth_ring_u": 0.2160029269,
+        "max_raise_m": 0.039169882490422615,
+        "root_tip_high_m": -0.23511289607943364,
+        "max_exposed_radius_m": 0.39964572676101595,
+        "exposed_rings": [
+          0.2160029269,
+          0.2580029269,
+          0.2682693984,
+          0.3010029269,
+          0.32053587,
+          0.3728023415
+        ],
+        "actual_ring_count": 18
+      },
+      {
+        "axis": 3,
+        "root_front": 1.0,
+        "root_depth": 0.6708114440700255,
+        "root_birth_ring_u": 0.2414539389,
+        "max_raise_m": 0.02653656130389392,
+        "root_tip_high_m": -0.20768323264343927,
+        "max_exposed_radius_m": 0.3092326417570601,
+        "exposed_rings": [
+          0.2414539389,
+          0.2834539389,
+          0.2920236763,
+          0.3264539389
+        ],
+        "actual_ring_count": 18
+      },
+      {
+        "axis": 4,
+        "root_front": 1.0,
+        "root_depth": 0.6681079141477181,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.025454819050471075,
+        "root_tip_high_m": -0.2156719692742955,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 18
+      },
+      {
+        "axis": 5,
+        "root_front": 1.0,
+        "root_depth": 0.6656901861686376,
+        "root_birth_ring_u": 0.1971542517,
+        "max_raise_m": 0.056829866987786394,
+        "root_tip_high_m": -0.24173257982558313,
+        "max_exposed_radius_m": 0.5804526973378943,
+        "exposed_rings": [
+          0.1971542517,
+          0.2391542517,
+          0.2506773016,
+          0.2821542517,
+          0.3042003515,
+          0.3577234014,
+          0.4112464513,
+          0.4647695012
+        ],
+        "actual_ring_count": 18
+      },
+      {
+        "axis": 6,
+        "root_front": 1.0,
+        "root_depth": 0.6636121083002775,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.012363018356963816,
+        "root_tip_high_m": -0.20458642436595026,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 18
+      },
+      {
+        "axis": 7,
+        "root_front": 1.0,
+        "root_depth": 0.6801992056722856,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.020327081436694296,
+        "root_tip_high_m": -0.25379031313427586,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 18
+      }
+    ]
+  },
+  {
+    "frame": 365,
+    "live_basal_bole_radius_m": 0.19782499999999997,
+    "root": [
+      {
+        "axis": 1,
+        "root_front": 1.0,
+        "root_depth": 0.965,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.018901783074512027,
+        "root_tip_high_m": -0.23715835738939295,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 18
+      },
+      {
+        "axis": 2,
+        "root_front": 1.0,
+        "root_depth": 0.965,
+        "root_birth_ring_u": 0.2160029269,
+        "max_raise_m": 0.05831463539624059,
+        "root_tip_high_m": -0.22482820892796812,
+        "max_exposed_radius_m": 0.5134990467321879,
+        "exposed_rings": [
+          0.2160029269,
+          0.2580029269,
+          0.2682693984,
+          0.3010029269,
+          0.32053587,
+          0.3728023415,
+          0.425068813,
+          0.4773352846
+        ],
+        "actual_ring_count": 18
+      },
+      {
+        "axis": 3,
+        "root_front": 1.0,
+        "root_depth": 0.965,
+        "root_birth_ring_u": 0.2414539389,
+        "max_raise_m": 0.04374790833555713,
+        "root_tip_high_m": -0.19734938877863414,
+        "max_exposed_radius_m": 0.3720943937190844,
+        "exposed_rings": [
+          0.2414539389,
+          0.2834539389,
+          0.2920236763,
+          0.3264539389,
+          0.3425934137,
+          0.3931631511
+        ],
+        "actual_ring_count": 18
+      },
+      {
+        "axis": 4,
+        "root_front": 1.0,
+        "root_depth": 0.965,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.01028444299789939,
+        "root_tip_high_m": -0.20568102823403162,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 18
+      },
+      {
+        "axis": 5,
+        "root_front": 1.0,
+        "root_depth": 0.965,
+        "root_birth_ring_u": 0.1971542517,
+        "max_raise_m": 0.07761050584032027,
+        "root_tip_high_m": -0.23090465824219106,
+        "max_exposed_radius_m": 0.6504892325626135,
+        "exposed_rings": [
+          0.1971542517,
+          0.2391542517,
+          0.2506773016,
+          0.2821542517,
+          0.3042003515,
+          0.3577234014,
+          0.4112464513,
+          0.4647695012,
+          0.518292551
+        ],
+        "actual_ring_count": 18
+      },
+      {
+        "axis": 6,
+        "root_front": 1.0,
+        "root_depth": 0.965,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": 0.004211440631810379,
+        "root_tip_high_m": -0.194178761680573,
+        "max_exposed_radius_m": 0.23738553580446126,
+        "exposed_rings": [
+          0.32
+        ],
+        "actual_ring_count": 18
+      },
+      {
+        "axis": 7,
+        "root_front": 1.0,
+        "root_depth": 0.965,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.005823336792798553,
+        "root_tip_high_m": -0.24422454631702234,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 18
+      }
+    ]
+  },
+  {
+    "frame": 720,
+    "live_basal_bole_radius_m": 0.205,
+    "root": [
+      {
+        "axis": 1,
+        "root_front": 1.0,
+        "root_depth": 1.0,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.017173867099858332,
+        "root_tip_high_m": -0.23600020575536537,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 18
+      },
+      {
+        "axis": 2,
+        "root_front": 1.0,
+        "root_depth": 1.0,
+        "root_birth_ring_u": 0.2160029269,
+        "max_raise_m": 0.06058062628913053,
+        "root_tip_high_m": -0.22359226377846247,
+        "max_exposed_radius_m": 0.5137689040800483,
+        "exposed_rings": [
+          0.2160029269,
+          0.2580029269,
+          0.2682693984,
+          0.3010029269,
+          0.32053587,
+          0.3728023415,
+          0.425068813,
+          0.4773352846
+        ],
+        "actual_ring_count": 18
+      },
+      {
+        "axis": 3,
+        "root_front": 1.0,
+        "root_depth": 1.0,
+        "root_birth_ring_u": 0.2414539389,
+        "max_raise_m": 0.04580474085156227,
+        "root_tip_high_m": -0.1961199577624451,
+        "max_exposed_radius_m": 0.3722487765649345,
+        "exposed_rings": [
+          0.2414539389,
+          0.2834539389,
+          0.2920236763,
+          0.3264539389,
+          0.3425934137,
+          0.3931631511
+        ],
+        "actual_ring_count": 18
+      },
+      {
+        "axis": 4,
+        "root_front": 1.0,
+        "root_depth": 1.0,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.008496038432261394,
+        "root_tip_high_m": -0.2045032166551025,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 18
+      },
+      {
+        "axis": 5,
+        "root_front": 1.0,
+        "root_depth": 1.0,
+        "root_birth_ring_u": 0.1971542517,
+        "max_raise_m": 0.08004050421066596,
+        "root_tip_high_m": -0.22963848774625054,
+        "max_exposed_radius_m": 0.650613518457985,
+        "exposed_rings": [
+          0.1971542517,
+          0.2391542517,
+          0.2506773016,
+          0.2821542517,
+          0.3042003515,
+          0.3577234014,
+          0.4112464513,
+          0.4647695012,
+          0.518292551
+        ],
+        "actual_ring_count": 18
+      },
+      {
+        "axis": 6,
+        "root_front": 1.0,
+        "root_depth": 1.0,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": 0.006115054155068692,
+        "root_tip_high_m": -0.19297012588590368,
+        "max_exposed_radius_m": 0.23781685541663114,
+        "exposed_rings": [
+          0.32
+        ],
+        "actual_ring_count": 18
+      },
+      {
+        "axis": 7,
+        "root_front": 1.0,
+        "root_depth": 1.0,
+        "root_birth_ring_u": 0.32,
+        "max_raise_m": -0.004040929325380355,
+        "root_tip_high_m": -0.24304898134223288,
+        "max_exposed_radius_m": 0,
+        "exposed_rings": [],
+        "actual_ring_count": 18
+      }
+    ]
+  }
+]

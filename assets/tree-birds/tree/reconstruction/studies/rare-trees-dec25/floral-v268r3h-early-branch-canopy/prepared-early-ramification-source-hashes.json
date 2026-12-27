@@ -1,0 +1,34 @@
+{
+  "prepared_source_sha256": {
+    "animation_plan.py": "0358381717868db064e9269a46560b4588ab69363dd21d5a187fca3ae2f70979",
+    "author.py": "ad47abd6f75ed6781524e2f1ff0a42ba0c5ee3e1140dee9503dc0f06d7c15b57",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "71d9368915ac1633dc361c063c60161b836bd67510a502cad6454a6b3017f238",
+    "organs.py": "c24299a81e0f37feab326bf298b2ae9a53d4b91fccab2037f811c76c3395b50f",
+    "plant_graph.py": "33a895d71da94e3aeea3278bc839c8930c391195c92b0a9797faeaef9372c6b6",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "surface_floor.py": "bbd367b63279bf89123ae7c68e68a62a9b798557d4848ada20baf9fff3bda3ce",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "296fb14962195e79afb8986fb896e3d855614fcaa900d8c3d69eefb4d7bd266d"
+  },
+  "previous_manifest_sha256": "38f20525b2df2d5315e140b2962f3cece7470c791295bf1e9e9b288f5d8bf335",
+  "previous_source_sha256": {
+    "animation_plan.py": "0358381717868db064e9269a46560b4588ab69363dd21d5a187fca3ae2f70979",
+    "author.py": "215af0efdebeaad9948ddbbd3828f769631da5ddff2152b2aee4d4e664dd3c18",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "71d9368915ac1633dc361c063c60161b836bd67510a502cad6454a6b3017f238",
+    "organs.py": "c24299a81e0f37feab326bf298b2ae9a53d4b91fccab2037f811c76c3395b50f",
+    "plant_graph.py": "422221df57b4e9bfcd5019983e0ec525bd215bb5848a19e11c7398b2b64a1d4b",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "surface_floor.py": "bbd367b63279bf89123ae7c68e68a62a9b798557d4848ada20baf9fff3bda3ce",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "296fb14962195e79afb8986fb896e3d855614fcaa900d8c3d69eefb4d7bd266d"
+  },
+  "scope": "Source-only two additional early woody axes and 12 genuine individual leaves per species, on actual exposed host ring. Native optical and raw triangle gates pending."
+}

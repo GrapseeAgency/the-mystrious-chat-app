@@ -1,0 +1,344 @@
+{
+  "adult_root_and_trunk_coordinates_exact_from_f263": true,
+  "root_face_source_samples": [
+    {
+      "actual_bole_radius_m": 0.00533,
+      "candidate": {
+        "actual_first_root_ring_max_radius_m": 0.006040003114927744,
+        "actual_terminal_ring_max_gap_m": -0.03150599645577032,
+        "actual_visible_bridge_sample_count": 5404,
+        "actual_visible_face_max_crest_m": 0.12081988409481213,
+        "actual_visible_face_max_radius_m": 0.02390372822588146,
+        "actual_visible_root_and_collar_sample_count": 5404,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      },
+      "frame": 1,
+      "prior": {
+        "actual_first_root_ring_max_radius_m": 0.04340081913022975,
+        "actual_terminal_ring_max_gap_m": -0.04168845108383584,
+        "actual_visible_bridge_sample_count": 4752,
+        "actual_visible_face_max_crest_m": 0.12081988409481213,
+        "actual_visible_face_max_radius_m": 0.030463531264471863,
+        "actual_visible_root_and_collar_sample_count": 4752,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      }
+    },
+    {
+      "actual_bole_radius_m": 0.008829699259259258,
+      "candidate": {
+        "actual_first_root_ring_max_radius_m": 0.020184385355556948,
+        "actual_terminal_ring_max_gap_m": -0.026948581165529492,
+        "actual_visible_bridge_sample_count": 3343,
+        "actual_visible_face_max_crest_m": 0.1321192643025359,
+        "actual_visible_face_max_radius_m": 0.02471266280659963,
+        "actual_visible_root_and_collar_sample_count": 3343,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      },
+      "frame": 36,
+      "prior": {
+        "actual_first_root_ring_max_radius_m": 0.14730036378325256,
+        "actual_terminal_ring_max_gap_m": -0.060419077725969536,
+        "actual_visible_bridge_sample_count": 2285,
+        "actual_visible_face_max_crest_m": 0.1321192643025359,
+        "actual_visible_face_max_radius_m": 0.08431453244877764,
+        "actual_visible_root_and_collar_sample_count": 2285,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      }
+    },
+    {
+      "actual_bole_radius_m": 0.013325,
+      "candidate": {
+        "actual_first_root_ring_max_radius_m": 0.03506364707212744,
+        "actual_terminal_ring_max_gap_m": -0.025666441117576475,
+        "actual_visible_bridge_sample_count": 4307,
+        "actual_visible_face_max_crest_m": 0.10312817753873425,
+        "actual_visible_face_max_radius_m": 0.030093912459105882,
+        "actual_visible_root_and_collar_sample_count": 4307,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      },
+      "frame": 65,
+      "prior": {
+        "actual_first_root_ring_max_radius_m": 0.2461033940484636,
+        "actual_terminal_ring_max_gap_m": -0.07351058497174821,
+        "actual_visible_bridge_sample_count": 2720,
+        "actual_visible_face_max_crest_m": 0.10312817753873425,
+        "actual_visible_face_max_radius_m": 0.12050756932412747,
+        "actual_visible_root_and_collar_sample_count": 2720,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      }
+    },
+    {
+      "actual_bole_radius_m": 0.019475,
+      "candidate": {
+        "actual_first_root_ring_max_radius_m": 0.05116787535897385,
+        "actual_terminal_ring_max_gap_m": -0.0019999999999999987,
+        "actual_visible_bridge_sample_count": 9697,
+        "actual_visible_face_max_crest_m": 0.22419928294015387,
+        "actual_visible_face_max_radius_m": 0.11737014965819641,
+        "actual_visible_root_and_collar_sample_count": 11898,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      },
+      "frame": 85,
+      "prior": {
+        "actual_first_root_ring_max_radius_m": 0.2342745018225701,
+        "actual_terminal_ring_max_gap_m": -0.01769909695180795,
+        "actual_visible_bridge_sample_count": 7274,
+        "actual_visible_face_max_crest_m": 0.22419928294015387,
+        "actual_visible_face_max_radius_m": 0.2110327021974287,
+        "actual_visible_root_and_collar_sample_count": 7274,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      }
+    },
+    {
+      "actual_bole_radius_m": 0.024599999999999997,
+      "candidate": {
+        "actual_first_root_ring_max_radius_m": 0.06590772413652159,
+        "actual_terminal_ring_max_gap_m": -0.0019999999999999987,
+        "actual_visible_bridge_sample_count": 11467,
+        "actual_visible_face_max_crest_m": 0.24351566213075304,
+        "actual_visible_face_max_radius_m": 0.29407582948228367,
+        "actual_visible_root_and_collar_sample_count": 17420,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      },
+      "frame": 100,
+      "prior": {
+        "actual_first_root_ring_max_radius_m": 0.23814238058641654,
+        "actual_terminal_ring_max_gap_m": -0.002519617428359097,
+        "actual_visible_bridge_sample_count": 7512,
+        "actual_visible_face_max_crest_m": 0.24351566213075304,
+        "actual_visible_face_max_radius_m": 0.21558922708270206,
+        "actual_visible_root_and_collar_sample_count": 7512,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      }
+    },
+    {
+      "actual_bole_radius_m": 0.029724999999999994,
+      "candidate": {
+        "actual_first_root_ring_max_radius_m": 0.07480735514936328,
+        "actual_terminal_ring_max_gap_m": -0.009788257558207288,
+        "actual_visible_bridge_sample_count": 11510,
+        "actual_visible_face_max_crest_m": 0.24463931375233608,
+        "actual_visible_face_max_radius_m": 0.19695464615858124,
+        "actual_visible_root_and_collar_sample_count": 15447,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      },
+      "frame": 115,
+      "prior": {
+        "actual_first_root_ring_max_radius_m": 0.23847432995861853,
+        "actual_terminal_ring_max_gap_m": -0.009788257558207288,
+        "actual_visible_bridge_sample_count": 7541,
+        "actual_visible_face_max_crest_m": 0.24463931375233608,
+        "actual_visible_face_max_radius_m": 0.394590267362772,
+        "actual_visible_root_and_collar_sample_count": 7584,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      }
+    },
+    {
+      "actual_bole_radius_m": 0.04202499999999999,
+      "candidate": {
+        "actual_first_root_ring_max_radius_m": 0.09736099288616824,
+        "actual_terminal_ring_max_gap_m": -0.020221310993270028,
+        "actual_visible_bridge_sample_count": 11187,
+        "actual_visible_face_max_crest_m": 0.24733607764413534,
+        "actual_visible_face_max_radius_m": 0.42763120749938777,
+        "actual_visible_root_and_collar_sample_count": 14754,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      },
+      "frame": 140,
+      "prior": {
+        "actual_first_root_ring_max_radius_m": 0.2398092142431299,
+        "actual_terminal_ring_max_gap_m": -0.020221310993270028,
+        "actual_visible_bridge_sample_count": 7559,
+        "actual_visible_face_max_crest_m": 0.24733607764413534,
+        "actual_visible_face_max_radius_m": 0.4216816456940203,
+        "actual_visible_root_and_collar_sample_count": 7735,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      }
+    },
+    {
+      "actual_bole_radius_m": 0.05791249999999999,
+      "candidate": {
+        "actual_first_root_ring_max_radius_m": 0.12512620276109646,
+        "actual_terminal_ring_max_gap_m": -0.03367099090525633,
+        "actual_visible_bridge_sample_count": 10393,
+        "actual_visible_face_max_crest_m": 0.2508193976710427,
+        "actual_visible_face_max_radius_m": 0.5058611021675566,
+        "actual_visible_root_and_collar_sample_count": 15379,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      },
+      "frame": 160,
+      "prior": {
+        "actual_first_root_ring_max_radius_m": 0.24082343703347034,
+        "actual_terminal_ring_max_gap_m": -0.03367099090525633,
+        "actual_visible_bridge_sample_count": 7649,
+        "actual_visible_face_max_crest_m": 0.2508193976710427,
+        "actual_visible_face_max_radius_m": 0.42183455933191294,
+        "actual_visible_root_and_collar_sample_count": 7808,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      }
+    },
+    {
+      "actual_bole_radius_m": 0.07379999999999999,
+      "candidate": {
+        "actual_first_root_ring_max_radius_m": 0.15362986365730952,
+        "actual_terminal_ring_max_gap_m": -0.0866258673020091,
+        "actual_visible_bridge_sample_count": 9801,
+        "actual_visible_face_max_crest_m": 0.2543030556271518,
+        "actual_visible_face_max_radius_m": 0.5117204356918074,
+        "actual_visible_root_and_collar_sample_count": 16903,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      },
+      "frame": 180,
+      "prior": {
+        "actual_first_root_ring_max_radius_m": 0.24184625262916276,
+        "actual_terminal_ring_max_gap_m": -0.0866258673020091,
+        "actual_visible_bridge_sample_count": 8087,
+        "actual_visible_face_max_crest_m": 0.2543030556271518,
+        "actual_visible_face_max_radius_m": 0.42193151900294884,
+        "actual_visible_root_and_collar_sample_count": 9049,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      }
+    },
+    {
+      "actual_bole_radius_m": 0.10454999999999999,
+      "candidate": {
+        "actual_first_root_ring_max_radius_m": 0.21644355016050115,
+        "actual_terminal_ring_max_gap_m": -0.16952087095589358,
+        "actual_visible_bridge_sample_count": 8874,
+        "actual_visible_face_max_crest_m": 0.2613223781637175,
+        "actual_visible_face_max_radius_m": 0.39772440681405213,
+        "actual_visible_root_and_collar_sample_count": 16151,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      },
+      "frame": 205,
+      "prior": {
+        "actual_first_root_ring_max_radius_m": 0.24335098525783233,
+        "actual_terminal_ring_max_gap_m": -0.16952087095589363,
+        "actual_visible_bridge_sample_count": 8510,
+        "actual_visible_face_max_crest_m": 0.2613223781637175,
+        "actual_visible_face_max_radius_m": 0.42289994028110844,
+        "actual_visible_root_and_collar_sample_count": 13560,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      }
+    },
+    {
+      "actual_bole_radius_m": 0.13688988683422856,
+      "candidate": {
+        "actual_first_root_ring_max_radius_m": 0.24584528113019483,
+        "actual_terminal_ring_max_gap_m": -0.1934361108105996,
+        "actual_visible_bridge_sample_count": 8680,
+        "actual_visible_face_max_crest_m": 0.27054603324992504,
+        "actual_visible_face_max_radius_m": 0.5880294263244975,
+        "actual_visible_root_and_collar_sample_count": 18793,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      },
+      "frame": 235,
+      "prior": {
+        "actual_first_root_ring_max_radius_m": 0.24584528113019483,
+        "actual_terminal_ring_max_gap_m": -0.1934361108105996,
+        "actual_visible_bridge_sample_count": 8680,
+        "actual_visible_face_max_crest_m": 0.27054603324992504,
+        "actual_visible_face_max_radius_m": 0.5880294263244975,
+        "actual_visible_root_and_collar_sample_count": 18838,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      }
+    },
+    {
+      "actual_bole_radius_m": 0.16605,
+      "candidate": {
+        "actual_first_root_ring_max_radius_m": 0.24689286426299298,
+        "actual_terminal_ring_max_gap_m": -0.20455440977014278,
+        "actual_visible_bridge_sample_count": 8826,
+        "actual_visible_face_max_crest_m": 0.2799116676517027,
+        "actual_visible_face_max_radius_m": 0.6060497224332337,
+        "actual_visible_root_and_collar_sample_count": 20974,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      },
+      "frame": 263,
+      "prior": {
+        "actual_first_root_ring_max_radius_m": 0.24689286426299298,
+        "actual_terminal_ring_max_gap_m": -0.20455440977014278,
+        "actual_visible_bridge_sample_count": 8826,
+        "actual_visible_face_max_crest_m": 0.2799116676517027,
+        "actual_visible_face_max_radius_m": 0.6060497224332337,
+        "actual_visible_root_and_collar_sample_count": 20974,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      }
+    },
+    {
+      "actual_bole_radius_m": 0.19782499999999997,
+      "candidate": {
+        "actual_first_root_ring_max_radius_m": 0.25412823127751416,
+        "actual_terminal_ring_max_gap_m": -0.19414970107793744,
+        "actual_visible_bridge_sample_count": 9278,
+        "actual_visible_face_max_crest_m": 0.2884584726471156,
+        "actual_visible_face_max_radius_m": 0.711524000108614,
+        "actual_visible_root_and_collar_sample_count": 27226,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      },
+      "frame": 365,
+      "prior": {
+        "actual_first_root_ring_max_radius_m": 0.25412823127751416,
+        "actual_terminal_ring_max_gap_m": -0.19414970107793744,
+        "actual_visible_bridge_sample_count": 9278,
+        "actual_visible_face_max_crest_m": 0.2884584726471156,
+        "actual_visible_face_max_radius_m": 0.711524000108614,
+        "actual_visible_root_and_collar_sample_count": 27226,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      }
+    },
+    {
+      "actual_bole_radius_m": 0.205,
+      "candidate": {
+        "actual_first_root_ring_max_radius_m": 0.25507459774867586,
+        "actual_terminal_ring_max_gap_m": -0.1929414083287715,
+        "actual_visible_bridge_sample_count": 9356,
+        "actual_visible_face_max_crest_m": 0.28938341315707283,
+        "actual_visible_face_max_radius_m": 0.7118471893187613,
+        "actual_visible_root_and_collar_sample_count": 27854,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      },
+      "frame": 720,
+      "prior": {
+        "actual_first_root_ring_max_radius_m": 0.25507459774867586,
+        "actual_terminal_ring_max_gap_m": -0.1929414083287715,
+        "actual_visible_bridge_sample_count": 9356,
+        "actual_visible_face_max_crest_m": 0.28938341315707283,
+        "actual_visible_face_max_radius_m": 0.7118471893187613,
+        "actual_visible_root_and_collar_sample_count": 27854,
+        "positive_root_axes": 7,
+        "sampled_face_points": 188640
+      }
+    }
+  ],
+  "scope": "Actual source raw face samples versus conservative original grade, no native subdivision or visual claim.",
+  "species": "rhododendron-arboreum",
+  "topology_exact": true
+}
