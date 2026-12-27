@@ -1,0 +1,203 @@
+{
+  "actual_cork_chart_fields": {
+    "cambial_bark_axis_flow": "46b68cdc901e6344c9905432d055350f9a8241397b96c7c8c728a8f29592b87a",
+    "cambial_bark_birth_age": "532120fb2e76aab7d1989eb9bcd9dbefd7d09f412a4f0aea88894b56456d29c5",
+    "living_bark_axial_metres": "cf7eb4cd7a55c01b630b7a72e2165bceb03fd5771892d1fa5b2d65304d460518",
+    "living_bark_radial_metres": "f9fe87b511da2ef5e332730d440d2d0fbc198535241dc7367e385aadf3160e84"
+  },
+  "actual_integrated_physical_soil_proof_sha256": "034461b88c9283d28b9b46c02130cf58adc8631a97d876ca7025e6cecb7fd4ee",
+  "actual_integrated_soil_key_sha256s": [
+    "ddc2577ebe7c3ff406889d0e301d721ef643300ce25969a8a6968ac5766b2ce6",
+    "ddc2577ebe7c3ff406889d0e301d721ef643300ce25969a8a6968ac5766b2ce6",
+    "ddc2577ebe7c3ff406889d0e301d721ef643300ce25969a8a6968ac5766b2ce6",
+    "ddc2577ebe7c3ff406889d0e301d721ef643300ce25969a8a6968ac5766b2ce6",
+    "ddc2577ebe7c3ff406889d0e301d721ef643300ce25969a8a6968ac5766b2ce6",
+    "ddc2577ebe7c3ff406889d0e301d721ef643300ce25969a8a6968ac5766b2ce6",
+    "ddc2577ebe7c3ff406889d0e301d721ef643300ce25969a8a6968ac5766b2ce6",
+    "c1629121703a752ff3ce4ac6320748839ba4e020391a6524ac0dd419a04ad092",
+    "791d3477ae1d82d41a5d4517c1c2120002591c364884668a1e10c68b511052b2",
+    "636a551f9bf4dd96b9a928ae29c37966dd5b9a11963759fb0c6cac836bd78b3e",
+    "9cb1c3b5782dbeb9491cbb0ee572647e92156dca2c52ea490103ad90b08f1740",
+    "be333117469cc98c9922e52a8d4e64f3ec774d8a8f5c6530fb5042569352e65d",
+    "fbb31e5479296153598552d6c77a69b69c0eca86195c1286486422ea8433b9f8",
+    "bde028edd04f2c9a26c74029ccb4a950af4886d8175d9a61c4e0e9a6ae6ba5d4",
+    "b19c121843029d1699f08ec40708be7126ca8a648a6ce1ba9ffa17a510a29c4f",
+    "9dd05d0362917c409f6d7f89ad95554a5f16294a6627c2315d76524fd702bc2e",
+    "fb724e0887c469c864d07c5fa0cf017fc2ad65984f02af9c5d0962d7b2714616",
+    "4774467c5b4a133c6a4c9d25319a7d8c0758be37b46f3d2aca8ddf443ec79bc9",
+    "8a750b15212945df006a695dec6ae981761ce879dbacebe619cd2f1e23bf03a6",
+    "7cc20fb2fbcddbe5db1a8786379c548169df17c364145d85e4366ad8ee576569"
+  ],
+  "actual_integrated_soil_wood_frames": [
+    {
+      "actual_new_soil_geometry_sha256": "ddc2577ebe7c3ff406889d0e301d721ef643300ce25969a8a6968ac5766b2ce6",
+      "actual_original_mother_geometry_sha256": "96bad0e0d1778ef9acf2f236bc9da1f044932149cfd4cbb5c92815873cf739c5",
+      "actual_soil_age_sha256": "e94c06232766d85a2bb8eb4ba161ba138502396639fdfd31392c4ad30064133e",
+      "actual_source_grade_max_error_m": 0.0,
+      "frame": 1
+    },
+    {
+      "actual_new_soil_geometry_sha256": "ddc2577ebe7c3ff406889d0e301d721ef643300ce25969a8a6968ac5766b2ce6",
+      "actual_original_mother_geometry_sha256": "10f94e47e1b5860f25b6ec84d0bddc5cf4e6820b690cfc4fa8928b60dfaa1fb8",
+      "actual_soil_age_sha256": "2969d26fd53cb7f2c7bd5e339dca99c77e662277ba7cf7158aae633ef340d14c",
+      "actual_source_grade_max_error_m": 2.384185791015625e-07,
+      "frame": 82
+    },
+    {
+      "actual_new_soil_geometry_sha256": "d0e57789b42853a3980c0a482136615cee40c3a37a7688e0ab438efd5ebe524f",
+      "actual_original_mother_geometry_sha256": "bc3c2a734c6348f414f007de53e67ee8a5dcb77260983de76cf75fa5ee190a33",
+      "actual_soil_age_sha256": "e27a634ddc3c1f93063e5433f8bcf649ac03b136c8740e2a0c8b43ca0fc746f2",
+      "actual_source_grade_max_error_m": 4.656612873077393e-10,
+      "frame": 506
+    },
+    {
+      "actual_new_soil_geometry_sha256": "d0e57789b42853a3980c0a482136615cee40c3a37a7688e0ab438efd5ebe524f",
+      "actual_original_mother_geometry_sha256": "de1ae2499b7d2603a6c17ea9a1b6e78929ea285daf47e502849fbfd5b6dd95ae",
+      "actual_soil_age_sha256": "e27a634ddc3c1f93063e5433f8bcf649ac03b136c8740e2a0c8b43ca0fc746f2",
+      "actual_source_grade_max_error_m": 4.656612873077393e-10,
+      "frame": 615
+    }
+  ],
+  "actual_mother_residual_bump_m": [
+    0.0042,
+    0.002856
+  ],
+  "actual_mother_residual_strength": 0.48,
+  "actual_native_cork_shape_keys": [
+    {
+      "age": 0.0,
+      "native_physical_plate_position_sha256": "216edc48515536bbfdd8471f415806ddbaa6a58b5d10dfc9fe6450c849516ba5",
+      "source_host_sha256": "5aaaa107737200d36d503c9e859b17a27de38feb9a8a73836f7ad01dc897faf5"
+    },
+    {
+      "age": 0.038,
+      "native_physical_plate_position_sha256": "68636bbc72f0f90dd3ec2d33d75264214814a21b057021290f33d7045c5f9569",
+      "source_host_sha256": "11036a176bef6c2a12c0913cd4adb2ea65e2b687289fecee5df25a177f14a4df"
+    },
+    {
+      "age": 0.083,
+      "native_physical_plate_position_sha256": "85166da008c038cc0ff96f9bbf3ebfbde7b37c9ffd9488c139e4abd840e7db42",
+      "source_host_sha256": "05b9d529766f226f3f3ca9c87211ab902f43ace459823db4a7b5616fbe5371a9"
+    },
+    {
+      "age": 0.13,
+      "native_physical_plate_position_sha256": "f83c0767fc73d8505f585de18142877a6b02bb8ab6e80d643de895de7795c383",
+      "source_host_sha256": "9cd8d353eccdcf4951220ca15a4522655028f8552d4e635f4b6936dc0c9d063a"
+    },
+    {
+      "age": 0.18,
+      "native_physical_plate_position_sha256": "f3b10796bc5342d62bcbae09cbfc911f6a851e29a812a36836e5976ef6a4c4f0",
+      "source_host_sha256": "6975dd92a9044c53833b5ed198386aaf6e74252c4289cefb5a99d29c5e65926a"
+    },
+    {
+      "age": 0.236,
+      "native_physical_plate_position_sha256": "02bc80022bc6ebb4132ac6b9b632cd4bb31e03b8d8681c6a2cb49b353dd8726b",
+      "source_host_sha256": "b1d9aa0b443e30bbe741c36bdaa1cafab29aa01720613ad222a363442c2c9027"
+    },
+    {
+      "age": 0.29,
+      "native_physical_plate_position_sha256": "5884a01845964b95752a3ebad1578b015c1d175507b4199a4192c6c6f291b3dc",
+      "source_host_sha256": "229c1958211763238c635d6f7ee1d9d84ef00b23b5f6fb810fae98547bf74fda"
+    },
+    {
+      "age": 0.345,
+      "native_physical_plate_position_sha256": "94c5889e4e11b8d8425b90c1084460b73061579be483303ab2f2ee6ee6dd866b",
+      "source_host_sha256": "6593d455eb5019591cdc2092d92e2f66b67c926c2f6421fb15c76bd810aa353a"
+    },
+    {
+      "age": 0.404,
+      "native_physical_plate_position_sha256": "b4191f4c12a774c7528a5a661a5f0e98579e7ced3e9622d4100f42420b307740",
+      "source_host_sha256": "c7b28540d95b4c63d9bffe31731fa0d85c217bbfd0888a8e2141b88e1327850b"
+    },
+    {
+      "age": 0.46,
+      "native_physical_plate_position_sha256": "f5d629ee66ab0d8a94df3c3e1b5522a8f487a91d75ec221da023b16ce97fe030",
+      "source_host_sha256": "a0e622be6e66fc43a6b1cb50e2376cbc5ad5de60595a572023ec081b0b523547"
+    },
+    {
+      "age": 0.516,
+      "native_physical_plate_position_sha256": "71dbdaf1b3d737ddcddbd3842197df00b7ccc7c8c0169805b26ac8f20dd529fa",
+      "source_host_sha256": "ed40aec18c9e943c0fb9ce00ef31bd73df2dda4ce299aec77495929b4171d11d"
+    },
+    {
+      "age": 0.576,
+      "native_physical_plate_position_sha256": "e578422aca50ad2b9cd3a124834f0e945beb0f4b679ca1036d73cb6f7e387cb1",
+      "source_host_sha256": "dea0c82b3f2421a9ec6bd65f94610a04dee811c96ca14f674918f9895105d03f"
+    },
+    {
+      "age": 0.635,
+      "native_physical_plate_position_sha256": "ed74b1ccdd3b14e330da574d20ef3e26b36dcbf8ee1d0b70d8efb02e9b8d2609",
+      "source_host_sha256": "18f7884b73b98cd805c9f5c4d71e5f4d898fbb0c7417dc8fbe6cc1bbafe84f0d"
+    },
+    {
+      "age": 0.691,
+      "native_physical_plate_position_sha256": "3f2b7d8a0ad9e1eb6b9c9cc233a1d7656d1c7850df2ec4a188778ffac677e230",
+      "source_host_sha256": "e0b2fe784bfc67822d3d26d222dfded3ac249e7713f06e71d3923f639e277481"
+    },
+    {
+      "age": 0.748,
+      "native_physical_plate_position_sha256": "abe837f14cff3ee497d38bb79cbda5874e1194613b27f92218ab52ca51d86f28",
+      "source_host_sha256": "dd1acd120e3168285175292f8aea3576d420dfdb06f808b527aeb721548b53eb"
+    },
+    {
+      "age": 0.807,
+      "native_physical_plate_position_sha256": "a0c7dc10f9027ab7a7c6eb07e68eb6f636985190b755ff826180f1a5bd6a123a",
+      "source_host_sha256": "e67f137360d1f4bf067e7c0891a22396c121946d19dfe5230e8b14529180510b"
+    },
+    {
+      "age": 0.86,
+      "native_physical_plate_position_sha256": "cf13b3029f10f844fac61dd5dbbc46ff665a772dfee80b97ac8802fb49cc8547",
+      "source_host_sha256": "7cb1480699222f1511f11970d26ced67902f06bc8fa87c97eec3f851fa4a913d"
+    },
+    {
+      "age": 0.906,
+      "native_physical_plate_position_sha256": "83075b6f62bf219556f5e7031c5337720e62daccfccb095c3068516cbd3bf829",
+      "source_host_sha256": "f64d688f95ea08e28b502a482b747fa442faf8d6855ae30ca5a9848ecff2b640"
+    },
+    {
+      "age": 0.955,
+      "native_physical_plate_position_sha256": "ad535aeef47c90a214e3a36b22540c5cd01510412365d6c42f9d41bb190b5c4d",
+      "source_host_sha256": "dad0f697a1ac8c9a4c93148c0fa9ef756d8ef9cc59c4f22e4706888982170505"
+    },
+    {
+      "age": 1.0,
+      "native_physical_plate_position_sha256": "9e9e6a3bdc04dbe9f4499116b9d87f498bc5c0b3bb4b486bc822b70aa487d0d5",
+      "source_host_sha256": "c991715a6ec66420885a31e2a55ed918010c32226845b11307ead338355c72c9"
+    }
+  ],
+  "actual_new_artist_atlas_sha256": "49e8175b1047ef5370ae0a674834fb1fda8f1ee8b19e39c4accbc7d9ce58d895",
+  "actual_plate_residual_bump_m": 0.0027,
+  "actual_plate_residual_strength": 0.36,
+  "native_cork_faces": 4280,
+  "native_cork_vertices": 4494,
+  "native_evaluated_plate_material_age": [
+    {
+      "actual_plate_age_sha256": "7f5ab61748fe4c0fe19dfa76aeb2eb3292aa0e630c622a2bda3d03c34ead7735",
+      "actual_scene_age": 0.0,
+      "frame": 1
+    },
+    {
+      "actual_plate_age_sha256": "916b506c1adc65b8c4b63323c9a60dccba8389e8c3194b8af1537043f408fdae",
+      "actual_scene_age": 0.22100000083446503,
+      "frame": 82
+    },
+    {
+      "actual_plate_age_sha256": "5c965189ad813c04eaf4e1aff680b44b0851293a43479e27187aa8f5860866a5",
+      "actual_scene_age": 1.0,
+      "frame": 506
+    },
+    {
+      "actual_plate_age_sha256": "5c965189ad813c04eaf4e1aff680b44b0851293a43479e27187aa8f5860866a5",
+      "actual_scene_age": 1.0,
+      "frame": 615
+    }
+  ],
+  "output_bytes": 48888039,
+  "output_sha256": "44cf603f242ba7646a1ee57d22f5af104ad9f99e5d83da70223d523155bc79f5",
+  "schema": "anuxeve.sweetgum.v34.integrated-cork-soil-native-author",
+  "scope": "Native candidate author only. Independent stock, actual wind/opacity and optics pending.",
+  "source_interior_proof_sha256": "5111182702a8a66687a4ab3a29e323b42d990c52af8e5e0660a306530d4c794d",
+  "source_parent_sha256": "fa0a51c4111bed96ff4a51e4f46054cae2a513bbb813e9f906ac31dda45f3218",
+  "source_plan_sha256": "6cfd7af4fedc6b394274c0ab4af1760eafdc6822fc2d1e2724e4e92b2dc8131e",
+  "source_unchanged": true
+}

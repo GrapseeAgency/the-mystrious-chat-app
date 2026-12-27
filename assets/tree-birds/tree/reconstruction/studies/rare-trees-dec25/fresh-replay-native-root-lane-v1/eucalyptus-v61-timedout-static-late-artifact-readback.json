@@ -1,0 +1,10 @@
+{
+  "actual_held_late_native_stock_bytes": 43754,
+  "actual_held_late_native_stock_sha256": "8b7a90d5cfec9d28ee833784294903dc740c629f1840c9da97ebeacef68b247e",
+  "actual_native_log_sha256": "778e83416f8604b870e973076e60b1c29e12552df977ca87cd10e43da1d170c3",
+  "actual_native_master_sha256": "bb91aa852331a356f2d78c11b53b8c0590ee4e08639518a6b31f18bcce11d8af",
+  "actual_new_native_shell_count": 45,
+  "actual_original_static_wall_cap_seconds": 120,
+  "actual_root_reported_exit": 124,
+  "scope": "Original V61 static wrapper root reported exit124; later exact file appeared during native grace period, wrapper postflight unproven. Explicitly HELD; not accepted independent static evidence."
+}

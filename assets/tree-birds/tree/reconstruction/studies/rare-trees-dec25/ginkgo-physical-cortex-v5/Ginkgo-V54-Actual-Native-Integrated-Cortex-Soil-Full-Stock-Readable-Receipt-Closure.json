@@ -1,0 +1,61 @@
+{
+  "actual_all_native_cortex_shape_keys": 20,
+  "actual_cortex_native_visible_collision_probes": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      82,
+      0,
+      0,
+      0
+    ],
+    [
+      506,
+      72920,
+      0,
+      0
+    ],
+    [
+      615,
+      72901,
+      0,
+      0
+    ]
+  ],
+  "actual_independent_native_cortex_faces": 4880,
+  "actual_independent_native_cortex_vertices": 5124,
+  "actual_native_full_stock_pass": true,
+  "actual_native_master_sha256": "04a970e9310d01d05100185a8b1340af1761edaeb5670d326ef5bfa66856a417",
+  "actual_native_optical_acceptance": false,
+  "actual_native_stock_sha256": "46359c9922bff4e15362789adcaee1cbc26c8b9d77caed41e53de3198bc2be30",
+  "actual_soil_native_source_max_error_m": 2.384185791015625e-07,
+  "actual_stock_guard_sha256": "55625dcf59632cbfba5b85584fbd70c9ce03a60f4518e152b96f6913c1fb8581",
+  "files": [
+    {
+      "bytes": 2293,
+      "path": "Ginkgo-V54-Actual-Native-Integrated-Cortex-Soil-Author-And-Optic-Source-Readable-Closure.json",
+      "sha256": "b6d82bbefb3c8063f2e705367ba9bcbd8387cfe109c1737fb598b41bdc132418"
+    },
+    {
+      "bytes": 1117,
+      "path": "Ginkgo-V54-Exact-Explicit-Corrected-Stock-Optic-Readable-Source-Closure.json",
+      "sha256": "35e9f69f84a42dde3e12b2b7af5622c7e2fca60b1c7bfcd1a4a4d12a348feca7"
+    },
+    {
+      "bytes": 10946,
+      "path": "ginkgo-v54-actual-native-integrated-cortex-soil-stock-receipts/Native-V54-Full-Readback.json",
+      "sha256": "46359c9922bff4e15362789adcaee1cbc26c8b9d77caed41e53de3198bc2be30"
+    },
+    {
+      "bytes": 1259,
+      "path": "ginkgo-v54-actual-native-integrated-cortex-soil-stock-receipts/Native-Ginkgo-V54-Integrated-Cortex-Soil-Full-Stock-Guard.json",
+      "sha256": "55625dcf59632cbfba5b85584fbd70c9ce03a60f4518e152b96f6913c1fb8581"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v54-actual-native-integrated-cortex-soil-full-stock-readable-receipt-closure",
+  "scope": "Actual corrected distinct V54 independent reopened full native stock with exact inherited rounded mother, all physical cortex shape/fields, native material age and actual true variable terrain shape/age; native visible f506/f615 strict plate-vs-wood/pair zero. Prior original author-pin preflight hold retained. Actual same-ray optical judgment separate."
+}

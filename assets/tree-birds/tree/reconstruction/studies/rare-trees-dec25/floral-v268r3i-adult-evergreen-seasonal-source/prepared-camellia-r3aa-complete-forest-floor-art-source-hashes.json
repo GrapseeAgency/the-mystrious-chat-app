@@ -1,0 +1,41 @@
+{
+  "independent_replay_exact": true,
+  "native_art_acceptance": false,
+  "ordinary_source_sha256": {
+    "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "author.py": "620a4beb5ba33816363b591a2570ba6cb6dfd7ce9f20e4aad2939c202816991f",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "camellia_flower_surface.py": "fadc94afd701873a3f2813d80070e2302ff290303013288e2d3823581e942359",
+    "camellia_forest_floor.py": "28db9906bd2d5f466fcab14add591df3b9bb7d9a13e5c813148a4180593627dc",
+    "camellia_leaf_surface.py": "623fc677633b612988db1b9579bbe5af73d682b5b81ee3eafe87ebf7e2376338",
+    "camellia_wood_surface.py": "d6f074050ff02bb81d1dcdd8fb0d34d632ca9a7f6162b12e25fb7339b533e63b",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "dfba12df4dddf09607a4f49b6aef438d7d9cd3a19da8f1f6c33fbe178397326d",
+    "native_metric_source_cache.py": "5774e76cfefe0239ef2a7f55e633a9e35b6d962914255739f18e8c2b7be5671d",
+    "organs.py": "04f8ad6875be0f25e1e68b68164b6e692ca2cd357de371eb020b3f07c64f1c5c",
+    "physical_bark_flakes.py": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517",
+    "plant_graph.py": "58d6ca0a49842916c7cec78d2389edd64375ce29ff664c54fd6b776fe0614686",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "rhododendron_flower_surface.py": "0a6236743d91e6dccd0a04dc89bbd8e26bbe7b86bd0a43e36406fed20155d5c0",
+    "rhododendron_forest_floor.py": "309b7857a3fe22cab8c0649e724ee1f76b8a8d4e8c0bbc38ea3ad2b6b489cec7",
+    "rhododendron_mature_surface.py": "8ce89da519cee18ec3d65b25d47081cb968058464993d7f92ef6284b868e4ff3",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "seasonal_tip_renewal.py": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "3ef18c09a4ca868dea7a85df2baeadb7446fccf97e11886f276168311979cc4f"
+  },
+  "references": [
+    "https://landscapeplants.oregonstate.edu/plants/camellia-japonica",
+    "https://ext.vt.edu/content/pubs_ext_vt_edu/en/2901/2901-1051/2901-1051.html"
+  ],
+  "stage": "R3aa Camellia forest floor source only",
+  "support_sha256": {
+    "audit_camellia_aa_static_floor_source.py": "af1ee2ef8cb3d2fc1ed0c7b606f8d17d0f0650dec07397c423354e82e3651eec",
+    "camellia-r3aa-independent-cold-static-floor-audit.json": "f78e1cec81a2c38f08056814f9ea8343398d8983c0cb5b68e1501dbfba00d2b7",
+    "camellia-r3aa-static-floor-source-audit.json": "f78e1cec81a2c38f08056814f9ea8343398d8983c0cb5b68e1501dbfba00d2b7",
+    "prepare_camellia_aa_forest_floor_source.py": "8fc7aee4ddcabc9c6018fc35828397cc460262e446a2a3f2880e6d24d24319da",
+    "prepared-rhododendron-r3z2-complete-forest-floor-art-source-hashes.json": "7db33f76f8e9e0ce6776f0e91a20e9616bc396a81cde4eb669be18a2cd81262f"
+  }
+}

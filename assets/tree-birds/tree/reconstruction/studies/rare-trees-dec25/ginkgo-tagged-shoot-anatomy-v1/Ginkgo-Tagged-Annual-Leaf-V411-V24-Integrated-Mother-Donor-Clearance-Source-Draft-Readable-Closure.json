@@ -1,0 +1,35 @@
+{
+  "actual_integrated_donor_clearance_scan_executed": false,
+  "actual_static_v24_branch_target_index_rederive_pass": true,
+  "actual_v24_source_target_count": 1320,
+  "actual_v24_source_target_ids_sha256": "7cfea318647508fb243c3edf4924580121d056a3fc93230003f7f38ddf4d0f21",
+  "files": [
+    {
+      "bytes": 2389,
+      "path": "Ginkgo-Tagged-Annual-Leaf-V411-Actual-Pose-Precision-Correction-Readable-Source-Closure.json",
+      "sha256": "e8e22c72cc374fdad5b772f7ff73cc0f3a1c2e2a7ae2d009bc1d1467c15d5d71"
+    },
+    {
+      "bytes": 2055,
+      "path": "derive_ginkgo_v24_exact_branch_target_ids.py",
+      "sha256": "7ad57f349ad54cc5a2d7268787b435c5dcd81e1ec703f80e704b08dfcc97e5bf"
+    },
+    {
+      "bytes": 10199,
+      "path": "audit_ginkgo_tagged_terminal_annual_leaf_v411_integrated_v24_clearance.py",
+      "sha256": "c0c111612609154ece935e5feed0f9de42ca535dac2ad66a13de81e170643804"
+    },
+    {
+      "bytes": 3691,
+      "path": "../paired-cambial-branch-emergence-v1/Ginkgo-V46-V24-V532-Actual-Source-Domain-Composition-Proof.json",
+      "sha256": "2ce1394dc571fdbac3dc925e8bebf88fa0f9ee34f531799616450001c04f7cdf"
+    },
+    {
+      "bytes": 2018,
+      "path": "../paired-cambial-branch-emergence-v1/Ginkgo-V24-Progressive-Branch-Emergence-Readable-Source-Closure.json",
+      "sha256": "32e8c84d07b02d3022129bdf89d09eeec5ac261b995784f25703f8ac01b82924"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.tagged-annual-leaf-v411-v24-integrated-mother-donor-clearance-source-draft-readable-closure",
+  "scope": "Actual exact V24 branch source target ID extraction independently matched previous source domain proof (1320 ids), V411 corrected source poses all804 exact. New full donor source audit applies actual rederived V24 modified coordinates both in broad source face sweep selection and evaluated local crown triangle geometry, avoiding assuming old raw branch geometry remains. Heavy scan pending safe gap; native/optical acceptance separate."
+}

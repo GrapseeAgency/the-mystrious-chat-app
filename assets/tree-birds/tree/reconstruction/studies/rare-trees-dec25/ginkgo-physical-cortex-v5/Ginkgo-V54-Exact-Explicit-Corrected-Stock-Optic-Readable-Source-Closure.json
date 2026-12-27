@@ -1,0 +1,23 @@
+{
+  "actual_corrected_full_stock_required": true,
+  "actual_original_stock_preflight_hold_preserved": true,
+  "files": [
+    {
+      "bytes": 2293,
+      "path": "Ginkgo-V54-Actual-Native-Integrated-Cortex-Soil-Author-And-Optic-Source-Readable-Closure.json",
+      "sha256": "b6d82bbefb3c8063f2e705367ba9bcbd8387cfe109c1737fb598b41bdc132418"
+    },
+    {
+      "bytes": 881,
+      "path": "Ginkgo-V54-Actual-Stock-Preflight-Author-Pin-Hold-Receipt.json",
+      "sha256": "3b28fd103096329f5070d1630f3d2523bedaeb4e50b6589f2cdf6728a73efad4"
+    },
+    {
+      "bytes": 11141,
+      "path": "guard_ginkgo_v54_integrated_cortex_soil_same_rays_exact_clean_stage_explicit_stock_v2.py",
+      "sha256": "1a74823bce4fccf4d6144f42f625c6cc0f4203e0fe7e2732e7f240cabcc18135"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v54-exact-explicit-corrected-stock-optical-source-readable-closure",
+  "scope": "Native V54 actual author and prior preflight hold, distinct exact corrected stock-path optic guard with unchanged original camera/rays/resource floors. Corrected independently full stock and optic still must pass before acceptance."
+}

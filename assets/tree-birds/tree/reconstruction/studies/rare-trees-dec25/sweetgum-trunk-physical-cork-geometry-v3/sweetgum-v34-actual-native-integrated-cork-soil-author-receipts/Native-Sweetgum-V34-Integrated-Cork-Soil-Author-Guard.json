@@ -1,0 +1,27 @@
+{
+  "actual_parent_full_stock_sha256": "9a09577aa9a2b0675df6bc145d876b8bea2a7d3be80a995440aa53df08323231",
+  "actual_repaired_parent_sha256": "fa0a51c4111bed96ff4a51e4f46054cae2a513bbb813e9f906ac31dda45f3218",
+  "candidate_author_sha256": "3cf4821195ea5df35bb2795924bc2adebeecac2ea69f3e007ad3d2b95ba5a512",
+  "candidate_bytes": 48888039,
+  "candidate_sha256": "44cf603f242ba7646a1ee57d22f5af104ad9f99e5d83da70223d523155bc79f5",
+  "effective_guard": {
+    "address_space_bytes": 5368709120,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "author",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 80000000,
+    "socket_eperm_proofs": 3
+  },
+  "result": "success",
+  "sampled_peak_rss_kib": 633804,
+  "schema": "anuxeve.sweetgum.v34-integrated-cork-soil-native-bounded-author-guard",
+  "scope": "Actual native physical cortex author only, not independent stock or optics.",
+  "source_author_sha256": "8b365b2524f41bdc5ac44f0f153c0699f4cf7de2c72e5327ae8a5a6b228b44f6",
+  "source_plan_sha256": "6cfd7af4fedc6b394274c0ab4af1760eafdc6822fc2d1e2724e4e92b2dc8131e",
+  "source_strict_proof_sha256": "5111182702a8a66687a4ab3a29e323b42d990c52af8e5e0660a306530d4c794d",
+  "wall_s": 59.105
+}

@@ -1,0 +1,208 @@
+{
+  "actual_author_sha256": "416e760fffed46b6ffe117d6a6b6a7da356c8767f0ce2feb0e86f3fd2240090a",
+  "actual_integrated_physical_soil_proof_sha256": "9fc9afe1f70bedee22107669f461c8725013116f2a5e7865f0e7416f9098e02d",
+  "actual_integrated_soil_keys_sha256s": [
+    "ddc2577ebe7c3ff406889d0e301d721ef643300ce25969a8a6968ac5766b2ce6",
+    "ddc2577ebe7c3ff406889d0e301d721ef643300ce25969a8a6968ac5766b2ce6",
+    "ddc2577ebe7c3ff406889d0e301d721ef643300ce25969a8a6968ac5766b2ce6",
+    "ddc2577ebe7c3ff406889d0e301d721ef643300ce25969a8a6968ac5766b2ce6",
+    "ddc2577ebe7c3ff406889d0e301d721ef643300ce25969a8a6968ac5766b2ce6",
+    "ddc2577ebe7c3ff406889d0e301d721ef643300ce25969a8a6968ac5766b2ce6",
+    "ddc2577ebe7c3ff406889d0e301d721ef643300ce25969a8a6968ac5766b2ce6",
+    "c5b1b736b69368ddfa251dee49d5f6eedd5ca89d90d716f567b510544ecb37b9",
+    "962a0986f1aa00900f9016adea64b75206b3c807b919710270655c5e34cd19de",
+    "c99cc9daa823632da5145f9a84ee2ba9479a0e24a207b2a80b92de2bd6a07365",
+    "9fefed8ec6d3b5cc5d7d8f8f94b4576c0623858ddce80870079cc2091413c9f5",
+    "f4fed5aedd84dfe960fb689b52dad1c7832f856830b5c31d0d36c0e8a4d6e72c",
+    "42dac180fa6523917a9ecc650c94ef8d721d802895226ab9658e7ede85b8ffd8",
+    "48c74d129143708cf5a83d7d4f381fd1f91bab24193706ca95d48d59eae3b8ba",
+    "e91751cb6d8c65e05583c54f01ceb1ded2bfc01ca5908aefc035549357457edc",
+    "d2efdba65e912ac6689e3d0a9f8efd026163d714f4bb6fcc6e6759097d73f3be",
+    "b9cb47bbaba4375762ce581361f59d952dcc0b47abf19fc516b3a007d514b054",
+    "00c4b574159aceaea41b0fbb5eb8c2d6d78059d125105a8e75173c0c51fcb452",
+    "855c88d05da52cb6d9adfdd3cc644fba00d3e9d3e3f506dc6dd2ea443974736f",
+    "f225a3dfbe6080e7239ebd413f725b777c3ccd917e1632c5aa8f31105f9c4a8b"
+  ],
+  "actual_integrated_soil_native_frames": [
+    {
+      "actual_soil_age_sha256": "e94c06232766d85a2bb8eb4ba161ba138502396639fdfd31392c4ad30064133e",
+      "actual_soil_geometry_sha256": "ddc2577ebe7c3ff406889d0e301d721ef643300ce25969a8a6968ac5766b2ce6",
+      "actual_source_max_error_m": 0.0,
+      "frame": 1
+    },
+    {
+      "actual_soil_age_sha256": "2969d26fd53cb7f2c7bd5e339dca99c77e662277ba7cf7158aae633ef340d14c",
+      "actual_soil_geometry_sha256": "ddc2577ebe7c3ff406889d0e301d721ef643300ce25969a8a6968ac5766b2ce6",
+      "actual_source_max_error_m": 2.384185791015625e-07,
+      "frame": 82
+    },
+    {
+      "actual_soil_age_sha256": "e27a634ddc3c1f93063e5433f8bcf649ac03b136c8740e2a0c8b43ca0fc746f2",
+      "actual_soil_geometry_sha256": "b8719f71d193d3eed58c9d0684ae99dd44c608957ecb993247b5a9a2b0dee2d4",
+      "actual_source_max_error_m": 4.656612873077393e-10,
+      "frame": 506
+    },
+    {
+      "actual_soil_age_sha256": "e27a634ddc3c1f93063e5433f8bcf649ac03b136c8740e2a0c8b43ca0fc746f2",
+      "actual_soil_geometry_sha256": "b8719f71d193d3eed58c9d0684ae99dd44c608957ecb993247b5a9a2b0dee2d4",
+      "actual_source_max_error_m": 4.656612873077393e-10,
+      "frame": 615
+    }
+  ],
+  "actual_master_sha256": "04a970e9310d01d05100185a8b1340af1761edaeb5670d326ef5bfa66856a417",
+  "actual_native_cortex_chart_fields": {
+    "cambial_bark_axis_flow": "62dc1cb9a16a6cbc5fc51d1ce66b41be76a5191bdba821119b5c4f540299b7c2",
+    "cambial_bark_birth_age": "9e85ef7870286e57fc2491a243bc366d34f5edb28bc66bd7b40597b206b50cd8",
+    "living_bark_axial_metres": "770e3299b101a561e22645e15f61d4cc0f879eea338f8e42e690ff1c4d952284",
+    "living_bark_radial_metres": "76a49b1c7489b5c049e1f8e46ffbc8bd62474e30b67ece83e48fa4704684730e"
+  },
+  "actual_native_cortex_faces": 4880,
+  "actual_native_cortex_shape_keys": [
+    {
+      "age": 0.0,
+      "native_physical_plate_position_sha256": "afbbb304ef728e8fb585d78f62c0c7963835a9a3ae0546c3424dd75ada0c7d43",
+      "source_host_sha256": "2535be22733447f2186bff6bb5003c0d5493d8f61c0d5bd5d2d18aec304181dd"
+    },
+    {
+      "age": 0.038,
+      "native_physical_plate_position_sha256": "e11f38c57e892f00ceb08575915014c6acaf5e7742558cdd76efa52a47509671",
+      "source_host_sha256": "cd4de405cd0319ece2e7951ebd9bec1277d8f0ac5012ae8995cab4249c91a420"
+    },
+    {
+      "age": 0.083,
+      "native_physical_plate_position_sha256": "524277f4c9781a6325c0d8791632017a92e519b4999e1ca6ebc325b5e931ecaa",
+      "source_host_sha256": "221597f4d28d2600c48b80c701178218c7c622b35e2f69b95c1d1d7e86b848fb"
+    },
+    {
+      "age": 0.13,
+      "native_physical_plate_position_sha256": "bf609a09c10e98eedf64f88ec2861cedb163968a6e56b8ed377a4403d58a6f20",
+      "source_host_sha256": "9f1411f22490dc97fc86705ff3f2e945a92d805e86363f02499fab92688d86d8"
+    },
+    {
+      "age": 0.18,
+      "native_physical_plate_position_sha256": "e015ad50641d689513761508f2cf7c18e1a66fefe1b1731d1b194a9075ef3963",
+      "source_host_sha256": "85459a85dfa722df90169a65c7cdd37ebd1ba2c3b6040f84a781d171495d4895"
+    },
+    {
+      "age": 0.236,
+      "native_physical_plate_position_sha256": "170b3525f16086f79020943d8978d1c897cd48e1c61434def818504e836d512a",
+      "source_host_sha256": "ca95214f20b732562b17aea6f9aa8ee429417eb3d9c434d6b164b102e09bef18"
+    },
+    {
+      "age": 0.29,
+      "native_physical_plate_position_sha256": "8987236f414f6110ead709dcfc6266e056ae23eecbe529bf8bbed718cf4f0c24",
+      "source_host_sha256": "16ef2ef7ae2bafe733f1b4b4f77287f050815a2ec400dbe793d42b3aa4f64645"
+    },
+    {
+      "age": 0.345,
+      "native_physical_plate_position_sha256": "a2b196e68eb1da4276fc56d083bf34d82c1a745393043816b6408f4fb5633230",
+      "source_host_sha256": "f56f39f77ba3b4ab3932e5f8ab339da1ae63d4a52aa95a450a9163920959bb2d"
+    },
+    {
+      "age": 0.404,
+      "native_physical_plate_position_sha256": "c4c2704537ab9b4351c2916ddb8de15d5928261216ae8dee83a3beaacb0f6302",
+      "source_host_sha256": "dcfdeaa8bba688b954ae364b7c159ab21bc3b7a16ec118f8ce3cff03f1d5da4a"
+    },
+    {
+      "age": 0.46,
+      "native_physical_plate_position_sha256": "656f7c0912640f3a0192cf6176ae5414303b249e51fe631999551fb5b59220a5",
+      "source_host_sha256": "3c3cd66ecbfc063002f3cb6c4d5cd982b4bbca3f9310558871449bc65e4ee3ca"
+    },
+    {
+      "age": 0.516,
+      "native_physical_plate_position_sha256": "d0e777e694c650289b41d275fc86329c5a4fcf0636621640039d41b65f63bae8",
+      "source_host_sha256": "0b5aa1d730fd70803acf05c0692138c20e240f4e871e124a69758ebe77e4cd7a"
+    },
+    {
+      "age": 0.576,
+      "native_physical_plate_position_sha256": "77b098ae3e2f599a77e70236e4ee59d63eec0edb1f60118fdcecf3c8f3985411",
+      "source_host_sha256": "8c03a50cf36b667f66e8c6406a638cf09c10f2d4b47f5437f055d0f9e485adb2"
+    },
+    {
+      "age": 0.635,
+      "native_physical_plate_position_sha256": "a74db46fc8bf2dd9c8be888d59c5e157521f035d134a472dbbae9c7434d88a52",
+      "source_host_sha256": "76ce1321261c9377683087a75aeb31bb655eef56b0fb34ac180759154f1f190a"
+    },
+    {
+      "age": 0.691,
+      "native_physical_plate_position_sha256": "8e8c4bb9cc5a4bc30248ac7997153a2804085a6aafe79ae0a31734f282b3b7bd",
+      "source_host_sha256": "8cf9f1faa0bcf8856fdce25f53d9104f99f83e105802132f28312c55995ba4e7"
+    },
+    {
+      "age": 0.748,
+      "native_physical_plate_position_sha256": "f5d922fe7f8dda4e2afbd6992e0a6e7ef2fcd3c7f9551f8f118396a7483adcfc",
+      "source_host_sha256": "92e2e790a72d2874ab97221019ad0403a20e56a92471c6ff6bc03a8bd86c7dd9"
+    },
+    {
+      "age": 0.807,
+      "native_physical_plate_position_sha256": "e091c51fe6a1f22620ba14e9ab4684072278c11ba4580dd1899a4f0539eccfaa",
+      "source_host_sha256": "54d84855f3076cc343648f5a29d9b99a3baf8f544a6cff7d23dfcfcca32b7a39"
+    },
+    {
+      "age": 0.86,
+      "native_physical_plate_position_sha256": "8b8e64427e1b4c4e4b529bed4282e43fe74eb28aaf22e05ab5ebe1cd62f715f3",
+      "source_host_sha256": "136635bdb15f0eedbd7ed63e79956455cca38040a0347c09d8136658809c4e66"
+    },
+    {
+      "age": 0.906,
+      "native_physical_plate_position_sha256": "0539dea9afc5e83d7d69f546fe2ce99bb812d8d3e2bf9f8752987cc65ae0ca7f",
+      "source_host_sha256": "1171cbb75deda0735fd666334b3a7588b43161ace24b2cba4ad90e177d7fb692"
+    },
+    {
+      "age": 0.955,
+      "native_physical_plate_position_sha256": "b097b3ebcbbc5d4a5f3fbbd9c72e1a103fc4cdae25457f25eff8f03e2e543171",
+      "source_host_sha256": "e522cdf2954e3c82c3beeb96597bb3ddea6dcf750324bc5db5813c3622b6a246"
+    },
+    {
+      "age": 1.0,
+      "native_physical_plate_position_sha256": "1f5fab0a1c1a7ff3cf7d35dfeac6341bea7037f4050163b197e058540144a503",
+      "source_host_sha256": "98762faaf2e34a0563380c7c0255930e2a35679f2c89d23aba1c7a4e8e47d585"
+    }
+  ],
+  "actual_native_cortex_verts": 5124,
+  "actual_native_evaluated_frames": [
+    {
+      "actual_evaluated_cortex_positions_sha256": "afdfaf0ed263f31880c4c0ba972cb0bea8255bd193609fe8e9a518f2caebfb38",
+      "actual_native_visible_broad_triangle_pairs": 0,
+      "actual_scene_age": 0.0,
+      "actual_source_mother_geometry_sha256": "52dde8c36df879b242efa85c2567b2e71dea243b2100090f5ba448a2072cfc96",
+      "frame": 1,
+      "strict_actual_native_plate_pair_crossing_count": 0,
+      "strict_plate_vs_actual_native_wood_crossing_count": 0
+    },
+    {
+      "actual_evaluated_cortex_positions_sha256": "aa8fd7d8b3c265e61a09065b7f1289104e00e030d24b921240b9620d8e6b429a",
+      "actual_native_visible_broad_triangle_pairs": 0,
+      "actual_scene_age": 0.22100000083446503,
+      "actual_source_mother_geometry_sha256": "6bc7e3631683d441e3082fb7c4655455bbc099b080fef6100812802fa7dabe35",
+      "frame": 82,
+      "strict_actual_native_plate_pair_crossing_count": 0,
+      "strict_plate_vs_actual_native_wood_crossing_count": 0
+    },
+    {
+      "actual_evaluated_cortex_positions_sha256": "3f9401966d6929f793bfb1552d8d704db638d9c5248a973daa598c00d5c1a6f6",
+      "actual_native_visible_broad_triangle_pairs": 72920,
+      "actual_scene_age": 1.0,
+      "actual_source_mother_geometry_sha256": "86a91b6755e624a2650ccbf0d2692101d8c52568979ba37559ed9da7f2813c4a",
+      "frame": 506,
+      "strict_actual_native_plate_pair_crossing_count": 0,
+      "strict_plate_vs_actual_native_wood_crossing_count": 0
+    },
+    {
+      "actual_evaluated_cortex_positions_sha256": "3b42dee92cf134e7fa3189754afa41206f6fd13325d15d42299240b4e52c5616",
+      "actual_native_visible_broad_triangle_pairs": 72901,
+      "actual_scene_age": 1.0,
+      "actual_source_mother_geometry_sha256": "1dfef24d3aa1112bab93ca92d559d5d891f14714b13575d311183d89f570a221",
+      "frame": 615,
+      "strict_actual_native_plate_pair_crossing_count": 0,
+      "strict_plate_vs_actual_native_wood_crossing_count": 0
+    }
+  ],
+  "actual_original_mother_bark_age_and_geometry_retained": true,
+  "actual_original_native_soil_retained": true,
+  "actual_parent_v46_master_sha256": "c5210795f11ca216344755d96bfd94eae059799272d0363eaf3448f27d0c935c",
+  "actual_parent_v46_stock_sha256": "5c5c524f4242a3d6a2dd2c69b17d557f3a8ee4b04edd6dc0399660862fbc0b67",
+  "schema": "anuxeve.ginkgo.v54.integrated-cortex-soil-independent-full-native-stock",
+  "scope": "Independent actual physical source/cortex age and native evaluated triangle crossing stock at f506/615; optical acceptance distinct.",
+  "source_unchanged": true
+}

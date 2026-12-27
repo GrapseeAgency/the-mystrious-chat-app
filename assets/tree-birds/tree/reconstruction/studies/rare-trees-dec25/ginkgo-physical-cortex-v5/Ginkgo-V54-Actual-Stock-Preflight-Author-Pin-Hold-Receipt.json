@@ -1,0 +1,10 @@
+{
+  "actual_author_sha256_from_file": "416e760fffed46b6ffe117d6a6b6a7da356c8767f0ce2feb0e86f3fd2240090a",
+  "actual_author_sha256_from_native_author_guard": "416e760fffed46b6ffe117d6a6b6a7da356c8767f0ce2feb0e86f3fd2240090a",
+  "actual_native_launched": false,
+  "actual_original_stock_output_empty": true,
+  "actual_original_stock_state_empty": true,
+  "actual_parent_reported_hold": "Supplied author digest typo; preflight exact immutable source pin rejected. Actual native author file remained intact and guard records same digest.",
+  "schema": "anuxeve.ginkgo.v54-stock-preflight-exact-author-pin-hold-receipt",
+  "scope": "Observed original untouched empty stock/output after exact preflight pin hold; separate corrected pinned-v2 native stock run required. No retry/overwrite of held dirs. New optic gate accepts only distinct explicit successful full native stock paths."
+}

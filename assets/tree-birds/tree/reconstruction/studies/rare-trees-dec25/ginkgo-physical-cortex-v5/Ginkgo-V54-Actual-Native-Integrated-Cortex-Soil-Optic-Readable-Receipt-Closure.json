@@ -1,0 +1,38 @@
+{
+  "actual_native_full_stock_pass": true,
+  "actual_native_master_sha256": "04a970e9310d01d05100185a8b1340af1761edaeb5670d326ef5bfa66856a417",
+  "actual_native_optic_bytes": 90445,
+  "actual_native_optic_guard_sha256": "36bc7dfac40eb225bb02cc8fa67d307de04df27781091c136b38188ec1fa52ec",
+  "actual_native_optic_pass": true,
+  "actual_native_optic_sha256": "debb68741f275ec1d67fa32f887b3ddf4175b86db3f7d11c6817fbf2f8a1a85f",
+  "actual_visual_accepted": false,
+  "actual_visual_review": "Viewed exact final same-ray f506. Softer physical cortex and reduced stripe contrast, but still grey muddy rubber/plastic with sparse blurred wrinkles; isolated embossed root blob. Oversized broad front root fingers converge to sharp pointed fins against visually flat sparse green earth despite actual fine soil banks. Real V47 root recession and real connected variable longitudinal bark ridge geometry spanning multiple source trunk quads (V57 draft) now warranted. Not photorealistic.",
+  "files": [
+    {
+      "bytes": 2285,
+      "path": "Ginkgo-V54-Actual-Native-Integrated-Cortex-Soil-Full-Stock-Readable-Receipt-Closure.json",
+      "sha256": "aa24e2dd41557fe433fa3404b0b5c2d0e26ba5d740d1f953d63a167c99de8513"
+    },
+    {
+      "bytes": 8560,
+      "path": "ginkgo-v54-actual-native-integrated-cortex-soil-optic-receipts/Native-V54-Integrated-Cortex-Soil-Optic-Guard-Receipt.json",
+      "sha256": "36bc7dfac40eb225bb02cc8fa67d307de04df27781091c136b38188ec1fa52ec"
+    },
+    {
+      "bytes": 7846,
+      "path": "ginkgo-v54-actual-native-integrated-cortex-soil-optic-receipts/Native-Optic-Witness.json",
+      "sha256": "edfbf794939592ae223c16fb8af46370b067f741f892018b73f89ed2d066ca91"
+    },
+    {
+      "bytes": 966,
+      "path": "../ginkgo-visible-root-taper-v4/Ginkgo-V47-Actual-Recessed-Root-Chart-Readable-Source-Closure.json",
+      "sha256": "43910f1228110f99d91449a285623a9236f94f8d4a9a7684cc8d7d9338c0b222"
+    },
+    {
+      "bytes": 9984,
+      "path": "ginkgo_v57_connected_longitudinal_physical_cortex_ribbons_source.py",
+      "sha256": "9453da2fd356ccc4c5a2e5832f6478e09876590c8e1822f95a65af1b988499b1"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v54-actual-native-integrated-cortex-soil-optic-readable-receipt-closure"
+}

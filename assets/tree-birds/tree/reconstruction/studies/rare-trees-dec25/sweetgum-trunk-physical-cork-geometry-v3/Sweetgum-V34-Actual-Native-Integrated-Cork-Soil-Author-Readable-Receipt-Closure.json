@@ -1,0 +1,33 @@
+{
+  "actual_author_guard_sha256": "bc1798cfc582f91507b1fb57a233ffe448c8f98b664d76f0074c25cd277f8de0",
+  "actual_author_receipt_sha256": "3cf4821195ea5df35bb2795924bc2adebeecac2ea69f3e007ad3d2b95ba5a512",
+  "actual_native_author_pass": true,
+  "actual_native_independent_full_stock_pass": false,
+  "actual_native_master_bytes": 48888039,
+  "actual_native_master_sha256": "44cf603f242ba7646a1ee57d22f5af104ad9f99e5d83da70223d523155bc79f5",
+  "actual_optical_acceptance": false,
+  "files": [
+    {
+      "bytes": 1479,
+      "path": "Sweetgum-V34-Integrated-Cork-Soil-Native-Source-Closure.json",
+      "sha256": "61eab0a424df8dbfe732d1d2c4614044866e9090c0cc2cec6a18860bd407e8d5"
+    },
+    {
+      "bytes": 1321,
+      "path": "Sweetgum-V34-Integrated-Physical-Cork-Soil-Same-Ray-Optic-Readable-Source-Closure.json",
+      "sha256": "29c01767da0095b1576fb466ac47fc24163494abad024f707c9d205db565d8c5"
+    },
+    {
+      "bytes": 10321,
+      "path": "sweetgum-v34-actual-native-integrated-cork-soil-author-receipts/American-Sweetgum-V34-Integrated-Cork-Soil.author.json",
+      "sha256": "3cf4821195ea5df35bb2795924bc2adebeecac2ea69f3e007ad3d2b95ba5a512"
+    },
+    {
+      "bytes": 1224,
+      "path": "sweetgum-v34-actual-native-integrated-cork-soil-author-receipts/Native-Sweetgum-V34-Integrated-Cork-Soil-Author-Guard.json",
+      "sha256": "bc1798cfc582f91507b1fb57a233ffe448c8f98b664d76f0074c25cd277f8de0"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.v34-actual-native-integrated-physical-cork-soil-author-readable-receipt-closure",
+  "scope": "Actual bounded V34 author with 214 physical clipped cork plate geometries, real angular V31 bark atlas under restrained residual material and fine true root-contact soil; prior exact V22 rejected visuals and source retained through closures. Independent full stock and same-original-ray optical art still mandatory. Native .blend not an ordinary source file."
+}

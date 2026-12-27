@@ -1,0 +1,55 @@
+{
+  "files": [
+    {
+      "bytes": 8779,
+      "path": "eucalyptus-github-reconstruction-r1/verify_euc_v611_static_lineage_and_material_domains.py",
+      "sha256": "189f7aac1dbb343b896490646773dfcf45ff99f8163696bc44dc8c3f4b3c19ef"
+    },
+    {
+      "bytes": 8517,
+      "path": "eucalyptus-github-reconstruction-r1/verify_native_v611_actual_host_bound_cortex_cached.py",
+      "sha256": "587f4ce1efbdfdd080fcf77831c431f267eb34024c13abed0fbf9ba58f03abe9"
+    },
+    {
+      "bytes": 5495,
+      "path": "eucalyptus-github-reconstruction-r1/verify_euc_v611_independent_static_scopes.py",
+      "sha256": "ad457ba1fe65b7d80436cb7905630c9969cf7b94018d295b3561479b703ac986"
+    },
+    {
+      "bytes": 4036,
+      "path": "eucalyptus-github-reconstruction-r1/v61-physical-raised-cortex-metric-source-native-checkpoint-manifest.json",
+      "sha256": "4cb067a1f56d769a28fdbbc4ff9136dea13a354c47ec88ba8165710229b63ebe"
+    },
+    {
+      "bytes": 9091,
+      "path": "fresh-replay-native-root-lane-v1/run_euc_v611_independent_static_domain_guarded.sh",
+      "sha256": "982aed7db00f2aaa032addfbc300b895aee086155f923e12c44a98d0620d4ec9"
+    },
+    {
+      "bytes": 4071,
+      "path": "fresh-replay-native-root-lane-v1/compose_euc_v611_static_domains.py",
+      "sha256": "d60b70affdc76b1fe64535d0c60aef16471121714643ad263d3a716ff02408b0"
+    },
+    {
+      "bytes": 2768,
+      "path": "fresh-replay-native-root-lane-v1/run_euc_v611_composed_actual_scout_guarded.sh",
+      "sha256": "347f0a78144d7233cc4e1e180ec439b4457e38d0446c66c7c1e8560a689ecb88"
+    },
+    {
+      "bytes": 48545,
+      "path": "fresh-replay-native-root-lane-v1/eucalyptus-v61-actual-native-author-readback.json",
+      "sha256": "52dc7685c576be77bfac6f6cf3afe07b651710e0da7134a1e0fea3fdd03c57d2"
+    },
+    {
+      "bytes": 43754,
+      "path": "fresh-replay-native-root-lane-v1/eucalyptus-v61-timedout-static-late-stock-UNACCEPTED.json",
+      "sha256": "8b7a90d5cfec9d28ee833784294903dc740c629f1840c9da97ebeacef68b247e"
+    },
+    {
+      "bytes": 692,
+      "path": "fresh-replay-native-root-lane-v1/eucalyptus-v61-timedout-static-late-artifact-readback.json",
+      "sha256": "625705f345fd539b23aeb4d784571f3eb623825429d3dd8c9174969c6b0c463f"
+    }
+  ],
+  "scope": "Distinct independently meaningful V611 read-only source lineage, actual physical new shell, and actual material-clock domains; pending actual independent results and composition. Original timed-out static late artifact held explicitly; no cap change, no native retry."
+}
