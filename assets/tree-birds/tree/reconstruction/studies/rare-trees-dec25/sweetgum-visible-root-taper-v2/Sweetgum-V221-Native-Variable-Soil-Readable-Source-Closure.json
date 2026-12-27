@@ -1,0 +1,41 @@
+{
+  "files": [
+    {
+      "bytes": 313281,
+      "path": "sweetgum-visible-root-taper-v2/Sweetgum-V221-Rounded-Root-Variable-Contact-Soil-Source-Proof.json",
+      "sha256": "034461b88c9283d28b9b46c02130cf58adc8631a97d876ca7025e6cecb7fd4ee"
+    },
+    {
+      "bytes": 5624,
+      "path": "sweetgum-visible-root-taper-v2/sweetgum_v221_rounded_root_variable_contact_soil_source.py",
+      "sha256": "152cdb61b30aec1af7a9860e00d9cf82ce86fe1918f743a087eee1f96306aa87"
+    },
+    {
+      "bytes": 7703,
+      "path": "sweetgum-visible-root-taper-v2/apply_sweetgum_v221_rounded_root_variable_soil_native.py",
+      "sha256": "8e210b92e72650f7be2f44f290f142f76a8247699361b5e148102da6695d9905"
+    },
+    {
+      "bytes": 6876,
+      "path": "sweetgum-visible-root-taper-v2/stock_sweetgum_v221_rounded_root_variable_soil.py",
+      "sha256": "7c43fb8c1b5a88e6c24c97019d86ff07c6a793de46cdb40a8e7f48d202204749"
+    },
+    {
+      "bytes": 11849,
+      "path": "sweetgum-visible-root-taper-v2/guard_sweetgum_v221_rounded_root_variable_soil_author_stock.py",
+      "sha256": "1a2041334f95c701bb08a3cf8b1b1a82954ff682bcdaaccf320563ef831f13b0"
+    },
+    {
+      "bytes": 2927,
+      "path": "sweetgum-visible-root-taper-v2/Sweetgum-V22-Rounded-Root-Physical-Source-Closure.json",
+      "sha256": "6f3ef2c225e29f800b284583affc17b73327864659743a4b4387cd418608ff3e"
+    },
+    {
+      "bytes": 6686,
+      "path": "ginkgo-visible-root-taper-v4/ginkgo_v451_physical_root_soil_microterrain_source.py",
+      "sha256": "8ac60edeb587c0ee05bbd395386483f8f6a3c48ca83d31ebaa3782375075a57b"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.v221-native-variable-soil-readable-source-closure",
+  "scope": "True age-varying physical soil root bank source and native author/full stock guard after actual V22 candidate full stock. No native run. Same original soil material ID retained; new actual evaluated age and physical grade keys. Paths relative project root."
+}

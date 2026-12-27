@@ -1,0 +1,19 @@
+{
+  "scope": "Actual V5 connected Silk basal crown distal soil burial and five retained old low branch cap seats every source halfdate1\u2013840, both triangle fans+three rays. Other wood/full transition self/native optic separate.",
+  "actual_age_source_sha256": "d35ffec0f47c0c803891813e83abcd9fbd14dbdc898f2f4976471bfc55edb79a",
+  "actual_halfdate_count": 1679,
+  "actual_all_full_halfdate_distal_and_low_branch_seats_pass": true,
+  "actual_min_distal_soil_burial_m": 0.0025371788069605827,
+  "actual_cap_points": 91512,
+  "actual_source_receipts": {
+    "actual-silk-integrated-root-crown-all-halfdate-seating-v1/0-199.json": "06ee0764c2e7cedc3addc55a9c343bd26ce63e9b1a632fdf2edf64f416cfa568",
+    "actual-silk-integrated-root-crown-all-halfdate-seating-v1/200-399.json": "7e96b53e6f7452203c5125e225c0ba38403298b83e74f71649c2c88c3dcba051",
+    "actual-silk-integrated-root-crown-all-halfdate-seating-v1/400-599.json": "5370a5228d70d71e2f1cb7cf0467b3840e15db0e38c7efd859b1024329c5b6f6",
+    "actual-silk-integrated-root-crown-all-halfdate-seating-v1/600-799.json": "d4038b113bc5bb9e9c4e27edb87e259add2f357a21c396d0fa3aa47b843275c8",
+    "actual-silk-integrated-root-crown-all-halfdate-seating-v1/800-999.json": "9596e0a4233264b2d6c3246ac7da5ae81180dba04d753c95c7b640080dbf5818",
+    "actual-silk-integrated-root-crown-all-halfdate-seating-v1/1000-1199.json": "972f060213e40971cd8854b84845ffbef8b116ca56cc678f33680337184bfaf2",
+    "actual-silk-integrated-root-crown-all-halfdate-seating-v1/1200-1399.json": "4602819de40df63c107ef345f1eec9eb1b2fd3fbc723f0cbb9782d8705201ba1",
+    "actual-silk-integrated-root-crown-all-halfdate-seating-v1/1400-1599.json": "584b60842fd333272b83a700a8eb4e23cb1b9484cbbf063293381eec2c082daa",
+    "actual-silk-integrated-root-crown-all-halfdate-seating-v1/1600-1678.json": "a63eaab945b39f293425940a473a416afcb45f2e2b50b10c21a4a41b148b9254"
+  }
+}

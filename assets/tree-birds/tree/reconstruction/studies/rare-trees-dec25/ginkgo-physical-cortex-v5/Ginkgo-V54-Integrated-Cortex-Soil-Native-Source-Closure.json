@@ -1,0 +1,26 @@
+{
+  "files": [
+    {
+      "bytes": 2017,
+      "path": "Ginkgo-V532-V461-Native-Candidate-Readable-Source-Closure.json",
+      "sha256": "9184960be40a63a9bec8a3197122c85114f3a7f8cd052e127999d01f442ca756"
+    },
+    {
+      "bytes": 13736,
+      "path": "apply_ginkgo_v54_integrated_cortex_soil_native.py",
+      "sha256": "6bb0b113d97979d07c23182ce3380a2d49da2d08b8ae3a699013e63a38deac8b"
+    },
+    {
+      "bytes": 13727,
+      "path": "stock_ginkgo_v54_integrated_cortex_soil.py",
+      "sha256": "1d6c6857996155879919162f09f09764779b58be76461f9ffecee17373bc4647"
+    },
+    {
+      "bytes": 12298,
+      "path": "guard_ginkgo_v54_integrated_cortex_soil_author_stock.py",
+      "sha256": "4a00c9c5e83e631805b911f9efcf4ef6f68e7e45d4ed722a6ed071de325f5c9d"
+    }
+  ],
+  "schema": "anuxeve.physical-cortex-soil-integrated-native-source-closure",
+  "scope": "One bounded new integrated physical cortex and irregular age-specific soil contact candidate from actual full-stocked rounded-root parent. Independent stock verifies both original source geometry/material age, new physical bark strict visible native intersections and actual source soil shapes/age. Native candidate not launched; final art review separate. Paths relative this directory."
+}

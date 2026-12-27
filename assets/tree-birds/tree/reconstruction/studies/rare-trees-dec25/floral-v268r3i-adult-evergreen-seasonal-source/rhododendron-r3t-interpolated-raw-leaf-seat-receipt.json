@@ -1,0 +1,24 @@
+{
+  "exact_candidate_actual_raw_triangle_rays": 8216,
+  "raw_triangle_holds": [
+    {
+      "actual_signed_raw_face_depth_m": -0.00048265995065626354,
+      "frame": 221.0,
+      "new_lateral": true,
+      "site": 4666,
+      "triangulation": 1
+    }
+  ],
+  "scope": "Actual native linear source shape-key + owner track quarter/half/three-quarter interpolation during changed juvenile collar interval; both raw triangle diagonals. No native evaluation.",
+  "signed_depth_ranges_by_triangulation_m": [
+    [
+      -0.0003908244090672773,
+      0.0014249317985805352
+    ],
+    [
+      -0.00048265995065626354,
+      0.0014011455327746464
+    ]
+  ],
+  "species": "rhododendron-arboreum"
+}

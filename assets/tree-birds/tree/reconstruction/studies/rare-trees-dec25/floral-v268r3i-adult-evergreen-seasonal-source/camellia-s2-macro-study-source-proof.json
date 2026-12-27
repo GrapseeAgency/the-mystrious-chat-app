@@ -1,0 +1,29 @@
+{
+  "actual_closed_perules": 16,
+  "actual_source_axis_id": 23,
+  "actual_source_phase": 0.1048248629790064,
+  "actual_source_site_id": 12,
+  "actual_source_variant": 3,
+  "bud_faces": 2320,
+  "bud_vertices": 2330,
+  "engine_author_sha256": "f194ed00df6b4b9775b203e333f7f9992184f86433d3ceca2ef61e37a7757fd5",
+  "engine_organs_sha256": "b174994e61effbd3da134f8e31a319d1cdd6c00ce3b3bf294b14b0b64ab75986",
+  "exact_full_author_bud_euler": [
+    0.12240743633141736,
+    0.39541449400257517,
+    0.6586340388968064
+  ],
+  "exact_full_author_local_bud_xyz_m": [
+    0.002,
+    0,
+    0.11733873246455738
+  ],
+  "expected_native_scene_objects": 7,
+  "foliage_actual_blades": 10,
+  "foliage_faces": 9950,
+  "foliage_vertices": 10378,
+  "macro_author_sha256": "d626843aeec96dd467ca3c72ec9404d7be9073bf834b07c3822f4157422f1fb7",
+  "native_author_not_run": true,
+  "not_master_or_lifecycle": true,
+  "source_only": true
+}
