@@ -1,0 +1,183 @@
+{
+  "scope": "Actual independently editable root cortex/loam/ground ecology author success; no stock or optics yet",
+  "exact_files": [
+    {
+      "path": "actual-silk-root-cortex-ground-ecology-native-v1/actual-silk-root-cortex-ground-ecology-author-receipt.json",
+      "bytes": 2214119,
+      "sha256": "d8eca2ed02230a832f3ba6076c4ee2478a145d3fcb8726d6fba890927bee2f5e"
+    },
+    {
+      "path": "actual-silk-root-cortex-ground-ecology-native-v1/Persian-Silk-Root-Cortex-Ground-Ecology-v1.author.json",
+      "bytes": 3407520,
+      "sha256": "2a1cb22c79d85c9aac059918402dd422d61198c2a23c65fa55ab61591619604f"
+    },
+    {
+      "path": "actual-silk-root-cortex-ground-ecology-native-v1/Persian-Silk-Root-Cortex-Ground-Ecology-v1.blend",
+      "bytes": 46538248,
+      "sha256": "d7be6f81e62665dce840cf26c0e32fe4c167fba3d2a169ad8a9e837b076b81c4"
+    },
+    {
+      "path": "actual-silk-root-cortex-ground-ecology-native-v1-state/native.log",
+      "bytes": 351,
+      "sha256": "e0510eaa11cd120f43639ff40806c9ed74ec822edb08a571d591678244426c8c"
+    },
+    {
+      "path": "actual-silk-root-cortex-ground-ecology-native-v1-state/exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "ACTUAL-SILK-ECOLOGICAL-CORTEX-GROUND-FULL-SOURCE-NATIVE-PREP-COMPACT-v1.json",
+      "bytes": 5494,
+      "sha256": "9af63b7c2d249067a708d3027de13a61e4abca856729bd82fb05b0874fa77e42"
+    },
+    {
+      "path": "ACTUAL-SILK-INTEGRATED-CORTICAL-BARK-STOCK-NATIVE-COMPACT-v1.json",
+      "bytes": 1390,
+      "sha256": "106ca245422a2ba166571679ae88cba7dadaaef43365917bff7010d269422859"
+    }
+  ],
+  "actual_native_receipt_summary": {
+    "scope": "Actual native Silk physical-scale root cortex relief shader, organic loam active bed material copy, one actual new individual curved rooted blade mesh with original terrain pressure action exact duplicate handles and separately gradual blade growth. Original root/wood/organ actions/routes and old grass/soil source meshes untouched; no final art.",
+    "actual_ecological_source_sha256": "adc9be9918318f44d911e8f20126a023abcb7236667bd5808079b4b9cce86f79",
+    "actual_full_face_source_sha256": "b2d3f33de56dc22849fbecd814b984665e0d23ce91d2368112022ecfd847431c",
+    "actual_old_ground_source_sha256": "3dec1a25965445a7ed62f2def8a44ae1fe234d407c72488327d9f56e3b8873ef",
+    "actual_root_relief_node_graph_sha256": "11cdb9a5648cdf267331ad2b9a8105ed5778cb092ba242b3b0ff586121ff17ac",
+    "actual_soil_node_graph_sha256": "8e09a21f73bff792945980d38646a0ff2aba2b9cd238be440a4fba1e5833b14d",
+    "actual_new_grass_node_graph_sha256": "6729f3caf54e103d84f4293b11ccc94302c423335122ccbe08d3fcbb90f59970",
+    "actual_original_ground_pressure_curve_signature": {
+      "actual_co_sha256": "d2ec555a4a62c3ebb2dc359d71549bc2514a7cb715e446d8fe6456a9071f7e90",
+      "actual_handle_left_sha256": "8f8efff804179dbc2b5bff59dd240aa2fac759ebd6d8b50b76af6898217ec8eb",
+      "actual_handle_right_sha256": "a9b92bec4231d5a63f5a21e634ac523479780f9e8dfb15bc54168035aedd1aac",
+      "actual_interpolation": [
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER"
+      ],
+      "actual_handle_left_types": [
+        "AUTO_CLAMPED",
+        "AUTO_CLAMPED",
+        "AUTO_CLAMPED",
+        "AUTO_CLAMPED",
+        "AUTO_CLAMPED"
+      ],
+      "actual_handle_right_types": [
+        "AUTO_CLAMPED",
+        "AUTO_CLAMPED",
+        "AUTO_CLAMPED",
+        "AUTO_CLAMPED",
+        "AUTO_CLAMPED"
+      ],
+      "actual_extrapolation": "CONSTANT"
+    },
+    "actual_new_native_individual_blades": 1897,
+    "actual_new_native_grass_vertices": 34146,
+    "actual_new_native_grass_faces": 18970,
+    "actual_actual_source_pose_samples": [
+      {
+        "frame": 1.0,
+        "actual_original_soil_pressure_weight": 0.0,
+        "actual_new_independent_blade_growth_weight": 0.0,
+        "actual_native_new_grass_source_max_world_residual_m": 0.0
+      },
+      {
+        "frame": 43.5,
+        "actual_original_soil_pressure_weight": 0.014718977734446526,
+        "actual_new_independent_blade_growth_weight": 0.07943925261497498,
+        "actual_native_new_grass_source_max_world_residual_m": 5.961066662507619e-08
+      },
+      {
+        "frame": 108.0,
+        "actual_original_soil_pressure_weight": 0.08834148198366165,
+        "actual_new_independent_blade_growth_weight": 0.20000000298023224,
+        "actual_native_new_grass_source_max_world_residual_m": 5.963105298434357e-08
+      },
+      {
+        "frame": 220.5,
+        "actual_original_soil_pressure_weight": 0.33594560623168945,
+        "actual_new_independent_blade_growth_weight": 0.4874088168144226,
+        "actual_native_new_grass_source_max_world_residual_m": 5.979524786425827e-08
+      },
+      {
+        "frame": 245.0,
+        "actual_original_soil_pressure_weight": 0.406673789024353,
+        "actual_new_independent_blade_growth_weight": 0.550000011920929,
+        "actual_native_new_grass_source_max_world_residual_m": 5.992428953049966e-08
+      },
+      {
+        "frame": 338.0,
+        "actual_original_soil_pressure_weight": 0.725497305393219,
+        "actual_new_independent_blade_growth_weight": 0.7531553506851196,
+        "actual_native_new_grass_source_max_world_residual_m": 6.005254249430436e-08
+      },
+      {
+        "frame": 451.0,
+        "actual_original_soil_pressure_weight": 1.0,
+        "actual_new_independent_blade_growth_weight": 1.0,
+        "actual_native_new_grass_source_max_world_residual_m": 7.450580596923828e-09
+      },
+      {
+        "frame": 738.0,
+        "actual_original_soil_pressure_weight": 1.0,
+        "actual_new_independent_blade_growth_weight": 1.0,
+        "actual_native_new_grass_source_max_world_residual_m": 7.450580596923828e-09
+      },
+      {
+        "frame": 840.0,
+        "actual_original_soil_pressure_weight": 1.0,
+        "actual_new_independent_blade_growth_weight": 1.0,
+        "actual_native_new_grass_source_max_world_residual_m": 7.450580596923828e-09
+      }
+    ],
+    "actual_original_ground_meshes_preserved": [
+      {
+        "actor": "Continuous garden environment floor below local mineral soil",
+        "actual_old_mesh": "Extending background floor",
+        "actual_old_raw_mesh_sha256": "a96f1f6edbb77d7e7cdd5f521c034103a9852e0e265205fbb415eab234ab5514",
+        "actual_old_shape_key_count": 0,
+        "actual_old_material_slots": [
+          "Humic mottled earth"
+        ]
+      },
+      {
+        "actor": "Ground ledge with actual root contact",
+        "actual_old_mesh": "Gently uneven topsoil surface",
+        "actual_old_raw_mesh_sha256": "47a418d002557455052216302667ff3f1191ed4c762dba60850f5ff69946c95d",
+        "actual_old_shape_key_count": 0,
+        "actual_old_material_slots": [
+          "Humic mottled earth"
+        ]
+      },
+      {
+        "actor": "Native uneven grass and shallow pebbles",
+        "actual_old_mesh": "Small ground plants + mineral fragments",
+        "actual_old_raw_mesh_sha256": "47754678e47865df2e1f4e1630068dcb01a63b632009c628ae75b8cc46e73aca",
+        "actual_old_shape_key_count": 2,
+        "actual_old_material_slots": [
+          "Dry ground blades, low saturation",
+          "Quartz and weathered small pebbles"
+        ]
+      },
+      {
+        "actor": "Silk V3 \u2022 seamless planted bed",
+        "actual_old_mesh": "Silk V3 \u2022 continuous ground mesh",
+        "actual_old_raw_mesh_sha256": "4ff49f43424f395fadb17106f3936a550aaba219cd6acb8f110b66617adb41b7",
+        "actual_old_shape_key_count": 2,
+        "actual_old_material_slots": [
+          "Silk humic loam | irregular organic aggregate"
+        ]
+      }
+    ],
+    "actual_final_artistic_acceptance_held": true,
+    "actual_native_parent_sha256": "8dff294415f66d28da8814182471750a8523138b4b9969bd93d7742e3c2dc9bd",
+    "actual_native_prior_stock_sha256": "bff3393fbb7c18e6de86012797b75d68e9cefa789140f506641095d6ea755ba0",
+    "actual_saved_master_sha256": "d7be6f81e62665dce840cf26c0e32fe4c167fba3d2a169ad8a9e837b076b81c4",
+    "actual_saved_master_bytes": 46538248,
+    "actual_saved_author_sha256": "2a1cb22c79d85c9aac059918402dd422d61198c2a23c65fa55ab61591619604f",
+    "actual_native_ecological_artist_author_pass": true
+  },
+  "actual_original_actor_route_count": 5203,
+  "actual_final_art_held": true
+}

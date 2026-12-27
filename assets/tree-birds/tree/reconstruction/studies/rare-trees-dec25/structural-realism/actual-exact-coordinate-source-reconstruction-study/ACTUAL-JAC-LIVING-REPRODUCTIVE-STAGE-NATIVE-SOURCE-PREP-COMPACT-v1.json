@@ -1,0 +1,38 @@
+{
+  "scope": "Distinct next genuine Jac reproductive organ component. Exact previously authorized species source AST, old prior unchanged independent foliage precondition, 1919 new tubular flower panicles and84 woody capsule actor cohorts; native/optics held.",
+  "exact_files": [
+    {
+      "path": "author_actual_jac_living_reproductive_stage_v1.py",
+      "bytes": 5565,
+      "sha256": "5f784229497a4eb663ddaf32abbe8dc64616be633c718359d51bc15da5dcee8f"
+    },
+    {
+      "path": "verify_actual_jac_living_reproductive_stage_stock_v1.py",
+      "bytes": 8261,
+      "sha256": "dcf2e3d851824011d560c87df1d49ccd16de70f83ec06291fb4c188c3a015ce9"
+    },
+    {
+      "path": "run_actual_jac_living_reproductive_stage_guarded_v1.sh",
+      "bytes": 3405,
+      "sha256": "625ba312fe5436eaca33e9b24c1dfc17e177612a81f783adbb03c9e80e3084e7"
+    },
+    {
+      "path": "ACTUAL-JAC-LIVING-WOOD-STOCK-AND-FOLIAGE-NATIVE-SOURCE-COMPACT-v1.json",
+      "bytes": 4008,
+      "sha256": "9bcc3928899aa1d87de2e92d1d77ebc0297296c892d07b5a116b28100dd83036"
+    },
+    {
+      "path": "cerrado-jacaranda-study/v2-additive-source/author_jacaranda_dry_crown_v2_reviewed.py",
+      "bytes": 20904,
+      "sha256": "ba9a30cdb3608ae7326e04d6a557226fe68ada3536e5058cc2b485ca0994a5f2"
+    },
+    {
+      "path": "cerrado-jacaranda-study/v2-publish-source/cerrado-jacaranda-native-v2-dry-living-crown.author.json",
+      "bytes": 1511183,
+      "sha256": "539a4c6aabd79b877c3fb2915fd41cd50673c32e545f7c31eb651651fd06abd3"
+    }
+  ],
+  "actual_archived_source_new_panicles": 1919,
+  "actual_archived_source_new_capsules": 84,
+  "actual_native_held": true
+}
