@@ -1,0 +1,182 @@
+{
+  "scope": "Mature f474 actual connected V3 root crown retained original five low juvenile branch proximal source seating point classifications, not full physical union topology.",
+  "actual_mature_v3_numeric_sha256": "498f1f97600563a2a2fe19cbf3a79b84e3ecd13359e88838db38192f315a157c",
+  "rows": [
+    {
+      "axis": 583,
+      "actual_cap_center_inside": true,
+      "actual_tip_center_inside": false,
+      "actual_first_cap_vertices_inside": 11,
+      "actual_centerline_rings_inside": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "actual_all_six_ray_fan_classifications_agree": true,
+      "actual_proximal_cap_expected_vertices": 11,
+      "actual_contiguous_centerline_exit": 7,
+      "actual_centerline_contiguous_exit": true,
+      "actual_world_cap_center": [
+        -0.01496194980361245,
+        0.015177126326472551,
+        0.250346457416361
+      ],
+      "actual_world_tip_center": [
+        0.482694918459112,
+        0.09766046702861786,
+        0.6980466517535123
+      ]
+    },
+    {
+      "axis": 585,
+      "actual_cap_center_inside": true,
+      "actual_tip_center_inside": false,
+      "actual_first_cap_vertices_inside": 11,
+      "actual_centerline_rings_inside": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "actual_all_six_ray_fan_classifications_agree": true,
+      "actual_proximal_cap_expected_vertices": 11,
+      "actual_contiguous_centerline_exit": 4,
+      "actual_centerline_contiguous_exit": true,
+      "actual_world_cap_center": [
+        0.11837781288407066,
+        0.03103057141627439,
+        0.5234771858562123
+      ],
+      "actual_world_tip_center": [
+        -0.42952976714481006,
+        0.2781233841722662,
+        0.9544473669745706
+      ]
+    },
+    {
+      "axis": 587,
+      "actual_cap_center_inside": true,
+      "actual_tip_center_inside": false,
+      "actual_first_cap_vertices_inside": 11,
+      "actual_centerline_rings_inside": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "actual_all_six_ray_fan_classifications_agree": true,
+      "actual_proximal_cap_expected_vertices": 11,
+      "actual_contiguous_centerline_exit": 3,
+      "actual_centerline_contiguous_exit": true,
+      "actual_world_cap_center": [
+        0.05697077665139328,
+        0.09041853045875375,
+        0.8718240315263922
+      ],
+      "actual_world_tip_center": [
+        0.37932585315270856,
+        -0.5342141606590964,
+        1.288546789776195
+      ]
+    },
+    {
+      "axis": 589,
+      "actual_cap_center_inside": true,
+      "actual_tip_center_inside": false,
+      "actual_first_cap_vertices_inside": 11,
+      "actual_centerline_rings_inside": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "actual_all_six_ray_fan_classifications_agree": true,
+      "actual_proximal_cap_expected_vertices": 11,
+      "actual_contiguous_centerline_exit": 3,
+      "actual_centerline_contiguous_exit": true,
+      "actual_world_cap_center": [
+        -0.0033943605270575395,
+        0.016338553840548477,
+        1.2116359905763106
+      ],
+      "actual_world_tip_center": [
+        0.4802630543708801,
+        0.4706069393591447,
+        1.7388912656090476
+      ]
+    },
+    {
+      "axis": 591,
+      "actual_cap_center_inside": true,
+      "actual_tip_center_inside": false,
+      "actual_first_cap_vertices_inside": 11,
+      "actual_centerline_rings_inside": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "actual_all_six_ray_fan_classifications_agree": true,
+      "actual_proximal_cap_expected_vertices": 11,
+      "actual_contiguous_centerline_exit": 5,
+      "actual_centerline_contiguous_exit": true,
+      "actual_world_cap_center": [
+        -0.02578114794397896,
+        0.02652981369332834,
+        1.4549273577603428
+      ],
+      "actual_world_tip_center": [
+        -0.5532751354304227,
+        0.1147029081528837,
+        1.981315862048756
+      ]
+    }
+  ],
+  "actual_all_low_branch_root_centers_inside_and_tip_centers_outside": true
+}

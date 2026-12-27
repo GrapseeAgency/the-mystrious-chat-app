@@ -1,0 +1,38 @@
+{
+  "artAccepted": false,
+  "kind": "actual official combined Redbud source compatibility and grass pass",
+  "nativeStarted": false,
+  "roster": [
+    {
+      "bytes": 10495,
+      "path": "audit_redbud_combined_natural_root_and_crotch_source_v1.py",
+      "sha256": "4a2f0f4e2edee5c48b45c2e4aa530d8b02b68c7e4f2289ae45396c0a4f807135"
+    },
+    {
+      "bytes": 27425,
+      "path": "REDBUD-COMBINED-TRUE-ROOT-CROTCH-AXIS-V1-PROOF.json",
+      "sha256": "a6b100588eb2bc54b4425d33f1838c2367ee344fb65150c2a0015f5b78523b0a"
+    },
+    {
+      "bytes": 4887,
+      "path": "REDBUD-COMBINED-TRUE-ROOT-CROTCH-GROUNDCOVER-V1-PROOF.json",
+      "sha256": "61be345035eb830a0eb301b95ade99990639a9e34740d45921ab23d605d5e8d7"
+    },
+    {
+      "bytes": 19157,
+      "path": "REDBUD-ROOT03-CAMBIAL-CREST-NATURAL-BURIAL-AGE-SOURCE-V4-3.json",
+      "sha256": "bcb39501510817320ed05e4063d092c01953396c865a0e9882facff54c73496a"
+    },
+    {
+      "bytes": 15003,
+      "path": "REDBUD-TRUE-CAMBIAL-ARM02-CROTCH-AGE-SOURCE-V12-1.json",
+      "sha256": "c11a5ba2c49fcb627247eb33bdcc9f60cbfc5551b055b8f8684bff907d4b9283"
+    },
+    {
+      "bytes": 9197,
+      "path": "REDBUD-ROOT03-NATURAL-CREST-BURIAL-AXIS-V4-3-PROOF.json",
+      "sha256": "cdde81130a4a67c40dbe68761ae27c9e1dbf09a4eb5203b4ea2adb4937abadc5"
+    }
+  ],
+  "sourcePassed": true
+}

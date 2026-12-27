@@ -1,0 +1,27 @@
+{
+  "actual_all_saved_source_frames": 640,
+  "actual_attached_new_leaf_frame_witnesses": 804,
+  "actual_full_donor_collision_source_run": false,
+  "actual_maximum_real_ring_seat_error_m": 0.0,
+  "actual_minimum_radial_outward_petiole_dot": 0.9462558540866296,
+  "actual_new_leaf_pose_source_pass": true,
+  "files": [
+    {
+      "bytes": 1161,
+      "path": "Ginkgo-Tagged-Terminal-Renewal-V4-Annual-Leaf-Pose-Clearance-Source-Draft-Readable-Closure.json",
+      "sha256": "8f5f877bd839994e0fbb0d606526bb3897977b99ad951cb6e55370863d0e6214"
+    },
+    {
+      "bytes": 8237,
+      "path": "ginkgo_tagged_terminal_annual_leaf_pose_v41_exact_local_source.py",
+      "sha256": "13636f7cb42254d52765605ab2182e563dee0b2769d6aeadee594b631a5fb68d"
+    },
+    {
+      "bytes": 2026218,
+      "path": "Ginkgo-Tagged-Terminal-Renewal-V41-Actual-New-Annual-Leaf-Pose-Source-Proof.json",
+      "sha256": "16695541520fde25f3a84c19deb1eebd3ae83ebd96c42a4d23f5c33a61e31825"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.tagged-terminal-renewal-v41-actual-new-annual-leaf-pose-readable-source-closure",
+  "scope": "Actual exact full raw shape-key SHA and 35 local source indexed terminal positions; no global source triangle scan. Nine individual new original fan donors with fixed actual own seasonal growth seat and local leaf orientation, exact all640 source clocks and804 attached donor-frame witnesses. Actual full donor/wood and leaf-leaf source, native/optical separate."
+}

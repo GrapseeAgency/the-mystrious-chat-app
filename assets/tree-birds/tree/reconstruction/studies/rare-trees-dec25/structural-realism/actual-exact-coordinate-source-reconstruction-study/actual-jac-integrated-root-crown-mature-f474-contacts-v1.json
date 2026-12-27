@@ -1,0 +1,137 @@
+{
+  "scope": "Independent actual mature source one connected integrated root crown. All nonadjacent triangle self pairs both original fans, refined roof projected orientation, exact previous upper trunk rings and changed source region against every actual old non-root wood source pose. Shared topology adjacent face boundaries excluded. No age/native/optic acceptance.",
+  "actual_source_plan_sha256": "495d7d2d640d3a9c933121d8af3720d97b19d54ca4418ad4859054889553c10b",
+  "actual_native_current_source_mature_frame": 474,
+  "actual_old_nonroot_wood_axes": 795,
+  "actual_all_actual_mature_geometry_contacts_pass": false,
+  "rows": [
+    {
+      "fan": 0,
+      "actual_triangle_count": 8446,
+      "actual_self_broad_triangle_pairs": 93638,
+      "actual_welded_shared_vertex_pairs_excluded": 59396,
+      "actual_strict_nonadjacent_self_narrow_checks": 34242,
+      "actual_self_hits": [],
+      "actual_roof_xy_projected_min_double_area": 1.6881002221857955e-05,
+      "actual_other_wood_broad_axes": 2,
+      "actual_other_wood_changed_triangle_narrow_checks": 74,
+      "actual_other_wood_held": [
+        {
+          "axis": 583,
+          "actual_contact_count": 9,
+          "actual_first_witnesses": [
+            [
+              1,
+              144,
+              0.0
+            ],
+            [
+              1,
+              146,
+              0.0
+            ],
+            [
+              1,
+              147,
+              0.0
+            ],
+            [
+              1,
+              148,
+              0.0
+            ],
+            [
+              1,
+              149,
+              0.0
+            ],
+            [
+              1,
+              150,
+              0.0
+            ],
+            [
+              1,
+              151,
+              0.0
+            ],
+            [
+              1,
+              152,
+              0.0
+            ],
+            [
+              1,
+              153,
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fan": 1,
+      "actual_triangle_count": 8446,
+      "actual_self_broad_triangle_pairs": 94097,
+      "actual_welded_shared_vertex_pairs_excluded": 59396,
+      "actual_strict_nonadjacent_self_narrow_checks": 34701,
+      "actual_self_hits": [],
+      "actual_roof_xy_projected_min_double_area": 2.0165413605610638e-05,
+      "actual_other_wood_broad_axes": 2,
+      "actual_other_wood_changed_triangle_narrow_checks": 65,
+      "actual_other_wood_held": [
+        {
+          "axis": 583,
+          "actual_contact_count": 9,
+          "actual_first_witnesses": [
+            [
+              0,
+              144,
+              0.0
+            ],
+            [
+              0,
+              145,
+              0.0
+            ],
+            [
+              0,
+              146,
+              0.0
+            ],
+            [
+              0,
+              147,
+              0.0
+            ],
+            [
+              0,
+              148,
+              0.0
+            ],
+            [
+              0,
+              149,
+              0.0
+            ],
+            [
+              0,
+              150,
+              0.0
+            ],
+            [
+              0,
+              151,
+              0.0
+            ],
+            [
+              0,
+              153,
+              0.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

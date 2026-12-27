@@ -1,0 +1,230 @@
+{
+  "scope": "Actual Jac f474 root crown self/contact source composed seal. Original strict negative source preserved: 18 genuine direct child only contacts independently classified within exact contiguous cambial exit bracket (actual all cap vertices seated, free terminal outside). No unrelated contact, no weakened strict threshold or native/optical claim.",
+  "actual_new_mature_source_sha256": "495d7d2d640d3a9c933121d8af3720d97b19d54ca4418ad4859054889553c10b",
+  "actual_original_strict_negative_sha256": "5c2de99a946dd4bf73c9a8da016c74e2a9ee0becbc05162ce3bace80707f5dc1",
+  "actual_independent_direct_child_seat_sha256": "d27f5566d31354d5112c309d8955cb60e2511e72e4166c9cc9f7c70affe5d524",
+  "actual_all_original_strict_self_nonadjacent_checks": 68943,
+  "actual_roof_positive_xy_both_fans": true,
+  "actual_other_wood_strict_narrow_checks": 139,
+  "actual_direct_child_cambial_contacts": 18,
+  "actual_unresolved_contact_count": 0,
+  "actual_all_actual_mature_geometry_contacts_pass": true,
+  "rows": [
+    {
+      "fan": 0,
+      "axis": 583,
+      "actual_parent_changed_triangle": 1,
+      "actual_child_triangle": 144,
+      "actual_child_ring_interval": [
+        6,
+        7
+      ],
+      "actual_true_centerline_exit": 7,
+      "actual_distance_m": 0.0
+    },
+    {
+      "fan": 0,
+      "axis": 583,
+      "actual_parent_changed_triangle": 1,
+      "actual_child_triangle": 146,
+      "actual_child_ring_interval": [
+        6,
+        7
+      ],
+      "actual_true_centerline_exit": 7,
+      "actual_distance_m": 0.0
+    },
+    {
+      "fan": 0,
+      "axis": 583,
+      "actual_parent_changed_triangle": 1,
+      "actual_child_triangle": 147,
+      "actual_child_ring_interval": [
+        6,
+        7
+      ],
+      "actual_true_centerline_exit": 7,
+      "actual_distance_m": 0.0
+    },
+    {
+      "fan": 0,
+      "axis": 583,
+      "actual_parent_changed_triangle": 1,
+      "actual_child_triangle": 148,
+      "actual_child_ring_interval": [
+        6,
+        7
+      ],
+      "actual_true_centerline_exit": 7,
+      "actual_distance_m": 0.0
+    },
+    {
+      "fan": 0,
+      "axis": 583,
+      "actual_parent_changed_triangle": 1,
+      "actual_child_triangle": 149,
+      "actual_child_ring_interval": [
+        6,
+        7
+      ],
+      "actual_true_centerline_exit": 7,
+      "actual_distance_m": 0.0
+    },
+    {
+      "fan": 0,
+      "axis": 583,
+      "actual_parent_changed_triangle": 1,
+      "actual_child_triangle": 150,
+      "actual_child_ring_interval": [
+        6,
+        7
+      ],
+      "actual_true_centerline_exit": 7,
+      "actual_distance_m": 0.0
+    },
+    {
+      "fan": 0,
+      "axis": 583,
+      "actual_parent_changed_triangle": 1,
+      "actual_child_triangle": 151,
+      "actual_child_ring_interval": [
+        6,
+        7
+      ],
+      "actual_true_centerline_exit": 7,
+      "actual_distance_m": 0.0
+    },
+    {
+      "fan": 0,
+      "axis": 583,
+      "actual_parent_changed_triangle": 1,
+      "actual_child_triangle": 152,
+      "actual_child_ring_interval": [
+        6,
+        7
+      ],
+      "actual_true_centerline_exit": 7,
+      "actual_distance_m": 0.0
+    },
+    {
+      "fan": 0,
+      "axis": 583,
+      "actual_parent_changed_triangle": 1,
+      "actual_child_triangle": 153,
+      "actual_child_ring_interval": [
+        6,
+        7
+      ],
+      "actual_true_centerline_exit": 7,
+      "actual_distance_m": 0.0
+    },
+    {
+      "fan": 1,
+      "axis": 583,
+      "actual_parent_changed_triangle": 0,
+      "actual_child_triangle": 144,
+      "actual_child_ring_interval": [
+        6,
+        7
+      ],
+      "actual_true_centerline_exit": 7,
+      "actual_distance_m": 0.0
+    },
+    {
+      "fan": 1,
+      "axis": 583,
+      "actual_parent_changed_triangle": 0,
+      "actual_child_triangle": 145,
+      "actual_child_ring_interval": [
+        6,
+        7
+      ],
+      "actual_true_centerline_exit": 7,
+      "actual_distance_m": 0.0
+    },
+    {
+      "fan": 1,
+      "axis": 583,
+      "actual_parent_changed_triangle": 0,
+      "actual_child_triangle": 146,
+      "actual_child_ring_interval": [
+        6,
+        7
+      ],
+      "actual_true_centerline_exit": 7,
+      "actual_distance_m": 0.0
+    },
+    {
+      "fan": 1,
+      "axis": 583,
+      "actual_parent_changed_triangle": 0,
+      "actual_child_triangle": 147,
+      "actual_child_ring_interval": [
+        6,
+        7
+      ],
+      "actual_true_centerline_exit": 7,
+      "actual_distance_m": 0.0
+    },
+    {
+      "fan": 1,
+      "axis": 583,
+      "actual_parent_changed_triangle": 0,
+      "actual_child_triangle": 148,
+      "actual_child_ring_interval": [
+        6,
+        7
+      ],
+      "actual_true_centerline_exit": 7,
+      "actual_distance_m": 0.0
+    },
+    {
+      "fan": 1,
+      "axis": 583,
+      "actual_parent_changed_triangle": 0,
+      "actual_child_triangle": 149,
+      "actual_child_ring_interval": [
+        6,
+        7
+      ],
+      "actual_true_centerline_exit": 7,
+      "actual_distance_m": 0.0
+    },
+    {
+      "fan": 1,
+      "axis": 583,
+      "actual_parent_changed_triangle": 0,
+      "actual_child_triangle": 150,
+      "actual_child_ring_interval": [
+        6,
+        7
+      ],
+      "actual_true_centerline_exit": 7,
+      "actual_distance_m": 0.0
+    },
+    {
+      "fan": 1,
+      "axis": 583,
+      "actual_parent_changed_triangle": 0,
+      "actual_child_triangle": 151,
+      "actual_child_ring_interval": [
+        6,
+        7
+      ],
+      "actual_true_centerline_exit": 7,
+      "actual_distance_m": 0.0
+    },
+    {
+      "fan": 1,
+      "axis": 583,
+      "actual_parent_changed_triangle": 0,
+      "actual_child_triangle": 153,
+      "actual_child_ring_interval": [
+        6,
+        7
+      ],
+      "actual_true_centerline_exit": 7,
+      "actual_distance_m": 0.0
+    }
+  ]
+}

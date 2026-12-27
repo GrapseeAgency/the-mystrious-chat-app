@@ -1,0 +1,49 @@
+{
+  "actual_combined_geometry_source_pass": true,
+  "actual_combined_material_chart_replay_executed": false,
+  "actual_native_author_or_stock_executed": false,
+  "files": [
+    {
+      "bytes": 1991,
+      "path": "Sweetgum-V22-V27-V331-Actual-Combined-Geometry-Readable-Source-Closure.json",
+      "sha256": "60433a4b232342a60462f1766855309ba0dec1071c3c827efa896fd90c16339f"
+    },
+    {
+      "bytes": 5860,
+      "path": "sweetgum_v35_integrated_root_branch_physical_chart_source.py",
+      "sha256": "a018163a55b755c41a2fb3b70de7b5117ae72f2d5aadfd37462593444a2ab002"
+    },
+    {
+      "bytes": 2920,
+      "path": "materialize_sweetgum_v35_exact_combined_native_cache.py",
+      "sha256": "395ba2513317a4160f8eef7289c029b013e14d9814237b9c086d807ad61a7c9a"
+    },
+    {
+      "bytes": 2841,
+      "path": "read_sweetgum_v35_exact_combined_native_cache.py",
+      "sha256": "3752d29120db779875251b8a479374986ea9bfd6386afa6cd1570b813d9b7d25"
+    },
+    {
+      "bytes": 7937,
+      "path": "apply_sweetgum_v35_integrated_live_branch_collar_native.py",
+      "sha256": "b2897c97694d83d24abedf930dc2ba63560f5fe44f026de099dc6a6e68f358bc"
+    },
+    {
+      "bytes": 10907,
+      "path": "stock_sweetgum_v35_integrated_live_branch_collar_native.py",
+      "sha256": "cf2ba9e4c5e483577e71e57aab4ea6a5add9af466c7a4f66e982e1431cc4972f"
+    },
+    {
+      "bytes": 1947,
+      "path": "../sweetgum-visible-root-taper-v2/Sweetgum-V22-Actual-Native-Rounded-Root-Optic-Readable-Receipt-Closure.json",
+      "sha256": "99173a26857c2a1c5378cc6c42123f2169509e555840aa8b857e7f64de570da9"
+    },
+    {
+      "bytes": 1479,
+      "path": "../sweetgum-trunk-physical-cork-geometry-v3/Sweetgum-V34-Integrated-Cork-Soil-Native-Source-Closure.json",
+      "sha256": "61eab0a424df8dbfe732d1d2c4614044866e9090c0cc2cec6a18860bd407e8d5"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.v35-integrated-live-branch-material-and-native-source-draft-readable-closure",
+  "scope": "Exact actual combined mother root/branch geometry all39 source collision scopes zero. New physically branch-induced chart correction and derived source cache reader, candidate native author and independent stock source syntax-checked only. Actual chart replay/cache and V34 full native stock must precede guarded native V35; source draft not native-ready or artistic acceptance."
+}

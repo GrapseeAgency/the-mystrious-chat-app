@@ -1,0 +1,43 @@
+{
+  "actual_author_guard_sha256": "2255a13927cea3b4ee90e9e8b5aec0b61774da287f53150e91fc97d6cadfb28a",
+  "actual_author_receipt_sha256": "416e760fffed46b6ffe117d6a6b6a7da356c8767f0ce2feb0e86f3fd2240090a",
+  "actual_native_author_pass": true,
+  "actual_native_full_stock_pass": false,
+  "actual_native_master_bytes": 70657653,
+  "actual_native_master_sha256": "04a970e9310d01d05100185a8b1340af1761edaeb5670d326ef5bfa66856a417",
+  "actual_optical_acceptance": false,
+  "files": [
+    {
+      "bytes": 1250,
+      "path": "Ginkgo-V54-Integrated-Cortex-Soil-Native-Source-Closure.json",
+      "sha256": "a82cd05fc2b0b3b2173dac4c6913912252f5a77c1933f29b20a16b3de0a0fb32"
+    },
+    {
+      "bytes": 10215,
+      "path": "ginkgo-v54-actual-native-integrated-cortex-soil-author-receipts/Autumn-Gold-Ginkgo-V54-Integrated-Cortex-Soil.author.json",
+      "sha256": "416e760fffed46b6ffe117d6a6b6a7da356c8767f0ce2feb0e86f3fd2240090a"
+    },
+    {
+      "bytes": 1224,
+      "path": "ginkgo-v54-actual-native-integrated-cortex-soil-author-receipts/Native-Ginkgo-V54-Integrated-Cortex-Soil-Author-Guard.json",
+      "sha256": "2255a13927cea3b4ee90e9e8b5aec0b61774da287f53150e91fc97d6cadfb28a"
+    },
+    {
+      "bytes": 14077,
+      "path": "render_ginkgo_v54_integrated_cortex_soil_same_rays.py",
+      "sha256": "ef968a6c40f6700872b6866e0452c50730b0e43556317f3c2eb3c3366a15c263"
+    },
+    {
+      "bytes": 10750,
+      "path": "guard_ginkgo_v54_integrated_cortex_soil_same_rays_exact_clean_stage.py",
+      "sha256": "04766849b37b0aaac8737fd9c3842417dea3de59a706b7c9ebff6c4ee625f35e"
+    },
+    {
+      "bytes": 1992,
+      "path": "../ginkgo-visible-root-taper-v4/Ginkgo-V46-Actual-Native-Rounded-Root-Optic-Readable-Receipt-Closure.json",
+      "sha256": "edc0c5cb68364e44c7fe4add1b66565f1ef5d6da737b9fc393b0fd5652d54766"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v54-actual-native-integrated-physical-cortex-soil-author-readable-receipt-closure",
+  "scope": "Verified actual bounded native source with 244 real physical cortex plate geometries, true variable root-contact soil geometry, same mother age-specific material field. Exact prior V46 rejected optical receipt retained; independent full stock and same-ray native optics mandatory before visual judgment. Raw .blend not ordinary source file."
+}

@@ -1,0 +1,18 @@
+{
+  "actual_guard_static_source_pins_checked": 34,
+  "actual_native_launch": false,
+  "files": [
+    {
+      "bytes": 2328,
+      "path": "Sweetgum-V35-Integrated-Branch-Chart-Native-Source-Draft-Readable-Closure.json",
+      "sha256": "47e1177b73f457b20c48dea82b47f0026de13311617f7ae4e506090d4d448316"
+    },
+    {
+      "bytes": 17971,
+      "path": "guard_sweetgum_v35_integrated_branch_chart_author_stock.py",
+      "sha256": "116e97fb73c27ca6e5223c0af3c7d638d086434c068ae9a12ec3313b39a352db"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.v35-integrated-branch-chart-native-guard-draft-readable-source-closure",
+  "scope": "Source draft guarded author and independently reopened full stock. Exact34 readable source/dependency SHA pins checked; official native caps and memory floor unchanged. Actual combined chart+derived cache and V34 parent independently full stock still mandatory, no native eligibility claimed."
+}

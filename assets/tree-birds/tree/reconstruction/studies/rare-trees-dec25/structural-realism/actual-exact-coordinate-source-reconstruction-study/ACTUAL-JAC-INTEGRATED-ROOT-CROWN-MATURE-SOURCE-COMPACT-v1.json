@@ -1,0 +1,65 @@
+{
+  "scope": "Actual Jac f474 genuine single welded six-root crown derived from exact prior physically grounded local Jac source, species provisional, old upper stem exact. Strict self+other wood source negative exact 18 genuine direct child contacts preserved then independently classified by contiguous real child root cap/exit, zero unrelated. All-age source and continuous/seat checks prepared, no native/visual acceptance.",
+  "ordinary_files": [
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/derive_actual_jac_integrated_root_crown_mature_v1.py",
+      "bytes": 12415,
+      "sha256": "4d7c8419cfb2fba17eb92472ac3eff35db3c820d54e9b883591a314d1994811c"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-jac-integrated-root-crown-mature-f474-v1/actual-jac-integrated-root-crown-mature-f474-source-v1.json",
+      "bytes": 3826,
+      "sha256": "495d7d2d640d3a9c933121d8af3720d97b19d54ca4418ad4859054889553c10b"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_actual_jac_integrated_root_crown_mature_contacts_v1.py",
+      "bytes": 5868,
+      "sha256": "e462f1abcfc7d78cc049e64fbe87d0f3daad799b600cc429e380a58e96d5bbae"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-jac-integrated-root-crown-mature-f474-contacts-v1.json",
+      "bytes": 3359,
+      "sha256": "5c2de99a946dd4bf73c9a8da016c74e2a9ee0becbc05162ce3bace80707f5dc1"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_actual_jac_integrated_root_crown_low_branch_seats_v1.py",
+      "bytes": 4085,
+      "sha256": "67acc4b8f9dd633eb0b008b8b7d4c101875fec7274a8008ee891789d9a83193d"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-jac-integrated-root-crown-low-branch-seats-f474-v1.json",
+      "bytes": 4694,
+      "sha256": "d27f5566d31354d5112c309d8955cb60e2511e72e4166c9cc9f7c70affe5d524"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/seal_actual_jac_integrated_root_crown_mature_direct_child_v1.py",
+      "bytes": 3564,
+      "sha256": "cb59250dc0bd8188a8b7f9b60d30f16a47d24d2b97110374a193a062fef20903"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-jac-integrated-root-crown-mature-f474-contact-seal-v1.json",
+      "bytes": 5803,
+      "sha256": "51aa9b37d4d1226831b0a215cb7c346d894633b4356b0ca0ddefc18e56247df7"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual_jac_integrated_root_crown_age_geometry_v1.py",
+      "bytes": 12127,
+      "sha256": "70fa7608da1f3f6097ba360b41f4750a90af2e9e06e526df5bab039c787c0274"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/derive_actual_jac_integrated_root_crown_all_age_v1.py",
+      "bytes": 7085,
+      "sha256": "cf849a59606f4aca7f203ae5a04a3d6127fb051cecd0b021a7be21f4e03acb34"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_actual_jac_integrated_root_crown_continuous_xy_v1.py",
+      "bytes": 5799,
+      "sha256": "71534e926ff8cecef3fdcff07427617cf51a0fe0993202e3e877002f95d19db2"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_actual_jac_integrated_root_crown_all_halfdate_seating_v1.py",
+      "bytes": 5246,
+      "sha256": "00db589b6b4c5d541cbf0ce548a6bda0e656cb259a4dd952aa65dd21d2ff5a10"
+    }
+  ]
+}

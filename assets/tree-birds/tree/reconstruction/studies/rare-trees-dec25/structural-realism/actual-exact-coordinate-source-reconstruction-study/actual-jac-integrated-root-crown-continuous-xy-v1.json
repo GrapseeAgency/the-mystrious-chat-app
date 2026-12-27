@@ -1,0 +1,2065 @@
+{
+  "scope": "Actual continuous source XY roof no inversions for all linear key intervals, both triangle fans exact quadratic min, each inner/outer boundary star winding and conservative disjoint annulus radial enclosure. No all 3D union/self/other-wood substrate or native optical acceptance.",
+  "actual_source_plan_sha256": "a05b347e83ec036702e958e24c03c148ea8e4f189a328269866d9192f2185397",
+  "actual_original_key_dates": 58,
+  "actual_linear_intervals": 57,
+  "actual_source_continuous_roof_triangle_fan_intervals": 872784,
+  "actual_min_all_continuous_roof_xy_double_area": 1.5261677597077218e-10,
+  "actual_min_all_continuous_annulus_gap_m": 0.006350892099804894,
+  "actual_all_source_continuous_xy_annulus_gate_pass": true,
+  "actual_held_intervals": [],
+  "rows": [
+    {
+      "source_date_interval": [
+        1.0,
+        15.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.5286498586389503e-10,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.5261677597077218e-10,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 9.457709880808558e-08,
+          "actual_continuous_boundary_dot_min": 1.9956997474346074e-06
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 3.6817520561686805e-06,
+          "actual_continuous_boundary_dot_min": 7.768969050484977e-05
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.008809098617293514,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.0024582065174886206,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.006350892099804894,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        15.0,
+        30.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 3.1215295783317346e-10,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 3.117002267866197e-10,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 2.1622528747178451e-07,
+          "actual_continuous_boundary_dot_min": 4.563315335446756e-06
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 6.972964348942647e-06,
+          "actual_continuous_boundary_dot_min": 0.00014716045628190163
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.012128596274989805,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.003372461174891012,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.008756135100098794,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        30.0,
+        48.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 5.188354908056874e-10,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 5.18171921793124e-10,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 4.074898870633235e-07,
+          "actual_continuous_boundary_dot_min": 8.594599801884861e-06
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 1.0711410495131193e-05,
+          "actual_continuous_boundary_dot_min": 0.0002259204332217304
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.015028853150388464,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.004532643380537237,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.010496209769851227,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        48.0,
+        70.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 8.20705571888793e-10,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 8.19786586514883e-10,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 7.364893932094785e-07,
+          "actual_continuous_boundary_dot_min": 1.5540955820207603e-05
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 1.5668692192011865e-05,
+          "actual_continuous_boundary_dot_min": 0.0003306310271247976
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.018179938558549092,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.006423541763088176,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.011756396795460916,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        70.0,
+        90.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.392479378439955e-09,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.3911592758298306e-09,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 1.4768449348629298e-06,
+          "actual_continuous_boundary_dot_min": 3.117321296001946e-05
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 2.431110920082974e-05,
+          "actual_continuous_boundary_dot_min": 0.0005131583322110752
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.022652006324620538,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.008339717859326395,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.014312288465294143,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        90.0,
+        108.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.0573982534993762e-09,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.0556854731911683e-09,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 2.484915969544984e-06,
+          "actual_continuous_boundary_dot_min": 5.244158570227657e-05
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 3.374870693547658e-05,
+          "actual_continuous_boundary_dot_min": 0.0007122318214143532
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.02668823774662032,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.010237430678602822,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.0164508070680175,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        108.0,
+        115.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.789689864963335e-09,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.7875961391629622e-09,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 3.7397895854967873e-06,
+          "actual_continuous_boundary_dot_min": 7.892817415918709e-05
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 4.3735790120180126e-05,
+          "actual_continuous_boundary_dot_min": 0.0009230424263313547
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.030385520104913605,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.011275912307325787,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.019109607797587816,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        115.0,
+        132.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 3.2196867270819357e-09,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 3.217388835170462e-09,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 4.535470401641494e-06,
+          "actual_continuous_boundary_dot_min": 9.569584319746881e-05
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 4.948052230607959e-05,
+          "actual_continuous_boundary_dot_min": 0.0010440116783462599
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.03231160076239896,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.013782974403634811,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.01852862635876415,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        132.0,
+        154.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 4.489825413582851e-09,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 4.486832229973897e-09,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 6.773639380720939e-06,
+          "actual_continuous_boundary_dot_min": 0.0001428540611554173
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 6.412809881975554e-05,
+          "actual_continuous_boundary_dot_min": 0.0013524430363936228
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.03677409962043599,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.01743329496460854,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.01934080465582745,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        154.0,
+        170.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 7.329601953588033e-09,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 7.3246140814935135e-09,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 1.0838381851163896e-05,
+          "actual_continuous_boundary_dot_min": 0.00022830073572226365
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 8.745667666371917e-05,
+          "actual_continuous_boundary_dot_min": 0.001842196472951578
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.04292344992322109,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.020381928135068415,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.022541521788152677,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        170.0,
+        175.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.0871104698731426e-08,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.0863075251832388e-08,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 1.4815929071484377e-05,
+          "actual_continuous_boundary_dot_min": 0.00031181602801276173
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.000107908751666606,
+          "actual_continuous_boundary_dot_min": 0.0022710472612686534
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.04766432592980831,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.021293458442327322,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.026370867487480985,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        175.0,
+        198.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.231774339298386e-08,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.2308304625507915e-08,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 1.6172462709614663e-05,
+          "actual_continuous_boundary_dot_min": 0.0003402919291018513
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.00011452310143186318,
+          "actual_continuous_boundary_dot_min": 0.0024097304187173925
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.04907702685473893,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.030421180357125262,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.018655846497613666,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        198.0,
+        220.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.879274569288215e-08,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.876739447696397e-08,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 3.291916486939173e-05,
+          "actual_continuous_boundary_dot_min": 0.0006915638558079855
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0001865372146418197,
+          "actual_continuous_boundary_dot_min": 0.003918763404354244
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.06259139954606478,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.041149221971555815,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.021442177574508968,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        220.0,
+        221.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 6.531627334827039e-08,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 6.538784970075429e-08,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 5.9844891811071854e-05,
+          "actual_continuous_boundary_dot_min": 0.0012566506693625415
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.000286937161324934,
+          "actual_continuous_boundary_dot_min": 0.00599407343246958
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.0773428141159907,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.041766238877232284,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.035576575238758415,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        221.0,
+        245.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 6.795212159627084e-08,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 6.802740039335564e-08,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 6.161046441231777e-05,
+          "actual_continuous_boundary_dot_min": 0.0012937210463766064
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0002928897806262986,
+          "actual_continuous_boundary_dot_min": 0.006120712788735492
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.07812538772775979,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.05634760980245899,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.0217777779253008,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        245.0,
+        270.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6550367617357287e-07,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.65254917892238e-07,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.00011089505407154907,
+          "actual_continuous_boundary_dot_min": 0.002328504489830446
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.00044649496603221296,
+          "actual_continuous_boundary_dot_min": 0.00937521943358688
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.0968166422651824,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.07481730476415689,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.021999337501025507,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        270.0,
+        290.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 4.1646033947101424e-07,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 4.155544830047875e-07,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.00019257134170090303,
+          "actual_continuous_boundary_dot_min": 0.004043905407337851
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0006749694156874763,
+          "actual_continuous_boundary_dot_min": 0.01417403008782652
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.11906002120578132,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.09150439128171232,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.027555629924069,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        290.0,
+        315.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 8.488651638549616e-07,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 8.463234406203002e-07,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.00028437016828160625,
+          "actual_continuous_boundary_dot_min": 0.005971315620507113
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0009099258347047123,
+          "actual_continuous_boundary_dot_min": 0.01910697881996752
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.138223744201749,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.11672246790336578,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.021501276298383207,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        315.0,
+        338.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.010612571018422e-06,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.0196113347525912e-06,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.00045497201822881873,
+          "actual_continuous_boundary_dot_min": 0.009553908368246225
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0013147382963986636,
+          "actual_continuous_boundary_dot_min": 0.027608048867610792
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.16614264707802961,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.15261419255404768,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.013528454523981936,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        338.0,
+        362.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 4.611704022938756e-06,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 4.64043584907925e-06,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0007632895955026501,
+          "actual_continuous_boundary_dot_min": 0.01602692896560404
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0019872647750404492,
+          "actual_continuous_boundary_dot_min": 0.04172696325999561
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.20425802813266555,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.19492358759060852,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.009334440542057038,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        362.0,
+        380.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 9.991719771784702e-06,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.0080031472625706e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0012287878889573872,
+          "actual_continuous_boundary_dot_min": 0.025801248119409096
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0029299106455461313,
+          "actual_continuous_boundary_dot_min": 0.06152026810965837
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.24805831723986937,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.227349495102069,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.02070882213780037,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        380.0,
+        401.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.629916814771537e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6452353161722222e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.001643173755580699,
+          "actual_continuous_boundary_dot_min": 0.034502487407207516
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0037255172751256456,
+          "actual_continuous_boundary_dot_min": 0.07822636340958677
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.2797299310838459,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.24777708610166377,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.03195284498218215,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        401.0,
+        425.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.293775477824056e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.3735069096253447e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0018973970221548599,
+          "actual_continuous_boundary_dot_min": 0.03983997035023077
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.00420605519685056,
+          "actual_continuous_boundary_dot_min": 0.08831522257034681
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.2971937091396841,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.27222268861137466,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.024971020528309462,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        425.0,
+        451.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6718785870839525e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.0011440921674506e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0022394848553437454,
+          "actual_continuous_boundary_dot_min": 0.04702500944925012
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.004834376127626928,
+          "actual_continuous_boundary_dot_min": 0.10151288107402162
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.3186025429751214,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.29879586417264303,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.019806678802478384,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        451.0,
+        462.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6718785870839525e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.0011440921674506e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0026935842089842645,
+          "actual_continuous_boundary_dot_min": 0.05656076395871986
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005640070055893474,
+          "actual_continuous_boundary_dot_min": 0.11843201143124975
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.3441166242004696,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.29879673348002683,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.04531989072044279,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        462.0,
+        474.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6881002221857955e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.0165413605610638e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0026937963106185995,
+          "actual_continuous_boundary_dot_min": 0.0565652255274344
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0056403797763542735,
+          "actual_continuous_boundary_dot_min": 0.1184385243246177
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.3441294758062606,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.29879673348002683,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.045332742326233744,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        474.0,
+        486.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.666381875287115e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.995965261558652e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0026935322850579913,
+          "actual_continuous_boundary_dot_min": 0.056558963067918605
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005640018844544251,
+          "actual_continuous_boundary_dot_min": 0.11842942696623139
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.34411525969833723,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.2988057084679508,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.045309551230386436,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        486.0,
+        498.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.666381875287115e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.995965261558652e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0026935322850579913,
+          "actual_continuous_boundary_dot_min": 0.056558963067918605
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005640018844544247,
+          "actual_continuous_boundary_dot_min": 0.11842942696623139
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.3441152644510473,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.2988057084679508,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.045309555983096494,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        498.0,
+        510.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6796968732801787e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.00862857142603e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0026937599562277346,
+          "actual_continuous_boundary_dot_min": 0.056563430023095926
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005640362213209935,
+          "actual_continuous_boundary_dot_min": 0.11843598197483418
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.34412927350173184,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.2988044467371913,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.04532482676454053,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        510.0,
+        522.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6797045022887147e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.008542310205641e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.002693838270481261,
+          "actual_continuous_boundary_dot_min": 0.0565667520571483
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0056404195536353015,
+          "actual_continuous_boundary_dot_min": 0.118440717572186
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.3441300840561416,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.2988008501723366,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.045329233883805,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        522.0,
+        534.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.677136367961296e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.00622629784597e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0026935853157502797,
+          "actual_continuous_boundary_dot_min": 0.05655918118565181
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005640122382997764,
+          "actual_continuous_boundary_dot_min": 0.11842979103956114
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.3441221317414985,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.2988016984488084,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.04532043329269014,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        534.0,
+        546.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6756936826567426e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.0048038360975795e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0026935810904722655,
+          "actual_continuous_boundary_dot_min": 0.056559181185651806
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005640095243823395,
+          "actual_continuous_boundary_dot_min": 0.11842979103956112
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.34411992332362784,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.2988016984488084,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.04531822487481946,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        546.0,
+        558.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6756936826567426e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.0048038360975795e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.002693581090472264,
+          "actual_continuous_boundary_dot_min": 0.05655983588623877
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005640095243823393,
+          "actual_continuous_boundary_dot_min": 0.1184307105683997
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.34411989693321404,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.29879877044130276,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.04532112649191128,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        558.0,
+        570.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.683485056958034e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.012124883732369e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0026938121212087443,
+          "actual_continuous_boundary_dot_min": 0.0565655623332558
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005640400838835726,
+          "actual_continuous_boundary_dot_min": 0.11843900799874138
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.3441304598037226,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.29879877044130276,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.045331689362419825,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        570.0,
+        582.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6719481604532405e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.001275524055046e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0026936278611913917,
+          "actual_continuous_boundary_dot_min": 0.05656069874145018
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.00564016602612315,
+          "actual_continuous_boundary_dot_min": 0.11843198988583488
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.3441217495928797,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.2988067247050776,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.04531502488780215,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        582.0,
+        594.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6708991228409076e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.0002473129387965e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0026936278611913913,
+          "actual_continuous_boundary_dot_min": 0.05656069874145018
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005640166026123151,
+          "actual_continuous_boundary_dot_min": 0.11843198988583487
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.3441207887143295,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.2988067247050776,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.04531406400925192,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        594.0,
+        606.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6708991228409076e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.0002473129387965e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.002693640208513986,
+          "actual_continuous_boundary_dot_min": 0.0565613605695691
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.00564017151434491,
+          "actual_continuous_boundary_dot_min": 0.1184329320416667
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.3441207734231187,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.298804865369304,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.04531590805381469,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        606.0,
+        618.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.684023371417709e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.012630424985673e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0026938572437104086,
+          "actual_continuous_boundary_dot_min": 0.05656667719074699
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005640461672103483,
+          "actual_continuous_boundary_dot_min": 0.11844063115851299
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.3441326279872615,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.2988002021132509,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.045332425874010596,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        618.0,
+        630.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6710551378196215e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.0004090952596698e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.002693519956065448,
+          "actual_continuous_boundary_dot_min": 0.056558563170080865
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005640001450819476,
+          "actual_continuous_boundary_dot_min": 0.11842884114399296
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.3441157455250889,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.2988002021132509,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.045315543411837966,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        630.0,
+        642.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6710551378196215e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.0004090952596698e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0026935199560654474,
+          "actual_continuous_boundary_dot_min": 0.056558563170080865
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005640001450819478,
+          "actual_continuous_boundary_dot_min": 0.11842884114399295
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.3441157680684671,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.29880027685289856,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.04531549121556855,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        642.0,
+        654.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6799774783748944e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.0089161715475257e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0026936357388734605,
+          "actual_continuous_boundary_dot_min": 0.05656031698420119
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0056401967379050115,
+          "actual_continuous_boundary_dot_min": 0.1184314577163158
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.3441249752926755,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.29880027685289856,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.045324698439776934,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        654.0,
+        666.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6829390434125457e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.0116012174220543e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.00269379516129491,
+          "actual_continuous_boundary_dot_min": 0.05656591549264858
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.00564035087897133,
+          "actual_continuous_boundary_dot_min": 0.11843947943386539
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.34412673135855854,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.29879793104351027,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.04532880031504827,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        666.0,
+        678.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.679777207730382e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.0087284537950723e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0026937378572520236,
+          "actual_continuous_boundary_dot_min": 0.056562542570924246
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005640344246982836,
+          "actual_continuous_boundary_dot_min": 0.11843470936742943
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.3441267405826309,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.2988065748448765,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.04532016573775438,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        678.0,
+        690.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.668184770986514e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.9976572820379346e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0026935504379382185,
+          "actual_continuous_boundary_dot_min": 0.056559445426398604
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0056400376752077435,
+          "actual_continuous_boundary_dot_min": 0.11843012638350864
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.34411617868897815,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.2988065748448765,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.045309603844101654,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        690.0,
+        702.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.668184770986514e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.9976572820379346e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.00269355043793822,
+          "actual_continuous_boundary_dot_min": 0.0565594454263986
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005640037675207748,
+          "actual_continuous_boundary_dot_min": 0.11843012638350864
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.34411617037359343,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.29880338586549693,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.045312784508096504,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        702.0,
+        714.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.687575844133704e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.0160386797307694e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0026938390683391156,
+          "actual_continuous_boundary_dot_min": 0.05656655314148691
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005640425813776117,
+          "actual_continuous_boundary_dot_min": 0.11844044016325206
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.34412986108480664,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.2987973085364418,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.045332552548364824,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        714.0,
+        726.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.668341784455407e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.9978152780097957e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0026934924266411825,
+          "actual_continuous_boundary_dot_min": 0.05655845964867689
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005639945478286948,
+          "actual_continuous_boundary_dot_min": 0.11842865815099984
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.3441127102267851,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.29879801942560874,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.04531469080117634,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        726.0,
+        738.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.668341784455407e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.9978152780097957e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.002693492426641181,
+          "actual_continuous_boundary_dot_min": 0.05655845964867688
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005639945478286945,
+          "actual_continuous_boundary_dot_min": 0.11842865815099986
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.34411273561202044,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.29880490880901295,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.04530782680300749,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        738.0,
+        750.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.676099718217472e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.0052257021951903e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.002693646817014667,
+          "actual_continuous_boundary_dot_min": 0.056560669352076806
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005640204264481342,
+          "actual_continuous_boundary_dot_min": 0.11843196195328975
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.3441243583718146,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.29880490880901295,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.04531944956280165,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        750.0,
+        762.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6821984135440005e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.0108573886012948e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0026938000253005565,
+          "actual_continuous_boundary_dot_min": 0.05656661294791641
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.00564034084665135,
+          "actual_continuous_boundary_dot_min": 0.11844047936435802
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.34412461920273596,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.2987946949390393,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.04532992426369664,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        762.0,
+        774.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.680479358823206e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.0093790225939046e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.002693788667755035,
+          "actual_continuous_boundary_dot_min": 0.05656388254232806
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.00564034084665135,
+          "actual_continuous_boundary_dot_min": 0.11843665222402029
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.34412462700199253,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.2988071475006649,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.04531747950132764,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        774.0,
+        786.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6731612685116914e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.0024268802654177e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.002693514241176202,
+          "actual_continuous_boundary_dot_min": 0.056557991446946114
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005640009183988434,
+          "actual_continuous_boundary_dot_min": 0.11842803243334732
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.3441173869242563,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.2988071475006649,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.045310239423591414,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        786.0,
+        798.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6731612685116914e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.0024268802654177e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0026935142411762016,
+          "actual_continuous_boundary_dot_min": 0.05655799144694612
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0056400091839884335,
+          "actual_continuous_boundary_dot_min": 0.11842803243334732
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.34411738191924884,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.2987998587025395,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.04531752321670934,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        798.0,
+        810.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6797596145146088e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.00859679582166e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0026938154925687276,
+          "actual_continuous_boundary_dot_min": 0.05656647654463547
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005640379358135508,
+          "actual_continuous_boundary_dot_min": 0.1184403204569743
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.34412641152270573,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.298794916597842,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.04533149492486371,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        810.0,
+        822.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6747749539192114e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 2.0039512961922412e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.0026935377964255776,
+          "actual_continuous_boundary_dot_min": 0.05655918174621687
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005640022317362856,
+          "actual_continuous_boundary_dot_min": 0.11842973087941662
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.34411680855958965,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.298794916597842,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.04532189196174763,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        822.0,
+        834.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6683212472390352e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.9978265034747977e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.002693537796425576,
+          "actual_continuous_boundary_dot_min": 0.056559181746216866
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005640022317362853,
+          "actual_continuous_boundary_dot_min": 0.11842973087941663
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.3441168355447302,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.2988099300599775,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.04530690548475269,
+      "actual_continuous_xy_annulus_gate_pass": true
+    },
+    {
+      "source_date_interval": [
+        834.0,
+        840.0
+      ],
+      "actual_roof_triangle_fans": [
+        {
+          "fan": 0,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.6683212472390352e-05,
+          "actual_continuous_held_triangle_count": 0
+        },
+        {
+          "fan": 1,
+          "actual_all_roof_triangles": 7656,
+          "actual_continuous_min_xy_double_area": 1.9978265034747977e-05,
+          "actual_continuous_held_triangle_count": 0
+        }
+      ],
+      "actual_boundary_rays": [
+        {
+          "name": "inner",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.002693630847211456,
+          "actual_continuous_boundary_dot_min": 0.05656081807178953
+        },
+        {
+          "name": "outer",
+          "actual_continuous_adjacent_boundary_ray_cross_min": 0.005640165649091519,
+          "actual_continuous_boundary_dot_min": 0.11843215560574895
+        }
+      ],
+      "actual_outer_boundary_edge_radial_lower_m": 0.344120683234193,
+      "actual_inner_relative_outer_center_vertex_upper_m": 0.2988099300599775,
+      "actual_disjoint_inner_outer_annulus_lower_m": 0.04531075317421546,
+      "actual_continuous_xy_annulus_gate_pass": true
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "scope": "Actual Jac source mature f474 new genuine single welded root crown, original exact corrected six real roots and true soil. Original upper trunk rings2\u201312 unchanged, only root foot new; no Jac actual optical or native acceptance claimed. Full other-wood/self-contact and age proof held.",
+  "actual_merged_grounded_host_source_sha256": "9104499655fb7e82a0c0ea40df9cfa5840cc602fa5ca5a2b291bd63cc60b319e",
+  "actual_ground_pressure_weight": 1.0,
+  "actual_mature_native_source_numeric_sha256": "498f1f97600563a2a2fe19cbf3a79b84e3ecd13359e88838db38192f315a157c",
+  "actual_mature_native_source_numeric_bytes": 75067,
+  "actual_native_and_full_contact_held": true,
+  "actual_original_upper_trunk_exact_ring_2_through_12": true,
+  "actual_original_upper_trunk_source_sha256": "3ad15ce8b2e7f6acbe40fc532ad971bb7e83037cc5fda362bc49eab9e15c41e3",
+  "actual_new_ring1_max_radial_shrink_m": 0.021159818966287793,
+  "actual_refined_radial_sector_count": 132,
+  "actual_roof_radial_ring_count": 30,
+  "actual_roof_visible_points": 2354,
+  "actual_inter_root_distal_visible_points": 0,
+  "actual_roof_outermost_surface_all_buried_max_m": -0.03599999999999999,
+  "actual_actual_root_regions": [
+    {
+      "root_axis": 1,
+      "actual_visible_dorsal_roof_points": 27,
+      "actual_visible_dorsal_max_height_m": 0.020972359977901568,
+      "actual_visible_root_max_radius_m": 0.617655174112947,
+      "actual_real_root_terminal_radius_m": 0.7180889458678116,
+      "actual_distal_surface_max_height_m": -0.03599999999999999
+    },
+    {
+      "root_axis": 2,
+      "actual_visible_dorsal_roof_points": 45,
+      "actual_visible_dorsal_max_height_m": 0.02491751332827847,
+      "actual_visible_root_max_radius_m": 0.6668579650962309,
+      "actual_real_root_terminal_radius_m": 0.7708648126047533,
+      "actual_distal_surface_max_height_m": -0.03599999999999999
+    },
+    {
+      "root_axis": 3,
+      "actual_visible_dorsal_roof_points": 16,
+      "actual_visible_dorsal_max_height_m": 0.018267844760479414,
+      "actual_visible_root_max_radius_m": 0.4707916914159992,
+      "actual_real_root_terminal_radius_m": 0.57496997370476,
+      "actual_distal_surface_max_height_m": -0.03599999999999999
+    },
+    {
+      "root_axis": 4,
+      "actual_visible_dorsal_roof_points": 35,
+      "actual_visible_dorsal_max_height_m": 0.024033049216727005,
+      "actual_visible_root_max_radius_m": 0.5151536013802546,
+      "actual_real_root_terminal_radius_m": 0.6167003806580799,
+      "actual_distal_surface_max_height_m": -0.03599999999999999
+    },
+    {
+      "root_axis": 5,
+      "actual_visible_dorsal_roof_points": 45,
+      "actual_visible_dorsal_max_height_m": 0.02709287686161746,
+      "actual_visible_root_max_radius_m": 0.6904184757368413,
+      "actual_real_root_terminal_radius_m": 0.8093044936549433,
+      "actual_distal_surface_max_height_m": -0.03599999999999999
+    },
+    {
+      "root_axis": 6,
+      "actual_visible_dorsal_roof_points": 57,
+      "actual_visible_dorsal_max_height_m": 0.03024726807005649,
+      "actual_visible_root_max_radius_m": 0.7061277739598536,
+      "actual_real_root_terminal_radius_m": 0.8030813429471704,
+      "actual_distal_surface_max_height_m": -0.03599999999999999
+    }
+  ],
+  "actual_mature_root_crown_radius_m": [
+    0.3442270785955695,
+    0.8543621221404418
+  ],
+  "actual_basal_roof_vertices": 3960,
+  "actual_underground_radial_envelope_tracks_real_root_capsule_footprint": true,
+  "actual_distal_root_burial_real_terminal_run_m": [
+    0.022,
+    0.117
+  ],
+  "actual_vertices": 4225,
+  "actual_polygon_faces": 4357,
+  "actual_edges": 8580,
+  "actual_topology_closed_oriented_manifold_euler": 2,
+  "actual_connected_components": 1,
+  "actual_minimum_native_face_fan_area_m2": 4.678739394854237e-06,
+  "actual_signed_closed_source_volume_m3": 0.734727433828274
+}

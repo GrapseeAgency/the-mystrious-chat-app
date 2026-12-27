@@ -1,0 +1,52 @@
+{
+  "actualChronologicalHalfDateSupportAndContactPending": true,
+  "actualKnownHeldRows": [
+    {
+      "frame": 138,
+      "group": "juvenile node leaf",
+      "row": 14
+    },
+    {
+      "frame": 161,
+      "group": "juvenile node leaf",
+      "row": 15
+    }
+  ],
+  "actualSourceExecutionPending": true,
+  "artAccepted": false,
+  "kind": "distinct Fagus source material collar leaf support helper and next gated actual owner transfer candidate",
+  "nativeStarted": false,
+  "roster": [
+    {
+      "bytes": 4318,
+      "path": "copper_fagus_juvenile_collar_leaf_material_seat_v12_5.py",
+      "sha256": "39935f43c978a946f4041b0d6fb0c46ace21431913a234208e20f6046bfb5406"
+    },
+    {
+      "bytes": 16290,
+      "path": "audit_copper_fagus_juvenile_age_actual_owner_transfer_v12_5_material.py",
+      "sha256": "fee92fae4edfbac2a6666ac5d67c17e5c2fd872a0fd372d7f10a4e3a7fb4e8aa"
+    },
+    {
+      "bytes": 13324,
+      "path": "audit_copper_fagus_juvenile_age_actual_owner_transfer_v12_4.py",
+      "sha256": "90c5c996f5374ee2b0ea02cd908c9a1e96b5657c7311ead4b9a3455f3e29ccda"
+    },
+    {
+      "bytes": 136899,
+      "path": "COPPER-FAGUS-JUVENILE-AGE-ACTUAL-OWNER-TRANSFER-V12-3.json",
+      "sha256": "7865aca69e61ce3d9f8b26ec84f4a6816b0766396c7bb8d4164b8357828ece3e"
+    },
+    {
+      "bytes": 39486,
+      "path": "COPPER-FAGUS-JUVENILE-APERTURE-AGE-SOURCE-V12-2.json",
+      "sha256": "3a85234714ff960a41b57447357e7c01b244093947a42d27edee4cd66689f0c9"
+    },
+    {
+      "bytes": 12675,
+      "path": "COPPER-FAGUS-TRUE-JUVENILE-APERTURE-FIVE-ACCEPTED-BIRTH-SUBSET-V11-2.json",
+      "sha256": "13de166844005d72b6af2de5b23e42833dcfe2ae541ea686227b9abb5552d325"
+    }
+  ],
+  "syntheticTranslationOnlyPassed": true
+}

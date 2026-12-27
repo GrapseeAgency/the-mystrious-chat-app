@@ -1,0 +1,27 @@
+{
+  "actual_parent_full_stock_sha256": "5c5c524f4242a3d6a2dd2c69b17d557f3a8ee4b04edd6dc0399660862fbc0b67",
+  "actual_repaired_parent_sha256": "c5210795f11ca216344755d96bfd94eae059799272d0363eaf3448f27d0c935c",
+  "candidate_author_sha256": "416e760fffed46b6ffe117d6a6b6a7da356c8767f0ce2feb0e86f3fd2240090a",
+  "candidate_bytes": 70657653,
+  "candidate_sha256": "04a970e9310d01d05100185a8b1340af1761edaeb5670d326ef5bfa66856a417",
+  "effective_guard": {
+    "address_space_bytes": 5368709120,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "author",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 80000000,
+    "socket_eperm_proofs": 3
+  },
+  "result": "success",
+  "sampled_peak_rss_kib": 837052,
+  "schema": "anuxeve.ginkgo.v54-integrated-cortex-soil-native-bounded-author-guard",
+  "scope": "Actual native physical cortex author only, not independent stock or optics.",
+  "source_author_sha256": "6bb0b113d97979d07c23182ce3380a2d49da2d08b8ae3a699013e63a38deac8b",
+  "source_plan_sha256": "41e4964b8d30f0438ec993fe329e85b854607976234d89339440f92d1d73c9d5",
+  "source_strict_proof_sha256": "51d932ad4f59a62cb9ba15680d7c505d26525d48818e7397fade831e254438f3",
+  "wall_s": 56.481
+}

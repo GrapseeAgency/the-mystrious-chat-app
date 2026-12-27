@@ -1,0 +1,44 @@
+{
+  "actual_v471_soil_source_run": false,
+  "actual_v47_geometry_and_material_chart_source_pass": true,
+  "actual_v551_cortex_source_run": false,
+  "files": [
+    {
+      "bytes": 966,
+      "path": "Ginkgo-V47-Actual-Recessed-Root-Chart-Readable-Source-Closure.json",
+      "sha256": "43910f1228110f99d91449a285623a9236f94f8d4a9a7684cc8d7d9338c0b222"
+    },
+    {
+      "bytes": 1080,
+      "path": "materialize_ginkgo_v47_exact_root_chart_cache.py",
+      "sha256": "bfa402e41704cadd38664fdc29f07951f6f230f8166a69ebca8528b7d3192c1a"
+    },
+    {
+      "bytes": 5624,
+      "path": "ginkgo_v471_recessed_root_variable_contact_soil_source.py",
+      "sha256": "faaf9bdf19b7046983cd456f8f2ab719f9ff29f7fd09d9a373ce11fd945f47cb"
+    },
+    {
+      "bytes": 3147,
+      "path": "derive_ginkgo_v471_recessed_root_physical_soil_cache.py",
+      "sha256": "805ee1b005f569d4af9772a050b6a8c678cfc14adab63b09ecea4d12d26f7a49"
+    },
+    {
+      "bytes": 4090,
+      "path": "../ginkgo-physical-cortex-v5/ginkgo_v551_recessed_root_cortex_plan.py",
+      "sha256": "c62b1684a22fbedb7a9cbdb62e16656b654bc43f9fe2d4288ef0a541d01678dd"
+    },
+    {
+      "bytes": 7300,
+      "path": "../ginkgo-physical-cortex-v5/audit_ginkgo_cortex_interiors_v551_recessed_roots.py",
+      "sha256": "5f2978d1a897e53f09d2440605629b107af8492631d8e48cd7ffe66963c7768f"
+    },
+    {
+      "bytes": 2926,
+      "path": "../ginkgo-physical-cortex-v5/Ginkgo-V532-Actual-Rounded-Root-Physical-Cortex-Readable-Source-Closure.json",
+      "sha256": "7fc42f245fe1d0bafd6dda13b11017d31adc9504e8bcb17bef83994a89319616"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v47-v471-v551-recessed-root-terrain-and-cortex-source-draft-readable-closure",
+  "scope": "Actual V47 recessed root geometry all39 local samples and exact root-only physical chart passed. Distinct new V471 true variable soil map and V551 previously real physical cortex rederivation+strict local source screen are light source draft only; source runs, native and optics pending. Original V46 native rejection and V532 physical cortex proof retained."
+}

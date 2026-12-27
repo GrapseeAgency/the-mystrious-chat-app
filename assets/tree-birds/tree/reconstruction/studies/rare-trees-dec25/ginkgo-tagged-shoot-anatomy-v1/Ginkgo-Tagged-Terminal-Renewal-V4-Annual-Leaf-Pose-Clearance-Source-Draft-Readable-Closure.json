@@ -1,0 +1,24 @@
+{
+  "actual_new_leaf_donor_clearance_source_run": false,
+  "actual_new_leaf_pose_source_run": false,
+  "actual_previous_annual_wood_source_pass": true,
+  "files": [
+    {
+      "bytes": 2485,
+      "path": "Ginkgo-Tagged-Terminal-Renewal-V32-Annual-Cohort-Native-Source-Closure.json",
+      "sha256": "5ce1545da09044ebdd45f15cfe27054b9830a6ea5ff40854a99218e90421ec88"
+    },
+    {
+      "bytes": 7518,
+      "path": "ginkgo_tagged_terminal_annual_leaf_pose_v4_source.py",
+      "sha256": "e8c6df88b3ba4d72c440ed5b89777e711cda7d4338644e0c9e2e6e1ff32f4774"
+    },
+    {
+      "bytes": 8468,
+      "path": "audit_ginkgo_tagged_terminal_annual_leaf_v4_clearance.py",
+      "sha256": "ce060d5f12bd396f130e0b2388ab63388e84f6abaac73997cb33c7dbc396fa56"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.tagged-terminal-renewal-v4-new-annual-leaf-pose-clearance-source-draft-readable-closure",
+  "scope": "True actual original annual renewal source wood and attached new nine IDs. New actual leaf donor pose generation and strict full local wood/new wood/leaf-leaf collision audit scripts written; no run while native resources reserved. Not native-ready or visual acceptance."
+}
