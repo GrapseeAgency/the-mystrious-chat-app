@@ -1,0 +1,27 @@
+{
+  "candidate_author_sha256": "d897e2d1e0b3ff8d443f8edc91e8c753111c5ca4c624327dd9d25c622cfb04e2",
+  "candidate_bytes": 60945032,
+  "candidate_sha256": "fcb8cf276cd48ea659dd2414b65479e8b55bb3b79ada74dba274bbffe627cc14",
+  "effective_guard": {
+    "address_space_bytes": 5368709120,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "author",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 80000000,
+    "socket_eperm_proofs": 3
+  },
+  "exact_native_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "result": "success",
+  "sampled_peak_rss_kib": 734400,
+  "schema": "anuxeve.ginkgo.root-v41-native-bounded-author-guard",
+  "scope": "Actual one native author only; independent stock and optics required.",
+  "source_audit_sha256": "0de9202069b7f86899fbea67449ff683c17341a73495bf0ca8dc5ae7718ba1c1",
+  "source_author_sha256": "3c500fb3a5c628c6205249333f37099521ff2717733a9551a5ae887587cacba1",
+  "source_chart_sha256": "99e8c0d94f09cb86c9b7bc61463f0f62615b835824fccadbc730680b1abc35c8",
+  "source_parent_sha256": "62eddd00158eb2fa3e4e987d7add5980f21444dbacfaa23fa74d27f8921c150c",
+  "wall_s": 126.978
+}

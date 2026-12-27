@@ -1,0 +1,52 @@
+{
+  "scope": "New native reconstructed exact archived V3/V4 structural source artist. All actual source owner/organ geometry/camera/age witness fields and original historical artist critical coordinate/phase metrics match. Original native binary not recovered, later realism source and independent stock/optics pending.",
+  "species": "silk",
+  "actual_new_structural_native_master_sha256": "36c6b475b523272caef854778a497c4d11ff81d7c17ae5e0d4421c41b7053781",
+  "actual_new_structural_native_author_sha256": "355398543e05d8f982e4645e14d8acde48210851d72fc376d97bd5b5fa78996d",
+  "actual_new_structural_native_bytes": 40472988,
+  "historical_original_author_witness_matches": {
+    "species": true,
+    "status": true,
+    "seed": true,
+    "full_profile_camera": true,
+    "native_macro_optics": true,
+    "summary": true,
+    "stable_axis_history": true,
+    "real_leaf_traits": true,
+    "leaf_anchor_witnesses": true,
+    "flower_anchor_witnesses": true,
+    "fruit_anchor_witnesses": true,
+    "life_camera_rows": true,
+    "physical_pose_frames": true
+  },
+  "historical_actual_structural_metrics_matches": {
+    "original_actor_identities_unchanged": true,
+    "existing_wood_axes_retained": true,
+    "existing_absolute_key_blocks_structurally_corrected": true,
+    "exact_offline_corrected_array_archive_sha256": true,
+    "camera_native_action_sha256": true,
+    "key_space_geometry_dates": true,
+    "maximum_supported_parent_seat_gap_m": true,
+    "maximum_child_base_to_parent_rms_radius_ratio": true,
+    "maximum_primary_branch_center_displacement_from_prior_m": true,
+    "root_toes_with_actual_visible_middle_top": true,
+    "root_toes_with_buried_distal_tip": true,
+    "existing_leaf_flower_and_fruit_actors_reseated": true,
+    "authored_node_seat_max_key_residual_m": true,
+    "early_compound_leaf_posture_actions_adjusted": true,
+    "native_zero_size_visibility_hinge_counts": true,
+    "existing_understory_blades_height_adjusted": true,
+    "maximum_actual_soil_key_relief_m": true
+  },
+  "original_native_binary_recovered": false,
+  "provenance": {
+    "scope": "Distinct native reconstructed V3/V4 source, no original historical native byte claim. Original full raw coordinate input and corrected-ring archive recovered byte-exact; exact actual new reconstructed native stock bound; archived structural artist source unchanged except input provenance binding/correct new provenance field names.",
+    "source_archived_structural_artist_sha256": "7cf5d5c7e9eda25c99c6eb28f362ad9c9ff9a72fd5dc48f4d089aa0309b3a83b",
+    "verified_reconstructed_prior_native_master_sha256": "f51d68920f048da32d957af4185af7f621fd9d123a876908df92df8a9aa7892b",
+    "verified_reconstructed_prior_native_author_sha256": "ee7bb526bdb1cfb17414d118bab4b26f0c4132dbf6e7014cc05a0f929f9bb0a7",
+    "verified_reconstructed_prior_stock_sha256": "f3a0f4d946347ac994856ce671715774928872aa22139c5a69ea6a03dca0e2db",
+    "original_historical_corrected_ring_archive_sha256": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a",
+    "original_historical_precompute_receipt_sha256": "820a36b788efb42574314b1ffb2bdcd46238b3643cdbbfa0e1be98dd165842b4",
+    "original_historical_structural_author_sha256": "0a3e26294e3e515e4f386295730d66b7a4dd160e7cdacc31755472db6c856dbe"
+  }
+}

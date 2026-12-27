@@ -1,0 +1,87 @@
+{
+  "actualAll5200OriginalGrassFootprintsStillRootClear": true,
+  "actualRedbudV9PhysicalReliefSourceContactAndOfficialParityPass": true,
+  "actual_independent_stage_plan_both_pass": true,
+  "kind": "Dec27 final current Redbud/Copper cold source recipe V4 + actual V9 physical bark + root-safe grass compatibility and prepared combined author/stock source. Source gate positive, remote native/optical execution pending.",
+  "members": [
+    {
+      "bytes": 3820,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-COLD-SPECIES-SOURCE-RECIPE-CLOSURE.json",
+      "sha256": "165f8d2e9e8bd113f142cbcc81df8b91dc7d809d42f21b02bd40ab7e332050ca"
+    },
+    {
+      "bytes": 2706,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-COLD-SPECIES-SOURCE-RECIPE-V2-CLOSURE.json",
+      "sha256": "843d4658105868cc7e33f90374b9dec3991bba8190cb83e2815ea054f244deb9"
+    },
+    {
+      "bytes": 2636,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-COLD-SPECIES-SOURCE-RECIPE-V3-CLOSURE.json",
+      "sha256": "ead24b3a7a41148a032d40c5ecf457c2befa0255324947978065196e714976a7"
+    },
+    {
+      "bytes": 6263,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-REDBUD-PHYSICAL-BARK-V9-SOURCE-CLOSURE.json",
+      "sha256": "003530d15a8a3af58f48f75d3da2c73195bf4b6d0121ab5390f506d61fd8f39a"
+    },
+    {
+      "bytes": 12801,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_cold_reconstructed_species_recipe_v4.py",
+      "sha256": "5c839ae6ca1fce3a61df10157eff6e9fc5a73528c00dbdef4e8bc51fea58058a"
+    },
+    {
+      "bytes": 37816,
+      "path": "redbud-copper-root-reconstruction-feec6f/COLD-SPECIES-RECIPE-SOURCE-ROSTER-V4.json",
+      "sha256": "dccf16b1481406b28aedeb7967206890762bbef2662abe28cd55724755df0684"
+    },
+    {
+      "bytes": 2311,
+      "path": "redbud-copper-root-reconstruction-feec6f/stage_cold_species_source_checkout_v4.py",
+      "sha256": "f40f45c1a58e01867ac5c548b08b5dc04411bde8b3ad0f41720b1cd0b46735f7"
+    },
+    {
+      "bytes": 2579,
+      "path": "redbud-copper-root-reconstruction-feec6f/COLD-SPECIES-RECIPE-INDEPENDENT-STAGE-PREFLIGHT-V4.json",
+      "sha256": "efdd5a52b54f64218761cbb86bc79b7243e2ce9ec46bc619eacc1a0d76ea58ac"
+    },
+    {
+      "bytes": 5555,
+      "path": "redbud-copper-root-reconstruction-feec6f/COLD-SPECIES-RECIPE-RUNNER-V4.md",
+      "sha256": "c1eed2ca675824e66b28ab2214e664ca62e72d5dc3a9b6ed2b12a57eee36d3ee"
+    },
+    {
+      "bytes": 4399,
+      "path": "redbud-copper-root-reconstruction-feec6f/audit_redbud_relief_groundcover_compatibility.py",
+      "sha256": "dc069a95ec5f1421c9bb8c0c81b23094dd3c5e7f97e9878ad83e6935892eb257"
+    },
+    {
+      "bytes": 5078,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-PHYSICAL-BARK-V9-GROUNDCOVER-COMPATIBILITY-PROOF.json",
+      "sha256": "7926c1dae29c0f69dd8fd801177673def85f69234083acd55817fb7a985c2607"
+    },
+    {
+      "bytes": 7664,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_root_clear_groundcover_v2.py",
+      "sha256": "f46799ab1e87715bdf5d383c4606e2acad37aadcc4c36178864d02659ded31bc"
+    },
+    {
+      "bytes": 4388,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_root_clear_groundcover_v2.py",
+      "sha256": "519a77a5f7a51d05ebe30bac4b36a09334739ca43100b187137b5ff5e460e9b8"
+    },
+    {
+      "bytes": 3751,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_reconstructed_root_clear_groundcover_v2.py",
+      "sha256": "67b82c59a7f3621795c5cc86f52606d14b6caeea838db8a7199764a61eedf52c"
+    },
+    {
+      "bytes": 3681,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_root_clear_groundcover_stock_v2.py",
+      "sha256": "28b5246e023480f19a5fb12b13c143fb5df9b57d601c553ee534a17090192c98"
+    }
+  ],
+  "nativeArtV9StartedByWorker": false,
+  "nativeColdGitHubRunnerExecuted": false,
+  "nativeOpticalAcceptance": false,
+  "source_roster_count": 162
+}

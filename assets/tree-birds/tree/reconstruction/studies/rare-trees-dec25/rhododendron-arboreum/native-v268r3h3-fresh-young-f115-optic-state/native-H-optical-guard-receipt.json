@@ -1,0 +1,32 @@
+{
+  "actual_render_source_sha256": "72ab7a6631399144e77356f1c19a82141a1a7778f82bc7d8508752efd8fbcfd1",
+  "bytes": 383739,
+  "camera_signature": "d115db6361478acbced7a0d6952863a4b5622c4abaf08d321a0c8b4b9ead7410",
+  "complete_receipt_sha256": "03a787aabdd14b427ed9063dd624c5038c0af16ae377e10b03421d0ef3ca5e9f",
+  "frame": 115,
+  "guard_proof": {
+    "guard": {
+      "as_bytes": 6442450944,
+      "blocked_syscalls": 21,
+      "cpus": [
+        0,
+        1
+      ],
+      "file_bytes": 100663296,
+      "socket_eperm_proofs": 3
+    },
+    "min_host_kib": 5410676,
+    "peak_rss_kib": 2562476,
+    "rc": 0,
+    "seconds": 75.9
+  },
+  "local_only": true,
+  "png_sha256": "c5465cd55585a51dc41556688f4cbe0cb4d7929cb4c77b7f147880ec1e4ed5a6",
+  "remote_readback_verified": false,
+  "runtime_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "scene_sha256": "12ab9c46161e5a249489358e06eec4e51866839d8f5570c9ea3d0f0eee2c5d1b",
+  "scope": "Actual local single native botanical optical study; art and full-film/app acceptance pending",
+  "shot": "young-whole",
+  "species": "rhododendron-arboreum",
+  "stock_sha256": "03f05ff0fc328e1bff7e067608c06c5481321e151a1a2984a41d20dff56592a6"
+}

@@ -1,0 +1,26 @@
+{
+  "scope": "Actual local native repaired material author and full independent stock passed. Original material target null; actual evaluated per-vertex age field verified. Guarded optical attempt held before Blender due receipt key mismatch. No remote binary or optical acceptance claim.",
+  "masterSHA256": "f9599aa118c9b3b1c010841bd5ed3116d3790e0ec5ecec9edce48c3a773201c7",
+  "members": [
+    {
+      "path": "reconstruction-checkpoints-dec27-ginkgo-v42-repaired-age/Ginkgo-V42-Author.json",
+      "sha256": "2f7b5b1e2bd22d24b3d3fae8f60fdf4e1261546e4c9b1cc2827f97261b1a2c04",
+      "bytes": 6572
+    },
+    {
+      "path": "reconstruction-checkpoints-dec27-ginkgo-v42-repaired-age/Ginkgo-V42-Author-Guard.json",
+      "sha256": "e1816bd7a97eaaf58c9359c99dcfffbafffbd696a3ca82ec9363b4b0e3db4b98",
+      "bytes": 1128
+    },
+    {
+      "path": "reconstruction-checkpoints-dec27-ginkgo-v42-repaired-age/Ginkgo-V42-Full-Stock-Guard.json",
+      "sha256": "9698a76c0c1fd87706adb569776c9e720494fc9b9e7e7050205b7a1a2e28347e",
+      "bytes": 1343
+    },
+    {
+      "path": "reconstruction-checkpoints-dec27-ginkgo-v42-repaired-age/Ginkgo-V42-Independent-Full-Stock.json",
+      "sha256": "d5f554fd6cda72587d006bb944e00f50ee8831dfd857b84c85bbdc7a9537e316",
+      "bytes": 4999
+    }
+  ]
+}

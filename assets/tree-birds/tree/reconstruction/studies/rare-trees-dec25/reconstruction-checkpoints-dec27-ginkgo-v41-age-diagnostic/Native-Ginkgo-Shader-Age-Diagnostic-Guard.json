@@ -1,0 +1,23 @@
+{
+  "actual_master_sha256": "fcb8cf276cd48ea659dd2414b65479e8b55bb3b79ada74dba274bbffe627cc14",
+  "actual_native_diagnostic_sha256": "72c9267fe236a0aa7acd1282d1ac573f71f4b3fc6e0a6575690b5a25ac779b2e",
+  "candidate": "v41",
+  "effective_guard": {
+    "address_space_bytes": 6442450944,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "reopen",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 1000000,
+    "socket_eperm_proofs": 3
+  },
+  "sampled_peak_rss_kib": 645024,
+  "schema": "anuxeve.ginkgo.shader-age-readonly-native-diagnostic-guard",
+  "scope": "Actual native diagnostic only; previous full stock hold remains.",
+  "source_script_sha256": "806abcb1416a5ff5f854a10554a6ee23d250e5625c3dbeab5a8ee518358d4579",
+  "source_stock_hold_log_sha256": "befea4709aa777d633fc17efae9b4223075be37a8f215de5c4a967027c1504c2",
+  "wall_s": 5.926
+}

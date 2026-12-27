@@ -1,0 +1,106 @@
+{
+  "actual_evaluated_connected_wood_vertex_count": 151342,
+  "actual_live_body_bounds_m": {
+    "max_m": [
+      0.3804085850715637,
+      0.49978533387184143,
+      1.4382579326629639
+    ],
+    "min_m": [
+      -0.34296029806137085,
+      -0.3183450996875763,
+      -0.01799948327243328
+    ]
+  },
+  "actual_projection": {
+    "actual_fit_point_count": 148768,
+    "camera_lens_mm": 43.0,
+    "minimum_depth_m": 3.5823686607182026,
+    "projected_x_range": [
+      0.06226289208029623,
+      0.8579816614722978
+    ],
+    "projected_y_range": [
+      0.13129888069503298,
+      0.8430758288902089
+    ]
+  },
+  "actual_visible_actor_census": {
+    "Advancing main apical vegetative bud": 1,
+    "Evergreen leaf cohort ": 6,
+    "Initial juvenile true leaves": 1,
+    "Juvenile pioneer foliage ": 7,
+    "True individual upper photosynthetic leaf ": 31
+  },
+  "camera_plan": {
+    "clip_end": 160.0,
+    "clip_start": 0.00800000037997961,
+    "lens_mm": 43.0,
+    "location": [
+      1.130042314529419,
+      -3.6274988651275635,
+      0.981598973274231
+    ],
+    "rotation_euler_xyz": [
+      1.5055973529815674,
+      -3.912404622496979e-09,
+      0.2726943790912628
+    ],
+    "rotation_quaternion": [
+      0.7230053544044495,
+      0.6773386597633362,
+      0.09292981028556824,
+      0.0991952046751976
+    ],
+    "sensor_fit": "VERTICAL",
+    "sensor_height_mm": 24.0,
+    "sensor_width_mm": 36.0,
+    "shift_x": 0.0,
+    "shift_y": 0.0
+  },
+  "camera_signature": "d115db6361478acbced7a0d6952863a4b5622c4abaf08d321a0c8b4b9ead7410",
+  "denoiser": "OPENIMAGEDENOISE",
+  "details": {
+    "actual_body_portrait_projection": {
+      "actual_fit_point_count": 148397,
+      "camera_lens_mm": 43.0,
+      "minimum_depth_m": 3.6321124136447906,
+      "projected_x_range": [
+        0.06226289208029623,
+        0.7313675574367718
+      ],
+      "projected_y_range": [
+        0.13129888069503298,
+        0.8293224487137238
+      ]
+    },
+    "actual_body_vertical_fraction": 0.6980235680186908,
+    "actual_visible_live_organ_actors_in_fit": 46,
+    "actual_visible_minor_wood_axes_in_fit": 0,
+    "exact_original_visibility_hash_before_and_after": "889dc12f3d7a1e462839d479c0e8e601cd47ea5fcd9105a7ace42ea35124de31",
+    "exact_temporary_camera_visibility_hash": "7da0b5025d0c4bf0bf3dee013e03918f47766238ac49fd0cbb3908afe61983c8",
+    "original_camera_restored": true,
+    "seasonal_camera_mode": "separate current-fit biological age inspection, not equal-scale seasonal comparison",
+    "temporary_camera_removed": true
+  },
+  "height": 640,
+  "no_scene_save": true,
+  "original_visibility_unchanged": true,
+  "outputs": [
+    {
+      "file": "frame-0115.png",
+      "frame": 115,
+      "sha256": "c5465cd55585a51dc41556688f4cbe0cb4d7929cb4c77b7f147880ec1e4ed5a6",
+      "size_bytes": 383739
+    }
+  ],
+  "samples": 24,
+  "scene_sha256": "12ab9c46161e5a249489358e06eec4e51866839d8f5570c9ea3d0f0eee2c5d1b",
+  "scope": "Actual single local native optical diagnostic only; artist pixel review, full film and app acceptance pending.",
+  "shot": "young-whole",
+  "source_frame": 115,
+  "species": "rhododendron-arboreum",
+  "stock_sha256": "03f05ff0fc328e1bff7e067608c06c5481321e151a1a2984a41d20dff56592a6",
+  "taxon": "Rhododendron arboreum Sm.",
+  "width": 360
+}

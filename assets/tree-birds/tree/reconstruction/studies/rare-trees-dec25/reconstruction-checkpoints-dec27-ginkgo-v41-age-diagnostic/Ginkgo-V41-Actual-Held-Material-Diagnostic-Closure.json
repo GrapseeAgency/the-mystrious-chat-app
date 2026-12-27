@@ -1,0 +1,26 @@
+{
+  "scope": "Actual local V41 native author passed, independent full stock failed shader age; separate guarded read-only diagnostic passed. No binary remote, full stock or optical acceptance claim.",
+  "masterSHA256": "fcb8cf276cd48ea659dd2414b65479e8b55bb3b79ada74dba274bbffe627cc14",
+  "members": [
+    {
+      "path": "reconstruction-checkpoints-dec27-ginkgo-v41-age-diagnostic/Ginkgo-Actual-Shader-Age-Diagnostic.json",
+      "sha256": "72c9267fe236a0aa7acd1282d1ac573f71f4b3fc6e0a6575690b5a25ac779b2e",
+      "bytes": 36464
+    },
+    {
+      "path": "reconstruction-checkpoints-dec27-ginkgo-v41-age-diagnostic/Native-Ginkgo-Shader-Age-Diagnostic-Guard.json",
+      "sha256": "287c98512af1c7c6a08379cbd462762b2829befc5e05028185f4fbe420641d18",
+      "bytes": 882
+    },
+    {
+      "path": "reconstruction-checkpoints-dec27-ginkgo-v41-age-diagnostic/Autumn-Gold-Ginkgo-Root-Taper-v41.author.json",
+      "sha256": "d897e2d1e0b3ff8d443f8edc91e8c753111c5ca4c624327dd9d25c622cfb04e2",
+      "bytes": 5950
+    },
+    {
+      "path": "reconstruction-checkpoints-dec27-ginkgo-v41-age-diagnostic/Native-Ginkgo-V41-Author-Guard.json",
+      "sha256": "e78ec4b8cd7faa04be46bc082b41a537074a32fc302e06905c94b2861c1b7941",
+      "bytes": 1174
+    }
+  ]
+}
