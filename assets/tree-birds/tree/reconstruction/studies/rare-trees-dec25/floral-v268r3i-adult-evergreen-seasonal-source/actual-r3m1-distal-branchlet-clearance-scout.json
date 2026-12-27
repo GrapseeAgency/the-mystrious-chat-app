@@ -1,0 +1,579 @@
+{
+  "scope": "Actual raw old donor leaf/side branch geometry vs new branchlet, both diagonal strict intersections at 5 real growth fractions; old central wood base overlap intentionally excluded. Holds retained.",
+  "species": [
+    {
+      "species": "rhododendron-arboreum",
+      "variants": [
+        {
+          "actual_trials": [
+            {
+              "azimuth_shift_rad": 0.0,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                49,
+                46
+              ]
+            },
+            {
+              "azimuth_shift_rad": 0.5235987755982988,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "selected_azimuth_shift_rad": 0.5235987755982988,
+          "selected_base_fraction": 0.975,
+          "variant": 0
+        },
+        {
+          "actual_trials": [
+            {
+              "azimuth_shift_rad": 0.0,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                38,
+                38
+              ]
+            },
+            {
+              "azimuth_shift_rad": 0.5235987755982988,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                32,
+                28
+              ]
+            },
+            {
+              "azimuth_shift_rad": -0.5235987755982988,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                14,
+                16
+              ]
+            },
+            {
+              "azimuth_shift_rad": 1.0471975511965976,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                66,
+                65
+              ]
+            },
+            {
+              "azimuth_shift_rad": -1.0471975511965976,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "selected_azimuth_shift_rad": -1.0471975511965976,
+          "selected_base_fraction": 0.975,
+          "variant": 1
+        },
+        {
+          "actual_trials": [
+            {
+              "azimuth_shift_rad": 0.0,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                64,
+                63
+              ]
+            },
+            {
+              "azimuth_shift_rad": 0.5235987755982988,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                38,
+                38
+              ]
+            },
+            {
+              "azimuth_shift_rad": -0.5235987755982988,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "selected_azimuth_shift_rad": -0.5235987755982988,
+          "selected_base_fraction": 0.975,
+          "variant": 2
+        },
+        {
+          "actual_trials": [
+            {
+              "azimuth_shift_rad": 0.0,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                56,
+                72
+              ]
+            },
+            {
+              "azimuth_shift_rad": 0.5235987755982988,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                68,
+                81
+              ]
+            },
+            {
+              "azimuth_shift_rad": -0.5235987755982988,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                78,
+                87
+              ]
+            },
+            {
+              "azimuth_shift_rad": 1.0471975511965976,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                116,
+                118
+              ]
+            },
+            {
+              "azimuth_shift_rad": -1.0471975511965976,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                138,
+                140
+              ]
+            },
+            {
+              "azimuth_shift_rad": 1.5707963267948966,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                100,
+                109
+              ]
+            },
+            {
+              "azimuth_shift_rad": -1.5707963267948966,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                69,
+                69
+              ]
+            },
+            {
+              "azimuth_shift_rad": 2.0943951023931953,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                59,
+                58
+              ]
+            },
+            {
+              "azimuth_shift_rad": -2.0943951023931953,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                75,
+                65
+              ]
+            },
+            {
+              "azimuth_shift_rad": 2.6179938779914944,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "selected_azimuth_shift_rad": 2.6179938779914944,
+          "selected_base_fraction": 0.975,
+          "variant": 3
+        },
+        {
+          "actual_trials": [
+            {
+              "azimuth_shift_rad": 0.0,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                67,
+                61
+              ]
+            },
+            {
+              "azimuth_shift_rad": 0.5235987755982988,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                26,
+                21
+              ]
+            },
+            {
+              "azimuth_shift_rad": -0.5235987755982988,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                73,
+                66
+              ]
+            },
+            {
+              "azimuth_shift_rad": 1.0471975511965976,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                55,
+                62
+              ]
+            },
+            {
+              "azimuth_shift_rad": -1.0471975511965976,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                47,
+                61
+              ]
+            },
+            {
+              "azimuth_shift_rad": 1.5707963267948966,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                54,
+                52
+              ]
+            },
+            {
+              "azimuth_shift_rad": -1.5707963267948966,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                0,
+                0,
+                0,
+                0,
+                34,
+                34
+              ]
+            },
+            {
+              "azimuth_shift_rad": 2.0943951023931953,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "selected_azimuth_shift_rad": 2.0943951023931953,
+          "selected_base_fraction": 0.975,
+          "variant": 4
+        },
+        {
+          "actual_trials": [
+            {
+              "azimuth_shift_rad": 0.0,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "selected_azimuth_shift_rad": 0.0,
+          "selected_base_fraction": 0.975,
+          "variant": 5
+        },
+        {
+          "actual_trials": [
+            {
+              "azimuth_shift_rad": 0.0,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "selected_azimuth_shift_rad": 0.0,
+          "selected_base_fraction": 0.975,
+          "variant": 6
+        },
+        {
+          "actual_trials": [
+            {
+              "azimuth_shift_rad": 0.0,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "selected_azimuth_shift_rad": 0.0,
+          "selected_base_fraction": 0.975,
+          "variant": 7
+        }
+      ]
+    },
+    {
+      "species": "camellia-japonica",
+      "variants": [
+        {
+          "actual_trials": [
+            {
+              "azimuth_shift_rad": 0.0,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "selected_azimuth_shift_rad": 0.0,
+          "selected_base_fraction": 0.975,
+          "variant": 0
+        },
+        {
+          "actual_trials": [
+            {
+              "azimuth_shift_rad": 0.0,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "selected_azimuth_shift_rad": 0.0,
+          "selected_base_fraction": 0.975,
+          "variant": 1
+        },
+        {
+          "actual_trials": [
+            {
+              "azimuth_shift_rad": 0.0,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "selected_azimuth_shift_rad": 0.0,
+          "selected_base_fraction": 0.975,
+          "variant": 2
+        },
+        {
+          "actual_trials": [
+            {
+              "azimuth_shift_rad": 0.0,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "selected_azimuth_shift_rad": 0.0,
+          "selected_base_fraction": 0.975,
+          "variant": 3
+        },
+        {
+          "actual_trials": [
+            {
+              "azimuth_shift_rad": 0.0,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "selected_azimuth_shift_rad": 0.0,
+          "selected_base_fraction": 0.975,
+          "variant": 4
+        },
+        {
+          "actual_trials": [
+            {
+              "azimuth_shift_rad": 0.0,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "selected_azimuth_shift_rad": 0.0,
+          "selected_base_fraction": 0.975,
+          "variant": 5
+        },
+        {
+          "actual_trials": [
+            {
+              "azimuth_shift_rad": 0.0,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "selected_azimuth_shift_rad": 0.0,
+          "selected_base_fraction": 0.975,
+          "variant": 6
+        },
+        {
+          "actual_trials": [
+            {
+              "azimuth_shift_rad": 0.0,
+              "base_fraction": 0.975,
+              "strict_triangle_cross_hits": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "selected_azimuth_shift_rad": 0.0,
+          "selected_base_fraction": 0.975,
+          "variant": 7
+        }
+      ]
+    }
+  ]
+}

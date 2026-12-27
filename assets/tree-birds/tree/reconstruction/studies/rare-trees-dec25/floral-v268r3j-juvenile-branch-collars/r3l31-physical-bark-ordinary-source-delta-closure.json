@@ -1,0 +1,160 @@
+{
+  "actual_final_source": {
+    "animation_plan.py": {
+      "bytes": 7266,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-45-r3l31-bark-frame-metadata/animation_plan.py",
+      "sha256": "0358381717868db064e9269a46560b4588ab69363dd21d5a187fca3ae2f70979"
+    },
+    "author.py": {
+      "bytes": 44673,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-45-r3l31-bark-frame-metadata/author.py",
+      "sha256": "f6de7aace95beb8d4d1b849d58ec03cd7a2cba0a8b573b4cc5e8485fe2d869cb"
+    },
+    "bark_refinement.py": {
+      "bytes": 7917,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-45-r3l31-bark-frame-metadata/bark_refinement.py",
+      "sha256": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5"
+    },
+    "graph_text_codec.py": {
+      "bytes": 2882,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-45-r3l31-bark-frame-metadata/graph_text_codec.py",
+      "sha256": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641"
+    },
+    "legacy_plant_graph.py": {
+      "bytes": 10733,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-45-r3l31-bark-frame-metadata/legacy_plant_graph.py",
+      "sha256": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406"
+    },
+    "native_anatomy.py": {
+      "bytes": 9185,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-45-r3l31-bark-frame-metadata/native_anatomy.py",
+      "sha256": "4c02b2e47d42e329bc25751fee8a0d45dfbf934bd07998e9f7449dd2f05581a9"
+    },
+    "organs.py": {
+      "bytes": 22482,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-45-r3l31-bark-frame-metadata/organs.py",
+      "sha256": "a4a3063a12acae32ffeb643d0bf48280ec119e7295e68df28bbe26cc637ad986"
+    },
+    "physical_bark_flakes.py": {
+      "bytes": 7313,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-45-r3l31-bark-frame-metadata/physical_bark_flakes.py",
+      "sha256": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517"
+    },
+    "plant_graph.py": {
+      "bytes": 22065,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-45-r3l31-bark-frame-metadata/plant_graph.py",
+      "sha256": "f4ce88db156d0446e4de1456dc2ff90ab9d690e86e88fb4a82d4dca84b5b7733"
+    },
+    "prior_plant_graph.py": {
+      "bytes": 8262,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-45-r3l31-bark-frame-metadata/prior_plant_graph.py",
+      "sha256": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8"
+    },
+    "root_refinement.py": {
+      "bytes": 5220,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-45-r3l31-bark-frame-metadata/root_refinement.py",
+      "sha256": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f"
+    },
+    "surface_floor.py": {
+      "bytes": 7556,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-45-r3l31-bark-frame-metadata/surface_floor.py",
+      "sha256": "bbd367b63279bf89123ae7c68e68a62a9b798557d4848ada20baf9fff3bda3ce"
+    },
+    "vascular_skin.py": {
+      "bytes": 13424,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-45-r3l31-bark-frame-metadata/vascular_skin.py",
+      "sha256": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0"
+    },
+    "vascular_skin_final.py": {
+      "bytes": 28872,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-45-r3l31-bark-frame-metadata/vascular_skin_final.py",
+      "sha256": "cacf1806435df4f88a559ff82e58570b03eea6038d89f8d290b91c55582fd844"
+    }
+  },
+  "base_closure": {
+    "bytes": 6163,
+    "sha256": "9569063e8b88654d17e91e53670e3c4490950ddddfa2974032125feea7325f73"
+  },
+  "base_closure_relative": "floral-v268r3j-juvenile-branch-collars/r3j51a-exact-author-ordinary-source-delta-closure.json",
+  "ordinary_source_bytes": 203064,
+  "ordinary_source_count": 19,
+  "ordinary_source_files": {
+    "floral-v268r3j-juvenile-branch-collars/actual-r3l-physical-bark-flake-source-audit.json": {
+      "bytes": 58416,
+      "sha256": "a9dbd78a20140c6a35249e9ab50e665e0fe588a9d65c1ab5055d5ce1e1fb7c27"
+    },
+    "floral-v268r3j-juvenile-branch-collars/actual-r3l2-all-shape-interval-bark-source-audit.json": {
+      "bytes": 45231,
+      "sha256": "623a83001cc6e2c471dd6200001f54c6e506881f444f620d9e6ec8ae43b8423c"
+    },
+    "floral-v268r3j-juvenile-branch-collars/actual-r3l2-physical-bark-flake-source-audit.json": {
+      "bytes": 4384,
+      "sha256": "caa7f9bbd725836de8684d4d79b5f1229bb73078124cfbabd0834e3fae2d09ea"
+    },
+    "floral-v268r3j-juvenile-branch-collars/actual-r3l3-midinterval-bark-quarter-source-audit.json": {
+      "bytes": 41085,
+      "sha256": "6b9d39b69efc8f28cf94abd46b36d0ba84d21983be30bc7a05551694c1f3e5d1"
+    },
+    "floral-v268r3j-juvenile-branch-collars/actual-r3l31-independent-source-replay.json": {
+      "bytes": 2870,
+      "sha256": "74fd3b5a1d05bb1174f6a4ef532d595017a63b6d4b172e55816e9787c2551ee4"
+    },
+    "floral-v268r3j-juvenile-branch-collars/audit_actual_physical_bark_flake_source.py": {
+      "bytes": 2810,
+      "sha256": "a9ee574bfcb40878670fac226108c89b2f43a34137155f7dce75d9899b1c9720"
+    },
+    "floral-v268r3j-juvenile-branch-collars/audit_midinterval_bark_quarter_source.py": {
+      "bytes": 4284,
+      "sha256": "70b5357c02ae98e0b73fdfbb6420ad278de2cfa5f1afac90ea4d304d72824f11"
+    },
+    "floral-v268r3j-juvenile-branch-collars/audit_physical_bark_all_shape_intervals_source.py": {
+      "bytes": 3868,
+      "sha256": "182de818b2550768a78d5b69e0d828c7b1777403e3a6a258ebc67441660d8378"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepare_bark_early_lift_source.py": {
+      "bytes": 1597,
+      "sha256": "77eeca124fa40875d39c98adf29db0e0479ae3a061fc2d32c51cb93363aee694"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepare_bark_shell_uniform_frame_metadata_source.py": {
+      "bytes": 1600,
+      "sha256": "719036994a6b8b0fd8dc28e6e7079a5eedb39f94d9e86a52f1d73f2a885baa3a"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepare_conservative_bark_shell_surface_source.py": {
+      "bytes": 4129,
+      "sha256": "ef806dfd0ed787565661b6175e8d85f4e43aa37c38117b99b6d299883f052978"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepare_midinterval_physical_bark_source.py": {
+      "bytes": 3357,
+      "sha256": "f399c14d400048cb74225f799b224a1384fc2c3a0e8f656c2d375140dfd07e07"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepare_physical_species_bark_flake_source.py": {
+      "bytes": 11268,
+      "sha256": "ceb2136dad0ff7c52e5d89a6473208e5b12efa2031b710a65e8cf9786f4f4770"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepared-r3l-physical-bark-source-hashes.json": {
+      "bytes": 2862,
+      "sha256": "e9294719adf10a2276919772a23ef73838a50f589f69f5a5f48f057e738b31e3"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepared-r3l1-conservative-bark-source-hashes.json": {
+      "bytes": 2933,
+      "sha256": "c2ba88b9ddfddd60b4364dc73b2814d3c62fbec2aad0e24fa2760b28267834ee"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepared-r3l2-physical-bark-lift-source-hashes.json": {
+      "bytes": 2908,
+      "sha256": "899c623b60f4353245a7cd72ca2e25b2cd56428418b1d99b17e69a735ed49434"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepared-r3l3-midinterval-bark-source-hashes.json": {
+      "bytes": 2939,
+      "sha256": "7e3233fd62e8bd9285d24571797be2031815b2aac3c9631a77ff8fe4534eef04"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepared-r3l31-bark-frame-metadata-source-hashes.json": {
+      "bytes": 2870,
+      "sha256": "74fd3b5a1d05bb1174f6a4ef532d595017a63b6d4b172e55816e9787c2551ee4"
+    },
+    "floral-v268r3j-juvenile-branch-collars/verify_actual_native_midinterval_bark_shells.py": {
+      "bytes": 3653,
+      "sha256": "b096023cfe8430acf4dc4a1e753d3fbb853bc5830f835c027fdca9dfbb75e782"
+    }
+  },
+  "scope": "Exact 5-stage cold source physical bark shell geometry, 115/31 actual mature flakes, actual mature source shape keys and quarter-date two-diagonal seating zero holds. Native/art pending. Prior held source audit retained."
+}

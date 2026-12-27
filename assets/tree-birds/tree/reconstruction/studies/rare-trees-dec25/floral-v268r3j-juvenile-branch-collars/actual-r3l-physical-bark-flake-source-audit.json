@@ -1,0 +1,2112 @@
+{
+  "scope": "Pure calculated CC source both triangle diagonals and shell geometry. Actual native subdivision and art pending. Holds are retained.",
+  "species": [
+    {
+      "actual_flake_count": 121,
+      "actual_size_range_m": [
+        0.0025173703185397754,
+        0.006055427995774167
+      ],
+      "dates": [
+        {
+          "actual_active_flakes": 0,
+          "frame": 115,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 205,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 9,
+          "frame": 263,
+          "max_top_relief_m": 0.00027387140210397075,
+          "min_bottom_signed_depth_m": 4.422776348751154e-05,
+          "min_top_relief_m": 8.916300796562157e-06
+        },
+        {
+          "actual_active_flakes": 121,
+          "frame": 365,
+          "max_top_relief_m": 0.0020488015103382615,
+          "min_bottom_signed_depth_m": -0.0014043410127211322,
+          "min_top_relief_m": -0.003264637551745157
+        },
+        {
+          "actual_active_flakes": 121,
+          "frame": 430,
+          "max_top_relief_m": 0.0020570616604614466,
+          "min_bottom_signed_depth_m": -0.0014128778813443771,
+          "min_top_relief_m": -0.0032914923728694827
+        },
+        {
+          "actual_active_flakes": 121,
+          "frame": 533,
+          "max_top_relief_m": 0.0020917769571275097,
+          "min_bottom_signed_depth_m": -0.0014486907390380195,
+          "min_top_relief_m": -0.0034051213326945235
+        },
+        {
+          "actual_active_flakes": 121,
+          "frame": 648,
+          "max_top_relief_m": 0.002132166247645412,
+          "min_bottom_signed_depth_m": -0.0014902218165126155,
+          "min_top_relief_m": -0.0035389167773349265
+        },
+        {
+          "actual_active_flakes": 121,
+          "frame": 720,
+          "max_top_relief_m": 0.0021420953582465107,
+          "min_bottom_signed_depth_m": -0.0015004089965400334,
+          "min_top_relief_m": -0.0035720776557174117
+        }
+      ],
+      "holds": [
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0010266959445757447,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 365,
+          "top_signed_depth": -0.0015144577070230196,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.001032490053973782,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 365,
+          "top_signed_depth": -0.0014724911831631214,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0014043410127211322,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 365,
+          "top_signed_depth": -0.001850660064250056,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0012857471564008624,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 365,
+          "top_signed_depth": -0.0020488015103382615,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0006197062836594481,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 365,
+          "top_signed_depth": -0.0018888318706886701,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00040458363264339473,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 365,
+          "top_signed_depth": -0.0011247007146789766,
+          "vertex": 5
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0004944398680667184,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 365,
+          "top_signed_depth": -0.0009383613633036487,
+          "vertex": 6
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.00210578607655972,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 365,
+          "top_signed_depth": 0.0011081221587823822,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0026168015143712563,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 365,
+          "top_signed_depth": 0.0021373846328737096,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0037046377798756825,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 365,
+          "top_signed_depth": 0.003264637551745157,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0037124303096422186,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 365,
+          "top_signed_depth": 0.0032639777616065356,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.002250064725625573,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 365,
+          "top_signed_depth": 0.0014573813333716695,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0016229855322603018,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 365,
+          "top_signed_depth": 0.000357681520309881,
+          "vertex": 5
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0016785643637547089,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 365,
+          "top_signed_depth": 0.0009852835427265198,
+          "vertex": 6
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -9.197781023810539e-05,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 365,
+          "top_signed_depth": -0.0012933595197076675,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00026713591869815005,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 365,
+          "top_signed_depth": -0.0012192892782120397,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0002863417861614286,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 365,
+          "top_signed_depth": -0.0007556750397789986,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00024521817354765564,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 365,
+          "top_signed_depth": -0.0006852181804153298,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0002036007508159648,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 365,
+          "top_signed_depth": -0.0006560929854619618,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0001577445107606187,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 365,
+          "top_signed_depth": -0.000994663329945149,
+          "vertex": 5
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00011328001303829943,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 365,
+          "top_signed_depth": -0.000661908907908572,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00016840271640001706,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 365,
+          "top_signed_depth": -0.0013216329015324493,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00012057894614987444,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 365,
+          "top_signed_depth": -0.0010764442352664304,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -5.818009099761083e-05,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 365,
+          "top_signed_depth": -0.0005215404676805767,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -6.290928982403661e-05,
+          "diagonal": 1,
+          "flake": 88,
+          "frame": 365,
+          "top_signed_depth": -0.0003209549590303816,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00011072437036983318,
+          "diagonal": 1,
+          "flake": 88,
+          "frame": 365,
+          "top_signed_depth": -0.000370793747154331,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00012490474433916518,
+          "diagonal": 1,
+          "flake": 88,
+          "frame": 365,
+          "top_signed_depth": -0.0005412570272508502,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00010469554856819112,
+          "diagonal": 1,
+          "flake": 88,
+          "frame": 365,
+          "top_signed_depth": -0.0008483500648634976,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -4.623205439921243e-05,
+          "diagonal": 1,
+          "flake": 88,
+          "frame": 365,
+          "top_signed_depth": -0.0005001520654152356,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -8.951427423186103e-05,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 365,
+          "top_signed_depth": -0.00132643568620809,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00010861352595223238,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 365,
+          "top_signed_depth": -0.000992694647902494,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00024316861694169384,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 365,
+          "top_signed_depth": -0.000701301039376201,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00021160725154889727,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 365,
+          "top_signed_depth": -0.000651607251549112,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -4.16615031690132e-05,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 365,
+          "top_signed_depth": -0.0005027199818171108,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0006146987045492424,
+          "diagonal": 1,
+          "flake": 110,
+          "frame": 365,
+          "top_signed_depth": 3.7597767169936504e-05,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0005862401314505673,
+          "diagonal": 1,
+          "flake": 110,
+          "frame": 365,
+          "top_signed_depth": 0.00014594665193487058,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0005239631081099945,
+          "diagonal": 1,
+          "flake": 110,
+          "frame": 365,
+          "top_signed_depth": 8.345340253836075e-05,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0010335350049162494,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 430,
+          "top_signed_depth": -0.0015212967673635246,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0010390726268196154,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 430,
+          "top_signed_depth": -0.0014790737560089627,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0014128778813443771,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 430,
+          "top_signed_depth": -0.001859196932873299,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0012940073065240538,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 430,
+          "top_signed_depth": -0.0020570616604614466,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0006243127011000785,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 430,
+          "top_signed_depth": -0.001893438288129304,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0004080099413355163,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 430,
+          "top_signed_depth": -0.001128127023371085,
+          "vertex": 5
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0004983591054626798,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 430,
+          "top_signed_depth": -0.000942280600699602,
+          "vertex": 6
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.002120319135937428,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 430,
+          "top_signed_depth": 0.001122655218160097,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.002635272781689375,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 430,
+          "top_signed_depth": 0.002155855900191835,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0037314926009999823,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 430,
+          "top_signed_depth": 0.0032914923728694827,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.003734700986305011,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 430,
+          "top_signed_depth": 0.0032862484382693105,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0022630101278528266,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 430,
+          "top_signed_depth": 0.0014703267355989063,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0016319321494813385,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 430,
+          "top_signed_depth": 0.00036662813753094196,
+          "vertex": 5
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0016878653984088205,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 430,
+          "top_signed_depth": 0.0009945845773806313,
+          "vertex": 6
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -9.382469492315369e-05,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 430,
+          "top_signed_depth": -0.0012952064043927178,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0002699857965204443,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 430,
+          "top_signed_depth": -0.0012221391560343349,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0002893040235401483,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 430,
+          "top_signed_depth": -0.0007586372771577223,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00024793982659033413,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 430,
+          "top_signed_depth": -0.0006879398334580055,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00020607893059889875,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 430,
+          "top_signed_depth": -0.0006585711652448969,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00015998072926363738,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 430,
+          "top_signed_depth": -0.0009968995484481735,
+          "vertex": 5
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00011209409581744339,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 430,
+          "top_signed_depth": -0.0006749200897048045,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00017094358067874576,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 430,
+          "top_signed_depth": -0.0013540163848947827,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00012113453991418394,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 430,
+          "top_signed_depth": -0.0011017351542815742,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -5.614537022554192e-05,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 430,
+          "top_signed_depth": -0.0005314963168728239,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -3.6625106303863636e-05,
+          "diagonal": 1,
+          "flake": 88,
+          "frame": 430,
+          "top_signed_depth": -0.0004800859333752043,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -6.98803498558747e-05,
+          "diagonal": 1,
+          "flake": 88,
+          "frame": 430,
+          "top_signed_depth": -0.0007798290951327229,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -4.0505906275854166e-05,
+          "diagonal": 1,
+          "flake": 88,
+          "frame": 430,
+          "top_signed_depth": -0.0013085584964313219,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -9.396478421703025e-05,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 430,
+          "top_signed_depth": -0.0013308861961932508,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00011333866433930563,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 430,
+          "top_signed_depth": -0.00099741978628955,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0002498285248235756,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 430,
+          "top_signed_depth": -0.000707960947258049,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0002179298872337872,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 430,
+          "top_signed_depth": -0.0006579298872339702,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -4.5494595294695545e-05,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 430,
+          "top_signed_depth": -0.0005065530739427633,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0006274044576806617,
+          "diagonal": 1,
+          "flake": 110,
+          "frame": 430,
+          "top_signed_depth": 5.030352030139254e-05,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0005980297741409755,
+          "diagonal": 1,
+          "flake": 110,
+          "frame": 430,
+          "top_signed_depth": 0.00015773629462534673,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0005337479900166062,
+          "diagonal": 1,
+          "flake": 110,
+          "frame": 430,
+          "top_signed_depth": 9.323828444503231e-05,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0010622778249736095,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 533,
+          "top_signed_depth": -0.0015500395874208871,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0010666870548949612,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 533,
+          "top_signed_depth": -0.0015066881840843126,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0014486907390380195,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 533,
+          "top_signed_depth": -0.0018950097905669576,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0013287226031901132,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 533,
+          "top_signed_depth": -0.0020917769571275097,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00064367229452562,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 533,
+          "top_signed_depth": -0.0019127978815548384,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00042240983975657846,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 533,
+          "top_signed_depth": -0.0011425269217921572,
+          "vertex": 5
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0005148306570539085,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 533,
+          "top_signed_depth": -0.0009587521522908383,
+          "vertex": 6
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0021818118717303733,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 533,
+          "top_signed_depth": 0.001184147953953063,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0027134289862045234,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 533,
+          "top_signed_depth": 0.0022340121047069563,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.003845121560825028,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 533,
+          "top_signed_depth": 0.0034051213326945235,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.003827981301848486,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 533,
+          "top_signed_depth": 0.003379528753812776,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.002317231704631972,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 533,
+          "top_signed_depth": 0.001524548312378052,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.00166940488953597,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 533,
+          "top_signed_depth": 0.0004041008775855517,
+          "vertex": 5
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0017268226092988991,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 533,
+          "top_signed_depth": 0.0010335417882707126,
+          "vertex": 6
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00010160044767142661,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 533,
+          "top_signed_depth": -0.0013029821571410038,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00028198230496736377,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 533,
+          "top_signed_depth": -0.0012341356644812557,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00030177350747995907,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 533,
+          "top_signed_depth": -0.0007711067610975338,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00025939657517815874,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 533,
+          "top_signed_depth": -0.0006993965820458364,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00021651078296335585,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 533,
+          "top_signed_depth": -0.0006690030176093581,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00016939565500931559,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 533,
+          "top_signed_depth": -0.001006314474193859,
+          "vertex": 5
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00013254569977382387,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 533,
+          "top_signed_depth": -0.0006953716936612092,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00019546377347070978,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 533,
+          "top_signed_depth": -0.0013785365776867195,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0001425306827339766,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 533,
+          "top_signed_depth": -0.001123131297101336,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -7.346535717804192e-05,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 533,
+          "top_signed_depth": -0.0005488163038252877,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -4.622495722034955e-05,
+          "diagonal": 1,
+          "flake": 88,
+          "frame": 533,
+          "top_signed_depth": -0.0004896857842917288,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -8.072421537752919e-05,
+          "diagonal": 1,
+          "flake": 88,
+          "frame": 533,
+          "top_signed_depth": -0.0007906729606543738,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -5.04210354889332e-05,
+          "diagonal": 1,
+          "flake": 88,
+          "frame": 533,
+          "top_signed_depth": -0.0013184736256443884,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00011268021667415064,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 533,
+          "top_signed_depth": -0.0013496016286503934,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00013320897327642384,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 533,
+          "top_signed_depth": -0.001017290095226685,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0002778349907228664,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 533,
+          "top_signed_depth": -0.0007359674131573876,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00024458161036086006,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 533,
+          "top_signed_depth": -0.0006845816103610836,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -6.165217816766436e-05,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 533,
+          "top_signed_depth": -0.0005227106568157517,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0006809870087792268,
+          "diagonal": 1,
+          "flake": 110,
+          "frame": 533,
+          "top_signed_depth": 0.0001038860713999123,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0006477489151759677,
+          "diagonal": 1,
+          "flake": 110,
+          "frame": 533,
+          "top_signed_depth": 0.0002074554356603149,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0005750126777003318,
+          "diagonal": 1,
+          "flake": 110,
+          "frame": 533,
+          "top_signed_depth": 0.00013450297212871425,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0010957184756691294,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 648,
+          "top_signed_depth": -0.0015834802381163903,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.001098710663891127,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 648,
+          "top_signed_depth": -0.0015387117930804742,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0014902218165126155,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 648,
+          "top_signed_depth": -0.001936540868041542,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.001369111893708007,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 648,
+          "top_signed_depth": -0.002132166247645412,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0006661960900355586,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 648,
+          "top_signed_depth": -0.0019353216770647804,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.000439163309742773,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 648,
+          "top_signed_depth": -0.001159280391778347,
+          "vertex": 5
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0005339943787094738,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 648,
+          "top_signed_depth": -0.0009779158739463966,
+          "vertex": 6
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.002254218131017088,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 648,
+          "top_signed_depth": 0.0012565542132397768,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0028054560904797743,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 648,
+          "top_signed_depth": 0.0023260392089822367,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.003978917005465409,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 648,
+          "top_signed_depth": 0.0035389167773349265,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.00393584933382191,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 648,
+          "top_signed_depth": 0.003487396785786225,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0023799327658750144,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 648,
+          "top_signed_depth": 0.0015872493736211106,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0017127378338854555,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 648,
+          "top_signed_depth": 0.00044743382193507025,
+          "vertex": 5
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0017718721746375094,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 648,
+          "top_signed_depth": 0.001078591353609356,
+          "vertex": 6
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00011067517633741436,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 648,
+          "top_signed_depth": -0.0013120568858069827,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00029597897104591134,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 648,
+          "top_signed_depth": -0.0012481323305598,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0003163220074580733,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 648,
+          "top_signed_depth": -0.0007856552610756445,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0002727634881461523,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 648,
+          "top_signed_depth": -0.0007127634950138266,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0002286819204882577,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 648,
+          "top_signed_depth": -0.0006811741551342568,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00018038338819971673,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 648,
+          "top_signed_depth": -0.0010173022073842557,
+          "vertex": 5
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -3.540145814616751e-05,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 648,
+          "top_signed_depth": -0.0004755889104961234,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00015603127884007803,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 648,
+          "top_signed_depth": -0.0007188572727274112,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00022370103813262488,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 648,
+          "top_signed_depth": -0.0014067738423486228,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00016717031557342935,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 648,
+          "top_signed_depth": -0.0011477709299407858,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -9.341092039894371e-05,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 648,
+          "top_signed_depth": -0.0005687618670462077,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -3.977324383735461e-05,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 648,
+          "top_signed_depth": -0.0004896062553626438,
+          "vertex": 6
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -5.745883277186453e-05,
+          "diagonal": 1,
+          "flake": 88,
+          "frame": 648,
+          "top_signed_depth": -0.0005009196598432171,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -9.341385366745596e-05,
+          "diagonal": 1,
+          "flake": 88,
+          "frame": 648,
+          "top_signed_depth": -0.0008033625989442915,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -6.203465656069322e-05,
+          "diagonal": 1,
+          "flake": 88,
+          "frame": 648,
+          "top_signed_depth": -0.0013300872467161696,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00013447302613425817,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 648,
+          "top_signed_depth": -0.0013713944381104856,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00015634655546022878,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 648,
+          "top_signed_depth": -0.001040427677410486,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00031044655748167695,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 648,
+          "top_signed_depth": -0.0007685789799161549,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0002757499451795476,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 648,
+          "top_signed_depth": -0.0007157499451797507,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -8.05479527651963e-05,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 648,
+          "top_signed_depth": -0.0005416064314132715,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -4.032883827456601e-05,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 648,
+          "top_signed_depth": -0.0012678706830115145,
+          "vertex": 6
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.000743685641971208,
+          "diagonal": 1,
+          "flake": 110,
+          "frame": 648,
+          "top_signed_depth": 0.00016658470459192693,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0007059268503891168,
+          "diagonal": 1,
+          "flake": 110,
+          "frame": 648,
+          "top_signed_depth": 0.0002656333708734533,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.000623297790368821,
+          "diagonal": 1,
+          "flake": 110,
+          "frame": 648,
+          "top_signed_depth": 0.00018278808479723081,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0011039393657880365,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 720,
+          "top_signed_depth": -0.0015917011282353065,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0011065657519314137,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 720,
+          "top_signed_depth": -0.0015465668811207513,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0015004089965400334,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 720,
+          "top_signed_depth": -0.0019467280480689438,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0013790410043091153,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 720,
+          "top_signed_depth": -0.0021420953582465107,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0006717332325282064,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 720,
+          "top_signed_depth": -0.0019408588195574295,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00044328190292211345,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 720,
+          "top_signed_depth": -0.001163398984957682,
+          "vertex": 5
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0005387054966668963,
+          "diagonal": 1,
+          "flake": 2,
+          "frame": 720,
+          "top_signed_depth": -0.0009826269919038213,
+          "vertex": 6
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.002272163847814787,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 720,
+          "top_signed_depth": 0.0012744999300374543,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0028282647864034,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 720,
+          "top_signed_depth": 0.002348847904905827,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0040120778838479325,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 720,
+          "top_signed_depth": 0.0035720776557174117,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.003962256618329543,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 720,
+          "top_signed_depth": 0.003513804070293845,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.002395282677548397,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 720,
+          "top_signed_depth": 0.0016025992852944898,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0017233462168238945,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 720,
+          "top_signed_depth": 0.000458042204873496,
+          "vertex": 5
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0017829008053363022,
+          "diagonal": 1,
+          "flake": 58,
+          "frame": 720,
+          "top_signed_depth": 0.0010896199843081235,
+          "vertex": 6
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00011291070326757875,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 720,
+          "top_signed_depth": -0.0013142924127371443,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00029942639645163426,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 720,
+          "top_signed_depth": -0.0012515797559655224,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00031990535138856494,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 720,
+          "top_signed_depth": -0.0007892386050061374,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00027605580326629147,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 720,
+          "top_signed_depth": -0.0007160558101339649,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00023167971213981298,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 720,
+          "top_signed_depth": -0.0006841719467858112,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00018309017694819187,
+          "diagonal": 1,
+          "flake": 70,
+          "frame": 720,
+          "top_signed_depth": -0.0010200089961327295,
+          "vertex": 5
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -3.928891365909345e-05,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 720,
+          "top_signed_depth": -0.0004794763660090375,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00016175483609217464,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 720,
+          "top_signed_depth": -0.00072458082997955,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00023059552209528844,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 720,
+          "top_signed_depth": -0.0014136683263113571,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00017318639239573153,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 720,
+          "top_signed_depth": -0.0011537870067630887,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -9.828088097758057e-05,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 720,
+          "top_signed_depth": -0.0005736318276248712,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -3.0844555875105425e-05,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 720,
+          "top_signed_depth": -0.0004708446322456691,
+          "vertex": 5
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -4.3727242127718045e-05,
+          "diagonal": 1,
+          "flake": 77,
+          "frame": 720,
+          "top_signed_depth": -0.0004935602536530267,
+          "vertex": 6
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -6.023127651046685e-05,
+          "diagonal": 1,
+          "flake": 88,
+          "frame": 720,
+          "top_signed_depth": -0.0005036921035818216,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -9.654556970444359e-05,
+          "diagonal": 1,
+          "flake": 88,
+          "frame": 720,
+          "top_signed_depth": -0.0008064943149813032,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -6.490258786602315e-05,
+          "diagonal": 1,
+          "flake": 88,
+          "frame": 720,
+          "top_signed_depth": -0.0013329551780214693,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0001398328798662261,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 720,
+          "top_signed_depth": -0.0013767542918424556,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00016203715062848426,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 720,
+          "top_signed_depth": -0.0010461182725787531,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0003184672410065586,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 720,
+          "top_signed_depth": -0.0007765996634410302,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0002834385808668627,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 720,
+          "top_signed_depth": -0.0007234385808670684,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -8.520918114827917e-05,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 720,
+          "top_signed_depth": -0.0005462676597963696,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -4.436630437188074e-05,
+          "diagonal": 1,
+          "flake": 101,
+          "frame": 720,
+          "top_signed_depth": -0.0012719081491088388,
+          "vertex": 6
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0007591558485635128,
+          "diagonal": 1,
+          "flake": 110,
+          "frame": 720,
+          "top_signed_depth": 0.00018205491118420517,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0007202816238673212,
+          "diagonal": 1,
+          "flake": 110,
+          "frame": 720,
+          "top_signed_depth": 0.0002799881443516617,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": 0.0006352116173581107,
+          "diagonal": 1,
+          "flake": 110,
+          "frame": 720,
+          "top_signed_depth": 0.00019470191178647944,
+          "vertex": 4
+        }
+      ],
+      "species": "rhododendron-arboreum"
+    },
+    {
+      "actual_flake_count": 33,
+      "actual_size_range_m": [
+        0.0016041828566055133,
+        0.0032012358332551135
+      ],
+      "dates": [
+        {
+          "actual_active_flakes": 0,
+          "frame": 115,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 205,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 263,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 18,
+          "frame": 365,
+          "max_top_relief_m": 0.00017727057879050819,
+          "min_bottom_signed_depth_m": -9.672596935767104e-05,
+          "min_top_relief_m": 2.7342488678908008e-06
+        },
+        {
+          "actual_active_flakes": 33,
+          "frame": 430,
+          "max_top_relief_m": 0.0007460048545189434,
+          "min_bottom_signed_depth_m": -0.00048711522247065685,
+          "min_top_relief_m": 4.835862190666526e-05
+        },
+        {
+          "actual_active_flakes": 33,
+          "frame": 533,
+          "max_top_relief_m": 0.0007901779281459112,
+          "min_bottom_signed_depth_m": -0.0005012386066634702,
+          "min_top_relief_m": 6.192021702492704e-05
+        },
+        {
+          "actual_active_flakes": 33,
+          "frame": 648,
+          "max_top_relief_m": 0.0008118374338236509,
+          "min_bottom_signed_depth_m": -0.0005228981123412212,
+          "min_top_relief_m": 6.164569405616743e-05
+        },
+        {
+          "actual_active_flakes": 33,
+          "frame": 720,
+          "max_top_relief_m": 0.000817142709683322,
+          "min_bottom_signed_depth_m": -0.0005282033882008834,
+          "min_top_relief_m": 6.157812140313508e-05
+        }
+      ],
+      "holds": [
+        {
+          "axis": 0,
+          "bottom_signed_depth": -8.300991836487342e-05,
+          "diagonal": 1,
+          "flake": 13,
+          "frame": 365,
+          "top_signed_depth": -0.00017727057879050819,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -8.659678861333469e-05,
+          "diagonal": 1,
+          "flake": 13,
+          "frame": 365,
+          "top_signed_depth": -0.00014871356037953458,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -9.672596935767104e-05,
+          "diagonal": 1,
+          "flake": 13,
+          "frame": 365,
+          "top_signed_depth": -0.00015536358745247037,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -9.321792150818001e-05,
+          "diagonal": 1,
+          "flake": 13,
+          "frame": 365,
+          "top_signed_depth": -0.00015208502683317063,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -7.896959130821768e-05,
+          "diagonal": 1,
+          "flake": 13,
+          "frame": 365,
+          "top_signed_depth": -0.00015361015639089984,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -6.359383520822551e-05,
+          "diagonal": 1,
+          "flake": 13,
+          "frame": 365,
+          "top_signed_depth": -0.00016910483961167608,
+          "vertex": 5
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -6.968990592323299e-05,
+          "diagonal": 1,
+          "flake": 13,
+          "frame": 365,
+          "top_signed_depth": -0.00014640406157484482,
+          "vertex": 6
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -7.731627160679294e-05,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 430,
+          "top_signed_depth": -0.0002597196994997356,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00011555226140789272,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 430,
+          "top_signed_depth": -0.00029475226140792136,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00039656668727517833,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 430,
+          "top_signed_depth": -0.0005793250910678932,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00048711522247065685,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 430,
+          "top_signed_depth": -0.0007460048545189434,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0003375812806860362,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 430,
+          "top_signed_depth": -0.0006530607003901491,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00024032614590049976,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 430,
+          "top_signed_depth": -0.00044899133418172286,
+          "vertex": 5
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0002707282283567627,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 430,
+          "top_signed_depth": -0.000450046038308366,
+          "vertex": 6
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -6.888665837221902e-05,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 533,
+          "top_signed_depth": -0.0002688866583722496,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00039089066328812686,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 533,
+          "top_signed_depth": -0.0005948620960924878,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0005012386066634702,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 533,
+          "top_signed_depth": -0.0007901779281459112,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0003291624146883678,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 533,
+          "top_signed_depth": -0.0006812599813224487,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00021724606282741193,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 533,
+          "top_signed_depth": -0.00045013131760555713,
+          "vertex": 5
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00025223126093530874,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 533,
+          "top_signed_depth": -0.0004523627452562825,
+          "vertex": 6
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -7.452936285467032e-05,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 648,
+          "top_signed_depth": -0.0002745293628546743,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00040615275252523983,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 648,
+          "top_signed_depth": -0.000610124185329586,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0005228981123412212,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 648,
+          "top_signed_depth": -0.0008118374338236509,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0003448224779343034,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 648,
+          "top_signed_depth": -0.0006969200445683549,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0002290041585643319,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 648,
+          "top_signed_depth": -0.00046188941334245715,
+          "vertex": 5
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0002652091168238639,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 648,
+          "top_signed_depth": -0.0004653406011448315,
+          "vertex": 6
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -3.264207891954706e-05,
+          "diagonal": 1,
+          "flake": 13,
+          "frame": 648,
+          "top_signed_depth": -0.00023342600631681842,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -3.0464206990908627e-05,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 720,
+          "top_signed_depth": -0.00023403946133571807,
+          "vertex": 0
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -7.59054537158465e-05,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 720,
+          "top_signed_depth": -0.00027590545371584995,
+          "vertex": 1
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00040987473045030816,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 720,
+          "top_signed_depth": -0.0006138461632546741,
+          "vertex": 2
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0005282033882008834,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 720,
+          "top_signed_depth": -0.000817142709683322,
+          "vertex": 3
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00034865825132338366,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 720,
+          "top_signed_depth": -0.0007007558179574545,
+          "vertex": 4
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.00023188418465522613,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 720,
+          "top_signed_depth": -0.00046476943943337046,
+          "vertex": 5
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -0.0002683879107714054,
+          "diagonal": 1,
+          "flake": 12,
+          "frame": 720,
+          "top_signed_depth": -0.0004685193950924039,
+          "vertex": 6
+        },
+        {
+          "axis": 0,
+          "bottom_signed_depth": -3.3517696568997217e-05,
+          "diagonal": 1,
+          "flake": 13,
+          "frame": 720,
+          "top_signed_depth": -0.00023430162396625016,
+          "vertex": 3
+        }
+      ],
+      "species": "camellia-japonica"
+    }
+  ]
+}

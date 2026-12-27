@@ -1,0 +1,124 @@
+{
+  "actual_final_source": {
+    "animation_plan.py": {
+      "bytes": 7266,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-48-r3j51c-native-python-cache/animation_plan.py",
+      "sha256": "0358381717868db064e9269a46560b4588ab69363dd21d5a187fca3ae2f70979"
+    },
+    "author.py": {
+      "bytes": 44710,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-48-r3j51c-native-python-cache/author.py",
+      "sha256": "5480319ee414f13423991e2877a8791652ec4dc16a578f833697b839e53fae7d"
+    },
+    "bark_refinement.py": {
+      "bytes": 7917,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-48-r3j51c-native-python-cache/bark_refinement.py",
+      "sha256": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5"
+    },
+    "graph_text_codec.py": {
+      "bytes": 2882,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-48-r3j51c-native-python-cache/graph_text_codec.py",
+      "sha256": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641"
+    },
+    "legacy_plant_graph.py": {
+      "bytes": 10733,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-48-r3j51c-native-python-cache/legacy_plant_graph.py",
+      "sha256": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406"
+    },
+    "native_anatomy.py": {
+      "bytes": 7032,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-48-r3j51c-native-python-cache/native_anatomy.py",
+      "sha256": "1241f0d32699a0393bd07d4a36ae3b152d66ef2faa3ef5bd2159dac773f55848"
+    },
+    "native_metric_source_cache.py": {
+      "bytes": 4481,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-48-r3j51c-native-python-cache/native_metric_source_cache.py",
+      "sha256": "ce85652db2701452120870a369862d4f612068d78d9c96f696578e3ad421f2ed"
+    },
+    "organs.py": {
+      "bytes": 22482,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-48-r3j51c-native-python-cache/organs.py",
+      "sha256": "a4a3063a12acae32ffeb643d0bf48280ec119e7295e68df28bbe26cc637ad986"
+    },
+    "plant_graph.py": {
+      "bytes": 22065,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-48-r3j51c-native-python-cache/plant_graph.py",
+      "sha256": "f4ce88db156d0446e4de1456dc2ff90ab9d690e86e88fb4a82d4dca84b5b7733"
+    },
+    "prior_plant_graph.py": {
+      "bytes": 8262,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-48-r3j51c-native-python-cache/prior_plant_graph.py",
+      "sha256": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8"
+    },
+    "root_refinement.py": {
+      "bytes": 5220,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-48-r3j51c-native-python-cache/root_refinement.py",
+      "sha256": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f"
+    },
+    "surface_floor.py": {
+      "bytes": 7556,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-48-r3j51c-native-python-cache/surface_floor.py",
+      "sha256": "bbd367b63279bf89123ae7c68e68a62a9b798557d4848ada20baf9fff3bda3ce"
+    },
+    "vascular_skin.py": {
+      "bytes": 13424,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-48-r3j51c-native-python-cache/vascular_skin.py",
+      "sha256": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0"
+    },
+    "vascular_skin_final.py": {
+      "bytes": 28872,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-48-r3j51c-native-python-cache/vascular_skin_final.py",
+      "sha256": "cacf1806435df4f88a559ff82e58570b03eea6038d89f8d290b91c55582fd844"
+    }
+  },
+  "base_closure": {
+    "bytes": 6043,
+    "sha256": "b502f0b1d91c7f1d7dd557635dfda88e43de2c49c5149dca613505c29eccd54f"
+  },
+  "base_closure_relative": "floral-v268r3j-juvenile-branch-collars/r3j51b-separable-metric-ordinary-source-delta-closure.json",
+  "ordinary_source_bytes": 33716,
+  "ordinary_source_count": 10,
+  "ordinary_source_files": {
+    "floral-v268r3j-juvenile-branch-collars/actual-bundled-native-python-graph-identity-audit.json": {
+      "bytes": 879,
+      "sha256": "d07845cebec522e4c283b0d364dbccddd9f58224f861c8651d5007e2d33033ab"
+    },
+    "floral-v268r3j-juvenile-branch-collars/actual-camellia-r3j51c-cross-runtime-cache-audit.json": {
+      "bytes": 931,
+      "sha256": "4c5f6f62c3b904266b77af059a3fa54bfefc68651791ca78d2813d7c5cd10fdd"
+    },
+    "floral-v268r3j-juvenile-branch-collars/actual-camellia-r3j51c-native-python-cache-manifest.json": {
+      "bytes": 7554,
+      "sha256": "dc6a0ddda3aa8e7912f0cb8ec619535b45cd7f8443ff17f20633fb95ca950390"
+    },
+    "floral-v268r3j-juvenile-branch-collars/actual-r3j51c-independent-ordinary-source-replay.json": {
+      "bytes": 2943,
+      "sha256": "c6f70804df08f98b692c642f1237165284108b1f9c98e0fb775a6560c8de0559"
+    },
+    "floral-v268r3j-juvenile-branch-collars/audit_bundled_native_python_graph_identity.py": {
+      "bytes": 1627,
+      "sha256": "5d50ff7124194a68fd0607010577e9e0f5819cf2d77ee256a90ab2c29aa79cd1"
+    },
+    "floral-v268r3j-juvenile-branch-collars/audit_metric_cache_runtime_equivalence.py": {
+      "bytes": 2575,
+      "sha256": "b5578810942fa2f79da206262d1475f71ebde52982430c9a9eabadef20ee4ee7"
+    },
+    "floral-v268r3j-juvenile-branch-collars/guard_r3j51c_exact_native_python_cache_author_reopen.py": {
+      "bytes": 8784,
+      "sha256": "a5f888206a4cb81f5182689bc5d934b13ed5dcc8d2c05f813fc7a023cb278f55"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepare_native_python_exact_metric_cache_source.py": {
+      "bytes": 2452,
+      "sha256": "0b582c4c518f6f637ebd48bc9126079aafb5b04271ed49cf31385e7a38cf3fbe"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepared-r3j51c-native-python-cache-source-hashes.json": {
+      "bytes": 2943,
+      "sha256": "c6f70804df08f98b692c642f1237165284108b1f9c98e0fb775a6560c8de0559"
+    },
+    "floral-v268r3j-juvenile-branch-collars/seal_j51c_native_python_metric_contract.py": {
+      "bytes": 3028,
+      "sha256": "363336e31c1291ec737a7f49c1b58774857bad0e3986e34890b3b10b906e1516"
+    }
+  },
+  "scope": "Exact bundled native Python3.11.9 source cache and independently observed native graph arithmetic, ordinary cold source reproducible, prior ordinary3.12 cache held. No native/art claim."
+}

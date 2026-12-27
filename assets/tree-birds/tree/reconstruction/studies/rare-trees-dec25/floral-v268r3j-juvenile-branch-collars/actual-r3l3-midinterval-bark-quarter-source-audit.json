@@ -1,0 +1,1275 @@
+{
+  "scope": "Pure calculated CC source both triangle diagonals, all mature native shape dates, exact shell midpoint keys and quarter-date linear interpolation, closed shell topology. Actual native subdivision and art pending. Holds retained.",
+  "species": [
+    {
+      "actual_closed_shell_euler": 230,
+      "actual_flake_count": 115,
+      "actual_size_range_m": [
+        0.0025173703185397754,
+        0.006055427995774167
+      ],
+      "dates": [
+        {
+          "actual_active_flakes": 0,
+          "frame": 225,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 227.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 231.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 229.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 233,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 233.5,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 234.5,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 234.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 235,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 236.5,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 239.5,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 238.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 241,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 243.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 247.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 245.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 249,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 251.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 255.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 253.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 257,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 257.5,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 258,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 2,
+          "frame": 259.25,
+          "max_top_relief_m": 0.00022641227699232816,
+          "min_bottom_signed_depth_m": 0.00021994195141538633,
+          "min_top_relief_m": 4.679596737247971e-05
+        },
+        {
+          "actual_active_flakes": 8,
+          "frame": 261.75,
+          "max_top_relief_m": 0.00025996926063958335,
+          "min_bottom_signed_depth_m": 0.00021993921943683204,
+          "min_top_relief_m": 4.5399477595160025e-05
+        },
+        {
+          "actual_active_flakes": 5,
+          "frame": 260.5,
+          "max_top_relief_m": 0.00024274419711292175,
+          "min_bottom_signed_depth_m": 0.0002199999999999903,
+          "min_top_relief_m": 4.463201526170822e-05
+        },
+        {
+          "actual_active_flakes": 9,
+          "frame": 263,
+          "max_top_relief_m": 0.0002770749288310654,
+          "min_bottom_signed_depth_m": 0.0002199999999999737,
+          "min_top_relief_m": 4.6088259405943506e-05
+        },
+        {
+          "actual_active_flakes": 10,
+          "frame": 263.5,
+          "max_top_relief_m": 0.0002841371173719186,
+          "min_bottom_signed_depth_m": 0.0002199995676187068,
+          "min_top_relief_m": 4.468031522758821e-05
+        },
+        {
+          "actual_active_flakes": 11,
+          "frame": 264.5,
+          "max_top_relief_m": 0.00029836085465253154,
+          "min_bottom_signed_depth_m": 0.00021999956143774655,
+          "min_top_relief_m": 4.4678779915192414e-05
+        },
+        {
+          "actual_active_flakes": 10,
+          "frame": 264.0,
+          "max_top_relief_m": 0.00029119844168530796,
+          "min_bottom_signed_depth_m": 0.00021999999999997496,
+          "min_top_relief_m": 4.6110487276738115e-05
+        },
+        {
+          "actual_active_flakes": 11,
+          "frame": 265,
+          "max_top_relief_m": 0.0003055223910455782,
+          "min_bottom_signed_depth_m": 0.00021999999999998136,
+          "min_top_relief_m": 4.610882306793697e-05
+        },
+        {
+          "actual_active_flakes": 15,
+          "frame": 267.0,
+          "max_top_relief_m": 0.00033508967248958697,
+          "min_bottom_signed_depth_m": 0.0002199367497372234,
+          "min_top_relief_m": 4.6181755067452e-05
+        },
+        {
+          "actual_active_flakes": 19,
+          "frame": 271.0,
+          "max_top_relief_m": 0.00039514857681088357,
+          "min_bottom_signed_depth_m": 0.00021993449263483944,
+          "min_top_relief_m": 4.909881962127278e-05
+        },
+        {
+          "actual_active_flakes": 17,
+          "frame": 269.0,
+          "max_top_relief_m": 0.00036453136286487375,
+          "min_bottom_signed_depth_m": 0.00021999999999997412,
+          "min_top_relief_m": 4.6068430321651935e-05
+        },
+        {
+          "actual_active_flakes": 21,
+          "frame": 273,
+          "max_top_relief_m": 0.0004256357845370853,
+          "min_bottom_signed_depth_m": 0.00021999999999997223,
+          "min_top_relief_m": 4.611317906128449e-05
+        },
+        {
+          "actual_active_flakes": 25,
+          "frame": 275.0,
+          "max_top_relief_m": 0.000456927318373077,
+          "min_bottom_signed_depth_m": 0.00021985013141586601,
+          "min_top_relief_m": 4.6169716467128455e-05
+        },
+        {
+          "actual_active_flakes": 30,
+          "frame": 279.0,
+          "max_top_relief_m": 0.0005197701470236787,
+          "min_bottom_signed_depth_m": 0.00021980880902778535,
+          "min_top_relief_m": 4.9101338266956414e-05
+        },
+        {
+          "actual_active_flakes": 29,
+          "frame": 277.0,
+          "max_top_relief_m": 0.0004879448772297713,
+          "min_bottom_signed_depth_m": 0.00021999999999996827,
+          "min_top_relief_m": 4.606842980348543e-05
+        },
+        {
+          "actual_active_flakes": 33,
+          "frame": 281,
+          "max_top_relief_m": 0.0005519939178972641,
+          "min_bottom_signed_depth_m": 0.00021999999999997193,
+          "min_top_relief_m": 4.6069005244236925e-05
+        },
+        {
+          "actual_active_flakes": 36,
+          "frame": 283.0,
+          "max_top_relief_m": 0.0005847989016090816,
+          "min_bottom_signed_depth_m": 0.00021978381627345834,
+          "min_top_relief_m": 4.618635100710147e-05
+        },
+        {
+          "actual_active_flakes": 41,
+          "frame": 287.0,
+          "max_top_relief_m": 0.0006500549309368457,
+          "min_bottom_signed_depth_m": 0.00021978898157235845,
+          "min_top_relief_m": 4.618542651923193e-05
+        },
+        {
+          "actual_active_flakes": 40,
+          "frame": 285.0,
+          "max_top_relief_m": 0.0006176592485961011,
+          "min_bottom_signed_depth_m": 0.00021999999999997334,
+          "min_top_relief_m": 4.8989488433511445e-05
+        },
+        {
+          "actual_active_flakes": 45,
+          "frame": 289,
+          "max_top_relief_m": 0.0006825052934949829,
+          "min_bottom_signed_depth_m": 0.00021999999999997385,
+          "min_top_relief_m": 4.607049287634838e-05
+        },
+        {
+          "actual_active_flakes": 49,
+          "frame": 291.0,
+          "max_top_relief_m": 0.0007140533718112239,
+          "min_bottom_signed_depth_m": 0.0002197493266755494,
+          "min_top_relief_m": 4.617800435590206e-05
+        },
+        {
+          "actual_active_flakes": 59,
+          "frame": 295.0,
+          "max_top_relief_m": 0.0007758775211525859,
+          "min_bottom_signed_depth_m": 0.00021976333599468546,
+          "min_top_relief_m": 4.61904410175818e-05
+        },
+        {
+          "actual_active_flakes": 56,
+          "frame": 293.0,
+          "max_top_relief_m": 0.0007456668084931205,
+          "min_bottom_signed_depth_m": 0.00021999999999997326,
+          "min_top_relief_m": 4.6068447148965316e-05
+        },
+        {
+          "actual_active_flakes": 62,
+          "frame": 297,
+          "max_top_relief_m": 0.0008061508246292509,
+          "min_bottom_signed_depth_m": 0.00021999999999996775,
+          "min_top_relief_m": 4.60684721015236e-05
+        },
+        {
+          "actual_active_flakes": 68,
+          "frame": 299.0,
+          "max_top_relief_m": 0.0008345779789987112,
+          "min_bottom_signed_depth_m": 0.00021975244623438346,
+          "min_top_relief_m": 4.617881549159485e-05
+        },
+        {
+          "actual_active_flakes": 77,
+          "frame": 303.0,
+          "max_top_relief_m": 0.0008892341977338471,
+          "min_bottom_signed_depth_m": 0.00021977678130949172,
+          "min_top_relief_m": 4.61827686132516e-05
+        },
+        {
+          "actual_active_flakes": 71,
+          "frame": 301.0,
+          "max_top_relief_m": 0.0008630714367159422,
+          "min_bottom_signed_depth_m": 0.0002199999999999668,
+          "min_top_relief_m": 4.606842980024762e-05
+        },
+        {
+          "actual_active_flakes": 82,
+          "frame": 305,
+          "max_top_relief_m": 0.0009154579721065757,
+          "min_bottom_signed_depth_m": 0.00021999999999997035,
+          "min_top_relief_m": 4.606844952506911e-05
+        },
+        {
+          "actual_active_flakes": 92,
+          "frame": 307.0,
+          "max_top_relief_m": 0.000938902493554885,
+          "min_bottom_signed_depth_m": 0.00021979319607099478,
+          "min_top_relief_m": 4.617736303234656e-05
+        },
+        {
+          "actual_active_flakes": 96,
+          "frame": 311.0,
+          "max_top_relief_m": 0.0009826589069081863,
+          "min_bottom_signed_depth_m": 0.0002198278810706625,
+          "min_top_relief_m": 4.9104042359553334e-05
+        },
+        {
+          "actual_active_flakes": 95,
+          "frame": 309.0,
+          "max_top_relief_m": 0.0009624049029678205,
+          "min_bottom_signed_depth_m": 0.00021999999999996474,
+          "min_top_relief_m": 4.6068429800268685e-05
+        },
+        {
+          "actual_active_flakes": 97,
+          "frame": 313,
+          "max_top_relief_m": 0.0010029628920955633,
+          "min_bottom_signed_depth_m": 0.00021999999999996786,
+          "min_top_relief_m": 4.607053054022066e-05
+        },
+        {
+          "actual_active_flakes": 98,
+          "frame": 315.0,
+          "max_top_relief_m": 0.0010195646360673036,
+          "min_bottom_signed_depth_m": 0.0002198472903438495,
+          "min_top_relief_m": 4.9103385824305834e-05
+        },
+        {
+          "actual_active_flakes": 103,
+          "frame": 319.0,
+          "max_top_relief_m": 0.0010486933203349197,
+          "min_bottom_signed_depth_m": 0.00021983734944644437,
+          "min_top_relief_m": 4.622251309037405e-05
+        },
+        {
+          "actual_active_flakes": 100,
+          "frame": 317.0,
+          "max_top_relief_m": 0.0010362075587423527,
+          "min_bottom_signed_depth_m": 0.0002199999999999668,
+          "min_top_relief_m": 4.606843239018771e-05
+        },
+        {
+          "actual_active_flakes": 103,
+          "frame": 321,
+          "max_top_relief_m": 0.0010612099869799583,
+          "min_bottom_signed_depth_m": 0.0002199999999999708,
+          "min_top_relief_m": 5.2011980824130994e-05
+        },
+        {
+          "actual_active_flakes": 103,
+          "frame": 321.5,
+          "max_top_relief_m": 0.0010636355752328475,
+          "min_bottom_signed_depth_m": 0.00021998963900035211,
+          "min_top_relief_m": 5.352704241032449e-05
+        },
+        {
+          "actual_active_flakes": 103,
+          "frame": 322,
+          "max_top_relief_m": 0.0010660626353035483,
+          "min_bottom_signed_depth_m": 0.0002199999999999682,
+          "min_top_relief_m": 5.504357297063808e-05
+        },
+        {
+          "actual_active_flakes": 104,
+          "frame": 323.75,
+          "max_top_relief_m": 0.001072182558548538,
+          "min_bottom_signed_depth_m": 0.00021987402060850414,
+          "min_top_relief_m": 4.5449154811021226e-05
+        },
+        {
+          "actual_active_flakes": 106,
+          "frame": 327.25,
+          "max_top_relief_m": 0.0010805304788206857,
+          "min_bottom_signed_depth_m": 0.00021970217259056557,
+          "min_top_relief_m": 4.400390661336222e-05
+        },
+        {
+          "actual_active_flakes": 105,
+          "frame": 325.5,
+          "max_top_relief_m": 0.0010783150308392405,
+          "min_bottom_signed_depth_m": 0.00021999999999996586,
+          "min_top_relief_m": 4.463190724715194e-05
+        },
+        {
+          "actual_active_flakes": 106,
+          "frame": 329,
+          "max_top_relief_m": 0.001082750345832032,
+          "min_bottom_signed_depth_m": 0.0002199999999999675,
+          "min_top_relief_m": 4.898984786648963e-05
+        },
+        {
+          "actual_active_flakes": 111,
+          "frame": 338.0,
+          "max_top_relief_m": 0.0010832185450743556,
+          "min_bottom_signed_depth_m": 0.00021677589273046724,
+          "min_top_relief_m": 1.1041994940770042e-05
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 356.0,
+          "max_top_relief_m": 0.0010841561242720859,
+          "min_bottom_signed_depth_m": 0.00021851375164112053,
+          "min_top_relief_m": 6.612030184914527e-05
+        },
+        {
+          "actual_active_flakes": 114,
+          "frame": 347.0,
+          "max_top_relief_m": 0.00108368793218875,
+          "min_bottom_signed_depth_m": 0.00021999999999996355,
+          "min_top_relief_m": 5.498955018505453e-05
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 365,
+          "max_top_relief_m": 0.0010950662917426776,
+          "min_bottom_signed_depth_m": 0.00021999999999995818,
+          "min_top_relief_m": 9.455179499743306e-05
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 375.5,
+          "max_top_relief_m": 0.0010950820912816294,
+          "min_bottom_signed_depth_m": 0.00021881495910073198,
+          "min_top_relief_m": 0.00012989948617701686
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 396.5,
+          "max_top_relief_m": 0.0012377646140367142,
+          "min_bottom_signed_depth_m": 0.00021733257189352585,
+          "min_top_relief_m": 0.0001893782380553827
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 386.0,
+          "max_top_relief_m": 0.0011683256489016997,
+          "min_bottom_signed_depth_m": 0.0002199999999999583,
+          "min_top_relief_m": 0.00016524920957571054
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 407,
+          "max_top_relief_m": 0.0013072375774344216,
+          "min_bottom_signed_depth_m": 0.00021999999999996417,
+          "min_top_relief_m": 0.00021350865378406126
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 412.75,
+          "max_top_relief_m": 0.0013075677302241669,
+          "min_bottom_signed_depth_m": 0.00021999945569689503,
+          "min_top_relief_m": 0.00021691336006448192
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 424.25,
+          "max_top_relief_m": 0.0013082281897418536,
+          "min_bottom_signed_depth_m": 0.00021999996709585776,
+          "min_top_relief_m": 0.00021999993812173217
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 418.5,
+          "max_top_relief_m": 0.0013078979472706698,
+          "min_bottom_signed_depth_m": 0.00021999999999996255,
+          "min_top_relief_m": 0.00022000000000000353
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 430,
+          "max_top_relief_m": 0.001308558496431265,
+          "min_bottom_signed_depth_m": 0.00021999999999996347,
+          "min_top_relief_m": 0.00021999999999999982
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 455.75,
+          "max_top_relief_m": 0.0013110329904985425,
+          "min_bottom_signed_depth_m": 0.00021999816338771753,
+          "min_top_relief_m": 0.00021999653257460686
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 507.25,
+          "max_top_relief_m": 0.0013159905631447164,
+          "min_bottom_signed_depth_m": 0.00021999817922602186,
+          "min_top_relief_m": 0.00021999656293451178
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 481.5,
+          "max_top_relief_m": 0.0013135110771868089,
+          "min_bottom_signed_depth_m": 0.0002199999999999644,
+          "min_top_relief_m": 0.00021999999999999182
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 533,
+          "max_top_relief_m": 0.0013184736256443108,
+          "min_bottom_signed_depth_m": 0.0002199999999999675,
+          "min_top_relief_m": 0.00021999999999999488
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 561.75,
+          "max_top_relief_m": 0.0013213712790570117,
+          "min_bottom_signed_depth_m": 0.00021999754722550998,
+          "min_top_relief_m": 0.00021999537097578282
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 619.25,
+          "max_top_relief_m": 0.001327178102271347,
+          "min_bottom_signed_depth_m": 0.00021999757336342774,
+          "min_top_relief_m": 0.00021999542207920593
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 590.5,
+          "max_top_relief_m": 0.0013242737735991252,
+          "min_bottom_signed_depth_m": 0.00021999999999994618,
+          "min_top_relief_m": 0.0002199999999999939
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 648,
+          "max_top_relief_m": 0.0013300872467161306,
+          "min_bottom_signed_depth_m": 0.00021999999999996892,
+          "min_top_relief_m": 0.0002199999999999861
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 666.0,
+          "max_top_relief_m": 0.0013308038843756415,
+          "min_bottom_signed_depth_m": 0.0002199998538589259,
+          "min_top_relief_m": 0.00021999972461804354
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 702.0,
+          "max_top_relief_m": 0.001332237850217066,
+          "min_bottom_signed_depth_m": 0.00021999985425839223,
+          "min_top_relief_m": 0.0002199997254078914
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 684.0,
+          "max_top_relief_m": 0.0013315208130899453,
+          "min_bottom_signed_depth_m": 0.00021999999999996084,
+          "min_top_relief_m": 0.00021999999999998648
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 720,
+          "max_top_relief_m": 0.0013329551780214518,
+          "min_bottom_signed_depth_m": 0.00021999999999996168,
+          "min_top_relief_m": 0.00021999999999999765
+        }
+      ],
+      "holds": [],
+      "species": "rhododendron-arboreum"
+    },
+    {
+      "actual_closed_shell_euler": 62,
+      "actual_flake_count": 31,
+      "actual_size_range_m": [
+        0.0016041828566055133,
+        0.0032012358332551135
+      ],
+      "dates": [
+        {
+          "actual_active_flakes": 0,
+          "frame": 225,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 227.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 231.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 229.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 233,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 233.5,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 234.5,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 234.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 235,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 236.5,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 239.5,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 238.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 241,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 243.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 247.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 245.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 249,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 251.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 255.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 253.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 257,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 257.5,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 258,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 259.25,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 261.75,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 260.5,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 263,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 263.5,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 264.5,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 264.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 265,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 267.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 271.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 269.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 273,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 275.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 279.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 277.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 281,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 283.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 287.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 285.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 289,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 291.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 295.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 293.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 297,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 299.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 303.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 301.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 305,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 307.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 311.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 309.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 313,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 315.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 319.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 317.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 321,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 321.5,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 322,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 323.75,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 327.25,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 325.5,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 329,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 338.0,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 11,
+          "frame": 356.0,
+          "max_top_relief_m": 9.548143657553171e-05,
+          "min_bottom_signed_depth_m": 0.00011985511627360817,
+          "min_top_relief_m": 6.685246149326222e-06
+        },
+        {
+          "actual_active_flakes": 6,
+          "frame": 347.0,
+          "max_top_relief_m": 7.046166570510847e-05,
+          "min_bottom_signed_depth_m": 0.00011999999999999003,
+          "min_top_relief_m": 1.6450184494261428e-05
+        },
+        {
+          "actual_active_flakes": 17,
+          "frame": 365,
+          "max_top_relief_m": 0.0001206717048605973,
+          "min_bottom_signed_depth_m": 0.0001199999999999824,
+          "min_top_relief_m": 1.6448845569309164e-05
+        },
+        {
+          "actual_active_flakes": 24,
+          "frame": 375.5,
+          "max_top_relief_m": 0.00015016982183458182,
+          "min_bottom_signed_depth_m": 0.00011996286961448437,
+          "min_top_relief_m": -1.622927514315614e-06
+        },
+        {
+          "actual_active_flakes": 31,
+          "frame": 396.5,
+          "max_top_relief_m": 0.00020242996061962324,
+          "min_bottom_signed_depth_m": 0.0001199917013415565,
+          "min_top_relief_m": 2.3532072377428077e-05
+        },
+        {
+          "actual_active_flakes": 28,
+          "frame": 386.0,
+          "max_top_relief_m": 0.00017967460671045233,
+          "min_bottom_signed_depth_m": 0.00011999999999998206,
+          "min_top_relief_m": 1.6452724441228737e-05
+        },
+        {
+          "actual_active_flakes": 31,
+          "frame": 407,
+          "max_top_relief_m": 0.00022519045824459025,
+          "min_bottom_signed_depth_m": 0.000119999999999978,
+          "min_top_relief_m": 3.303248263671888e-05
+        },
+        {
+          "actual_active_flakes": 31,
+          "frame": 412.75,
+          "max_top_relief_m": 0.000232114603747487,
+          "min_bottom_signed_depth_m": 0.00011999474291081986,
+          "min_top_relief_m": 3.876220656996426e-05
+        },
+        {
+          "actual_active_flakes": 31,
+          "frame": 424.25,
+          "max_top_relief_m": 0.00024070556406694365,
+          "min_bottom_signed_depth_m": 0.000119995565207438,
+          "min_top_relief_m": 5.005705951548183e-05
+        },
+        {
+          "actual_active_flakes": 31,
+          "frame": 418.5,
+          "max_top_relief_m": 0.00023904075655561472,
+          "min_bottom_signed_depth_m": 0.0001199999999999723,
+          "min_top_relief_m": 4.4492536840871704e-05
+        },
+        {
+          "actual_active_flakes": 31,
+          "frame": 430,
+          "max_top_relief_m": 0.00024237085362438832,
+          "min_bottom_signed_depth_m": 0.00011999999999998324,
+          "min_top_relief_m": 5.5621958804557656e-05
+        },
+        {
+          "actual_active_flakes": 31,
+          "frame": 455.75,
+          "max_top_relief_m": 0.0002437022046656297,
+          "min_bottom_signed_depth_m": 0.00011996408828590869,
+          "min_top_relief_m": 6.78023260296529e-05
+        },
+        {
+          "actual_active_flakes": 31,
+          "frame": 507.25,
+          "max_top_relief_m": 0.00024759553057571783,
+          "min_bottom_signed_depth_m": 0.00011999999597400162,
+          "min_top_relief_m": 7.999999601262885e-05
+        },
+        {
+          "actual_active_flakes": 31,
+          "frame": 481.5,
+          "max_top_relief_m": 0.00024755317820354287,
+          "min_bottom_signed_depth_m": 0.00011999999999998012,
+          "min_top_relief_m": 7.99999999999889e-05
+        },
+        {
+          "actual_active_flakes": 31,
+          "frame": 533,
+          "max_top_relief_m": 0.0002476378840989799,
+          "min_bottom_signed_depth_m": 0.00011999999999997658,
+          "min_top_relief_m": 8.000000000000097e-05
+        },
+        {
+          "actual_active_flakes": 31,
+          "frame": 561.75,
+          "max_top_relief_m": 0.00024768729134959925,
+          "min_bottom_signed_depth_m": 0.00011999999451990554,
+          "min_top_relief_m": 7.999999456862516e-05
+        },
+        {
+          "actual_active_flakes": 31,
+          "frame": 619.25,
+          "max_top_relief_m": 0.000247786121566509,
+          "min_bottom_signed_depth_m": 0.00011999999451558919,
+          "min_top_relief_m": 7.999999456675173e-05
+        },
+        {
+          "actual_active_flakes": 31,
+          "frame": 590.5,
+          "max_top_relief_m": 0.0002477367001667502,
+          "min_bottom_signed_depth_m": 0.0001199999999999819,
+          "min_top_relief_m": 7.999999999999524e-05
+        },
+        {
+          "actual_active_flakes": 31,
+          "frame": 648,
+          "max_top_relief_m": 0.0002478355445337955,
+          "min_bottom_signed_depth_m": 0.0001199999999999732,
+          "min_top_relief_m": 7.99999999999919e-05
+        },
+        {
+          "actual_active_flakes": 31,
+          "frame": 666.0,
+          "max_top_relief_m": 0.0002478477166008476,
+          "min_bottom_signed_depth_m": 0.00011999999966728028,
+          "min_top_relief_m": 7.999999968638108e-05
+        },
+        {
+          "actual_active_flakes": 31,
+          "frame": 702.0,
+          "max_top_relief_m": 0.0002478720616879097,
+          "min_bottom_signed_depth_m": 0.00011999999966718735,
+          "min_top_relief_m": 7.999999968634726e-05
+        },
+        {
+          "actual_active_flakes": 31,
+          "frame": 684.0,
+          "max_top_relief_m": 0.0002478598887629732,
+          "min_bottom_signed_depth_m": 0.00011999999999997714,
+          "min_top_relief_m": 7.999999999999068e-05
+        },
+        {
+          "actual_active_flakes": 31,
+          "frame": 720,
+          "max_top_relief_m": 0.00024788423470794527,
+          "min_bottom_signed_depth_m": 0.00011999999999998026,
+          "min_top_relief_m": 7.999999999999959e-05
+        }
+      ],
+      "holds": [],
+      "species": "camellia-japonica"
+    }
+  ]
+}

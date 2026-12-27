@@ -1,0 +1,139 @@
+{
+  "scope": "Pure calculated CC source both triangle diagonals and shell geometry. Actual native subdivision and art pending. Holds are retained.",
+  "species": [
+    {
+      "actual_flake_count": 115,
+      "actual_size_range_m": [
+        0.0025173703185397754,
+        0.006055427995774167
+      ],
+      "dates": [
+        {
+          "actual_active_flakes": 0,
+          "frame": 115,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 205,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 9,
+          "frame": 263,
+          "max_top_relief_m": 0.0002770749288310654,
+          "min_bottom_signed_depth_m": 0.0002199999999999737,
+          "min_top_relief_m": 4.6088259405943506e-05
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 365,
+          "max_top_relief_m": 0.0010950662917426776,
+          "min_bottom_signed_depth_m": 0.00021999999999995818,
+          "min_top_relief_m": 9.455179499743306e-05
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 430,
+          "max_top_relief_m": 0.001308558496431265,
+          "min_bottom_signed_depth_m": 0.00021999999999996347,
+          "min_top_relief_m": 0.00021999999999999982
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 533,
+          "max_top_relief_m": 0.0013184736256443108,
+          "min_bottom_signed_depth_m": 0.0002199999999999675,
+          "min_top_relief_m": 0.00021999999999999488
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 648,
+          "max_top_relief_m": 0.0013300872467161306,
+          "min_bottom_signed_depth_m": 0.00021999999999996892,
+          "min_top_relief_m": 0.0002199999999999861
+        },
+        {
+          "actual_active_flakes": 115,
+          "frame": 720,
+          "max_top_relief_m": 0.0013329551780214518,
+          "min_bottom_signed_depth_m": 0.00021999999999996168,
+          "min_top_relief_m": 0.00021999999999999765
+        }
+      ],
+      "holds": [],
+      "species": "rhododendron-arboreum"
+    },
+    {
+      "actual_flake_count": 31,
+      "actual_size_range_m": [
+        0.0016041828566055133,
+        0.0032012358332551135
+      ],
+      "dates": [
+        {
+          "actual_active_flakes": 0,
+          "frame": 115,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 205,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 0,
+          "frame": 263,
+          "max_top_relief_m": null,
+          "min_bottom_signed_depth_m": null,
+          "min_top_relief_m": null
+        },
+        {
+          "actual_active_flakes": 17,
+          "frame": 365,
+          "max_top_relief_m": 0.0001206717048605973,
+          "min_bottom_signed_depth_m": 0.0001199999999999824,
+          "min_top_relief_m": 1.6448845569309164e-05
+        },
+        {
+          "actual_active_flakes": 31,
+          "frame": 430,
+          "max_top_relief_m": 0.00024237085362438832,
+          "min_bottom_signed_depth_m": 0.00011999999999998324,
+          "min_top_relief_m": 5.5621958804557656e-05
+        },
+        {
+          "actual_active_flakes": 31,
+          "frame": 533,
+          "max_top_relief_m": 0.0002476378840989799,
+          "min_bottom_signed_depth_m": 0.00011999999999997658,
+          "min_top_relief_m": 8.000000000000097e-05
+        },
+        {
+          "actual_active_flakes": 31,
+          "frame": 648,
+          "max_top_relief_m": 0.0002478355445337955,
+          "min_bottom_signed_depth_m": 0.0001199999999999732,
+          "min_top_relief_m": 7.99999999999919e-05
+        },
+        {
+          "actual_active_flakes": 31,
+          "frame": 720,
+          "max_top_relief_m": 0.00024788423470794527,
+          "min_bottom_signed_depth_m": 0.00011999999999998026,
+          "min_top_relief_m": 7.999999999999959e-05
+        }
+      ],
+      "holds": [],
+      "species": "camellia-japonica"
+    }
+  ]
+}

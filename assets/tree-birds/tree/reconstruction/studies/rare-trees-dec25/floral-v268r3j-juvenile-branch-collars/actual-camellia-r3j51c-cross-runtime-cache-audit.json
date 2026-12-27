@@ -1,0 +1,13 @@
+{
+  "actual_differing_float32_bits_components": 0,
+  "actual_max_owner_coordinate_difference_m": 6.6973807122470445e-16,
+  "actual_max_physical_shape_difference_m": 0.0,
+  "actual_owner_track_samples": 5124,
+  "actual_shape_float32_components": 6502905,
+  "exact_native_python_cache_manifest_sha256": "dc6a0ddda3aa8e7912f0cb8ec619535b45cd7f8443ff17f20633fb95ca950390",
+  "native_python_graph_sha256": "d9ebf896ffa068039a2766d6346fea82642bc8560ad23a4cfdcfaf8d98c3ab47",
+  "old_cache_manifest_sha256": "9abd53d203e8ab8dc09cd5a702258093803142e53d9e8725b395d70a46e03a6b",
+  "ordinary_graph_sha256": "9f7252b16b1a41c0580f2ab5d86f9340cb2cb9fe22d77a3d436c2d4ebb472edf",
+  "scope": "Actual source ordinary Python3.12 vs exact bundled native3.11.9 cache comparison. Canonical graph digests may differ; exact native runtime cache used. Physical differences measured, topology exact, no native execution.",
+  "species": "camellia-japonica"
+}

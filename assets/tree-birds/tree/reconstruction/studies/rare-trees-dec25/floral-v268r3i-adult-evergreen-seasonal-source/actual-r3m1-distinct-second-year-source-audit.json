@@ -1,0 +1,479 @@
+{
+  "scope": "Actual original first-cycle scalar samples exact, distinct new source branchlet positions and second cycle clocks; native/optical pending.",
+  "species": [
+    {
+      "actual_physical_branchlet_variants": [
+        {
+          "actual_new_bloom_location_m": [
+            0.09495464610881979,
+            -0.02420427922811282,
+            0.1733478602503651
+          ],
+          "actual_new_branchlet_leaf_stations": [
+            [
+              0.03900088391396403,
+              -0.009941464931741948,
+              0.03126916037723115
+            ],
+            [
+              0.08244842442619475,
+              -0.021016398549288204,
+              0.07450301928115738
+            ]
+          ],
+          "actual_new_wood_faces": 26,
+          "actual_new_wood_vertices": 32,
+          "actual_prior_bloom_location_m": [
+            0.0,
+            0.0,
+            0.10355728881779724
+          ],
+          "separation_m": 0.12030359849766764,
+          "variant": 0
+        },
+        {
+          "actual_new_bloom_location_m": [
+            -0.0711739246286145,
+            0.06678422788435377,
+            0.1739762919752651
+          ],
+          "actual_new_branchlet_leaf_stations": [
+            [
+              -0.029233387579167512,
+              0.027430399940793108,
+              0.031144562571071913
+            ],
+            [
+              -0.06179979797021161,
+              0.057988256406902305,
+              0.07420614809425363
+            ]
+          ],
+          "actual_new_wood_faces": 26,
+          "actual_new_wood_vertices": 32,
+          "actual_prior_bloom_location_m": [
+            0.0,
+            0.0,
+            0.10475338770341928
+          ],
+          "separation_m": 0.11965647127079306,
+          "variant": 1
+        },
+        {
+          "actual_new_bloom_location_m": [
+            0.03039257262798614,
+            -0.09636190827502514,
+            0.17519639336346832
+          ],
+          "actual_new_branchlet_leaf_stations": [
+            [
+              0.012483193245250893,
+              -0.039578891106132275,
+              0.03224249610939517
+            ],
+            [
+              0.0263896484282026,
+              -0.08367033986807061,
+              0.07682212379006059
+            ]
+          ],
+          "actual_new_wood_faces": 26,
+          "actual_new_wood_vertices": 32,
+          "actual_prior_bloom_location_m": [
+            0.0,
+            0.0,
+            0.10245471175893678
+          ],
+          "separation_m": 0.12450171918494464,
+          "variant": 2
+        },
+        {
+          "actual_new_bloom_location_m": [
+            0.05225164776242508,
+            0.08695870227919503,
+            0.1770220337861958
+          ],
+          "actual_new_branchlet_leaf_stations": [
+            [
+              0.021461408495591177,
+              0.03571669625321083,
+              0.03237286080904224
+            ],
+            [
+              0.04536972342298373,
+              0.07550560490583763,
+              0.0771327353835353
+            ]
+          ],
+          "actual_new_wood_faces": 26,
+          "actual_new_wood_vertices": 32,
+          "actual_prior_bloom_location_m": [
+            0.0,
+            0.0,
+            0.10423149465344816
+          ],
+          "separation_m": 0.12486197653091306,
+          "variant": 3
+        },
+        {
+          "actual_new_bloom_location_m": [
+            -0.08497257655877702,
+            -0.029842394680413598,
+            0.16492232831012066
+          ],
+          "actual_new_branchlet_leaf_stations": [
+            [
+              -0.034900931445117196,
+              -0.012257217717516219,
+              0.028738549351431317
+            ],
+            [
+              -0.0737810664754259,
+              -0.025911932942017664,
+              0.06847349499033056
+            ]
+          ],
+          "actual_new_wood_faces": 26,
+          "actual_new_wood_vertices": 32,
+          "actual_prior_bloom_location_m": [
+            0.0,
+            0.0,
+            0.10200993936592037
+          ],
+          "separation_m": 0.10985843604368821,
+          "variant": 4
+        },
+        {
+          "actual_new_bloom_location_m": [
+            0.09377167966125452,
+            -0.03528323256608495,
+            0.18522391496343055
+          ],
+          "actual_new_branchlet_leaf_stations": [
+            [
+              0.03851500208525674,
+              -0.014491942351533426,
+              0.031970870669464004
+            ],
+            [
+              0.08142126331562588,
+              -0.03063617266713717,
+              0.07617493930719295
+            ]
+          ],
+          "actual_new_wood_faces": 26,
+          "actual_new_wood_vertices": 32,
+          "actual_prior_bloom_location_m": [
+            0.0,
+            0.0,
+            0.11562019114061994
+          ],
+          "separation_m": 0.12199472438104635,
+          "variant": 5
+        },
+        {
+          "actual_new_bloom_location_m": [
+            -0.03900504259459018,
+            0.09477458104860541,
+            0.18682883644918313
+          ],
+          "actual_new_branchlet_leaf_stations": [
+            [
+              -0.016020607738851188,
+              0.03892692548435403,
+              0.032703897425173004
+            ],
+            [
+              -0.03386779308213196,
+              0.08229207525195982,
+              0.07792147505856406
+            ]
+          ],
+          "actual_new_wood_faces": 26,
+          "actual_new_wood_vertices": 32,
+          "actual_prior_bloom_location_m": [
+            0.0,
+            0.0,
+            0.11504931555311967
+          ],
+          "separation_m": 0.12512359561974262,
+          "variant": 6
+        },
+        {
+          "actual_new_bloom_location_m": [
+            -0.030727442543512413,
+            -0.0662412594760699,
+            0.1578293363092935
+          ],
+          "actual_new_branchlet_leaf_stations": [
+            [
+              -0.012620734937384123,
+              -0.02720738559943945,
+              0.023301209224654923
+            ],
+            [
+              -0.026680413525586387,
+              -0.05751680091092899,
+              0.0555182940378161
+            ]
+          ],
+          "actual_new_wood_faces": 26,
+          "actual_new_wood_vertices": 32,
+          "actual_prior_bloom_location_m": [
+            0.0,
+            0.0,
+            0.11211250170480376
+          ],
+          "separation_m": 0.08615166364322367,
+          "variant": 7
+        }
+      ],
+      "counts": {
+        "actual_new_second_sites": 332,
+        "new_second_fruiting_sites": 70,
+        "new_second_scalar_samples": 41910,
+        "old_first_scalar_samples": 714427,
+        "old_fruit_sites": 175,
+        "original_flower_sites": 524
+      },
+      "species": "rhododendron-arboreum"
+    },
+    {
+      "actual_physical_branchlet_variants": [
+        {
+          "actual_new_bloom_location_m": [
+            0.05407069058941581,
+            0.007542457334138406,
+            0.11567663242071838
+          ],
+          "actual_new_branchlet_leaf_stations": [
+            [
+              0.02220854706160396,
+              0.0030979263782168484,
+              0.011300203436338788
+            ],
+            [
+              0.04694918499959032,
+              0.006549060514520177,
+              0.02692426865134454
+            ]
+          ],
+          "actual_new_wood_faces": 26,
+          "actual_new_wood_vertices": 32,
+          "actual_prior_bloom_location_m": [
+            0.0,
+            0.0,
+            0.11959863359577906
+          ],
+          "separation_m": 0.05473490967080164,
+          "variant": 0
+        },
+        {
+          "actual_new_bloom_location_m": [
+            -0.06327857041867893,
+            0.03313646641785203,
+            0.12536659150050214
+          ],
+          "actual_new_branchlet_leaf_stations": [
+            [
+              -0.025990515264647643,
+              0.013610197426259223,
+              0.014784903802637653
+            ],
+            [
+              -0.054944319680609026,
+              0.028772151328671516,
+              0.035227040310300405
+            ]
+          ],
+          "actual_new_wood_faces": 26,
+          "actual_new_wood_vertices": 32,
+          "actual_prior_bloom_location_m": [
+            0.0,
+            0.0,
+            0.11936297249490913
+          ],
+          "separation_m": 0.07168156193929831,
+          "variant": 1
+        },
+        {
+          "actual_new_bloom_location_m": [
+            0.016415712637939704,
+            -0.04961611953677351,
+            0.11604883978720189
+          ],
+          "actual_new_branchlet_leaf_stations": [
+            [
+              0.006742453678607429,
+              -0.02037891348778697,
+              0.01081730739195888
+            ],
+            [
+              0.014253643168552523,
+              -0.04308131354900334,
+              0.025773703274110174
+            ]
+          ],
+          "actual_new_wood_faces": 26,
+          "actual_new_wood_vertices": 32,
+          "actual_prior_bloom_location_m": [
+            0.0,
+            0.0,
+            0.1220812958823356
+          ],
+          "separation_m": 0.05260822621832566,
+          "variant": 2
+        },
+        {
+          "actual_new_bloom_location_m": [
+            0.020189046801443608,
+            0.05186697881482323,
+            0.11471723785897994
+          ],
+          "actual_new_branchlet_leaf_stations": [
+            [
+              0.008292281661861228,
+              0.021303412761990808,
+              0.01152033224730806
+            ],
+            [
+              0.01753000161296079,
+              0.04503571819043188,
+              0.02744875542521788
+            ]
+          ],
+          "actual_new_wood_faces": 26,
+          "actual_new_wood_vertices": 32,
+          "actual_prior_bloom_location_m": [
+            0.0,
+            0.0,
+            0.11733873246455738
+          ],
+          "separation_m": 0.05571941614998558,
+          "variant": 3
+        },
+        {
+          "actual_new_bloom_location_m": [
+            -0.05024934033110468,
+            -0.016130997010199544,
+            0.12342424905832146
+          ],
+          "actual_new_branchlet_leaf_stations": [
+            [
+              -0.020638997345751295,
+              -0.0066255119427258615,
+              0.0109236617884245
+            ],
+            [
+              -0.04363113453139822,
+              -0.014006426672270825,
+              0.0260271070609379
+            ]
+          ],
+          "actual_new_wood_faces": 26,
+          "actual_new_wood_vertices": 32,
+          "actual_prior_bloom_location_m": [
+            0.0,
+            0.0,
+            0.1321879148295005
+          ],
+          "separation_m": 0.05349772991448502,
+          "variant": 4
+        },
+        {
+          "actual_new_bloom_location_m": [
+            0.040645715327912245,
+            -0.03890536572410286,
+            0.1199512280539625
+          ],
+          "actual_new_branchlet_leaf_stations": [
+            [
+              0.016694484051757125,
+              -0.015979667287655906,
+              0.01164594227377886
+            ],
+            [
+              0.03529237721155307,
+              -0.03378124438483077,
+              0.027748038364419372
+            ]
+          ],
+          "actual_new_wood_faces": 26,
+          "actual_new_wood_vertices": 32,
+          "actual_prior_bloom_location_m": [
+            0.0,
+            0.0,
+            0.12430838706408483
+          ],
+          "separation_m": 0.05643302660041696,
+          "variant": 5
+        },
+        {
+          "actual_new_bloom_location_m": [
+            -0.019750790334803606,
+            0.06422672898432064,
+            0.12806853062305482
+          ],
+          "actual_new_branchlet_leaf_stations": [
+            [
+              -0.008112275835075431,
+              0.026379954051120966,
+              0.013908379209450445
+            ],
+            [
+              -0.01714946672973191,
+              0.05576759882541012,
+              0.033138601481792984
+            ]
+          ],
+          "actual_new_wood_faces": 26,
+          "actual_new_wood_vertices": 32,
+          "actual_prior_bloom_location_m": [
+            0.0,
+            0.0,
+            0.12676411287516864
+          ],
+          "separation_m": 0.06720764793188157,
+          "variant": 6
+        },
+        {
+          "actual_new_bloom_location_m": [
+            -0.02618057430835848,
+            -0.05607479516939159,
+            0.12338943344085032
+          ],
+          "actual_new_branchlet_leaf_stations": [
+            [
+              -0.01075319198421358,
+              -0.023031696357379373,
+              0.012809376158944681
+            ],
+            [
+              -0.0227324011067698,
+              -0.048689334342203426,
+              0.030520077528028548
+            ]
+          ],
+          "actual_new_wood_faces": 26,
+          "actual_new_wood_vertices": 32,
+          "actual_prior_bloom_location_m": [
+            0.0,
+            0.0,
+            0.1245197459023109
+          ],
+          "separation_m": 0.06189574081199154,
+          "variant": 7
+        }
+      ],
+      "counts": {
+        "actual_new_second_sites": 375,
+        "new_second_fruiting_sites": 61,
+        "new_second_scalar_samples": 70212,
+        "old_first_scalar_samples": 734987,
+        "old_fruit_sites": 170,
+        "original_flower_sites": 559
+      },
+      "species": "camellia-japonica"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "actual_azimuth_shift_rad": {
+    "false": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "true": [
+      0.5235987755982988,
+      -1.0471975511965976,
+      -0.5235987755982988,
+      2.6179938779914944,
+      2.0943951023931953,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "actual_clearance_scout_sha256": "d5c2da7739899e04780c62b495b3542e623f911e21c6ff8120761acab1b0a319",
+  "prepared_source_sha256": {
+    "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "author.py": "f08093f1dc6efe22152fc065cd1b32cb5b51656701da7daa28e52dfb2c4bbf64",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "ed632bed6a79d4013db546a11aac5cf18298a911b7c63d341dfddab4a84a38cd",
+    "organs.py": "ca6db8961c8bc132061c92ee44133e77442d090738bf92e48ec0a9aaa0dd3925",
+    "plant_graph.py": "f4ce88db156d0446e4de1456dc2ff90ab9d690e86e88fb4a82d4dca84b5b7733",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "seasonal_tip_renewal.py": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "cacf1806435df4f88a559ff82e58570b03eea6038d89f8d290b91c55582fd844"
+  },
+  "previous_manifest_sha256": "f582c9de53c4b5872aadc7c41c57c7c83a3b799c2c02d83b51eba9fcb676e405",
+  "previous_source_sha256": {
+    "animation_plan.py": "473046e643ea576592b8597503d921d2e43196b1d740e9a1177beb63e89b2ba7",
+    "author.py": "fa2e03f1b80cbcedee426d7dfe5a2149d39b5a99af7b8b24e0525b0edee9fd57",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "ed632bed6a79d4013db546a11aac5cf18298a911b7c63d341dfddab4a84a38cd",
+    "organs.py": "4d155b907162ce58cc66664ed3273210c0eea81acbad1c2c58431e891dc2d5aa",
+    "plant_graph.py": "f4ce88db156d0446e4de1456dc2ff90ab9d690e86e88fb4a82d4dca84b5b7733",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "seasonal_tip_renewal.py": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "cacf1806435df4f88a559ff82e58570b03eea6038d89f8d290b91c55582fd844"
+  },
+  "scope": "Actual measured old donor raw strict triangle clear new stem variants at five growth fractions, true upper existing twig station; source/native/optical separate."
+}

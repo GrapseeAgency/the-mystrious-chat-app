@@ -1,0 +1,23 @@
+{
+  "actual_h3_native_graph_sha256": "147a75117cac74cdb8bf0e77cb39c16bb4730f6b2369299b53ae78c2d52dd481",
+  "actual_native_log_sha256": "b84a97cf571d8c9c26f47435a94eb5baba676cd107a25ca8fe4ca1b70970cabd",
+  "bundled": {
+    "graph_sha256": "147a75117cac74cdb8bf0e77cb39c16bb4730f6b2369299b53ae78c2d52dd481",
+    "python_executable_sha256": "8cdd0a850fb71c7d83e8c8748651f7175ab9af85167ca5c08d0f0acac1ca7d85",
+    "version": [
+      3,
+      11,
+      9
+    ]
+  },
+  "ordinary": {
+    "graph_sha256": "320b78b2d4ba707b8758aa07ba0bccef7c9c218373516987ab6448051fc10891",
+    "python_executable_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "version": [
+      3,
+      12,
+      16
+    ]
+  },
+  "scope": "Actual observed Cam H3 native graph canonical digest exact to standalone bundled Python, ordinary other interpreter held. No native execution."
+}

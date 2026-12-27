@@ -1,0 +1,140 @@
+{
+  "actual_final_source": {
+    "animation_plan.py": {
+      "bytes": 13405,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-47-r3m2-clear-distal-annual/animation_plan.py",
+      "sha256": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7"
+    },
+    "author.py": {
+      "bytes": 59971,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-47-r3m2-clear-distal-annual/author.py",
+      "sha256": "f08093f1dc6efe22152fc065cd1b32cb5b51656701da7daa28e52dfb2c4bbf64"
+    },
+    "bark_refinement.py": {
+      "bytes": 7917,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-47-r3m2-clear-distal-annual/bark_refinement.py",
+      "sha256": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5"
+    },
+    "graph_text_codec.py": {
+      "bytes": 2882,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-47-r3m2-clear-distal-annual/graph_text_codec.py",
+      "sha256": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641"
+    },
+    "legacy_plant_graph.py": {
+      "bytes": 10733,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-47-r3m2-clear-distal-annual/legacy_plant_graph.py",
+      "sha256": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406"
+    },
+    "native_anatomy.py": {
+      "bytes": 13683,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-47-r3m2-clear-distal-annual/native_anatomy.py",
+      "sha256": "ed632bed6a79d4013db546a11aac5cf18298a911b7c63d341dfddab4a84a38cd"
+    },
+    "organs.py": {
+      "bytes": 33536,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-47-r3m2-clear-distal-annual/organs.py",
+      "sha256": "ca6db8961c8bc132061c92ee44133e77442d090738bf92e48ec0a9aaa0dd3925"
+    },
+    "plant_graph.py": {
+      "bytes": 22065,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-47-r3m2-clear-distal-annual/plant_graph.py",
+      "sha256": "f4ce88db156d0446e4de1456dc2ff90ab9d690e86e88fb4a82d4dca84b5b7733"
+    },
+    "prior_plant_graph.py": {
+      "bytes": 8262,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-47-r3m2-clear-distal-annual/prior_plant_graph.py",
+      "sha256": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8"
+    },
+    "root_refinement.py": {
+      "bytes": 5220,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-47-r3m2-clear-distal-annual/root_refinement.py",
+      "sha256": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f"
+    },
+    "seasonal_tip_renewal.py": {
+      "bytes": 2467,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-47-r3m2-clear-distal-annual/seasonal_tip_renewal.py",
+      "sha256": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb"
+    },
+    "surface_floor.py": {
+      "bytes": 8519,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-47-r3m2-clear-distal-annual/surface_floor.py",
+      "sha256": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd"
+    },
+    "vascular_skin.py": {
+      "bytes": 13424,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-47-r3m2-clear-distal-annual/vascular_skin.py",
+      "sha256": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0"
+    },
+    "vascular_skin_final.py": {
+      "bytes": 28872,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-47-r3m2-clear-distal-annual/vascular_skin_final.py",
+      "sha256": "cacf1806435df4f88a559ff82e58570b03eea6038d89f8d290b91c55582fd844"
+    }
+  },
+  "base_closure": {
+    "bytes": 5519,
+    "sha256": "1dddce12b01b20119f373d61ccf0ef2952613e716bd75202f6e4c1ffc4fcb808"
+  },
+  "base_closure_relative": "floral-v268r3j-juvenile-branch-collars/r3k51a-integrated-life-ordinary-source-delta-closure.json",
+  "ordinary_source_bytes": 83433,
+  "ordinary_source_count": 14,
+  "ordinary_source_files": {
+    "floral-v268r3i-adult-evergreen-seasonal-source/actual-r3m1-distal-branchlet-clearance-scout.json": {
+      "bytes": 14340,
+      "sha256": "d5c2da7739899e04780c62b495b3542e623f911e21c6ff8120761acab1b0a319"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/actual-r3m1-distinct-second-year-source-audit.json": {
+      "bytes": 13457,
+      "sha256": "98e5102bbd3b9b610aae2807ec243e8d7e4925c02a5572da70e6ea4356f195e3"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/actual-r3m2-clear-distal-annual-source-audit.json": {
+      "bytes": 13451,
+      "sha256": "43c2d9603b412633dc4a7af26163b606a1771dedff3ce6d706d880957110c994"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/actual-r3m2-independent-source-replay.json": {
+      "bytes": 3384,
+      "sha256": "b835456eb938412790390ce0129a49e5af09b5893bfb698defa5773e613e6877"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/audit_clear_distal_second_annual_source.py": {
+      "bytes": 3956,
+      "sha256": "f3114c3367230cc2c6afaca93934eb7cb6fcd011ee2d5c76628a46131ad1b3ce"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/audit_distinct_second_year_reproductive_source.py": {
+      "bytes": 3973,
+      "sha256": "b316af7c1a30818b03b56f52e4f54f6cb916d033827da562d86a90b95c4e3cd4"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/prepare_clear_distal_second_annual_branchlets_source.py": {
+      "bytes": 3057,
+      "sha256": "9ba919400497d8f3d254121c222d41e20bafbbf09c1cbd74c79463ccff650fa8"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/prepare_distinct_second_year_reproductive_source.py": {
+      "bytes": 8147,
+      "sha256": "2eb5978f2339e1484c4f1eaa85cad86a831996375ab4d6200b0e9561d7504d5d"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/prepare_second_annual_new_leaf_maturity_source.py": {
+      "bytes": 2398,
+      "sha256": "d310914e35e9701627d2edaa2291faf2262f31329e09f66ffc22f69ae0bb7f3b"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/prepared-r3m-distinct-second-year-source-hashes.json": {
+      "bytes": 2926,
+      "sha256": "346da011213881f770daa9148c8819235b02d16cb57af17083fb52340f22ba0a"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/prepared-r3m1-distinct-second-year-source-hashes.json": {
+      "bytes": 2934,
+      "sha256": "f582c9de53c4b5872aadc7c41c57c7c83a3b799c2c02d83b51eba9fcb676e405"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/prepared-r3m2-clear-distal-annual-source-hashes.json": {
+      "bytes": 3384,
+      "sha256": "b835456eb938412790390ce0129a49e5af09b5893bfb698defa5773e613e6877"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/scout_actual_distal_second_year_branchlet_clearance.py": {
+      "bytes": 4257,
+      "sha256": "7dea3605675e1d8414200c7f8babf849c950c6e25e5fb98d479c88ba095d81c3"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/scout_actual_second_year_branchlet_clearance.py": {
+      "bytes": 3769,
+      "sha256": "ed933a33a385cfe14796e1029bb2f5a3fd00ab3a32f36337a9fa4fbb3bb70b1b"
+    }
+  },
+  "scope": "Distinct actual new second-year branchlets/buds/flowers and individual fixed-petiole leaves, source actual first cycle exact and all 16 stem donors prior foliage strict zero at five scales. Old woody fruit separate persisted. Ordinary cold replay, native/art pending."
+}
