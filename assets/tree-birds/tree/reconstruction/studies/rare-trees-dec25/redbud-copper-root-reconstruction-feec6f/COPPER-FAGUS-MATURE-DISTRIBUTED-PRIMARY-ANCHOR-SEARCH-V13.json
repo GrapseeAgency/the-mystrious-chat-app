@@ -1,0 +1,2231 @@
+{
+  "actualBestNegative": {
+    "actualBranchGeometryMetrics": [
+      {
+        "actualChildInheritedShifts": [
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              6,
+              7
+            ],
+            "actualParentSeat": 0.23567390537506008,
+            "child": "arm/01/00"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              8,
+              9
+            ],
+            "actualParentSeat": 0.3072767611261252,
+            "child": "arm/01/01"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              11,
+              12
+            ],
+            "actualParentSeat": 0.421064304291369,
+            "child": "arm/01/02"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              14,
+              15
+            ],
+            "actualParentSeat": 0.5263336637928778,
+            "child": "arm/01/03"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              17,
+              18
+            ],
+            "actualParentSeat": 0.6114640675467449,
+            "child": "arm/01/04"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              19,
+              20
+            ],
+            "actualParentSeat": 0.7070611562267878,
+            "child": "arm/01/05"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              23,
+              24
+            ],
+            "actualParentSeat": 0.8426369270835848,
+            "child": "arm/01/06"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              25,
+              26
+            ],
+            "actualParentSeat": 0.9137880418891084,
+            "child": "arm/01/07"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              7,
+              8
+            ],
+            "actualParentSeat": 0.2734522281423146,
+            "child": "interior-b2/0008/00"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              9,
+              10
+            ],
+            "actualParentSeat": 0.3570468655469496,
+            "child": "interior-b2/0008/01"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              14,
+              15
+            ],
+            "actualParentSeat": 0.5172899149355894,
+            "child": "interior-b2/0008/02"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              17,
+              18
+            ],
+            "actualParentSeat": 0.6358002775182292,
+            "child": "interior-b2/0008/03"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              22,
+              23
+            ],
+            "actualParentSeat": 0.8171541065118757,
+            "child": "interior-b2/0008/04"
+          }
+        ],
+        "actualFadeEndArcM": 1.7772594240772002,
+        "actualFullShiftProximalArcM": 0.7984629160536036,
+        "actualPrimaryArcM": 8.955100482916908
+      },
+      {
+        "actualChildInheritedShifts": [
+          {
+            "actualInheritedShiftM": 0.018905979268384533,
+            "actualParentRingBracket": [
+              5,
+              6
+            ],
+            "actualParentSeat": 0.19464453335792445,
+            "child": "arm/02/00"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              8,
+              9
+            ],
+            "actualParentSeat": 0.29131412194464107,
+            "child": "arm/02/01"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              12,
+              13
+            ],
+            "actualParentSeat": 0.4343569700132841,
+            "child": "arm/02/02"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              14,
+              15
+            ],
+            "actualParentSeat": 0.5218744420016385,
+            "child": "arm/02/03"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              17,
+              18
+            ],
+            "actualParentSeat": 0.6155755903243065,
+            "child": "arm/02/04"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              20,
+              21
+            ],
+            "actualParentSeat": 0.7150639806450567,
+            "child": "arm/02/05"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              23,
+              24
+            ],
+            "actualParentSeat": 0.8280254729137326,
+            "child": "arm/02/06"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              25,
+              26
+            ],
+            "actualParentSeat": 0.9140477451633692,
+            "child": "arm/02/07"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              7,
+              8
+            ],
+            "actualParentSeat": 0.2605043391620837,
+            "child": "interior-b2/0009/00"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              10,
+              11
+            ],
+            "actualParentSeat": 0.3924620166798817,
+            "child": "interior-b2/0009/01"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              14,
+              15
+            ],
+            "actualParentSeat": 0.5061071982020386,
+            "child": "interior-b2/0009/02"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              17,
+              18
+            ],
+            "actualParentSeat": 0.641645241639757,
+            "child": "interior-b2/0009/03"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              21,
+              22
+            ],
+            "actualParentSeat": 0.7853380492553981,
+            "child": "interior-b2/0009/04"
+          }
+        ],
+        "actualFadeEndArcM": 2.0985849714121216,
+        "actualFullShiftProximalArcM": 0.9665249031632507,
+        "actualPrimaryArcM": 10.400358805237175
+      },
+      {
+        "actualChildInheritedShifts": [
+          {
+            "actualInheritedShiftM": 0.000530085978381422,
+            "actualParentRingBracket": [
+              6,
+              7
+            ],
+            "actualParentSeat": 0.22734163228102816,
+            "child": "arm/03/00"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              8,
+              9
+            ],
+            "actualParentSeat": 0.3041252647128524,
+            "child": "arm/03/01"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              11,
+              12
+            ],
+            "actualParentSeat": 0.42346942599156046,
+            "child": "arm/03/02"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              13,
+              14
+            ],
+            "actualParentSeat": 0.4944268406599005,
+            "child": "arm/03/03"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              17,
+              18
+            ],
+            "actualParentSeat": 0.6396108434464572,
+            "child": "arm/03/04"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              20,
+              21
+            ],
+            "actualParentSeat": 0.7341486909758346,
+            "child": "arm/03/05"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              22,
+              23
+            ],
+            "actualParentSeat": 0.8106475534716316,
+            "child": "arm/03/06"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              26,
+              27
+            ],
+            "actualParentSeat": 0.942770946925239,
+            "child": "arm/03/07"
+          },
+          {
+            "actualInheritedShiftM": 0.0002587663254883047,
+            "actualParentRingBracket": [
+              6,
+              7
+            ],
+            "actualParentSeat": 0.23893911026640607,
+            "child": "interior-b2/0010/00"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              11,
+              12
+            ],
+            "actualParentSeat": 0.39389855240934246,
+            "child": "interior-b2/0010/01"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              14,
+              15
+            ],
+            "actualParentSeat": 0.5261342450321986,
+            "child": "interior-b2/0010/02"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              19,
+              20
+            ],
+            "actualParentSeat": 0.6810514632707909,
+            "child": "interior-b2/0010/03"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              21,
+              22
+            ],
+            "actualParentSeat": 0.7818988155009532,
+            "child": "interior-b2/0010/04"
+          }
+        ],
+        "actualFadeEndArcM": 1.7905364315998646,
+        "actualFullShiftProximalArcM": 0.7103763766006485,
+        "actualPrimaryArcM": 9.711710168260781
+      }
+    ],
+    "actualCandidateGeometrySHA256": "d0bee2e409f0fc581fb3bb0cb3bbc782ca85e821cf75a08c136b9f9757da7e09",
+    "actualDistributedFadeFractions": [
+      0.12,
+      0.12,
+      0.12
+    ],
+    "actualKnownPriorGlobalFailedPairsRetained": [],
+    "actualNewLocalContacts": [],
+    "actualRemovedLocalContacts": [
+      [
+        4988,
+        24696
+      ],
+      [
+        4988,
+        24697
+      ],
+      [
+        4988,
+        24735
+      ],
+      [
+        4988,
+        24736
+      ],
+      [
+        4988,
+        24737
+      ],
+      [
+        4988,
+        24738
+      ],
+      [
+        4989,
+        24697
+      ],
+      [
+        4989,
+        24738
+      ],
+      [
+        5004,
+        24688
+      ],
+      [
+        5004,
+        24689
+      ],
+      [
+        5004,
+        24729
+      ],
+      [
+        5005,
+        24729
+      ],
+      [
+        5222,
+        24780
+      ],
+      [
+        5222,
+        24782
+      ],
+      [
+        5222,
+        24783
+      ],
+      [
+        5222,
+        26067
+      ],
+      [
+        5223,
+        24782
+      ],
+      [
+        5223,
+        26067
+      ],
+      [
+        5223,
+        26104
+      ],
+      [
+        5223,
+        26105
+      ],
+      [
+        5223,
+        26106
+      ],
+      [
+        5239,
+        26056
+      ],
+      [
+        5239,
+        26057
+      ],
+      [
+        5239,
+        26094
+      ],
+      [
+        5239,
+        26095
+      ],
+      [
+        5437,
+        27381
+      ],
+      [
+        5566,
+        27424
+      ],
+      [
+        5566,
+        27425
+      ],
+      [
+        5567,
+        27385
+      ],
+      [
+        5567,
+        27424
+      ],
+      [
+        5569,
+        27425
+      ],
+      [
+        5569,
+        27465
+      ],
+      [
+        5673,
+        26146
+      ],
+      [
+        5673,
+        27437
+      ],
+      [
+        5673,
+        27477
+      ],
+      [
+        5673,
+        27478
+      ],
+      [
+        5692,
+        26181
+      ],
+      [
+        5693,
+        26180
+      ],
+      [
+        5693,
+        26181
+      ],
+      [
+        5694,
+        26135
+      ],
+      [
+        5694,
+        26178
+      ],
+      [
+        5695,
+        26178
+      ],
+      [
+        5695,
+        26181
+      ],
+      [
+        5696,
+        26134
+      ],
+      [
+        5696,
+        27465
+      ],
+      [
+        5696,
+        27466
+      ],
+      [
+        5697,
+        26134
+      ],
+      [
+        5697,
+        26135
+      ],
+      [
+        5800,
+        26146
+      ],
+      [
+        5800,
+        26147
+      ],
+      [
+        5800,
+        27436
+      ],
+      [
+        5800,
+        27437
+      ],
+      [
+        5802,
+        26188
+      ],
+      [
+        5802,
+        27436
+      ],
+      [
+        5802,
+        27439
+      ],
+      [
+        5803,
+        26147
+      ],
+      [
+        5803,
+        26188
+      ],
+      [
+        5803,
+        26190
+      ],
+      [
+        5803,
+        26191
+      ],
+      [
+        5803,
+        27436
+      ],
+      [
+        5804,
+        26189
+      ],
+      [
+        5804,
+        27399
+      ],
+      [
+        5805,
+        26188
+      ],
+      [
+        5805,
+        26189
+      ],
+      [
+        5805,
+        27399
+      ],
+      [
+        5805,
+        27438
+      ],
+      [
+        5805,
+        27439
+      ],
+      [
+        23404,
+        24664
+      ],
+      [
+        23406,
+        24665
+      ],
+      [
+        23407,
+        24664
+      ],
+      [
+        23407,
+        24665
+      ],
+      [
+        24648,
+        24729
+      ],
+      [
+        24649,
+        24729
+      ],
+      [
+        24659,
+        24664
+      ],
+      [
+        24659,
+        24665
+      ],
+      [
+        24663,
+        24664
+      ],
+      [
+        24664,
+        24696
+      ],
+      [
+        24664,
+        24698
+      ],
+      [
+        24664,
+        24699
+      ],
+      [
+        24664,
+        24735
+      ],
+      [
+        24665,
+        24698
+      ],
+      [
+        24665,
+        24699
+      ],
+      [
+        24665,
+        24737
+      ],
+      [
+        24665,
+        24738
+      ],
+      [
+        24698,
+        24702
+      ],
+      [
+        24698,
+        24703
+      ],
+      [
+        24698,
+        24738
+      ],
+      [
+        24698,
+        24739
+      ],
+      [
+        24699,
+        24702
+      ],
+      [
+        24699,
+        24704
+      ],
+      [
+        24699,
+        24705
+      ],
+      [
+        24700,
+        24737
+      ],
+      [
+        24700,
+        24738
+      ],
+      [
+        24701,
+        24737
+      ],
+      [
+        24701,
+        24738
+      ],
+      [
+        24701,
+        24739
+      ],
+      [
+        24702,
+        24738
+      ],
+      [
+        24703,
+        24738
+      ],
+      [
+        24704,
+        24738
+      ],
+      [
+        24705,
+        24738
+      ],
+      [
+        24776,
+        26026
+      ],
+      [
+        24776,
+        26027
+      ],
+      [
+        24776,
+        26028
+      ],
+      [
+        24776,
+        26029
+      ],
+      [
+        24776,
+        26062
+      ],
+      [
+        24776,
+        26063
+      ],
+      [
+        24778,
+        26030
+      ],
+      [
+        24778,
+        26063
+      ],
+      [
+        24779,
+        26028
+      ],
+      [
+        24779,
+        26030
+      ],
+      [
+        24779,
+        26031
+      ],
+      [
+        24779,
+        26063
+      ],
+      [
+        24780,
+        26032
+      ],
+      [
+        24780,
+        26036
+      ],
+      [
+        24781,
+        26030
+      ],
+      [
+        24781,
+        26032
+      ],
+      [
+        24781,
+        26033
+      ],
+      [
+        24782,
+        26034
+      ],
+      [
+        24782,
+        26037
+      ],
+      [
+        24783,
+        26032
+      ],
+      [
+        24783,
+        26034
+      ],
+      [
+        24783,
+        26035
+      ],
+      [
+        24783,
+        26036
+      ],
+      [
+        24783,
+        26037
+      ],
+      [
+        26020,
+        26094
+      ],
+      [
+        26020,
+        26095
+      ],
+      [
+        26021,
+        26094
+      ],
+      [
+        26032,
+        26036
+      ],
+      [
+        26033,
+        26036
+      ],
+      [
+        26035,
+        26036
+      ],
+      [
+        26036,
+        26066
+      ],
+      [
+        26036,
+        26067
+      ],
+      [
+        26036,
+        26068
+      ],
+      [
+        26036,
+        26069
+      ],
+      [
+        26037,
+        26068
+      ],
+      [
+        26037,
+        26069
+      ],
+      [
+        26037,
+        26071
+      ],
+      [
+        26068,
+        26072
+      ],
+      [
+        26069,
+        26072
+      ],
+      [
+        26071,
+        26072
+      ],
+      [
+        26136,
+        27426
+      ],
+      [
+        26136,
+        27427
+      ],
+      [
+        26137,
+        27426
+      ],
+      [
+        26138,
+        27428
+      ],
+      [
+        26138,
+        27431
+      ],
+      [
+        26139,
+        27428
+      ],
+      [
+        26140,
+        27431
+      ],
+      [
+        26141,
+        27431
+      ],
+      [
+        26180,
+        27386
+      ],
+      [
+        26180,
+        27387
+      ],
+      [
+        26180,
+        27426
+      ],
+      [
+        26182,
+        27388
+      ],
+      [
+        26182,
+        27389
+      ],
+      [
+        26182,
+        27390
+      ],
+      [
+        26182,
+        27391
+      ],
+      [
+        26182,
+        27393
+      ],
+      [
+        26182,
+        27428
+      ],
+      [
+        26183,
+        27389
+      ],
+      [
+        26183,
+        27428
+      ],
+      [
+        26184,
+        27394
+      ],
+      [
+        26184,
+        27396
+      ],
+      [
+        26184,
+        27397
+      ],
+      [
+        26185,
+        27392
+      ],
+      [
+        26185,
+        27393
+      ],
+      [
+        26185,
+        27394
+      ],
+      [
+        26185,
+        27395
+      ],
+      [
+        26186,
+        27398
+      ],
+      [
+        26186,
+        27400
+      ],
+      [
+        26186,
+        27401
+      ],
+      [
+        26187,
+        27396
+      ],
+      [
+        26187,
+        27398
+      ],
+      [
+        26187,
+        27399
+      ],
+      [
+        26189,
+        27400
+      ],
+      [
+        26189,
+        27402
+      ],
+      [
+        26189,
+        27403
+      ],
+      [
+        27381,
+        27382
+      ],
+      [
+        27398,
+        27402
+      ],
+      [
+        27399,
+        27402
+      ],
+      [
+        27401,
+        27402
+      ]
+    ],
+    "actualScore": [
+      0,
+      0,
+      0.36
+    ]
+  },
+  "actualCandidateCount": 64,
+  "actualCandidateHistogram": {
+    "0": 64
+  },
+  "actualOriginalGeometrySHA256": "995b8cfb7e1e76b5d06566004301c692204fbf98ec2b09e31c0ee820f88c2d27",
+  "actualOriginalLocalContacts": 179,
+  "actualParentV9SourceSHA256": "bae1ed86f41156385598d77305e879e8d33e495316e29ba218238342a3fbfe88",
+  "actualPriorFailedPairsScreened": 228,
+  "actualSelected": {
+    "actualBranchGeometryMetrics": [
+      {
+        "actualChildInheritedShifts": [
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              6,
+              7
+            ],
+            "actualParentSeat": 0.23567390537506008,
+            "child": "arm/01/00"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              8,
+              9
+            ],
+            "actualParentSeat": 0.3072767611261252,
+            "child": "arm/01/01"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              11,
+              12
+            ],
+            "actualParentSeat": 0.421064304291369,
+            "child": "arm/01/02"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              14,
+              15
+            ],
+            "actualParentSeat": 0.5263336637928778,
+            "child": "arm/01/03"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              17,
+              18
+            ],
+            "actualParentSeat": 0.6114640675467449,
+            "child": "arm/01/04"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              19,
+              20
+            ],
+            "actualParentSeat": 0.7070611562267878,
+            "child": "arm/01/05"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              23,
+              24
+            ],
+            "actualParentSeat": 0.8426369270835848,
+            "child": "arm/01/06"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              25,
+              26
+            ],
+            "actualParentSeat": 0.9137880418891084,
+            "child": "arm/01/07"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              7,
+              8
+            ],
+            "actualParentSeat": 0.2734522281423146,
+            "child": "interior-b2/0008/00"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              9,
+              10
+            ],
+            "actualParentSeat": 0.3570468655469496,
+            "child": "interior-b2/0008/01"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              14,
+              15
+            ],
+            "actualParentSeat": 0.5172899149355894,
+            "child": "interior-b2/0008/02"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              17,
+              18
+            ],
+            "actualParentSeat": 0.6358002775182292,
+            "child": "interior-b2/0008/03"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              22,
+              23
+            ],
+            "actualParentSeat": 0.8171541065118757,
+            "child": "interior-b2/0008/04"
+          }
+        ],
+        "actualFadeEndArcM": 1.7772594240772002,
+        "actualFullShiftProximalArcM": 0.7984629160536036,
+        "actualPrimaryArcM": 8.955100482916908
+      },
+      {
+        "actualChildInheritedShifts": [
+          {
+            "actualInheritedShiftM": 0.018905979268384533,
+            "actualParentRingBracket": [
+              5,
+              6
+            ],
+            "actualParentSeat": 0.19464453335792445,
+            "child": "arm/02/00"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              8,
+              9
+            ],
+            "actualParentSeat": 0.29131412194464107,
+            "child": "arm/02/01"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              12,
+              13
+            ],
+            "actualParentSeat": 0.4343569700132841,
+            "child": "arm/02/02"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              14,
+              15
+            ],
+            "actualParentSeat": 0.5218744420016385,
+            "child": "arm/02/03"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              17,
+              18
+            ],
+            "actualParentSeat": 0.6155755903243065,
+            "child": "arm/02/04"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              20,
+              21
+            ],
+            "actualParentSeat": 0.7150639806450567,
+            "child": "arm/02/05"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              23,
+              24
+            ],
+            "actualParentSeat": 0.8280254729137326,
+            "child": "arm/02/06"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              25,
+              26
+            ],
+            "actualParentSeat": 0.9140477451633692,
+            "child": "arm/02/07"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              7,
+              8
+            ],
+            "actualParentSeat": 0.2605043391620837,
+            "child": "interior-b2/0009/00"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              10,
+              11
+            ],
+            "actualParentSeat": 0.3924620166798817,
+            "child": "interior-b2/0009/01"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              14,
+              15
+            ],
+            "actualParentSeat": 0.5061071982020386,
+            "child": "interior-b2/0009/02"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              17,
+              18
+            ],
+            "actualParentSeat": 0.641645241639757,
+            "child": "interior-b2/0009/03"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              21,
+              22
+            ],
+            "actualParentSeat": 0.7853380492553981,
+            "child": "interior-b2/0009/04"
+          }
+        ],
+        "actualFadeEndArcM": 2.0985849714121216,
+        "actualFullShiftProximalArcM": 0.9665249031632507,
+        "actualPrimaryArcM": 10.400358805237175
+      },
+      {
+        "actualChildInheritedShifts": [
+          {
+            "actualInheritedShiftM": 0.000530085978381422,
+            "actualParentRingBracket": [
+              6,
+              7
+            ],
+            "actualParentSeat": 0.22734163228102816,
+            "child": "arm/03/00"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              8,
+              9
+            ],
+            "actualParentSeat": 0.3041252647128524,
+            "child": "arm/03/01"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              11,
+              12
+            ],
+            "actualParentSeat": 0.42346942599156046,
+            "child": "arm/03/02"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              13,
+              14
+            ],
+            "actualParentSeat": 0.4944268406599005,
+            "child": "arm/03/03"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              17,
+              18
+            ],
+            "actualParentSeat": 0.6396108434464572,
+            "child": "arm/03/04"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              20,
+              21
+            ],
+            "actualParentSeat": 0.7341486909758346,
+            "child": "arm/03/05"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              22,
+              23
+            ],
+            "actualParentSeat": 0.8106475534716316,
+            "child": "arm/03/06"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              26,
+              27
+            ],
+            "actualParentSeat": 0.942770946925239,
+            "child": "arm/03/07"
+          },
+          {
+            "actualInheritedShiftM": 0.0002587663254883047,
+            "actualParentRingBracket": [
+              6,
+              7
+            ],
+            "actualParentSeat": 0.23893911026640607,
+            "child": "interior-b2/0010/00"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              11,
+              12
+            ],
+            "actualParentSeat": 0.39389855240934246,
+            "child": "interior-b2/0010/01"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              14,
+              15
+            ],
+            "actualParentSeat": 0.5261342450321986,
+            "child": "interior-b2/0010/02"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              19,
+              20
+            ],
+            "actualParentSeat": 0.6810514632707909,
+            "child": "interior-b2/0010/03"
+          },
+          {
+            "actualInheritedShiftM": 0.0,
+            "actualParentRingBracket": [
+              21,
+              22
+            ],
+            "actualParentSeat": 0.7818988155009532,
+            "child": "interior-b2/0010/04"
+          }
+        ],
+        "actualFadeEndArcM": 1.7905364315998646,
+        "actualFullShiftProximalArcM": 0.7103763766006485,
+        "actualPrimaryArcM": 9.711710168260781
+      }
+    ],
+    "actualCandidateGeometrySHA256": "d0bee2e409f0fc581fb3bb0cb3bbc782ca85e821cf75a08c136b9f9757da7e09",
+    "actualDistributedFadeFractions": [
+      0.12,
+      0.12,
+      0.12
+    ],
+    "actualKnownPriorGlobalFailedPairsRetained": [],
+    "actualNewLocalContacts": [],
+    "actualRemovedLocalContacts": [
+      [
+        4988,
+        24696
+      ],
+      [
+        4988,
+        24697
+      ],
+      [
+        4988,
+        24735
+      ],
+      [
+        4988,
+        24736
+      ],
+      [
+        4988,
+        24737
+      ],
+      [
+        4988,
+        24738
+      ],
+      [
+        4989,
+        24697
+      ],
+      [
+        4989,
+        24738
+      ],
+      [
+        5004,
+        24688
+      ],
+      [
+        5004,
+        24689
+      ],
+      [
+        5004,
+        24729
+      ],
+      [
+        5005,
+        24729
+      ],
+      [
+        5222,
+        24780
+      ],
+      [
+        5222,
+        24782
+      ],
+      [
+        5222,
+        24783
+      ],
+      [
+        5222,
+        26067
+      ],
+      [
+        5223,
+        24782
+      ],
+      [
+        5223,
+        26067
+      ],
+      [
+        5223,
+        26104
+      ],
+      [
+        5223,
+        26105
+      ],
+      [
+        5223,
+        26106
+      ],
+      [
+        5239,
+        26056
+      ],
+      [
+        5239,
+        26057
+      ],
+      [
+        5239,
+        26094
+      ],
+      [
+        5239,
+        26095
+      ],
+      [
+        5437,
+        27381
+      ],
+      [
+        5566,
+        27424
+      ],
+      [
+        5566,
+        27425
+      ],
+      [
+        5567,
+        27385
+      ],
+      [
+        5567,
+        27424
+      ],
+      [
+        5569,
+        27425
+      ],
+      [
+        5569,
+        27465
+      ],
+      [
+        5673,
+        26146
+      ],
+      [
+        5673,
+        27437
+      ],
+      [
+        5673,
+        27477
+      ],
+      [
+        5673,
+        27478
+      ],
+      [
+        5692,
+        26181
+      ],
+      [
+        5693,
+        26180
+      ],
+      [
+        5693,
+        26181
+      ],
+      [
+        5694,
+        26135
+      ],
+      [
+        5694,
+        26178
+      ],
+      [
+        5695,
+        26178
+      ],
+      [
+        5695,
+        26181
+      ],
+      [
+        5696,
+        26134
+      ],
+      [
+        5696,
+        27465
+      ],
+      [
+        5696,
+        27466
+      ],
+      [
+        5697,
+        26134
+      ],
+      [
+        5697,
+        26135
+      ],
+      [
+        5800,
+        26146
+      ],
+      [
+        5800,
+        26147
+      ],
+      [
+        5800,
+        27436
+      ],
+      [
+        5800,
+        27437
+      ],
+      [
+        5802,
+        26188
+      ],
+      [
+        5802,
+        27436
+      ],
+      [
+        5802,
+        27439
+      ],
+      [
+        5803,
+        26147
+      ],
+      [
+        5803,
+        26188
+      ],
+      [
+        5803,
+        26190
+      ],
+      [
+        5803,
+        26191
+      ],
+      [
+        5803,
+        27436
+      ],
+      [
+        5804,
+        26189
+      ],
+      [
+        5804,
+        27399
+      ],
+      [
+        5805,
+        26188
+      ],
+      [
+        5805,
+        26189
+      ],
+      [
+        5805,
+        27399
+      ],
+      [
+        5805,
+        27438
+      ],
+      [
+        5805,
+        27439
+      ],
+      [
+        23404,
+        24664
+      ],
+      [
+        23406,
+        24665
+      ],
+      [
+        23407,
+        24664
+      ],
+      [
+        23407,
+        24665
+      ],
+      [
+        24648,
+        24729
+      ],
+      [
+        24649,
+        24729
+      ],
+      [
+        24659,
+        24664
+      ],
+      [
+        24659,
+        24665
+      ],
+      [
+        24663,
+        24664
+      ],
+      [
+        24664,
+        24696
+      ],
+      [
+        24664,
+        24698
+      ],
+      [
+        24664,
+        24699
+      ],
+      [
+        24664,
+        24735
+      ],
+      [
+        24665,
+        24698
+      ],
+      [
+        24665,
+        24699
+      ],
+      [
+        24665,
+        24737
+      ],
+      [
+        24665,
+        24738
+      ],
+      [
+        24698,
+        24702
+      ],
+      [
+        24698,
+        24703
+      ],
+      [
+        24698,
+        24738
+      ],
+      [
+        24698,
+        24739
+      ],
+      [
+        24699,
+        24702
+      ],
+      [
+        24699,
+        24704
+      ],
+      [
+        24699,
+        24705
+      ],
+      [
+        24700,
+        24737
+      ],
+      [
+        24700,
+        24738
+      ],
+      [
+        24701,
+        24737
+      ],
+      [
+        24701,
+        24738
+      ],
+      [
+        24701,
+        24739
+      ],
+      [
+        24702,
+        24738
+      ],
+      [
+        24703,
+        24738
+      ],
+      [
+        24704,
+        24738
+      ],
+      [
+        24705,
+        24738
+      ],
+      [
+        24776,
+        26026
+      ],
+      [
+        24776,
+        26027
+      ],
+      [
+        24776,
+        26028
+      ],
+      [
+        24776,
+        26029
+      ],
+      [
+        24776,
+        26062
+      ],
+      [
+        24776,
+        26063
+      ],
+      [
+        24778,
+        26030
+      ],
+      [
+        24778,
+        26063
+      ],
+      [
+        24779,
+        26028
+      ],
+      [
+        24779,
+        26030
+      ],
+      [
+        24779,
+        26031
+      ],
+      [
+        24779,
+        26063
+      ],
+      [
+        24780,
+        26032
+      ],
+      [
+        24780,
+        26036
+      ],
+      [
+        24781,
+        26030
+      ],
+      [
+        24781,
+        26032
+      ],
+      [
+        24781,
+        26033
+      ],
+      [
+        24782,
+        26034
+      ],
+      [
+        24782,
+        26037
+      ],
+      [
+        24783,
+        26032
+      ],
+      [
+        24783,
+        26034
+      ],
+      [
+        24783,
+        26035
+      ],
+      [
+        24783,
+        26036
+      ],
+      [
+        24783,
+        26037
+      ],
+      [
+        26020,
+        26094
+      ],
+      [
+        26020,
+        26095
+      ],
+      [
+        26021,
+        26094
+      ],
+      [
+        26032,
+        26036
+      ],
+      [
+        26033,
+        26036
+      ],
+      [
+        26035,
+        26036
+      ],
+      [
+        26036,
+        26066
+      ],
+      [
+        26036,
+        26067
+      ],
+      [
+        26036,
+        26068
+      ],
+      [
+        26036,
+        26069
+      ],
+      [
+        26037,
+        26068
+      ],
+      [
+        26037,
+        26069
+      ],
+      [
+        26037,
+        26071
+      ],
+      [
+        26068,
+        26072
+      ],
+      [
+        26069,
+        26072
+      ],
+      [
+        26071,
+        26072
+      ],
+      [
+        26136,
+        27426
+      ],
+      [
+        26136,
+        27427
+      ],
+      [
+        26137,
+        27426
+      ],
+      [
+        26138,
+        27428
+      ],
+      [
+        26138,
+        27431
+      ],
+      [
+        26139,
+        27428
+      ],
+      [
+        26140,
+        27431
+      ],
+      [
+        26141,
+        27431
+      ],
+      [
+        26180,
+        27386
+      ],
+      [
+        26180,
+        27387
+      ],
+      [
+        26180,
+        27426
+      ],
+      [
+        26182,
+        27388
+      ],
+      [
+        26182,
+        27389
+      ],
+      [
+        26182,
+        27390
+      ],
+      [
+        26182,
+        27391
+      ],
+      [
+        26182,
+        27393
+      ],
+      [
+        26182,
+        27428
+      ],
+      [
+        26183,
+        27389
+      ],
+      [
+        26183,
+        27428
+      ],
+      [
+        26184,
+        27394
+      ],
+      [
+        26184,
+        27396
+      ],
+      [
+        26184,
+        27397
+      ],
+      [
+        26185,
+        27392
+      ],
+      [
+        26185,
+        27393
+      ],
+      [
+        26185,
+        27394
+      ],
+      [
+        26185,
+        27395
+      ],
+      [
+        26186,
+        27398
+      ],
+      [
+        26186,
+        27400
+      ],
+      [
+        26186,
+        27401
+      ],
+      [
+        26187,
+        27396
+      ],
+      [
+        26187,
+        27398
+      ],
+      [
+        26187,
+        27399
+      ],
+      [
+        26189,
+        27400
+      ],
+      [
+        26189,
+        27402
+      ],
+      [
+        26189,
+        27403
+      ],
+      [
+        27381,
+        27382
+      ],
+      [
+        27398,
+        27402
+      ],
+      [
+        27399,
+        27402
+      ],
+      [
+        27401,
+        27402
+      ]
+    ],
+    "actualScore": [
+      0,
+      0,
+      0.36
+    ]
+  },
+  "actualV10GlobalHoldSHA256": "f8f13bffe8bd99401a41c69b554375063916307b4bc3436ae43b003035878687",
+  "actualV10LocalSourceSHA256": "df6586728584f8d8cd961ec48e8dbdb2c733a0ca030a94b5188e8fe538cb509c",
+  "actualValidCandidateCount": 64,
+  "held": false,
+  "kind": "Actual mature Fagus V13 distributed primary anchor source diagnostic: actual proximal local and all previously observed global failed pair screen, new global/actor chronology still pending, no native/optics",
+  "nativeStarted": false,
+  "wallSeconds": 550.83
+}

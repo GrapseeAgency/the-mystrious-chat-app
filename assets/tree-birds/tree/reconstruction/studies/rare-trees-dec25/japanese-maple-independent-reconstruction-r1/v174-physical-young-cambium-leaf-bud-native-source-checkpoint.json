@@ -1,0 +1,190 @@
+{
+  "files": [
+    {
+      "bytes": 20331,
+      "path": "japanese-maple-independent-reconstruction-r1/maple_source_age_pose_and_organ_clock_v171.py",
+      "sha256": "2887ff6647447b7bb5ac13123adcaf29a9eaa0a298c90def3bf93d3b97c88e27"
+    },
+    {
+      "bytes": 20436,
+      "path": "japanese-maple-independent-reconstruction-r1/maple_source_age_pose_and_organ_clock_v172.py",
+      "sha256": "7b1b7782cd26b700dcfe5639bbf25e33f3fa1fa7dd64965373a3af9503cb8743"
+    },
+    {
+      "bytes": 12866,
+      "path": "japanese-maple-independent-reconstruction-r1/v171-young-cambium-anatomy-source-proof.json",
+      "sha256": "37f5aa028187c27f8229c74765753694d14b908b03f659a980ae035fc2baa59a"
+    },
+    {
+      "bytes": 7170,
+      "path": "japanese-maple-independent-reconstruction-r1/v171-actual-leader-seedling-profile-source-proof.json",
+      "sha256": "1ec1504c9333ad6770adf0201f8b6ee9008f7371e5e7115978490611bf5dd148"
+    },
+    {
+      "bytes": 17375,
+      "path": "japanese-maple-independent-reconstruction-r1/v172-actual-basal-crest-and-cambium-held-proof.json",
+      "sha256": "a63dac3fb24277b1610a483434241d8ab3313d7d2a38f7b2e023fdb46e81e8b3"
+    },
+    {
+      "bytes": 3713,
+      "path": "japanese-maple-independent-reconstruction-r1/maple_v173_actual_first_opposite_node_attachment.py",
+      "sha256": "bd8872a80c246fee31f6478bf03107628c0a2a755bd6278b845581c4a8274f0f"
+    },
+    {
+      "bytes": 4042,
+      "path": "japanese-maple-independent-reconstruction-r1/screen_maple_v173_actual_basal_crest_and_first_node.py",
+      "sha256": "660f295efca0ddb5a7190b92ef7cf8a6003d6807a62bf1639e27418440f13665"
+    },
+    {
+      "bytes": 12873,
+      "path": "japanese-maple-independent-reconstruction-r1/v173-basal-crest-first-node-source-proof.json",
+      "sha256": "9cefd7aa8652ba15daf78c7305ee9540c2a66ee34573a36b2dde61b617f4cd41"
+    },
+    {
+      "bytes": 11964,
+      "path": "japanese-maple-independent-reconstruction-r1/v173-actual-first-opposite-node-attachment-source-proof.json",
+      "sha256": "db07c5f2ddf9f225966907fb21fb5dd15c8e4a1dbb79033c9ab2a8b4789b863b"
+    },
+    {
+      "bytes": 8079,
+      "path": "japanese-maple-independent-reconstruction-r1/derive_maple_v17_actual_palmate_laminae_and_petioles.py",
+      "sha256": "e65a5dc8a13108e72754936515b1a9e24fa610eb8dd6e6c1ae8115bc3cbea6ea"
+    },
+    {
+      "bytes": 1495,
+      "path": "japanese-maple-independent-reconstruction-r1/v17-actual-palmate-laminae-source-proof.json",
+      "sha256": "e8a09acf712e407bb6074bc2711521eeb5c3a5e7e628f77170bad2da90ff4d54"
+    },
+    {
+      "bytes": 4237,
+      "path": "japanese-maple-independent-reconstruction-r1/audit_maple_v17_literal_palmate_donor_geometry.py",
+      "sha256": "1daf6b4fd7e6957a11cead46198307a6a6a12aa2c07d9c6db0462b3d927e1719"
+    },
+    {
+      "bytes": 905,
+      "path": "japanese-maple-independent-reconstruction-r1/v17-literal-palmate-donor-geometry-source-proof.json",
+      "sha256": "5827f0d07f8037b90e2361528c347937e4b537a340eb3007adea921542b71b72"
+    },
+    {
+      "bytes": 7752,
+      "path": "japanese-maple-independent-reconstruction-r1/native_maple_v173_physical_palmate_leaf_fields.py",
+      "sha256": "658589fc73b7cb5fb28770054631aa88c855542336b3e4834b5ec86d88f2839d"
+    },
+    {
+      "bytes": 5157,
+      "path": "japanese-maple-independent-reconstruction-r1/verify_native_maple_v173_physical_palmate_fields.py",
+      "sha256": "a98ef09d19a36d5c6ea5da79fb5c0ace28d22ee1eb63a5cdf31dd13a426023c0"
+    },
+    {
+      "bytes": 5592,
+      "path": "japanese-maple-independent-reconstruction-r1/derive_maple_v173_actual_apical_bud_source.py",
+      "sha256": "123da639caa92912f6013dff9cc10d8470102509f7a480adc2ba4af564ec7a13"
+    },
+    {
+      "bytes": 27579,
+      "path": "japanese-maple-independent-reconstruction-r1/v173-actual-apical-bud-source-proof.json",
+      "sha256": "20d1468420f541e1dd7c7faa57ee77b481617360f922cb98221d4432de1849f7"
+    },
+    {
+      "bytes": 4029,
+      "path": "japanese-maple-independent-reconstruction-r1/native_maple_v171_actual_apical_bud_fields.py",
+      "sha256": "9b2823dbac748a606404221c3843d42ff16e68e14a219e91fee5763e7f3b87bc"
+    },
+    {
+      "bytes": 6988,
+      "path": "japanese-maple-independent-reconstruction-r1/derive_maple_v173_sparse_young_cambium_age_correction.py",
+      "sha256": "b45b9c8f1941d718bdeef938b4e75c73bf982a36ab70ba1795330a7d0bb1fd94"
+    },
+    {
+      "bytes": 60284,
+      "path": "japanese-maple-independent-reconstruction-r1/v173-sparse-young-cambium-age-source-proof.json",
+      "sha256": "7d8221481a7df3079b848114e643c8437ab512c3c41ee15766cb0de2e93bf269"
+    },
+    {
+      "bytes": 2449,
+      "path": "japanese-maple-independent-reconstruction-r1/native_maple_v173_sparse_young_cambium_fields.py",
+      "sha256": "b9ebfc0f5fd6a392839d8f35c018214fb4ce80790f9a42d21e09d8da385516e2"
+    },
+    {
+      "bytes": 8165,
+      "path": "japanese-maple-independent-reconstruction-r1/recheck_maple_v151_juvenile_axillary_shoots_on_v173.py",
+      "sha256": "7b97b09d11ba1b3fccf5203c1cab969e00ab7cde5fd77ad8edb1a6f57172a039"
+    },
+    {
+      "bytes": 26853,
+      "path": "japanese-maple-independent-reconstruction-r1/v151-axillary-v173-recheck-held-proof.json",
+      "sha256": "67238a066107b93e78b04733128cec91687f744349b97ee78cbcdf709b7f5959"
+    },
+    {
+      "bytes": 8167,
+      "path": "japanese-maple-independent-reconstruction-r1/derive_maple_v174_actual_slender_axillary_shoots.py",
+      "sha256": "a51afce2a2263868bdbdceddddea520ad094ecbb93bac6fe8c83ef889508c1c7"
+    },
+    {
+      "bytes": 24907,
+      "path": "japanese-maple-independent-reconstruction-r1/v174-actual-slender-axillary-source-proof.json",
+      "sha256": "3c9ab0633ed97a037045e9f69afc05de57e481586b880d2442c9267485c4eddd"
+    },
+    {
+      "bytes": 2046,
+      "path": "japanese-maple-independent-reconstruction-r1/derive_maple_v174_actual_axillary_palmate_donors.py",
+      "sha256": "f4277d664c8334a20678d1420c036cf5ec00615fa3aa0cddabdb613169606f8b"
+    },
+    {
+      "bytes": 434,
+      "path": "japanese-maple-independent-reconstruction-r1/v174-actual-axillary-palmate-donor-source-proof.json",
+      "sha256": "fc95e1f67e02301817fe77c6a8b1d11a08d3c1916618af474ec38ac1c79a2b00"
+    },
+    {
+      "bytes": 5530,
+      "path": "japanese-maple-independent-reconstruction-r1/native_maple_v174_juvenile_axillary_fields.py",
+      "sha256": "0af1fa74705f8745826863ef637f4867c074ab38a7c35e05d96d8338bc36b05a"
+    },
+    {
+      "bytes": 5024,
+      "path": "japanese-maple-independent-reconstruction-r1/verify_native_maple_v174_axillary_fields.py",
+      "sha256": "b83c704c008237a4235b4ee8ec785e7031813538741832f036f6cd668c2b940d"
+    },
+    {
+      "bytes": 2757,
+      "path": "japanese-maple-independent-reconstruction-r1/verify_native_maple_v174_apical_bud_stock.py",
+      "sha256": "51b25f6438c8d59591bbaba056b9f99eb9059b4c887f73a62ad0089666614022"
+    },
+    {
+      "bytes": 11539,
+      "path": "japanese-maple-independent-reconstruction-r1/native_author_maple_v174_independent.py",
+      "sha256": "96625f0fd18453e20468e9fada4521976b70d26ad81331f89174908e8a9694f5"
+    },
+    {
+      "bytes": 7826,
+      "path": "japanese-maple-independent-reconstruction-r1/verify_native_maple_v174_independent.py",
+      "sha256": "8314ca574d2df1f26d76c382399df9f4174fd792d1dbbf46650e1dc0cb4d5791"
+    },
+    {
+      "bytes": 7627,
+      "path": "fresh-replay-native-root-lane-v1/run_independent_maple_v174_guarded.sh",
+      "sha256": "19934bc9497e44a97ff0b2c815cfa22a599856ec3b1de152fe6f1467b00f1afc"
+    },
+    {
+      "bytes": 4749,
+      "path": "fresh-replay-native-root-lane-v1/render_independent_maple_v174_matched_f43.py",
+      "sha256": "d4f55a373c2029a112d19adbf76c6f521cf2245eb68f568d85d495fbec643e73"
+    },
+    {
+      "bytes": 2045,
+      "path": "fresh-replay-native-root-lane-v1/run_independent_maple_v174_matched_f43_guarded.sh",
+      "sha256": "422dfd397fe21d81dac17aa0fa67cca27dbdf1f0ace2e0ae8794ca8d1bed314e"
+    },
+    {
+      "bytes": 2650,
+      "path": "fresh-replay-native-root-lane-v1/independent-maple-v141-actual-native-author-static-date43-optic-readback.json",
+      "sha256": "0f2aa2b308b615cfd8d1700e46d61821ec47e5669bc973e8940220a6e1ebdd4b"
+    },
+    {
+      "bytes": 1735,
+      "path": "fresh-replay-native-root-lane-v1/independent-maple-v141-actual-f43-basal-optic-receipt.json",
+      "sha256": "e7b09d23c84abff86e4bb89e8640aba47258c46ba341ebab238119ae727bd65e"
+    }
+  ],
+  "scope": "Distinct Japanese maple V174 ordinary physical source checkpoints including exact held and prior actual negative optical evidence. Source proof only, native guard has not been run; no app integration or final acceptance."
+}
