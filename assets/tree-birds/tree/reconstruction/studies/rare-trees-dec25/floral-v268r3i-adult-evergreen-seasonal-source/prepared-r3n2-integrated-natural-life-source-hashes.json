@@ -1,0 +1,23 @@
+{
+  "adult_manifest_sha256": "acdf0c88727efa04a0c3f379f0f3fe579208db2db496f10b2410faa9a583573f",
+  "bark_manifest_sha256": "74fd3b5a1d05bb1174f6a4ef532d595017a63b6d4b172e55816e9787c2551ee4",
+  "juvenile_manifest_sha256": "d51c0efe03ff1bb97bdd443275b2b3a139eac7e3176f1db498cc3f3a58c68d02",
+  "prepared_source_sha256": {
+    "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "author.py": "d69f356d658711ffcfdccc76dc37f17338b4c1f00975c09fc5bcf27e43cb602f",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "afa72ca7216f9f7efff82ce113d4c1f61569e5834f93ef37d1dc574996b5af5f",
+    "organs.py": "f53f4df78f40275e4b4fbc679161a7235101bfbfbceb952d51d06d341f40212f",
+    "physical_bark_flakes.py": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517",
+    "plant_graph.py": "f4ce88db156d0446e4de1456dc2ff90ab9d690e86e88fb4a82d4dca84b5b7733",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "seasonal_tip_renewal.py": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "57ecae021d0027abe1269a87e9306f1db8ec556a44b273d4667b13313edb9ee2"
+  },
+  "scope": "Exact additive separately reviewed source anatomy, actual physical bark and adult lifecycle components. Native/optical pending."
+}

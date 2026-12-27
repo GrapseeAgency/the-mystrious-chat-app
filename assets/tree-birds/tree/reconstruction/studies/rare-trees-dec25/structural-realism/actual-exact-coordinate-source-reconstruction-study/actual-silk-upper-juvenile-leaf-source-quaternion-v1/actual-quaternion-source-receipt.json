@@ -1,0 +1,62 @@
+{
+  "scope": "Actual nine new juvenile leaf native-curve quaternion source payload. Float32 hemisperically continuous original orientation; wxyz native order. Interstitial source check uses same normalized component-linear interpolation.",
+  "actual_source_plan_sha256": "7a373ecfb032719811520efa03d07e95409b58bdf3e81b0179064f87a71693ea",
+  "actual_quaternion_archive_sha256": "d425804dc30e582fa5a7bc140bb45318725ca0a84a65d4cecf39be1c0fb085fa",
+  "actual_quaternion_archive_bytes": 90988,
+  "rows": [
+    {
+      "actor": "Juvenile upper leader compound leaf | 00",
+      "actual_max_float32_native_quaternion_matrix_residual": 5.05067155875949e-08,
+      "actual_quaternion_sha256": "94e93223b89de5f040eab4db0d205d4c6b0fada0fddffa7d14ac09298808fc95",
+      "actual_min_adjacent_hemisphere_dot": 0.93242347240448
+    },
+    {
+      "actor": "Juvenile upper leader compound leaf | 02",
+      "actual_max_float32_native_quaternion_matrix_residual": 6.919394568427606e-08,
+      "actual_quaternion_sha256": "108a8880cd49c54abf8acfd68e1c1117c07759df8c08fc34fd6cd0e877b20d74",
+      "actual_min_adjacent_hemisphere_dot": 0.8619176149368286
+    },
+    {
+      "actor": "Juvenile upper leader compound leaf | 03",
+      "actual_max_float32_native_quaternion_matrix_residual": 6.636867566633953e-08,
+      "actual_quaternion_sha256": "5600aaa30d72d2797cacc5a92817ddadce6ed8daa8fa615b8c444eb006c9134b",
+      "actual_min_adjacent_hemisphere_dot": 0.8698135614395142
+    },
+    {
+      "actor": "Juvenile upper leader compound leaf | 04",
+      "actual_max_float32_native_quaternion_matrix_residual": 3.443308471684503e-08,
+      "actual_quaternion_sha256": "4b128d4af6ad1f91cabcab1b23da382979c1c8b67d974bd29c119885889e553c",
+      "actual_min_adjacent_hemisphere_dot": 0.9917382597923279
+    },
+    {
+      "actor": "Juvenile upper leader compound leaf | 05",
+      "actual_max_float32_native_quaternion_matrix_residual": 6.56810846821898e-08,
+      "actual_quaternion_sha256": "85c8b14a7e72146e5929f479872d6d7bc8f0014f0e574386ef0789f4c4ad971d",
+      "actual_min_adjacent_hemisphere_dot": 0.977920651435852
+    },
+    {
+      "actor": "Juvenile upper leader compound leaf | 07",
+      "actual_max_float32_native_quaternion_matrix_residual": 1.0870538585949774e-07,
+      "actual_quaternion_sha256": "8188160f51ed035a5f1fb1b2c0c6b22313249808c12f43ab3a55710cd0bc2262",
+      "actual_min_adjacent_hemisphere_dot": 0.6525266766548157
+    },
+    {
+      "actor": "Juvenile upper leader compound leaf | 08",
+      "actual_max_float32_native_quaternion_matrix_residual": 7.847654498460699e-08,
+      "actual_quaternion_sha256": "c863d7d3c25a1119fd51da13e363408e3055cacc5799838d5328d64a5a0b218a",
+      "actual_min_adjacent_hemisphere_dot": 0.7262365818023682
+    },
+    {
+      "actor": "Juvenile upper leader compound leaf | 09",
+      "actual_max_float32_native_quaternion_matrix_residual": 3.2478299161198265e-08,
+      "actual_quaternion_sha256": "38bea61b21c7b88c7fea585f00b4ef1e8892dd36d8db6c0764642f57ed1dccf1",
+      "actual_min_adjacent_hemisphere_dot": 0.9942859411239624
+    },
+    {
+      "actor": "Juvenile upper leader compound leaf | 11",
+      "actual_max_float32_native_quaternion_matrix_residual": 8.607775064950474e-08,
+      "actual_quaternion_sha256": "81006a8bef9c7b5bc44ff2f93c9e04e2aa8c0852b5d01f9b69a1d2ce843ce57b",
+      "actual_min_adjacent_hemisphere_dot": 0.8129343390464783
+    }
+  ]
+}

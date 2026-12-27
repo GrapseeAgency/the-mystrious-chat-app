@@ -1,0 +1,29 @@
+{
+  "component_module_hashes": {
+    "adult": {
+      "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+      "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+      "organs.py": "f53f4df78f40275e4b4fbc679161a7235101bfbfbceb952d51d06d341f40212f",
+      "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+      "seasonal_tip_renewal.py": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb",
+      "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd"
+    },
+    "bark": {
+      "physical_bark_flakes.py": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517"
+    },
+    "juvenile": {
+      "plant_graph.py": "f4ce88db156d0446e4de1456dc2ff90ab9d690e86e88fb4a82d4dca84b5b7733",
+      "vascular_skin_final.py": "57ecae021d0027abe1269a87e9306f1db8ec556a44b273d4667b13313edb9ee2"
+    }
+  },
+  "scope": "Exact ordinary component source identity; adult native nodes and all source geometry preserved. Native art/stock separate.",
+  "unchanged_adult_native_functions": [
+    "shape_frames",
+    "make_bloom_geometry",
+    "bloom_modifier",
+    "make_fixed_renewal_geometry",
+    "make_native_tissue_senescence",
+    "make_native_fruit_maturity",
+    "make_native_capsule_dehiscence"
+  ]
+}

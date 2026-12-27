@@ -1,0 +1,92 @@
+{
+  "scope": "Independent actual reconstructed root/upper physical diagnostic stock. Exact prior and merged keys, all historical organ action identities and owner curves, actual f738 evaluated world geometry exact within declared tolerance. No full age/optical acceptance.",
+  "species": "silk",
+  "master_sha256": "137f43a3983e083cdc1ebeed0465a2080de483329039561142a3e2048b80f43a",
+  "author_receipt_sha256": "b9f9333fa79394d7451900260e9bf3a76581778a6a0516f7729e4583a0498242",
+  "actual_native_corrected_key_count": 22731,
+  "actual_owner_transform_count": 569,
+  "actual_organs_bound": 4607,
+  "actual_gate_changes": 518,
+  "actual_archived_original_organ_parent_gate_plan_sha256": "e6a4b0db2021fee9e9291816ffcadd5b3eeeb01eabaa6ef6eb9f77511e3648a2",
+  "actual_all_4607_historical_actor_gate_rows_exact": true,
+  "actual_source_nonzero_organ_integer_pairs": 1396179,
+  "actual_sample_world_matrix_count": 78,
+  "maximum_actual_world_matrix_residual": 0.0,
+  "actual_root_upper_diagnostic_stock_pass": true,
+  "actual_same_native_20um_hidden_and_visible_matrix_predicate_exact": true,
+  "actual_prior_hidden_matrix_diagnostic_sha256": "5402c16d31b2297b264e67cd4529af62e12275b8e684b68a610d3b6733050ec7",
+  "actual_f738_native_world_axes": [
+    {
+      "axis": 0,
+      "actual_native_evaluated_vertices": 143,
+      "maximum_actual_native_world_vertex_error_m": 0.0
+    },
+    {
+      "axis": 1,
+      "actual_native_evaluated_vertices": 143,
+      "maximum_actual_native_world_vertex_error_m": 0.0
+    },
+    {
+      "axis": 2,
+      "actual_native_evaluated_vertices": 143,
+      "maximum_actual_native_world_vertex_error_m": 0.0
+    },
+    {
+      "axis": 3,
+      "actual_native_evaluated_vertices": 143,
+      "maximum_actual_native_world_vertex_error_m": 0.0
+    },
+    {
+      "axis": 4,
+      "actual_native_evaluated_vertices": 143,
+      "maximum_actual_native_world_vertex_error_m": 0.0
+    },
+    {
+      "axis": 5,
+      "actual_native_evaluated_vertices": 143,
+      "maximum_actual_native_world_vertex_error_m": 0.0
+    },
+    {
+      "axis": 6,
+      "actual_native_evaluated_vertices": 143,
+      "maximum_actual_native_world_vertex_error_m": 0.0
+    },
+    {
+      "axis": 7,
+      "actual_native_evaluated_vertices": 143,
+      "maximum_actual_native_world_vertex_error_m": 0.0
+    },
+    {
+      "axis": 71,
+      "actual_native_evaluated_vertices": 143,
+      "maximum_actual_native_world_vertex_error_m": 0.0
+    },
+    {
+      "axis": 122,
+      "actual_native_evaluated_vertices": 143,
+      "maximum_actual_native_world_vertex_error_m": 0.0
+    },
+    {
+      "axis": 190,
+      "actual_native_evaluated_vertices": 143,
+      "maximum_actual_native_world_vertex_error_m": 0.0
+    },
+    {
+      "axis": 246,
+      "actual_native_evaluated_vertices": 143,
+      "maximum_actual_native_world_vertex_error_m": 0.0
+    },
+    {
+      "axis": 311,
+      "actual_native_evaluated_vertices": 143,
+      "maximum_actual_native_world_vertex_error_m": 1.1920928955078125e-07
+    },
+    {
+      "axis": 376,
+      "actual_native_evaluated_vertices": 143,
+      "maximum_actual_native_world_vertex_error_m": 0.0
+    }
+  ],
+  "actual_optical_and_full_age_acceptance_held": true,
+  "original_native_binary_recovered": false
+}

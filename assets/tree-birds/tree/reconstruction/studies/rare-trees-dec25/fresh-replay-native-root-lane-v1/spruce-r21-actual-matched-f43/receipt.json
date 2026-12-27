@@ -1,0 +1,46 @@
+{
+  "actual_date_stock_sha256": "dbbde4004488890282686c48b04cf8b43bd9640a8a346b173066602fafeeb924",
+  "actual_diagnostic_samples": 8,
+  "actual_direct_realized_needle_count": 166,
+  "actual_image_bytes": 423127,
+  "actual_image_sha256": "529b78c5bd227199e3b368c5e26457f2bfde641508e0fbc43d67e6273a58ca65",
+  "actual_interwhorl_opened_needle_count": 139,
+  "actual_native_camera_matrix": [
+    [
+      -0.6683406829833984,
+      -0.24573269486427307,
+      0.7020940780639648,
+      0.9642258286476135
+    ],
+    [
+      0.7438551783561707,
+      -0.22078625857830048,
+      0.6308191418647766,
+      0.866339921951294
+    ],
+    [
+      -1.7196694557242154e-07,
+      0.9438584446907043,
+      0.33035004138946533,
+      0.6168658137321472
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "actual_native_clock": {
+    "Day": 100.0,
+    "Wind": 0.58,
+    "Years": 2.799999952316284
+  },
+  "actual_native_master_sha256": "11a15e2dda690452121a66b0dd1345847b94d7dbb86e60ece5654fc7f1639299",
+  "actual_native_source_version": "r21",
+  "actual_original_lens": 50.0,
+  "actual_original_ortho_scale": 0.5221986770629883,
+  "actual_prior_camera_readback_sha256": "29f6457f3fc6b017af58c9d0db550722ee5b44a68db4999491df0aab4d0d4242",
+  "actual_static_stock_sha256": "b2fc787d6bdd7e6727c140022228e08d413b1c0f24462a11c4b42364053c554f",
+  "scope": "Actual fresh native f43 source camera matched prior D8/D9 historical original crop. Reduced-sample diagnostic only; no historical native binary or artistic acceptance."
+}

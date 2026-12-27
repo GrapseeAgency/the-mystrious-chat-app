@@ -1,0 +1,13 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-root-upper-diagnostic-native-v1/Persian-Silk-Rebuilt-Root-Upper-Diagnostic-v1.blend"
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/render_reconstructed_silk_physical_diagnostic_v1.py", line 56, in <module>
+    main(Path(__file__).resolve().parents[2],mode,view,Path(p).resolve(),sha0,Path(s).resolve(),sha1,Path(o).resolve())
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/render_reconstructed_silk_physical_diagnostic_v1.py", line 39, in main
+    assert prior.is_file()
+           ^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: '/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/render_reconstructed_silk_physical_diagnostic_v1.py', exiting.
+
+Blender quit

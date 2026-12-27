@@ -1,0 +1,212 @@
+{
+  "actual_native_authoritative_needle_merge": {
+    "actual_all_native_non_direction_exact_preserved": 10416,
+    "actual_candidate_float32_directions_exact_count": 744,
+    "actual_direction_external_double_max_error": 2.5438405243138006e-16,
+    "actual_native_direction_pitch_deg": [
+      18.201941230118834,
+      28.172073796746332,
+      38.2790197576392
+    ],
+    "actual_native_original_rows_sha256": "c295b4ede32d4e9fb5150617ccd237279d5357fb98925e42523e697a57075dbd",
+    "actual_preflight_diagnostic_sha256": "c564b1e167e3fc88603d2e9802c6b8f5d78915cd832787250ea488d8a838a0d3",
+    "actual_repaired_native_rows_sha256": "65f15c4d951d38d79d54df75b62843d91f6ff6a1180bfe4079193713f6dc11d3"
+  },
+  "actual_native_file_bytes": 27212064,
+  "actual_native_file_sha256": "11a15e2dda690452121a66b0dd1345847b94d7dbb86e60ece5654fc7f1639299",
+  "actual_new_interwhorl_author_source": {
+    "actual_18_new_twigs": [
+      {
+        "actual_age_socket": "Socket_1",
+        "actual_host_surface_indices": [
+          63,
+          95
+        ],
+        "actual_original_host_axis": 0,
+        "actual_source_mesh_sha256": "755a8ba1a5170fa209c23b49dba3feb433ed52c5a553adefacb0483298e1ce20",
+        "native_object": "Fresh D6 D10 actual interwhorl twig 00"
+      },
+      {
+        "actual_age_socket": "Socket_1",
+        "actual_host_surface_indices": [
+          108,
+          140
+        ],
+        "actual_original_host_axis": 0,
+        "actual_source_mesh_sha256": "a58f07a81f1e9c542a550e179d1de45ba267ac79bc71098969db22e291942052",
+        "native_object": "Fresh D6 D10 actual interwhorl twig 01"
+      },
+      {
+        "actual_age_socket": "Socket_1",
+        "actual_host_surface_indices": [
+          152,
+          184
+        ],
+        "actual_original_host_axis": 0,
+        "actual_source_mesh_sha256": "2d25232b4a9634419c98e99fe2ed72afb087a2b7f2bd7e8810b911175cfa9f29",
+        "native_object": "Fresh D6 D10 actual interwhorl twig 02"
+      },
+      {
+        "actual_age_socket": "Socket_1",
+        "actual_host_surface_indices": [
+          232,
+          264
+        ],
+        "actual_original_host_axis": 1,
+        "actual_source_mesh_sha256": "ae184fbfa840928013eebe2911faa3be6075c1bc2b09ae435a2c6666aa72267f",
+        "native_object": "Fresh D6 D10 actual interwhorl twig 03"
+      },
+      {
+        "actual_age_socket": "Socket_1",
+        "actual_host_surface_indices": [
+          309,
+          341
+        ],
+        "actual_original_host_axis": 1,
+        "actual_source_mesh_sha256": "28f15073b14b387eba6cfc79830b77473cd3377da87332875638fa1dbaaa1f70",
+        "native_object": "Fresh D6 D10 actual interwhorl twig 04"
+      },
+      {
+        "actual_age_socket": "Socket_1",
+        "actual_host_surface_indices": [
+          351,
+          383
+        ],
+        "actual_original_host_axis": 1,
+        "actual_source_mesh_sha256": "8629e499f7994f8a46532d36bd671fdc569c6cf574ae3efd4b64fd09be469d86",
+        "native_object": "Fresh D6 D10 actual interwhorl twig 05"
+      },
+      {
+        "actual_age_socket": "Socket_1",
+        "actual_host_surface_indices": [
+          430,
+          462
+        ],
+        "actual_original_host_axis": 2,
+        "actual_source_mesh_sha256": "23ce4a7f61bf3a6455e659ea3a413958fbe14d12eff9a948bc9798302e30f55f",
+        "native_object": "Fresh D6 D10 actual interwhorl twig 06"
+      },
+      {
+        "actual_age_socket": "Socket_1",
+        "actual_host_surface_indices": [
+          475,
+          507
+        ],
+        "actual_original_host_axis": 2,
+        "actual_source_mesh_sha256": "b6dcb58ca9a67329cdb3aa029002cc141598466a096a21b9cd85ecc73c2916e3",
+        "native_object": "Fresh D6 D10 actual interwhorl twig 07"
+      },
+      {
+        "actual_age_socket": "Socket_1",
+        "actual_host_surface_indices": [
+          617,
+          649
+        ],
+        "actual_original_host_axis": 3,
+        "actual_source_mesh_sha256": "ea91be16daac0746a04fe1262675b3c05c9829c1ef047537b24f61c7273e17f0",
+        "native_object": "Fresh D6 D10 actual interwhorl twig 08"
+      },
+      {
+        "actual_age_socket": "Socket_1",
+        "actual_host_surface_indices": [
+          693,
+          725
+        ],
+        "actual_original_host_axis": 3,
+        "actual_source_mesh_sha256": "18c2637d5706eb3a46ad96dec1b9b015251fb1b5f4f00eb202dd4aaa2e4f574a",
+        "native_object": "Fresh D6 D10 actual interwhorl twig 09"
+      },
+      {
+        "actual_age_socket": "Socket_1",
+        "actual_host_surface_indices": [
+          705,
+          737
+        ],
+        "actual_original_host_axis": 3,
+        "actual_source_mesh_sha256": "875dfcebd7957792c3d965f7466c2d0b0445333d07589023a876b3753c1b75ad",
+        "native_object": "Fresh D6 D10 actual interwhorl twig 10"
+      },
+      {
+        "actual_age_socket": "Socket_1",
+        "actual_host_surface_indices": [
+          815,
+          847
+        ],
+        "actual_original_host_axis": 4,
+        "actual_source_mesh_sha256": "181885f583254273fdab1794ffcf972d891123834f21d738146367e7a53bb622",
+        "native_object": "Fresh D6 D10 actual interwhorl twig 11"
+      },
+      {
+        "actual_age_socket": "Socket_1",
+        "actual_host_surface_indices": [
+          860,
+          892
+        ],
+        "actual_original_host_axis": 4,
+        "actual_source_mesh_sha256": "2b6f3debab18642ed58c0d455532fcfa97d995da2352009eabd934fb2dc271c6",
+        "native_object": "Fresh D6 D10 actual interwhorl twig 12"
+      },
+      {
+        "actual_age_socket": "Socket_1",
+        "actual_host_surface_indices": [
+          1001,
+          1033
+        ],
+        "actual_original_host_axis": 5,
+        "actual_source_mesh_sha256": "67c049fb83b4714c83bcd2e50e8a28bf2626c88056da1e90c28d017b0fb69bed",
+        "native_object": "Fresh D6 D10 actual interwhorl twig 13"
+      },
+      {
+        "actual_age_socket": "Socket_1",
+        "actual_host_surface_indices": [
+          1046,
+          1078
+        ],
+        "actual_original_host_axis": 5,
+        "actual_source_mesh_sha256": "916459509691a62075a8cc88d226fcf991c73dc3ff9d926fd3cdef2efaa0b7ea",
+        "native_object": "Fresh D6 D10 actual interwhorl twig 14"
+      },
+      {
+        "actual_age_socket": "Socket_1",
+        "actual_host_surface_indices": [
+          1090,
+          1122
+        ],
+        "actual_original_host_axis": 5,
+        "actual_source_mesh_sha256": "feaae78fc042302bf177725032ca3be9d534bc765378e2e059ab77e49124d15e",
+        "native_object": "Fresh D6 D10 actual interwhorl twig 15"
+      },
+      {
+        "actual_age_socket": "Socket_1",
+        "actual_host_surface_indices": [
+          1202,
+          1234
+        ],
+        "actual_original_host_axis": 6,
+        "actual_source_mesh_sha256": "879ba158b677ae873da1a8d2be27703ee85dc05fcc5aead89e875332ea83d9a6",
+        "native_object": "Fresh D6 D10 actual interwhorl twig 16"
+      },
+      {
+        "actual_age_socket": "Socket_1",
+        "actual_host_surface_indices": [
+          1277,
+          1309
+        ],
+        "actual_original_host_axis": 6,
+        "actual_source_mesh_sha256": "cbcfb8a46af70d639e7546427f0461786db4dba73885b0ffa3740cd8c3ba2697",
+        "native_object": "Fresh D6 D10 actual interwhorl twig 17"
+      }
+    ],
+    "actual_501_new_needle_source_sites": true,
+    "actual_fresh_d6_source_receipt_sha256": "f3cefcaa546aa43f8d311495d3e5d9c7104cb1253a4dd41f2e7f4b0e76181ecd",
+    "scope": "Fresh D6 native source new interwhorl author only, independent stock/visual pending"
+  },
+  "actual_old_direct_needle_rows_replaced_only_direction_source": true,
+  "scope": "Fresh D6 exact source native author and original 7 root donor keys preserved, native independent scope and art not accepted.",
+  "source_receipts": {
+    "actual_needle_source_gate_sha": "9854c76f0898bfbb2bca039cc0ecd04abbb15baf727a6bf33e2ce675534ff62b",
+    "actual_relative_key_source_gate_sha": "6ded51c0071df840aae6704dbba2da146e7138a45ca2a300441e334e29e2207a",
+    "actual_replay_source_sha": "2bec291588a0babe93b91bb7d12728d9e0685bd43cac15142ec5c07a974cd025",
+    "actual_root_source_gate_sha": "1a7c7556b6138c6b1c15bbcb0d6aa6fa8546430e8b3bb755b2ab95ae53ba220f"
+  }
+}

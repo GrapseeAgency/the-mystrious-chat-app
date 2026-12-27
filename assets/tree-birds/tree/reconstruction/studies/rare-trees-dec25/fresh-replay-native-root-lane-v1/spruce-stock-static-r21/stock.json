@@ -1,0 +1,196 @@
+{
+  "actual_interwhorl_new_mesh_rows": [
+    {
+      "actual_anchored_original_host_indices": [
+        63,
+        95
+      ],
+      "actual_native_exact_mesh_source_sha256": "755a8ba1a5170fa209c23b49dba3feb433ed52c5a553adefacb0483298e1ce20",
+      "object": "Fresh D6 D10 actual interwhorl twig 00"
+    },
+    {
+      "actual_anchored_original_host_indices": [
+        108,
+        140
+      ],
+      "actual_native_exact_mesh_source_sha256": "a58f07a81f1e9c542a550e179d1de45ba267ac79bc71098969db22e291942052",
+      "object": "Fresh D6 D10 actual interwhorl twig 01"
+    },
+    {
+      "actual_anchored_original_host_indices": [
+        152,
+        184
+      ],
+      "actual_native_exact_mesh_source_sha256": "2d25232b4a9634419c98e99fe2ed72afb087a2b7f2bd7e8810b911175cfa9f29",
+      "object": "Fresh D6 D10 actual interwhorl twig 02"
+    },
+    {
+      "actual_anchored_original_host_indices": [
+        232,
+        264
+      ],
+      "actual_native_exact_mesh_source_sha256": "ae184fbfa840928013eebe2911faa3be6075c1bc2b09ae435a2c6666aa72267f",
+      "object": "Fresh D6 D10 actual interwhorl twig 03"
+    },
+    {
+      "actual_anchored_original_host_indices": [
+        309,
+        341
+      ],
+      "actual_native_exact_mesh_source_sha256": "28f15073b14b387eba6cfc79830b77473cd3377da87332875638fa1dbaaa1f70",
+      "object": "Fresh D6 D10 actual interwhorl twig 04"
+    },
+    {
+      "actual_anchored_original_host_indices": [
+        351,
+        383
+      ],
+      "actual_native_exact_mesh_source_sha256": "8629e499f7994f8a46532d36bd671fdc569c6cf574ae3efd4b64fd09be469d86",
+      "object": "Fresh D6 D10 actual interwhorl twig 05"
+    },
+    {
+      "actual_anchored_original_host_indices": [
+        430,
+        462
+      ],
+      "actual_native_exact_mesh_source_sha256": "23ce4a7f61bf3a6455e659ea3a413958fbe14d12eff9a948bc9798302e30f55f",
+      "object": "Fresh D6 D10 actual interwhorl twig 06"
+    },
+    {
+      "actual_anchored_original_host_indices": [
+        475,
+        507
+      ],
+      "actual_native_exact_mesh_source_sha256": "b6dcb58ca9a67329cdb3aa029002cc141598466a096a21b9cd85ecc73c2916e3",
+      "object": "Fresh D6 D10 actual interwhorl twig 07"
+    },
+    {
+      "actual_anchored_original_host_indices": [
+        617,
+        649
+      ],
+      "actual_native_exact_mesh_source_sha256": "ea91be16daac0746a04fe1262675b3c05c9829c1ef047537b24f61c7273e17f0",
+      "object": "Fresh D6 D10 actual interwhorl twig 08"
+    },
+    {
+      "actual_anchored_original_host_indices": [
+        693,
+        725
+      ],
+      "actual_native_exact_mesh_source_sha256": "18c2637d5706eb3a46ad96dec1b9b015251fb1b5f4f00eb202dd4aaa2e4f574a",
+      "object": "Fresh D6 D10 actual interwhorl twig 09"
+    },
+    {
+      "actual_anchored_original_host_indices": [
+        705,
+        737
+      ],
+      "actual_native_exact_mesh_source_sha256": "875dfcebd7957792c3d965f7466c2d0b0445333d07589023a876b3753c1b75ad",
+      "object": "Fresh D6 D10 actual interwhorl twig 10"
+    },
+    {
+      "actual_anchored_original_host_indices": [
+        815,
+        847
+      ],
+      "actual_native_exact_mesh_source_sha256": "181885f583254273fdab1794ffcf972d891123834f21d738146367e7a53bb622",
+      "object": "Fresh D6 D10 actual interwhorl twig 11"
+    },
+    {
+      "actual_anchored_original_host_indices": [
+        860,
+        892
+      ],
+      "actual_native_exact_mesh_source_sha256": "2b6f3debab18642ed58c0d455532fcfa97d995da2352009eabd934fb2dc271c6",
+      "object": "Fresh D6 D10 actual interwhorl twig 12"
+    },
+    {
+      "actual_anchored_original_host_indices": [
+        1001,
+        1033
+      ],
+      "actual_native_exact_mesh_source_sha256": "67c049fb83b4714c83bcd2e50e8a28bf2626c88056da1e90c28d017b0fb69bed",
+      "object": "Fresh D6 D10 actual interwhorl twig 13"
+    },
+    {
+      "actual_anchored_original_host_indices": [
+        1046,
+        1078
+      ],
+      "actual_native_exact_mesh_source_sha256": "916459509691a62075a8cc88d226fcf991c73dc3ff9d926fd3cdef2efaa0b7ea",
+      "object": "Fresh D6 D10 actual interwhorl twig 14"
+    },
+    {
+      "actual_anchored_original_host_indices": [
+        1090,
+        1122
+      ],
+      "actual_native_exact_mesh_source_sha256": "feaae78fc042302bf177725032ca3be9d534bc765378e2e059ab77e49124d15e",
+      "object": "Fresh D6 D10 actual interwhorl twig 15"
+    },
+    {
+      "actual_anchored_original_host_indices": [
+        1202,
+        1234
+      ],
+      "actual_native_exact_mesh_source_sha256": "879ba158b677ae873da1a8d2be27703ee85dc05fcc5aead89e875332ea83d9a6",
+      "object": "Fresh D6 D10 actual interwhorl twig 16"
+    },
+    {
+      "actual_anchored_original_host_indices": [
+        1277,
+        1309
+      ],
+      "actual_native_exact_mesh_source_sha256": "cbcfb8a46af70d639e7546427f0461786db4dba73885b0ffa3740cd8c3ba2697",
+      "object": "Fresh D6 D10 actual interwhorl twig 17"
+    }
+  ],
+  "actual_interwhorl_source_receipt_sha256": "f3cefcaa546aa43f8d311495d3e5d9c7104cb1253a4dd41f2e7f4b0e76181ecd",
+  "actual_native_authoritative_needle_source": {
+    "actual_native_original_all_10416_fields_source_exact": true,
+    "actual_native_repaired_direction_count": 744,
+    "actual_native_repaired_source_sha256": "65f15c4d951d38d79d54df75b62843d91f6ff6a1180bfe4079193713f6dc11d3",
+    "actual_preflight_diagnostic_sha256": "c564b1e167e3fc88603d2e9802c6b8f5d78915cd832787250ea488d8a838a0d3"
+  },
+  "actual_native_master_sha256": "11a15e2dda690452121a66b0dd1345847b94d7dbb86e60ece5654fc7f1639299",
+  "actual_native_seven_root_literal_keys": [
+    {
+      "actual_native_root_delta_keys": 192,
+      "axis": 32
+    },
+    {
+      "actual_native_root_delta_keys": 192,
+      "axis": 33
+    },
+    {
+      "actual_native_root_delta_keys": 192,
+      "axis": 34
+    },
+    {
+      "actual_native_root_delta_keys": 192,
+      "axis": 35
+    },
+    {
+      "actual_native_root_delta_keys": 192,
+      "axis": 36
+    },
+    {
+      "actual_native_root_delta_keys": 192,
+      "axis": 37
+    },
+    {
+      "actual_native_root_delta_keys": 192,
+      "axis": 38
+    }
+  ],
+  "actual_new_direction_max_vector_error": 4.3794843732982735e-07,
+  "actual_old_distal_spray_count": 5488,
+  "actual_old_original_station_fields_exact_count": 744,
+  "scope": "Actual independent fresh D6 native static source, not historical D9 or art.",
+  "source_receipts": {
+    "actual_needle_source_gate_sha": "9854c76f0898bfbb2bca039cc0ecd04abbb15baf727a6bf33e2ce675534ff62b",
+    "actual_relative_key_source_gate_sha": "6ded51c0071df840aae6704dbba2da146e7138a45ca2a300441e334e29e2207a",
+    "actual_replay_source_sha": "2bec291588a0babe93b91bb7d12728d9e0685bd43cac15142ec5c07a974cd025",
+    "actual_root_source_gate_sha": "1a7c7556b6138c6b1c15bbcb0d6aa6fa8546430e8b3bb755b2ab95ae53ba220f"
+  }
+}

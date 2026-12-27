@@ -1,0 +1,655 @@
+{
+  "scope": "Actual physical new leaf tube dimensions; exact prior blade/topology/material and fixed ring centers; native/art pending.",
+  "species": [
+    {
+      "actual_donors": [
+        {
+          "actual_blade_vertices_exact": 1195,
+          "actual_fixed_ring_center_error_m": 8.817825889286196e-20,
+          "actual_host_radius_m": 0.001166,
+          "actual_new_petiole_host_ratio": 0.7200000000000004,
+          "kind": "second_annual_0",
+          "new_petiole_radius_m": 0.0008395200000000004,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 0
+        },
+        {
+          "actual_blade_vertices_exact": 1195,
+          "actual_fixed_ring_center_error_m": 8.681143296597004e-19,
+          "actual_host_radius_m": 0.000746,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "second_annual_1",
+          "new_petiole_radius_m": 0.0005371200000000001,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 0
+        },
+        {
+          "actual_blade_vertices_exact": 1259,
+          "actual_fixed_ring_center_error_m": 1.0124160096340622e-19,
+          "actual_host_radius_m": 0.001166,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "second_annual_0",
+          "new_petiole_radius_m": 0.0008395200000000001,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 1
+        },
+        {
+          "actual_blade_vertices_exact": 1259,
+          "actual_fixed_ring_center_error_m": 7.455814762192932e-20,
+          "actual_host_radius_m": 0.000746,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "second_annual_1",
+          "new_petiole_radius_m": 0.0005371200000000001,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 1
+        },
+        {
+          "actual_blade_vertices_exact": 1163,
+          "actual_fixed_ring_center_error_m": 1.1799695594358874e-19,
+          "actual_host_radius_m": 0.001166,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "second_annual_0",
+          "new_petiole_radius_m": 0.0008395200000000001,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 2
+        },
+        {
+          "actual_blade_vertices_exact": 1163,
+          "actual_fixed_ring_center_error_m": 1.7347470045102243e-18,
+          "actual_host_radius_m": 0.000746,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "second_annual_1",
+          "new_petiole_radius_m": 0.0005371200000000001,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 2
+        },
+        {
+          "actual_blade_vertices_exact": 1131,
+          "actual_fixed_ring_center_error_m": 6.510857472447753e-19,
+          "actual_host_radius_m": 0.001166,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "second_annual_0",
+          "new_petiole_radius_m": 0.0008395200000000001,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 3
+        },
+        {
+          "actual_blade_vertices_exact": 1131,
+          "actual_fixed_ring_center_error_m": 4.345270763724971e-19,
+          "actual_host_radius_m": 0.000746,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "second_annual_1",
+          "new_petiole_radius_m": 0.0005371200000000001,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 3
+        },
+        {
+          "actual_blade_vertices_exact": 1131,
+          "actual_fixed_ring_center_error_m": 1.734935221290501e-18,
+          "actual_host_radius_m": 0.001166,
+          "actual_new_petiole_host_ratio": 0.72,
+          "kind": "second_annual_0",
+          "new_petiole_radius_m": 0.00083952,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 4
+        },
+        {
+          "actual_blade_vertices_exact": 1131,
+          "actual_fixed_ring_center_error_m": 1.734935221290501e-18,
+          "actual_host_radius_m": 0.000746,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "second_annual_1",
+          "new_petiole_radius_m": 0.0005371200000000001,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 4
+        },
+        {
+          "actual_blade_vertices_exact": 1195,
+          "actual_fixed_ring_center_error_m": 2.1852793414608445e-19,
+          "actual_host_radius_m": 0.001166,
+          "actual_new_petiole_host_ratio": 0.7200000000000004,
+          "kind": "second_annual_0",
+          "new_petiole_radius_m": 0.0008395200000000004,
+          "old_petiole_radius_m": 0.0012,
+          "variant": 5
+        },
+        {
+          "actual_blade_vertices_exact": 1195,
+          "actual_fixed_ring_center_error_m": 2.1852793414608445e-19,
+          "actual_host_radius_m": 0.000746,
+          "actual_new_petiole_host_ratio": 0.7200000000000009,
+          "kind": "second_annual_1",
+          "new_petiole_radius_m": 0.0005371200000000006,
+          "old_petiole_radius_m": 0.0012,
+          "variant": 5
+        },
+        {
+          "actual_blade_vertices_exact": 1195,
+          "actual_fixed_ring_center_error_m": 4.345270763724971e-19,
+          "actual_host_radius_m": 0.001166,
+          "actual_new_petiole_host_ratio": 0.7200000000000004,
+          "kind": "second_annual_0",
+          "new_petiole_radius_m": 0.0008395200000000004,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 6
+        },
+        {
+          "actual_blade_vertices_exact": 1195,
+          "actual_fixed_ring_center_error_m": 3.576406666163782e-18,
+          "actual_host_radius_m": 0.000746,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "second_annual_1",
+          "new_petiole_radius_m": 0.0005371200000000001,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 6
+        },
+        {
+          "actual_blade_vertices_exact": 1163,
+          "actual_fixed_ring_center_error_m": 8.677851511149104e-19,
+          "actual_host_radius_m": 0.001166,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "second_annual_0",
+          "new_petiole_radius_m": 0.0008395200000000001,
+          "old_petiole_radius_m": 0.0012000000000000003,
+          "variant": 7
+        },
+        {
+          "actual_blade_vertices_exact": 1163,
+          "actual_fixed_ring_center_error_m": 8.67408794097918e-19,
+          "actual_host_radius_m": 0.000746,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "second_annual_1",
+          "new_petiole_radius_m": 0.0005371200000000001,
+          "old_petiole_radius_m": 0.0012000000000000003,
+          "variant": 7
+        },
+        {
+          "actual_blade_vertices_exact": 1195,
+          "actual_fixed_ring_center_error_m": 8.67408794097918e-19,
+          "actual_host_radius_m": 0.0010043834398366772,
+          "actual_new_petiole_host_ratio": 0.7200000000000004,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.000723156076682408,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 0
+        },
+        {
+          "actual_blade_vertices_exact": 1259,
+          "actual_fixed_ring_center_error_m": 3.49645861981862e-18,
+          "actual_host_radius_m": 0.000797288058512302,
+          "actual_new_petiole_host_ratio": 0.7200000000000003,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.0005740474021288577,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 1
+        },
+        {
+          "actual_blade_vertices_exact": 1163,
+          "actual_fixed_ring_center_error_m": 1.734729358140079e-18,
+          "actual_host_radius_m": 0.0006355110223909871,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.0004575679361215108,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 2
+        },
+        {
+          "actual_blade_vertices_exact": 1131,
+          "actual_fixed_ring_center_error_m": 1.0848043398035124e-18,
+          "actual_host_radius_m": 0.0005074282209433209,
+          "actual_new_petiole_host_ratio": 0.7200000000000003,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.0003653483190791912,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 3
+        },
+        {
+          "actual_blade_vertices_exact": 1131,
+          "actual_fixed_ring_center_error_m": 1.0842398177407191e-18,
+          "actual_host_radius_m": 0.0009907809564622468,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.0007133622886528177,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 3
+        },
+        {
+          "actual_blade_vertices_exact": 1131,
+          "actual_fixed_ring_center_error_m": 4.337749735562282e-19,
+          "actual_host_radius_m": 0.0007833468460783562,
+          "actual_new_petiole_host_ratio": 0.7200000000000004,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.0005640097291764168,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 4
+        },
+        {
+          "actual_blade_vertices_exact": 1195,
+          "actual_fixed_ring_center_error_m": 1.788254688638478e-18,
+          "actual_host_radius_m": 0.0006235005906180798,
+          "actual_new_petiole_host_ratio": 0.7200000000000006,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.0004489204252450178,
+          "old_petiole_radius_m": 0.0012,
+          "variant": 5
+        },
+        {
+          "actual_blade_vertices_exact": 1195,
+          "actual_fixed_ring_center_error_m": 3.469446951953614e-18,
+          "actual_host_radius_m": 0.0004986687514115716,
+          "actual_new_petiole_host_ratio": 0.7200000000000004,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.00035904150101633177,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 6
+        },
+        {
+          "actual_blade_vertices_exact": 1195,
+          "actual_fixed_ring_center_error_m": 4.0657581468206416e-20,
+          "actual_host_radius_m": 0.00076810562807771,
+          "actual_new_petiole_host_ratio": 0.7200000000000002,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.0005530360522159513,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 6
+        },
+        {
+          "actual_blade_vertices_exact": 1163,
+          "actual_fixed_ring_center_error_m": 8.943412971343956e-19,
+          "actual_host_radius_m": 0.0006104309007152262,
+          "actual_new_petiole_host_ratio": 0.72,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.00043951024851496284,
+          "old_petiole_radius_m": 0.0012000000000000003,
+          "variant": 7
+        },
+        {
+          "actual_blade_vertices_exact": 1195,
+          "actual_fixed_ring_center_error_m": 3.576235474419802e-18,
+          "actual_host_radius_m": 0.0004867832591187882,
+          "actual_new_petiole_host_ratio": 0.7200000000000014,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.0003504839465655282,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 0
+        },
+        {
+          "actual_blade_vertices_exact": 1259,
+          "actual_fixed_ring_center_error_m": 1.734729358140079e-18,
+          "actual_host_radius_m": 0.0003885145173538267,
+          "actual_new_petiole_host_ratio": 0.7200000000000014,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.00027973045249475576,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 1
+        },
+        {
+          "actual_blade_vertices_exact": 1259,
+          "actual_fixed_ring_center_error_m": 1.7350998942249127e-18,
+          "actual_host_radius_m": 0.0007564934533526997,
+          "actual_new_petiole_host_ratio": 0.7200000000000003,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.000544675286413944,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 1
+        },
+        {
+          "actual_blade_vertices_exact": 1163,
+          "actual_fixed_ring_center_error_m": 1.734729358140079e-18,
+          "actual_host_radius_m": 0.0005974743589492633,
+          "actual_new_petiole_host_ratio": 0.7200000000000003,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.00043018153844346974,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 2
+        },
+        {
+          "actual_blade_vertices_exact": 1131,
+          "actual_fixed_ring_center_error_m": 1.734729358140079e-18,
+          "actual_host_radius_m": 0.0004753886945883024,
+          "actual_new_petiole_host_ratio": 0.7200000000000005,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.00034227986010357795,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 3
+        },
+        {
+          "actual_blade_vertices_exact": 1131,
+          "actual_fixed_ring_center_error_m": 1.7347470045102243e-18,
+          "actual_host_radius_m": 0.00038040155556779613,
+          "actual_new_petiole_host_ratio": 0.7200000000000011,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.00027388912000881363,
+          "old_petiole_radius_m": 0.0012000000000000001,
+          "variant": 4
+        }
+      ],
+      "species": "rhododendron-arboreum"
+    },
+    {
+      "actual_donors": [
+        {
+          "actual_blade_vertices_exact": 975,
+          "actual_fixed_ring_center_error_m": 4.345270763724971e-19,
+          "actual_host_radius_m": 0.001166,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "second_annual_0",
+          "new_petiole_radius_m": 0.0008395200000000001,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 0
+        },
+        {
+          "actual_blade_vertices_exact": 975,
+          "actual_fixed_ring_center_error_m": 8.677851511149104e-19,
+          "actual_host_radius_m": 0.000746,
+          "actual_new_petiole_host_ratio": 0.7200000000000002,
+          "kind": "second_annual_1",
+          "new_petiole_radius_m": 0.0005371200000000002,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 0
+        },
+        {
+          "actual_blade_vertices_exact": 975,
+          "actual_fixed_ring_center_error_m": 8.944667923005412e-19,
+          "actual_host_radius_m": 0.001166,
+          "actual_new_petiole_host_ratio": 0.7200000000000002,
+          "kind": "second_annual_0",
+          "new_petiole_radius_m": 0.0008395200000000002,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 1
+        },
+        {
+          "actual_blade_vertices_exact": 975,
+          "actual_fixed_ring_center_error_m": 1.7883174545381716e-18,
+          "actual_host_radius_m": 0.000746,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "second_annual_1",
+          "new_petiole_radius_m": 0.0005371200000000001,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 1
+        },
+        {
+          "actual_blade_vertices_exact": 1039,
+          "actual_fixed_ring_center_error_m": 3.614007241618348e-20,
+          "actual_host_radius_m": 0.001166,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "second_annual_0",
+          "new_petiole_radius_m": 0.0008395200000000001,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 2
+        },
+        {
+          "actual_blade_vertices_exact": 1039,
+          "actual_fixed_ring_center_error_m": 3.725233397234893e-20,
+          "actual_host_radius_m": 0.000746,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "second_annual_1",
+          "new_petiole_radius_m": 0.0005371200000000001,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 2
+        },
+        {
+          "actual_blade_vertices_exact": 1007,
+          "actual_fixed_ring_center_error_m": 3.7252333972348944e-20,
+          "actual_host_radius_m": 0.001166,
+          "actual_new_petiole_host_ratio": 0.72,
+          "kind": "second_annual_0",
+          "new_petiole_radius_m": 0.00083952,
+          "old_petiole_radius_m": 0.0010000000000000002,
+          "variant": 3
+        },
+        {
+          "actual_blade_vertices_exact": 1007,
+          "actual_fixed_ring_center_error_m": 8.67408794097918e-19,
+          "actual_host_radius_m": 0.000746,
+          "actual_new_petiole_host_ratio": 0.7200000000000004,
+          "kind": "second_annual_1",
+          "new_petiole_radius_m": 0.0005371200000000003,
+          "old_petiole_radius_m": 0.0010000000000000002,
+          "variant": 3
+        },
+        {
+          "actual_blade_vertices_exact": 1039,
+          "actual_fixed_ring_center_error_m": 4.345270763724971e-19,
+          "actual_host_radius_m": 0.001166,
+          "actual_new_petiole_host_ratio": 0.7200000000000002,
+          "kind": "second_annual_0",
+          "new_petiole_radius_m": 0.0008395200000000002,
+          "old_petiole_radius_m": 0.0010000000000000002,
+          "variant": 4
+        },
+        {
+          "actual_blade_vertices_exact": 1039,
+          "actual_fixed_ring_center_error_m": 1.7347470045102243e-18,
+          "actual_host_radius_m": 0.000746,
+          "actual_new_petiole_host_ratio": 0.7200000000000002,
+          "kind": "second_annual_1",
+          "new_petiole_radius_m": 0.0005371200000000002,
+          "old_petiole_radius_m": 0.0010000000000000002,
+          "variant": 4
+        },
+        {
+          "actual_blade_vertices_exact": 1039,
+          "actual_fixed_ring_center_error_m": 2.710505431213761e-20,
+          "actual_host_radius_m": 0.001166,
+          "actual_new_petiole_host_ratio": 0.72,
+          "kind": "second_annual_0",
+          "new_petiole_radius_m": 0.00083952,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 5
+        },
+        {
+          "actual_blade_vertices_exact": 1039,
+          "actual_fixed_ring_center_error_m": 9.70413100433046e-19,
+          "actual_host_radius_m": 0.000746,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "second_annual_1",
+          "new_petiole_radius_m": 0.0005371200000000001,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 5
+        },
+        {
+          "actual_blade_vertices_exact": 975,
+          "actual_fixed_ring_center_error_m": 4.337749735562282e-19,
+          "actual_host_radius_m": 0.001166,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "second_annual_0",
+          "new_petiole_radius_m": 0.0008395200000000001,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 6
+        },
+        {
+          "actual_blade_vertices_exact": 975,
+          "actual_fixed_ring_center_error_m": 4.345270763724971e-19,
+          "actual_host_radius_m": 0.000746,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "second_annual_1",
+          "new_petiole_radius_m": 0.0005371200000000001,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 6
+        },
+        {
+          "actual_blade_vertices_exact": 1039,
+          "actual_fixed_ring_center_error_m": 8.944667923005412e-19,
+          "actual_host_radius_m": 0.001166,
+          "actual_new_petiole_host_ratio": 0.72,
+          "kind": "second_annual_0",
+          "new_petiole_radius_m": 0.00083952,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 7
+        },
+        {
+          "actual_blade_vertices_exact": 1039,
+          "actual_fixed_ring_center_error_m": 8.944667923005412e-19,
+          "actual_host_radius_m": 0.000746,
+          "actual_new_petiole_host_ratio": 0.72,
+          "kind": "second_annual_1",
+          "new_petiole_radius_m": 0.00053712,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 7
+        },
+        {
+          "actual_blade_vertices_exact": 975,
+          "actual_fixed_ring_center_error_m": 1.734817588195836e-18,
+          "actual_host_radius_m": 0.0007451104766837552,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.0005364795432123038,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 0
+        },
+        {
+          "actual_blade_vertices_exact": 975,
+          "actual_fixed_ring_center_error_m": 4.33704397048959e-19,
+          "actual_host_radius_m": 0.0006164817387842783,
+          "actual_new_petiole_host_ratio": 0.7199999999999999,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.00044386685192468033,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 1
+        },
+        {
+          "actual_blade_vertices_exact": 1039,
+          "actual_fixed_ring_center_error_m": 3.642132235768074e-20,
+          "actual_host_radius_m": 0.000486376376955122,
+          "actual_new_petiole_host_ratio": 0.72,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.00035019099140768783,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 2
+        },
+        {
+          "actual_blade_vertices_exact": 1007,
+          "actual_fixed_ring_center_error_m": 3.496446946337351e-18,
+          "actual_host_radius_m": 0.00036322176534729026,
+          "actual_new_petiole_host_ratio": 0.7200000000000002,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.00026151967105004907,
+          "old_petiole_radius_m": 0.0010000000000000002,
+          "variant": 3
+        },
+        {
+          "actual_blade_vertices_exact": 1007,
+          "actual_fixed_ring_center_error_m": 2.637993212352921e-18,
+          "actual_host_radius_m": 0.0007413273407690346,
+          "actual_new_petiole_host_ratio": 0.7200000000000004,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.0005337556853537052,
+          "old_petiole_radius_m": 0.0010000000000000002,
+          "variant": 3
+        },
+        {
+          "actual_blade_vertices_exact": 1039,
+          "actual_fixed_ring_center_error_m": 2.927680476887095e-20,
+          "actual_host_radius_m": 0.0006109378056252338,
+          "actual_new_petiole_host_ratio": 0.7200000000000003,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.0004398752200501685,
+          "old_petiole_radius_m": 0.0010000000000000002,
+          "variant": 4
+        },
+        {
+          "actual_blade_vertices_exact": 1039,
+          "actual_fixed_ring_center_error_m": 4.33704397048959e-19,
+          "actual_host_radius_m": 0.0004811327640091804,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.00034641559008660993,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 5
+        },
+        {
+          "actual_blade_vertices_exact": 975,
+          "actual_fixed_ring_center_error_m": 4.342686879484218e-19,
+          "actual_host_radius_m": 0.00035946578788485393,
+          "actual_new_petiole_host_ratio": 0.72,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.0002588153672770948,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 6
+        },
+        {
+          "actual_blade_vertices_exact": 975,
+          "actual_fixed_ring_center_error_m": 4.338925755574552e-19,
+          "actual_host_radius_m": 0.0005713782735132504,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.0004113923569295404,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 6
+        },
+        {
+          "actual_blade_vertices_exact": 1039,
+          "actual_fixed_ring_center_error_m": 8.675499471124564e-19,
+          "actual_host_radius_m": 0.000473180298031252,
+          "actual_new_petiole_host_ratio": 0.7200000000000001,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.00034068981458250147,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 7
+        },
+        {
+          "actual_blade_vertices_exact": 975,
+          "actual_fixed_ring_center_error_m": 4.337749735562282e-19,
+          "actual_host_radius_m": 0.00037358478321889007,
+          "actual_new_petiole_host_ratio": 0.7200000000000004,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.000268981043917601,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 0
+        },
+        {
+          "actual_blade_vertices_exact": 975,
+          "actual_fixed_ring_center_error_m": 8.677175364940634e-19,
+          "actual_host_radius_m": 0.000278981362507916,
+          "actual_new_petiole_host_ratio": 0.7200000000000002,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.0002008665810056996,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 1
+        },
+        {
+          "actual_blade_vertices_exact": 975,
+          "actual_fixed_ring_center_error_m": 8.941587272690858e-19,
+          "actual_host_radius_m": 0.0005638698885236049,
+          "actual_new_petiole_host_ratio": 0.7200000000000004,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.0004059863197369958,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 1
+        },
+        {
+          "actual_blade_vertices_exact": 1039,
+          "actual_fixed_ring_center_error_m": 4.336808689942018e-19,
+          "actual_host_radius_m": 0.00046418548384963385,
+          "actual_new_petiole_host_ratio": 0.7200000000000006,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.00033421354837173667,
+          "old_petiole_radius_m": 0.0010000000000000005,
+          "variant": 2
+        },
+        {
+          "actual_blade_vertices_exact": 1007,
+          "actual_fixed_ring_center_error_m": 2.6020891354110857e-18,
+          "actual_host_radius_m": 0.00036533321333580683,
+          "actual_new_petiole_host_ratio": 0.7200000000000003,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.00026303991360178105,
+          "old_petiole_radius_m": 0.0010000000000000002,
+          "variant": 3
+        },
+        {
+          "actual_blade_vertices_exact": 1039,
+          "actual_fixed_ring_center_error_m": 3.469465333696309e-18,
+          "actual_host_radius_m": 0.0002730601012293484,
+          "actual_new_petiole_host_ratio": 0.7200000000000022,
+          "kind": "adult_persistent_tip",
+          "new_petiole_radius_m": 0.00019660327288513146,
+          "old_petiole_radius_m": 0.0010000000000000002,
+          "variant": 4
+        }
+      ],
+      "species": "camellia-japonica"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "actual_frame": 43,
+  "actual_interwhorl_live_distinct_shoot_count": 6,
+  "actual_interwhorl_native_world_max_error_m": 4.5205135269133734e-08,
+  "actual_interwhorl_opened_needle_count": 139,
+  "actual_interwhorl_source_receipt_sha256": "f3cefcaa546aa43f8d311495d3e5d9c7104cb1253a4dd41f2e7f4b0e76181ecd",
+  "actual_interwhorl_visible_needle_count": 139,
+  "actual_interwhorl_world_seat_rows": [
+    {
+      "actual_native_world_source_max_error_m": 1.0700081748027408e-08,
+      "actual_new_visible_needle_count": 20,
+      "actual_true_host_signed_base_depth_m": -0.00042489231907438807,
+      "object": "Fresh D6 D10 actual interwhorl twig 00"
+    },
+    {
+      "actual_native_world_source_max_error_m": 1.1175870895385742e-08,
+      "actual_new_visible_needle_count": 22,
+      "actual_true_host_signed_base_depth_m": -0.00048214654734834994,
+      "object": "Fresh D6 D10 actual interwhorl twig 01"
+    },
+    {
+      "actual_native_world_source_max_error_m": 1.8627906626993428e-08,
+      "actual_new_visible_needle_count": 23,
+      "actual_true_host_signed_base_depth_m": -0.0003768599707427711,
+      "object": "Fresh D6 D10 actual interwhorl twig 02"
+    },
+    {
+      "actual_native_world_source_max_error_m": 1.6763806343078613e-08,
+      "actual_new_visible_needle_count": 28,
+      "actual_true_host_signed_base_depth_m": -0.0004397625889680512,
+      "object": "Fresh D6 D10 actual interwhorl twig 03"
+    },
+    {
+      "actual_native_world_source_max_error_m": 4.5205135269133734e-08,
+      "actual_new_visible_needle_count": 19,
+      "actual_true_host_signed_base_depth_m": -0.000554591951186012,
+      "object": "Fresh D6 D10 actual interwhorl twig 04"
+    },
+    {
+      "actual_native_world_source_max_error_m": 2.1155582166464156e-08,
+      "actual_new_visible_needle_count": 27,
+      "actual_true_host_signed_base_depth_m": -0.0005566964593981538,
+      "object": "Fresh D6 D10 actual interwhorl twig 05"
+    }
+  ],
+  "actual_local_day": 100.0,
+  "actual_maximum_native_edge_seat_error_m": 5.972094663188382e-08,
+  "actual_native_authoritative_needle_source": {
+    "actual_native_original_all_10416_fields_source_exact": true,
+    "actual_native_repaired_direction_count": 744,
+    "actual_native_repaired_source_sha256": "65f15c4d951d38d79d54df75b62843d91f6ff6a1180bfe4079193713f6dc11d3",
+    "actual_preflight_diagnostic_sha256": "c564b1e167e3fc88603d2e9802c6b8f5d78915cd832787250ea488d8a838a0d3"
+  },
+  "actual_native_master_sha256": "11a15e2dda690452121a66b0dd1345847b94d7dbb86e60ece5654fc7f1639299",
+  "actual_native_root_rows": [
+    {
+      "actual_native_evaluated_root_vertex_error_m": 1.0646604188976866e-07,
+      "actual_new_far_count": 14,
+      "actual_new_tip_max_above_grade_m": -0.054839834570884705,
+      "actual_old_far_count": 126,
+      "actual_old_tip_max_above_grade_m": -0.0548388808965683,
+      "root_axis": 32
+    },
+    {
+      "actual_native_evaluated_root_vertex_error_m": 5.216403374365629e-08,
+      "actual_new_far_count": 7,
+      "actual_new_tip_max_above_grade_m": -0.04641108214855194,
+      "actual_old_far_count": 98,
+      "actual_old_tip_max_above_grade_m": -0.046411558985710144,
+      "root_axis": 33
+    },
+    {
+      "actual_native_evaluated_root_vertex_error_m": 1.0828917574207108e-07,
+      "actual_new_far_count": 14,
+      "actual_new_tip_max_above_grade_m": -0.04703883081674576,
+      "actual_old_far_count": 154,
+      "actual_old_tip_max_above_grade_m": -0.047038838267326355,
+      "root_axis": 34
+    },
+    {
+      "actual_native_evaluated_root_vertex_error_m": 5.8982249536083256e-08,
+      "actual_new_far_count": 14,
+      "actual_new_tip_max_above_grade_m": -0.04454930126667023,
+      "actual_old_far_count": 140,
+      "actual_old_tip_max_above_grade_m": -0.04454930126667023,
+      "root_axis": 35
+    },
+    {
+      "actual_native_evaluated_root_vertex_error_m": 5.940519019743356e-08,
+      "actual_new_far_count": 14,
+      "actual_new_tip_max_above_grade_m": -0.04073592275381088,
+      "actual_old_far_count": 112,
+      "actual_old_tip_max_above_grade_m": -0.04073638468980789,
+      "root_axis": 36
+    },
+    {
+      "actual_native_evaluated_root_vertex_error_m": 5.831885067440218e-08,
+      "actual_new_far_count": 10,
+      "actual_new_tip_max_above_grade_m": -0.04736483842134476,
+      "actual_old_far_count": 98,
+      "actual_old_tip_max_above_grade_m": -0.04736483842134476,
+      "root_axis": 37
+    },
+    {
+      "actual_native_evaluated_root_vertex_error_m": 4.646377137507361e-08,
+      "actual_new_far_count": 14,
+      "actual_new_tip_max_above_grade_m": -0.05336134880781174,
+      "actual_old_far_count": 98,
+      "actual_old_tip_max_above_grade_m": -0.05336134880781174,
+      "root_axis": 38
+    }
+  ],
+  "actual_original_years": 2.799999952316284,
+  "actual_realized_direct_needle_count": 166,
+  "scope": "Actual fresh native source date root grade and realized needle seats. No optical acceptance.",
+  "source_receipts": {
+    "actual_needle_source_gate_sha": "9854c76f0898bfbb2bca039cc0ecd04abbb15baf727a6bf33e2ce675534ff62b",
+    "actual_relative_key_source_gate_sha": "6ded51c0071df840aae6704dbba2da146e7138a45ca2a300441e334e29e2207a",
+    "actual_replay_source_sha": "2bec291588a0babe93b91bb7d12728d9e0685bd43cac15142ec5c07a974cd025",
+    "actual_root_source_gate_sha": "1a7c7556b6138c6b1c15bbcb0d6aa6fa8546430e8b3bb755b2ab95ae53ba220f"
+  }
+}
