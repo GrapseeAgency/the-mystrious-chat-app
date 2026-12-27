@@ -1,0 +1,67 @@
+"""Native source helper: root-only duplicate current actual cortical material
+and overlay two actual measured host fracture material footprints. No detached
+geometry or mainfile save here. Scar stays on real bark skin, never a floating
+painted-on mesh cap; dynamic source host position and axes/material radius."""
+from pathlib import Path
+import json,hashlib,math
+import bpy
+D=Path(__file__).resolve().parent
+MAT='Silk cortical root skin | two actual aging twig abscission scars'
+SOURCE='20597fe3a729bd78f50a9f67e3d87741e60b0870d30a2cb8244e5f9b1cf9ab9f'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def source():
+ p=D/'actual-silk-low-branch-scar-surface-station-v1.json';assert sha(p)==SOURCE;return json.loads(p.read_bytes())
+def create(root):
+ assert len(root.data.materials)==1 and MAT not in bpy.data.materials
+ old=root.data.materials[0];assert old.use_nodes and old.name=='Silk cortical skin | smooth mottled gray-brown | fine lenticels'
+ m=old.copy();m.name=MAT;root.data.materials[0]=m;assert old!=m
+ t=m.node_tree;N=t.nodes;L=t.links;p=N['Principled BSDF'];assert len(p.inputs['Base Color'].links)==1;previous=p.inputs['Base Color'].links[0].from_socket
+ geo=N.new('ShaderNodeNewGeometry');geo.name='Actual current root bark scar surface coordinates'
+ def mathn(label,op,a,b):
+  q=N.new('ShaderNodeMath');q.name=label;q.label=label;q.operation=op
+  for s,x in ((q.inputs[0],a),(q.inputs[1],b)):
+   if isinstance(x,(float,int)):s.default_value=x
+   else:L.new(x,s)
+  return q.outputs[0]
+ def vector(label,op,a,b):
+  q=N.new('ShaderNodeVectorMath');q.name=label;q.label=label;q.operation=op;L.new(a,q.inputs[0])
+  if isinstance(b,(tuple,list)):q.inputs[1].default_value=b
+  else:L.new(b,q.inputs[1])
+  return q
+ def anim(sock,rows,key,vec=False,pre=None,fn=lambda x:x):
+  vals=[(x['frame'],fn(x[key]))for x in rows]
+  if pre is not None:vals=[pre]+vals
+  for f,x in vals:sock.default_value=x;sock.keyframe_insert(data_path='default_value',frame=f)
+  return vals
+ for r in source()['actual_scar_rows']:
+  i=r['axis'];tag=f'Actual branch {i} scar';rows=r['actual_scar_stations'];f0=r['actual_source_release_frame'];a=rows[0]
+  v=vector(tag+' actual host surface center','SUBTRACT',geo.outputs['Position'],a['actual_tangent_center'])
+  anim(v.inputs[1],rows,'actual_tangent_center')
+  uv=[]
+  for name,k,j in (('long','actual_tangent_long_axis',0),('short','actual_tangent_short_axis',1)):
+   q=vector(tag+' tangent '+name,'DOT_PRODUCT',v.outputs['Vector'],a[k]);anim(q.inputs[1],rows,k)
+   # Animated reciprocal radii from the actual fracture/callus material station.
+   a0=mathn(tag+' normalize '+name,'MULTIPLY',q.outputs['Value'],1.0)
+   anim(a0.node.inputs[1],rows,'actual_scar_material_radius_m',fn=lambda v:1./v[j])
+   uv.append(mathn(tag+' squared '+name,'MULTIPLY',a0,a0))
+  r2=mathn(tag+' radial squared','ADD',uv[0],uv[1]);rr=mathn(tag+' radius','SQRT',r2,0.)
+  q=vector(tag+' outward normal','DOT_PRODUCT',v.outputs['Vector'],a['actual_outward_normal']);anim(q.inputs[1],rows,'actual_outward_normal')
+  dep=mathn(tag+' absolute depth','ABSOLUTE',q.outputs['Value'],0.);lim=mathn(tag+' actual skin-depth mask','LESS_THAN',dep,.006)
+  anim(lim.node.inputs[1],rows,'actual_source_max_plane_deviation_m',fn=lambda d:max(.003,.003+2*d))
+  no=vector(tag+' outward side only','DOT_PRODUCT',geo.outputs['Normal'],a['actual_outward_normal']);anim(no.inputs[1],rows,'actual_outward_normal')
+  front=mathn(tag+' visible normal side','GREATER_THAN',no.outputs['Value'],.32)
+  mask=mathn(tag+' bruise outer rim mask','LESS_THAN',rr,1.08);mask=mathn(tag+' actual on-skin footprint','MULTIPLY',mask,lim);mask=mathn(tag+' outward on-skin footprint','MULTIPLY',mask,front)
+  gate=N.new('ShaderNodeValue');gate.name=tag+' actual detach clock';gate.outputs[0].default_value=0.;gate.outputs[0].keyframe_insert(data_path='default_value',frame=f0-.001);gate.outputs[0].default_value=1.;gate.outputs[0].keyframe_insert(data_path='default_value',frame=f0)
+  mask=mathn(tag+' actual released scar only','MULTIPLY',mask,gate.outputs[0])
+  rim=N.new('ShaderNodeValToRGB');rim.name=tag+' exposed core and raised callus rim';rim.color_ramp.interpolation='EASE'
+  el=rim.color_ramp.elements;el[0].position=0.;el[0].color=(.38,.205,.102,1.);el[1].position=1.;el[1].color=(.13,.077,.041,1.)
+  el.new(.79).color=(.29,.14,.063,1.);el.new(.91).color=(.105,.055,.029,1.);L.new(rr,rim.inputs[0])
+  mature=N.new('ShaderNodeMixRGB');mature.name=tag+' mature suberized color';mature.inputs[2].default_value=(.135,.095,.069,1.);L.new(rim.outputs['Color'],mature.inputs[1])
+  anim(mature.inputs[0],rows,'actual_callus_mature_fraction')
+  blend=N.new('ShaderNodeMixRGB');blend.name=tag+' blend within actual source scar extent';L.new(mask,blend.inputs[0]);L.new(previous,blend.inputs[1]);L.new(mature.outputs[0],blend.inputs[2]);previous=blend.outputs[0]
+ L.new(previous,p.inputs['Base Color'])
+ assert t.animation_data and t.animation_data.action
+ for fc in t.animation_data.action.fcurves:
+  for k in fc.keyframe_points:k.interpolation='CONSTANT'if 'actual detach clock' in fc.data_path else 'LINEAR'
+  fc.update()
+ return m

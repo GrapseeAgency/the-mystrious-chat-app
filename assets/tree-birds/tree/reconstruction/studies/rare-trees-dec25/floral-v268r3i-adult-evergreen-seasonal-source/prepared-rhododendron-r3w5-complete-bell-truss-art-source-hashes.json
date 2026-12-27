@@ -1,0 +1,113 @@
+{
+  "actual_source_summary": {
+    "actual_bells": 152,
+    "actual_pedicel_length_range_m": [
+      0.005299999999999999,
+      0.021354868792169256
+    ],
+    "actual_reduction_fraction": 0.8868138226495463,
+    "actual_variants": 8,
+    "all_variants_improved": true,
+    "baseline_strict_raw_interbell_crossings": 81229,
+    "candidate_strict_raw_interbell_crossings": 9194,
+    "interbell_contacts_remain_explicit": true,
+    "maximum_actual_flower_base_shift_m": 0.004891283434227719,
+    "minimum_actual_rachis_seat_clearance_m": 0.0007992484348951449,
+    "minimum_actual_wall_thickness_m": 0.0003205558751745155,
+    "nominal_bell_diameter_range_m": [
+      0.0382935201566782,
+      0.0397187566029469
+    ],
+    "nominal_bell_length_range_m": [
+      0.039711778238086325,
+      0.0397417056505637
+    ],
+    "original_global_lifecycle_clock_sha256": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "published_pedicel_typical_length_tradeoff": "Some source pedicels up to 21.35mm exceed typical 5\u201310mm flora range to reduce packed-crown intersections; no biological exactness claim."
+  },
+  "botanical_sources": [
+    "https://efloras.org/florataxon.aspx?flora_id=2&taxon_id=200016337",
+    "https://www.worldfloraonline.org/taxon/wfo-0001229495",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7524801/ (related R. decorum illustrates late pigment resource reabsorption; not asserted as measured R. arboreum)"
+  ],
+  "candidate_source_sha256": {
+    "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "author.py": "78ff3888bd591850fd12c83cf47f97439f6c0af542174127a23615cf207a8519",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "camellia_flower_surface.py": "fadc94afd701873a3f2813d80070e2302ff290303013288e2d3823581e942359",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "69d3ce16e9e2ca355719aae82567c689d18d3c6e3bcb01b39499700d7dab176e",
+    "native_metric_source_cache.py": "5774e76cfefe0239ef2a7f55e633a9e35b6d962914255739f18e8c2b7be5671d",
+    "organs.py": "3cebec3f3d32bb13d8eb4d2cf0e54b2cafd3baf2ec82d5eecd7aea441a80c49b",
+    "physical_bark_flakes.py": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517",
+    "plant_graph.py": "58d6ca0a49842916c7cec78d2389edd64375ce29ff664c54fd6b776fe0614686",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "rhododendron_flower_surface.py": "0a6236743d91e6dccd0a04dc89bbd8e26bbe7b86bd0a43e36406fed20155d5c0",
+    "rhododendron_mature_surface.py": "8ce89da519cee18ec3d65b25d47081cb968058464993d7f92ef6284b868e4ff3",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "seasonal_tip_renewal.py": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "3ef18c09a4ca868dea7a85df2baeadb7446fccf97e11886f276168311979cc4f"
+  },
+  "native_material_or_visual_acceptance": false,
+  "ordinary_changed_source": {
+    "author.py": "78ff3888bd591850fd12c83cf47f97439f6c0af542174127a23615cf207a8519",
+    "organs.py": "3cebec3f3d32bb13d8eb4d2cf0e54b2cafd3baf2ec82d5eecd7aea441a80c49b",
+    "rhododendron_flower_surface.py": "0a6236743d91e6dccd0a04dc89bbd8e26bbe7b86bd0a43e36406fed20155d5c0"
+  },
+  "ordinary_replay_support": {
+    "audit_rhododendron_w1_truss_interbell_contacts.py": "a061d0af9f6c4f2b61f145a5a42c7a4ef12b72a382eb5decd864943608b79fc7",
+    "audit_rhododendron_w3_bell_truss_source.py": "6caaf8c1575cf8152aeed6b4909355eec0879fd5401ce46595141afe575d8b9d",
+    "audit_rhododendron_w3_interbell_contact_rows.py": "020d20b77750858143a9ec5ff778828a51d221929e002e5db6e4c7684ed4a706",
+    "audit_rhododendron_w4_bell_truss_source.py": "a59a7d565de63139895f35f5d3552ba83ed40093cd18b8f60d149f5fd5f05115",
+    "audit_rhododendron_w5_all_interbell_contacts.py": "e8d3af15b7b223aec10f8377344cf9c0231aeb6e7b4723d8bf78f971a06f7952",
+    "audit_rhododendron_w_bell_truss_source.py": "c2da364d71047685e87bb425aae8a4d0e2d8a06fd9d4c41241f460a3a7ea76d9",
+    "prepare_rhododendron_w1_pedicel_seat_source.py": "379f9805858b68c63c1741ad7baf90abbf817fc5291360c9fda8d88875ade974",
+    "prepare_rhododendron_w2_narrow_bell_source.py": "81ce05ed5f944551cbba4ba2907e2d36cba93ff56f19d676cbdb47d26aef4798",
+    "prepare_rhododendron_w3_crowded_lobe_flex_source.py": "3056dfdfa10a51762eea1d535c46b106486a38b8efeb90341017bd8e77250cec",
+    "prepare_rhododendron_w4_raceme_spacing_source.py": "cf799a9b31442315143ab3f62d609ee38845aed32395cbbfd58480b8c92b84db",
+    "prepare_rhododendron_w5_slender_fused_tube_source.py": "0aff0204cd1550552fc17119c8930132d4b40ab1db01fa816928de8abd519392",
+    "prepare_rhododendron_w_bell_truss_source.py": "ba75eff733fb3b423fd9cc5c95cd4b063c40ae8e3fb9cf7b070596772266fdac",
+    "rhododendron-r3w-independent-cold-source-replay.json": "0ed5774ba5f169640c82feec3de304655b9fee73c07ca8e2de5382c53affc5ab",
+    "rhododendron-r3w-pedicel-length-negative-source-receipt.json": "1ea49347c5409ac510922a48cc6b57c962673a15f2ac3e3417ed6b548255d65a",
+    "rhododendron-r3w1-bell-truss-source-audit.json": "92545f86471ca1477f8457e3306f857e70c1f7c1009553bbf9781e7d30b6eaa0",
+    "rhododendron-r3w1-independent-cold-source-replay.json": "7c83cc32fc229b6bdd97c84ecd3fc9b8f81b78decad3028644d8acff6f286bcc",
+    "rhododendron-r3w1-variant0-interbell-contact-diagnostic.json": "e114100407f8884b0a6e107e5430cb9a321f7548fe3a624bfe9406387a462400",
+    "rhododendron-r3w2-variant0-interbell-contact-diagnostic.json": "92783c28e5b2279f1df064474b1932ed55ffe05c49ef56b8190ca979229920ee",
+    "rhododendron-r3w3-bell-truss-source-audit.json": "4c55d8b935cf7c522565104163f0a53d11679361cf4652119be549b85f3a5d18",
+    "rhododendron-r3w3-variant0-interbell-contact-diagnostic.json": "b3e276c2410263dea43ddb224c580a7b24190d7a429bad7ae6a862d7895e8b28",
+    "rhododendron-r3w3-variant0-interbell-contact-rows.json": "6fd38941176f1a4edc078ed4655d1c6d559cd6d5c7538858ba421d48d52b8e00",
+    "rhododendron-r3w4-bell-truss-source-audit.json": "c02311a5d8c7cfad9fb95cfc045b0cc83db24863b46a86bfe2aa046346a44fb8",
+    "rhododendron-r3w4-variant0-interbell-contact-diagnostic.json": "46d621696897cb818741ed305531e837ea5040d4a336f4c32bc728c22e513a19",
+    "rhododendron-r3w4-variant0-interbell-contact-rows.json": "e91ed92e5c4eaf273e73da858d36f51469b6c0890648abb4c52a2f129097fe51",
+    "rhododendron-r3w5-all-interbell-contact-diagnostic.json": "efe6285373bf5407236d8db0281e1947007d185998e802c284aee3a0a77fce94",
+    "rhododendron-r3w5-bell-truss-source-audit.json": "4c25d1b7efd5fba89c1690f23e4fbce39430b8a02f426f9219505aa2691d5613",
+    "rhododendron-r3w5-independent-cold-source-replay.json": "19fa4f035fd9ca39bcaa9141c853097e7b2a1c2c24e2c6be10d0b21949d04163",
+    "rhododendron-r3w5-variant0-interbell-contact-diagnostic.json": "b1eb8b5ffd8932df4bc35a51661a5c3535701210d395c6788a84123b6cdb161c",
+    "rhododendron_flower_surface.py": "0a6236743d91e6dccd0a04dc89bbd8e26bbe7b86bd0a43e36406fed20155d5c0"
+  },
+  "prior_V1_source_closure_sha256": "d296f54432c7e594563b157c7a3c7bb19f3cef6a22dab475cf69871249a46f89",
+  "prior_source_sha256": {
+    "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "author.py": "c63d2b6c8fe425fa42a0005e8117f6ec5249f07a5e1cf2780cbec4ee50ceba59",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "camellia_flower_surface.py": "fadc94afd701873a3f2813d80070e2302ff290303013288e2d3823581e942359",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "69d3ce16e9e2ca355719aae82567c689d18d3c6e3bcb01b39499700d7dab176e",
+    "native_metric_source_cache.py": "5774e76cfefe0239ef2a7f55e633a9e35b6d962914255739f18e8c2b7be5671d",
+    "organs.py": "d778442727cf73b29ffa2099caad7489b2bc1369728c5289f171ff896bcd9913",
+    "physical_bark_flakes.py": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517",
+    "plant_graph.py": "58d6ca0a49842916c7cec78d2389edd64375ce29ff664c54fd6b776fe0614686",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "rhododendron_mature_surface.py": "8ce89da519cee18ec3d65b25d47081cb968058464993d7f92ef6284b868e4ff3",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "seasonal_tip_renewal.py": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "3ef18c09a4ca868dea7a85df2baeadb7446fccf97e11886f276168311979cc4f"
+  },
+  "source_only": true
+}

@@ -1,0 +1,60 @@
+{
+  "files": [
+    {
+      "bytes": 15587,
+      "path": "eucalyptus-github-reconstruction-r1/native_patch_euc_v501_actual_exposed_cortex_material.py",
+      "sha256": "ee63fc8e3f82944466b292749892ea81979f562b061fab3292e51bba28771b5e"
+    },
+    {
+      "bytes": 5418,
+      "path": "eucalyptus-github-reconstruction-r1/native_author_euc_v501_actual_material_patch.py",
+      "sha256": "ade2be220b169ec0b51e3b36d1a24577af30872067cd62da40a724390375ee74"
+    },
+    {
+      "bytes": 14316,
+      "path": "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_source_v501.py",
+      "sha256": "93c4ae44456712f8a765ccbfc57cfc04c8cebda084872b8f47038f6e5b1f744b"
+    },
+    {
+      "bytes": 9337,
+      "path": "eucalyptus-github-reconstruction-r1/v50-real-exposed-cortex-pigment-source-proof.json",
+      "sha256": "d7f477f6fbac817570faa848a6fe82008cf4cc532b6b9a3470a60d200ffaad4c"
+    },
+    {
+      "bytes": 14540,
+      "path": "eucalyptus-github-reconstruction-r1/native_age_specific_strata_from_exact_fields_v50.py",
+      "sha256": "4ac5d99260b2e6cd42ec22301b40b9e7361dd55e371fc1f929e17d933617c4ed"
+    },
+    {
+      "bytes": 13773,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v60_weather_phase_spatially_balanced_host_cortex.py",
+      "sha256": "0cef82ca62244374077d7516f514f835be2df56c7c05faeb2fbef703d9ebf80f"
+    },
+    {
+      "bytes": 14422,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v61_weather_phase_metric_raised_free_lip_cortex.py",
+      "sha256": "459529d0a6d9cbdc9c73a6a838655c50e713f4c89bc8d04b8fb10c1ec50b28d8"
+    },
+    {
+      "bytes": 8452,
+      "path": "fresh-replay-native-root-lane-v1/run_fresh_replay_v501_material_guarded.sh",
+      "sha256": "bd6cf74aa8cf72dc8771ada580e29ad4df8a22626aa73109beda556c2519d6f2"
+    },
+    {
+      "bytes": 10088,
+      "path": "fresh-replay-native-root-lane-v1/render_euc_v501_actual_scout.py",
+      "sha256": "066000587b73dda1d33b3bf13981d46d23798f8f8e19f85523b2fb9ec57d4f7a"
+    },
+    {
+      "bytes": 2752,
+      "path": "fresh-replay-native-root-lane-v1/run_euc_v501_actual_scout_guarded.sh",
+      "sha256": "b62799d19780aef92f0824929982c1e9575c20589bf61ddc0a67986b72af673b"
+    },
+    {
+      "bytes": 2773,
+      "path": "fresh-replay-native-root-lane-v1/eucalyptus-v49-actual-native-author-static-date423-optic-readback.json",
+      "sha256": "1602806dba082683aa09b33a4faaffd372dc286c88ca44e4a29fc75618517f10"
+    }
+  ],
+  "scope": "V501 independently useful direct material-only variant from actual V49 immutable native; V61 physical source compiler running separately. No native job launched by source worker or optical acceptance."
+}

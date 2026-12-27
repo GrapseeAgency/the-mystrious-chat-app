@@ -1,0 +1,12 @@
+{
+  "scope": "Actual original 3061 retained leaves source pose/visibility/owner and immutable donor bound including every shape target displacement, all persistent detached branch halfdate AABB vs donor enclosing sphere. All positive source leaf size above1e-8, including source old daylit microscopic scales and donor relative coordinate convex bound; unresolved overlap held.",
+  "actual_leaf_source_sha256": "e7076f892dc1f5b7d2f026b74c26b275f16805b9c2fb91fa72fde8713ab2250c",
+  "actual_branch_source_sha256": "19dd5c15321b8cbcb7d078e767664902fdcd5594e177d8c9e145aadd4921469f",
+  "actual_retained_leaf_actors": 3061,
+  "actual_halfdates": 685,
+  "actual_visible_leaf_vs_branch_bounds": 3223056,
+  "actual_minimum_conservative_gap_m": 0.18564736009381985,
+  "actual_held_count": 0,
+  "actual_held_rows": [],
+  "actual_pass": true
+}

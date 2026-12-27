@@ -1,0 +1,159 @@
+{
+  "scope": "Actual secondary branch source retained inside real newly cut primary. Both face fans and six independent ray source tests; rigid body preservation. Native held.",
+  "actual_source_branch_sha256": "19dd5c15321b8cbcb7d078e767664902fdcd5594e177d8c9e145aadd4921469f",
+  "actual_pass": true,
+  "rows": [
+    {
+      "axis": 451,
+      "secondary_axis": 452,
+      "actual_proximal_cap_6ray_fan_inside": [
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "actual_distal_tip_all_outside": true,
+      "actual_centerline_exit_stations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "actual_source_seat_pass": true
+    },
+    {
+      "axis": 453,
+      "secondary_axis": 454,
+      "actual_proximal_cap_6ray_fan_inside": [
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "actual_distal_tip_all_outside": true,
+      "actual_centerline_exit_stations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "actual_source_seat_pass": true
+    }
+  ]
+}
