@@ -1,0 +1,7 @@
+{
+  "all_16_actual_mature_and_renewal_donor_comparisons_pass": true,
+  "all_donor_audit_sha256": "fe7e804d3863e2ca46f8559fc295e073770811d265b4b651d2b1d2eb5d6ff900",
+  "audit_script_sha256": "160f607bae9c8fd18a498eb1933f16cec548d88a45f9a8a7bf5565a1d5c4243f",
+  "native_or_full_collision_acceptance": false,
+  "prior_complete_source_manifest_sha256": "88434d72ca1d1851edc26b8f226cf5659c1beba95de242329ddf8a70725f3b67"
+}

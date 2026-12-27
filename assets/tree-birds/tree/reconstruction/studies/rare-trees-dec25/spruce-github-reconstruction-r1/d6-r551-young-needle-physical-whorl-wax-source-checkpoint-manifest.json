@@ -1,0 +1,50 @@
+{
+  "files": [
+    {
+      "bytes": 7792,
+      "path": "spruce-github-reconstruction-r1/derive_d6_r55_actual_juvenile_needle_variant_and_wax_source.py",
+      "sha256": "686070f3d74d9c1d51da31e0b1237afa7cd6fed0681d05100579e984836af99a"
+    },
+    {
+      "bytes": 485,
+      "path": "spruce-github-reconstruction-r1/d6-r55-needle-variant-exact-base-float-held-readback.json",
+      "sha256": "673dd51c4a375f25d89ba97c719b4d661e290c3c0fc625d036e9da07ac46ca02"
+    },
+    {
+      "bytes": 7827,
+      "path": "spruce-github-reconstruction-r1/derive_d6_r551_actual_juvenile_needle_variant_and_wax_source.py",
+      "sha256": "d98aadfa61d7e079c3da836f0f22351cbc27933448d880c8720a46327e939fd9"
+    },
+    {
+      "bytes": 10386,
+      "path": "spruce-github-reconstruction-r1/d6-r551-actual-juvenile-needle-variant-and-wax-source-proof.json",
+      "sha256": "57a32b48154e3e24377203f3577837e5c55648c91df766a2a8962814d99a0653"
+    },
+    {
+      "bytes": 6757,
+      "path": "spruce-github-reconstruction-r1/audit_d6_r551_actual_packed_whorl_tip_shape.py",
+      "sha256": "78f5745adede5034a0490a94fa8f3623170efebc68743fcc880e2eabd6e4fbb7"
+    },
+    {
+      "bytes": 25199,
+      "path": "spruce-github-reconstruction-r1/d6-r551-actual-packed-whorl-tip-shape-source-proof.json",
+      "sha256": "bc0772c5604470550d8b25e616b93d8fc50148cda18f81e691be6bdf14785bb7"
+    },
+    {
+      "bytes": 8783,
+      "path": "spruce-github-reconstruction-r1/native_install_spruce_r55_young_needle_variant_wax.py",
+      "sha256": "a5c9c1d506a4cb5ef36168dabd4cbff471fb8294dd1d99982c3d17b53534f0b1"
+    },
+    {
+      "bytes": 6887,
+      "path": "spruce-github-reconstruction-r1/verify_native_spruce_r55_young_needle_shape_stock.py",
+      "sha256": "8d391e9620c28564e4b593d10fe72022d0917c9985024703341bcd5a6592e399"
+    },
+    {
+      "bytes": 2798,
+      "path": "spruce-github-reconstruction-r1/d6-r54-packed-native-editable-source-checkpoint-manifest.json",
+      "sha256": "1a68c7bfcdb2f0da116ed955b89f2e96bbb91c5eee5a432da625e9e1fc2acf1e"
+    }
+  ],
+  "scope": "R551 genuinely young source-only four-angled physical needle shape families and local wax clock with light actual R54 packed source support/whorl tip world-scale proof. All 1570 authoritatively inherited donor IDs/fields, original R54 packed wood, base and opening clock, and adult 5488 linked source sprays unchanged. Native integration/optics specifically pending; no native launch or all-interneedle collision acceptance."
+}

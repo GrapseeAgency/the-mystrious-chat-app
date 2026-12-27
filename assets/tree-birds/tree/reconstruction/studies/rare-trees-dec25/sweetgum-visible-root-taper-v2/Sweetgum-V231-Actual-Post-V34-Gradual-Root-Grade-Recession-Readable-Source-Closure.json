@@ -1,0 +1,37 @@
+{
+  "actual_exact_key_and_midpoint_samples": 39,
+  "actual_mature_edited_source_root_vertices": 819,
+  "actual_mature_maximum_geometric_change_m": 0.041095759719610214,
+  "actual_new_root_crossing_floating_holds": 0,
+  "actual_physical_source_recession_pass": true,
+  "actual_source_lifecycle_keys": 20,
+  "files": [
+    {
+      "bytes": 2165,
+      "path": "../sweetgum-trunk-physical-cork-geometry-v3/Sweetgum-V34-Actual-Native-Integrated-Cork-Soil-Optic-Readable-Receipt-Closure.json",
+      "sha256": "8de9579ef00c1e5af89cfbb49381bf18d1727f58479fdfd04c64d021abc3b4f3"
+    },
+    {
+      "bytes": 1920,
+      "path": "Sweetgum-V22-Actual-Native-Rounded-Root-Full-Stock-Readable-Receipt-Closure.json",
+      "sha256": "8cbd6fe82257585dff4d6a07471df7338013f3dce87c8793ac8ffde90b14116c"
+    },
+    {
+      "bytes": 6054,
+      "path": "sweetgum_v23_gradual_root_grade_recession_source.py",
+      "sha256": "42127cde98b9cc3ec3cf7e441754718aa6dcc27f439a46a270b16dce81751f2c"
+    },
+    {
+      "bytes": 6229,
+      "path": "sweetgum_v231_gradual_root_grade_recession_source_after_v34.py",
+      "sha256": "4844a7b0fba6f230092560587bd4a94efc1f77f64a729788fc9565aa4f4e7c1c"
+    },
+    {
+      "bytes": 648989,
+      "path": "Sweetgum-V231-Gradual-Root-Grade-Recession-After-V34-Source-Proof.json",
+      "sha256": "3162a30af83b102a113c8f4ea65d1c71f197089bc03f9b8120491aa86b803f6f"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.v231-actual-post-v34-gradual-root-grade-recession-readable-source-closure",
+  "scope": "Actual mature physical raised root crest reduction and individually graded earlier exposed toe recession after actual rejected V34 same-ray optics; exact inherited V22 basal trunk and nonroot geometry, child organs and distal burial retained. Actual 39 root/local source strict clearance passed. Source chart, actual contact soil and cortex/optical native separate."
+}

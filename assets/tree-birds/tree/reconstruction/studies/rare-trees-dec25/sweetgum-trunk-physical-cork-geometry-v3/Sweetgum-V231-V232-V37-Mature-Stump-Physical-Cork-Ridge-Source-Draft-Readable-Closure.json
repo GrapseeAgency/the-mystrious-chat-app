@@ -1,0 +1,44 @@
+{
+  "actual_v231_chart_v232_soil_v37_ridge_source_scans_executed": false,
+  "actual_v231_recessed_root_geometry_source_pass": true,
+  "actual_v34_optical_rejected": true,
+  "files": [
+    {
+      "bytes": 2165,
+      "path": "Sweetgum-V34-Actual-Native-Integrated-Cork-Soil-Optic-Readable-Receipt-Closure.json",
+      "sha256": "8de9579ef00c1e5af89cfbb49381bf18d1727f58479fdfd04c64d021abc3b4f3"
+    },
+    {
+      "bytes": 1875,
+      "path": "../sweetgum-visible-root-taper-v2/Sweetgum-V231-Actual-Post-V34-Gradual-Root-Grade-Recession-Readable-Source-Closure.json",
+      "sha256": "e8a9c662cc9fe4ad0332eb680dd5e4425c3b4517df6417988d73208200a48dde"
+    },
+    {
+      "bytes": 3967,
+      "path": "../sweetgum-visible-root-taper-v2/sweetgum_v231_recomputed_recessed_root_chart.py",
+      "sha256": "4134d44e1b70735b3fb8a99e0362ab93ff96e47973667861cb954d44671a47e9"
+    },
+    {
+      "bytes": 7694,
+      "path": "../sweetgum-visible-root-taper-v2/sweetgum_v232_actual_recessed_root_interroot_bole_contact_soil_source.py",
+      "sha256": "6d25a1073904864d47105d54c04c0883a4d0a7e5bbae03cfc5fb793bb0df7b4e"
+    },
+    {
+      "bytes": 10199,
+      "path": "sweetgum_v37_connected_narrow_nonpeeling_physical_cork_ribbons_source.py",
+      "sha256": "76f721474333803d89fc8017090d0250e99da262c75c977421998bd1ef66d090"
+    },
+    {
+      "bytes": 7986,
+      "path": "../ginkgo-physical-cortex-v5/audit_pair_connected_physical_cortex_ribbon_interiors_source.py",
+      "sha256": "d3c2f1a3c27ae689eff1fbde3d0ca91335b9923ca796f3e630be64cd812a98db"
+    },
+    {
+      "bytes": 2260,
+      "path": "../sweetgum-visible-root-taper-v2/Sweetgum-V36-Local-Tissue-Existing-Cork-And-Twig-Material-Source-Draft-Readable-Closure.json",
+      "sha256": "35baaa00dfb166cf8351d36506b133ae438031496d63ef9c9e7cc6028970d696"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.v231-v232-v37-mature-stump-physical-cork-ridge-source-draft-readable-closure",
+  "scope": "Exact actual V34 visual rejection; actual V231 root physical grade recession all39 source bounds passed. Draft next source physical local root chart and actual new root side/inter-root bole contact earth, physically connected narrow elongated non-peeling Sweetgum actual original multiple-quad cork ribs and independent strict whole swept wood audit. Fine twig-local species material source retained; new source/native/optics pending."
+}

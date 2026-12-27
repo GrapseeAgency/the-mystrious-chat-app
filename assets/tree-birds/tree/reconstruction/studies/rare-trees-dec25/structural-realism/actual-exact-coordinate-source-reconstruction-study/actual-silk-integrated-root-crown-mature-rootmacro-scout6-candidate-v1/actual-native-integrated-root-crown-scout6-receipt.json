@@ -1,0 +1,75 @@
+{
+  "scope": "Explicit paired low-cost actual native rootmacro 6spp geometry scout after 12spp integrated render wall timeout. Same parent/camera/material and no unrelated omissions; candidate replaces real six roots. Not comparable as exact pixels to prior12spp nor final art.",
+  "mode": "candidate",
+  "actual_prior_paired_scout6_baseline_sha256": "68a19f8e327d99ea394b9479af5c766215bfe4ca36fce1f67e96d84aaab90d95",
+  "actual_parent_master_sha256": "137f43a3983e083cdc1ebeed0465a2080de483329039561142a3e2048b80f43a",
+  "actual_parent_stock_sha256": "57375fc3b5254c006a4105d821c152f6dd9e3206d060af33f52eff36b4f90283",
+  "actual_new_mature_source_sha256": "57ed35ac179fdced32557725971eba8980819cdf0497768c5f087bb521a50d47",
+  "actual_source_independent_contact_sha256": "01e2f6b67cd977dbe764a2eb912cda67ba678bfbf6db882ea9336f0cbf8f21f0",
+  "actual_baseline_receipt_sha256": "28607e05f14d1b585e96d311588eb3320fd1001d30f0b430ac80ba56113c8b8d",
+  "actual_previous_rejected_candidate_receipt_sha256": "0ce7fef927463379b7833d7eb8077c04f1b9621827b805ba5256c8280e346146",
+  "actual_new_native_source_vertex_sha256": "ca7da254fc14a5f51ec528906c9cac58fe846287396cf97fe82aa54ea675e794",
+  "actual_new_native_vertices": 4225,
+  "actual_new_native_faces": 4357,
+  "actual_baseline_native_original_root_vertices": 143,
+  "actual_original_six_roots_replaced_only_in_memory": [
+    "001 \u2022 root toe",
+    "002 \u2022 root toe",
+    "003 \u2022 root toe",
+    "004 \u2022 root toe",
+    "005 \u2022 root toe",
+    "006 \u2022 root toe"
+  ],
+  "actual_original_root0_upper_trunk_vertices_preserved": 121,
+  "actual_same_original_bark_material": "Silk V3 \u2022 sappy cambium to mature bark",
+  "actual_png_sha256": "a2a26a16372439489e98b239300b3ef92e874e4d1933096fbac6931fd7f419fd",
+  "actual_png_bytes": 173859,
+  "actual_no_saved_native_source": true,
+  "settings": {
+    "camera_name": "Temporary reconstructed Silk fixed root macro",
+    "camera_matrix": [
+      [
+        0.9975589513778687,
+        0.037003811448812485,
+        -0.059218477457761765,
+        -0.05393439158797264
+      ],
+      [
+        -0.06982915103435516,
+        0.5286257266998291,
+        -0.8459779620170593,
+        -2.400956630706787
+      ],
+      [
+        1.5373823325504077e-09,
+        0.8480480909347534,
+        0.5299192667007446,
+        1.6584110260009766
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera_type": "ORTHO",
+    "lens_mm": 50.0,
+    "ortho_scale_m": 1.5625851154327393,
+    "clip_start": 0.004000000189989805,
+    "clip_end": 100.0,
+    "sensor_width": 36.0,
+    "sensor_height": 24.0,
+    "frame": 738,
+    "dimensions": [
+      384,
+      384
+    ],
+    "samples": 6,
+    "seed": 579,
+    "denoiser": "OPENIMAGEDENOISE",
+    "original_scene_actor_count": 5203,
+    "actual_six_original_root_surfaces_replaced_by_one_integrated_crown": true,
+    "actual_no_unrelated_actor_omissions": true
+  }
+}

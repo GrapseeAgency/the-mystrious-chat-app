@@ -1,0 +1,360 @@
+{
+  "actual_full_donor_comparison_variants": [
+    {
+      "actual_primary_leaves": 8,
+      "actual_total_leaves": 8,
+      "actual_wood_field_vertices": 32,
+      "max_actual_leaf_metric_error_m": 1.0438458340849585e-14,
+      "max_leaf_seat_centerline_error_m": 0.0,
+      "max_leaf_seat_move_m": 0.006010579386911579,
+      "max_primary_leaf_rigid_translation_error_m": 1.5515838457795457e-17,
+      "max_renewal_rigid_translation_error_m": 1.3884562417838567e-17,
+      "max_stem_ring_center_error_m": 1.6948439333764161e-19,
+      "second_year_original_stem_seat_radial_offset_m": 0.0,
+      "species": "camellia-japonica",
+      "variant": 0
+    },
+    {
+      "actual_primary_leaves": 8,
+      "actual_total_leaves": 8,
+      "actual_wood_field_vertices": 32,
+      "max_actual_leaf_metric_error_m": 1.3156142841808105e-14,
+      "max_leaf_seat_centerline_error_m": 0.0,
+      "max_leaf_seat_move_m": 0.00607789190984861,
+      "max_primary_leaf_rigid_translation_error_m": 1.4304896245381992e-17,
+      "max_renewal_rigid_translation_error_m": 7.152448122690996e-18,
+      "max_stem_ring_center_error_m": 1.6637482011534817e-19,
+      "second_year_original_stem_seat_radial_offset_m": 0.0,
+      "species": "camellia-japonica",
+      "variant": 1
+    },
+    {
+      "actual_primary_leaves": 9,
+      "actual_total_leaves": 9,
+      "actual_wood_field_vertices": 32,
+      "max_actual_leaf_metric_error_m": 1.1102253204197147e-14,
+      "max_leaf_seat_centerline_error_m": 0.0,
+      "max_leaf_seat_move_m": 0.005395813110472508,
+      "max_primary_leaf_rigid_translation_error_m": 1.5515838457795457e-17,
+      "max_renewal_rigid_translation_error_m": 1.4304896245381992e-17,
+      "max_stem_ring_center_error_m": 1.6734063049149363e-19,
+      "second_year_original_stem_seat_radial_offset_m": 0.0,
+      "species": "camellia-japonica",
+      "variant": 2
+    },
+    {
+      "actual_primary_leaves": 10,
+      "actual_total_leaves": 10,
+      "actual_wood_field_vertices": 32,
+      "max_actual_leaf_metric_error_m": 3.2973810737070526e-14,
+      "max_leaf_seat_centerline_error_m": 0.0,
+      "max_leaf_seat_move_m": 0.00457264809935231,
+      "max_primary_leaf_rigid_translation_error_m": 2.0816681711721685e-17,
+      "max_renewal_rigid_translation_error_m": 1.3877787807814457e-17,
+      "max_stem_ring_center_error_m": 2.168404344971009e-19,
+      "second_year_original_stem_seat_radial_offset_m": 0.0,
+      "species": "camellia-japonica",
+      "variant": 3
+    },
+    {
+      "actual_primary_leaves": 10,
+      "actual_total_leaves": 10,
+      "actual_wood_field_vertices": 32,
+      "max_actual_leaf_metric_error_m": 5.484501741648273e-14,
+      "max_leaf_seat_centerline_error_m": 0.0,
+      "max_leaf_seat_move_m": 0.006168137675476526,
+      "max_primary_leaf_rigid_translation_error_m": 1.5515838457795457e-17,
+      "max_renewal_rigid_translation_error_m": 1.4304896245381992e-17,
+      "max_stem_ring_center_error_m": 1.677465197780393e-19,
+      "second_year_original_stem_seat_radial_offset_m": 0.0,
+      "species": "camellia-japonica",
+      "variant": 4
+    },
+    {
+      "actual_primary_leaves": 9,
+      "actual_total_leaves": 9,
+      "actual_wood_field_vertices": 32,
+      "max_actual_leaf_metric_error_m": 9.488619193525493e-14,
+      "max_leaf_seat_centerline_error_m": 0.0,
+      "max_leaf_seat_move_m": 0.0067048139433529205,
+      "max_primary_leaf_rigid_translation_error_m": 1.962615573354719e-17,
+      "max_renewal_rigid_translation_error_m": 1.5515838457795457e-17,
+      "max_stem_ring_center_error_m": 1.129120023585407e-19,
+      "second_year_original_stem_seat_radial_offset_m": 0.0,
+      "species": "camellia-japonica",
+      "variant": 5
+    },
+    {
+      "actual_primary_leaves": 10,
+      "actual_total_leaves": 10,
+      "actual_wood_field_vertices": 32,
+      "max_actual_leaf_metric_error_m": 4.9516444753637726e-14,
+      "max_leaf_seat_centerline_error_m": 0.0,
+      "max_leaf_seat_move_m": 0.005445058156548832,
+      "max_primary_leaf_rigid_translation_error_m": 2.0816681711721685e-17,
+      "max_renewal_rigid_translation_error_m": 1.4304896245381992e-17,
+      "max_stem_ring_center_error_m": 1.677629088318067e-19,
+      "second_year_original_stem_seat_radial_offset_m": 0.0,
+      "species": "camellia-japonica",
+      "variant": 6
+    },
+    {
+      "actual_primary_leaves": 10,
+      "actual_total_leaves": 10,
+      "actual_wood_field_vertices": 32,
+      "max_actual_leaf_metric_error_m": 2.992051051364797e-14,
+      "max_leaf_seat_centerline_error_m": 0.0,
+      "max_leaf_seat_move_m": 0.00477176534210149,
+      "max_primary_leaf_rigid_translation_error_m": 1.5515838457795457e-17,
+      "max_renewal_rigid_translation_error_m": 1.4304896245381992e-17,
+      "max_stem_ring_center_error_m": 2.168404344971009e-19,
+      "second_year_original_stem_seat_radial_offset_m": 0.0,
+      "species": "camellia-japonica",
+      "variant": 7
+    },
+    {
+      "actual_primary_leaves": 11,
+      "actual_total_leaves": 20,
+      "actual_wood_field_vertices": 64,
+      "max_actual_leaf_metric_error_m": 6.852851619498779e-14,
+      "max_leaf_seat_centerline_error_m": 0.0,
+      "max_leaf_seat_move_m": 0.002348411088103009,
+      "max_primary_leaf_rigid_translation_error_m": 2.7755575615628914e-17,
+      "max_renewal_rigid_translation_error_m": 2.7809732887839817e-17,
+      "max_stem_ring_center_error_m": 1.8622993562025886e-19,
+      "second_year_original_stem_seat_radial_offset_m": 8.695936983137357e-05,
+      "species": "rhododendron-arboreum",
+      "variant": 0
+    },
+    {
+      "actual_primary_leaves": 9,
+      "actual_total_leaves": 25,
+      "actual_wood_field_vertices": 96,
+      "max_actual_leaf_metric_error_m": 7.671641100159832e-14,
+      "max_leaf_seat_centerline_error_m": 0.0,
+      "max_leaf_seat_move_m": 0.002338133642808556,
+      "max_primary_leaf_rigid_translation_error_m": 2.797157557069881e-17,
+      "max_renewal_rigid_translation_error_m": 1.5515838457795457e-17,
+      "max_stem_ring_center_error_m": 1.8552138764386086e-19,
+      "second_year_original_stem_seat_radial_offset_m": 8.657880606602229e-05,
+      "species": "rhododendron-arboreum",
+      "variant": 1
+    },
+    {
+      "actual_primary_leaves": 12,
+      "actual_total_leaves": 20,
+      "actual_wood_field_vertices": 64,
+      "max_actual_leaf_metric_error_m": 8.981704269217516e-14,
+      "max_leaf_seat_centerline_error_m": 0.0,
+      "max_leaf_seat_move_m": 0.0027476599120055526,
+      "max_primary_leaf_rigid_translation_error_m": 2.8609792490763984e-17,
+      "max_renewal_rigid_translation_error_m": 1.5515838457795457e-17,
+      "max_stem_ring_center_error_m": 2.42434975903054e-19,
+      "second_year_original_stem_seat_radial_offset_m": 0.0001017431639926111,
+      "species": "rhododendron-arboreum",
+      "variant": 2
+    },
+    {
+      "actual_primary_leaves": 10,
+      "actual_total_leaves": 25,
+      "actual_wood_field_vertices": 96,
+      "max_actual_leaf_metric_error_m": 3.475157680139859e-14,
+      "max_leaf_seat_centerline_error_m": 0.0,
+      "max_leaf_seat_move_m": 0.002914500514436582,
+      "max_primary_leaf_rigid_translation_error_m": 2.8609792490763984e-17,
+      "max_renewal_rigid_translation_error_m": 2.7755575615628914e-17,
+      "max_stem_ring_center_error_m": 2.908882649704043e-19,
+      "second_year_original_stem_seat_radial_offset_m": 0.00010792110861363119,
+      "species": "rhododendron-arboreum",
+      "variant": 3
+    },
+    {
+      "actual_primary_leaves": 12,
+      "actual_total_leaves": 19,
+      "actual_wood_field_vertices": 64,
+      "max_actual_leaf_metric_error_m": 4.318767565791859e-14,
+      "max_leaf_seat_centerline_error_m": 0.0,
+      "max_leaf_seat_move_m": 0.0024139452370639555,
+      "max_primary_leaf_rigid_translation_error_m": 2.7769124835677133e-17,
+      "max_renewal_rigid_translation_error_m": 1.962615573354719e-17,
+      "max_stem_ring_center_error_m": 1.8281911781057136e-19,
+      "second_year_original_stem_seat_radial_offset_m": 8.938603538620349e-05,
+      "species": "rhododendron-arboreum",
+      "variant": 4
+    },
+    {
+      "actual_primary_leaves": 9,
+      "actual_total_leaves": 25,
+      "actual_wood_field_vertices": 96,
+      "max_actual_leaf_metric_error_m": 6.927791673660977e-14,
+      "max_leaf_seat_centerline_error_m": 0.0,
+      "max_leaf_seat_move_m": 0.0025169128750234947,
+      "max_primary_leaf_rigid_translation_error_m": 2.0816681711721685e-17,
+      "max_renewal_rigid_translation_error_m": 1.3884562417838567e-17,
+      "max_stem_ring_center_error_m": 4.4702800766818725e-19,
+      "second_year_original_stem_seat_radial_offset_m": 9.319882649221872e-05,
+      "species": "rhododendron-arboreum",
+      "variant": 5
+    },
+    {
+      "actual_primary_leaves": 12,
+      "actual_total_leaves": 21,
+      "actual_wood_field_vertices": 64,
+      "max_actual_leaf_metric_error_m": 6.855627177060342e-14,
+      "max_leaf_seat_centerline_error_m": 0.0,
+      "max_leaf_seat_move_m": 0.002960843838246949,
+      "max_primary_leaf_rigid_translation_error_m": 2.8609792490763984e-17,
+      "max_renewal_rigid_translation_error_m": 2.0816681711721685e-17,
+      "max_stem_ring_center_error_m": 2.168404344971009e-19,
+      "second_year_original_stem_seat_radial_offset_m": 0.00010963715664919693,
+      "species": "rhododendron-arboreum",
+      "variant": 6
+    },
+    {
+      "actual_primary_leaves": 12,
+      "actual_total_leaves": 26,
+      "actual_wood_field_vertices": 96,
+      "max_actual_leaf_metric_error_m": 8.337804481407793e-14,
+      "max_leaf_seat_centerline_error_m": 0.0,
+      "max_leaf_seat_move_m": 0.0031754774844559245,
+      "max_primary_leaf_rigid_translation_error_m": 2.797157557069881e-17,
+      "max_renewal_rigid_translation_error_m": 2.7755575615628914e-17,
+      "max_stem_ring_center_error_m": 2.168404344971009e-19,
+      "second_year_original_stem_seat_radial_offset_m": 0.00011758483102081635,
+      "species": "rhododendron-arboreum",
+      "variant": 7
+    }
+  ],
+  "all_16_mathematical_stem_paths": [
+    [
+      "camellia-japonica",
+      0,
+      0.13288737066197673,
+      0.006390995803804718
+    ],
+    [
+      "camellia-japonica",
+      1,
+      0.13262552499434346,
+      0.006462568613003586
+    ],
+    [
+      "camellia-japonica",
+      2,
+      0.13564588431370622,
+      0.005525312625123848
+    ],
+    [
+      "camellia-japonica",
+      3,
+      0.13037636940506375,
+      0.005045680661354272
+    ],
+    [
+      "camellia-japonica",
+      4,
+      0.14687546092166723,
+      0.006806220883284443
+    ],
+    [
+      "camellia-japonica",
+      5,
+      0.13812043007120536,
+      0.006865729477993391
+    ],
+    [
+      "camellia-japonica",
+      6,
+      0.14084901430574293,
+      0.006008340034812504
+    ],
+    [
+      "camellia-japonica",
+      7,
+      0.13835527322478988,
+      0.005265396239560264
+    ],
+    [
+      "rhododendron-arboreum",
+      0,
+      0.10355728881779724,
+      0.0034783747932549494
+    ],
+    [
+      "rhododendron-arboreum",
+      1,
+      0.10475338770341928,
+      0.0034631522426408832
+    ],
+    [
+      "rhododendron-arboreum",
+      2,
+      0.10245471175893678,
+      0.004069726559704443
+    ],
+    [
+      "rhododendron-arboreum",
+      3,
+      0.10423149465344816,
+      0.004316844344545232
+    ],
+    [
+      "rhododendron-arboreum",
+      4,
+      0.10200993936592037,
+      0.00357544141544813
+    ],
+    [
+      "rhododendron-arboreum",
+      5,
+      0.11562019114061994,
+      0.003727953059688737
+    ],
+    [
+      "rhododendron-arboreum",
+      6,
+      0.11504931555311967,
+      0.004385486265967876
+    ],
+    [
+      "rhododendron-arboreum",
+      7,
+      0.11211250170480376,
+      0.004703393240832642
+    ]
+  ],
+  "native_or_full_collision_acceptance": false,
+  "original_global_clocks_exact": true,
+  "source_only": true,
+  "source_sha256": {
+    "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "author.py": "32e81b278284601e8de44c9814ddc0c3e5bb4243060db92bc80ec8e8b12dd8e4",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "camellia_crown_orientation.py": "6046cede33f7bb55e4908e59921563fff1f2032ffdeeac88f910c04d9295ebc9",
+    "camellia_flower_surface.py": "bd8f17c10837fd26985b9481b0cc531b4cc96f4143fb3f3522c8eb1f478deb77",
+    "camellia_forest_floor.py": "28db9906bd2d5f466fcab14add591df3b9bb7d9a13e5c813148a4180593627dc",
+    "camellia_grade_contact.py": "966e6202a6ee371604abdf338c0a94da45967de2b85e83756c560b7137b93d58",
+    "camellia_leaf_surface.py": "623fc677633b612988db1b9579bbe5af73d682b5b81ee3eafe87ebf7e2376338",
+    "camellia_wood_surface.py": "d6f074050ff02bb81d1dcdd8fb0d34d632ca9a7f6162b12e25fb7339b533e63b",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "juvenile_emergence_surface.py": "62ac7bb23c008ab6f938503b96c81c6d5833366668f72c887e405693f2e89489",
+    "leafy_shoot_transition.py": "ecaab5e34afa6d7b83ba8dca0b9a445d25b3242925feac8ce32a41103ef4e0f0",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "c3f72af5fec30cf7d59d9b4e6dce9faac63cfad4502f72618d8f1207c913e2a9",
+    "native_metric_source_cache.py": "5774e76cfefe0239ef2a7f55e633a9e35b6d962914255739f18e8c2b7be5671d",
+    "organs.py": "6f265d0b5e2d4abe1b240d97de74bdcde90ed4522d9ddfbf299130484da6c3ae",
+    "physical_bark_flakes.py": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517",
+    "plant_graph.py": "58d6ca0a49842916c7cec78d2389edd64375ce29ff664c54fd6b776fe0614686",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "rhododendron_crown_orientation.py": "f2f2f72e244974dab17506114502e6e53b554f3665bc9870ea7f4ad51931b714",
+    "rhododendron_flower_surface.py": "7d43b4b92a2add64ad8cc7a30ecf4e5429f8bd72c996708a0e61d620b1d0fc02",
+    "rhododendron_forest_floor.py": "309b7857a3fe22cab8c0649e724ee1f76b8a8d4e8c0bbc38ea3ad2b6b489cec7",
+    "rhododendron_grade_contact.py": "e757063b6ac84f1fa1726403dc7a67a26e2950d0c4e5118c299bdbaf46d634fa",
+    "rhododendron_mature_surface.py": "8ce89da519cee18ec3d65b25d47081cb968058464993d7f92ef6284b868e4ff3",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "seasonal_tip_renewal.py": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "3ef18c09a4ca868dea7a85df2baeadb7446fccf97e11886f276168311979cc4f"
+  }
+}

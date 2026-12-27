@@ -1,0 +1,41 @@
+{
+  "actual_bulk_fields": 31,
+  "actual_closed_shells": 45,
+  "actual_independent_domains_and_composite": [
+    {
+      "actual_original_path": "eucalyptus-v61-static-domain-lineage-v611/stock.json",
+      "bytes": 42576,
+      "ordinary_exact_receipt": "eucalyptus-v611-actual-lineage-static-stock.json",
+      "scope": "lineage",
+      "sha256": "e3db3fb18f7f9d86c0765e66c332e8d8726fa258d2d8e4f72672f94673a4d665"
+    },
+    {
+      "actual_original_path": "eucalyptus-v61-static-domain-physical-shell-v611/stock.json",
+      "bytes": 740,
+      "ordinary_exact_receipt": "eucalyptus-v611-actual-physical-shell-static-stock.json",
+      "scope": "physical-shell",
+      "sha256": "4134a8742d5b432cee079875aea6acdf9d0b91d5dae15e7c8a81320cf20dee8c"
+    },
+    {
+      "actual_original_path": "eucalyptus-v61-static-domain-material-clock-v611/stock.json",
+      "bytes": 5276,
+      "ordinary_exact_receipt": "eucalyptus-v611-actual-material-clock-static-stock.json",
+      "scope": "material-clock",
+      "sha256": "037fa19344ad857ae15f0049e4ec28bc4d20db81aba568363d1782ad5ee9689a"
+    },
+    {
+      "actual_original_path": "eucalyptus-v61-static-composed-v611/stock.json",
+      "bytes": 49221,
+      "ordinary_exact_receipt": "eucalyptus-v611-actual-composed-static-stock.json",
+      "scope": "composed",
+      "sha256": "cc33f9d03ddfe5a9488d18ff284eb597f3228bfbe2ef010893db76f469adad96"
+    }
+  ],
+  "actual_master_sha256": "bb91aa852331a356f2d78c11b53b8c0590ee4e08639518a6b31f18bcce11d8af",
+  "actual_material_role_count": 15,
+  "actual_old_geometry_and_packed_images_exact": true,
+  "actual_shell_faces": 10620,
+  "actual_shell_vertices": 10710,
+  "formal_optic_acceptance": false,
+  "original_timeout_excluded": true
+}

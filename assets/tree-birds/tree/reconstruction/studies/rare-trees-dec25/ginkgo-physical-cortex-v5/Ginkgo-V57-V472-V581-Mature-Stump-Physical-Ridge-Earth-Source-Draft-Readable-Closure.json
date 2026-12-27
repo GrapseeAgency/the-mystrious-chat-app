@@ -1,0 +1,45 @@
+{
+  "actual_v471_root_side_physical_soil_source_pass": true,
+  "actual_v47_physical_recession_source_pass": true,
+  "actual_v54_optical_rejected": true,
+  "actual_v57_v472_v581_source_scans_executed": false,
+  "files": [
+    {
+      "bytes": 2233,
+      "path": "Ginkgo-V54-Actual-Native-Integrated-Cortex-Soil-Optic-Readable-Receipt-Closure.json",
+      "sha256": "bc9b38d10d0a74efc43cbbad121f62d2116443000f628bc2d442c36f68657848"
+    },
+    {
+      "bytes": 9984,
+      "path": "ginkgo_v57_connected_longitudinal_physical_cortex_ribbons_source.py",
+      "sha256": "9453da2fd356ccc4c5a2e5832f6478e09876590c8e1822f95a65af1b988499b1"
+    },
+    {
+      "bytes": 7986,
+      "path": "audit_pair_connected_physical_cortex_ribbon_interiors_source.py",
+      "sha256": "d3c2f1a3c27ae689eff1fbde3d0ca91335b9923ca796f3e630be64cd812a98db"
+    },
+    {
+      "bytes": 2021,
+      "path": "../ginkgo-visible-root-taper-v4/Ginkgo-V471-Actual-Recessed-Root-Variable-Physical-Soil-Readable-Source-Closure.json",
+      "sha256": "8fb50c0e87885e4fecc789d21a04a6bf8ad71c107ac8ee137d031567d0f1fbab"
+    },
+    {
+      "bytes": 7159,
+      "path": "../ginkgo-visible-root-taper-v4/ginkgo_v472_actual_interroot_bole_contact_soil_source.py",
+      "sha256": "263c1b3987be69485f0aa82cbfd33ef07f200bd463f8bba5c9925f725bd897e6"
+    },
+    {
+      "bytes": 10086,
+      "path": "../ginkgo-visible-root-taper-v4/ginkgo_v581_actual_root_contact_crumbs_grass_earth_palette_source.py",
+      "sha256": "21e3099e82ae55d11d6228e503f05da8e5d891e53605539f4de08224febd98c4"
+    },
+    {
+      "bytes": 5692,
+      "path": "../ginkgo-visible-root-taper-v4/ginkgo_v58_actual_root_contact_earth_material_source.py",
+      "sha256": "923e4bc7dc7cd866c32caaa379c3ee265f6245608558f98f3f095dd37402a9f5"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v57-v472-v581-mature-stump-physical-ridge-earth-source-draft-readable-closure",
+  "scope": "Actual rejected V54 optic and distinct actual V47 root/physical chart and V471 source terrain passed. New connected irregular multiple-actual-quad longitudinal cortex ridge geometry and independent whole swept source strict audit; actual inter-root bole soil pockets; actual source-root-contact loam/grass physical microgeometry and exact evaluated current mother proximity earth shader. New source scans/native/optics pending. Not another material-only change or acceptance."
+}
