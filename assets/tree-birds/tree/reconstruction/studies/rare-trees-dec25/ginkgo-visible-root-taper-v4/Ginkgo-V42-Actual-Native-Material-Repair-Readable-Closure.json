@@ -1,0 +1,155 @@
+{
+  "actual_v41_failed_gate": "Original and evaluated shader material age did not match actual scene; no V41 full stock acceptance. Raw source and actual native diagnostic prove NULL targets.",
+  "actual_v41_failed_native_stock_log_sha256": "befea4709aa777d633fc17efae9b4223075be37a8f215de5c4a967027c1504c2",
+  "actual_v42_full_independent_native_stock_pass": true,
+  "actual_v42_full_stock_sha256": "d5f554fd6cda72587d006bb944e00f50ee8831dfd857b84c85bbdc7a9537e316",
+  "actual_v42_native_author_sha256": "2f7b5b1e2bd22d24b3d3fae8f60fdf4e1261546e4c9b1cc2827f97261b1a2c04",
+  "actual_v42_native_master_bytes": 62148445,
+  "actual_v42_native_master_sha256": "f9599aa118c9b3b1c010841bd5ed3116d3790e0ec5ecec9edce48c3a773201c7",
+  "ordinary_source_bytes": 201561,
+  "prior_root_v41_readable_source_closure": {
+    "relative_path": "ginkgo-visible-root-taper-v4/Ginkgo-Visible-Root-V41-Readable-Source-Closure.json",
+    "sha256": "c48e103a15f467733123060772e1c643b80f3ad89afe79f308d99345795d13da"
+  },
+  "repository_rare_root": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25",
+  "schema": "anuxeve.ginkgo.v42.actual-native-material-repair-readable-source-closure",
+  "scope": "Exact actual source, raw and runtime diagnosis, native author + independent full native stock receipts. Actual V42 native file exists locally; native binary exact remote publication or byte-deterministic replay not asserted. Actual matching optical result distinct.",
+  "source_file_count": 27,
+  "source_files": [
+    {
+      "bytes": 11174,
+      "relative_path": "ginkgo-visible-root-taper-v4/guard_ginkgo_root_taper_v41_author_stock.py",
+      "sha256": "66a8e10167bccd92a6b2bbb0da0ae23f6f8033adb069928101e21abeb4a3a2fc"
+    },
+    {
+      "bytes": 5110,
+      "relative_path": "ginkgo-visible-root-taper-v4/diagnose_ginkgo_shader_age_native.py",
+      "sha256": "806abcb1416a5ff5f854a10554a6ee23d250e5625c3dbeab5a8ee518358d4579"
+    },
+    {
+      "bytes": 4838,
+      "relative_path": "ginkgo-visible-root-taper-v4/guard_ginkgo_shader_age_driver_diagnostic.py",
+      "sha256": "25eaf0b772c91cb5415c4dbd0f8677f7a7fc7356ac74e08d22bd17aa540f8a3c"
+    },
+    {
+      "bytes": 4940,
+      "relative_path": "ginkgo-visible-root-taper-v4/read_actual_saved_shader_age_driver_sdna.py",
+      "sha256": "8ceaca7dc2df39501e2f15966673aa38b455cb6ed0cd4ef5271185315378e829"
+    },
+    {
+      "bytes": 4264,
+      "relative_path": "ginkgo-visible-root-taper-v4/Ginkgo-Actual-Saved-Shader-Age-Driver-SDNA-Diagnostic.json",
+      "sha256": "a602587319acbdb112b7b4c3786f53807c73972a022b0c77c80c38136febae04"
+    },
+    {
+      "bytes": 5098,
+      "relative_path": "ginkgo-visible-root-taper-v4/read_actual_saved_shader_age_driver_sdna_target_v2.py",
+      "sha256": "b1670eafe00efbd0ca2482fa9b042f8497f0c0f07a9a003b94e2da2db81a7b4f"
+    },
+    {
+      "bytes": 4848,
+      "relative_path": "ginkgo-visible-root-taper-v4/Ginkgo-Actual-Saved-Shader-Age-Driver-SDNA-Target-Diagnostic-v2.json",
+      "sha256": "e3b1f024754f51d07cab1c4489bf373712c99b3b270569c1992d6d247b9cb390"
+    },
+    {
+      "bytes": 6174,
+      "relative_path": "ginkgo-visible-root-taper-v4/read_actual_saved_shader_age_and_wood_driver_sdna_v3.py",
+      "sha256": "14570e18999b7a882cfeabf5f6bb826a02f595b762412c5dc7574609976c4bba"
+    },
+    {
+      "bytes": 6141,
+      "relative_path": "ginkgo-visible-root-taper-v4/Ginkgo-Actual-Saved-Shader-Age-And-Wood-Driver-SDNA-Diagnostic-v3.json",
+      "sha256": "7196d226442e4344ff6900eca8b7853f67c8b3d823db784a643ce69f583faedc"
+    },
+    {
+      "bytes": 11698,
+      "relative_path": "ginkgo-visible-root-taper-v4/apply_ginkgo_v42_evaluated_wood_age_bark.py",
+      "sha256": "3ae660ccc059460abc8c770a7a7a8415c6767843bb94791fd5d16a55d5027823"
+    },
+    {
+      "bytes": 11809,
+      "relative_path": "ginkgo-visible-root-taper-v4/apply_ginkgo_v42_evaluated_wood_age_bark_socket_safe.py",
+      "sha256": "bac8098705d09db0cb89ae14a439d3ba185071438e61497d6e2e9f0fc4f5a268"
+    },
+    {
+      "bytes": 8336,
+      "relative_path": "ginkgo-visible-root-taper-v4/stock_ginkgo_v42_evaluated_wood_age_bark.py",
+      "sha256": "5c0ed63f3ed3f222267aea4466ec894137bb25cda32cc5d803151be70340225a"
+    },
+    {
+      "bytes": 10856,
+      "relative_path": "ginkgo-visible-root-taper-v4/guard_ginkgo_v42_evaluated_wood_age_bark_author_stock.py",
+      "sha256": "6b736ff096e4fc3c0a67e1ec66a445af37fccddd849083621596c2155152df35"
+    },
+    {
+      "bytes": 10825,
+      "relative_path": "ginkgo-visible-root-taper-v4/render_ginkgo_v42_evaluated_bark_same_rays.py",
+      "sha256": "ff48bbf2e0d04fc43f7a70733af1ccdfd9b21ba012b283ab411fd7a37eadf273"
+    },
+    {
+      "bytes": 8663,
+      "relative_path": "ginkgo-visible-root-taper-v4/guard_ginkgo_v42_evaluated_bark_same_rays.py",
+      "sha256": "572d3d118fe1cb294a3f7d509fec698723b31eb590528d8c89882154bb4b6a90"
+    },
+    {
+      "bytes": 10818,
+      "relative_path": "ginkgo-visible-root-taper-v4/render_ginkgo_v42_evaluated_bark_same_rays_receipt_field_v2.py",
+      "sha256": "cb45048e6eabbf1bbd774ca5e6c8817feeb763c5eb0d66787e2200df32fa4abd"
+    },
+    {
+      "bytes": 8673,
+      "relative_path": "ginkgo-visible-root-taper-v4/guard_ginkgo_v42_evaluated_bark_same_rays_receipt_field_v2.py",
+      "sha256": "18bbd752f4a21f30c2b4449a1d82e229c8df668cfaab280f814beaf4f2d1b917"
+    },
+    {
+      "bytes": 5950,
+      "relative_path": "ginkgo-visible-root-taper-v4/ginkgo-v42-actual-native-material-repair-receipts/Autumn-Gold-Ginkgo-Root-Taper-v41.author.json",
+      "sha256": "d897e2d1e0b3ff8d443f8edc91e8c753111c5ca4c624327dd9d25c622cfb04e2"
+    },
+    {
+      "bytes": 6572,
+      "relative_path": "ginkgo-visible-root-taper-v4/ginkgo-v42-actual-native-material-repair-receipts/Autumn-Gold-Ginkgo-V42-Evaluated-Age-Bark.author.json",
+      "sha256": "2f7b5b1e2bd22d24b3d3fae8f60fdf4e1261546e4c9b1cc2827f97261b1a2c04"
+    },
+    {
+      "bytes": 36464,
+      "relative_path": "ginkgo-visible-root-taper-v4/ginkgo-v42-actual-native-material-repair-receipts/Ginkgo-Actual-Shader-Age-Diagnostic.json",
+      "sha256": "72c9267fe236a0aa7acd1282d1ac573f71f4b3fc6e0a6575690b5a25ac779b2e"
+    },
+    {
+      "bytes": 882,
+      "relative_path": "ginkgo-visible-root-taper-v4/ginkgo-v42-actual-native-material-repair-receipts/Native-Ginkgo-Shader-Age-Diagnostic-Guard.json",
+      "sha256": "287c98512af1c7c6a08379cbd462762b2829befc5e05028185f4fbe420641d18"
+    },
+    {
+      "bytes": 1174,
+      "relative_path": "ginkgo-visible-root-taper-v4/ginkgo-v42-actual-native-material-repair-receipts/Native-Ginkgo-V41-Author-Guard.json",
+      "sha256": "e78ec4b8cd7faa04be46bc082b41a537074a32fc302e06905c94b2861c1b7941"
+    },
+    {
+      "bytes": 1128,
+      "relative_path": "ginkgo-visible-root-taper-v4/ginkgo-v42-actual-native-material-repair-receipts/Native-Ginkgo-V42-Bark-Author-Guard.json",
+      "sha256": "e1816bd7a97eaaf58c9359c99dcfffbafffbd696a3ca82ec9363b4b0e3db4b98"
+    },
+    {
+      "bytes": 1343,
+      "relative_path": "ginkgo-visible-root-taper-v4/ginkgo-v42-actual-native-material-repair-receipts/Native-Ginkgo-V42-Bark-Full-Stock-Guard.json",
+      "sha256": "9698a76c0c1fd87706adb569776c9e720494fc9b9e7e7050205b7a1a2e28347e"
+    },
+    {
+      "bytes": 4999,
+      "relative_path": "ginkgo-visible-root-taper-v4/ginkgo-v42-actual-native-material-repair-receipts/Native-V42-Full-Readback.json",
+      "sha256": "d5f554fd6cda72587d006bb944e00f50ee8831dfd857b84c85bbdc7a9537e316"
+    },
+    {
+      "bytes": 5701,
+      "relative_path": "sweetgum-f506-visible-bark-material-v2/age_specific_visible_bark_atlas.py",
+      "sha256": "1a537da3bd8c58fcef7c80f7c89f6908dd776597e4d79f80dda078cef044245f"
+    },
+    {
+      "bytes": 3083,
+      "relative_path": "sweetgum-f506-visible-bark-material-v2/Ginkgo-Visible-Physical-Bark-Atlas-Source.json",
+      "sha256": "431747c04bc2643e69bef2139e8f4d01e63f26afcda677ef5d27b8f784e8c79a"
+    }
+  ]
+}

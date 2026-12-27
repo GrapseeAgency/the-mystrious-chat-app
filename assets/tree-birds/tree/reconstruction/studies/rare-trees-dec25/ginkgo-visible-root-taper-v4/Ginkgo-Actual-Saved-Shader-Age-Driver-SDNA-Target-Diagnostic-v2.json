@@ -1,0 +1,139 @@
+{
+  "all_exact_saved_shader_age_socket_and_driver_values_identical": true,
+  "baseline": {
+    "actual_saved_material_drivers": [
+      {
+        "actual_material_name": "MAHistorical wood 0 | Ginkgo biloba 'Autumn Gold'",
+        "actual_node_name": "Value",
+        "actual_saved_driver": {
+          "actual_saved_rna_path": "nodes[\"Value\"].outputs[0].default_value",
+          "driver_type": 1,
+          "saved_driver_flags": 25,
+          "saved_fcurve_flags": 3,
+          "scripted_driver_expression": "v",
+          "variables": [
+            {
+              "name": "v",
+              "targets": [
+                {
+                  "actual_target_scene_name": null,
+                  "data_path": "[\"Growth age\"]",
+                  "driver_target_flags": 16,
+                  "idtype": 17235,
+                  "target_block_pointer_present": false,
+                  "target_block_types": [],
+                  "target_id_is_null": true,
+                  "target_is_exact_original_scene": false
+                }
+              ],
+              "type": 0
+            }
+          ]
+        },
+        "actual_saved_socket_float": 0.0,
+        "material_role": 0
+      },
+      {
+        "actual_material_name": "MAHistorical wood 1 | Ginkgo biloba 'Autumn Gold'",
+        "actual_node_name": "Value",
+        "actual_saved_driver": {
+          "actual_saved_rna_path": "nodes[\"Value\"].outputs[0].default_value",
+          "driver_type": 1,
+          "saved_driver_flags": 25,
+          "saved_fcurve_flags": 3,
+          "scripted_driver_expression": "v",
+          "variables": [
+            {
+              "name": "v",
+              "targets": [
+                {
+                  "actual_target_scene_name": null,
+                  "data_path": "[\"Growth age\"]",
+                  "driver_target_flags": 16,
+                  "idtype": 17235,
+                  "target_block_pointer_present": false,
+                  "target_block_types": [],
+                  "target_id_is_null": true,
+                  "target_is_exact_original_scene": false
+                }
+              ],
+              "type": 0
+            }
+          ]
+        },
+        "actual_saved_socket_float": 0.0,
+        "material_role": 1
+      }
+    ],
+    "master_sha256": "62eddd00158eb2fa3e4e987d7add5980f21444dbacfaa23fa74d27f8921c150c"
+  },
+  "candidate": {
+    "actual_saved_material_drivers": [
+      {
+        "actual_material_name": "MAHistorical wood 0 | Ginkgo biloba 'Autumn Gold'",
+        "actual_node_name": "Value",
+        "actual_saved_driver": {
+          "actual_saved_rna_path": "nodes[\"Value\"].outputs[0].default_value",
+          "driver_type": 1,
+          "saved_driver_flags": 25,
+          "saved_fcurve_flags": 3,
+          "scripted_driver_expression": "v",
+          "variables": [
+            {
+              "name": "v",
+              "targets": [
+                {
+                  "actual_target_scene_name": null,
+                  "data_path": "[\"Growth age\"]",
+                  "driver_target_flags": 16,
+                  "idtype": 17235,
+                  "target_block_pointer_present": false,
+                  "target_block_types": [],
+                  "target_id_is_null": true,
+                  "target_is_exact_original_scene": false
+                }
+              ],
+              "type": 0
+            }
+          ]
+        },
+        "actual_saved_socket_float": 0.0,
+        "material_role": 0
+      },
+      {
+        "actual_material_name": "MAHistorical wood 1 | Ginkgo biloba 'Autumn Gold'",
+        "actual_node_name": "Value",
+        "actual_saved_driver": {
+          "actual_saved_rna_path": "nodes[\"Value\"].outputs[0].default_value",
+          "driver_type": 1,
+          "saved_driver_flags": 25,
+          "saved_fcurve_flags": 3,
+          "scripted_driver_expression": "v",
+          "variables": [
+            {
+              "name": "v",
+              "targets": [
+                {
+                  "actual_target_scene_name": null,
+                  "data_path": "[\"Growth age\"]",
+                  "driver_target_flags": 16,
+                  "idtype": 17235,
+                  "target_block_pointer_present": false,
+                  "target_block_types": [],
+                  "target_id_is_null": true,
+                  "target_is_exact_original_scene": false
+                }
+              ],
+              "type": 0
+            }
+          ]
+        },
+        "actual_saved_socket_float": 0.0,
+        "material_role": 1
+      }
+    ],
+    "master_sha256": "fcb8cf276cd48ea659dd2414b65479e8b55bb3b79ada74dba274bbffe627cc14"
+  },
+  "schema": "anuxeve.ginkgo.actual-saved-shader-age-driver-sdna-diagnostic",
+  "scope": "Actual saved native raw material/socket/driver target chain, no runtime evaluation claim. The preserved full native stock hold remains."
+}

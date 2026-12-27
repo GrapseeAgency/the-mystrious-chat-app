@@ -1,0 +1,27 @@
+{
+  "actual_full_stock_sha256": "d5f554fd6cda72587d006bb944e00f50ee8831dfd857b84c85bbdc7a9537e316",
+  "actual_native_driver_diagnostic_sha256": "72c9267fe236a0aa7acd1282d1ac573f71f4b3fc6e0a6575690b5a25ac779b2e",
+  "candidate_author_guard_sha256": "e1816bd7a97eaaf58c9359c99dcfffbafffbd696a3ca82ec9363b4b0e3db4b98",
+  "candidate_author_sha256": "2f7b5b1e2bd22d24b3d3fae8f60fdf4e1261546e4c9b1cc2827f97261b1a2c04",
+  "candidate_sha256": "f9599aa118c9b3b1c010841bd5ed3116d3790e0ec5ecec9edce48c3a773201c7",
+  "effective_guard": {
+    "address_space_bytes": 6442450944,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "reopen",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 1000000,
+    "socket_eperm_proofs": 3
+  },
+  "prior_full_stock_hold_log_sha256": "befea4709aa777d633fc17efae9b4223075be37a8f215de5c4a967027c1504c2",
+  "result": "success",
+  "sampled_peak_rss_kib": 757652,
+  "schema": "anuxeve.ginkgo.v42-evaluated-bark-native-bounded-full-stock-guard",
+  "scope": "Actual independently repaired full native geometry/material/age stock; prior V41 remains held. Same-ray optics separate.",
+  "source_parent_sha256": "fcb8cf276cd48ea659dd2414b65479e8b55bb3b79ada74dba274bbffe627cc14",
+  "source_stock_sha256": "5c0ed63f3ed3f222267aea4466ec894137bb25cda32cc5d803151be70340225a",
+  "wall_s": 8.01
+}

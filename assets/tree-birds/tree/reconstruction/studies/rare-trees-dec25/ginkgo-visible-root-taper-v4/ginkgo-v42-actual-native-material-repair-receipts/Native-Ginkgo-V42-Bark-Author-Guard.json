@@ -1,0 +1,25 @@
+{
+  "actual_native_driver_diagnostic_sha256": "72c9267fe236a0aa7acd1282d1ac573f71f4b3fc6e0a6575690b5a25ac779b2e",
+  "candidate_author_sha256": "2f7b5b1e2bd22d24b3d3fae8f60fdf4e1261546e4c9b1cc2827f97261b1a2c04",
+  "candidate_sha256": "f9599aa118c9b3b1c010841bd5ed3116d3790e0ec5ecec9edce48c3a773201c7",
+  "effective_guard": {
+    "address_space_bytes": 5368709120,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "author",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 80000000,
+    "socket_eperm_proofs": 3
+  },
+  "prior_full_stock_hold_log_sha256": "befea4709aa777d633fc17efae9b4223075be37a8f215de5c4a967027c1504c2",
+  "result": "success",
+  "sampled_peak_rss_kib": 749108,
+  "schema": "anuxeve.ginkgo.v42-evaluated-bark-native-bounded-author-guard",
+  "scope": "Actual repaired material candidate author only; full independent material/age stock required before optics.",
+  "source_author_sha256": "bac8098705d09db0cb89ae14a439d3ba185071438e61497d6e2e9f0fc4f5a268",
+  "source_parent_sha256": "fcb8cf276cd48ea659dd2414b65479e8b55bb3b79ada74dba274bbffe627cc14",
+  "wall_s": 8.912
+}
