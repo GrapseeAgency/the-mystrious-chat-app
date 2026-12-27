@@ -1,0 +1,26 @@
+{
+  "actualActorAndContactChronologyPending": true,
+  "actualEarlierStrictDistalInfeasibilitySHA256": "f70c2fa24f5f02da87ed80d574fe0ef8a21654129d5d21f5a7c5986fd75dbee9",
+  "actualHeldSourceSamples": [
+    {
+      "actualOriginalGeometrySHA256": "032d6ae5a084738bc40c480264fdf137299ea10ade5656382c791cdb75ed256e",
+      "frame": 82,
+      "specificSourceFailure": "actual measured centerline shortening not reproduced"
+    },
+    {
+      "actualOriginalGeometrySHA256": "b73af8527e8fb016059631ab2bb463622c5c96842cf8a2a8ac0b3dfbb2b85cf6",
+      "frame": 106,
+      "specificSourceFailure": "actual measured centerline shortening not reproduced"
+    }
+  ],
+  "actualParentMasterSHA256": "d3217ad69e63b518bd982677120245dc3b717d0bae446c86ba2dbc8dab0a79b5",
+  "actualParentStockSHA256": "67727814670c1d0477a54ae18ad6d73fd7905d9f2fefe064eac32417de011fb5",
+  "actualSourceCandidateSHA256": "aba787a2c0dd240e3c825d369a191ae103090c7d5705584d312ab6e964e9e916",
+  "actualTwoDateSourceArithmetic": [],
+  "actualV10_2AuthorSourceSHA256": "6724bb850c18fc62e7c6fb83735360916a48865eee60c58cf277fc281fe34d6a",
+  "artAccepted": false,
+  "held": true,
+  "kind": "Actual two-date source primary co-growth first physical candidate arithmetic. Exact source old original root/stem/birth collar and child material same topology; complete contact and original actor pose/flight continuity proof pending, not native or optical acceptance",
+  "nativeStarted": false,
+  "wallSeconds": 7.575
+}

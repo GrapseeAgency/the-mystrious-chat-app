@@ -1,0 +1,1225 @@
+{
+  "actualAllContactsAndNativeActorProofPending": true,
+  "actualOriginalAllSourceOrgansSHA256": "a11f395d202f2b11babdd0000230cf26b1dc3ee6960f0fb0a269ef8915cd0ed1",
+  "actualOriginalCandidateSourceSHA256": "5b4544f678556ac9e889c1b8680200134ff95f441457ce03a51d4b005e28282c",
+  "actualOriginalSourceNamedOrganRowsAndClocksPreserved": true,
+  "actualParentMasterSHA256": "d3217ad69e63b518bd982677120245dc3b717d0bae446c86ba2dbc8dab0a79b5",
+  "actualProjectionDateRows": [
+    {
+      "actualCandidateGeometrySHA256": "7ebc73c28369ce30b385f9f385a5d6f39bd3a9c39b998c1ca2034aab2ff1c385",
+      "actualCandidateSameLivingSourceLeafCount": 38,
+      "actualOriginalAndNewProjectedLeafSeatWitnesses": [
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.000652119903796055,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile leaf",
+          "owner": "stem",
+          "row": 0
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0006240932647448537,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile leaf",
+          "owner": "stem",
+          "row": 1
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0005957235409604876,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile leaf",
+          "owner": "stem",
+          "row": 2
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.000538839313174222,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile leaf",
+          "owner": "stem",
+          "row": 3
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00045038436919193035,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile leaf",
+          "owner": "stem",
+          "row": 4
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0004000223922764803,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile leaf",
+          "owner": "stem",
+          "row": 5
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0006648109879690452,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "leader juvenile leaf",
+          "owner": "stem",
+          "row": 0
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0006316701122487493,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "leader juvenile leaf",
+          "owner": "stem",
+          "row": 1
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.000572093452146677,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "leader juvenile leaf",
+          "owner": "stem",
+          "row": 2
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00026941858697118216,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "leader juvenile leaf",
+          "owner": "stem",
+          "row": 3
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0004032516143234414,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 6
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0004464457004023058,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 7
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00043848179636524383,
+          "actualProjectedSourceSeatDeltaM": 0.006818123911020222,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 8
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00039864668175110946,
+          "actualProjectedSourceSeatDeltaM": 0.023561159749526068,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 9
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00036822760365699467,
+          "actualProjectedSourceSeatDeltaM": 0.0671124459392394,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 10
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00034427353713155015,
+          "actualProjectedSourceSeatDeltaM": 0.11362890852669014,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 11
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0003362363477575278,
+          "actualProjectedSourceSeatDeltaM": 0.18089040075781793,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 12
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00033276510716209913,
+          "actualProjectedSourceSeatDeltaM": 0.25306862655602214,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 13
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0002981711969251219,
+          "actualProjectedSourceSeatDeltaM": 0.335765178248296,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 14
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00023797464456369165,
+          "actualProjectedSourceSeatDeltaM": 0.5162599955547484,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 15
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00022830980335086706,
+          "actualProjectedSourceSeatDeltaM": 0.611616043247621,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 16
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0001811940551723311,
+          "actualProjectedSourceSeatDeltaM": 0.7712313472544712,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 17
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00015343583597243662,
+          "actualProjectedSourceSeatDeltaM": 0.8542447837679165,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 18
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00035230026780785906,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 25
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0003729319021238235,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 26
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00036802556822617023,
+          "actualProjectedSourceSeatDeltaM": 0.016246090343071715,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 27
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00033062505422156406,
+          "actualProjectedSourceSeatDeltaM": 0.05522044567976774,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 28
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00028516466411897083,
+          "actualProjectedSourceSeatDeltaM": 0.10442059542871839,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 29
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00025083304514689035,
+          "actualProjectedSourceSeatDeltaM": 0.1814053299822968,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 30
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00023600631396055848,
+          "actualProjectedSourceSeatDeltaM": 0.2586979750661383,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 31
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00021915491087852977,
+          "actualProjectedSourceSeatDeltaM": 0.3295155408913685,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 32
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00014663987522352696,
+          "actualProjectedSourceSeatDeltaM": 0.4912552810664494,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 33
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00012428904685852019,
+          "actualProjectedSourceSeatDeltaM": 0.5551771801455695,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 34
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.000138631548621807,
+          "actualProjectedSourceSeatDeltaM": 0.2434102657828215,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/00",
+          "row": 72
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 8.443310213885214e-05,
+          "actualProjectedSourceSeatDeltaM": 0.2576291505262612,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/00",
+          "row": 73
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00027680323148523804,
+          "actualProjectedSourceSeatDeltaM": 0.40375076361882006,
+          "group": "young heart",
+          "owner": "arm/00",
+          "row": 0
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00020183360540032558,
+          "actualProjectedSourceSeatDeltaM": 0.688352545929735,
+          "group": "young heart",
+          "owner": "arm/00",
+          "row": 2
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00015817064506606741,
+          "actualProjectedSourceSeatDeltaM": 0.4357331442212131,
+          "group": "young heart",
+          "owner": "arm/01",
+          "row": 12
+        }
+      ],
+      "actualOriginalGeometrySHA256": "032d6ae5a084738bc40c480264fdf137299ea10ade5656382c791cdb75ed256e",
+      "actualOriginalPrimaryArcLengthsM": [
+        [
+          "arm/00",
+          2.1466799929242613,
+          1.1428546342879173
+        ],
+        [
+          "arm/01",
+          1.5122786640153651,
+          0.8840915584033341
+        ]
+      ],
+      "actualOriginalSameLivingSourceLeafCount": 38,
+      "actualOriginalSourceProjectedRingMinimumNewRadialInsetM": 8.443310213885214e-05,
+      "frame": 82
+    },
+    {
+      "actualCandidateGeometrySHA256": "8bac58cd58c9da69d421c4a95d329e8d4944066c91013b031414c9fe392619be",
+      "actualCandidateSameLivingSourceLeafCount": 128,
+      "actualOriginalAndNewProjectedLeafSeatWitnesses": [
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0010439385024025305,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile leaf",
+          "owner": "stem",
+          "row": 0
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0010198194136339933,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile leaf",
+          "owner": "stem",
+          "row": 1
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0010042363737815807,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile leaf",
+          "owner": "stem",
+          "row": 2
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0009458027376607857,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile leaf",
+          "owner": "stem",
+          "row": 3
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0008305442994663258,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile leaf",
+          "owner": "stem",
+          "row": 4
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.000790691109788879,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile leaf",
+          "owner": "stem",
+          "row": 5
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0007106357242476317,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile leaf",
+          "owner": "stem",
+          "row": 6
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0010739514744673578,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "leader juvenile leaf",
+          "owner": "stem",
+          "row": 0
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0010496250433440005,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "leader juvenile leaf",
+          "owner": "stem",
+          "row": 1
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0009820202936780334,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "leader juvenile leaf",
+          "owner": "stem",
+          "row": 2
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0006559778591432759,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "leader juvenile leaf",
+          "owner": "stem",
+          "row": 3
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00048653086146662264,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "leader juvenile leaf",
+          "owner": "stem",
+          "row": 4
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0003938638900929034,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "leader juvenile leaf",
+          "owner": "stem",
+          "row": 5
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0002810760331062867,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile node leaf",
+          "owner": "stem",
+          "row": 0
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0007207436310576153,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 7
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0006191844585687785,
+          "actualProjectedSourceSeatDeltaM": 0.04493602843912761,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 10
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0005981522013617895,
+          "actualProjectedSourceSeatDeltaM": 0.07660596914751663,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 11
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0006054573152268553,
+          "actualProjectedSourceSeatDeltaM": 0.12498971088555044,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 12
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0006213084188877865,
+          "actualProjectedSourceSeatDeltaM": 0.17980251914621215,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 13
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0005738705763751809,
+          "actualProjectedSourceSeatDeltaM": 0.2412592819838444,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 14
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0004925100536938669,
+          "actualProjectedSourceSeatDeltaM": 0.3957487896617625,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 15
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0004871592900293417,
+          "actualProjectedSourceSeatDeltaM": 0.4871984299168356,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 16
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0004301879400966952,
+          "actualProjectedSourceSeatDeltaM": 0.6560984209438198,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 17
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00038869285280680906,
+          "actualProjectedSourceSeatDeltaM": 0.7680488645585266,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 18
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00036466718489030873,
+          "actualProjectedSourceSeatDeltaM": 0.9271001706126871,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 19
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00036255161892353657,
+          "actualProjectedSourceSeatDeltaM": 1.0129275685283654,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 20
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.000276478887580223,
+          "actualProjectedSourceSeatDeltaM": 1.2530680938050665,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 21
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00021387740869695596,
+          "actualProjectedSourceSeatDeltaM": 1.423208785795519,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 22
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00016215282776686941,
+          "actualProjectedSourceSeatDeltaM": 1.482898083377997,
+          "group": "juvenile node leaf",
+          "owner": "arm/00",
+          "row": 23
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.000621149392437563,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 25
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0006511003608079616,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 26
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0006743481671695091,
+          "actualProjectedSourceSeatDeltaM": 0.008004932073641946,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 27
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0006347872423251369,
+          "actualProjectedSourceSeatDeltaM": 0.02797588642696907,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 28
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.000580363806248551,
+          "actualProjectedSourceSeatDeltaM": 0.05528097422732869,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 29
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0005386035040279846,
+          "actualProjectedSourceSeatDeltaM": 0.10016950211467324,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 30
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0005427913890164032,
+          "actualProjectedSourceSeatDeltaM": 0.15098951954426643,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 31
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0005444530870370411,
+          "actualProjectedSourceSeatDeltaM": 0.20286276445785575,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 32
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00045265207219926176,
+          "actualProjectedSourceSeatDeltaM": 0.34951067660596613,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 33
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0004478325808656685,
+          "actualProjectedSourceSeatDeltaM": 0.42738159335497805,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 34
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0004056288824247408,
+          "actualProjectedSourceSeatDeltaM": 0.6165395039161181,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 35
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0003624388079984178,
+          "actualProjectedSourceSeatDeltaM": 0.6950752215803422,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 36
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.000329374413503258,
+          "actualProjectedSourceSeatDeltaM": 0.7718317348873445,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 37
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00030046836791537343,
+          "actualProjectedSourceSeatDeltaM": 0.9290652771041007,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 38
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0002901898665668961,
+          "actualProjectedSourceSeatDeltaM": 1.0153488837839104,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 39
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00024148693072967124,
+          "actualProjectedSourceSeatDeltaM": 1.1479287091008996,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 40
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00021142524657558493,
+          "actualProjectedSourceSeatDeltaM": 1.1949442012984393,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 41
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00015712141156812211,
+          "actualProjectedSourceSeatDeltaM": 1.2591416085856635,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 42
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00013724220772351296,
+          "actualProjectedSourceSeatDeltaM": 1.2709000161630475,
+          "group": "juvenile node leaf",
+          "owner": "arm/01",
+          "row": 43
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00028882320678531685,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile node leaf",
+          "owner": "arm/02",
+          "row": 46
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00029577211852432027,
+          "actualProjectedSourceSeatDeltaM": 0.0,
+          "group": "juvenile node leaf",
+          "owner": "arm/02",
+          "row": 47
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.000192412583042984,
+          "actualProjectedSourceSeatDeltaM": 0.033525444233560166,
+          "group": "juvenile node leaf",
+          "owner": "arm/02",
+          "row": 48
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00032777312630836303,
+          "actualProjectedSourceSeatDeltaM": 0.17150270130798695,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/00",
+          "row": 72
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00028965059147451934,
+          "actualProjectedSourceSeatDeltaM": 0.1810377127782865,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/00",
+          "row": 73
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00025744822281281027,
+          "actualProjectedSourceSeatDeltaM": 0.19496853726822694,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/00",
+          "row": 74
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.000231850621649707,
+          "actualProjectedSourceSeatDeltaM": 0.20529614059061674,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/00",
+          "row": 75
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00019299023331257117,
+          "actualProjectedSourceSeatDeltaM": 0.23228981813280677,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/00",
+          "row": 76
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0001276473620554523,
+          "actualProjectedSourceSeatDeltaM": 0.25845065189310656,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/00",
+          "row": 77
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00026100033522726343,
+          "actualProjectedSourceSeatDeltaM": 0.3634109540372073,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/01",
+          "row": 82
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00021734318793168415,
+          "actualProjectedSourceSeatDeltaM": 0.34868588212264623,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/01",
+          "row": 83
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00022912352785132983,
+          "actualProjectedSourceSeatDeltaM": 0.6391357841028705,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/02",
+          "row": 84
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0002164338996697695,
+          "actualProjectedSourceSeatDeltaM": 0.6756084283404716,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/02",
+          "row": 85
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00020860186963855745,
+          "actualProjectedSourceSeatDeltaM": 0.7094197654586906,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/02",
+          "row": 86
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00018939961785450175,
+          "actualProjectedSourceSeatDeltaM": 0.7579310762806345,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/02",
+          "row": 87
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00013932493407484928,
+          "actualProjectedSourceSeatDeltaM": 0.8650461361014262,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/02",
+          "row": 88
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00010642071494435575,
+          "actualProjectedSourceSeatDeltaM": 0.9704354760506906,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/02",
+          "row": 89
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 8.406444099529932e-05,
+          "actualProjectedSourceSeatDeltaM": 1.0664745472553139,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/02",
+          "row": 90
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00020082404597023679,
+          "actualProjectedSourceSeatDeltaM": 0.8712885348911176,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/03",
+          "row": 95
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00018997892412241004,
+          "actualProjectedSourceSeatDeltaM": 0.8469136042986465,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/03",
+          "row": 96
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00018127185018924994,
+          "actualProjectedSourceSeatDeltaM": 0.8199143389508163,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/03",
+          "row": 97
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00017021558112131994,
+          "actualProjectedSourceSeatDeltaM": 0.7981578382531812,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/03",
+          "row": 98
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0001519711494810264,
+          "actualProjectedSourceSeatDeltaM": 0.7769178891887344,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/03",
+          "row": 99
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00013595432863968554,
+          "actualProjectedSourceSeatDeltaM": 0.7652113219004919,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/03",
+          "row": 100
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 9.210886803608792e-05,
+          "actualProjectedSourceSeatDeltaM": 0.7603768252217422,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/03",
+          "row": 101
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00015847949496521335,
+          "actualProjectedSourceSeatDeltaM": 1.26203740966475,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/04",
+          "row": 109
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00014218959894879424,
+          "actualProjectedSourceSeatDeltaM": 1.2692883156981658,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/04",
+          "row": 110
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00013061246784744785,
+          "actualProjectedSourceSeatDeltaM": 1.2778494648015386,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/04",
+          "row": 111
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0001108426738951865,
+          "actualProjectedSourceSeatDeltaM": 1.2986830958608593,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/04",
+          "row": 112
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 9.296363959634436e-05,
+          "actualProjectedSourceSeatDeltaM": 1.323244059623898,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/04",
+          "row": 113
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 6.318042046012107e-05,
+          "actualProjectedSourceSeatDeltaM": 1.4042324129232207,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/04",
+          "row": 114
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 9.840313633291235e-05,
+          "actualProjectedSourceSeatDeltaM": 1.4587307916644676,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/05",
+          "row": 121
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0003081393969308708,
+          "actualProjectedSourceSeatDeltaM": 0.10358310912012818,
+          "group": "juvenile node leaf",
+          "owner": "arm/01/00",
+          "row": 133
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00027479527789433557,
+          "actualProjectedSourceSeatDeltaM": 0.10956613583001622,
+          "group": "juvenile node leaf",
+          "owner": "arm/01/00",
+          "row": 134
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0002372272723268204,
+          "actualProjectedSourceSeatDeltaM": 0.11364003040925644,
+          "group": "juvenile node leaf",
+          "owner": "arm/01/00",
+          "row": 135
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0001942541227876876,
+          "actualProjectedSourceSeatDeltaM": 0.11888053126827731,
+          "group": "juvenile node leaf",
+          "owner": "arm/01/00",
+          "row": 136
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00025737294259919365,
+          "actualProjectedSourceSeatDeltaM": 0.30879972406791295,
+          "group": "juvenile node leaf",
+          "owner": "arm/01/01",
+          "row": 139
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00021526479140118043,
+          "actualProjectedSourceSeatDeltaM": 0.30249416452588346,
+          "group": "juvenile node leaf",
+          "owner": "arm/01/01",
+          "row": 140
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00018479956410729845,
+          "actualProjectedSourceSeatDeltaM": 0.2934264986567592,
+          "group": "juvenile node leaf",
+          "owner": "arm/01/01",
+          "row": 141
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0001573966054753198,
+          "actualProjectedSourceSeatDeltaM": 0.2934325625399751,
+          "group": "juvenile node leaf",
+          "owner": "arm/01/01",
+          "row": 142
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00012018701223174416,
+          "actualProjectedSourceSeatDeltaM": 0.2990191418610486,
+          "group": "juvenile node leaf",
+          "owner": "arm/01/01",
+          "row": 143
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00022119762411891564,
+          "actualProjectedSourceSeatDeltaM": 0.5459103891058048,
+          "group": "juvenile node leaf",
+          "owner": "arm/01/02",
+          "row": 150
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0001935324602322869,
+          "actualProjectedSourceSeatDeltaM": 0.5497974948082551,
+          "group": "juvenile node leaf",
+          "owner": "arm/01/02",
+          "row": 151
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00017649930899145405,
+          "actualProjectedSourceSeatDeltaM": 0.5485145063849488,
+          "group": "juvenile node leaf",
+          "owner": "arm/01/02",
+          "row": 152
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00017046255238031306,
+          "actualProjectedSourceSeatDeltaM": 0.5585101381840399,
+          "group": "juvenile node leaf",
+          "owner": "arm/01/02",
+          "row": 153
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00015463157352195705,
+          "actualProjectedSourceSeatDeltaM": 0.5692131245961841,
+          "group": "juvenile node leaf",
+          "owner": "arm/01/02",
+          "row": 154
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00013006995250577306,
+          "actualProjectedSourceSeatDeltaM": 0.586318570984961,
+          "group": "juvenile node leaf",
+          "owner": "arm/01/02",
+          "row": 155
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0001354829576038271,
+          "actualProjectedSourceSeatDeltaM": 0.9301829214283303,
+          "group": "juvenile node leaf",
+          "owner": "arm/01/03",
+          "row": 161
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 9.75685499852775e-05,
+          "actualProjectedSourceSeatDeltaM": 0.9307073091789211,
+          "group": "juvenile node leaf",
+          "owner": "arm/01/03",
+          "row": 162
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00012371970763154407,
+          "actualProjectedSourceSeatDeltaM": 1.0920904603373802,
+          "group": "juvenile node leaf",
+          "owner": "arm/01/04",
+          "row": 170
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 9.457096472478789e-05,
+          "actualProjectedSourceSeatDeltaM": 1.095074865717231,
+          "group": "juvenile node leaf",
+          "owner": "arm/01/04",
+          "row": 171
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 7.251475863249241e-05,
+          "actualProjectedSourceSeatDeltaM": 0.23373814368784535,
+          "group": "juvenile node leaf",
+          "owner": "arm/00/00/00",
+          "row": 199
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00016455154637222327,
+          "actualProjectedSourceSeatDeltaM": 0.3254837868785741,
+          "group": "age-fill leaf",
+          "owner": "arm/00/01",
+          "row": 0
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00010568987030655898,
+          "actualProjectedSourceSeatDeltaM": 0.7555827825807508,
+          "group": "age-fill leaf",
+          "owner": "arm/00/03",
+          "row": 3
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00016903980026121597,
+          "actualProjectedSourceSeatDeltaM": 0.1254052402941837,
+          "group": "age-fill leaf",
+          "owner": "arm/01/00",
+          "row": 9
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0005387897514225158,
+          "actualProjectedSourceSeatDeltaM": 0.29655665081537064,
+          "group": "young heart",
+          "owner": "arm/00",
+          "row": 0
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0004535987277906432,
+          "actualProjectedSourceSeatDeltaM": 0.5685512747630684,
+          "group": "young heart",
+          "owner": "arm/00",
+          "row": 2
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0004017960059096836,
+          "actualProjectedSourceSeatDeltaM": 0.8566983529895308,
+          "group": "young heart",
+          "owner": "arm/00",
+          "row": 4
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0003284995915285409,
+          "actualProjectedSourceSeatDeltaM": 1.145221922619461,
+          "group": "young heart",
+          "owner": "arm/00",
+          "row": 6
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0002560012568280732,
+          "actualProjectedSourceSeatDeltaM": 1.3518209467115734,
+          "group": "young heart",
+          "owner": "arm/00",
+          "row": 8
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00018441445153023935,
+          "actualProjectedSourceSeatDeltaM": 1.466759278202915,
+          "group": "young heart",
+          "owner": "arm/00",
+          "row": 10
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00044817775577762377,
+          "actualProjectedSourceSeatDeltaM": 0.2888381425645395,
+          "group": "young heart",
+          "owner": "arm/01",
+          "row": 12
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0004056182315911455,
+          "actualProjectedSourceSeatDeltaM": 0.5552589669296712,
+          "group": "young heart",
+          "owner": "arm/01",
+          "row": 14
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0003365299386977362,
+          "actualProjectedSourceSeatDeltaM": 0.8334510309301181,
+          "group": "young heart",
+          "owner": "arm/01",
+          "row": 16
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0002638267832177892,
+          "actualProjectedSourceSeatDeltaM": 1.0815915954786728,
+          "group": "young heart",
+          "owner": "arm/01",
+          "row": 18
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00018799768604866717,
+          "actualProjectedSourceSeatDeltaM": 1.2292270910553134,
+          "group": "young heart",
+          "owner": "arm/01",
+          "row": 20
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0001906513048291151,
+          "actualProjectedSourceSeatDeltaM": 0.22269100472428607,
+          "group": "young heart",
+          "owner": "arm/00/00",
+          "row": 68
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00015277401644070172,
+          "actualProjectedSourceSeatDeltaM": 0.24609340680785294,
+          "group": "young heart",
+          "owner": "arm/00/00",
+          "row": 70
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0001190414292464542,
+          "actualProjectedSourceSeatDeltaM": 0.27106378700953726,
+          "group": "young heart",
+          "owner": "arm/00/00",
+          "row": 72
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00017738607301983657,
+          "actualProjectedSourceSeatDeltaM": 0.3271580305222366,
+          "group": "young heart",
+          "owner": "arm/00/01",
+          "row": 78
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00014197704143516059,
+          "actualProjectedSourceSeatDeltaM": 0.3213566121238459,
+          "group": "young heart",
+          "owner": "arm/00/01",
+          "row": 80
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0001670439003424503,
+          "actualProjectedSourceSeatDeltaM": 0.8148652020828316,
+          "group": "young heart",
+          "owner": "arm/00/02",
+          "row": 90
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0001221860330387842,
+          "actualProjectedSourceSeatDeltaM": 0.9111480454626071,
+          "group": "young heart",
+          "owner": "arm/00/02",
+          "row": 92
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 9.128158748620326e-05,
+          "actualProjectedSourceSeatDeltaM": 1.0117679724243112,
+          "group": "young heart",
+          "owner": "arm/00/02",
+          "row": 94
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00011525885883760653,
+          "actualProjectedSourceSeatDeltaM": 0.7588404017688807,
+          "group": "young heart",
+          "owner": "arm/00/03",
+          "row": 102
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 8.316331838011115e-05,
+          "actualProjectedSourceSeatDeltaM": 1.3565270073953564,
+          "group": "young heart",
+          "owner": "arm/00/04",
+          "row": 113
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00017696978662228892,
+          "actualProjectedSourceSeatDeltaM": 0.12247163693989123,
+          "group": "young heart",
+          "owner": "arm/01/00",
+          "row": 143
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0001257813545387388,
+          "actualProjectedSourceSeatDeltaM": 0.13021536670599992,
+          "group": "young heart",
+          "owner": "arm/01/00",
+          "row": 145
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.0001362571550740507,
+          "actualProjectedSourceSeatDeltaM": 0.2943117610766509,
+          "group": "young heart",
+          "owner": "arm/01/01",
+          "row": 154
+        },
+        {
+          "actualNewMeasuredRingRadialInsetM": 0.00010872744426024825,
+          "actualProjectedSourceSeatDeltaM": 0.6101289351697771,
+          "group": "young heart",
+          "owner": "arm/01/02",
+          "row": 165
+        }
+      ],
+      "actualOriginalGeometrySHA256": "b73af8527e8fb016059631ab2bb463622c5c96842cf8a2a8ac0b3dfbb2b85cf6",
+      "actualOriginalPrimaryArcLengthsM": [
+        [
+          "arm/00",
+          3.1556419060336056,
+          1.6206542874155287
+        ],
+        [
+          "arm/01",
+          2.8926053242903755,
+          1.5971914499793658
+        ],
+        [
+          "arm/02",
+          0.4569931125073549,
+          0.3269144482122569
+        ]
+      ],
+      "actualOriginalSameLivingSourceLeafCount": 128,
+      "actualOriginalSourceProjectedRingMinimumNewRadialInsetM": 6.318042046012107e-05,
+      "frame": 106
+    }
+  ],
+  "actualSourceSVG_SHA256": "adb78fd81e1b73509953cc812e7c2b7da3b53e0905aee0d9e39e060ec42e9c1d",
+  "artAccepted": false,
+  "kind": "Matched two-date substantial source crown architecture preview: exact old saved native rooted wood/grade/donor and actual candidate geometry source arithmetic; old/new original source organ seats on actual measured host frame, NOT native actor graph/contact/flight/chronology or optic clearance",
+  "nativeStarted": false,
+  "wallSeconds": 59.698
+}

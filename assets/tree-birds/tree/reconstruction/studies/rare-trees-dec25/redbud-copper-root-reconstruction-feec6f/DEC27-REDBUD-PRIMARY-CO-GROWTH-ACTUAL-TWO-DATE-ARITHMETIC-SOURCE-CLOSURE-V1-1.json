@@ -1,0 +1,120 @@
+{
+  "actualAgeSourceCandidateResults": [
+    {
+      "actualChangedOriginalWoodRows": 21578,
+      "actualOriginalChildSubtreeMaterialTransformOwnerCount": 537,
+      "actualPrimaryLengthsBeforeAfterM": [
+        [
+          "arm/00",
+          2.1466799929242613,
+          1.1428546342879173
+        ],
+        [
+          "arm/01",
+          1.5122786640153651,
+          0.8840915584033341
+        ]
+      ],
+      "actualUnchangedOriginalRigidDescendantRowsChecked": 20026,
+      "frame": 82
+    },
+    {
+      "actualChangedOriginalWoodRows": 32260,
+      "actualOriginalChildSubtreeMaterialTransformOwnerCount": 803,
+      "actualPrimaryLengthsBeforeAfterM": [
+        [
+          "arm/00",
+          3.1556419060336056,
+          1.6206542874155287
+        ],
+        [
+          "arm/01",
+          2.8926053242903755,
+          1.5971914499793658
+        ],
+        [
+          "arm/02",
+          0.4569931125073549,
+          0.3269144482122569
+        ]
+      ],
+      "actualUnchangedOriginalRigidDescendantRowsChecked": 29908,
+      "frame": 106
+    }
+  ],
+  "actualFullContactActorAndGrowthChronologyPending": true,
+  "actualOriginalGeometryRootStemAndBirthCollarSourceExact": true,
+  "actualOriginalTwoDateSourceArithmeticPass": true,
+  "actualSourceMatchedProjectionPending": true,
+  "actualStrictOriginalProtectedDistalMaximumShorteningM": 0.009996752209451865,
+  "artAccepted": false,
+  "files": [
+    {
+      "bytes": 6687,
+      "path": "redbud-copper-root-reconstruction-feec6f/diagnose_redbud_juvenile_distal_primary_extension_v1.py",
+      "sha256": "d74697ce78a0a3e1d720c879be5a4cfc1720243bd87e2b283910cfaeeccfd7d3"
+    },
+    {
+      "bytes": 25696,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-JUVENILE-DISTAL-PRIMARY-EXTENSION-FEASIBILITY-V1.json",
+      "sha256": "f70c2fa24f5f02da87ed80d574fe0ef8a21654129d5d21f5a7c5986fd75dbee9"
+    },
+    {
+      "bytes": 3700,
+      "path": "redbud-copper-root-reconstruction-feec6f/redbud_juvenile_distal_primary_measured_growth_remap_v1.py",
+      "sha256": "201131ef6561479172fc56405f6fabde4babcea8971ad838ff245240ad366fd6"
+    },
+    {
+      "bytes": 6189,
+      "path": "redbud-copper-root-reconstruction-feec6f/redbud_juvenile_primary_co_growth_material_subtree_v1.py",
+      "sha256": "aba787a2c0dd240e3c825d369a191ae103090c7d5705584d312ab6e964e9e916"
+    },
+    {
+      "bytes": 5384,
+      "path": "redbud-copper-root-reconstruction-feec6f/screen_redbud_juvenile_primary_co_growth_two_dates_v1.py",
+      "sha256": "660735fd6d214afba5a420cb517082911d3f16137b70126303add5576acf6d9a"
+    },
+    {
+      "bytes": 1464,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-JUVENILE-PRIMARY-CO-GROWTH-TWO-DATES-V1.json",
+      "sha256": "2106bb696b83869e144e6d2b3da01cd2d23daac7556d74e7fa88ecffb0fa0150"
+    },
+    {
+      "bytes": 6219,
+      "path": "redbud-copper-root-reconstruction-feec6f/diagnose_redbud_cogrowth_measured_chord_arithmetic_v1.py",
+      "sha256": "861319c8a755a2fb97729461df0f48ac50a1d32c8931c283863a207fb5f113d8"
+    },
+    {
+      "bytes": 5854,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-JUVENILE-COGROWTH-DISCRETE-CHORD-DIAGNOSTIC-V1.json",
+      "sha256": "81987c1bf7bdb75ab7baf4eb400abddeceb2e793fbe62cd43914722568380bee"
+    },
+    {
+      "bytes": 5062,
+      "path": "redbud-copper-root-reconstruction-feec6f/redbud_juvenile_distal_primary_measured_growth_remap_v1_1_chord.py",
+      "sha256": "74f4eda89f9d1363407345dc54de62ed1ea73acf5b78d1ed9a24098fde939be0"
+    },
+    {
+      "bytes": 6197,
+      "path": "redbud-copper-root-reconstruction-feec6f/redbud_juvenile_primary_co_growth_material_subtree_v1_1_chord.py",
+      "sha256": "af605cfe0897b84c970b6a807473a4f7228b4266a66297792ce9b02bde7f00c8"
+    },
+    {
+      "bytes": 6099,
+      "path": "redbud-copper-root-reconstruction-feec6f/screen_redbud_juvenile_primary_co_growth_two_dates_v1_1_chord.py",
+      "sha256": "40b2c8865751de6c2083224038ebaa1eefd0933291c3c727ec98373a39ffaa57"
+    },
+    {
+      "bytes": 60386,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-JUVENILE-PRIMARY-CO-GROWTH-TWO-DATES-V1-1-CHORD.json",
+      "sha256": "5b4544f678556ac9e889c1b8680200134ff95f441457ce03a51d4b005e28282c"
+    },
+    {
+      "bytes": 10389,
+      "path": "redbud-copper-root-reconstruction-feec6f/render_redbud_juvenile_co_growth_matched_actual_source_v1_1.py",
+      "sha256": "7acc934ebd04020efa4cd6050d2934b89fe5586f91dd436407803fcfcb68ea44"
+    }
+  ],
+  "kind": "Actual strict stationary distal extension infeasible; distinct substantive source primary shaft and measured child material subtree co-growth two-date arithmetic passed. Actual old V1 failed source retained and exact chord geometry cause reproduced; no contact/actor/native/optical acceptance.",
+  "nativeStarted": false
+}

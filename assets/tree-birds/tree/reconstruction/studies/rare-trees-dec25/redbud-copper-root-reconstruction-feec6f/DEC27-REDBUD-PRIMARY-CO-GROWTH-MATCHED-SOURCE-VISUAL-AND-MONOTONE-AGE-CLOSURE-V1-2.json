@@ -1,0 +1,100 @@
+{
+  "actualAllNativeContactsActorFlightChronologyPending": true,
+  "actualFiveSubstantiveDateAgeBetaExact": true,
+  "actualProjectionSourceRows": [
+    {
+      "actualMaxSourceSeatMovementM": 0.8542447837679165,
+      "actualMinProjectedRingRadialInsetM": 8.443310213885214e-05,
+      "actualOriginalNewMeasuredPrimaryArcsM": [
+        [
+          "arm/00",
+          2.1466799929242613,
+          1.1428546342879173
+        ],
+        [
+          "arm/01",
+          1.5122786640153651,
+          0.8840915584033341
+        ]
+      ],
+      "actualSameOriginalLivingLeafIDs": 38,
+      "frame": 82
+    },
+    {
+      "actualMaxSourceSeatMovementM": 1.482898083377997,
+      "actualMinProjectedRingRadialInsetM": 6.318042046012107e-05,
+      "actualOriginalNewMeasuredPrimaryArcsM": [
+        [
+          "arm/00",
+          3.1556419060336056,
+          1.6206542874155287
+        ],
+        [
+          "arm/01",
+          2.8926053242903755,
+          1.5971914499793658
+        ],
+        [
+          "arm/02",
+          0.4569931125073549,
+          0.3269144482122569
+        ]
+      ],
+      "actualSameOriginalLivingLeafIDs": 128,
+      "frame": 106
+    }
+  ],
+  "actualSourceVisualVerdict": "Clearly better juvenile proportions and denser living leaf placement with no new leaf count; original root/collar and tree shape preserved at base. Still needs collision and chronological native physiology proof and optics.",
+  "actualSourceVisualViewed": true,
+  "actualStrictSourceAgeEnvelopeV1_2DerivativeMinima": {
+    "arm/00": 0.1580128228729898,
+    "arm/01": 0.22278106726737534,
+    "arm/02": 0.2551651894645679,
+    "arm/03": 0.31993343385895334
+  },
+  "artAccepted": false,
+  "files": [
+    {
+      "bytes": 4812,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-REDBUD-PRIMARY-CO-GROWTH-ACTUAL-TWO-DATE-ARITHMETIC-SOURCE-CLOSURE-V1-1.json",
+      "sha256": "b2f5dadb608a8e1bd706eabb80a09f0c20cf67a037d35199e91d959afc06d4ba"
+    },
+    {
+      "bytes": 10389,
+      "path": "redbud-copper-root-reconstruction-feec6f/render_redbud_juvenile_co_growth_matched_actual_source_v1_1.py",
+      "sha256": "7acc934ebd04020efa4cd6050d2934b89fe5586f91dd436407803fcfcb68ea44"
+    },
+    {
+      "bytes": 42910,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-JUVENILE-COGROWTH-MATCHED-ACTUAL-SOURCE-STUDY-V1-1.json",
+      "sha256": "d1853940944dc1c710bc6e69bc984affe661c112c8f98a6dda0944554de29867"
+    },
+    {
+      "bytes": 1270,
+      "path": "redbud-copper-root-reconstruction-feec6f/redbud_juvenile_cogrowth_monotone_age_envelope_v1_2.py",
+      "sha256": "8277ec277e048f41c373906646396c0db113bdfb7bb8748099a0f914cc2af790"
+    },
+    {
+      "bytes": 5711,
+      "path": "redbud-copper-root-reconstruction-feec6f/redbud_juvenile_primary_co_growth_material_subtree_v1_2_monotone_age.py",
+      "sha256": "c4ccfbad8657367303d54c19c9a14ebf8ae7ec9b9cb66e821fe8b4967ff6bb6d"
+    },
+    {
+      "bytes": 3547,
+      "path": "redbud-copper-root-reconstruction-feec6f/audit_redbud_cogrowth_monotone_age_envelope_v1_2.py",
+      "sha256": "f93caf85cf360798de84762eec7ab5c1c925e63b8df7036f4bdb995dfcf11490"
+    },
+    {
+      "bytes": 7840,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-JUVENILE-COGROWTH-MONOTONE-AGE-ENVELOPE-V1-2-PROOF.json",
+      "sha256": "122aa304dff990c02390c42d1d34a89b4fcdc319f85fe34139aeec656d450fbb"
+    }
+  ],
+  "kind": "Substantive physically measured Redbud juvenile coordinated branch growth matched source artist proof viewed; old tree premature V-shaped 2\u20133m bare arms, proposed compact rooted juvenile with identical original living leaf IDs/clocks. Exact old saved native geometry/grade/donor provenance, actual source candidate geometry pass two dates, co-moved original projected leaf material seats. Full contacts/chronology/native output not accepted.",
+  "nativeStarted": false,
+  "reconstructibleLocalSourceSVG": {
+    "bytes": 2975163,
+    "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-JUVENILE-COGROWTH-MATCHED-ACTUAL-SOURCE-STUDY-V1-1.svg",
+    "sha256": "adb78fd81e1b73509953cc812e7c2b7da3b53e0905aee0d9e39e060ec42e9c1d"
+  }
+}

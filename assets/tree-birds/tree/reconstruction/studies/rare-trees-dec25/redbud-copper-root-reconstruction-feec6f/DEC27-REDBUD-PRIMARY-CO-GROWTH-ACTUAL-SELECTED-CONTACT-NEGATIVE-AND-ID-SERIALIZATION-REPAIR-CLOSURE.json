@@ -1,0 +1,72 @@
+{
+  "actualAllContactPredicatesAndAgeSourceOriginalUnchanged": true,
+  "actualFullChronologyAndNativeActorPhysicalContactPending": true,
+  "actualNoNewGradeCrossingInSelectedSamples": true,
+  "actualOriginalCandidateContactSampleCounts": [
+    {
+      "actualNewCandidateContacts": 742,
+      "actualNewNonadjacentContactPairs": 622,
+      "actualOriginalContacts": 427,
+      "actualVisibleGradeSignChanges": 0,
+      "frame": 82,
+      "mode": "rest"
+    },
+    {
+      "actualNewCandidateContacts": 742,
+      "actualNewNonadjacentContactPairs": 622,
+      "actualOriginalContacts": 427,
+      "actualVisibleGradeSignChanges": 0,
+      "frame": 82,
+      "mode": "wind"
+    },
+    {
+      "actualNewCandidateContacts": 1692,
+      "actualNewNonadjacentContactPairs": 687,
+      "actualOriginalContacts": 1431,
+      "actualVisibleGradeSignChanges": 0,
+      "frame": 106,
+      "mode": "rest"
+    },
+    {
+      "actualNewCandidateContacts": 1692,
+      "actualNewNonadjacentContactPairs": 688,
+      "actualOriginalContacts": 1431,
+      "actualVisibleGradeSignChanges": 0,
+      "frame": 106,
+      "mode": "wind"
+    }
+  ],
+  "actualOriginalContactProcessExit": 1,
+  "actualOriginalSpecificOutputFailure": "TypeError: Object of type int64 is not JSON serializable",
+  "artAccepted": false,
+  "files": [
+    {
+      "bytes": 7467,
+      "path": "redbud-copper-root-reconstruction-feec6f/screen_redbud_cogrowth_two_dates_active_wood_contacts_v1_2.py",
+      "sha256": "1ae6c1a2f16f1d8e27a52afd34bf4e28c28a7d7453629ee168397968d2e881dd"
+    },
+    {
+      "bytes": 2870,
+      "path": "redbud-copper-root-reconstruction-feec6f/redbud-juvenile-cogrowth-two-date-active-wood-contact-v1-2.log",
+      "sha256": "079c603a8b9431dc233c9ba0b080f614df527ff44b65c72d6e7534be1bc203a8"
+    },
+    {
+      "bytes": 7972,
+      "path": "redbud-copper-root-reconstruction-feec6f/screen_redbud_cogrowth_selected_active_wood_contacts_v1_2_1_serialization.py",
+      "sha256": "450f8966bba935ce1b0ec28bb54d4e8fdbeb5b6079e963bcf141fc50aa67afe0"
+    },
+    {
+      "bytes": 4904,
+      "path": "redbud-copper-root-reconstruction-feec6f/redbud_cogrowth_existing_actor_measured_material_transfer_v1.py",
+      "sha256": "4b75181768aef18ea59dcfd32e7925415ecbe4cb26f3ddaba8dc1c58c28b6d22"
+    },
+    {
+      "bytes": 4131,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-REDBUD-PRIMARY-CO-GROWTH-MATCHED-SOURCE-VISUAL-AND-MONOTONE-AGE-CLOSURE-V1-2.json",
+      "sha256": "01b57954eb723b48f07c75ab1dca7145b9dafc843ddacef5a6f3105866ccbece"
+    }
+  ],
+  "held": true,
+  "kind": "Actual substantive juvenile co-growth source HELD by newly introduced physical active wood contacts at both sampled ages. Original actual log preserved; final contact-ID receipt serializer failed np.int64, no claim that pair identities recovered in that run. Distinct targeted serialization-only owner diagnosis code prepared.",
+  "nativeStarted": false
+}

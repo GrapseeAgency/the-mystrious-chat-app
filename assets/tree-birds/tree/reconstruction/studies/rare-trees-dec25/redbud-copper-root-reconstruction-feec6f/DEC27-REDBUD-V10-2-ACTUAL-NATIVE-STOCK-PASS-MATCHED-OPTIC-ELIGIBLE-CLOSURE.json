@@ -1,0 +1,50 @@
+{
+  "actualAuthorSHA256": "6724bb850c18fc62e7c6fb83735360916a48865eee60c58cf277fc281fe34d6a",
+  "actualInventorySHA256": "7277cb245b4ca3da0d0a02effa3fe8ae71c6b3f2af3bfd067cfe531eec0b2153",
+  "actualMasterSHA256": "49801e18bf93be94d825079e3da520fd375716f71909ae096fa7c87989021eca",
+  "actualMatchedOpticEligible": true,
+  "actualMatchedOpticPending": true,
+  "actualMatureOfficialAxisSHA256": "112b1150d632ca2dabec619266e9c34fcf1172678e627105264f09bbf2a1e96e",
+  "actualNativeAll35SourceGeometrysExact": true,
+  "actualOriginalNativeSharedSocketCount": 191,
+  "actualOriginalWoodChangedPoints": 240,
+  "actualSourceUnchanged": true,
+  "actualStockExit": 0,
+  "actualStockLogSHA256": "4c4c52ff52d3056cbbf56331341d3ecb7cc16d12a67fd6b322c49374e65f269a",
+  "actualStockSHA256": "e5a69127668dc5d21bd1d4797753714aafe3e53f225c26a57ab8da58bb986646",
+  "actualStockWallSeconds": 25.506,
+  "artAccepted": false,
+  "files": [
+    {
+      "bytes": 4368,
+      "path": "rising-sun-redbud/reconstructed-native-physical-bark-relief-v10-2-corrected-witness-stock/Redbud-Fresh-Physical-Bark-Relief.stock.json",
+      "sha256": "e5a69127668dc5d21bd1d4797753714aafe3e53f225c26a57ab8da58bb986646"
+    },
+    {
+      "bytes": 1572,
+      "path": "rising-sun-redbud/reconstructed-native-physical-bark-relief-v10-2-corrected-witness-stock/Redbud-Fresh-Physical-Bark-Relief.stock.log",
+      "sha256": "4c4c52ff52d3056cbbf56331341d3ecb7cc16d12a67fd6b322c49374e65f269a"
+    },
+    {
+      "bytes": 2725,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-REDBUD-V10-2-ACTUAL-NATIVE-AUTHOR-PASS-STOCK-PENDING-CLOSURE.json",
+      "sha256": "c87477eda176a5ec3b052cab9903fd5180fbfee9f9f263e8c0bbce6f688b718f"
+    },
+    {
+      "bytes": 4280,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_physical_art_optic_v6.py",
+      "sha256": "862489272f43da624f76fdacbda73b89a5505c97c69fb05e4f9a1011ff2fc48b"
+    },
+    {
+      "bytes": 10844,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_reconstructed_physical_art_optic_v6.py",
+      "sha256": "0ad0f67db22a40ab59dc1ec76bae08cd408aa4f080cac90eb385cd14b63ceb0c"
+    },
+    {
+      "bytes": 1861,
+      "path": "rising-sun-redbud/reconstructed-native-local-bark-finish-v3-root-original-f282-optic/actual-physical-art-optic.json",
+      "sha256": "45e38fc97d12eb10a01c97ae151ea06b9a32f65cc3269787fa755f5b661f3c66"
+    }
+  ],
+  "kind": "Actual Redbud V10.2 independent native reopen stock PASS, matched f282 root-original optics eligible, visual acceptance pending"
+}

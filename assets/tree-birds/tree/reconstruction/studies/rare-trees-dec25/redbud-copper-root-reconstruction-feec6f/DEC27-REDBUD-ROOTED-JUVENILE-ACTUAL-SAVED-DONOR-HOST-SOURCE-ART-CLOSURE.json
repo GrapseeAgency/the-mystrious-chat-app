@@ -1,0 +1,56 @@
+{
+  "actualCandidateLocalSampleCount": 21,
+  "actualGenuineOriginalNurseryDonorSeed": 1,
+  "actualLocalLaminaEndpointTriangleContacts": 0,
+  "actualLocalSATCandidatePairs": 25814,
+  "actualMinimumLocalInsetM": 2.74498917680931e-05,
+  "actualMinimumPetioleOutwardDot": 0.5948849656350692,
+  "actualNativeParentSHA256": "d3217ad69e63b518bd982677120245dc3b717d0bae446c86ba2dbc8dab0a79b5",
+  "actualViewedRootedSourceArt": true,
+  "artAccepted": false,
+  "files": [
+    {
+      "bytes": 6694,
+      "path": "redbud-copper-root-reconstruction-feec6f/build_redbud_juvenile_live_tip_nodes_v1_1_target_age.py",
+      "sha256": "58e4cdd7afda5d96f87499cafb136f1cdec3a52507fe3a6227fa4bec2123e766"
+    },
+    {
+      "bytes": 13498,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-JUVENILE-LIVE-TIP-NODES-SOURCE-V1-1-TARGET-AGE.json",
+      "sha256": "b67086221e7046829c5622d991bf6f5244103d673ad4666c2a366de4342f6335"
+    },
+    {
+      "bytes": 8376,
+      "path": "redbud-copper-root-reconstruction-feec6f/audit_redbud_new_tip_actual_saved_host_donor_v1.py",
+      "sha256": "0ef2285e50047483320fd05c167822d5225cd603e92450ab5894cc34e3243491"
+    },
+    {
+      "bytes": 19781,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-JUVENILE-NEW-TIP-ACTUAL-SAVED-HOST-DONOR-V1-ABSOLUTE-PROOF.json",
+      "sha256": "ad26da0e276782b1697957eb32247d82891c53f446dc339e04f0ef2a2706187b"
+    },
+    {
+      "bytes": 10102,
+      "path": "redbud-copper-root-reconstruction-feec6f/render_redbud_rooted_juvenile_actual_saved_tip_study_v1.py",
+      "sha256": "6bd3deb9b12fc58389d7ce8530131a8e5a9f330995c024c4e3e4c9cd28db6dc2"
+    },
+    {
+      "bytes": 2080,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-ROOTED-JUVENILE-ACTUAL-SAVED-TIP-SOURCE-STUDY-V1.json",
+      "sha256": "1c7ac3890c1f359442c5d597949efa09fcce7a99e405695c98967ab29947556e"
+    },
+    {
+      "bytes": 6687,
+      "path": "redbud-copper-root-reconstruction-feec6f/diagnose_redbud_juvenile_distal_primary_extension_v1.py",
+      "sha256": "d74697ce78a0a3e1d720c879be5a4cfc1720243bd87e2b283910cfaeeccfd7d3"
+    }
+  ],
+  "kind": "Actual saved Redbud rooted juvenile source art and seven new fixed distal candidate attachment proof. Local donor/host constraints passed; whole plant source projection viewed and remains visibly weak on primary extension. Exact ordinary source closure; not native or final art.",
+  "nativeStarted": false,
+  "reconstructibleLargeLocalSVG": {
+    "bytes": 5235576,
+    "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-ROOTED-JUVENILE-ACTUAL-SAVED-TIP-SOURCE-STUDY-V1.svg",
+    "sha256": "50f6ce43293b42d8978f383153ee4373d8309bbdd5988dc97ad99c4dc8a5b01b"
+  },
+  "visualJudgment": "Three actual native wood/grade/donor based source drawings viewed. Seven new leaves only 1/5/5 visible at f82/116/126. Truly rooted shape and original nodes preserved but large V-shaped premature primary branch extension remains unnatural; do not accept final art. Distinct physical distal extension feasibility source prepared; full native geometry, chronology, contacts, optical and animation acceptance pending."
+}

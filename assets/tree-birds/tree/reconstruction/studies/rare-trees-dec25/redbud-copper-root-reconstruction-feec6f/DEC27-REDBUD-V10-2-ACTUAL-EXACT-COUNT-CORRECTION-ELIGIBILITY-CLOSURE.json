@@ -1,0 +1,28 @@
+{
+  "actualIndependentPureCountCorrectionSHA256": "eec008eaaf069648bdebc2ad28b0a407242cdd27c60cefa643e9a82300595d08",
+  "actualNativeAuthorStarted": false,
+  "actualNativeMatureShapeAndOfficialAxisFieldExact": true,
+  "actualOriginalCorrectSocketCount": 191,
+  "actualOriginalMislabeledWeightRows": 22,
+  "actualOriginalNativeDiagnosticSHA256": "006e8a242bd7b4cf9ec15a84ae5fdda73c03a013020b896578667eaba11cba11",
+  "actualOriginalSourceClosureSHA256": "4a7e49f03cd6272e88158497e61d4ba57539707c3e6bdd51cd5eca0a7a4cd9e7",
+  "actualV10_2NativeAuthorEligible": true,
+  "files": [
+    {
+      "bytes": 3759,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-REDBUD-V10-SHADOWED-SOCKET-RECEIPT-ROOT-CAUSE-V10-2-CORRECTION-SOURCE-CLOSURE.json",
+      "sha256": "4a7e49f03cd6272e88158497e61d4ba57539707c3e6bdd51cd5eca0a7a4cd9e7"
+    },
+    {
+      "bytes": 5178,
+      "path": "rising-sun-redbud/ACTUAL-REDBUD-V10-AXIS-EXACT-WITNESS-COUNT-CORRECTION-V1.json",
+      "sha256": "eec008eaaf069648bdebc2ad28b0a407242cdd27c60cefa643e9a82300595d08"
+    },
+    {
+      "bytes": 397684,
+      "path": "rising-sun-redbud/actual-native-v10-axis-float-diagnostic-v1/ACTUAL-REDBUD-V10-NATIVE-AXIS-FLOAT-DIAGNOSTIC.json",
+      "sha256": "006e8a242bd7b4cf9ec15a84ae5fdda73c03a013020b896578667eaba11cba11"
+    }
+  ],
+  "kind": "Actual V10.2 exact corrected source count eligibility, original native geometry/axis field and all guard predicates retained"
+}

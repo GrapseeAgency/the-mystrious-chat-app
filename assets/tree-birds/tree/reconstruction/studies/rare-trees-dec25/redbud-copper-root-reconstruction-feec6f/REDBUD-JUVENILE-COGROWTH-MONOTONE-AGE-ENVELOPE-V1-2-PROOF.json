@@ -1,0 +1,236 @@
+{
+  "actualAgeEnvelopeCodeSHA256": "8277ec277e048f41c373906646396c0db113bdfb7bb8748099a0f914cc2af790",
+  "actualAllFiveSubstantiveTwoDateOriginalAgeBetaExact": [
+    {
+      "actualOriginalMeasuredArcM": 2.1466799929242613,
+      "actualV1_1AndV1_2AgeBetaExact": 0.52,
+      "frame": 82,
+      "owner": "arm/00"
+    },
+    {
+      "actualOriginalMeasuredArcM": 1.5122786640153651,
+      "actualV1_1AndV1_2AgeBetaExact": 0.48,
+      "frame": 82,
+      "owner": "arm/01"
+    },
+    {
+      "actualOriginalMeasuredArcM": 3.1556419060336056,
+      "actualV1_1AndV1_2AgeBetaExact": 0.52,
+      "frame": 106,
+      "owner": "arm/00"
+    },
+    {
+      "actualOriginalMeasuredArcM": 2.8926053242903755,
+      "actualV1_1AndV1_2AgeBetaExact": 0.48,
+      "frame": 106,
+      "owner": "arm/01"
+    },
+    {
+      "actualOriginalMeasuredArcM": 0.4569931125073549,
+      "actualV1_1AndV1_2AgeBetaExact": 0.46,
+      "frame": 106,
+      "owner": "arm/02"
+    }
+  ],
+  "actualDistinctCoGrowthCodeSHA256": "c4ccfbad8657367303d54c19c9a14ebf8ae7ec9b9cb66e821fe8b4967ff6bb6d",
+  "actualOriginalFeasibilitySHA256": "f70c2fa24f5f02da87ed80d574fe0ef8a21654129d5d21f5a7c5986fd75dbee9",
+  "actualOriginalSubstantiveTwoDateArithmeticSHA256": "5b4544f678556ac9e889c1b8680200134ff95f441457ce03a51d4b005e28282c",
+  "actualSelectedMeasuredSourceArcProxyMonotonic": true,
+  "actualSelectedSourceArcWitnesses": [
+    {
+      "actualNewAgeBeta": 0.4369081957399402,
+      "actualOldAgeBeta": 0.37600822584597005,
+      "actualOriginalMeasuredArcM": 0.21185348815218746,
+      "frame": 48,
+      "owner": "arm/00",
+      "sourceZeroPrefixTargetArcProxyM": 0.11929296288240243
+    },
+    {
+      "actualNewAgeBeta": 0.52,
+      "actualOldAgeBeta": 0.52,
+      "actualOriginalMeasuredArcM": 0.6977476372209667,
+      "frame": 58,
+      "owner": "arm/00",
+      "sourceZeroPrefixTargetArcProxyM": 0.334918865866064
+    },
+    {
+      "actualNewAgeBeta": 0.33036159796918996,
+      "actualOldAgeBeta": 0.24439298460801037,
+      "actualOriginalMeasuredArcM": 0.17646440089627588,
+      "frame": 58,
+      "owner": "arm/01",
+      "sourceZeroPrefixTargetArcProxyM": 0.11816733943150642
+    },
+    {
+      "actualNewAgeBeta": 0.52,
+      "actualOldAgeBeta": 0.52,
+      "actualOriginalMeasuredArcM": 1.3764646427849323,
+      "frame": 70,
+      "owner": "arm/00",
+      "sourceZeroPrefixTargetArcProxyM": 0.6607030285367674
+    },
+    {
+      "actualNewAgeBeta": 0.48,
+      "actualOldAgeBeta": 0.48,
+      "actualOriginalMeasuredArcM": 0.7578418775328937,
+      "frame": 70,
+      "owner": "arm/01",
+      "sourceZeroPrefixTargetArcProxyM": 0.3940777763171047
+    },
+    {
+      "actualNewAgeBeta": 0.52,
+      "actualOldAgeBeta": 0.52,
+      "actualOriginalMeasuredArcM": 2.1466799929242613,
+      "frame": 82,
+      "owner": "arm/00",
+      "sourceZeroPrefixTargetArcProxyM": 1.0304063966036454
+    },
+    {
+      "actualNewAgeBeta": 0.48,
+      "actualOldAgeBeta": 0.48,
+      "actualOriginalMeasuredArcM": 1.5122786640153651,
+      "frame": 82,
+      "owner": "arm/01",
+      "sourceZeroPrefixTargetArcProxyM": 0.7863849052879899
+    },
+    {
+      "actualNewAgeBeta": 0.52,
+      "actualOldAgeBeta": 0.52,
+      "actualOriginalMeasuredArcM": 2.5740589975427537,
+      "frame": 90,
+      "owner": "arm/00",
+      "sourceZeroPrefixTargetArcProxyM": 1.2355483188205216
+    },
+    {
+      "actualNewAgeBeta": 0.48,
+      "actualOldAgeBeta": 0.48,
+      "actualOriginalMeasuredArcM": 2.0611669367364813,
+      "frame": 90,
+      "owner": "arm/01",
+      "sourceZeroPrefixTargetArcProxyM": 1.0718068071029703
+    },
+    {
+      "actualNewAgeBeta": 0.52,
+      "actualOldAgeBeta": 0.52,
+      "actualOriginalMeasuredArcM": 3.1556419060336056,
+      "frame": 106,
+      "owner": "arm/00",
+      "sourceZeroPrefixTargetArcProxyM": 1.5147081148961306
+    },
+    {
+      "actualNewAgeBeta": 0.48,
+      "actualOldAgeBeta": 0.48,
+      "actualOriginalMeasuredArcM": 2.8926053242903755,
+      "frame": 106,
+      "owner": "arm/01",
+      "sourceZeroPrefixTargetArcProxyM": 1.5041547686309953
+    },
+    {
+      "actualNewAgeBeta": 0.46,
+      "actualOldAgeBeta": 0.46,
+      "actualOriginalMeasuredArcM": 0.4569931125073549,
+      "frame": 106,
+      "owner": "arm/02",
+      "sourceZeroPrefixTargetArcProxyM": 0.24677628075397168
+    },
+    {
+      "actualNewAgeBeta": 0.5090205686049816,
+      "actualOldAgeBeta": 0.5090205686049816,
+      "actualOriginalMeasuredArcM": 3.217278747831258,
+      "frame": 119,
+      "owner": "arm/00",
+      "sourceZeroPrefixTargetArcProxyM": 1.579617690249468
+    },
+    {
+      "actualNewAgeBeta": 0.4698651402507522,
+      "actualOldAgeBeta": 0.4698651402507522,
+      "actualOriginalMeasuredArcM": 3.246858098569255,
+      "frame": 119,
+      "owner": "arm/01",
+      "sourceZeroPrefixTargetArcProxyM": 1.7212726627107213
+    },
+    {
+      "actualNewAgeBeta": 0.4502874260736376,
+      "actualOldAgeBeta": 0.4502874260736376,
+      "actualOriginalMeasuredArcM": 1.164706861737945,
+      "frame": 119,
+      "owner": "arm/02",
+      "sourceZeroPrefixTargetArcProxyM": 0.6402540068356617
+    },
+    {
+      "actualNewAgeBeta": 0.48411650587741634,
+      "actualOldAgeBeta": 0.48411650587741634,
+      "actualOriginalMeasuredArcM": 3.2117517322580533,
+      "frame": 125,
+      "owner": "arm/00",
+      "sourceZeroPrefixTargetArcProxyM": 1.6568897058915453
+    },
+    {
+      "actualNewAgeBeta": 0.4468767746560766,
+      "actualOldAgeBeta": 0.4468767746560766,
+      "actualOriginalMeasuredArcM": 3.2558517493973493,
+      "frame": 125,
+      "owner": "arm/01",
+      "sourceZeroPrefixTargetArcProxyM": 1.800887220868317
+    },
+    {
+      "actualNewAgeBeta": 0.42825690904540675,
+      "actualOldAgeBeta": 0.42825690904540675,
+      "actualOriginalMeasuredArcM": 1.5445014920588713,
+      "frame": 125,
+      "owner": "arm/02",
+      "sourceZeroPrefixTargetArcProxyM": 0.8830580570537203
+    },
+    {
+      "actualNewAgeBeta": 0.0,
+      "actualOldAgeBeta": 0.0,
+      "actualOriginalMeasuredArcM": 0.0481184611775134,
+      "frame": 125,
+      "owner": "arm/03",
+      "sourceZeroPrefixTargetArcProxyM": 0.0481184611775134
+    },
+    {
+      "actualNewAgeBeta": 0.44054809470853773,
+      "actualOldAgeBeta": 0.44054809470853773,
+      "actualOriginalMeasuredArcM": 3.205103539046688,
+      "frame": 132,
+      "owner": "arm/00",
+      "sourceZeroPrefixTargetArcProxyM": 1.7931012815760783
+    },
+    {
+      "actualNewAgeBeta": 0.4066597797309579,
+      "actualOldAgeBeta": 0.4066597797309579,
+      "actualOriginalMeasuredArcM": 3.250937507324411,
+      "frame": 132,
+      "owner": "arm/01",
+      "sourceZeroPrefixTargetArcProxyM": 1.9289119766767566
+    },
+    {
+      "actualNewAgeBeta": 0.389715622242168,
+      "actualOldAgeBeta": 0.389715622242168,
+      "actualOriginalMeasuredArcM": 1.9881580823656362,
+      "frame": 132,
+      "owner": "arm/02",
+      "sourceZeroPrefixTargetArcProxyM": 1.2133418181807167
+    },
+    {
+      "actualNewAgeBeta": 0.35582730726458817,
+      "actualOldAgeBeta": 0.35582730726458817,
+      "actualOriginalMeasuredArcM": 0.32255239279578135,
+      "frame": 132,
+      "owner": "arm/03",
+      "sourceZeroPrefixTargetArcProxyM": 0.20777944341550875
+    }
+  ],
+  "actualShapeContactChronologyPending": true,
+  "actualWorstCaseDerivativeSampleCountPerPrimary": 10001,
+  "actualWorstCaseSourceTargetArcDerivativeMinimumByOwner": {
+    "arm/00": 0.1580128228729898,
+    "arm/01": 0.22278106726737534,
+    "arm/02": 0.2551651894645679,
+    "arm/03": 0.31993343385895334
+  },
+  "artAccepted": false,
+  "kind": "Actual selected source arc measurements and exact substantive two-date beta preserved, corrected developmental startup primitive analytic derivative samples and conservative zero-prefix target arc proxy monotonic; no actual full geometry/actor/contact chronological pass",
+  "nativeStarted": false
+}

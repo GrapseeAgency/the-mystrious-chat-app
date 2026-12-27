@@ -1,0 +1,110 @@
+{
+  "actualActualNewPairCount": 622,
+  "actualOriginalNewPairIdentitySHA256": "efa454b95cac24c2da18ba468557415ebe36366931e64c26a6d6459556410e2b",
+  "actualSourceTriangleClassCounts": {
+    "shaft--shaft": 59,
+    "shaft--transition": 248,
+    "transition--transition": 315
+  },
+  "actualTouchedTransitionOwnerCounts": [
+    [
+      [
+        "arm/00/00"
+      ],
+      159
+    ],
+    [
+      [
+        "arm/00/03"
+      ],
+      115
+    ],
+    [
+      [
+        "arm/00/02"
+      ],
+      105
+    ],
+    [
+      [
+        "arm/00/01"
+      ],
+      85
+    ],
+    [
+      [
+        "arm/01/01"
+      ],
+      68
+    ],
+    [
+      [
+        "arm/01/00"
+      ],
+      31
+    ]
+  ],
+  "actualTrueShaftOnlyOwnerCounts": [
+    [
+      [
+        "arm/01",
+        "arm/01/00"
+      ],
+      33
+    ],
+    [
+      [
+        "arm/01",
+        "arm/01/01"
+      ],
+      23
+    ],
+    [
+      [
+        "arm/00",
+        "arm/00/01"
+      ],
+      3
+    ]
+  ],
+  "artAccepted": false,
+  "files": [
+    {
+      "bytes": 2925,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-REDBUD-PRIMARY-CO-GROWTH-ACTUAL-SELECTED-CONTACT-NEGATIVE-AND-ID-SERIALIZATION-REPAIR-CLOSURE.json",
+      "sha256": "529b924b456965a37ca844622c5c08e2e81fdc09bd726d56a95d12045aacabee"
+    },
+    {
+      "bytes": 7972,
+      "path": "redbud-copper-root-reconstruction-feec6f/screen_redbud_cogrowth_selected_active_wood_contacts_v1_2_1_serialization.py",
+      "sha256": "450f8966bba935ce1b0ec28bb54d4e8fdbeb5b6079e963bcf141fc50aa67afe0"
+    },
+    {
+      "bytes": 37068,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-JUVENILE-COGROWTH-F82-REST-OWNER-CLASSIFICATION-V1-2-1.json",
+      "sha256": "863b9686b6089c33ecb334a30e7fbe27d5c7eafb6cb51b4017489466c29c2d7f"
+    },
+    {
+      "bytes": 3590,
+      "path": "redbud-copper-root-reconstruction-feec6f/classify_redbud_cogrowth_f82_actual_new_contact_transition_triangles_v1.py",
+      "sha256": "31cd39a60690f4bdb39b353ca555dba4adb10574a246db5e79664f1b26f0debe"
+    },
+    {
+      "bytes": 360123,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-JUVENILE-COGROWTH-F82-NEW-CONTACT-TRANSITION-TRIANGLE-CLASSIFICATION-V1.json",
+      "sha256": "91fa0af34482d6ebb68fd84cb5f0a93ec6a91b2bd8ff45e399106b27c90f06d1"
+    },
+    {
+      "bytes": 5074,
+      "path": "redbud-copper-root-reconstruction-feec6f/redbud_cogrowth_measured_aerial_saddle_v1_3.py",
+      "sha256": "9d783445ff544d0fdda4b0377f3c35860c58b927e6c98e339dd721f1e83bea76"
+    },
+    {
+      "bytes": 6481,
+      "path": "redbud-copper-root-reconstruction-feec6f/screen_redbud_cogrowth_one_measured_child_saddle_f82_v1_3.py",
+      "sha256": "b09f8dc217f32d3ccdee2f93a1c46b8c2fcf7d221af0e25a94566777a2f98c59"
+    }
+  ],
+  "kind": "Actual held co-growth f82 pair IDs recovered and exact indexed topology classified. Main new issue direct child transition saddles, not general sibling crowding. Distinct measured entire actual shared aperture fit and actual saddle re-loft source candidate prepared, not yet selected.",
+  "nativeStarted": false
+}

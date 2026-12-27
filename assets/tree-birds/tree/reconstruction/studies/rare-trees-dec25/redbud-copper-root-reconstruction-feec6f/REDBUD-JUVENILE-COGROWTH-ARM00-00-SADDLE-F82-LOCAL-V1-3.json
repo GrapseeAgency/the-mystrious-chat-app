@@ -1,0 +1,647 @@
+{
+  "actualAllTrialRows": [
+    {
+      "actualCandidateLocalBroadphasePairs": 4931,
+      "actualHostSharedBoundaryPoints": 16,
+      "actualLocalContactPending": true,
+      "actualNewContactPairIDs": [
+        [
+          18191,
+          31638
+        ],
+        [
+          18191,
+          31640
+        ],
+        [
+          18191,
+          31641
+        ],
+        [
+          18191,
+          32047
+        ],
+        [
+          18191,
+          32048
+        ],
+        [
+          18191,
+          32049
+        ],
+        [
+          18191,
+          32050
+        ],
+        [
+          31640,
+          31990
+        ],
+        [
+          31640,
+          31993
+        ],
+        [
+          31640,
+          32024
+        ],
+        [
+          31990,
+          32045
+        ],
+        [
+          31990,
+          32046
+        ],
+        [
+          31990,
+          32048
+        ],
+        [
+          31991,
+          32045
+        ],
+        [
+          32016,
+          32021
+        ],
+        [
+          32017,
+          32021
+        ],
+        [
+          32020,
+          32046
+        ],
+        [
+          32021,
+          32046
+        ],
+        [
+          32021,
+          32047
+        ],
+        [
+          32021,
+          32048
+        ]
+      ],
+      "actualNewGeometrySHA256": "7ece9bd94ab5ed745f5b76719fb3c23a0f09fff1f8fdf95ba0c5c421bfb15fe6",
+      "actualNewLocalSourceContactCount": 20,
+      "actualNewOwnerPairCounts": [
+        [
+          [
+            "arm/00",
+            "arm/00/00"
+          ],
+          13
+        ],
+        [
+          [
+            "arm/00/00",
+            "arm/00/00"
+          ],
+          7
+        ]
+      ],
+      "actualNewTransitionTouchingCount": 17,
+      "actualOldNewBoundaryBestFitRMSResidualM": 0.07509518324505765,
+      "actualOldNewBoundaryMaterialFitSingularValues": [
+        0.06134271025096197,
+        0.0005286342323851783,
+        4.627995843760459e-05
+      ],
+      "actualOriginalChildShaftRadiusM": 0.00665180279757371,
+      "actualOriginalPrimaryHostBoundaryExact": true,
+      "actualOriginalRigidDescendantPointsExact": 1476,
+      "actualOriginalSourceRootStemExact": true,
+      "actualOriginalTwoSaddleRingPoints": 32,
+      "actualOutwardChildSeatShiftM": 0.0,
+      "actualSelectedLocalEligibility": false,
+      "actualSourcePolicy": [
+        0.23,
+        0.24,
+        0.0,
+        0.004
+      ],
+      "child": "arm/00/00",
+      "frame": 82
+    },
+    {
+      "actualCandidateLocalBroadphasePairs": 4742,
+      "actualHostSharedBoundaryPoints": 16,
+      "actualLocalContactPending": true,
+      "actualNewContactPairIDs": [
+        [
+          31990,
+          32047
+        ],
+        [
+          31990,
+          32049
+        ],
+        [
+          31990,
+          32050
+        ],
+        [
+          31990,
+          32051
+        ],
+        [
+          31990,
+          32052
+        ],
+        [
+          31991,
+          32047
+        ],
+        [
+          31991,
+          32048
+        ],
+        [
+          31991,
+          32052
+        ],
+        [
+          32016,
+          32021
+        ],
+        [
+          32017,
+          32020
+        ],
+        [
+          32017,
+          32021
+        ],
+        [
+          32020,
+          32047
+        ],
+        [
+          32022,
+          32052
+        ]
+      ],
+      "actualNewGeometrySHA256": "45c12462d03165dda90fe7c41a2c45dd09b80cfa3e5a34ffeab4ef112bac4659",
+      "actualNewLocalSourceContactCount": 13,
+      "actualNewOwnerPairCounts": [
+        [
+          [
+            "arm/00",
+            "arm/00/00"
+          ],
+          8
+        ],
+        [
+          [
+            "arm/00/00",
+            "arm/00/00"
+          ],
+          5
+        ]
+      ],
+      "actualNewTransitionTouchingCount": 13,
+      "actualOldNewBoundaryBestFitRMSResidualM": 0.07509518324505765,
+      "actualOldNewBoundaryMaterialFitSingularValues": [
+        0.06134271025096197,
+        0.0005286342323851783,
+        4.627995843760459e-05
+      ],
+      "actualOriginalChildShaftRadiusM": 0.00665180279757371,
+      "actualOriginalPrimaryHostBoundaryExact": true,
+      "actualOriginalRigidDescendantPointsExact": 1476,
+      "actualOriginalSourceRootStemExact": true,
+      "actualOriginalTwoSaddleRingPoints": 32,
+      "actualOutwardChildSeatShiftM": 0.0016629506993934276,
+      "actualSelectedLocalEligibility": false,
+      "actualSourcePolicy": [
+        0.17,
+        0.19,
+        0.25,
+        0.004
+      ],
+      "child": "arm/00/00",
+      "frame": 82
+    },
+    {
+      "actualCandidateLocalBroadphasePairs": 4775,
+      "actualHostSharedBoundaryPoints": 16,
+      "actualLocalContactPending": true,
+      "actualNewContactPairIDs": [
+        [
+          31990,
+          32047
+        ],
+        [
+          31990,
+          32048
+        ],
+        [
+          31990,
+          32049
+        ],
+        [
+          31990,
+          32050
+        ],
+        [
+          31990,
+          32051
+        ],
+        [
+          31990,
+          32052
+        ],
+        [
+          31991,
+          32045
+        ],
+        [
+          31991,
+          32046
+        ],
+        [
+          31991,
+          32048
+        ],
+        [
+          31991,
+          32052
+        ],
+        [
+          32016,
+          32021
+        ],
+        [
+          32017,
+          32021
+        ],
+        [
+          32020,
+          32044
+        ],
+        [
+          32020,
+          32045
+        ],
+        [
+          32020,
+          32046
+        ],
+        [
+          32021,
+          32046
+        ],
+        [
+          32021,
+          32047
+        ],
+        [
+          32021,
+          32048
+        ],
+        [
+          32022,
+          32044
+        ],
+        [
+          32022,
+          32052
+        ],
+        [
+          32023,
+          32044
+        ]
+      ],
+      "actualNewGeometrySHA256": "4c9cc5b530bc00e56445b3653d875f820a33f3e46a997ff84bbd35983dd157b8",
+      "actualNewLocalSourceContactCount": 21,
+      "actualNewOwnerPairCounts": [
+        [
+          [
+            "arm/00/00",
+            "arm/00/00"
+          ],
+          11
+        ],
+        [
+          [
+            "arm/00",
+            "arm/00/00"
+          ],
+          10
+        ]
+      ],
+      "actualNewTransitionTouchingCount": 21,
+      "actualOldNewBoundaryBestFitRMSResidualM": 0.07509518324505765,
+      "actualOldNewBoundaryMaterialFitSingularValues": [
+        0.06134271025096197,
+        0.0005286342323851783,
+        4.627995843760459e-05
+      ],
+      "actualOriginalChildShaftRadiusM": 0.00665180279757371,
+      "actualOriginalPrimaryHostBoundaryExact": true,
+      "actualOriginalRigidDescendantPointsExact": 1476,
+      "actualOriginalSourceRootStemExact": true,
+      "actualOriginalTwoSaddleRingPoints": 32,
+      "actualOutwardChildSeatShiftM": 0.0016629506993934276,
+      "actualSelectedLocalEligibility": false,
+      "actualSourcePolicy": [
+        0.34,
+        0.24,
+        0.25,
+        0.004
+      ],
+      "child": "arm/00/00",
+      "frame": 82
+    },
+    {
+      "actualCandidateLocalBroadphasePairs": 4697,
+      "actualHostSharedBoundaryPoints": 16,
+      "actualLocalContactPending": true,
+      "actualNewContactPairIDs": [
+        [
+          31991,
+          32047
+        ],
+        [
+          31991,
+          32049
+        ],
+        [
+          31991,
+          32050
+        ],
+        [
+          31991,
+          32051
+        ],
+        [
+          32016,
+          32021
+        ],
+        [
+          32017,
+          32020
+        ],
+        [
+          32017,
+          32021
+        ],
+        [
+          32020,
+          32047
+        ],
+        [
+          32022,
+          32047
+        ],
+        [
+          32022,
+          32051
+        ],
+        [
+          32022,
+          32052
+        ]
+      ],
+      "actualNewGeometrySHA256": "1baa86e732bb8b58c3bda01b89e16dcaee739f96a631aff46d712bb3cf458277",
+      "actualNewLocalSourceContactCount": 11,
+      "actualNewOwnerPairCounts": [
+        [
+          [
+            "arm/00/00",
+            "arm/00/00"
+          ],
+          7
+        ],
+        [
+          [
+            "arm/00",
+            "arm/00/00"
+          ],
+          4
+        ]
+      ],
+      "actualNewTransitionTouchingCount": 11,
+      "actualOldNewBoundaryBestFitRMSResidualM": 0.07509518324505765,
+      "actualOldNewBoundaryMaterialFitSingularValues": [
+        0.06134271025096197,
+        0.0005286342323851783,
+        4.627995843760459e-05
+      ],
+      "actualOriginalChildShaftRadiusM": 0.00665180279757371,
+      "actualOriginalPrimaryHostBoundaryExact": true,
+      "actualOriginalRigidDescendantPointsExact": 1476,
+      "actualOriginalSourceRootStemExact": true,
+      "actualOriginalTwoSaddleRingPoints": 32,
+      "actualOutwardChildSeatShiftM": 0.0029933112589081703,
+      "actualSelectedLocalEligibility": false,
+      "actualSourcePolicy": [
+        0.22,
+        0.31,
+        0.45,
+        0.004
+      ],
+      "child": "arm/00/00",
+      "frame": 82
+    },
+    {
+      "actualCandidateLocalBroadphasePairs": 4627,
+      "actualHostSharedBoundaryPoints": 16,
+      "actualLocalContactPending": true,
+      "actualNewContactPairIDs": [
+        [
+          32014,
+          32020
+        ],
+        [
+          32015,
+          32020
+        ],
+        [
+          32016,
+          32021
+        ],
+        [
+          32017,
+          32020
+        ],
+        [
+          32017,
+          32021
+        ],
+        [
+          32020,
+          32046
+        ],
+        [
+          32022,
+          32047
+        ],
+        [
+          32022,
+          32049
+        ],
+        [
+          32022,
+          32050
+        ],
+        [
+          32022,
+          32051
+        ],
+        [
+          32022,
+          32052
+        ]
+      ],
+      "actualNewGeometrySHA256": "c5c77c546198efe097921941c8f848a3ba37ae4da8dd6d9eef533dbf8b557c9d",
+      "actualNewLocalSourceContactCount": 11,
+      "actualNewOwnerPairCounts": [
+        [
+          [
+            "arm/00/00",
+            "arm/00/00"
+          ],
+          11
+        ]
+      ],
+      "actualNewTransitionTouchingCount": 11,
+      "actualOldNewBoundaryBestFitRMSResidualM": 0.07509518324505765,
+      "actualOldNewBoundaryMaterialFitSingularValues": [
+        0.06134271025096197,
+        0.0005286342323851783,
+        4.627995843760459e-05
+      ],
+      "actualOriginalChildShaftRadiusM": 0.00665180279757371,
+      "actualOriginalPrimaryHostBoundaryExact": true,
+      "actualOriginalRigidDescendantPointsExact": 1476,
+      "actualOriginalSourceRootStemExact": true,
+      "actualOriginalTwoSaddleRingPoints": 32,
+      "actualOutwardChildSeatShiftM": 0.004656261958301597,
+      "actualSelectedLocalEligibility": false,
+      "actualSourcePolicy": [
+        0.29,
+        0.31,
+        0.7,
+        0.004
+      ],
+      "child": "arm/00/00",
+      "frame": 82
+    }
+  ],
+  "actualBestLocalCandidate": {
+    "actualCandidateLocalBroadphasePairs": 4697,
+    "actualHostSharedBoundaryPoints": 16,
+    "actualLocalContactPending": true,
+    "actualNewContactPairIDs": [
+      [
+        31991,
+        32047
+      ],
+      [
+        31991,
+        32049
+      ],
+      [
+        31991,
+        32050
+      ],
+      [
+        31991,
+        32051
+      ],
+      [
+        32016,
+        32021
+      ],
+      [
+        32017,
+        32020
+      ],
+      [
+        32017,
+        32021
+      ],
+      [
+        32020,
+        32047
+      ],
+      [
+        32022,
+        32047
+      ],
+      [
+        32022,
+        32051
+      ],
+      [
+        32022,
+        32052
+      ]
+    ],
+    "actualNewGeometrySHA256": "1baa86e732bb8b58c3bda01b89e16dcaee739f96a631aff46d712bb3cf458277",
+    "actualNewLocalSourceContactCount": 11,
+    "actualNewOwnerPairCounts": [
+      [
+        [
+          "arm/00/00",
+          "arm/00/00"
+        ],
+        7
+      ],
+      [
+        [
+          "arm/00",
+          "arm/00/00"
+        ],
+        4
+      ]
+    ],
+    "actualNewTransitionTouchingCount": 11,
+    "actualOldNewBoundaryBestFitRMSResidualM": 0.07509518324505765,
+    "actualOldNewBoundaryMaterialFitSingularValues": [
+      0.06134271025096197,
+      0.0005286342323851783,
+      4.627995843760459e-05
+    ],
+    "actualOriginalChildShaftRadiusM": 0.00665180279757371,
+    "actualOriginalPrimaryHostBoundaryExact": true,
+    "actualOriginalRigidDescendantPointsExact": 1476,
+    "actualOriginalSourceRootStemExact": true,
+    "actualOriginalTwoSaddleRingPoints": 32,
+    "actualOutwardChildSeatShiftM": 0.0029933112589081703,
+    "actualSelectedLocalEligibility": false,
+    "actualSourcePolicy": [
+      0.22,
+      0.31,
+      0.45,
+      0.004
+    ],
+    "child": "arm/00/00",
+    "frame": 82
+  },
+  "actualBestLocalCandidateSHA256": "1baa86e732bb8b58c3bda01b89e16dcaee739f96a631aff46d712bb3cf458277",
+  "actualContactTriangleClassificationSHA256": "91fa0af34482d6ebb68fd84cb5f0a93ec6a91b2bd8ff45e399106b27c90f06d1",
+  "actualGlobalContactAndChronologyPending": true,
+  "actualNamedOriginalPairRowsConfirmed": 159,
+  "actualOldNewBroadphasePairCount": [
+    6628,
+    6762
+  ],
+  "actualOriginalLocalPhysicalContacts": 71,
+  "actualParentOriginalSHA256": "d3217ad69e63b518bd982677120245dc3b717d0bae446c86ba2dbc8dab0a79b5",
+  "actualPriorCoGrowthLocalPhysicalContacts": 174,
+  "actualPriorIntroducedLocalPairCount": 159,
+  "actualSelectedChild": "arm/00/00",
+  "actualSelectedOriginalAffectedActiveTriangles": 438,
+  "actualSourceCandidateSHA256": "5b4544f678556ac9e889c1b8680200134ff95f441457ce03a51d4b005e28282c",
+  "artAccepted": false,
+  "held": true,
+  "kind": "Actual one-child f82 measured genuine shared aperture/shaft saddle local candidate screen against exact original old contact identities, no exemptions. All other prior held co-growth child bodies unchanged. Even a local pass needs subsequent whole actual selected and chronology contact/actor/native proof.",
+  "nativeStarted": false,
+  "wallSeconds": 24.333
+}

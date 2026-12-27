@@ -1,0 +1,48 @@
+{
+  "actualAllOtherEditableInventoryExact": true,
+  "actualAuthorLogSHA256": "fa1cb0951e218b35e888793e0f65d543aa848221cadcb2d66ea2b97a33bad13c",
+  "actualAuthorSHA256": "6724bb850c18fc62e7c6fb83735360916a48865eee60c58cf277fc281fe34d6a",
+  "actualIndependentStockPending": true,
+  "actualMasterBytes": 49586991,
+  "actualMasterLocalPath": "rising-sun-redbud/reconstructed-native-physical-bark-relief-v10-2-corrected-witness/Redbud-Fresh-Physical-Bark-Relief.blend",
+  "actualMasterSHA256": "49801e18bf93be94d825079e3da520fd375716f71909ae096fa7c87989021eca",
+  "actualNativeAfterInventorySHA256": "7277cb245b4ca3da0d0a02effa3fe8ae71c6b3f2af3bfd067cfe531eec0b2153",
+  "actualNativeAll35SourcePoseHashesExact": true,
+  "actualNativeAuthorExit": 0,
+  "actualNativeAuthorWallSeconds": 71.712,
+  "actualNativeBeforeInventorySHA256": "2f723e9bd9083192a116c038ce3f19abcf2b688befe515a178f129c440af2f6c",
+  "actualNativeMatureGeometrySHA256": "24ec90f3d446f268a0adec82d8b9bf95ea98931c486eabd8d6c4506287b1cb64",
+  "actualNativeOriginalOfficialAxisSHA256": "112b1150d632ca2dabec619266e9c34fcf1172678e627105264f09bbf2a1e96e",
+  "actualNativeOriginalSourcePhysicalWoodVerticesChanged": 240,
+  "actualNativeTrueSocketCount": 191,
+  "actualOpticPending": true,
+  "artAccepted": false,
+  "files": [
+    {
+      "bytes": 702670,
+      "path": "rising-sun-redbud/reconstructed-native-physical-bark-relief-v10-2-corrected-witness/Redbud-Fresh-Physical-Bark-Relief.author.json",
+      "sha256": "6724bb850c18fc62e7c6fb83735360916a48865eee60c58cf277fc281fe34d6a"
+    },
+    {
+      "bytes": 3453,
+      "path": "rising-sun-redbud/reconstructed-native-physical-bark-relief-v10-2-corrected-witness/Redbud-Fresh-Physical-Bark-Relief.author.log",
+      "sha256": "fa1cb0951e218b35e888793e0f65d543aa848221cadcb2d66ea2b97a33bad13c"
+    },
+    {
+      "bytes": 1446,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-REDBUD-V10-2-ACTUAL-EXACT-COUNT-CORRECTION-ELIGIBILITY-CLOSURE.json",
+      "sha256": "29af98335019d2bbae88f281b4aa9da552a6f28a3beebc51d6ba0e555b3c12c3"
+    },
+    {
+      "bytes": 4128,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_redbud_physical_bark_relief_v10_2_corrected_witness_stock.py",
+      "sha256": "a06e4459907f71a27be51faac9017a39c2e86870e1e131b2364aa7090f888ebb"
+    },
+    {
+      "bytes": 5667,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_reconstructed_redbud_physical_bark_relief_v10_2_corrected_witness.py",
+      "sha256": "2ff0b8c7bc31598481a8a3197f96a1174c80ec1492624388d1931845c81632e3"
+    }
+  ],
+  "kind": "Actual native Redbud V10.2 additive corrected source receipt count author passed; independent stock, matched optics and artist approval pending"
+}
