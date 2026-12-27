@@ -1,0 +1,41 @@
+{
+  "scope": "Actual Jac corrected latent apex source and local Leaf0004 preserved action; native root author held until actual integrated root stock. Exact previous artist/structural source binds.\u00a0No visible bud or final art claim.",
+  "exact_files": [
+    {
+      "path": "ACTUAL-JAC-EARLY-APICAL-MICROTIP-STRUCTURAL-SUBFRAME-SOURCE-SEAL-v2.json",
+      "sha256": "c91eedacaf714722e11d02593854036cc73919017eaddd76c3e1b58115f376a4",
+      "bytes": 1156
+    },
+    {
+      "path": "actual-jac-microtip-leaf0004-material-reseat-source-v1.json",
+      "sha256": "ea680cb4497c0da8e159ef009f7aaf6fc9ca27adb8fa23ea14240690cd33cd41",
+      "bytes": 22206
+    },
+    {
+      "path": "actual-jac-early-apical-microtip-structural-leaf-subframe-contacts-v5.json",
+      "sha256": "1a12b2e47484456ee0f30c3bb8e1670844ff6881e409544cf292c8fa7794cee5",
+      "bytes": 16983
+    },
+    {
+      "path": "actual_jac_microtip_leaf0004_native_source_helper_v1.py",
+      "sha256": "1f8f51a583803d9b5600e83afe732a72a77895a235a452dcf6ecb8f2624f731e",
+      "bytes": 4546
+    },
+    {
+      "path": "native_actual_jac_early_apical_microtip_local_delta_v2.py",
+      "sha256": "d008c517b8b31ac04c4e7889cb34430189eb8e0b03d1378d2eac857c48a6be9f",
+      "bytes": 9558
+    },
+    {
+      "path": "run_actual_jac_early_apical_microtip_local_delta_guarded_v2.sh",
+      "sha256": "867482909cbbbeb2548b8db1e742dc86d721585c347771eb7e3f915725ee96be",
+      "bytes": 3321
+    },
+    {
+      "path": "ACTUAL-JAC-YOUNG-HEIGHT-FIELD-STRUCTURAL-SOURCE-SEAL-v2.json",
+      "sha256": "2d33e585e8553393967a9c77c47a8a26ae13db5c2fe456a08cf0ca75f8cacbcb",
+      "bytes": 2043
+    }
+  ],
+  "actual_native_held": true
+}

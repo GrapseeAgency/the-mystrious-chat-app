@@ -1,0 +1,22 @@
+{
+  "actualDifferentAxisRows": 0,
+  "actualDifferentBitComponents": 0,
+  "actualDifferentNumericComponents": 0,
+  "actualFirst24MismatchWitnesses": [],
+  "actualIndependentPureAxisSHA256": "66d678b61355c200a59d3474af760c50f3ba08b7677adde9177175d828ab84ee",
+  "actualMaximumAbsoluteDifferenceM": 0.0,
+  "actualMismatchOwnerCounts": {},
+  "actualNativeAndPureAxisExact": true,
+  "actualNativeMaturePositionSHA256": "23a3149215608ac73d3420b5a66d5656f625b513f8cdf40edbdc73ee531c7835",
+  "actualOriginalDecodedRawBytes": 100228032,
+  "actualOriginalDecodedRawSHA256": "0eadb7f5bf2ea730129180346178e433df356bad7f54b9ef69995ab96be6ae75",
+  "actualOriginalParentMasterSHA256": "d3217ad69e63b518bd982677120245dc3b717d0bae446c86ba2dbc8dab0a79b5",
+  "actualOriginalStockSHA256": "67727814670c1d0477a54ae18ad6d73fd7905d9f2fefe064eac32417de011fb5",
+  "actualPureBLASThreads": "1",
+  "actualPureNumPy": "1.24.3",
+  "actualPureSocketWitnessCount": 191,
+  "actualSavedNativeAxisSHA256": "66d678b61355c200a59d3474af760c50f3ba08b7677adde9177175d828ab84ee",
+  "kind": "Actual saved prior bark parent exact native array vs official pure source axis comparison; contextual runtime numerical provenance only, does not replace actual V10 failed-stage diagnostic",
+  "nativeStarted": false,
+  "wallSeconds": 26.45
+}

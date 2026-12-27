@@ -1,0 +1,62 @@
+{
+  "scope": "Distinct late independent rigid roll after actual original outward clearance; landing direction/roll search against all actually mature old/new grass and mineral donor surfaces, conservative continuous per-triangle envelope. Uses 10 resolved local rooted blade direction candidates; original held variant preserved. Wood/terrain face/leaf/flower/fruit/native held.",
+  "actual_original_twig_plan_sha256": "19dd5c15321b8cbcb7d078e767664902fdcd5594e177d8c9e145aadd4921469f",
+  "actual_original_grass_source_sha256": "adc9be9918318f44d911e8f20126a023abcb7236667bd5808079b4b9cce86f79",
+  "actual_local_candidate_grass_source_sha256": "a189ec37312bf73e62ee711910856cf63bd345623b776981aeb3ceec036b6c06",
+  "actual_original_ground_source_sha256": "3dec1a25965445a7ed62f2def8a44ae1fe234d407c72488327d9f56e3b8873ef",
+  "actual_native_mature_grass_clock_readback_sha256": "d8eca2ed02230a832f3ba6076c4ee2478a145d3fcb8726d6fba890927bee2f5e",
+  "actual_route_numeric_sha256": "b464ed38cf18284dc39f11fc323e3ba5b417ca4be9c48372fd8c62ffbdd8f9f7",
+  "actual_all_grass_and_mineral_candidate_disjoint": true,
+  "actual_rows": [
+    {
+      "actual_axis": 451,
+      "actual_best": {
+        "actual_drift_angle_deg": 0.0,
+        "actual_drift_distance_m": 0.24,
+        "actual_terminal_roll_deg": 0.0,
+        "actual_roll_begin_fraction": 0.65,
+        "actual_potential_new_blades": [],
+        "actual_potential_old_faces": [],
+        "actual_combined_potential_count": 0
+      },
+      "actual_variants_screened": 1,
+      "actual_source_all_mature_grass_and_mineral_disjoint": true,
+      "actual_all_screened": [
+        {
+          "actual_drift_angle_deg": 0.0,
+          "actual_drift_distance_m": 0.24,
+          "actual_terminal_roll_deg": 0.0,
+          "actual_roll_begin_fraction": 0.65,
+          "actual_potential_new_blades": [],
+          "actual_potential_old_faces": [],
+          "actual_combined_potential_count": 0
+        }
+      ]
+    },
+    {
+      "actual_axis": 453,
+      "actual_best": {
+        "actual_drift_angle_deg": 0.0,
+        "actual_drift_distance_m": 0.28,
+        "actual_terminal_roll_deg": -90.0,
+        "actual_roll_begin_fraction": 0.65,
+        "actual_potential_new_blades": [],
+        "actual_potential_old_faces": [],
+        "actual_combined_potential_count": 0
+      },
+      "actual_variants_screened": 1,
+      "actual_source_all_mature_grass_and_mineral_disjoint": true,
+      "actual_all_screened": [
+        {
+          "actual_drift_angle_deg": 0.0,
+          "actual_drift_distance_m": 0.28,
+          "actual_terminal_roll_deg": -90.0,
+          "actual_roll_begin_fraction": 0.65,
+          "actual_potential_new_blades": [],
+          "actual_potential_old_faces": [],
+          "actual_combined_potential_count": 0
+        }
+      ]
+    }
+  ]
+}

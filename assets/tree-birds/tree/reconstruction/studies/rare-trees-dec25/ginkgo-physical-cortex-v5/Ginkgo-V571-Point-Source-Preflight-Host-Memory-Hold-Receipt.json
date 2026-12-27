@@ -1,0 +1,12 @@
+{
+  "actual_candidate_plan_written": false,
+  "actual_candidate_point_proof_written": false,
+  "actual_exit_code": 5,
+  "actual_host_mem_available_kib": 6796976,
+  "actual_point_generator_sha256": "34b0d690918a356a82a37852e09c3b38f13ea1e49c7f73048c096455915d0669",
+  "actual_point_source_process_started": false,
+  "actual_prior_v57_forensics_sha256": "e9440090a7a629f77268570e5bff24fd8a2e6603fa49f581df2c5776533f47e5",
+  "required_preflight_minimum_kib": 7430000,
+  "schema": "anuxeve.ginkgo.v571.actual-point-source-preflight-host-memory-hold",
+  "status": "Preflight held after newly launched concurrent native stage. No point source execution, no full strict scan or second source process; preserve exact candidate source and wait real memory recovery."
+}

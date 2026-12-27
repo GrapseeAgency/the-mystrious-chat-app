@@ -1,0 +1,30 @@
+{
+  "paths": [
+    {
+      "bytes": 8804,
+      "path": "japanese-maple-independent-reconstruction-r1/derive_maple_v176_actual_first_two_palmate_vein_relief.py",
+      "sha256": "580fa56060cf130caf54dd22a6ae3c97d7fac7ae67d9aee944481e9698078fdc"
+    },
+    {
+      "bytes": 2993,
+      "path": "japanese-maple-independent-reconstruction-r1/v176-actual-first-two-palmate-vein-relief-source-proof.json",
+      "sha256": "936f00c758d684238bd84bfa3158b5d58d98a9756c718477527dfc0ee41e6bdb"
+    },
+    {
+      "bytes": 3484,
+      "path": "japanese-maple-independent-reconstruction-r1/audit_maple_v176_actual_physical_venation_source.py",
+      "sha256": "46f745c797db3ee0c3046840d5359b7bc1e1e15f4549236de1a5381911756dcb"
+    },
+    {
+      "bytes": 1290,
+      "path": "japanese-maple-independent-reconstruction-r1/v176-independent-actual-physical-venation-source-proof.json",
+      "sha256": "fd75bcc2a657028e9cc44d2f3518bcbc60282466df238c11a57ff12bdf6eb367"
+    },
+    {
+      "bytes": 6693,
+      "path": "japanese-maple-independent-reconstruction-r1/native_install_maple_v176_two_real_veined_leaves.py",
+      "sha256": "14432897d8b2f26fc22d3ef538c77879df8bdfb454fad776398c87e4df57b260"
+    }
+  ],
+  "scope": "Actual selected two first original leaves physically veined thin paired lamina and exact old boundary, source proof and unexecuted native helper; no native or art claim."
+}

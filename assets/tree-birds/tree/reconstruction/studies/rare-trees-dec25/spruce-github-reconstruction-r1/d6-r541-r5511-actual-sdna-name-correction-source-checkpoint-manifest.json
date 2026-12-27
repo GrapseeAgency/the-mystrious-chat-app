@@ -1,0 +1,55 @@
+{
+  "paths": [
+    {
+      "bytes": 5127,
+      "path": "spruce-github-reconstruction-r1/audit_r54_actual_native_sdna_packed_group.py",
+      "sha256": "651dd7f258b377fee5c9c861a759779a5db398dfe38a275f87db5426b3e0737c"
+    },
+    {
+      "bytes": 9797,
+      "path": "spruce-github-reconstruction-r1/verify_native_spruce_r541_actual_cambium_stock.py",
+      "sha256": "69870ec14d1c714040461fe1a8a217bb2662bf959c7b93c053ee5206556482ae"
+    },
+    {
+      "bytes": 9570,
+      "path": "spruce-github-reconstruction-r1/verify_fresh_replayed_spruce_native_r541.py",
+      "sha256": "588ae352a49dcf947791c7d6acfdb20ed8380e3f4216635b54051e68b9dfcfc6"
+    },
+    {
+      "bytes": 10194,
+      "path": "spruce-github-reconstruction-r1/verify_native_spruce_r5511_preserved_packed_cambium_stock.py",
+      "sha256": "165d14a471ddca598e4ad662a8065ed93ce98a8a3b9f11d8ff138b253f3bdcc3"
+    },
+    {
+      "bytes": 9832,
+      "path": "spruce-github-reconstruction-r1/verify_fresh_replayed_spruce_native_r5511.py",
+      "sha256": "6df77a51256abe34069cab7f899b85555d7837a03fecdc1ed6191b6cf8c2bb53"
+    },
+    {
+      "bytes": 57210,
+      "path": "fresh-replay-native-root-lane-v1/spruce-r54-static-native-sdna-identity-failure-readback.json",
+      "sha256": "0f852a996dc4278f3e1a2105d4070009ba98097720c67a4e33a556ef2df43afd"
+    },
+    {
+      "bytes": 8216,
+      "path": "fresh-replay-native-root-lane-v1/run_fresh_spruce_r541_stock_guarded.sh",
+      "sha256": "4b7d7443a794749e1190421e538ee2a007f1b6d6f5c9716d072fd3b9ec35b350"
+    },
+    {
+      "bytes": 2431,
+      "path": "fresh-replay-native-root-lane-v1/run_spruce_r541_actual_matched_f43_guarded.sh",
+      "sha256": "4ed948e1b50bf799901727af8f863acb9df90715171d37391519f0db34bd1175"
+    },
+    {
+      "bytes": 10256,
+      "path": "fresh-replay-native-root-lane-v1/run_spruce_r5511_direct_native_guarded.sh",
+      "sha256": "f4c1af65f741cacc5faf7ac9a33cc2622b700497bb284cfa8aba26556b5d7cfa"
+    },
+    {
+      "bytes": 2433,
+      "path": "fresh-replay-native-root-lane-v1/run_spruce_r5511_actual_matched_f43_guarded.sh",
+      "sha256": "c9ffcb952c27ab8c6c07980546288ba613da763b73014b757a9ef5d5c170d9cf"
+    }
+  ],
+  "scope": "Actual saved exact packed group/modifier SDNA identity failure, distinct static/date source repair and corrected future R551 native source path. Original stock predicates unchanged except exact name and stronger actual group identity."
+}
