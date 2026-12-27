@@ -1,0 +1,2298 @@
+{
+  "scope": "Actual seasonal source twelve outer release trajectories; exact old wood, other original daylit leaves and new falling donor source half-date sample contacts. Existing release pose contacts disclosed (same unchanged old pose); all later contacts held. Persistent ground source after last landing not yet checked through next spring; native and visual held.",
+  "actual_source_plan_sha256": "e2a599bad327887aa400c52802f2b941e38ecc131daab7bff6d793aa6652574e",
+  "actual_halfdate_global_samples": 149,
+  "actual_source_candidate_rows": {
+    "Silk V3 \u2022 truly seated compound frond 2965": {
+      "actual_active_pose_dates": 149,
+      "actual_narrow_triangle_pairs": 3092,
+      "actual_exact_release_preexisting_contact_pairs": 64,
+      "actual_held_contact_pairs": 0,
+      "actual_first_held_rows": []
+    },
+    "Leaf 0960 \u2022 343 axis actual station": {
+      "actual_active_pose_dates": 125,
+      "actual_narrow_triangle_pairs": 151940,
+      "actual_exact_release_preexisting_contact_pairs": 31,
+      "actual_held_contact_pairs": 590,
+      "actual_first_held_rows": [
+        {
+          "frame": 642.5,
+          "other": "Leaf 0958 \u2022 343 axis actual station",
+          "fan": 0,
+          "actual_true_contact_pairs": 48,
+          "actual_first_witnesses": [
+            [
+              2192,
+              1038,
+              0.0
+            ],
+            [
+              2192,
+              1040,
+              0.0
+            ],
+            [
+              2192,
+              1041,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 642.5,
+          "other": "Leaf 0958 \u2022 343 axis actual station",
+          "fan": 1,
+          "actual_true_contact_pairs": 51,
+          "actual_first_witnesses": [
+            [
+              2192,
+              1038,
+              0.0
+            ],
+            [
+              2192,
+              1039,
+              0.0
+            ],
+            [
+              2192,
+              1042,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 643.0,
+          "other": "Leaf 0958 \u2022 343 axis actual station",
+          "fan": 0,
+          "actual_true_contact_pairs": 82,
+          "actual_first_witnesses": [
+            [
+              587,
+              578,
+              0.0
+            ],
+            [
+              587,
+              579,
+              0.0
+            ],
+            [
+              588,
+              578,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 643.0,
+          "other": "Leaf 0958 \u2022 343 axis actual station",
+          "fan": 1,
+          "actual_true_contact_pairs": 78,
+          "actual_first_witnesses": [
+            [
+              587,
+              578,
+              0.0
+            ],
+            [
+              587,
+              579,
+              0.0
+            ],
+            [
+              588,
+              578,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 645.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 2328",
+          "fan": 0,
+          "actual_true_contact_pairs": 10,
+          "actual_first_witnesses": [
+            [
+              2,
+              2302,
+              0.0
+            ],
+            [
+              6,
+              2314,
+              0.0
+            ],
+            [
+              6,
+              2315,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 645.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 2328",
+          "fan": 1,
+          "actual_true_contact_pairs": 10,
+          "actual_first_witnesses": [
+            [
+              3,
+              2302,
+              0.0
+            ],
+            [
+              6,
+              2314,
+              0.0
+            ],
+            [
+              6,
+              2315,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 645.5,
+          "other": "Leaf 0952 \u2022 341 axis actual station",
+          "fan": 0,
+          "actual_true_contact_pairs": 76,
+          "actual_first_witnesses": [
+            [
+              10,
+              24,
+              0.0
+            ],
+            [
+              10,
+              26,
+              0.0
+            ],
+            [
+              10,
+              27,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 645.5,
+          "other": "Leaf 0952 \u2022 341 axis actual station",
+          "fan": 1,
+          "actual_true_contact_pairs": 77,
+          "actual_first_witnesses": [
+            [
+              10,
+              24,
+              0.0
+            ],
+            [
+              10,
+              26,
+              0.0
+            ],
+            [
+              10,
+              27,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 645.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 2328",
+          "fan": 0,
+          "actual_true_contact_pairs": 10,
+          "actual_first_witnesses": [
+            [
+              4,
+              1955,
+              0.0
+            ],
+            [
+              5,
+              1954,
+              0.0
+            ],
+            [
+              5,
+              1955,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 645.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 2328",
+          "fan": 1,
+          "actual_true_contact_pairs": 10,
+          "actual_first_witnesses": [
+            [
+              4,
+              1954,
+              0.0
+            ],
+            [
+              4,
+              1955,
+              0.0
+            ],
+            [
+              4,
+              1958,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 646.0,
+          "other": "Leaf 0952 \u2022 341 axis actual station",
+          "fan": 0,
+          "actual_true_contact_pairs": 69,
+          "actual_first_witnesses": [
+            [
+              968,
+              3425,
+              0.0
+            ],
+            [
+              968,
+              3426,
+              0.0
+            ],
+            [
+              968,
+              3427,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 646.0,
+          "other": "Leaf 0952 \u2022 341 axis actual station",
+          "fan": 1,
+          "actual_true_contact_pairs": 69,
+          "actual_first_witnesses": [
+            [
+              968,
+              3424,
+              0.0
+            ],
+            [
+              968,
+              3425,
+              0.0
+            ],
+            [
+              968,
+              3426,
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    "Leaf 1046 \u2022 372 axis actual station": {
+      "actual_active_pose_dates": 147,
+      "actual_narrow_triangle_pairs": 91345,
+      "actual_exact_release_preexisting_contact_pairs": 257,
+      "actual_held_contact_pairs": 353,
+      "actual_first_held_rows": [
+        {
+          "frame": 631.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 2417",
+          "fan": 0,
+          "actual_true_contact_pairs": 19,
+          "actual_first_witnesses": [
+            [
+              788,
+              345,
+              0.0
+            ],
+            [
+              788,
+              350,
+              0.0
+            ],
+            [
+              788,
+              459,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 631.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 2417",
+          "fan": 1,
+          "actual_true_contact_pairs": 18,
+          "actual_first_witnesses": [
+            [
+              788,
+              345,
+              0.0
+            ],
+            [
+              788,
+              350,
+              0.0
+            ],
+            [
+              789,
+              345,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 2417",
+          "fan": 0,
+          "actual_true_contact_pairs": 3,
+          "actual_first_witnesses": [
+            [
+              934,
+              1116,
+              0.0
+            ],
+            [
+              935,
+              1115,
+              0.0
+            ],
+            [
+              935,
+              1116,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 2417",
+          "fan": 1,
+          "actual_true_contact_pairs": 3,
+          "actual_first_witnesses": [
+            [
+              934,
+              1116,
+              0.0
+            ],
+            [
+              935,
+              1115,
+              0.0
+            ],
+            [
+              935,
+              1116,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 2417",
+          "fan": 0,
+          "actual_true_contact_pairs": 30,
+          "actual_first_witnesses": [
+            [
+              292,
+              1782,
+              0.0
+            ],
+            [
+              294,
+              1783,
+              0.0
+            ],
+            [
+              295,
+              1782,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 2417",
+          "fan": 1,
+          "actual_true_contact_pairs": 31,
+          "actual_first_witnesses": [
+            [
+              292,
+              1782,
+              0.0
+            ],
+            [
+              293,
+              1782,
+              0.0
+            ],
+            [
+              294,
+              1783,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 2418",
+          "fan": 0,
+          "actual_true_contact_pairs": 3,
+          "actual_first_witnesses": [
+            [
+              6,
+              976,
+              0.0
+            ],
+            [
+              7,
+              976,
+              0.0
+            ],
+            [
+              7,
+              977,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 2418",
+          "fan": 1,
+          "actual_true_contact_pairs": 2,
+          "actual_first_witnesses": [
+            [
+              6,
+              976,
+              0.0
+            ],
+            [
+              6,
+              977,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 633.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 2417",
+          "fan": 0,
+          "actual_true_contact_pairs": 32,
+          "actual_first_witnesses": [
+            [
+              288,
+              2495,
+              0.0
+            ],
+            [
+              288,
+              2496,
+              0.0
+            ],
+            [
+              289,
+              2496,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 633.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 2417",
+          "fan": 1,
+          "actual_true_contact_pairs": 33,
+          "actual_first_witnesses": [
+            [
+              288,
+              2495,
+              0.0
+            ],
+            [
+              288,
+              2496,
+              0.0
+            ],
+            [
+              289,
+              2496,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 633.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 2414",
+          "fan": 0,
+          "actual_true_contact_pairs": 10,
+          "actual_first_witnesses": [
+            [
+              526,
+              3234,
+              0.0
+            ],
+            [
+              527,
+              3231,
+              0.0
+            ],
+            [
+              527,
+              3234,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 633.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 2414",
+          "fan": 1,
+          "actual_true_contact_pairs": 10,
+          "actual_first_witnesses": [
+            [
+              526,
+              3234,
+              0.0
+            ],
+            [
+              527,
+              3231,
+              0.0
+            ],
+            [
+              527,
+              3234,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 636.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 2410",
+          "fan": 0,
+          "actual_true_contact_pairs": 2,
+          "actual_first_witnesses": [
+            [
+              443,
+              1980,
+              0.0
+            ],
+            [
+              443,
+              1981,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 636.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 2410",
+          "fan": 1,
+          "actual_true_contact_pairs": 2,
+          "actual_first_witnesses": [
+            [
+              443,
+              1980,
+              0.0
+            ],
+            [
+              443,
+              1981,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 637.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 2410",
+          "fan": 0,
+          "actual_true_contact_pairs": 81,
+          "actual_first_witnesses": [
+            [
+              2,
+              3756,
+              0.0
+            ],
+            [
+              2,
+              3757,
+              0.0
+            ],
+            [
+              2,
+              3759,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 637.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 2410",
+          "fan": 1,
+          "actual_true_contact_pairs": 74,
+          "actual_first_witnesses": [
+            [
+              2,
+              3756,
+              0.0
+            ],
+            [
+              2,
+              3758,
+              0.0
+            ],
+            [
+              2,
+              3854,
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    "Silk V3 \u2022 truly seated compound frond 3077": {
+      "actual_active_pose_dates": 147,
+      "actual_narrow_triangle_pairs": 56415,
+      "actual_exact_release_preexisting_contact_pairs": 158,
+      "actual_held_contact_pairs": 188,
+      "actual_first_held_rows": [
+        {
+          "frame": 631.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 3075",
+          "fan": 0,
+          "actual_true_contact_pairs": 67,
+          "actual_first_witnesses": [
+            [
+              36,
+              1278,
+              0.0
+            ],
+            [
+              36,
+              1280,
+              0.0
+            ],
+            [
+              36,
+              1281,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 631.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 3075",
+          "fan": 1,
+          "actual_true_contact_pairs": 67,
+          "actual_first_witnesses": [
+            [
+              36,
+              1278,
+              0.0
+            ],
+            [
+              36,
+              1281,
+              0.0
+            ],
+            [
+              36,
+              1283,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.5,
+          "other": "Leaf 1266 \u2022 450 axis actual station",
+          "fan": 0,
+          "actual_true_contact_pairs": 26,
+          "actual_first_witnesses": [
+            [
+              0,
+              2970,
+              0.0
+            ],
+            [
+              0,
+              2971,
+              0.0
+            ],
+            [
+              0,
+              2972,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.5,
+          "other": "Leaf 1266 \u2022 450 axis actual station",
+          "fan": 1,
+          "actual_true_contact_pairs": 28,
+          "actual_first_witnesses": [
+            [
+              0,
+              2972,
+              0.0
+            ],
+            [
+              1,
+              2970,
+              0.0
+            ],
+            [
+              1,
+              2971,
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    "Leaf 1260 \u2022 447 axis actual station": {
+      "actual_active_pose_dates": 149,
+      "actual_narrow_triangle_pairs": 278935,
+      "actual_exact_release_preexisting_contact_pairs": 157,
+      "actual_held_contact_pairs": 1488,
+      "actual_first_held_rows": [
+        {
+          "frame": 630.5,
+          "other": "Leaf 1258 \u2022 447 axis actual station",
+          "fan": 0,
+          "actual_true_contact_pairs": 165,
+          "actual_first_witnesses": [
+            [
+              1336,
+              196,
+              0.0
+            ],
+            [
+              1339,
+              196,
+              0.0
+            ],
+            [
+              1341,
+              184,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 630.5,
+          "other": "Leaf 1258 \u2022 447 axis actual station",
+          "fan": 1,
+          "actual_true_contact_pairs": 162,
+          "actual_first_witnesses": [
+            [
+              1336,
+              196,
+              0.0
+            ],
+            [
+              1339,
+              196,
+              0.0
+            ],
+            [
+              1340,
+              184,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 631.0,
+          "other": "Leaf 1258 \u2022 447 axis actual station",
+          "fan": 0,
+          "actual_true_contact_pairs": 55,
+          "actual_first_witnesses": [
+            [
+              1344,
+              18,
+              0.0
+            ],
+            [
+              1345,
+              18,
+              0.0
+            ],
+            [
+              1346,
+              18,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 631.0,
+          "other": "Leaf 1258 \u2022 447 axis actual station",
+          "fan": 1,
+          "actual_true_contact_pairs": 53,
+          "actual_first_witnesses": [
+            [
+              1344,
+              19,
+              0.0
+            ],
+            [
+              1345,
+              19,
+              0.0
+            ],
+            [
+              1346,
+              19,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 631.5,
+          "other": "Leaf 1252 \u2022 445 axis actual station",
+          "fan": 0,
+          "actual_true_contact_pairs": 28,
+          "actual_first_witnesses": [
+            [
+              1340,
+              745,
+              0.0
+            ],
+            [
+              1340,
+              747,
+              0.0
+            ],
+            [
+              1340,
+              748,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 631.5,
+          "other": "Leaf 1252 \u2022 445 axis actual station",
+          "fan": 1,
+          "actual_true_contact_pairs": 27,
+          "actual_first_witnesses": [
+            [
+              1340,
+              745,
+              0.0
+            ],
+            [
+              1340,
+              747,
+              0.0
+            ],
+            [
+              1340,
+              748,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 631.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 3072",
+          "fan": 0,
+          "actual_true_contact_pairs": 42,
+          "actual_first_witnesses": [
+            [
+              10,
+              1,
+              0.0
+            ],
+            [
+              10,
+              2,
+              0.0
+            ],
+            [
+              10,
+              3,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 631.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 3072",
+          "fan": 1,
+          "actual_true_contact_pairs": 43,
+          "actual_first_witnesses": [
+            [
+              10,
+              0,
+              0.0
+            ],
+            [
+              10,
+              1,
+              0.0
+            ],
+            [
+              10,
+              2,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.0,
+          "other": "Leaf 1252 \u2022 445 axis actual station",
+          "fan": 0,
+          "actual_true_contact_pairs": 37,
+          "actual_first_witnesses": [
+            [
+              1566,
+              652,
+              0.0
+            ],
+            [
+              1569,
+              653,
+              0.0
+            ],
+            [
+              1570,
+              653,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.0,
+          "other": "Leaf 1252 \u2022 445 axis actual station",
+          "fan": 1,
+          "actual_true_contact_pairs": 37,
+          "actual_first_witnesses": [
+            [
+              1566,
+              652,
+              0.0
+            ],
+            [
+              1569,
+              653,
+              0.0
+            ],
+            [
+              1570,
+              653,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 3070",
+          "fan": 0,
+          "actual_true_contact_pairs": 51,
+          "actual_first_witnesses": [
+            [
+              580,
+              1043,
+              0.0
+            ],
+            [
+              580,
+              1044,
+              0.0
+            ],
+            [
+              591,
+              1056,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 3070",
+          "fan": 1,
+          "actual_true_contact_pairs": 50,
+          "actual_first_witnesses": [
+            [
+              580,
+              1043,
+              0.0
+            ],
+            [
+              580,
+              1044,
+              0.0
+            ],
+            [
+              591,
+              1056,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 3072",
+          "fan": 0,
+          "actual_true_contact_pairs": 2,
+          "actual_first_witnesses": [
+            [
+              656,
+              396,
+              0.0
+            ],
+            [
+              656,
+              397,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 3072",
+          "fan": 1,
+          "actual_true_contact_pairs": 2,
+          "actual_first_witnesses": [
+            [
+              656,
+              396,
+              0.0
+            ],
+            [
+              656,
+              397,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 3070",
+          "fan": 0,
+          "actual_true_contact_pairs": 6,
+          "actual_first_witnesses": [
+            [
+              0,
+              2468,
+              0.0
+            ],
+            [
+              0,
+              2469,
+              0.0
+            ],
+            [
+              2,
+              2469,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 3070",
+          "fan": 1,
+          "actual_true_contact_pairs": 5,
+          "actual_first_witnesses": [
+            [
+              0,
+              2469,
+              0.0
+            ],
+            [
+              1,
+              2468,
+              0.0
+            ],
+            [
+              1,
+              2469,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 3072",
+          "fan": 0,
+          "actual_true_contact_pairs": 30,
+          "actual_first_witnesses": [
+            [
+              564,
+              1050,
+              0.0
+            ],
+            [
+              565,
+              1050,
+              0.0
+            ],
+            [
+              566,
+              1049,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 3072",
+          "fan": 1,
+          "actual_true_contact_pairs": 30,
+          "actual_first_witnesses": [
+            [
+              565,
+              1050,
+              0.0
+            ],
+            [
+              566,
+              1049,
+              0.0
+            ],
+            [
+              566,
+              1050,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 633.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 2653",
+          "fan": 0,
+          "actual_true_contact_pairs": 27,
+          "actual_first_witnesses": [
+            [
+              296,
+              1064,
+              0.0
+            ],
+            [
+              296,
+              1065,
+              0.0
+            ],
+            [
+              296,
+              1068,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 633.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 2653",
+          "fan": 1,
+          "actual_true_contact_pairs": 28,
+          "actual_first_witnesses": [
+            [
+              296,
+              1064,
+              0.0
+            ],
+            [
+              296,
+              1065,
+              0.0
+            ],
+            [
+              296,
+              1068,
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    "Silk V3 \u2022 truly seated compound frond 2674": {
+      "actual_active_pose_dates": 147,
+      "actual_narrow_triangle_pairs": 372,
+      "actual_exact_release_preexisting_contact_pairs": 32,
+      "actual_held_contact_pairs": 0,
+      "actual_first_held_rows": []
+    },
+    "Leaf 0177 \u2022 066 axis actual station": {
+      "actual_active_pose_dates": 147,
+      "actual_narrow_triangle_pairs": 194578,
+      "actual_exact_release_preexisting_contact_pairs": 632,
+      "actual_held_contact_pairs": 1292,
+      "actual_first_held_rows": [
+        {
+          "frame": 631.5,
+          "other": "Leaf 0175 \u2022 066 axis actual station",
+          "fan": 0,
+          "actual_true_contact_pairs": 78,
+          "actual_first_witnesses": [
+            [
+              1336,
+              710,
+              0.0
+            ],
+            [
+              1336,
+              711,
+              0.0
+            ],
+            [
+              1337,
+              711,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 631.5,
+          "other": "Leaf 0175 \u2022 066 axis actual station",
+          "fan": 1,
+          "actual_true_contact_pairs": 79,
+          "actual_first_witnesses": [
+            [
+              1336,
+              710,
+              0.0
+            ],
+            [
+              1337,
+              710,
+              0.0
+            ],
+            [
+              1337,
+              711,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 631.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 1481",
+          "fan": 0,
+          "actual_true_contact_pairs": 32,
+          "actual_first_witnesses": [
+            [
+              1,
+              638,
+              0.0
+            ],
+            [
+              4,
+              625,
+              0.0
+            ],
+            [
+              4,
+              626,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 631.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 1481",
+          "fan": 1,
+          "actual_true_contact_pairs": 32,
+          "actual_first_witnesses": [
+            [
+              1,
+              638,
+              0.0
+            ],
+            [
+              4,
+              627,
+              0.0
+            ],
+            [
+              5,
+              625,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 631.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 1484",
+          "fan": 0,
+          "actual_true_contact_pairs": 164,
+          "actual_first_witnesses": [
+            [
+              20,
+              2192,
+              0.0
+            ],
+            [
+              20,
+              2195,
+              0.0
+            ],
+            [
+              20,
+              2254,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 631.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 1484",
+          "fan": 1,
+          "actual_true_contact_pairs": 163,
+          "actual_first_witnesses": [
+            [
+              20,
+              2254,
+              0.0
+            ],
+            [
+              21,
+              2192,
+              0.0
+            ],
+            [
+              21,
+              2193,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.0,
+          "other": "Leaf 0175 \u2022 066 axis actual station",
+          "fan": 0,
+          "actual_true_contact_pairs": 113,
+          "actual_first_witnesses": [
+            [
+              977,
+              36,
+              0.0
+            ],
+            [
+              977,
+              38,
+              0.0
+            ],
+            [
+              977,
+              39,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.0,
+          "other": "Leaf 0175 \u2022 066 axis actual station",
+          "fan": 1,
+          "actual_true_contact_pairs": 112,
+          "actual_first_witnesses": [
+            [
+              977,
+              36,
+              0.0
+            ],
+            [
+              977,
+              37,
+              0.0
+            ],
+            [
+              977,
+              39,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 1484",
+          "fan": 0,
+          "actual_true_contact_pairs": 62,
+          "actual_first_witnesses": [
+            [
+              1346,
+              3248,
+              0.0
+            ],
+            [
+              1348,
+              3248,
+              0.0
+            ],
+            [
+              1349,
+              3248,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 1484",
+          "fan": 1,
+          "actual_true_contact_pairs": 62,
+          "actual_first_witnesses": [
+            [
+              1346,
+              3248,
+              0.0
+            ],
+            [
+              1348,
+              3248,
+              0.0
+            ],
+            [
+              1349,
+              3248,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 1478",
+          "fan": 0,
+          "actual_true_contact_pairs": 15,
+          "actual_first_witnesses": [
+            [
+              1308,
+              2558,
+              0.0
+            ],
+            [
+              1309,
+              2558,
+              0.0
+            ],
+            [
+              1320,
+              2560,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 1478",
+          "fan": 1,
+          "actual_true_contact_pairs": 14,
+          "actual_first_witnesses": [
+            [
+              1308,
+              2558,
+              0.0
+            ],
+            [
+              1309,
+              2558,
+              0.0
+            ],
+            [
+              1320,
+              2560,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 633.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 1478",
+          "fan": 0,
+          "actual_true_contact_pairs": 78,
+          "actual_first_witnesses": [
+            [
+              26,
+              876,
+              0.0
+            ],
+            [
+              26,
+              877,
+              0.0
+            ],
+            [
+              26,
+              881,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 633.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 1478",
+          "fan": 1,
+          "actual_true_contact_pairs": 81,
+          "actual_first_witnesses": [
+            [
+              26,
+              881,
+              0.0
+            ],
+            [
+              27,
+              876,
+              0.0
+            ],
+            [
+              27,
+              877,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 633.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 1478",
+          "fan": 0,
+          "actual_true_contact_pairs": 79,
+          "actual_first_witnesses": [
+            [
+              2644,
+              1268,
+              0.0
+            ],
+            [
+              2644,
+              1269,
+              0.0
+            ],
+            [
+              2644,
+              1270,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 633.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 1478",
+          "fan": 1,
+          "actual_true_contact_pairs": 82,
+          "actual_first_witnesses": [
+            [
+              2644,
+              1269,
+              0.0
+            ],
+            [
+              2644,
+              1271,
+              0.0
+            ],
+            [
+              2645,
+              1269,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 634.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 1478",
+          "fan": 0,
+          "actual_true_contact_pairs": 22,
+          "actual_first_witnesses": [
+            [
+              20,
+              37,
+              0.0
+            ],
+            [
+              20,
+              42,
+              0.0
+            ],
+            [
+              20,
+              97,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 634.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 1478",
+          "fan": 1,
+          "actual_true_contact_pairs": 24,
+          "actual_first_witnesses": [
+            [
+              20,
+              37,
+              0.0
+            ],
+            [
+              20,
+              43,
+              0.0
+            ],
+            [
+              20,
+              97,
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    "Leaf 0126 \u2022 048 axis actual station": {
+      "actual_active_pose_dates": 149,
+      "actual_narrow_triangle_pairs": 184,
+      "actual_exact_release_preexisting_contact_pairs": 25,
+      "actual_held_contact_pairs": 0,
+      "actual_first_held_rows": []
+    },
+    "Silk V3 \u2022 truly seated compound frond 2770": {
+      "actual_active_pose_dates": 145,
+      "actual_narrow_triangle_pairs": 94887,
+      "actual_exact_release_preexisting_contact_pairs": 268,
+      "actual_held_contact_pairs": 524,
+      "actual_first_held_rows": [
+        {
+          "frame": 632.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 2769",
+          "fan": 0,
+          "actual_true_contact_pairs": 133,
+          "actual_first_witnesses": [
+            [
+              10,
+              12,
+              0.0
+            ],
+            [
+              10,
+              14,
+              0.0
+            ],
+            [
+              10,
+              15,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 2769",
+          "fan": 1,
+          "actual_true_contact_pairs": 131,
+          "actual_first_witnesses": [
+            [
+              10,
+              12,
+              0.0
+            ],
+            [
+              10,
+              18,
+              0.0
+            ],
+            [
+              10,
+              19,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 633.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 2769",
+          "fan": 0,
+          "actual_true_contact_pairs": 81,
+          "actual_first_witnesses": [
+            [
+              1,
+              505,
+              0.0
+            ],
+            [
+              1,
+              506,
+              0.0
+            ],
+            [
+              1,
+              507,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 633.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 2769",
+          "fan": 1,
+          "actual_true_contact_pairs": 79,
+          "actual_first_witnesses": [
+            [
+              1,
+              505,
+              0.0
+            ],
+            [
+              1,
+              506,
+              0.0
+            ],
+            [
+              1,
+              507,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 633.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 2769",
+          "fan": 0,
+          "actual_true_contact_pairs": 37,
+          "actual_first_witnesses": [
+            [
+              444,
+              2194,
+              0.0
+            ],
+            [
+              444,
+              2195,
+              0.0
+            ],
+            [
+              445,
+              2194,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 633.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 2769",
+          "fan": 1,
+          "actual_true_contact_pairs": 36,
+          "actual_first_witnesses": [
+            [
+              444,
+              2194,
+              0.0
+            ],
+            [
+              444,
+              2195,
+              0.0
+            ],
+            [
+              445,
+              2194,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 634.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 2769",
+          "fan": 0,
+          "actual_true_contact_pairs": 13,
+          "actual_first_witnesses": [
+            [
+              522,
+              2812,
+              0.0
+            ],
+            [
+              522,
+              2815,
+              0.0
+            ],
+            [
+              523,
+              2815,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 634.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 2769",
+          "fan": 1,
+          "actual_true_contact_pairs": 14,
+          "actual_first_witnesses": [
+            [
+              522,
+              2812,
+              0.0
+            ],
+            [
+              522,
+              2814,
+              0.0
+            ],
+            [
+              522,
+              2815,
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    "Silk V3 \u2022 truly seated compound frond 2851": {
+      "actual_active_pose_dates": 125,
+      "actual_narrow_triangle_pairs": 14322,
+      "actual_exact_release_preexisting_contact_pairs": 302,
+      "actual_held_contact_pairs": 0,
+      "actual_first_held_rows": []
+    },
+    "Leaf 0665 \u2022 240 axis actual station": {
+      "actual_active_pose_dates": 135,
+      "actual_narrow_triangle_pairs": 119147,
+      "actual_exact_release_preexisting_contact_pairs": 256,
+      "actual_held_contact_pairs": 818,
+      "actual_first_held_rows": [
+        {
+          "frame": 637.5,
+          "other": "wood axis 242",
+          "fan": 0,
+          "actual_true_contact_pairs": 10,
+          "actual_first_witnesses": [
+            [
+              2351,
+              54,
+              0.0
+            ],
+            [
+              2352,
+              54,
+              0.0
+            ],
+            [
+              2353,
+              54,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 637.5,
+          "other": "wood axis 242",
+          "fan": 1,
+          "actual_true_contact_pairs": 11,
+          "actual_first_witnesses": [
+            [
+              2351,
+              54,
+              0.0
+            ],
+            [
+              2351,
+              55,
+              0.0
+            ],
+            [
+              2352,
+              55,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 638.0,
+          "other": "wood axis 242",
+          "fan": 0,
+          "actual_true_contact_pairs": 35,
+          "actual_first_witnesses": [
+            [
+              2200,
+              30,
+              0.0
+            ],
+            [
+              2200,
+              31,
+              0.0
+            ],
+            [
+              2200,
+              40,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 638.0,
+          "other": "wood axis 242",
+          "fan": 1,
+          "actual_true_contact_pairs": 36,
+          "actual_first_witnesses": [
+            [
+              2200,
+              30,
+              0.0
+            ],
+            [
+              2200,
+              40,
+              0.0
+            ],
+            [
+              2201,
+              30,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 638.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 2018",
+          "fan": 0,
+          "actual_true_contact_pairs": 15,
+          "actual_first_witnesses": [
+            [
+              0,
+              1115,
+              0.0
+            ],
+            [
+              0,
+              1116,
+              0.0
+            ],
+            [
+              0,
+              1117,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 638.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 2018",
+          "fan": 1,
+          "actual_true_contact_pairs": 14,
+          "actual_first_witnesses": [
+            [
+              1,
+              1115,
+              0.0
+            ],
+            [
+              1,
+              1116,
+              0.0
+            ],
+            [
+              1,
+              1117,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 638.5,
+          "other": "wood axis 240",
+          "fan": 0,
+          "actual_true_contact_pairs": 12,
+          "actual_first_witnesses": [
+            [
+              606,
+              90,
+              0.0
+            ],
+            [
+              606,
+              91,
+              0.0
+            ],
+            [
+              607,
+              91,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 638.5,
+          "other": "wood axis 240",
+          "fan": 1,
+          "actual_true_contact_pairs": 12,
+          "actual_first_witnesses": [
+            [
+              606,
+              90,
+              0.0
+            ],
+            [
+              607,
+              90,
+              0.0
+            ],
+            [
+              617,
+              91,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 638.5,
+          "other": "wood axis 242",
+          "fan": 0,
+          "actual_true_contact_pairs": 47,
+          "actual_first_witnesses": [
+            [
+              2200,
+              19,
+              0.0
+            ],
+            [
+              2200,
+              32,
+              0.0
+            ],
+            [
+              2200,
+              38,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 638.5,
+          "other": "wood axis 242",
+          "fan": 1,
+          "actual_true_contact_pairs": 48,
+          "actual_first_witnesses": [
+            [
+              2200,
+              18,
+              0.0
+            ],
+            [
+              2200,
+              33,
+              0.0
+            ],
+            [
+              2200,
+              39,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 638.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 2018",
+          "fan": 0,
+          "actual_true_contact_pairs": 288,
+          "actual_first_witnesses": [
+            [
+              11,
+              455,
+              0.0
+            ],
+            [
+              11,
+              456,
+              0.0
+            ],
+            [
+              11,
+              457,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 638.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 2018",
+          "fan": 1,
+          "actual_true_contact_pairs": 290,
+          "actual_first_witnesses": [
+            [
+              10,
+              455,
+              0.0
+            ],
+            [
+              10,
+              456,
+              0.0
+            ],
+            [
+              10,
+              457,
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    "Leaf 0681 \u2022 245 axis actual station": {
+      "actual_active_pose_dates": 147,
+      "actual_narrow_triangle_pairs": 9887,
+      "actual_exact_release_preexisting_contact_pairs": 21,
+      "actual_held_contact_pairs": 93,
+      "actual_first_held_rows": [
+        {
+          "frame": 631.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 2910",
+          "fan": 0,
+          "actual_true_contact_pairs": 5,
+          "actual_first_witnesses": [
+            [
+              40,
+              981,
+              0.0
+            ],
+            [
+              43,
+              981,
+              0.0
+            ],
+            [
+              131,
+              824,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 631.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 2910",
+          "fan": 1,
+          "actual_true_contact_pairs": 4,
+          "actual_first_witnesses": [
+            [
+              40,
+              981,
+              0.0
+            ],
+            [
+              43,
+              981,
+              0.0
+            ],
+            [
+              131,
+              824,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 2910",
+          "fan": 0,
+          "actual_true_contact_pairs": 34,
+          "actual_first_witnesses": [
+            [
+              44,
+              1517,
+              0.0
+            ],
+            [
+              45,
+              1517,
+              0.0
+            ],
+            [
+              46,
+              1517,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.0,
+          "other": "Silk V3 \u2022 truly seated compound frond 2910",
+          "fan": 1,
+          "actual_true_contact_pairs": 35,
+          "actual_first_witnesses": [
+            [
+              44,
+              1517,
+              0.0
+            ],
+            [
+              45,
+              1517,
+              0.0
+            ],
+            [
+              46,
+              1517,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 2910",
+          "fan": 0,
+          "actual_true_contact_pairs": 8,
+          "actual_first_witnesses": [
+            [
+              564,
+              2094,
+              0.0
+            ],
+            [
+              564,
+              2095,
+              0.0
+            ],
+            [
+              565,
+              2095,
+              0.0
+            ]
+          ]
+        },
+        {
+          "frame": 632.5,
+          "other": "Silk V3 \u2022 truly seated compound frond 2910",
+          "fan": 1,
+          "actual_true_contact_pairs": 7,
+          "actual_first_witnesses": [
+            [
+              565,
+              2094,
+              0.0
+            ],
+            [
+              565,
+              2095,
+              0.0
+            ],
+            [
+              570,
+              2095,
+              0.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "actual_clear_candidate_actors": [
+    "Silk V3 \u2022 truly seated compound frond 2965",
+    "Silk V3 \u2022 truly seated compound frond 2674",
+    "Leaf 0126 \u2022 048 axis actual station",
+    "Silk V3 \u2022 truly seated compound frond 2851"
+  ],
+  "actual_held_candidate_actors": [
+    "Leaf 0960 \u2022 343 axis actual station",
+    "Leaf 1046 \u2022 372 axis actual station",
+    "Silk V3 \u2022 truly seated compound frond 3077",
+    "Leaf 1260 \u2022 447 axis actual station",
+    "Leaf 0177 \u2022 066 axis actual station",
+    "Silk V3 \u2022 truly seated compound frond 2770",
+    "Leaf 0665 \u2022 240 axis actual station",
+    "Leaf 0681 \u2022 245 axis actual station"
+  ]
+}

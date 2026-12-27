@@ -1,0 +1,371 @@
+{
+  "camellia_bud": [
+    {
+      "closed_scales": 16,
+      "diameter_m": 0.021324679848503524,
+      "faces": 2320,
+      "height_m": 0.02041558944730538,
+      "max_base_ellipsoid_implicit": 0.9822684232156341,
+      "minimum_free_tip_ellipsoid_implicit": 1.075131635663951,
+      "scale_tiers": [
+        5,
+        6,
+        5
+      ],
+      "variant": 0,
+      "vertices": 2330
+    },
+    {
+      "closed_scales": 16,
+      "diameter_m": 0.022758175517556052,
+      "faces": 2320,
+      "height_m": 0.022666988538711685,
+      "max_base_ellipsoid_implicit": 0.9840323970060822,
+      "minimum_free_tip_ellipsoid_implicit": 1.0677831135937956,
+      "scale_tiers": [
+        5,
+        6,
+        5
+      ],
+      "variant": 1,
+      "vertices": 2330
+    },
+    {
+      "closed_scales": 16,
+      "diameter_m": 0.024140440950975294,
+      "faces": 2320,
+      "height_m": 0.019845392490675597,
+      "max_base_ellipsoid_implicit": 0.9842493917717768,
+      "minimum_free_tip_ellipsoid_implicit": 1.0745790762073781,
+      "scale_tiers": [
+        5,
+        6,
+        5
+      ],
+      "variant": 2,
+      "vertices": 2330
+    },
+    {
+      "closed_scales": 16,
+      "diameter_m": 0.024008606970125045,
+      "faces": 2320,
+      "height_m": 0.019998691006239452,
+      "max_base_ellipsoid_implicit": 0.9840504607812356,
+      "minimum_free_tip_ellipsoid_implicit": 1.0742482157307673,
+      "scale_tiers": [
+        5,
+        6,
+        5
+      ],
+      "variant": 3,
+      "vertices": 2330
+    },
+    {
+      "closed_scales": 16,
+      "diameter_m": 0.021507466671084514,
+      "faces": 2320,
+      "height_m": 0.02095632496360034,
+      "max_base_ellipsoid_implicit": 0.9828245238042804,
+      "minimum_free_tip_ellipsoid_implicit": 1.0729336399218445,
+      "scale_tiers": [
+        5,
+        6,
+        5
+      ],
+      "variant": 4,
+      "vertices": 2330
+    },
+    {
+      "closed_scales": 16,
+      "diameter_m": 0.023033434810352534,
+      "faces": 2320,
+      "height_m": 0.02065428349546237,
+      "max_base_ellipsoid_implicit": 0.9833676911555015,
+      "minimum_free_tip_ellipsoid_implicit": 1.0732024918969587,
+      "scale_tiers": [
+        5,
+        6,
+        5
+      ],
+      "variant": 5,
+      "vertices": 2330
+    },
+    {
+      "closed_scales": 16,
+      "diameter_m": 0.022848187450302385,
+      "faces": 2320,
+      "height_m": 0.022866550306475747,
+      "max_base_ellipsoid_implicit": 0.9841923863881484,
+      "minimum_free_tip_ellipsoid_implicit": 1.067228579037978,
+      "scale_tiers": [
+        5,
+        6,
+        5
+      ],
+      "variant": 6,
+      "vertices": 2330
+    },
+    {
+      "closed_scales": 16,
+      "diameter_m": 0.02378752023956215,
+      "faces": 2320,
+      "height_m": 0.022050307377078512,
+      "max_base_ellipsoid_implicit": 0.9840768558910687,
+      "minimum_free_tip_ellipsoid_implicit": 1.0686661546390113,
+      "scale_tiers": [
+        5,
+        6,
+        5
+      ],
+      "variant": 7,
+      "vertices": 2330
+    }
+  ],
+  "camellia_leaf": [
+    {
+      "distal_width_fraction": 0.3455885159036658,
+      "face_topology_unchanged": true,
+      "length_m": 0.055,
+      "petiole_unchanged": true,
+      "variant": 0,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.026754732930687527
+    },
+    {
+      "distal_width_fraction": 0.3504332468286451,
+      "face_topology_unchanged": true,
+      "length_m": 0.075,
+      "petiole_unchanged": true,
+      "variant": 0,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.03775443494720842
+    },
+    {
+      "distal_width_fraction": 0.353451460382359,
+      "face_topology_unchanged": true,
+      "length_m": 0.1,
+      "petiole_unchanged": true,
+      "variant": 0,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.05075408278491493
+    },
+    {
+      "distal_width_fraction": 0.3461950652464275,
+      "face_topology_unchanged": true,
+      "length_m": 0.055,
+      "petiole_unchanged": true,
+      "variant": 1,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.026658147705447326
+    },
+    {
+      "distal_width_fraction": 0.35087505143300884,
+      "face_topology_unchanged": true,
+      "length_m": 0.075,
+      "petiole_unchanged": true,
+      "variant": 1,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.037657849721968215
+    },
+    {
+      "distal_width_fraction": 0.3537856444034621,
+      "face_topology_unchanged": true,
+      "length_m": 0.1,
+      "petiole_unchanged": true,
+      "variant": 1,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.05065749755967473
+    },
+    {
+      "distal_width_fraction": 0.3473053712198937,
+      "face_topology_unchanged": true,
+      "length_m": 0.055,
+      "petiole_unchanged": true,
+      "variant": 2,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.026696135303310626
+    },
+    {
+      "distal_width_fraction": 0.3516566522451219,
+      "face_topology_unchanged": true,
+      "length_m": 0.075,
+      "petiole_unchanged": true,
+      "variant": 2,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.037695837319831525
+    },
+    {
+      "distal_width_fraction": 0.35436464134048606,
+      "face_topology_unchanged": true,
+      "length_m": 0.1,
+      "petiole_unchanged": true,
+      "variant": 2,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.05069548515753804
+    },
+    {
+      "distal_width_fraction": 0.3460556869971986,
+      "face_topology_unchanged": true,
+      "length_m": 0.055,
+      "petiole_unchanged": true,
+      "variant": 3,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.02667121621590164
+    },
+    {
+      "distal_width_fraction": 0.35077474732451663,
+      "face_topology_unchanged": true,
+      "length_m": 0.075,
+      "petiole_unchanged": true,
+      "variant": 3,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.03767091823242254
+    },
+    {
+      "distal_width_fraction": 0.35371032286514015,
+      "face_topology_unchanged": true,
+      "length_m": 0.1,
+      "petiole_unchanged": true,
+      "variant": 3,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.05067056607012904
+    },
+    {
+      "distal_width_fraction": 0.3477180165646388,
+      "face_topology_unchanged": true,
+      "length_m": 0.055,
+      "petiole_unchanged": true,
+      "variant": 4,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.02659912420199653
+    },
+    {
+      "distal_width_fraction": 0.3519598033933623,
+      "face_topology_unchanged": true,
+      "length_m": 0.075,
+      "petiole_unchanged": true,
+      "variant": 4,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.03759882621851743
+    },
+    {
+      "distal_width_fraction": 0.35459509952252866,
+      "face_topology_unchanged": true,
+      "length_m": 0.1,
+      "petiole_unchanged": true,
+      "variant": 4,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.05059847405622393
+    },
+    {
+      "distal_width_fraction": 0.3477861399194122,
+      "face_topology_unchanged": true,
+      "length_m": 0.055,
+      "petiole_unchanged": true,
+      "variant": 5,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.026612915589568176
+    },
+    {
+      "distal_width_fraction": 0.3520064489361556,
+      "face_topology_unchanged": true,
+      "length_m": 0.075,
+      "petiole_unchanged": true,
+      "variant": 5,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.03761261760608907
+    },
+    {
+      "distal_width_fraction": 0.3546290461668599,
+      "face_topology_unchanged": true,
+      "length_m": 0.1,
+      "petiole_unchanged": true,
+      "variant": 5,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.05061226544379559
+    },
+    {
+      "distal_width_fraction": 0.34570848869549214,
+      "face_topology_unchanged": true,
+      "length_m": 0.055,
+      "petiole_unchanged": true,
+      "variant": 6,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.026771005794832187
+    },
+    {
+      "distal_width_fraction": 0.35051619350448426,
+      "face_topology_unchanged": true,
+      "length_m": 0.075,
+      "petiole_unchanged": true,
+      "variant": 6,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.03777070781135308
+    },
+    {
+      "distal_width_fraction": 0.3535122013332249,
+      "face_topology_unchanged": true,
+      "length_m": 0.1,
+      "petiole_unchanged": true,
+      "variant": 6,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.050770355649059594
+    },
+    {
+      "distal_width_fraction": 0.34635616273273273,
+      "face_topology_unchanged": true,
+      "length_m": 0.055,
+      "petiole_unchanged": true,
+      "variant": 7,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.02676185192948413
+    },
+    {
+      "distal_width_fraction": 0.35097636963469614,
+      "face_topology_unchanged": true,
+      "length_m": 0.075,
+      "petiole_unchanged": true,
+      "variant": 7,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.03776155394600503
+    },
+    {
+      "distal_width_fraction": 0.3538550693151939,
+      "face_topology_unchanged": true,
+      "length_m": 0.1,
+      "petiole_unchanged": true,
+      "variant": 7,
+      "widest_fraction": 0.4583333333333333,
+      "width_m": 0.050761201783711546
+    }
+  ],
+  "rhodo_unchanged": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "source_only": true,
+  "source_sha256": {
+    "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "author.py": "f194ed00df6b4b9775b203e333f7f9992184f86433d3ceca2ef61e37a7757fd5",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "41464b04b058a11d8f2c0663a1ec1d8f34163881da3b7a2813b9b65ac8ab1a80",
+    "native_metric_source_cache.py": "5774e76cfefe0239ef2a7f55e633a9e35b6d962914255739f18e8c2b7be5671d",
+    "organs.py": "793f465a71981122c3a0d8a7fc9ea5ec541c88425601f1ade06ebaea3d09780d",
+    "physical_bark_flakes.py": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517",
+    "plant_graph.py": "f4ce88db156d0446e4de1456dc2ff90ab9d690e86e88fb4a82d4dca84b5b7733",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "seasonal_tip_renewal.py": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "57ecae021d0027abe1269a87e9306f1db8ec556a44b273d4667b13313edb9ee2"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "scope": "Exact actual Jac original independent stock V2 passed after raw source SHA corrected preflight (previous wrong corrected-geometry archive). Native historical living crown author next, other source work ongoing. Silk all-age V5 first200 halfdate soil/cap source pass, four leaf-fall candidate restored eight held original actors pending full persistence recheck.",
+  "actual_jac_original_native_stock_sha256": "776902c818f5121b0b9a4faac0dd2c9459d5048084929930bcb7b4e870854259",
+  "actual_jac_raw_coordinate_source_sha256": "3a90241427b189fde12f43c9c9b321691753b0c858cbb6ee2772ac549108ab0f",
+  "actual_jac_original_stock_pass": true,
+  "actual_jac_living_crown_native_author_next": true,
+  "ordinary_files": [
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-original-source-reauthor-jac-native-stock-v2/actual-native-reconstructed-original-stock-receipt.json",
+      "bytes": 7222,
+      "sha256": "776902c818f5121b0b9a4faac0dd2c9459d5048084929930bcb7b4e870854259"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_reconstructed_living_crown_author_guarded_v2.sh",
+      "bytes": 3306,
+      "sha256": "4d974cf172e84016fee56474c8d6e27b464fb6490427a4c31795262a6cf354b4"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/reauthor_living_crown_from_verified_reconstructed_v1_v2.py",
+      "bytes": 7721,
+      "sha256": "156c90335145ad337a53959877987d80c8ad502e889cb57c7a1fcb491c600d5c"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_reconstructed_living_crown_stock_guarded_v2.sh",
+      "bytes": 3182,
+      "sha256": "12b2ddcce00319a47632e1cfb0c5fee5b1b97cc380df4186edd04bb7cc2ffb29"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_rebuilt_living_crown_native_stock_v2.py",
+      "bytes": 8497,
+      "sha256": "715a18ef73ef264e33c0391cb226b725f1e9e4e13918817b806264cd17a46928"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-integrated-root-crown-all-halfdate-seating-v1/0-199.json",
+      "bytes": 38664,
+      "sha256": "06ee0764c2e7cedc3addc55a9c343bd26ce63e9b1a632fdf2edf64f416cfa568"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_actual_silk_integrated_root_crown_all_halfdate_seating_v1.py",
+      "bytes": 4975,
+      "sha256": "d5f1ef84e268fd41dd9e877724467dcec9497c2c68a4a0655942a09b42566661"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-outer-leaf-abscission-contacts-v1.json",
+      "bytes": 50238,
+      "sha256": "2623e197a6f8a327d4b05e652fcc3f07eaf35154c09d4acd4d323d1eb5aa31ea"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-outer-leaf-abscission-safe-subset-source-v2/actual-silk-outer-leaf-abscission-safe-subset-source-receipt.json",
+      "bytes": 6135,
+      "sha256": "320763fc0b4c99f35baf506701876fab68dc3fe5f2df9c2d81a07968f07f7368"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_actual_silk_outer_leaf_abscission_safe_subset_persistent_v2.py",
+      "bytes": 8191,
+      "sha256": "377affc9277da7bb1effd3c219c20d20f7e99a9298ea541689b6bf95c217d54c"
+    }
+  ]
+}

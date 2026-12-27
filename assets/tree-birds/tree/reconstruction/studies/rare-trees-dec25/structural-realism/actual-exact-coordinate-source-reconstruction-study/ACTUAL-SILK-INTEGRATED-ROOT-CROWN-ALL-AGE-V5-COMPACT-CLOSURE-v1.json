@@ -1,0 +1,64 @@
+{
+  "scope": "Actual V5 integrated one-piece root crown source all58 exact source key dates topological positive and continuous linear roof XY annulus certificate. Old V4 young folds preserved in negative evidence. Mature V3 exact replay, five retained low branch roots source cap seats mature pass. Full 3D interstage/self/other wood and early leaf seats native optic remain separate.",
+  "actual_source_root_crown_all_age_v5_sha256": "d35ffec0f47c0c803891813e83abcd9fbd14dbdc898f2f4976471bfc55edb79a",
+  "actual_source_all_58_dates_local_topology_pass": true,
+  "actual_source_continuous_xy_all57_intervals_pass": true,
+  "actual_previous_v4_negative_preserved": true,
+  "ordinary_files": [
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-integrated-root-crown-low-branch-seats-f738-v1.json",
+      "bytes": 3965,
+      "sha256": "57a6c0dacf7eb2353394d8d494f3dccefdad619b75ee3b8b4fffc3368459445b"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_actual_silk_integrated_root_crown_low_branch_seats_v1.py",
+      "bytes": 3404,
+      "sha256": "fc19648bd3b7cf86be2486a29c80c9456790891de774c07ca5e9fb3ca490746c"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual_silk_integrated_root_crown_age_geometry_v4.py",
+      "bytes": 11364,
+      "sha256": "b9ed60a9516550eb347c7a3a26e66b4b398288feacf6104e4836c24b09fa8e76"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/derive_actual_silk_integrated_root_crown_all_age_v4.py",
+      "bytes": 6855,
+      "sha256": "c81dd002711c4841d65899b6048da6234b62533e2424118856fc1862bf72fd7c"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-integrated-root-crown-all-age-source-v4/actual-silk-integrated-root-crown-all-age-source-v4.json",
+      "bytes": 257626,
+      "sha256": "1f1d4dc3994a72a0d2d01f12c4cf1d339aa1671e379525d97d8b7662067f7036"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual_silk_integrated_root_crown_age_geometry_v5.py",
+      "bytes": 11781,
+      "sha256": "8a373c5da1f0504e84ac3034beafb7e264b5be421e33399bd39ec8b64be7ea3c"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/derive_actual_silk_integrated_root_crown_all_age_v5.py",
+      "bytes": 6855,
+      "sha256": "9b5b5faf213e84a03f17831ec6a687fb6866411a232b0df47743cc276bbb364b"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-integrated-root-crown-all-age-source-v5/actual-silk-integrated-root-crown-all-age-source-v5.json",
+      "bytes": 243080,
+      "sha256": "d35ffec0f47c0c803891813e83abcd9fbd14dbdc898f2f4976471bfc55edb79a"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_actual_silk_integrated_root_crown_continuous_xy_v1.py",
+      "bytes": 5560,
+      "sha256": "e601366a1553cb639850c135ae9453670395aa57b0f5151d72c2644adf47df1c"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-integrated-root-crown-all-age-continuous-xy-v1.json",
+      "bytes": 73469,
+      "sha256": "885ff791053ba101d63c67693c363793e8f4b083e72da2ec5ff7d1c4f43a679a"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-outer-leaf-abscission-source-v1/actual-silk-outer-leaf-abscission-source-receipt.json",
+      "bytes": 14729,
+      "sha256": "e2a599bad327887aa400c52802f2b941e38ecc131daab7bff6d793aa6652574e"
+    }
+  ]
+}

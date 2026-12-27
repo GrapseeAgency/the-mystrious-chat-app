@@ -1,0 +1,78 @@
+{
+  "actualBarkNativeSource": {
+    "after_inventory_sha256": "2f723e9bd9083192a116c038ce3f19abcf2b688befe515a178f129c440af2f6c",
+    "all_other_mesh_shape_clock_graph_and_camera_fields_exact": true,
+    "before_inventory_sha256": "32e3f4862403143c858874c9ad99432aa75c66fee74fcc2ab50242aa4de83118",
+    "mature_geometry_sha256": "23a3149215608ac73d3420b5a66d5656f625b513f8cdf40edbdc73ee531c7835",
+    "mature_local_axial_sha256": "66d678b61355c200a59d3474af760c50f3ba08b7677adde9177175d828ab84ee",
+    "native_optics_pending": true,
+    "parent_scene_sha256": "bce6af0c8c0dc6fc00295fbf92dda678bf2ead005fb64c12b3297fcc1ed29b18",
+    "parent_stock_sha256": "e2e5d9ed217d303c37f2d825d24d639938c4fbfcec6ce03d466f5cf27f6e3f44",
+    "pure_measured_axis_proof_sha256": "c7721ec312d48402309fa6dd45f97d93bd2c6ac564ab5926707e4bde6c0002ca",
+    "shared_socket_witnesses": 191
+  },
+  "actualIndependentStockPending": true,
+  "actualMaterialGraphCount": 2,
+  "actualNativeAuthorPass": true,
+  "actualNativeAuthorSHA256": "84035c8948a46689203eb33861e1b53e5d07ccc11dd32962b98109da90877764",
+  "actualNativeMaster": {
+    "bytes": 49582342,
+    "path": "../rising-sun-redbud/reconstructed-native-local-bark-finish-v2/Redbud-Fresh-Local-Bark-Finish.blend",
+    "sha256": "d3217ad69e63b518bd982677120245dc3b717d0bae446c86ba2dbc8dab0a79b5"
+  },
+  "actualOpticsPending": true,
+  "actualOtherOriginalEditableInventoryExact": true,
+  "kind": "Actual fresh Redbud species-specific local bark material author pass after actual independently reopened four-buttress source; independent stock and optical art acceptance still pending",
+  "members": [
+    {
+      "bytes": 691704,
+      "path": "../rising-sun-redbud/reconstructed-native-local-bark-finish-v2/Redbud-Fresh-Local-Bark-Finish.author.json",
+      "sha256": "84035c8948a46689203eb33861e1b53e5d07ccc11dd32962b98109da90877764"
+    },
+    {
+      "bytes": 1623,
+      "path": "../rising-sun-redbud/reconstructed-native-local-bark-finish-v2/Redbud-Fresh-Local-Bark-Finish.author.log",
+      "sha256": "ed091e2122e0b854caaad8198b3db4d22af2509f497b87213dc1e7bae4856b0d"
+    },
+    {
+      "bytes": 1780,
+      "path": "DEC27-REDBUD-ACTUAL-FOUR-BUTTRESS-V63-STOCK-PASS.json",
+      "sha256": "b24f6e74f963f466e4d113de60628823ae5d767a54aac05a0d3b1cbf5fa8ae4c"
+    },
+    {
+      "bytes": 6407,
+      "path": "bark_local_species_finish.py",
+      "sha256": "2f209604f01dea07bf4916f4a7bef5d390d093431b124cb542be91d502b81a28"
+    },
+    {
+      "bytes": 1506,
+      "path": "BARK-LOCAL-SPECIES-FINISH-SOURCE.json",
+      "sha256": "63d5c660805d03a6ca8aff8fc4160327516efdccf344fe5cd369ff4017a351b0"
+    },
+    {
+      "bytes": 1030,
+      "path": "REDBUD-LOCAL-BARK-AXIS-PROOF.json",
+      "sha256": "c7721ec312d48402309fa6dd45f97d93bd2c6ac564ab5926707e4bde6c0002ca"
+    },
+    {
+      "bytes": 7613,
+      "path": "patch_reconstructed_species_bark_finish_v2.py",
+      "sha256": "c3e2215944768545251a8e7c89a86f54f2c0647e0f7b1e512e77cd09bca4ef8b"
+    },
+    {
+      "bytes": 4145,
+      "path": "run_reconstructed_species_bark_finish_v2.py",
+      "sha256": "60fc3003fc8559fda62f3e4069a13e19cdec023ead508254c485cad0a225a1e9"
+    },
+    {
+      "bytes": 4243,
+      "path": "probe_reconstructed_species_bark_finish_v2.py",
+      "sha256": "9c04d32f268c6cc5750e02843766a598bf7990d4aee685690e92c374c6ceb13b"
+    },
+    {
+      "bytes": 3658,
+      "path": "run_reconstructed_species_bark_finish_stock_v2.py",
+      "sha256": "306b3efb87d5e390e65305d7c77ab5d177ea7d0b524d66eec943d88d954e01e2"
+    }
+  ]
+}

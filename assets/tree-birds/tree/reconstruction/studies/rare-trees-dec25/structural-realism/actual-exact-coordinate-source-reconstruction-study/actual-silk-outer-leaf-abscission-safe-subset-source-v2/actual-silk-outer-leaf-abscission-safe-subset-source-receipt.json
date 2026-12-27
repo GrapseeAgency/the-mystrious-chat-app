@@ -1,0 +1,141 @@
+{
+  "scope": "Distinct four physically clear source leaf falls from original 12 candidate; eight held original actors restored completely, original next annual spring reflush retained and ground fallen donor persistent through f840 to independently recheck.",
+  "actual_original_leaf_actions_receipt_sha256": "e7076f892dc1f5b7d2f026b74c26b275f16805b9c2fb91fa72fde8713ab2250c",
+  "actual_original_donor_receipt_sha256": "055261f74962297983f1f8e93fd70f3ffffe64b8e1ee21707e913b20e50c6f23",
+  "actual_ground_source_sha256": "20448fd302cd2aa0de44dceb1103298c34cbc2f42b66f2b8ee54135adeb516aa",
+  "actual_selected_leaf_sites": 4,
+  "actual_pose_count": 480,
+  "actual_numeric_archive_sha256": "6df1b7677df90d9226082f8179578b27c45bd9015717d804af9a69be3dbfca99",
+  "actual_numeric_archive_bytes": 16826,
+  "actual_contact_and_native_held": true,
+  "rows": [
+    {
+      "actor": "Silk V3 \u2022 truly seated compound frond 2965",
+      "axis": 547,
+      "donor": "Native twice-divided compound leaf \u2022 02",
+      "actual_source_date": 630,
+      "actual_landing_date": 694,
+      "actual_source_sector": 0,
+      "actual_source_old_actor_action_sha256": "34cfd3346952e57b737ddc555f8620982a26c1798b6ed136f3d910cd6c1a7a99",
+      "actual_release_original_xyzm": [
+        -3.9467501640319824,
+        -0.47501140832901,
+        5.78283166885376
+      ],
+      "actual_release_actual_scale_xyz": [
+        0.82958984375,
+        0.8295903205871582,
+        0.8295900821685791
+      ],
+      "actual_landing_xyzm": [
+        -5.1267499923706055,
+        -0.4747505486011505,
+        -0.005597691051661968
+      ],
+      "actual_mature_soil_min_clearance_m": 0.00019999999999999966,
+      "actual_max_additive_sediment_seat_adjust_m": 3.408731630294426e-16,
+      "actual_pose_dates": 129,
+      "actual_motion_location_sha256": "ff2ad33afa8a43189eee7fdbe598ab931f9c3249cceeab5f2c3e8bdf47be7414",
+      "actual_motion_quaternion_xyzw_sha256": "dace6e8a0f3e899428a3fee677c99f84da87a8b146566fa1361ad70ca4e60e2d"
+    },
+    {
+      "actor": "Silk V3 \u2022 truly seated compound frond 2674",
+      "axis": 463,
+      "donor": "Native twice-divided compound leaf \u2022 06",
+      "actual_source_date": 631,
+      "actual_landing_date": 685,
+      "actual_source_sector": 5,
+      "actual_source_old_actor_action_sha256": "8c230888123bca24c8b0bbd4028221f63e2c83ce4d05a010f8e8f24e32f71d1c",
+      "actual_release_original_xyzm": [
+        2.631101588408152,
+        -0.16377965236703554,
+        4.882090767224629
+      ],
+      "actual_release_actual_scale_xyz": [
+        0.985362708568573,
+        0.9884488334258398,
+        0.9867128878831863
+      ],
+      "actual_landing_xyzm": [
+        3.930598020553589,
+        -0.12760187685489655,
+        -0.007176547776907682
+      ],
+      "actual_mature_soil_min_clearance_m": 0.0001999999999999988,
+      "actual_max_additive_sediment_seat_adjust_m": 1.5178830414797062e-16,
+      "actual_pose_dates": 109,
+      "actual_motion_location_sha256": "bcf0938f467017ccc2ee3e16d18a1d72e8e886fbf23715c7d56d3d1f9d4f8317",
+      "actual_motion_quaternion_xyzw_sha256": "fee937cd50ceb6a3bca64f4b8b11b0278190eaf4b88cbefa16439283a52f61c2"
+    },
+    {
+      "actor": "Leaf 0126 \u2022 048 axis actual station",
+      "axis": 48,
+      "donor": "Native twice-divided compound leaf \u2022 03",
+      "actual_source_date": 630,
+      "actual_landing_date": 688,
+      "actual_source_sector": 7,
+      "actual_source_old_actor_action_sha256": "366fe422da506cf9d53bad3648772560baa4062e62ee8670f174633be263ebb5",
+      "actual_release_original_xyzm": [
+        2.2560062408447266,
+        1.5938149690628052,
+        5.208954334259033
+      ],
+      "actual_release_actual_scale_xyz": [
+        1.1749335527420044,
+        1.1749345064163208,
+        1.1749340295791626
+      ],
+      "actual_landing_xyzm": [
+        3.4288289546966553,
+        2.5918564796447754,
+        -0.008005281910300255
+      ],
+      "actual_mature_soil_min_clearance_m": 0.00020000000000020696,
+      "actual_max_additive_sediment_seat_adjust_m": 0.0,
+      "actual_pose_dates": 117,
+      "actual_motion_location_sha256": "848ef65722a1e7004dd049227167714572d4020f38b0a13372bdbe919be2abe3",
+      "actual_motion_quaternion_xyzw_sha256": "ba92f4478c472c8de72dc79d1d07998955f22e3c6163dbfd47314ddace2f4856"
+    },
+    {
+      "actor": "Silk V3 \u2022 truly seated compound frond 2851",
+      "axis": 514,
+      "donor": "Native twice-divided compound leaf \u2022 02",
+      "actual_source_date": 642,
+      "actual_landing_date": 704,
+      "actual_source_sector": 9,
+      "actual_source_old_actor_action_sha256": "afa421e7ef5e89e032f69dd1474ae99256ca80f1c9af2536dcd29362acef68f5",
+      "actual_release_original_xyzm": [
+        -0.8107147216796875,
+        4.5193867683410645,
+        5.5756916999816895
+      ],
+      "actual_release_actual_scale_xyz": [
+        0.936617374420166,
+        0.9366190433502197,
+        0.9366181492805481
+      ],
+      "actual_landing_xyzm": [
+        -1.1543298959732056,
+        5.7731523513793945,
+        -0.010120050050318241
+      ],
+      "actual_mature_soil_min_clearance_m": 0.00020000000000010634,
+      "actual_max_additive_sediment_seat_adjust_m": 0.0,
+      "actual_pose_dates": 125,
+      "actual_motion_location_sha256": "09690cce555db817444c4ee8f716931ae7c99b520073c3c10d09f542a52ecc16",
+      "actual_motion_quaternion_xyzw_sha256": "566b6c723a89f0a2ba639b6ab6bad3920bf6f3ac7b319f08207e1ef55b6f3e51"
+    }
+  ],
+  "actual_original_full_candidate_sha256": "e2a599bad327887aa400c52802f2b941e38ecc131daab7bff6d793aa6652574e",
+  "actual_original_full_negative_contact_receipt_sha256": "2623e197a6f8a327d4b05e652fcc3f07eaf35154c09d4acd4d323d1eb5aa31ea",
+  "actual_held_actors_restored": [
+    "Leaf 0960 \u2022 343 axis actual station",
+    "Leaf 1046 \u2022 372 axis actual station",
+    "Silk V3 \u2022 truly seated compound frond 3077",
+    "Leaf 1260 \u2022 447 axis actual station",
+    "Leaf 0177 \u2022 066 axis actual station",
+    "Silk V3 \u2022 truly seated compound frond 2770",
+    "Leaf 0665 \u2022 240 axis actual station",
+    "Leaf 0681 \u2022 245 axis actual station"
+  ]
+}

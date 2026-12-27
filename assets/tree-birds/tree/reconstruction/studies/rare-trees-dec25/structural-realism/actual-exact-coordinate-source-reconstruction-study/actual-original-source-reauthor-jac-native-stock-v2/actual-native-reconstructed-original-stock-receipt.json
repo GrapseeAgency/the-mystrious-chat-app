@@ -1,0 +1,178 @@
+{
+  "scope": "Independent actual native V1 reconstructed scene stock: all original raw wood coordinates, exact radial input replay, true donor geometry and native 55-date source organ owner locations. Original historical native .blend not claimed identical; actual full mature source correction, roots/branch union/season/optical final hold.",
+  "species": "jac",
+  "new_original_source_master_sha256": "1f76cca8f3135f53ac4943bdfdc5a6fc942122ae5a01e5ccbf10ebee80706970",
+  "new_original_author_receipt_sha256": "016e353a75b5f2d900b1a63d33fe1c4d6bd0c4cb3628d118e7141cc8f89d65c6",
+  "exact_metadata_receipt_sha256": "d9c31cc91c76c0f41a0c39166f0b53c2c01abccf90351ff5d8f3105ceaee82b7",
+  "exact_recovered_source_prior_raw_archive_sha256": "3a90241427b189fde12f43c9c9b321691753b0c858cbb6ee2772ac549108ab0f",
+  "all_actual_original_wood_axes_checked": 593,
+  "all_actual_original_native_wood_keys_checked": 23484,
+  "all_original_wood_key_coordinate_matches": true,
+  "all_exact_radial_replay_prior_coordinate_matches": true,
+  "actual_native_true_leaf_flower_fruit_donor_rows": [
+    {
+      "mesh": "Native twice-divided compound leaf • 00",
+      "vertices": 932,
+      "faces": 797,
+      "native_raw_positions_sha256": "8635564458517672b1c23039e5c2d4a951bb195a1bba84acc4a883dbf778d86f"
+    },
+    {
+      "mesh": "Native twice-divided compound leaf • 01",
+      "vertices": 1400,
+      "faces": 1197,
+      "native_raw_positions_sha256": "5de32a205e1e538d047c5b1678bc994f1d75ff316f98bda1b207972a1ed5d743"
+    },
+    {
+      "mesh": "Native twice-divided compound leaf • 02",
+      "vertices": 4016,
+      "faces": 3437,
+      "native_raw_positions_sha256": "74046b74a59e1b0be4ec604fe52c0be5b8f934d7d270a6dc99d31a1b2d071dfe"
+    },
+    {
+      "mesh": "Native twice-divided compound leaf • 03",
+      "vertices": 4016,
+      "faces": 3437,
+      "native_raw_positions_sha256": "0b1ffcfb27d0b106b7b9588fb3c9d85c95f5118eba3d6666b12b26a2c48b469e"
+    },
+    {
+      "mesh": "Native twice-divided compound leaf • 04",
+      "vertices": 3900,
+      "faces": 3337,
+      "native_raw_positions_sha256": "c8a9e52c1044e6d634501b0bae22cf4be62551dd6126e26924d96a0eb2d5bcd7"
+    },
+    {
+      "mesh": "Native twice-divided compound leaf • 05",
+      "vertices": 2900,
+      "faces": 2481,
+      "native_raw_positions_sha256": "ca1b2e4e9381d2247c910a66db14d0d2b74a0d4e43a715f98d0176282b3dc1bb"
+    },
+    {
+      "mesh": "Native twice-divided compound leaf • 06",
+      "vertices": 3340,
+      "faces": 2857,
+      "native_raw_positions_sha256": "2afabacdf6c165fa33ee29f3fbd1ba6f2b4f79f40f711ee7c70ab4ca97b47e4a"
+    },
+    {
+      "mesh": "Actual flowering anatomy variant 0",
+      "vertices": 3034,
+      "faces": 2330,
+      "native_raw_positions_sha256": "f897b5dbcbd38b55bf802ca64e82bd0b19beb2b81c745dc3a803652578d57c00"
+    },
+    {
+      "mesh": "Actual flowering anatomy variant 1",
+      "vertices": 3249,
+      "faces": 2495,
+      "native_raw_positions_sha256": "0fe7199525e0152e4ab4ac15e5e5d196978979bc9f0317ce51d52f3b0f23054d"
+    },
+    {
+      "mesh": "Actual flowering anatomy variant 2",
+      "vertices": 3464,
+      "faces": 2660,
+      "native_raw_positions_sha256": "520358ba0a17d951e63a9a7b240424f1f4f1efd1514297388571162b9f5c20fa"
+    },
+    {
+      "mesh": "Actual flowering anatomy variant 3",
+      "vertices": 3679,
+      "faces": 2825,
+      "native_raw_positions_sha256": "af8f790a87af801eb4195c6298213c59e687cb9f65220d0f3c892109c01b9426"
+    },
+    {
+      "mesh": "Actual flowering anatomy variant 4",
+      "vertices": 3034,
+      "faces": 2330,
+      "native_raw_positions_sha256": "7577829f1f08dd7b1377d2d7c1881da98b0aecf3a8012fab31bbd5616980ec17"
+    },
+    {
+      "mesh": "Actual flowering anatomy variant 5",
+      "vertices": 3249,
+      "faces": 2495,
+      "native_raw_positions_sha256": "3ff38901a9f62f0207cc53b16698947ea58a0bee51c1c54d5f5fdbc03709d594"
+    },
+    {
+      "mesh": "Green actual capsule 0",
+      "vertices": 252,
+      "faces": 234,
+      "native_raw_positions_sha256": "4d5cc085e0d0db2bb1d013f1d19db2f36a2558c9a749d89bab0f3d8af8effad6",
+      "actual_linked_native_actor_count": 57
+    },
+    {
+      "mesh": "Dry actual capsule 0",
+      "vertices": 252,
+      "faces": 234,
+      "native_raw_positions_sha256": "4d5cc085e0d0db2bb1d013f1d19db2f36a2558c9a749d89bab0f3d8af8effad6",
+      "actual_linked_native_actor_count": 57
+    },
+    {
+      "mesh": "Green actual capsule 1",
+      "vertices": 252,
+      "faces": 234,
+      "native_raw_positions_sha256": "becc17bf85ac81f3441409feeb3a3fe9ad97d1ce0d022ec2b232d0ccb8ea36c6",
+      "actual_linked_native_actor_count": 61
+    },
+    {
+      "mesh": "Dry actual capsule 1",
+      "vertices": 252,
+      "faces": 234,
+      "native_raw_positions_sha256": "becc17bf85ac81f3441409feeb3a3fe9ad97d1ce0d022ec2b232d0ccb8ea36c6",
+      "actual_linked_native_actor_count": 61
+    }
+  ],
+  "actual_original_source_unused_recipe_rows": [
+    {
+      "recipe_name": "Green actual capsule 2",
+      "source_recipe_vertices": 252,
+      "source_recipe_faces": 234,
+      "source_recipe_raw_position_sha256": "afa9fbf84e1dfc35231ee19d1caf85f8e889a49ac18a4d138e8c73b19653a26d",
+      "actual_native_linked_actor_count": 0,
+      "actual_native_unlinked_datablock_present": false,
+      "actual_source_only_recipe_not_claimed_linked_native": true
+    },
+    {
+      "recipe_name": "Dry actual capsule 2",
+      "source_recipe_vertices": 252,
+      "source_recipe_faces": 234,
+      "source_recipe_raw_position_sha256": "afa9fbf84e1dfc35231ee19d1caf85f8e889a49ac18a4d138e8c73b19653a26d",
+      "actual_native_linked_actor_count": 0,
+      "actual_native_unlinked_datablock_present": false,
+      "actual_source_only_recipe_not_claimed_linked_native": true
+    },
+    {
+      "recipe_name": "Green actual capsule 3",
+      "source_recipe_vertices": 252,
+      "source_recipe_faces": 234,
+      "source_recipe_raw_position_sha256": "456b3bfae773878ad6a8c2c92cb685cf493d2a87a0b28f5739964fbf31833f03",
+      "actual_native_linked_actor_count": 0,
+      "actual_native_unlinked_datablock_present": false,
+      "actual_source_only_recipe_not_claimed_linked_native": true
+    },
+    {
+      "recipe_name": "Dry actual capsule 3",
+      "source_recipe_vertices": 252,
+      "source_recipe_faces": 234,
+      "source_recipe_raw_position_sha256": "456b3bfae773878ad6a8c2c92cb685cf493d2a87a0b28f5739964fbf31833f03",
+      "actual_native_linked_actor_count": 0,
+      "actual_native_unlinked_datablock_present": false,
+      "actual_source_only_recipe_not_claimed_linked_native": true
+    }
+  ],
+  "actual_original_source_unused_fruit_variant_ids": [
+    2,
+    3
+  ],
+  "all_actual_original_fruit_actor_donor_assignments_exact": true,
+  "actual_original_fruit_variant_counts": {
+    "Green actual capsule 1": 61,
+    "Dry actual capsule 1": 61,
+    "Green actual capsule 0": 57,
+    "Dry actual capsule 0": 57
+  },
+  "actual_native_all_organ_owner_counts": {
+    "leaf": 2822,
+    "flower": 725,
+    "fruit": 236
+  },
+  "actual_native_all_organ_seat_key_count": 208065,
+  "actual_organ_source_native_max_location_error_m": 0.0,
+  "old_original_binary_scene_identity_not_claimed": true,
+  "complete_native_original_stock_scope_pass": true
+}

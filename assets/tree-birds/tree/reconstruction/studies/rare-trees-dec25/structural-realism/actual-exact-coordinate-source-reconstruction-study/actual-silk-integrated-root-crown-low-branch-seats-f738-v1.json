@@ -1,0 +1,167 @@
+{
+  "scope": "Mature f738 actual connected V3 root crown retained original five low juvenile branch proximal source seating point classifications, not full physical union topology.",
+  "actual_mature_v3_numeric_sha256": "3ba1f7f78404bf52449e28254f73d4f65c143bfcdd1b36dfd84e001f6cdf5621",
+  "rows": [
+    {
+      "axis": 451,
+      "actual_cap_center_inside": true,
+      "actual_tip_center_inside": false,
+      "actual_first_cap_vertices_inside": 11,
+      "actual_centerline_rings_inside": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "actual_all_six_ray_fan_classifications_agree": true,
+      "actual_world_cap_center": [
+        -0.024317222128791564,
+        0.016248584534464913,
+        0.22088335589929062
+      ],
+      "actual_world_tip_center": [
+        0.4705594371665608,
+        0.09912499785423279,
+        0.6727759296243842
+      ]
+    },
+    {
+      "axis": 453,
+      "actual_cap_center_inside": true,
+      "actual_tip_center_inside": false,
+      "actual_first_cap_vertices_inside": 11,
+      "actual_centerline_rings_inside": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "actual_all_six_ray_fan_classifications_agree": true,
+      "actual_world_cap_center": [
+        0.11407028409567746,
+        0.041233785027130085,
+        0.4700260704213923
+      ],
+      "actual_world_tip_center": [
+        -0.43912374702366913,
+        0.2893304066224532,
+        0.9113047935745933
+      ]
+    },
+    {
+      "axis": 455,
+      "actual_cap_center_inside": true,
+      "actual_tip_center_inside": false,
+      "actual_first_cap_vertices_inside": 11,
+      "actual_centerline_rings_inside": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "actual_all_six_ray_fan_classifications_agree": true,
+      "actual_world_cap_center": [
+        0.08424087783152406,
+        0.12964523990045895,
+        0.7961528897285461
+      ],
+      "actual_world_tip_center": [
+        0.40855503353205597,
+        -0.49894746325232764,
+        1.2207836671309038
+      ]
+    },
+    {
+      "axis": 457,
+      "actual_cap_center_inside": true,
+      "actual_tip_center_inside": false,
+      "actual_first_cap_vertices_inside": 11,
+      "actual_centerline_rings_inside": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "actual_all_six_ray_fan_classifications_agree": true,
+      "actual_world_cap_center": [
+        0.08707396279681813,
+        0.07503068447113037,
+        1.1112183874303645
+      ],
+      "actual_world_tip_center": [
+        0.5716316320679404,
+        0.5309504270553589,
+        1.6457855376330288
+      ]
+    },
+    {
+      "axis": 459,
+      "actual_cap_center_inside": true,
+      "actual_tip_center_inside": false,
+      "actual_first_cap_vertices_inside": 11,
+      "actual_centerline_rings_inside": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "actual_all_six_ray_fan_classifications_agree": true,
+      "actual_world_cap_center": [
+        0.10097492689436133,
+        0.09874236515977165,
+        1.3369386304508557
+      ],
+      "actual_world_tip_center": [
+        -0.42868824167685077,
+        0.1872639236125079,
+        1.8701162446628918
+      ]
+    }
+  ],
+  "actual_all_low_branch_root_centers_inside_and_tip_centers_outside": true
+}

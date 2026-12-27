@@ -1,0 +1,42 @@
+{
+  "actualEditableMeshes": 37,
+  "actualEditableObjects": 94,
+  "actualIndependentNativeSavedStockPass": true,
+  "actualNativeAuthorSHA256": "fd327343702acf841f708979503ba0a65f512c9aedab7199f440b7edec5357c0",
+  "actualNativeMaster": {
+    "bytes": 49576305,
+    "path": "rising-sun-redbud/reconstructed-native-four-buttress-v3/Redbud-Fresh-Four-Buttress-Basal-Cambium.blend",
+    "sha256": "bce6af0c8c0dc6fc00295fbf92dda678bf2ead005fb64c12b3297fcc1ed29b18"
+  },
+  "actualOpticsPending": true,
+  "actualStationCount": 23729,
+  "actualWoodPolygons": 93591,
+  "kind": "Actual reopened independent Redbud four-buttress stock passed; optical and bark author pending; no historical or remote native binary recovery claim",
+  "members": [
+    {
+      "bytes": 117169,
+      "path": "../rising-sun-redbud/reconstructed-native-four-buttress-v3-stock-v63/actual-native-stock.json",
+      "sha256": "e2e5d9ed217d303c37f2d825d24d639938c4fbfcec6ce03d466f5cf27f6e3f44"
+    },
+    {
+      "bytes": 1799,
+      "path": "../rising-sun-redbud/reconstructed-native-four-buttress-v3-stock-v63/actual-native-stock.log",
+      "sha256": "35b12734fc85e085b7e4e87b60e44a0d1419d17f2bee068ca2fbc68b64711edc"
+    },
+    {
+      "bytes": 3003,
+      "path": "DEC27-REDBUD-ACTUAL-FOUR-BUTTRESS-NATIVE-AUTHOR-PASS.json",
+      "sha256": "27e837c9026987d56d8cc6ccc419cd8ac8a752a7bf4e462d21a93b037510aaaa"
+    },
+    {
+      "bytes": 22230,
+      "path": "probe_reconstructed_native_stock_v6_3_float_input_candidate.py",
+      "sha256": "5e35c44d54dda72a4e8516ea0847340ed55ff580ea27362156bfc005ea593852"
+    },
+    {
+      "bytes": 7180,
+      "path": "run_reconstructed_native_stock_v6_3_float_input_candidate.py",
+      "sha256": "7c89be10a49e0dfc0547a2aac9e6e3e1d705a2a5333c2e2a35a7d80b065c71fa"
+    }
+  ]
+}

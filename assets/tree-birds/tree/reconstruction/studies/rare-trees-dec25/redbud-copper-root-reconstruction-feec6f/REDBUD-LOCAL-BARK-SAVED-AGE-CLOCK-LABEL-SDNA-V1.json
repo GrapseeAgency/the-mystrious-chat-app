@@ -1,0 +1,28 @@
+{
+  "actualAuthorSHA256": "84035c8948a46689203eb33861e1b53e5d07ccc11dd32962b98109da90877764",
+  "actualDecodedRawSHA256": "0eadb7f5bf2ea730129180346178e433df356bad7f54b9ef69995ab96be6ae75",
+  "actualDiagnosisPass": true,
+  "actualFailedStockLogSHA256": "f53198af7733dc74bd2d3637a0a3491fe2976b47360c69bafb22c7c703e0a784",
+  "actualFullOriginalSourceLabel": "Local cambial age clock (editorial growth only; seasons hold mature age)",
+  "actualMasterSHA256": "d3217ad69e63b518bd982677120245dc3b717d0bae446c86ba2dbc8dab0a79b5",
+  "actualRawLabelFieldBytes": 64,
+  "actualStoredNodes": [
+    {
+      "actualExactSourcePrefix": true,
+      "actualNodeIDName": "ShaderNodeValue",
+      "actualNodeName": "Value",
+      "actualStoredLabel": "Local cambial age clock (editorial growth only; seasons hold ma",
+      "actualStoredLabelLength": 63
+    },
+    {
+      "actualExactSourcePrefix": true,
+      "actualNodeIDName": "ShaderNodeValue",
+      "actualNodeName": "Value",
+      "actualStoredLabel": "Local cambial age clock (editorial growth only; seasons hold ma",
+      "actualStoredLabelLength": 63
+    }
+  ],
+  "actualVerifiedNativeSavedLabel": "Local cambial age clock (editorial growth only; seasons hold ma",
+  "kind": "Actual Redbud saved bark stock fail diagnosed from pure raw SDNA bNode fields; original full source age label truncated by stored bNode char field, shader graph bytes and author custody unchanged; native stock correction pending",
+  "nativeStarted": false
+}
