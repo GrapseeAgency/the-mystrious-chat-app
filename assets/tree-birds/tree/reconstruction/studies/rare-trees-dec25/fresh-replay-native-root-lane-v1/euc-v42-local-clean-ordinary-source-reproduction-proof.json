@@ -1,0 +1,100 @@
+{
+  "actual_checkout_commit": "ce429b07b38cd8898c6b599bff73edc7fdb766ba",
+  "actual_exact_input_count": 26,
+  "actual_generated_exact": [
+    {
+      "bytes": 9437184,
+      "filename": "phase-neighbor.raw",
+      "sha256": "9e84c378a64885e67ce93522f3b644759ebae15e165df3489739b6dcabae64ae",
+      "stage": "cache"
+    },
+    {
+      "bytes": 9437184,
+      "filename": "phase-primary.raw",
+      "sha256": "34e7a24df9dcea06f5cd0b06d3796ba956dfd66f08a467de453b73468fad69ef",
+      "stage": "cache"
+    },
+    {
+      "bytes": 2085,
+      "filename": "replay-proof.json",
+      "sha256": "21dfcfd3449be25b07deedeb6fb08dffdf98dfa12ebc56159f9b5e08d14b10c1",
+      "stage": "cache"
+    },
+    {
+      "bytes": 30382740,
+      "filename": "source-expectations.json",
+      "sha256": "89cab99c9e275e21aa06fce865107c757fd8229bc1d36f28fc801c52808e7d2a",
+      "stage": "cache"
+    },
+    {
+      "bytes": 274956,
+      "filename": "new-root-full.f32",
+      "sha256": "e36edf6f4d2b496728bce4d51b30c7d141b843db98f7bcf34b534a9ad9d5a288",
+      "stage": "chart"
+    },
+    {
+      "bytes": 86060,
+      "filename": "source-proof.json",
+      "sha256": "242144eb3c4c98dbca9acfaab4a70bc30855fa33a3a47d45fb500852c43bb8d3",
+      "stage": "chart"
+    },
+    {
+      "bytes": 274956,
+      "filename": "new-adult-bole-root-target.f32",
+      "sha256": "3431d1a5d43da60444c83d63e390e36ddf63e1183a90a7754d08d88af874a125",
+      "stage": "late"
+    },
+    {
+      "bytes": 35828,
+      "filename": "source-proof.json",
+      "sha256": "104635cf571a61441fbf658c7f1cde786f36f96d9dd278ae3b28b70bff4f0ea0",
+      "stage": "late"
+    },
+    {
+      "bytes": 519552,
+      "filename": "new-curl-pose.f32",
+      "sha256": "43ca3dfdbac62bd3fcd985d9d7a32bc76c4394fbf47a46c65ab943bba6da2c66",
+      "stage": "peel"
+    },
+    {
+      "bytes": 29509,
+      "filename": "source-proof.json",
+      "sha256": "7f0ceca0c3247a9e34dbad63757715ce46ee58219d8d3e8fafa4a0de115aefd3",
+      "stage": "peel"
+    },
+    {
+      "bytes": 133013,
+      "filename": "source-proof.json",
+      "sha256": "88047cb8a32f285720b2b699a9f984878c84907844202580691c3c36bcc67f7c",
+      "stage": "combined"
+    },
+    {
+      "bytes": 9437184,
+      "filename": "cortex-field.raw",
+      "sha256": "d9d7138c99b7a3fdce4b38274ddd891b901d74295a05c4e32d7cde9aaeb96f11",
+      "stage": "fields"
+    },
+    {
+      "bytes": 4883,
+      "filename": "source-proof.json",
+      "sha256": "37fadd5be49009fd884f16be2d81c37708deca07425c72a6635b51856d715a43",
+      "stage": "fields"
+    },
+    {
+      "bytes": 259776,
+      "filename": "paired-host-normal-correction.f32",
+      "sha256": "d87bc80c5daca39d7e2773fdfab4699c90e3d8d3a27f53ccd967e4f95f4caf05",
+      "stage": "clearance"
+    },
+    {
+      "bytes": 107163,
+      "filename": "source-proof.json",
+      "sha256": "73f5f86931011dd1037d6d30a9ff7aa6915b57023d7967ca6c103a2c092081b9",
+      "stage": "clearance"
+    }
+  ],
+  "actual_generated_file_count": 15,
+  "actual_source_contract_sha256": "1d5b46ad1ec822479769927a353c76497ecad77e5e76ba86f8da5019e5418369",
+  "actual_total_generated_bytes": 60422073,
+  "scope": "Actual ordinary checkout cold source reconstruction; no copied cache or native binary"
+}
