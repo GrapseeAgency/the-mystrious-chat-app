@@ -1,0 +1,14 @@
+{
+  "actual_independent_static_scope": "physical-shell",
+  "actual_independent_static_scope_candidate_ready": true,
+  "actual_native_master_sha256": "bb91aa852331a356f2d78c11b53b8c0590ee4e08639518a6b31f18bcce11d8af",
+  "actual_v611_actual_native_bulk_field_count": 31,
+  "actual_v611_physical_paper_material_roles_and_opacity_graph_exact": true,
+  "actual_v61_closed_source_shell_count": 45,
+  "actual_v61_evaluated_bole_host_sample_nodes": 8,
+  "actual_v61_native_raw_faces": 10620,
+  "actual_v61_native_raw_vertices": 10710,
+  "actual_v61_source_clock_intervals_exact": true,
+  "actual_v61_source_literal_host_fields_exact": true,
+  "actual_v61_source_receipt_sha256": "43f60a5f871d802fdf92c03c902f7a90c05d558896d8c24c1ba5b91c9757800f"
+}

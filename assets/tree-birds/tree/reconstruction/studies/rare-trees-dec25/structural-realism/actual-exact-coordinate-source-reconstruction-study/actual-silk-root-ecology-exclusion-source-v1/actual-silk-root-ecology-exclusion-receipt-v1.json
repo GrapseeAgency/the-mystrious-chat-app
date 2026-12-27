@@ -1,0 +1,21 @@
+{
+  "scope": "Actual all-age Silk integrated root source conservative swept XY exclusion for future true grass blades, both native source fans and actual original terrain local per-cell min/max vertex envelope. No actual source new grass author yet. Excluded every root surface potentially occupying actual abovegrade blade slab; physical 15mm visual margin. Source exact new roots and old terrain unchanged.",
+  "actual_root_source_numeric_sha256": "9fe76871b10e261839c0bcd5a2178e01e88bed0674906506da89b7d8be37179a",
+  "actual_original_terrain_source_sha256": "20448fd302cd2aa0de44dceb1103298c34cbc2f42b66f2b8ee54135adeb516aa",
+  "actual_root_key_intervals": 57,
+  "actual_source_projected_tri_interval_checks": 962844,
+  "actual_proven_buried_triangle_intervals": 296998,
+  "actual_proven_above_blade_triangle_intervals": 80328,
+  "actual_potential_root_overlap_triangle_intervals": 585518,
+  "actual_grid_origin_m": -1.35,
+  "actual_grid_cell_m": 0.005,
+  "actual_grid_shape": [
+    540,
+    540
+  ],
+  "actual_excluded_cells_before_margin": 25236,
+  "actual_excluded_cells_with_margin": 27968,
+  "actual_actual_visual_margin_m": 0.015,
+  "actual_source_exclusion_numeric_sha256": "1f37fe570dda3d259108e304b1028544c8d63ac974189014fbad25d7dea02ffe",
+  "actual_source_exclusion_numeric_bytes": 30304
+}

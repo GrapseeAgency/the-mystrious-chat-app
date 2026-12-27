@@ -1,0 +1,12 @@
+{
+  "scope": "Independent entire new grass quad AABB all four additive source shape corners, actual root swept exclusion and old mineral donor triangle mask, local true terrain slab. Complete faces (not merely vertices) enclosed for all pressure/growth weights in [0,1]; native/visual held.",
+  "actual_new_source_sha256": "adc9be9918318f44d911e8f20126a023abcb7236667bd5808079b4b9cce86f79",
+  "actual_actual_source_faces": 18970,
+  "actual_new_individual_blades": 1897,
+  "actual_min_face_slab_m": -0.0011804867535829544,
+  "actual_max_face_slab_m": 0.10905193164944649,
+  "actual_min_quad_area_across_all_shape_corners_m2": 3.07683871642761e-07,
+  "actual_held_count": 0,
+  "actual_held_rows": [],
+  "actual_full_source_face_swept_root_mineral_slab_pass": true
+}

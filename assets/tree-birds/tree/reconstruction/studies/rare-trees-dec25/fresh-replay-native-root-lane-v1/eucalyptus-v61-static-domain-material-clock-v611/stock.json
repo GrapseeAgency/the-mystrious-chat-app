@@ -1,0 +1,114 @@
+{
+  "actual_all_15_physical_paper_role_graphs": [
+    {
+      "actual_material_role": "Replayed dry old outer physical paper rind",
+      "actual_original_phase_temporal_graph_drivers_exact": true,
+      "actual_source_group": null,
+      "actual_v50_literal_palette_and_physical_rind_properties_exact": true
+    },
+    {
+      "actual_material_role": "Replayed pale fibrous real paper underside",
+      "actual_original_phase_temporal_graph_drivers_exact": true,
+      "actual_source_group": null,
+      "actual_v50_literal_palette_and_physical_rind_properties_exact": true
+    },
+    {
+      "actual_material_role": "Replayed oxidized thin torn edge",
+      "actual_original_phase_temporal_graph_drivers_exact": true,
+      "actual_source_group": null,
+      "actual_v50_literal_palette_and_physical_rind_properties_exact": true
+    },
+    {
+      "actual_material_role": "V43 additive mature dry cortex \u00b7 Replayed dry old outer physic",
+      "actual_original_phase_temporal_graph_drivers_exact": true,
+      "actual_source_group": 43,
+      "actual_v50_literal_palette_and_physical_rind_properties_exact": true
+    },
+    {
+      "actual_material_role": "V43 additive mature dry cortex \u00b7 Replayed pale fibrous real pa",
+      "actual_original_phase_temporal_graph_drivers_exact": true,
+      "actual_source_group": 43,
+      "actual_v50_literal_palette_and_physical_rind_properties_exact": true
+    },
+    {
+      "actual_material_role": "V43 additive mature dry cortex \u00b7 Replayed oxidized thin torn e",
+      "actual_original_phase_temporal_graph_drivers_exact": true,
+      "actual_source_group": 43,
+      "actual_v50_literal_palette_and_physical_rind_properties_exact": true
+    },
+    {
+      "actual_material_role": "V44 secondary older dry cortex \u00b7 Replayed dry old outer physic",
+      "actual_original_phase_temporal_graph_drivers_exact": true,
+      "actual_source_group": 44,
+      "actual_v50_literal_palette_and_physical_rind_properties_exact": true
+    },
+    {
+      "actual_material_role": "V44 secondary older dry cortex \u00b7 Replayed pale fibrous real pa",
+      "actual_original_phase_temporal_graph_drivers_exact": true,
+      "actual_source_group": 44,
+      "actual_v50_literal_palette_and_physical_rind_properties_exact": true
+    },
+    {
+      "actual_material_role": "V44 secondary older dry cortex \u00b7 Replayed oxidized thin torn e",
+      "actual_original_phase_temporal_graph_drivers_exact": true,
+      "actual_source_group": 44,
+      "actual_v50_literal_palette_and_physical_rind_properties_exact": true
+    },
+    {
+      "actual_material_role": "V45 primary exposed older rind",
+      "actual_original_phase_temporal_graph_drivers_exact": true,
+      "actual_source_group": 45,
+      "actual_v50_literal_palette_and_physical_rind_properties_exact": true
+    },
+    {
+      "actual_material_role": "V45 primary pale fibrous underside",
+      "actual_original_phase_temporal_graph_drivers_exact": true,
+      "actual_source_group": 45,
+      "actual_v50_literal_palette_and_physical_rind_properties_exact": true
+    },
+    {
+      "actual_material_role": "V45 primary oxidized torn lip",
+      "actual_original_phase_temporal_graph_drivers_exact": true,
+      "actual_source_group": 45,
+      "actual_v50_literal_palette_and_physical_rind_properties_exact": true
+    },
+    {
+      "actual_material_role": "V61 actual retained host-bound Replayed dry old outer physical ",
+      "actual_original_phase_temporal_graph_drivers_exact": true,
+      "actual_source_group": 61,
+      "actual_v50_literal_palette_and_physical_rind_properties_exact": true
+    },
+    {
+      "actual_material_role": "V61 actual retained host-bound Replayed pale fibrous real paper",
+      "actual_original_phase_temporal_graph_drivers_exact": true,
+      "actual_source_group": 61,
+      "actual_v50_literal_palette_and_physical_rind_properties_exact": true
+    },
+    {
+      "actual_material_role": "V61 actual retained host-bound Replayed oxidized thin torn edge",
+      "actual_original_phase_temporal_graph_drivers_exact": true,
+      "actual_source_group": 61,
+      "actual_v50_literal_palette_and_physical_rind_properties_exact": true
+    }
+  ],
+  "actual_cohort_material_source_receipt_sha256": "d7f477f6fbac817570faa848a6fe82008cf4cc532b6b9a3470a60d200ffaad4c",
+  "actual_exact_original_and_new_source_image_rows": [
+    {
+      "name": "E5 living cork \u00b7 first local exposed phase and torn margins",
+      "sha256": "34e7a24df9dcea06f5cd0b06d3796ba956dfd66f08a467de453b73468fad69ef"
+    },
+    {
+      "name": "E5 neighbouring exposure phase \u00b7 natural weather and overlap",
+      "sha256": "9e84c378a64885e67ce93522f3b644759ebae15e165df3489739b6dcabae64ae"
+    },
+    {
+      "name": "Replayed actual phase-boundary mineral fibre and rind weather",
+      "sha256": "d9d7138c99b7a3fdce4b38274ddd891b901d74295a05c4e32d7cde9aaeb96f11"
+    }
+  ],
+  "actual_independent_static_scope": "material-clock",
+  "actual_independent_static_scope_candidate_ready": true,
+  "actual_native_master_sha256": "bb91aa852331a356f2d78c11b53b8c0590ee4e08639518a6b31f18bcce11d8af",
+  "actual_source_live_cortex_graph_sha256": "cf75112bd331b2a3339d2c633c6e7355af2128bd67249eef68fafc0b8cce1051",
+  "actual_v50_palette_source_ramps_exact": true
+}

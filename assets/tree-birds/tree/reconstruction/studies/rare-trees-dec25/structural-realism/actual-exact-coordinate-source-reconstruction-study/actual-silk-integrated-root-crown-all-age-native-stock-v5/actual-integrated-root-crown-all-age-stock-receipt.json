@@ -1,0 +1,93 @@
+{
+  "scope": "Actual editable integrated six-root crown all-age native author/readback. Old root0 original data and all six root objects archived untouched, old 22,731 original keys and all4,607 organ local/gates exact, source new58 keys and source sampled native positions. No final artistic acceptance.",
+  "actual_source_all_age_receipt_sha256": "d35ffec0f47c0c803891813e83abcd9fbd14dbdc898f2f4976471bfc55edb79a",
+  "actual_source_full_contact_seal_sha256": "298f58563dc551873a8cff4ad02732e59546317df8d1c08fc45ba996aa659a08",
+  "actual_native_mature_optic_receipt_sha256": "dee570bf30dcf17d91c52416550c48dcd38a6ca3e73637976a241215ce2c379e",
+  "actual_historical_old_native_wood_keys_preserved": 22731,
+  "actual_old_shape_time_64hash_sha256": "9d2742035ad8c083311d8c5645b29898030c1b58a47445d1d14af90c1fb9f436",
+  "actual_original_organ_action_rows_preserved": 4607,
+  "actual_new_native_shape_keys": 58,
+  "actual_new_native_vertices": 4225,
+  "actual_new_native_faces": 4357,
+  "actual_old_mesh_archived": "Wood taper | 000",
+  "actual_old_root_actors_hidden_archived": [
+    "001 \u2022 root toe",
+    "002 \u2022 root toe",
+    "003 \u2022 root toe",
+    "004 \u2022 root toe",
+    "005 \u2022 root toe",
+    "006 \u2022 root toe"
+  ],
+  "actual_native_source_samples": [
+    {
+      "frame": 1.0,
+      "actual_native_source_max_coordinate_error_m": 0.0,
+      "actual_native_vertex_count": 4225,
+      "actual_native_polygon_count": 4357
+    },
+    {
+      "frame": 43.0,
+      "actual_native_source_max_coordinate_error_m": 5.2981906528692946e-08,
+      "actual_native_vertex_count": 4225,
+      "actual_native_polygon_count": 4357
+    },
+    {
+      "frame": 114.5,
+      "actual_native_source_max_coordinate_error_m": 1.1069434036059533e-07,
+      "actual_native_vertex_count": 4225,
+      "actual_native_polygon_count": 4357
+    },
+    {
+      "frame": 115.0,
+      "actual_native_source_max_coordinate_error_m": 0.0,
+      "actual_native_vertex_count": 4225,
+      "actual_native_polygon_count": 4357
+    },
+    {
+      "frame": 220.5,
+      "actual_native_source_max_coordinate_error_m": 1.1920928955078125e-07,
+      "actual_native_vertex_count": 4225,
+      "actual_native_polygon_count": 4357
+    },
+    {
+      "frame": 221.0,
+      "actual_native_source_max_coordinate_error_m": 5.960464477539063e-08,
+      "actual_native_vertex_count": 4225,
+      "actual_native_polygon_count": 4357
+    },
+    {
+      "frame": 338.0,
+      "actual_native_source_max_coordinate_error_m": 0.0,
+      "actual_native_vertex_count": 4225,
+      "actual_native_polygon_count": 4357
+    },
+    {
+      "frame": 450.5,
+      "actual_native_source_max_coordinate_error_m": 2.1549371576057297e-07,
+      "actual_native_vertex_count": 4225,
+      "actual_native_polygon_count": 4357
+    },
+    {
+      "frame": 451.0,
+      "actual_native_source_max_coordinate_error_m": 0.0,
+      "actual_native_vertex_count": 4225,
+      "actual_native_polygon_count": 4357
+    },
+    {
+      "frame": 738.0,
+      "actual_native_source_max_coordinate_error_m": 0.0,
+      "actual_native_vertex_count": 4225,
+      "actual_native_polygon_count": 4357
+    },
+    {
+      "frame": 840.0,
+      "actual_native_source_max_coordinate_error_m": 0.0,
+      "actual_native_vertex_count": 4225,
+      "actual_native_polygon_count": 4357
+    }
+  ],
+  "actual_native_full_artistic_acceptance_held": true,
+  "actual_native_master_sha256": "ddeb1baf2837ee63a5fab265731701d68e3772e0e80cc8bc2e28afc5cb2d3013",
+  "actual_native_author_receipt_sha256": "5a93ed91ef2f228c129667d0db7caddd6f364e09bf18a4176bab60763fa57a54",
+  "actual_integrated_root_crown_all_age_native_stock_pass": true
+}

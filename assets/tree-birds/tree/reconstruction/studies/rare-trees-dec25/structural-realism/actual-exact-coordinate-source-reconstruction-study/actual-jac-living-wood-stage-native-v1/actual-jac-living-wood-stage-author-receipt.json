@@ -1,0 +1,64 @@
+{
+  "scope": "Actual standalone native Jac living wood stage: existing 23,484 source keys radially corrected, added 209 true subordinate branchlets; all historical complete V2 wood lineage metadata exact. No foliage/reproductive authoring, no final art.",
+  "actual_original_wood_axes": 593,
+  "actual_new_wood_axes": 802,
+  "actual_existing_wood_keys_corrected": 23484,
+  "actual_original_historical_wood_metadata_exact": true,
+  "actual_added_true_branchlets": 209,
+  "actual_max_existing_ring_center_translation_m": 2.1541307063838344e-07,
+  "actual_nominal_live_tip_diameter_plan": [
+    {
+      "frame": 1,
+      "old_nominal_base_mm": 73.82480118973382,
+      "corrected_base_mm": 4.7106337352502825
+    },
+    {
+      "frame": 30,
+      "old_nominal_base_mm": 105.68187089277428,
+      "corrected_base_mm": 8.247997180459286
+    },
+    {
+      "frame": 175,
+      "old_nominal_base_mm": 240.57438741738662,
+      "corrected_base_mm": 45.18193390590012
+    },
+    {
+      "frame": 380,
+      "old_nominal_base_mm": 449.848225947494,
+      "corrected_base_mm": 365.2893481344985
+    },
+    {
+      "frame": 534,
+      "old_nominal_base_mm": 480.24632499999984,
+      "corrected_base_mm": 479.69999999999993
+    },
+    {
+      "frame": 738,
+      "old_nominal_base_mm": 480.24632499999984,
+      "corrected_base_mm": 479.69999999999993
+    },
+    {
+      "frame": 822,
+      "old_nominal_base_mm": 480.24632499999984,
+      "corrected_base_mm": 479.69999999999993
+    }
+  ],
+  "actual_original_leaf_actor_count": 2822,
+  "actual_original_flower_actor_count": 725,
+  "actual_original_fruit_actor_count": 236,
+  "actual_original_foliage_reproductive_metadata_exact": true,
+  "actual_original_clock_camera_metadata_exact": true,
+  "provenance": {
+    "scope": "Distinct Jac living wood/cambium source from actual independent original V1, prior complete native living-crown timeout preserved. Only actual original artist wood anatomy/cortex and genuine branchlets replayed, not foliage/reproductive or historical native binary identity.",
+    "source_original_artist_sha256": "ba9a30cdb3608ae7326e04d6a557226fe68ada3536e5058cc2b485ca0994a5f2",
+    "actual_original_master_sha256": "1f76cca8f3135f53ac4943bdfdc5a6fc942122ae5a01e5ccbf10ebee80706970",
+    "actual_original_author_sha256": "016e353a75b5f2d900b1a63d33fe1c4d6bd0c4cb3628d118e7141cc8f89d65c6",
+    "actual_original_stock_sha256": "776902c818f5121b0b9a4faac0dd2c9459d5048084929930bcb7b4e870854259",
+    "actual_original_raw_living_geometry_sha256": "3a90241427b189fde12f43c9c9b321691753b0c858cbb6ee2772ac549108ab0f",
+    "actual_prior_complete_author_timeout_log_sha256": "feb30d2cc5dbd2a8cc88ecef0a94eab1356337e45526905bd556c9eebea54503"
+  },
+  "actual_saved_master_sha256": "e6921f907bf1bb4ed015826dc2454d5a4c307e7e75d84dc70f88c6a6cc483d2c",
+  "actual_saved_master_bytes": 38368836,
+  "actual_saved_author_sha256": "8f04fdd98aed7fac81510b43a400658483ac7af324c4f5248de1f5adc68acfcd",
+  "actual_wood_stage_native_author_pass": true
+}
