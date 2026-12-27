@@ -1,0 +1,50 @@
+{
+  "actual_max_source_seat_serialization_roundoff_m": 6.1827662863389e-08,
+  "actual_v411_exact_reconstructed_active_donor_meshes": 804,
+  "actual_v411_hash_mismatches": 0,
+  "actual_v41_persisted_leaf_donor_hash_mismatches": 804,
+  "files": [
+    {
+      "bytes": 1457,
+      "path": "Ginkgo-Tagged-Terminal-Renewal-V41-Actual-New-Annual-Leaf-Pose-Readable-Source-Closure.json",
+      "sha256": "6f7fbbe09953bc1d6eaf7705805447d70a80ce22c34703d7bb11b9bc7e5b018c"
+    },
+    {
+      "bytes": 6045,
+      "path": "ginkgo_tagged_annual_shoot_chronology_macro_source.py",
+      "sha256": "84e74446c3ecaa411c21431ad7cb6ed9105a837e126b26c96a9b0c7de0ff0278"
+    },
+    {
+      "bytes": 27164,
+      "path": "Ginkgo-Tagged-Annual-Shoot-Chronology-Macro-Source-Plan.json",
+      "sha256": "fe0627c43f9c4eabeba4cdb6267c5eb53c525d415f6dd5671cd711c28a545852"
+    },
+    {
+      "bytes": 8199,
+      "path": "ginkgo_tagged_annual_shoot_chronology_macro_v2_source.py",
+      "sha256": "945e04fe46b3a78fcdd55d5733ec97855baa2438a85689ab71381172d667e36f"
+    },
+    {
+      "bytes": 682,
+      "path": "Ginkgo-Tagged-Annual-Shoot-Chronology-Macro-V2-Source-Pose-Precision-Hold-Receipt.json",
+      "sha256": "6e59709b480c483ff9aeafdead0c9665a15406aab94ca2a5856b9735efe3cbb5"
+    },
+    {
+      "bytes": 4833,
+      "path": "correct_ginkgo_tagged_annual_leaf_v411_pose_precision_source.py",
+      "sha256": "7257159b6e01334abd324aaa9fa7595da9603f4a215ae91138f02499a48747d6"
+    },
+    {
+      "bytes": 2106409,
+      "path": "Ginkgo-Tagged-Terminal-Renewal-V411-Exact-Active-Leaf-Pose-Source.json",
+      "sha256": "415dcd63ea6b518fc72963aa6ca4a4a257efa1c394b48f9572a6772b8777992f"
+    },
+    {
+      "bytes": 1516,
+      "path": "Ginkgo-Tagged-Terminal-Renewal-V411-Actual-Pose-Precision-Source-Receipt.json",
+      "sha256": "78dec1eeac9b94976620b919fa737e9d11165a646a507812a75cc8aeeb4454ee"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.tagged-annual-leaf-v411-actual-source-pose-serialization-correction-readable-closure",
+  "scope": "Actual V2 macro source preflight hold preserved. All804 original exact active donor SHA mismatches reproduced from serialized V41 f32 world seat roundoff, max0.062um; V411 uses exact authoritative V3 source float64 actual ring-seat positions preserving every source matrix/scale/clock/ID/hash; all804 full donor mesh SHA exact. No native or clearance/optical acceptance."
+}

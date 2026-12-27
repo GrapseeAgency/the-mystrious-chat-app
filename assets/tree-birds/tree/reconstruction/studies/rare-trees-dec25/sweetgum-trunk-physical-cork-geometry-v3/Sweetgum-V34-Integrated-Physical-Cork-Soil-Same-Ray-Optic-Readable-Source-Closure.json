@@ -1,0 +1,27 @@
+{
+  "actual_native_optic_run": false,
+  "files": [
+    {
+      "bytes": 1479,
+      "path": "Sweetgum-V34-Integrated-Cork-Soil-Native-Source-Closure.json",
+      "sha256": "61eab0a424df8dbfe732d1d2c4614044866e9090c0cc2cec6a18860bd407e8d5"
+    },
+    {
+      "bytes": 1947,
+      "path": "../sweetgum-visible-root-taper-v2/Sweetgum-V22-Actual-Native-Rounded-Root-Optic-Readable-Receipt-Closure.json",
+      "sha256": "99173a26857c2a1c5378cc6c42123f2169509e555840aa8b857e7f64de570da9"
+    },
+    {
+      "bytes": 13872,
+      "path": "render_sweetgum_v34_integrated_cork_soil_same_rays.py",
+      "sha256": "fe0ab4defdafff491efc7f36060b8f9b758a9612140bf01d58e31679fe175276"
+    },
+    {
+      "bytes": 11393,
+      "path": "guard_sweetgum_v34_integrated_cork_soil_same_rays_exact_clean_stage.py",
+      "sha256": "05dad84132a644b0da698de66edcd2946e3a20912536bb8b4bcf942073125795"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.v34-integrated-physical-cork-soil-optical-source-readable-closure",
+  "scope": "Exact original Sweetgum same-camera/ray optics source with actual physical V34 mother/cortex/soil evaluated shapes and age against independent full stock and rounded V22 ancestor. Native V34 author/full stock prerequisites mandatory; actual optic and art judgment pending. Prior V22 optical actual rejection preserved."
+}

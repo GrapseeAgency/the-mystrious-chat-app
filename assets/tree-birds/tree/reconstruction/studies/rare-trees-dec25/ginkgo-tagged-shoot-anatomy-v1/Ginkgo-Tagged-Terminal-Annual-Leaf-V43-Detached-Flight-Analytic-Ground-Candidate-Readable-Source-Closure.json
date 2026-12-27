@@ -1,0 +1,24 @@
+{
+  "actual_exact_triangle_terrain_and_whole_crown_clearance": false,
+  "actual_flight_analytic_candidate_source_pass": true,
+  "actual_six_distinct_leaf_identity_and_release_continuity": true,
+  "files": [
+    {
+      "bytes": 1329,
+      "path": "Ginkgo-Tagged-Terminal-Annual-Leaf-V42-Actual-Fractional-Release-Readable-Source-Closure.json",
+      "sha256": "137f90a60661943808495ca79b094babd9a72af308436b6eef6f6a86ca7521ef"
+    },
+    {
+      "bytes": 7079,
+      "path": "ginkgo_tagged_annual_leaf_v43_detached_flight_candidate_source.py",
+      "sha256": "0d5d57356bba10cad6d3ed5804ab0672f8f6384f61c75fa3c8ec26732ec9a6a2"
+    },
+    {
+      "bytes": 277778,
+      "path": "Ginkgo-Tagged-Terminal-Annual-Leaf-V43-Detached-Drag-Flight-Analytic-Ground-Candidate-Source.json",
+      "sha256": "4646338ebfcf63e7a55e7487a897eba9c785e76e112e7c8f9ac64609888ca718"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.tagged-annual-leaf-v43-detach-flutter-analytic-ground-candidate-readable-source-closure",
+  "scope": "Six actual source detached individual fan leaves from exact fractional release pose, constant source donor scale, drag-led gravity fall with variable physical flutter and arrested analytic floor approach. All actual source half-frame candidate coordinates and donor digests. Actual V461/V471 triangulated terrain, whole swept crown and root clearance/native separate; not artistic acceptance."
+}

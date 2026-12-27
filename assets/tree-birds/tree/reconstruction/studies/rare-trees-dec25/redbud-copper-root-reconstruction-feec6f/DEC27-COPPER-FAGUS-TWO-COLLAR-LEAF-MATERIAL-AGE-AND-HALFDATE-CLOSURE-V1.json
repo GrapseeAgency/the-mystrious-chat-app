@@ -1,0 +1,41 @@
+{
+  "actualKnownHeldOriginalActors": [
+    {
+      "frame": 138,
+      "group": "juvenile node leaf",
+      "row": 14
+    },
+    {
+      "frame": 161,
+      "group": "juvenile node leaf",
+      "row": 15
+    }
+  ],
+  "actualSourceCandidateExecutionPending": true,
+  "actualWholeDonorAndDetachedTransferPending": true,
+  "artAccepted": false,
+  "kind": "Fagus real young collar node leaf material seats, actual age key and conditional halfdate support source closure",
+  "nativeStarted": false,
+  "roster": [
+    {
+      "bytes": 1725,
+      "path": "DEC27-COPPER-FAGUS-TWO-TRUE-COLLAR-LEAF-MATERIAL-SEAT-SOURCE-V12-5-CLOSURE.json",
+      "sha256": "57d4618900d03ddbfba30d61e9af5a668d2a6e99ffac00598c30c537b6eb5ca0"
+    },
+    {
+      "bytes": 4318,
+      "path": "copper_fagus_juvenile_collar_leaf_material_seat_v12_5.py",
+      "sha256": "39935f43c978a946f4041b0d6fb0c46ace21431913a234208e20f6046bfb5406"
+    },
+    {
+      "bytes": 16290,
+      "path": "audit_copper_fagus_juvenile_age_actual_owner_transfer_v12_5_material.py",
+      "sha256": "fee92fae4edfbac2a6666ac5d67c17e5c2fd872a0fd372d7f10a4e3a7fb4e8aa"
+    },
+    {
+      "bytes": 9025,
+      "path": "audit_copper_fagus_two_collar_leaf_halfdate_support_v1.py",
+      "sha256": "0e5fb88bc57907c702484c5c4f994e86e054e6d44254add7da2b51090aa1c44c"
+    }
+  ]
+}

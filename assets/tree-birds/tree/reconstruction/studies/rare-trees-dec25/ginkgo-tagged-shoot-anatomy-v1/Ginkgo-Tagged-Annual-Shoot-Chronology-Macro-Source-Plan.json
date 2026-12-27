@@ -1,0 +1,861 @@
+{
+  "actual_16_chronological_physical_camera_rows": [
+    {
+      "actual_attached_new_leaf_ids": [],
+      "actual_camera_lens_mm": 70.0,
+      "actual_camera_location_m": [
+        1.8063985654723194,
+        1.2295839683785033,
+        2.045761729919307
+      ],
+      "actual_camera_look_target_m": [
+        0.5481930788858466,
+        0.7948600970661494,
+        2.213104353537266
+      ],
+      "actual_camera_sensor_height_mm": 24.0,
+      "actual_camera_target_distance_m": 1.3416666666666668,
+      "actual_constant_world_vertical_field_at_target_m": 0.46,
+      "actual_new_annual_live_sections": [],
+      "actual_original_terminal_ring_center_m": [
+        0.5721884534636226,
+        0.6969565282064037,
+        2.1391847133636475
+      ],
+      "actual_original_terminal_ring_world_sha256": "e709f963851d269833cdcd6bfea94290c04005330165578784957fa5c004fb87",
+      "actual_same_local_parent_tangent": [
+        -0.191962996622208,
+        0.7832285508779646,
+        0.5913571213889504
+      ],
+      "actual_source_age": 0.5399483150842191,
+      "actual_source_season_clock": 0.9819999933242798,
+      "actual_source_tagged_geometry_ndc_extent": [
+        -1.1621679693849403,
+        -0.21700562771009813,
+        -0.9296323481343993,
+        -0.16046008858132407
+      ],
+      "frame": 175
+    },
+    {
+      "actual_attached_new_leaf_ids": [],
+      "actual_camera_lens_mm": 70.0,
+      "actual_camera_location_m": [
+        1.9359205788944913,
+        1.2524453318300117,
+        2.496042666538844
+      ],
+      "actual_camera_look_target_m": [
+        0.6629094196717575,
+        0.8462001538109233,
+        2.616362607841504
+      ],
+      "actual_camera_sensor_height_mm": 24.0,
+      "actual_camera_target_distance_m": 1.3416666666666668,
+      "actual_constant_world_vertical_field_at_target_m": 0.46,
+      "actual_new_annual_live_sections": [],
+      "actual_original_terminal_ring_center_m": [
+        0.6871592330295473,
+        0.7483293916152223,
+        2.5424825668334963
+      ],
+      "actual_original_terminal_ring_world_sha256": "cb84b1a0820d8496eac66abe3830d5d3b84b324e14a32f378e263f76d44b0a33",
+      "actual_same_local_parent_tangent": [
+        -0.19399850686231784,
+        0.782966097565608,
+        0.5910403280640619
+      ],
+      "actual_source_age": 0.622760222924647,
+      "actual_source_season_clock": 1.1330000162124634,
+      "actual_source_tagged_geometry_ndc_extent": [
+        -1.1952712294139307,
+        -0.21754517570900558,
+        -0.9567151046219947,
+        -0.15973444783243135
+      ],
+      "frame": 196
+    },
+    {
+      "actual_attached_new_leaf_ids": [],
+      "actual_camera_lens_mm": 70.0,
+      "actual_camera_location_m": [
+        1.9998467770401138,
+        1.268528067905096,
+        2.7675962687330102
+      ],
+      "actual_camera_look_target_m": [
+        0.7213844560261793,
+        0.8744323740441238,
+        2.8690463661816907
+      ],
+      "actual_camera_sensor_height_mm": 24.0,
+      "actual_camera_target_distance_m": 1.3416666666666668,
+      "actual_constant_world_vertical_field_at_target_m": 0.46,
+      "actual_new_annual_live_sections": [
+        {
+          "actual_annual_cycle": 1,
+          "actual_source_shoot_length_m": 0.024793390184640884,
+          "actual_terminal_ring_center_m": [
+            0.7388182231063173,
+            0.7943238521418265,
+            2.811022996902466
+          ]
+        }
+      ],
+      "actual_original_terminal_ring_center_m": [
+        0.7457347321493145,
+        0.7764627934095393,
+        2.79533052444458
+      ],
+      "actual_original_terminal_ring_world_sha256": "f05c5438bfb8853081b96e99a697ad57f556a70a860593d7295d373348f89177",
+      "actual_same_local_parent_tangent": [
+        -0.19480220898508177,
+        0.7837566450766756,
+        0.5897267338968841
+      ],
+      "actual_source_age": 0.6800000071525574,
+      "actual_source_season_clock": 1.2280478376812405,
+      "actual_source_tagged_geometry_ndc_extent": [
+        -1.2230094920926866,
+        -0.17665635348859496,
+        -0.9767037352421583,
+        -0.1260397839205785
+      ],
+      "frame": 210
+    },
+    {
+      "actual_attached_new_leaf_ids": [
+        9100010,
+        9100011,
+        9100012
+      ],
+      "actual_camera_lens_mm": 70.0,
+      "actual_camera_location_m": [
+        2.0745018560229465,
+        1.2847461645817533,
+        3.069270850888682
+      ],
+      "actual_camera_look_target_m": [
+        0.7903031191659832,
+        0.9049507533000285,
+        3.150870448122798
+      ],
+      "actual_camera_sensor_height_mm": 24.0,
+      "actual_camera_target_distance_m": 1.3416666666666668,
+      "actual_constant_world_vertical_field_at_target_m": 0.46,
+      "actual_new_annual_live_sections": [
+        {
+          "actual_annual_cycle": 1,
+          "actual_source_shoot_length_m": 0.09019306302070618,
+          "actual_terminal_ring_center_m": [
+            0.7893747835815841,
+            0.8721662487781059,
+            3.1344313621520996
+          ]
+        }
+      ],
+      "actual_original_terminal_ring_center_m": [
+        0.8146495535962064,
+        0.8068326479005531,
+        3.077351140975952
+      ],
+      "actual_original_terminal_ring_world_sha256": "a084390bc553c7c0a2b30d6103217b4f5d3adba05c917fe82d22b83811bf4c63",
+      "actual_same_local_parent_tangent": [
+        -0.19477147544178552,
+        0.7849448431958032,
+        0.5881544571747679
+      ],
+      "actual_source_age": 0.7499776877937009,
+      "actual_source_season_clock": 1.3300000429153442,
+      "actual_source_tagged_geometry_ndc_extent": [
+        -1.256346636684097,
+        -0.06654084831794892,
+        -1.000895837884859,
+        -0.03593040775116161
+      ],
+      "frame": 226
+    },
+    {
+      "actual_attached_new_leaf_ids": [
+        9100010,
+        9100011,
+        9100012
+      ],
+      "actual_camera_lens_mm": 70.0,
+      "actual_camera_location_m": [
+        2.1750756570694634,
+        1.2881238976242622,
+        3.4490160419012637
+      ],
+      "actual_camera_look_target_m": [
+        0.8835745882624182,
+        0.9281912926670908,
+        3.499443748605507
+      ],
+      "actual_camera_sensor_height_mm": 24.0,
+      "actual_camera_target_distance_m": 1.3416666666666668,
+      "actual_constant_world_vertical_field_at_target_m": 0.46,
+      "actual_new_annual_live_sections": [
+        {
+          "actual_annual_cycle": 1,
+          "actual_source_shoot_length_m": 0.14019137620925903,
+          "actual_terminal_ring_center_m": [
+            0.8687012280541426,
+            0.9317079464211762,
+            3.5146339416503904
+          ]
+        }
+      ],
+      "actual_original_terminal_ring_center_m": [
+        0.9080372501879305,
+        0.8301127145761014,
+        3.4259102821350096
+      ],
+      "actual_original_terminal_ring_world_sha256": "4c7801e847087c9dde67bbef9a385e6f6f38522da0ac0ffcdd35670d8a24f61e",
+      "actual_same_local_parent_tangent": [
+        -0.1957012954040985,
+        0.784628624727915,
+        0.5882677317639805
+      ],
+      "actual_source_age": 0.8600000143051147,
+      "actual_source_season_clock": 1.4543632025247715,
+      "actual_source_tagged_geometry_ndc_extent": [
+        -1.2920235357173302,
+        0.016642070573433424,
+        -1.0344931136360394,
+        0.03241209690251807
+      ],
+      "frame": 250
+    },
+    {
+      "actual_attached_new_leaf_ids": [
+        9100010,
+        9100011,
+        9100012
+      ],
+      "actual_camera_lens_mm": 70.0,
+      "actual_camera_location_m": [
+        2.211825579546447,
+        1.3037680830601683,
+        3.6304463442760437
+      ],
+      "actual_camera_look_target_m": [
+        0.9185908427681747,
+        0.9505437391645506,
+        3.6837935364607075
+      ],
+      "actual_camera_sensor_height_mm": 24.0,
+      "actual_camera_target_distance_m": 1.3416666666666668,
+      "actual_constant_world_vertical_field_at_target_m": 0.46,
+      "actual_new_annual_live_sections": [
+        {
+          "actual_annual_cycle": 1,
+          "actual_source_shoot_length_m": 0.1401931643486023,
+          "actual_terminal_ring_center_m": [
+            0.9042213405070656,
+            0.9531631470232529,
+            3.69858980178833
+          ]
+        }
+      ],
+      "actual_original_terminal_ring_center_m": [
+        0.9422991766123854,
+        0.8525767991333855,
+        3.6098652362823485
+      ],
+      "actual_original_terminal_ring_world_sha256": "86f18729e6ae4552f98b604e06b9057f9d5e8a0e16e4a2f95892b84dd5681cb9",
+      "actual_same_local_parent_tangent": [
+        -0.18966667075368548,
+        0.7837355202493211,
+        0.5914264014268716
+      ],
+      "actual_source_age": 1.0,
+      "actual_source_season_clock": 1.656999945640564,
+      "actual_source_tagged_geometry_ndc_extent": [
+        -1.3032199550797205,
+        0.014337784109221227,
+        -1.0534574499645555,
+        0.031521720742995356
+      ],
+      "frame": 304
+    },
+    {
+      "actual_attached_new_leaf_ids": [
+        9100010,
+        9100011,
+        9100012
+      ],
+      "actual_camera_lens_mm": 70.0,
+      "actual_camera_location_m": [
+        2.203974703026861,
+        1.2995473742345753,
+        3.6359346181642924
+      ],
+      "actual_camera_look_target_m": [
+        0.9112596383703508,
+        0.9435985985831876,
+        3.6834496175522573
+      ],
+      "actual_camera_sensor_height_mm": 24.0,
+      "actual_camera_target_distance_m": 1.3416666666666668,
+      "actual_constant_world_vertical_field_at_target_m": 0.46,
+      "actual_new_annual_live_sections": [
+        {
+          "actual_annual_cycle": 1,
+          "actual_source_shoot_length_m": 0.1401931643486023,
+          "actual_terminal_ring_center_m": [
+            0.8963364569528653,
+            0.9470434367379876,
+            3.69858980178833
+          ]
+        }
+      ],
+      "actual_original_terminal_ring_center_m": [
+        0.9355613856002207,
+        0.8455182034233996,
+        3.6098652362823485
+      ],
+      "actual_original_terminal_ring_world_sha256": "cbb4ac728000b57ad7b58293b568e719a494bfb9c5163ae610a6768f7c46d959",
+      "actual_same_local_parent_tangent": [
+        -0.19441397783895875,
+        0.7846431612783047,
+        0.5886750501592717
+      ],
+      "actual_source_age": 0.9999999999999999,
+      "actual_source_season_clock": 1.809999942779541,
+      "actual_source_tagged_geometry_ndc_extent": [
+        -1.314338486987085,
+        0.01642741920183464,
+        -1.053936050836593,
+        0.03236126041470174
+      ],
+      "frame": 352
+    },
+    {
+      "actual_attached_new_leaf_ids": [],
+      "actual_camera_lens_mm": 70.0,
+      "actual_camera_location_m": [
+        2.2348218135347775,
+        1.2765543470568168,
+        3.644568573008489
+      ],
+      "actual_camera_look_target_m": [
+        0.9382644588700033,
+        0.9338299774669985,
+        3.6839192654851174
+      ],
+      "actual_camera_sensor_height_mm": 24.0,
+      "actual_camera_target_distance_m": 1.3416666666666668,
+      "actual_constant_world_vertical_field_at_target_m": 0.46,
+      "actual_new_annual_live_sections": [
+        {
+          "actual_annual_cycle": 1,
+          "actual_source_shoot_length_m": 0.1401931643486023,
+          "actual_terminal_ring_center_m": [
+            0.9236671654563627,
+            0.9363572851340811,
+            3.69858980178833
+          ]
+        }
+      ],
+      "actual_original_terminal_ring_center_m": [
+        0.9618929084952736,
+        0.8359387259317284,
+        3.6098652362823485
+      ],
+      "actual_original_terminal_ring_world_sha256": "f6a93c4d8ffe4924abe2e7955e15220a3752d9f0279a66944dabd63b2cad5ffc",
+      "actual_same_local_parent_tangent": [
+        -0.18902759700216265,
+        0.7831300122821612,
+        0.5924322336221503
+      ],
+      "actual_source_age": 0.9999999999999999,
+      "actual_source_season_clock": 1.8839947655413356,
+      "actual_source_tagged_geometry_ndc_extent": [
+        -1.2987627475236314,
+        0.014044901379190927,
+        -1.054917486181022,
+        0.03154055397255921
+      ],
+      "frame": 375
+    },
+    {
+      "actual_attached_new_leaf_ids": [],
+      "actual_camera_lens_mm": 70.0,
+      "actual_camera_location_m": [
+        2.2330526244892708,
+        1.2859429055367888,
+        3.641351466594739
+      ],
+      "actual_camera_look_target_m": [
+        0.9373079883956706,
+        0.9405444831475785,
+        3.6839567748338995
+      ],
+      "actual_camera_sensor_height_mm": 24.0,
+      "actual_camera_target_distance_m": 1.3416666666666668,
+      "actual_constant_world_vertical_field_at_target_m": 0.46,
+      "actual_new_annual_live_sections": [
+        {
+          "actual_annual_cycle": 1,
+          "actual_source_shoot_length_m": 0.1401931643486023,
+          "actual_terminal_ring_center_m": [
+            0.9229232998559533,
+            0.9429023369305076,
+            3.69858980178833
+          ]
+        }
+      ],
+      "actual_original_terminal_ring_center_m": [
+        0.9609571383040979,
+        0.8426866187539963,
+        3.6098652362823485
+      ],
+      "actual_original_terminal_ring_world_sha256": "abe4438f251c614a8d9e9e9c3c4e8f304eaea034ab3d41ebf93aae2534a4d403",
+      "actual_same_local_parent_tangent": [
+        -0.18919319926741834,
+        0.7828629151486582,
+        0.5927323084124095
+      ],
+      "actual_source_age": 1.0,
+      "actual_source_season_clock": 1.940000057220459,
+      "actual_source_tagged_geometry_ndc_extent": [
+        -1.297386937690476,
+        0.013633291128513378,
+        -1.0543642739455905,
+        0.03140189216534572
+      ],
+      "frame": 390
+    },
+    {
+      "actual_attached_new_leaf_ids": [],
+      "actual_camera_lens_mm": 70.0,
+      "actual_camera_location_m": [
+        2.198835794044491,
+        1.3139000390498619,
+        3.6212514182990194
+      ],
+      "actual_camera_look_target_m": [
+        0.9068051665671145,
+        0.9577564060755565,
+        3.6836053660226784
+      ],
+      "actual_camera_sensor_height_mm": 24.0,
+      "actual_camera_target_distance_m": 1.3416666666666668,
+      "actual_constant_world_vertical_field_at_target_m": 0.46,
+      "actual_new_annual_live_sections": [
+        {
+          "actual_annual_cycle": 1,
+          "actual_source_shoot_length_m": 0.1401931643486023,
+          "actual_terminal_ring_center_m": [
+            0.8923406830072651,
+            0.9607644971106148,
+            3.69858980178833
+          ]
+        }
+      ],
+      "actual_original_terminal_ring_center_m": [
+        0.9303036501498465,
+        0.8595972774364362,
+        3.6098652362823485
+      ],
+      "actual_original_terminal_ring_world_sha256": "c68530e87bc7b6634406208a847acedfc2fe15cd96307404a6c155674b1738cf",
+      "actual_same_local_parent_tangent": [
+        -0.18798786866185613,
+        0.7852730291129622,
+        0.5899210379226406
+      ],
+      "actual_source_age": 1.0,
+      "actual_source_season_clock": 2.049999952316284,
+      "actual_source_tagged_geometry_ndc_extent": [
+        -1.3105023252142194,
+        0.015260046578110519,
+        -1.0531913101051198,
+        0.03172410346167332
+      ],
+      "frame": 414
+    },
+    {
+      "actual_attached_new_leaf_ids": [],
+      "actual_camera_lens_mm": 70.0,
+      "actual_camera_location_m": [
+        2.200713128332043,
+        1.3096460665400955,
+        3.627251461575945
+      ],
+      "actual_camera_look_target_m": [
+        0.9083792100166803,
+        0.9535639659244846,
+        3.6833587305994833
+      ],
+      "actual_camera_sensor_height_mm": 24.0,
+      "actual_camera_target_distance_m": 1.3416666666666668,
+      "actual_constant_world_vertical_field_at_target_m": 0.46,
+      "actual_new_annual_live_sections": [
+        {
+          "actual_annual_cycle": 1,
+          "actual_source_shoot_length_m": 0.1401931643486023,
+          "actual_terminal_ring_center_m": [
+            0.8936324941735461,
+            0.9571636056815951,
+            3.69858980178833
+          ]
+        },
+        {
+          "actual_annual_cycle": 2,
+          "actual_source_shoot_length_m": 0.0020898249931633472,
+          "actual_terminal_ring_center_m": [
+            0.8926114828330908,
+            0.9585146036526304,
+            3.699814558029175
+          ]
+        }
+      ],
+      "actual_original_terminal_ring_center_m": [
+        0.9322601664297846,
+        0.855312216760143,
+        3.6098652362823485
+      ],
+      "actual_original_terminal_ring_world_sha256": "7ddacccbec14cd00850c096daa62d3dcfe48c00698f396705a0c1a8f2399a3e9",
+      "actual_same_local_parent_tangent": [
+        -0.19104765130483436,
+        0.7860139933147325,
+        0.587947954537078
+      ],
+      "actual_source_age": 1.0,
+      "actual_source_season_clock": 2.1710000038146973,
+      "actual_source_tagged_geometry_ndc_extent": [
+        -1.3167040822804552,
+        0.019347203102223338,
+        -1.052906756024087,
+        0.034197311232782614
+      ],
+      "frame": 438
+    },
+    {
+      "actual_attached_new_leaf_ids": [
+        9100020,
+        9100021,
+        9100022
+      ],
+      "actual_camera_lens_mm": 70.0,
+      "actual_camera_location_m": [
+        2.1931270350824676,
+        1.297675276634531,
+        3.643655212260115
+      ],
+      "actual_camera_look_target_m": [
+        0.9023005583251075,
+        0.9340296095054482,
+        3.6836337080406008
+      ],
+      "actual_camera_sensor_height_mm": 24.0,
+      "actual_camera_target_distance_m": 1.3416666666666668,
+      "actual_constant_world_vertical_field_at_target_m": 0.46,
+      "actual_new_annual_live_sections": [
+        {
+          "actual_annual_cycle": 1,
+          "actual_source_shoot_length_m": 0.1401931643486023,
+          "actual_terminal_ring_center_m": [
+            0.8873019043676162,
+            0.9370253346908439,
+            3.69858980178833
+          ]
+        },
+        {
+          "actual_annual_cycle": 2,
+          "actual_source_shoot_length_m": 0.05902902036905289,
+          "actual_terminal_ring_center_m": [
+            0.8576591231541191,
+            0.9746806679870709,
+            3.7331833839416504
+          ]
+        }
+      ],
+      "actual_original_terminal_ring_center_m": [
+        0.9275406872832054,
+        0.8363252162335462,
+        3.6098652362823485
+      ],
+      "actual_original_terminal_ring_world_sha256": "ebe5dd6465b67482dc1499c319ba149db3ca09004d5de83cae785f487b4cc285",
+      "actual_same_local_parent_tangent": [
+        -0.20192103166478323,
+        0.7816351461752167,
+        0.5901477740660191
+      ],
+      "actual_source_age": 0.9999999999999999,
+      "actual_source_season_clock": 2.312999963760376,
+      "actual_source_tagged_geometry_ndc_extent": [
+        -1.3095770543105727,
+        0.10920752362681753,
+        -1.0548511323342322,
+        0.10364481532970803
+      ],
+      "frame": 467
+    },
+    {
+      "actual_attached_new_leaf_ids": [
+        9100020,
+        9100021,
+        9100022
+      ],
+      "actual_camera_lens_mm": 70.0,
+      "actual_camera_location_m": [
+        2.234560319682564,
+        1.297218057117907,
+        3.630562324096929
+      ],
+      "actual_camera_look_target_m": [
+        0.9385683207281892,
+        0.9542300960782971,
+        3.68379240649945
+      ],
+      "actual_camera_sensor_height_mm": 24.0,
+      "actual_camera_target_distance_m": 1.3416666666666668,
+      "actual_constant_world_vertical_field_at_target_m": 0.46,
+      "actual_new_annual_live_sections": [
+        {
+          "actual_annual_cycle": 1,
+          "actual_source_shoot_length_m": 0.1401931643486023,
+          "actual_terminal_ring_center_m": [
+            0.9241890648456537,
+            0.956902231348805,
+            3.69858980178833
+          ]
+        },
+        {
+          "actual_annual_cycle": 2,
+          "actual_source_shoot_length_m": 0.10489282011985779,
+          "actual_terminal_ring_center_m": [
+            0.8738698394951058,
+            1.0235678869504325,
+            3.760061502456665
+          ]
+        }
+      ],
+      "actual_original_terminal_ring_center_m": [
+        0.961507775891089,
+        0.8560794216001204,
+        3.6098652362823485
+      ],
+      "actual_original_terminal_ring_world_sha256": "b598b47bb4ac791f8fcbc914771cd7ec222457fc3ddbddf10657f888edd8494d",
+      "actual_same_local_parent_tangent": [
+        -0.18351564130319853,
+        0.7852053958254134,
+        0.5914173617368124
+      ],
+      "actual_source_age": 1.0,
+      "actual_source_season_clock": 2.5299602704892923,
+      "actual_source_tagged_geometry_ndc_extent": [
+        -1.3025201209186807,
+        0.17601222822363813,
+        -1.053490388145763,
+        0.15686297155955783
+      ],
+      "frame": 506
+    },
+    {
+      "actual_attached_new_leaf_ids": [],
+      "actual_camera_lens_mm": 70.0,
+      "actual_camera_location_m": [
+        2.2186029746351554,
+        1.2924446933569227,
+        3.6431642715697024
+      ],
+      "actual_camera_look_target_m": [
+        0.9249816287242842,
+        0.9389544141564437,
+        3.68388134856398
+      ],
+      "actual_camera_sensor_height_mm": 24.0,
+      "actual_camera_target_distance_m": 1.3416666666666668,
+      "actual_constant_world_vertical_field_at_target_m": 0.46,
+      "actual_new_annual_live_sections": [
+        {
+          "actual_annual_cycle": 1,
+          "actual_source_shoot_length_m": 0.1401931643486023,
+          "actual_terminal_ring_center_m": [
+            0.9102145865905342,
+            0.9414181081226951,
+            3.69858980178833
+          ]
+        },
+        {
+          "actual_annual_cycle": 2,
+          "actual_source_shoot_length_m": 0.10489282011985779,
+          "actual_terminal_ring_center_m": [
+            0.8583186465683061,
+            1.0076901478681561,
+            3.760061502456665
+          ]
+        }
+      ],
+      "actual_original_terminal_ring_center_m": [
+        0.9493589843521588,
+        0.8412182404268309,
+        3.6098652362823485
+      ],
+      "actual_original_terminal_ring_world_sha256": "c35c9d5b527324c7b956657ddfb8990934d99a24762329850455169a21684b66",
+      "actual_same_local_parent_tangent": [
+        -0.19501884502299657,
+        0.7818893898369024,
+        0.5921288982530517
+      ],
+      "actual_source_age": 1.0,
+      "actual_source_season_clock": 2.8310000896453857,
+      "actual_source_tagged_geometry_ndc_extent": [
+        -1.3012683232952655,
+        0.17653793241980342,
+        -1.0549603515623838,
+        0.15743524666410857
+      ],
+      "frame": 585
+    },
+    {
+      "actual_attached_new_leaf_ids": [],
+      "actual_camera_lens_mm": 70.0,
+      "actual_camera_location_m": [
+        2.219681573603308,
+        1.3109309476898217,
+        3.6298383219779766
+      ],
+      "actual_camera_look_target_m": [
+        0.9261099101634815,
+        0.9589933392398121,
+        3.683519936600237
+      ],
+      "actual_camera_sensor_height_mm": 24.0,
+      "actual_camera_target_distance_m": 1.3416666666666668,
+      "actual_constant_world_vertical_field_at_target_m": 0.46,
+      "actual_new_annual_live_sections": [
+        {
+          "actual_annual_cycle": 1,
+          "actual_source_shoot_length_m": 0.1401931643486023,
+          "actual_terminal_ring_center_m": [
+            0.9114589759081284,
+            0.962171400665716,
+            3.69858980178833
+          ]
+        },
+        {
+          "actual_annual_cycle": 2,
+          "actual_source_shoot_length_m": 0.10489282011985779,
+          "actual_terminal_ring_center_m": [
+            0.8602973424095854,
+            1.0293404443324499,
+            3.760061502456665
+          ]
+        }
+      ],
+      "actual_original_terminal_ring_center_m": [
+        0.949766280984913,
+        0.8608079979681083,
+        3.6098652362823485
+      ],
+      "actual_original_terminal_ring_world_sha256": "7147e1e12d960412b5d157399e11f9d06fd19eb76fcceffff6ea55265b2a0d36",
+      "actual_same_local_parent_tangent": [
+        -0.18925096657145213,
+        0.7854827301736312,
+        0.5892376025431079
+      ],
+      "actual_source_age": 1.0,
+      "actual_source_season_clock": 2.971362227229056,
+      "actual_source_tagged_geometry_ndc_extent": [
+        -1.3114987485372531,
+        0.17927519007202888,
+        -1.053151197112006,
+        0.15735129643531767
+      ],
+      "frame": 615
+    },
+    {
+      "actual_attached_new_leaf_ids": [
+        9100030,
+        9100031,
+        9100032
+      ],
+      "actual_camera_lens_mm": 70.0,
+      "actual_camera_location_m": [
+        2.2213355612450307,
+        1.2930211250842496,
+        3.6268158764324294
+      ],
+      "actual_camera_look_target_m": [
+        0.9254800682912081,
+        0.9500735803345745,
+        3.683516558756532
+      ],
+      "actual_camera_sensor_height_mm": 24.0,
+      "actual_camera_target_distance_m": 1.3416666666666668,
+      "actual_constant_world_vertical_field_at_target_m": 0.46,
+      "actual_new_annual_live_sections": [
+        {
+          "actual_annual_cycle": 1,
+          "actual_source_shoot_length_m": 0.1401931643486023,
+          "actual_terminal_ring_center_m": [
+            0.9111142940994895,
+            0.95346632762297,
+            3.69858980178833
+          ]
+        },
+        {
+          "actual_annual_cycle": 2,
+          "actual_source_shoot_length_m": 0.10489282011985779,
+          "actual_terminal_ring_center_m": [
+            0.8610991947713332,
+            1.0212755572252104,
+            3.760061502456665
+          ]
+        },
+        {
+          "actual_annual_cycle": 3,
+          "actual_source_shoot_length_m": 0.04948962479829788,
+          "actual_terminal_ring_center_m": [
+            0.8282103327779842,
+            1.0465266886552684,
+            3.7863752365112306
+          ]
+        }
+      ],
+      "actual_original_terminal_ring_center_m": [
+        0.948295418242085,
+        0.8516868815159697,
+        3.6098652362823485
+      ],
+      "actual_original_terminal_ring_world_sha256": "cd8895458e1afe15f571a94b48d40a518488ca88e70954ec5a9f9c48e6747308",
+      "actual_same_local_parent_tangent": [
+        -0.18252279960701492,
+        0.7870935905488381,
+        0.5892105797934687
+      ],
+      "actual_source_age": 1.0,
+      "actual_source_season_clock": 3.319999933242798,
+      "actual_source_tagged_geometry_ndc_extent": [
+        -1.3104502495740546,
+        0.24391725619695495,
+        -1.0528662572333884,
+        0.20620536463112624
+      ],
+      "frame": 640
+    }
+  ],
+  "actual_fixed_camera_lens_mm": 70.0,
+  "actual_fixed_physical_field_m": 0.46,
+  "actual_native_candidate_resolution": [
+    384,
+    384
+  ],
+  "actual_new_leaf_pose_sha256": "16695541520fde25f3a84c19deb1eebd3ae83ebd96c42a4d23f5c33a61e31825",
+  "actual_original_tagged_axis": 3542,
+  "actual_same_original_terminal_ring_ids": [
+    143174,
+    143175,
+    143176,
+    143177,
+    143178
+  ],
+  "actual_source_plan_sha256": "96ab967893f0970e37706e81e58b1b122a4f672c8874147f2ab6bd3b6d525bfc",
+  "schema": "anuxeve.ginkgo.tagged-annual-long-shoot-chronology-macro-source",
+  "scope": "Physical same anatomical original branch terminal-ring tracking through attached annual extension and new leaf cohort. Constant world-scale FOV and constant local relative view; not actual native scene, optical output, or artistic acceptance. Native only after actual integrated stock."
+}

@@ -1,0 +1,25 @@
+{
+  "actual_fractional_release_source_pass": true,
+  "actual_maximum_last_living_to_release_mesh_delta_m": 2.952864332959046e-06,
+  "actual_released_individual_leaves": 6,
+  "actual_third_flush_remaining_attached": 3,
+  "files": [
+    {
+      "bytes": 1457,
+      "path": "Ginkgo-Tagged-Terminal-Renewal-V41-Actual-New-Annual-Leaf-Pose-Readable-Source-Closure.json",
+      "sha256": "6f7fbbe09953bc1d6eaf7705805447d70a80ce22c34703d7bb11b9bc7e5b018c"
+    },
+    {
+      "bytes": 6793,
+      "path": "ginkgo_tagged_terminal_annual_leaf_v42_exact_release_source.py",
+      "sha256": "67849707a4223c8a11a7f2bc34793aab98fabcd72cb2a441d488481d5f592791"
+    },
+    {
+      "bytes": 11176,
+      "path": "Ginkgo-Tagged-Terminal-Annual-Leaf-V42-Exact-Fractional-Release-Source-Proof.json",
+      "sha256": "b3bab41a389e4e90d046169f2bd42fa4a04106123c7dcd21ab38e2c479c5acd7"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.tagged-terminal-annual-leaf-v42-actual-fractional-release-readable-source-closure",
+  "scope": "Actual exact fractional original saved age/season clock release and physical fan/petiole origin/orientation/scale/initial velocity, individual six autumn leaf donors with continuous latest living pose; three current third-flush leaves remain attached. Actual flight, terrain seating/wood clearance and native/optical separate."
+}

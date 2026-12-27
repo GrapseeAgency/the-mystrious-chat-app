@@ -1,0 +1,34 @@
+{
+  "actual_derived_chart_cache_materialized": false,
+  "actual_geometry_and_chart_source_pass": true,
+  "actual_native_author_stock_executed": false,
+  "files": [
+    {
+      "bytes": 966,
+      "path": "Ginkgo-V47-Actual-Recessed-Root-Chart-Readable-Source-Closure.json",
+      "sha256": "43910f1228110f99d91449a285623a9236f94f8d4a9a7684cc8d7d9338c0b222"
+    },
+    {
+      "bytes": 2069,
+      "path": "Ginkgo-V47-V471-V551-Recessed-Root-Terrain-Cortex-Source-Draft-Readable-Closure.json",
+      "sha256": "033468d15726cbbf2d244e16901c0ad9185f82fd1e7fd1d38228affc501b2c11"
+    },
+    {
+      "bytes": 7371,
+      "path": "apply_ginkgo_v47_recessed_root_shoulder_native.py",
+      "sha256": "fabc415062b16d1abeb4a811d27d9a6ac31710a3797cd5221f8d19f84736223a"
+    },
+    {
+      "bytes": 7725,
+      "path": "stock_ginkgo_v47_recessed_root_shoulder.py",
+      "sha256": "148e2fc7fc47d2e646b2e57d188309bffec052a02f5ff552d16439a2bb8556ce"
+    },
+    {
+      "bytes": 12735,
+      "path": "guard_ginkgo_v47_recessed_root_author_stock_exact_clean_stage.py",
+      "sha256": "527a1390b8d33b545ed515cb853d49dc7c6d34a2524858c42b51809835e6bfdb"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v47-recessed-root-native-candidate-readable-source-draft-closure",
+  "scope": "Actual V47 recessed geometry and source physical chart pass; new root-only native author and independent full stock code, same bounded guard and exact cleaned original stage, actual full V46 parent and rejected optical pins. Derived four-array chart cache mandatory before native eligibility. Inherited rejected cloth material is NOT artistic acceptance; V471/V551 integrated actual soil/cortex source and native separate."
+}

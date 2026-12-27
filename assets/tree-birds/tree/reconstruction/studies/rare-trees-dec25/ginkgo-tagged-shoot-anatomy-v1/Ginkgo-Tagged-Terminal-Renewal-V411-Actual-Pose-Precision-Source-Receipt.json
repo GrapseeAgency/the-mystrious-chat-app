@@ -1,0 +1,29 @@
+{
+  "actual_all_source_actor_clock_matrices_scales_and_donor_geometry_unchanged": true,
+  "actual_first_reproduced_mismatch": {
+    "actual_original_exact_source_seat": [
+      0.7478223504998063,
+      0.7837188252739138,
+      2.817991256713867
+    ],
+    "actual_original_expected_donor_sha256": "5f13d630e92b5ae0c138f0b70eb76f52837eb992b73c5bbf4a39b382950e5e50",
+    "actual_prior_f32_seat": [
+      0.7478223443031311,
+      0.7837188243865967,
+      2.817991256713867
+    ],
+    "actual_v41_serialized_pose_donor_sha256": "4b5284f5e522e1f32dcb66e294ba1f1082b7c1d2f67c4566fc0e36c08145250c",
+    "frame": 211,
+    "stable_id": 9100010
+  },
+  "actual_max_donor_vertex_roundoff_m": 1.3328003749250113e-07,
+  "actual_max_source_seat_f32_roundoff_m": 6.1827662863389e-08,
+  "actual_new_hash_mismatches": 0,
+  "actual_new_v411_pose_sha256": "415dcd63ea6b518fc72963aa6ca4a4a257efa1c394b48f9572a6772b8777992f",
+  "actual_original_exact_host_plan_sha256": "96ab967893f0970e37706e81e58b1b122a4f672c8874147f2ab6bd3b6d525bfc",
+  "actual_original_v41_serialized_donor_hash_mismatches": 804,
+  "actual_prior_v41_pose_sha256": "16695541520fde25f3a84c19deb1eebd3ae83ebd96c42a4d23f5c33a61e31825",
+  "actual_reconstructed_new_exact_donor_meshes": 804,
+  "schema": "anuxeve.ginkgo.tagged-annual-leaf-v411-actual-pose-serialization-precision-source",
+  "scope": "Exact previous source pose serialization precision diagnosis and distinct corrected JSON source geometry. Full woody and leaf-leaf clearance/native remain separate."
+}

@@ -1,0 +1,57 @@
+{
+  "actualNewGroundContactSourceAll14870RowsPending": true,
+  "actualNumericOriginalSeededFourDonorShapeAndFoldSourcePass": true,
+  "actualOldNativeDonorParityAndCurrentFieldExportPending": true,
+  "actualOriginalActorClockGeometryRootCrotchAndPriorSourcesPreservationGatePrepared": true,
+  "actualWholeBlade/branchAirborneContactAndNativeOpticalPending": true,
+  "artAccepted": false,
+  "kind": "exact ordinary Redbud source art checkpoint: true cordate source shape, independent original actor age material, guarded fresh affected donor contact, additive native candidate helper",
+  "nativeStarted": false,
+  "roster": [
+    {
+      "bytes": 3602,
+      "path": "redbud_lamina_cordate_age_source_v1.py",
+      "sha256": "f272e1e59ff3ce8d34869c476e19a5cc1876c286b695e50ed5307e1148c369f7"
+    },
+    {
+      "bytes": 2991,
+      "path": "redbud_lamina_existing_donor_fixture_v1.py",
+      "sha256": "c2186254afc4b366bc617d63b94c650b2576edeebfd79807f636e1e8141d827f"
+    },
+    {
+      "bytes": 6220,
+      "path": "redbud_lamina_additive_native_age_graph_v1.py",
+      "sha256": "b6dba6c1b1e6be3bc47abe0639cfe67ff51001d8ebeba24804d315d5df2004dd"
+    },
+    {
+      "bytes": 6457,
+      "path": "audit_redbud_lamina_cordate_age_source_v1.py",
+      "sha256": "187662c330838e7281232ba1374395fda5a56ebf2c22d78d9a453178b53d6729"
+    },
+    {
+      "bytes": 14720,
+      "path": "REDBUD-LAMINA-CORDATE-AGE-SOURCE-V1-PROOF.json",
+      "sha256": "4d79a14ba3ab8a31361ec049459e029bbbda2acb4c302f09ff141613e147e1ca"
+    },
+    {
+      "bytes": 22606,
+      "path": "REDBUD-LAMINA-CORDATE-SOURCE-V1.svg",
+      "sha256": "03b731d657cb081a31024c2f2621fea1dc69c266bfc730892896674c26301fbd"
+    },
+    {
+      "bytes": 7460,
+      "path": "export_redbud_lamina_current_donor_recontact_source_v1.py",
+      "sha256": "f547e20e2b73443bd58db75996ead2f7d0ce1ae38c689a18b871e5e46aed55cd"
+    },
+    {
+      "bytes": 6664,
+      "path": "redbud_lamina_changed_donor_recontact_v1.py",
+      "sha256": "cc10b7418a4c58823c9da320d2046e404762b4cb9b6888039067fe48bb3fe153"
+    },
+    {
+      "bytes": 9450,
+      "path": "patch_redbud_lamina_additive_candidate_v1.py",
+      "sha256": "10591e9ad637506dfbab2ee446f9d5eedbd7f26c88ab3d95c37bec0cd3bbdef8"
+    }
+  ]
+}

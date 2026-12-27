@@ -1,0 +1,9 @@
+{
+  "actual_error": "RuntimeError: actual posed source leaf geometry for camera framing",
+  "actual_exit_code": 1,
+  "actual_failure_scope": "Exact reconstructed donor mesh digest mismatch caused by V41 serialized source seat f32 roundoff; original V41 source mesh proof remains; later V411 individually exact correction required, not weakening digest.",
+  "actual_output_exists": false,
+  "actual_prior_v41_pose_source_sha256": "16695541520fde25f3a84c19deb1eebd3ae83ebd96c42a4d23f5c33a61e31825",
+  "actual_source_script_sha256": "945e04fe46b3a78fcdd55d5733ec97855baa2438a85689ab71381172d667e36f",
+  "schema": "anuxeve.ginkgo.tagged-macro-v2-source-preflight-pose-precision-hold"
+}

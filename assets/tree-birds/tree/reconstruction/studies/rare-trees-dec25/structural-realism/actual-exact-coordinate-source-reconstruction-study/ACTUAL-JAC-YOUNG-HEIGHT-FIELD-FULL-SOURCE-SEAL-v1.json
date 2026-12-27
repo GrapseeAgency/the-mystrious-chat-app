@@ -1,0 +1,19 @@
+{
+  "scope": "Genuine Jac young vertical growth source field, not camera framing: .453m old f1 stem to .054m, same horizontal cambial diameter and original belowgrade roots. Continuous injective positive affine aboveground map shared by every active actual original wood/organ; root mixed triangles conservatively separated, exact original old leaf poses/donor and all possible published living early scale changes enclosed, actual true old soil/root collar positive, distal skirt burial and local geometry nondegenerate. Original source geometry identity f221 onward. Native/optical held, old preexisting tip contact defect unrelated remains to address.",
+  "actual_full_young_height_field_source_pass": true,
+  "actual_growth_source_sha256": "6aba40d0dd13e80b022234079f15525b11789d963681f6daecaac4c4301e7ef5",
+  "actual_wood_affine_source_sha256": "b9e1119a8caca26bc36cf9ed4351b5ff5a3ea8ee4b8d7a9836d188d539f46301",
+  "actual_organ_affine_source_sha256": "348debb0681c859779489898209776d7d46bd0e30eb411b6a459c0cd42209301",
+  "actual_root_ground_source_sha256": "5bb5280ee13bf0d50da98b88da038d48f61662d167e59a56092074b8caee16e9",
+  "actual_young_source_halfdates": 441,
+  "actual_old_f1_height_m": 0.4527570065110922,
+  "actual_new_f1_height_m": 0.05433083956694214,
+  "actual_old_source_full_identity_from_frame": 221,
+  "actual_physical_wood_pose_checks": 1994,
+  "actual_organ_vertex_pose_bound_checks": 16384408,
+  "actual_min_original_wood_shared_region_gap_m": 0.08232153722887427,
+  "actual_min_original_organ_shared_region_gap_m": 0.025888256735686566,
+  "actual_min_root_true_soil_collar_clearance_m": 0.019567194218176723,
+  "actual_min_root_true_distal_skirt_burial_m": 0.002536982297897339,
+  "actual_native_and_optical_held": true
+}

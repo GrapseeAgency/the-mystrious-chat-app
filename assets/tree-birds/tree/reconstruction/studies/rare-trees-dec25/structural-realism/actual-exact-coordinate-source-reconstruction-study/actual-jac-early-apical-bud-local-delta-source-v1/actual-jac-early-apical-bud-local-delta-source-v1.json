@@ -1,0 +1,50 @@
+{
+  "scope": "True tiny living Jac apex source correction of inherited original latent geometry, exact f1/15 active tip center and original old trunk station through first active tip. Rounded ovate taper physically1\u20132mm vertical after young height field; six local offset keys fade to zero before original old leaf0004 f24. Original basal geometry/old source actions untouched. Strict self/organ contact and native/optic held.",
+  "actual_source_integrated_root_crown_sha256": "e1b932ef7afed49ea677aded877215fba1f7e519010b79728a43fde6e99c7f0e",
+  "actual_prior_inherited_old_negative_diagnostic_sha256": "18dd95786d93a3ab306735fe03081af27f975e3bdb56a25d79da4ec7f4702cea",
+  "actual_young_height_source_sha256": "6aba40d0dd13e80b022234079f15525b11789d963681f6daecaac4c4301e7ef5",
+  "actual_source_delta_archive_sha256": "82b5d392099390c1a4fccca0f6c23b7c198c83f8420303dac53f9bddc151120a",
+  "actual_source_delta_bytes": 7814,
+  "actual_source_delta_float32_sha256": "35e48d496ba614faacba3bbf2b31a13522a2e89885507f8b0075f426803e775e",
+  "actual_source_key_dates": [
+    1.0,
+    15.0,
+    17.0,
+    19.0,
+    21.0,
+    22.0
+  ],
+  "actual_new_source_bud_zero_from_frame": 22.0,
+  "rows": [
+    {
+      "frame": 1.0,
+      "actual_active_original_root_tip_ring": 2,
+      "actual_bud_base_radius_m": 0.00040784440362947043,
+      "actual_bud_source_length_m": 0.008156888254910068,
+      "actual_young_height_field_scale": 0.11999999731779099,
+      "actual_physical_final_vertical_bud_length_m": 0.0009590119505732403,
+      "actual_replaced_original_latent_ring_count": 11,
+      "actual_old_active_tip_centerline_world": [
+        0.03161728314378045,
+        0.039812894368713554,
+        0.44074931198900397
+      ],
+      "actual_old_active_tip_center_retained_residual_m": 2.70930206047737e-09
+    },
+    {
+      "frame": 15.0,
+      "actual_active_original_root_tip_ring": 2,
+      "actual_bud_base_radius_m": 0.0007949265905780013,
+      "actual_bud_source_length_m": 0.011923899125189933,
+      "actual_young_height_field_scale": 0.1599999964237213,
+      "actual_physical_final_vertical_bud_length_m": 0.0018664598277582682,
+      "actual_replaced_original_latent_ring_count": 11,
+      "actual_old_active_tip_centerline_world": [
+        0.039240553975105286,
+        0.05150407925248146,
+        0.5810663808475841
+      ],
+      "actual_old_active_tip_center_retained_residual_m": 5.41860412095474e-09
+    }
+  ]
+}

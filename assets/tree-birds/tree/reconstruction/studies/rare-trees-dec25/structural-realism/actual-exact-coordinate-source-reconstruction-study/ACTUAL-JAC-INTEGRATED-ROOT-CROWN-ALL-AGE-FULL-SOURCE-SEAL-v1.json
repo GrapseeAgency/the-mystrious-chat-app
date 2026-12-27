@@ -1,0 +1,48 @@
+{
+  "scope": "Actual new Jac welded six-root all-age source full geometry seal. Exact mature source, 58 source keys, continuous XY roof annulus, all true soil and retained low branch seats, all other wood actual physical source bounds+strict contact, new basal geometry contact zero. Original early upper latent source defect 1073 exact preexisting witnesses at f1\u201315 disclosed, not art acceptance or claim all old tree self contact fixed. All native and optical held.",
+  "actual_new_integrated_crown_full_source_seal_pass": true,
+  "actual_full_halfdate_distal_and_low_branch_seating_pass": true,
+  "actual_full_halfdate_other_wood_pass": true,
+  "actual_all_source_continuous_xy_annulus_gate_pass": true,
+  "actual_new_changed_crown_self_contact_count": 0,
+  "actual_old_inherited_latent_apical_contact_count": 1073,
+  "actual_old_inherited_defect_dates": [
+    1.0,
+    15.0
+  ],
+  "actual_old_inherited_contact_full_independent_replay": true,
+  "actual_source_halfdates": 1679,
+  "actual_source_shape_keys": 58,
+  "actual_transition_narrow_checks": 9802475,
+  "actual_native_and_optical_held": true,
+  "actual_source_receipts": [
+    {
+      "path": "actual-jac-integrated-root-crown-all-age-source-v1/actual-jac-integrated-root-crown-all-age-source-v1.json",
+      "sha256": "a05b347e83ec036702e958e24c03c148ea8e4f189a328269866d9192f2185397"
+    },
+    {
+      "path": "actual-jac-integrated-root-crown-mature-f474-contact-seal-v1.json",
+      "sha256": "51aa9b37d4d1226831b0a215cb7c346d894633b4356b0ca0ddefc18e56247df7"
+    },
+    {
+      "path": "actual-jac-integrated-root-crown-continuous-xy-v1.json",
+      "sha256": "ba0ab6717165b4b99d5bc0d378d57d6b9714827b9de054cdbcbeba58fbf51eb8"
+    },
+    {
+      "path": "actual-jac-integrated-root-crown-all-halfdate-seating-v1.json",
+      "sha256": "077f61aecdded916f01d0c709748b71341c308393191914499e5831785360db9"
+    },
+    {
+      "path": "ACTUAL-JAC-INTEGRATED-ROOT-CROWN-ALL-AGE-OTHER-WOOD-SOURCE-SEAL-v1.json",
+      "sha256": "319931f051a3b8e772138629d05065fb2339c40f4d2d2056d552f55665fb2f80"
+    },
+    {
+      "path": "actual-jac-integrated-root-crown-transition-self-halfdates-v1.json",
+      "sha256": "7b3b1821ebef68191b4d08d4c46db8e404edc9faed6129a24c8434ca6fdb4c5a"
+    },
+    {
+      "path": "actual-jac-integrated-root-crown-early-old-transition-contact-diagnostic-v1.json",
+      "sha256": "18dd95786d93a3ab306735fe03081af27f975e3bdb56a25d79da4ec7f4702cea"
+    }
+  ]
+}
