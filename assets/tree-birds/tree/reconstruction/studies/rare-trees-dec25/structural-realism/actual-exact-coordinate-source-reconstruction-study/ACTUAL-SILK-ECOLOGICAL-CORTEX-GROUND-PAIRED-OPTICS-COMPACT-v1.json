@@ -1,0 +1,63 @@
+{
+  "scope": "Actual paired matched f738 Silk root artist optical diagnostic both exits0; biological art held. Independently viewed root and worker: genuine denser irregular low grass and granular soil improvement, pale polygonal/tessellated cortex and abrupt scalloped grade contact, insufficient root toe transition and aged pegs; explicitly reject final art.",
+  "exact_files": [
+    {
+      "path": "actual-silk-root-artist-paired-scout6-baseline-v1/actual-silk-root-artist-scout6-receipt.json",
+      "bytes": 259349,
+      "sha256": "bec5a3fb3a4128707e42370e64bdd45b9bdf7b912921a3a46840ef092842b69b"
+    },
+    {
+      "path": "actual-silk-root-artist-paired-scout6-baseline-v1/actual-silk-root-artist-scout6.png",
+      "bytes": 173867,
+      "sha256": "b8cb91bd0c0553b988b31fe1e685038b01c3a89831f56c5d17f8713b0fa26a68"
+    },
+    {
+      "path": "actual-silk-root-artist-paired-scout6-baseline-v1-state/native.log",
+      "bytes": 111570,
+      "sha256": "5cbea8bef466b48c0cc9c06a6c203a599aec8d856d7669dfabb16f0d6d8364d9"
+    },
+    {
+      "path": "actual-silk-root-artist-paired-scout6-baseline-v1-state/exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "actual-silk-root-artist-paired-scout6-ecology-v1/actual-silk-root-artist-scout6-receipt.json",
+      "bytes": 259480,
+      "sha256": "4be1dd5f5728b193d6e535328ab7889f511c70c94a4fb08a268e23a53deaa5bb"
+    },
+    {
+      "path": "actual-silk-root-artist-paired-scout6-ecology-v1/actual-silk-root-artist-scout6.png",
+      "bytes": 220901,
+      "sha256": "07caa798d8ae63605b647f9e22e0433653d2e5ffe4157467330294203c2efdb8"
+    },
+    {
+      "path": "actual-silk-root-artist-paired-scout6-ecology-v1-state/native.log",
+      "bytes": 111781,
+      "sha256": "f14aa9e263422a2d17c966379a56ece41a8e4d4d60adffdc5700ad500d154173"
+    },
+    {
+      "path": "actual-silk-root-artist-paired-scout6-ecology-v1-state/exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "ACTUAL-SILK-ECOLOGICAL-CORTEX-GROUND-STOCK-NATIVE-COMPACT-v1.json",
+      "bytes": 7865,
+      "sha256": "a9c900968df064ef6d1230eaad48507e8330637dd0dc73cbf09580bc94061c04"
+    }
+  ],
+  "actual_pairs": [
+    {
+      "role": "baseline",
+      "actual_receipt_sha256": "bec5a3fb3a4128707e42370e64bdd45b9bdf7b912921a3a46840ef092842b69b",
+      "actual_png_sha256": "b8cb91bd0c0553b988b31fe1e685038b01c3a89831f56c5d17f8713b0fa26a68"
+    },
+    {
+      "role": "ecology",
+      "actual_receipt_sha256": "4be1dd5f5728b193d6e535328ab7889f511c70c94a4fb08a268e23a53deaa5bb",
+      "actual_png_sha256": "07caa798d8ae63605b647f9e22e0433653d2e5ffe4157467330294203c2efdb8"
+    }
+  ],
+  "actual_final_artistic_acceptance": false
+}

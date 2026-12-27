@@ -1,0 +1,40 @@
+{
+  "actual_native_python_static_graph_matches_prior_verified_graph_both_species": true,
+  "native_master_or_optical_acceptance": false,
+  "old_r2_cache_rebind_allowed": false,
+  "ordinary_support": {
+    "ap-full-metric-dependency-provenance-nativepy.json": {
+      "bytes": 20119,
+      "sha256": "7bb6503a1b7c930d038c1110129af31369867a885bd7eb68ed1cb6dbaa179478"
+    },
+    "ap-full-metric-preflight-nativepy-camellia-japonica.json": {
+      "bytes": 3221,
+      "sha256": "a3d2f6dc0853c0739947df9b2a0492e08d17de6879123ffeb72f200eeb6978bb"
+    },
+    "ap-full-metric-preflight-nativepy-rhododendron-arboreum.json": {
+      "bytes": 3241,
+      "sha256": "6a5f6f8c00334269fe30710f617be63a4e7c50b1436e31a69eccfa0915fdcd08"
+    },
+    "ap-integrated-engine-ordinary-source-delivery.json": {
+      "bytes": 7072,
+      "sha256": "9842c75c4b8caf33514e7ff9b45a4d0412231bf4c048806d586af9367f8f50e6"
+    },
+    "guard_ap_full_metric_cache_nativepy.py": {
+      "bytes": 7830,
+      "sha256": "15300db310d2be5b6edf41d0feeb1d8c9bcab287d221ea04c94e129aad1c7774"
+    },
+    "guard_ap_full_native_author.py": {
+      "bytes": 7662,
+      "sha256": "0330b11704240f834989c30a46f65954f718b2486753619d34da9b26daa92a16"
+    },
+    "prepare_ap_full_metric_dependency_provenance_nativepy.py": {
+      "bytes": 5907,
+      "sha256": "5be4dd9fad6c2ae4831c85d95cbf1fe76055083a3ad57fde1cd9f3489e5dabf2"
+    },
+    "prepared-floral-r3ap-complete-integrated-artist-source-hashes.json": {
+      "bytes": 5341,
+      "sha256": "e1293235d2e50deeff8eabd7f9c13e501f0c4d5d41a7c6eafe242ab3aca6e43a"
+    }
+  },
+  "scope": "AP full metric source preflight and future author guard, no heavy metric producer/native Blender executed"
+}

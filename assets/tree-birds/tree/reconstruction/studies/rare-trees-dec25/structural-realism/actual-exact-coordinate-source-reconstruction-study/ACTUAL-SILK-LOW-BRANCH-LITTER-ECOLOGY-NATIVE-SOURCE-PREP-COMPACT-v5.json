@@ -1,0 +1,86 @@
+{
+  "scope": "Actual full source delayed-roll and true rooted ten new grass blade local direction source, original old actors and actions archived. Native held on actual finegrain stock of same root V5 body.",
+  "exact_files": [
+    {
+      "path": "ACTUAL-SILK-LOW-BRANCH-LITTER-ECOLOGY-FULL-SOURCE-SEAL-v5.json",
+      "bytes": 4106,
+      "sha256": "d881b48faf9da30defccfb937e0fe32e434c29032005504fe66e16061fac5fc7"
+    },
+    {
+      "path": "actual_silk_grass_litter_local_source_native_helper_v1.py",
+      "bytes": 4756,
+      "sha256": "154ae84e145352f85ae18a867bab4784f04c9f595e25e3d47c91ee02d607b912"
+    },
+    {
+      "path": "build_actual_silk_low_branch_scar_material_v6.py",
+      "bytes": 8211,
+      "sha256": "b674cb333bdc7705e3d8862e68dc6a2fb0ab4315592f8381ab953b991ef6d64b"
+    },
+    {
+      "path": "native_actual_silk_low_branch_self_pruning_v6.py",
+      "bytes": 13591,
+      "sha256": "bb37041fecf44c6502160a579c666cd82302fa622bddb46b3291baa2d897a174"
+    },
+    {
+      "path": "run_actual_silk_low_branch_self_pruning_litter_ecology_guarded_v5.sh",
+      "bytes": 3820,
+      "sha256": "623abcb29e77ae5f0caa18b96825d2713f0426e2eb6790c4c9632ffe57f0d661"
+    },
+    {
+      "path": "compose_actual_silk_low_branch_litter_route_v5.py",
+      "bytes": 2576,
+      "sha256": "acd22ba89fded53b849204dbed58a694021fb8937ebbef11fa8361cfc12b475f"
+    },
+    {
+      "path": "screen_actual_silk_twig_litter_landing_route_v2.py",
+      "bytes": 8079,
+      "sha256": "37b39652724987ececdc2e2ef56fb9c395913f3b22ace4a7c04274eedb9e54ff"
+    },
+    {
+      "path": "derive_actual_silk_ecological_grass_litter_clearance_v1.py",
+      "bytes": 7237,
+      "sha256": "f27459f6d79d9455b548b6f04f909f60c929964edfcbb5fa7a978c7d6e41d31e"
+    },
+    {
+      "path": "verify_actual_silk_detached_twigs_ecological_grass_envelope_v1.py",
+      "bytes": 4806,
+      "sha256": "100c722f572dfc9a86e563713888e43bbd307861935b7a14a8edf6e1d180f855"
+    },
+    {
+      "path": "verify_actual_silk_detached_twigs_old_groundcover_envelope_v1.py",
+      "bytes": 4081,
+      "sha256": "128bcd5c6784b9413997f101603d647b90d801948bc3f8c2431c152c42c02573"
+    },
+    {
+      "path": "verify_actual_silk_low_branch_shedding_wood_flight_v2_litter_route_v5.py",
+      "bytes": 5232,
+      "sha256": "e2526224c7303f9edf15e255435c6605b9036fcf6e0006a88118d650835a79bf"
+    },
+    {
+      "path": "verify_actual_silk_low_branch_shedding_persistent_leaves_v3_litter_route_v5.py",
+      "bytes": 8221,
+      "sha256": "1d80666623689fa168a45c3730c60b123ab2b2a30a227ba9bd29a0f3e39b1dfa"
+    },
+    {
+      "path": "verify_actual_silk_low_branch_shedding_full_leaf_donor_bounds_v1_litter_route_v5.py",
+      "bytes": 5357,
+      "sha256": "bec858839fc86ca7e2ff8a33fc4f5d14e9291c58a187525d41c19693b3460ce3"
+    },
+    {
+      "path": "verify_actual_silk_low_branch_shedding_reproductive_bounds_v2_litter_route_v5.py",
+      "bytes": 5654,
+      "sha256": "fbbfd057adc01b4cd6ec3c7a0fc1369f7e1883cb33cfd16f03c62f69f939d19c"
+    },
+    {
+      "path": "verify_actual_silk_low_branch_ground_full_triangles_v1_litter_route_v5.py",
+      "bytes": 4382,
+      "sha256": "f98dad68edbefcdb2879dfbefe2910897b46c31b7f06fd14dbd51ff1e925a46b"
+    },
+    {
+      "path": "verify_actual_silk_low_branch_detached_secondary_seats_v1_litter_route_v5.py",
+      "bytes": 2560,
+      "sha256": "43281e2f781330bc065d3561dce5ad94d7866d0f082faf1e38578f9ec55d00c8"
+    }
+  ],
+  "actual_native_held": true
+}

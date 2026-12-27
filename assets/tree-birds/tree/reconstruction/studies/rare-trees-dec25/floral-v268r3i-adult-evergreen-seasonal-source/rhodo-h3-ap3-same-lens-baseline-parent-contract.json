@@ -1,0 +1,64 @@
+{
+  "AP3_artist_contract_sha256": "c2b5a3908150cb4278265da9bbe4c0cf98a5103206cd4a70a06cc7279b7b65f4",
+  "AP3_engine_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "actual_previous_H3_body_vertical_fraction": 0.6980235680186908,
+  "actual_previous_H3_camera_projection": {
+    "actual_fit_point_count": 148768,
+    "camera_lens_mm": 43.0,
+    "minimum_depth_m": 3.5823686607182026,
+    "projected_x_range": [
+      0.06226289208029623,
+      0.8579816614722978
+    ],
+    "projected_y_range": [
+      0.13129888069503298,
+      0.8430758288902089
+    ]
+  },
+  "actual_prior_H3_parent": {
+    "baseline_author_guard": {
+      "bytes": 897,
+      "path": "/workspace/shared/rare-trees-dec25/rhododendron-arboreum/native-v268r3h3-fresh-state/native-H-author-guard.json",
+      "sha256": "084b7c113b68bd02edcee7724130a20ad5672a049815e72f1693fb3ba23d7a26"
+    },
+    "baseline_author_receipt": {
+      "bytes": 7593,
+      "path": "/workspace/shared/rare-trees-dec25/rhododendron-arboreum/native-v268r3h3-fresh-author/native-source-receipt.json",
+      "sha256": "01dc9fe85f19bc5014fa8ff88c459324f589a075a7ab22e57812308acaa9f743"
+    },
+    "baseline_native": {
+      "bytes": 48310543,
+      "path": "/workspace/shared/rare-trees-dec25/rhododendron-arboreum/native-v268r3h3-fresh-author/Rhododendron-Arboreum-Grounded-Young-V268R3h3.blend",
+      "sha256": "12ab9c46161e5a249489358e06eec4e51866839d8f5570c9ea3d0f0eee2c5d1b"
+    },
+    "baseline_previous_optic_guard": {
+      "bytes": 1204,
+      "path": "/workspace/shared/rare-trees-dec25/rhododendron-arboreum/native-v268r3h3-fresh-young-f115-optic-state/native-H-optical-guard-receipt.json",
+      "sha256": "2f42b27954eff9f6e897dce9b6a2448f6a4536caf18de091ea44413e5545fae4"
+    },
+    "baseline_previous_optic_receipt": {
+      "bytes": 3263,
+      "path": "/workspace/shared/rare-trees-dec25/rhododendron-arboreum/native-v268r3h3-fresh-young-f115-optic/complete.json",
+      "sha256": "03a787aabdd14b427ed9063dd624c5038c0af16ae377e10b03421d0ef3ca5e9f"
+    },
+    "baseline_previous_png": {
+      "bytes": 383739,
+      "path": "/workspace/shared/rare-trees-dec25/rhododendron-arboreum/native-v268r3h3-fresh-young-f115-optic/frame-0115.png",
+      "sha256": "c5465cd55585a51dc41556688f4cbe0cb4d7929cb4c77b7f147880ec1e4ed5a6"
+    },
+    "baseline_stock_guard": {
+      "bytes": 1118,
+      "path": "/workspace/shared/rare-trees-dec25/rhododendron-arboreum/native-v268r3h3-fresh-stock-state/native-H-reopen-guard.json",
+      "sha256": "91a8f32ae1d8d02ed5fac1b8952528544414d555f7b1b8999477394cd3848ca0"
+    },
+    "baseline_stock_receipt": {
+      "bytes": 47701,
+      "path": "/workspace/shared/rare-trees-dec25/rhododendron-arboreum/native-v268r3h3-fresh-stock/native-reopen-receipt.json",
+      "sha256": "03f05ff0fc328e1bff7e067608c06c5481321e151a1a2984a41d20dff56592a6"
+    }
+  },
+  "frame": 115,
+  "not_native_run": true,
+  "same_absolute_AP3_lens_requires_actual_AP3_optic_first": true,
+  "species": "rhododendron-arboreum"
+}

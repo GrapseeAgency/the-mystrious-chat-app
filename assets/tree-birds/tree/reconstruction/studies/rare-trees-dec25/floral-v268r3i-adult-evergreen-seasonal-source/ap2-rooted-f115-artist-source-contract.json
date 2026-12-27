@@ -1,0 +1,17 @@
+{
+  "AP_engine_manifest_sha256": "e1293235d2e50deeff8eabd7f9c13e501f0c4d5d41a7c6eafe242ab3aca6e43a",
+  "compact_source_sha256": {
+    "ap2-rooted-f115-artist-source-audit.json": "46e6b4be6a35c68c7cbc7ba7b77c557e45a3991f7532e8c6596a64cdd8b08a7f",
+    "ap2_rooted_f115_artist_specimen_author.py": "29d17339871ab87703f270a10aaf7f2c0def55971666547d230df63e0229a2fe",
+    "audit_ap2_artist_namespace_source.py": "462fcb3695758524d7b5380795a44acbf9cc46b8b90181fc9520efb9bc345261",
+    "guard_ap2_rooted_f115_artist_specimen.py": "c449784f45de0f54ba92c326146a1b422fb67e73b21d01e734b6ce24dc76a957",
+    "render_ap2_rooted_f115_artist_specimen.py": "b1f3bf800e86f9edc5de77aea37bd3ddaa72eeb0783649cb75812268be60c800",
+    "verify_ap2_rooted_f115_artist_specimen.py": "fd95274bcc288c19f584e1cf9fe7f8aa9fb9f734e919bb9bae60295c5bfc6dbf"
+  },
+  "native_or_art_acceptance": false,
+  "no_old_retry": true,
+  "original_native_limits_unchanged": true,
+  "prior_failed_author_sha256": "3c74178fba0187a92c3eb6a0b971a2cf5e689c04f0cb4de918bf272ff4e13062",
+  "prior_failed_native_log_sha256": "bd1f29499908cc8d609433c3512e1e6b23491f20fd0f32cc704c25b94a70d87c",
+  "revision": "AP2 compact author namespace-ID correction only"
+}

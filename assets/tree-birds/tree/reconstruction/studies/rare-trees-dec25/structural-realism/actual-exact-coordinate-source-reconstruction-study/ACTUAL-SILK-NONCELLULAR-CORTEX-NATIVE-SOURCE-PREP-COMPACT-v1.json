@@ -1,0 +1,36 @@
+{
+  "scope": "Actual paired optical reject motivates real noncellular artist material, native held",
+  "exact_files": [
+    {
+      "path": "ACTUAL-SILK-ECOLOGICAL-CORTEX-GROUND-PAIRED-OPTICS-COMPACT-v1.json",
+      "bytes": 2826,
+      "sha256": "e93d9498ff27d3dd3769410d1680fe033c7af083dc50df711a6b6a030f480399"
+    },
+    {
+      "path": "build_actual_silk_root_noncellular_cortical_grain_v2.py",
+      "bytes": 5155,
+      "sha256": "59c3d79c03fc59545530abc831c6fe6a8f7cc5c99a1e6652c850abd315888e49"
+    },
+    {
+      "path": "build_actual_silk_root_noncellular_cortical_grain_v3.py",
+      "bytes": 6125,
+      "sha256": "3eff607d3599d410d5a888ae0f8cc4896a57a94ca3f91fe0a958fb336218473f"
+    },
+    {
+      "path": "build_actual_silk_root_noncellular_cortical_grain_v4.py",
+      "bytes": 6138,
+      "sha256": "fb61ed65f797274cb5d27aaae56f59b21c97f95f9630458ab34998493a51ddd1"
+    },
+    {
+      "path": "native_actual_silk_root_noncellular_cortical_grain_v1.py",
+      "bytes": 7713,
+      "sha256": "8b5e1f9085c96a369b638150dbe8aca06695d3e1354a6390a034ceb38c2ac035"
+    },
+    {
+      "path": "run_actual_silk_root_noncellular_cortical_grain_guarded_v1.sh",
+      "bytes": 3377,
+      "sha256": "c76141ea29a13bc3a17043e62434d63bc676df618779033c159667219fb7d876"
+    }
+  ],
+  "actual_native_held": true
+}
