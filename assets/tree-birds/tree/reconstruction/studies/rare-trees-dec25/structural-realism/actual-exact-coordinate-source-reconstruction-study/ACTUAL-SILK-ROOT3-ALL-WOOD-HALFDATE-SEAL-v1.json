@@ -1,0 +1,81 @@
+{
+  "species": "silk",
+  "axis": 3,
+  "source_case": "separate_crest_and_cap_source",
+  "exact_original_host_143_archive_sha256": "3e9bb71ea4aa1b000ae857d10a3efc040ea4a4950cdc9b895aa7e55961e955fe",
+  "exact_original_complete_199_archive_sha256": "eb6ac29354f4488cb6270acc689f538d81e728689def25896379119fbc4e7ac4",
+  "new_complete_247_archive_sha256": "a4dffb83551dd0243e26acbe4c6dd0869e8efde8b1b3169bd931ad2cfce77ac7",
+  "source_focal_v2_sha256": "ad3f7ff45f58551e9e1564788e5c506b149c7f23482525fd29376cea32909a87",
+  "source_focal_proof_sha256": "fa087b15f2794bdb22c10eb7c40acf25c72d004757bf8518813a07da0ed47586",
+  "exact_original_active_ground_schedule_sha256": "5cb62e5e7c791130f9b3a7e57979bf3821777d4f0e8ce64621c96fe4aeafccdb",
+  "preserved_held_premature_rounded_source_sha256": "2d2ff65deffc3dc7c548aa8d9d4f5b7120a885b446854e3d4c546cb57fcca83c",
+  "actual_existing_two_stage_hidden_switch_frame": 245,
+  "scope": "Independent actual active schedule full host and all old wood source halfdate collision receipt seal. Candidate actual old shape coordinates and all archived owner action curves are exact numerical reconstructions; not original historical native binary or optical acceptance.",
+  "active_halfdates_checked": 1241,
+  "actual_full_halfdate_count_expected": 1241,
+  "actual_missing_chunk_ranges": [],
+  "held_contact_dates": [],
+  "actual_narrow_checks": 13062430,
+  "actual_active_8_sided_halfdates": 50,
+  "actual_active_16_sided_halfdates": 1191,
+  "actual_full_active_socket_host_and_other_old_wood_halfdate_pass": true,
+  "actual_between_sample_and_native_acceptance_not_claimed": true,
+  "actual_chunk_receipts": [
+    {
+      "path": "0000-0159.json",
+      "sha256": "e2f0aa344ff73c8292321aea7d6eb0abb449386dd560ae26adb1845dcdf0e407",
+      "actual_halfdates": 160,
+      "actual_narrow_checks": 2710758,
+      "held_contact_dates": []
+    },
+    {
+      "path": "0160-0319.json",
+      "sha256": "6835bed6ce74ef793ee6c655b9e8f529b6b4b887aedaf5ba1b9bf9bf99c8758c",
+      "actual_halfdates": 160,
+      "actual_narrow_checks": 2016407,
+      "held_contact_dates": []
+    },
+    {
+      "path": "0320-0479.json",
+      "sha256": "48429fc84b58dd3bb6a3db5f1a11786981a988d17d1ade52af4e23e323343cf9",
+      "actual_halfdates": 160,
+      "actual_narrow_checks": 1505290,
+      "held_contact_dates": []
+    },
+    {
+      "path": "0480-0639.json",
+      "sha256": "c0d5f8736424c6a4860df7bece8919a4e2f05cf922ee6209474df0237b0bda7f",
+      "actual_halfdates": 160,
+      "actual_narrow_checks": 1436000,
+      "held_contact_dates": []
+    },
+    {
+      "path": "0640-0799.json",
+      "sha256": "67ac00bcb5de0bbcb0468d37504dc4634f2d5f995d344b7bafa4f5db330f5bec",
+      "actual_halfdates": 160,
+      "actual_narrow_checks": 1436000,
+      "held_contact_dates": []
+    },
+    {
+      "path": "0800-0959.json",
+      "sha256": "00f959922d98ae7e3b69e4e0b7344c7265884ae1bc6e7d264dde3aa4da037775",
+      "actual_halfdates": 160,
+      "actual_narrow_checks": 1436000,
+      "held_contact_dates": []
+    },
+    {
+      "path": "0960-1119.json",
+      "sha256": "b094ea244bdb0a0aa06df6537606a683ed3fb5b55db89df6d52c4979747f817b",
+      "actual_halfdates": 160,
+      "actual_narrow_checks": 1436000,
+      "held_contact_dates": []
+    },
+    {
+      "path": "1120-1240.json",
+      "sha256": "7de72b65c8e6f20aac4c89197f024ffae2eae02e1d7511e35565bf81178c40c3",
+      "actual_halfdates": 121,
+      "actual_narrow_checks": 1085975,
+      "held_contact_dates": []
+    }
+  ]
+}

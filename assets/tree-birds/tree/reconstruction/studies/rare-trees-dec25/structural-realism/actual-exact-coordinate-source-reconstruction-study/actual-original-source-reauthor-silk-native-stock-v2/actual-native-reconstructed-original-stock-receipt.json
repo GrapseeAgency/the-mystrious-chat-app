@@ -1,0 +1,185 @@
+{
+  "scope": "Independent actual native V1 reconstructed scene stock: all original raw wood coordinates, exact radial input replay, true donor geometry and native 55-date source organ owner locations. Original historical native .blend not claimed identical; actual full mature source correction, roots/branch union/season/optical final hold.",
+  "species": "silk",
+  "new_original_source_master_sha256": "54511d9d1bd714ba363ce09f930ced1e0edd057149d6893013ada342bf45934a",
+  "new_original_author_receipt_sha256": "015e1542304f6dd807e8307fed14af660d92f3a820ce70d1f92c0aa2c94eaf08",
+  "exact_metadata_receipt_sha256": "3780f1314c815ff16622847f5e78de71ec5eb048bff2c4f969e2cf69c0f86544",
+  "exact_recovered_source_prior_raw_archive_sha256": "f3e25d88fd66e76d753cca04336eff43d95bcac31f1ca0cfdda62ac93cd531f5",
+  "all_actual_original_wood_axes_checked": 461,
+  "all_actual_original_native_wood_keys_checked": 18353,
+  "all_original_wood_key_coordinate_matches": true,
+  "all_exact_radial_replay_prior_coordinate_matches": true,
+  "actual_native_true_leaf_flower_fruit_donor_rows": [
+    {
+      "mesh": "Native twice-divided compound leaf • 00",
+      "vertices": 2516,
+      "faces": 2153,
+      "native_raw_positions_sha256": "055ae288cb0286aab5a751c28d7122b517ed22b44a48424cbab41044e64fa447",
+      "native_folded_shape_sha256": "2bb4c531c3d90bc92a99d883ec2edec20c48a20ce5291cfcc6444848d31dd678"
+    },
+    {
+      "mesh": "Native twice-divided compound leaf • 01",
+      "vertices": 1908,
+      "faces": 1633,
+      "native_raw_positions_sha256": "4390392a682b7e5e234e4e41574a8cef549f5689b7deb1a81ee3c8409d8c687e",
+      "native_folded_shape_sha256": "7035590316cecb2bfd06eb931eb08638b72a33ff7aaddb1c6145299e473d6329"
+    },
+    {
+      "mesh": "Native twice-divided compound leaf • 02",
+      "vertices": 4692,
+      "faces": 4017,
+      "native_raw_positions_sha256": "6dcdb314d91f6e6ddff854f76a83439f1d1923c286e7faee69437f296898ebc6",
+      "native_folded_shape_sha256": "5727944cfe4bcecbb849476db1c93c783961f646cefdc5a605ae7da2bc614a51"
+    },
+    {
+      "mesh": "Native twice-divided compound leaf • 03",
+      "vertices": 6980,
+      "faces": 5977,
+      "native_raw_positions_sha256": "2313b14b0beea57b610e029c5436a845dca7bc4198d573ca3778a59e27a8c348",
+      "native_folded_shape_sha256": "d8f24d45056bfd3ef0c9eee7cfa3da9bce1a84b87199899dfe7a101bf09b7248"
+    },
+    {
+      "mesh": "Native twice-divided compound leaf • 04",
+      "vertices": 4468,
+      "faces": 3825,
+      "native_raw_positions_sha256": "912865f43548e5e2f60cccd992052a1fb2d04b150458c550279ed2460c1d4433",
+      "native_folded_shape_sha256": "cafaf3bb1fbca6c6b14425d4411277516f9c91bf5343c40fb44c1984bf11d167"
+    },
+    {
+      "mesh": "Native twice-divided compound leaf • 05",
+      "vertices": 6284,
+      "faces": 5381,
+      "native_raw_positions_sha256": "1a30c84f79d593cc12d1bdc4b36ca1c9483d58829e8a5241225f7828b0ffc93b",
+      "native_folded_shape_sha256": "5262667f71e694dfa0dfc0b81fc1077d3884bcfa7bc0d22e5a05c9f91ce0c0a5"
+    },
+    {
+      "mesh": "Native twice-divided compound leaf • 06",
+      "vertices": 5276,
+      "faces": 4517,
+      "native_raw_positions_sha256": "d68cbdfe4855e7d8a9b48ebd23fff7335dc4bea5cc71e60bb48c1de663c33578",
+      "native_folded_shape_sha256": "d649f394cd057eeeb6e8d3a6b18ed800c600bf98ce2e50fba92021cb767d2cf1"
+    },
+    {
+      "mesh": "Actual flowering anatomy variant 0",
+      "vertices": 5876,
+      "faces": 5229,
+      "native_raw_positions_sha256": "eb4b1594a6235be6de2e0543a9c24a7f14a767066b7a19e03b7fd909c6c10035"
+    },
+    {
+      "mesh": "Actual flowering anatomy variant 1",
+      "vertices": 6442,
+      "faces": 5734,
+      "native_raw_positions_sha256": "fc70b2a7b18a1586d32699bda6a3745740339b58080e589b87691700fe9be1d9"
+    },
+    {
+      "mesh": "Actual flowering anatomy variant 2",
+      "vertices": 7068,
+      "faces": 6293,
+      "native_raw_positions_sha256": "7cb53904c8231e56e657f21597cc2a4065a962a578c10f1b163a8df8995642ba"
+    },
+    {
+      "mesh": "Actual flowering anatomy variant 3",
+      "vertices": 6116,
+      "faces": 5445,
+      "native_raw_positions_sha256": "74e07dd2ad8032c111c81f269e917d13f28123abacd59b222f48d798b2ece139"
+    },
+    {
+      "mesh": "Actual flowering anatomy variant 4",
+      "vertices": 6742,
+      "faces": 6004,
+      "native_raw_positions_sha256": "2b9ea6be9cdd6f22aee10de0d8aac600040f752adb3eb33d0d9091bb7f333394"
+    },
+    {
+      "mesh": "Actual flowering anatomy variant 5",
+      "vertices": 7068,
+      "faces": 6293,
+      "native_raw_positions_sha256": "0d1aa23097d545b2517d4647ac9fb96de5360b2b59befa287205941c2ba1b567"
+    },
+    {
+      "mesh": "Green actual legume 0",
+      "vertices": 252,
+      "faces": 234,
+      "native_raw_positions_sha256": "3d816a1161e7d2835f147258b3843f1e2005cd9c89c92413c9abc49a327eed88",
+      "actual_linked_native_actor_count": 47
+    },
+    {
+      "mesh": "Dry actual legume 0",
+      "vertices": 252,
+      "faces": 234,
+      "native_raw_positions_sha256": "3d816a1161e7d2835f147258b3843f1e2005cd9c89c92413c9abc49a327eed88",
+      "actual_linked_native_actor_count": 47
+    },
+    {
+      "mesh": "Green actual legume 1",
+      "vertices": 252,
+      "faces": 234,
+      "native_raw_positions_sha256": "4e633e329244dcae87d4bc9db42f8a6cb43d7d8a49584753f5bc53bb54671e7a",
+      "actual_linked_native_actor_count": 48
+    },
+    {
+      "mesh": "Dry actual legume 1",
+      "vertices": 252,
+      "faces": 234,
+      "native_raw_positions_sha256": "4e633e329244dcae87d4bc9db42f8a6cb43d7d8a49584753f5bc53bb54671e7a",
+      "actual_linked_native_actor_count": 48
+    }
+  ],
+  "actual_original_source_unused_recipe_rows": [
+    {
+      "recipe_name": "Green actual legume 2",
+      "source_recipe_vertices": 252,
+      "source_recipe_faces": 234,
+      "source_recipe_raw_position_sha256": "2cdbaef9f0159b90b0e0406dd7ffc49798717bcec00662f692960f1b8cf63dd9",
+      "actual_native_linked_actor_count": 0,
+      "actual_native_unlinked_datablock_present": false,
+      "actual_source_only_recipe_not_claimed_linked_native": true
+    },
+    {
+      "recipe_name": "Dry actual legume 2",
+      "source_recipe_vertices": 252,
+      "source_recipe_faces": 234,
+      "source_recipe_raw_position_sha256": "2cdbaef9f0159b90b0e0406dd7ffc49798717bcec00662f692960f1b8cf63dd9",
+      "actual_native_linked_actor_count": 0,
+      "actual_native_unlinked_datablock_present": false,
+      "actual_source_only_recipe_not_claimed_linked_native": true
+    },
+    {
+      "recipe_name": "Green actual legume 3",
+      "source_recipe_vertices": 252,
+      "source_recipe_faces": 234,
+      "source_recipe_raw_position_sha256": "588730f8f0c739bb8e975b6975aec71fb1739ff9f52cc1fbd4329ce063aceb8a",
+      "actual_native_linked_actor_count": 0,
+      "actual_native_unlinked_datablock_present": false,
+      "actual_source_only_recipe_not_claimed_linked_native": true
+    },
+    {
+      "recipe_name": "Dry actual legume 3",
+      "source_recipe_vertices": 252,
+      "source_recipe_faces": 234,
+      "source_recipe_raw_position_sha256": "588730f8f0c739bb8e975b6975aec71fb1739ff9f52cc1fbd4329ce063aceb8a",
+      "actual_native_linked_actor_count": 0,
+      "actual_native_unlinked_datablock_present": false,
+      "actual_source_only_recipe_not_claimed_linked_native": true
+    }
+  ],
+  "actual_original_source_unused_fruit_variant_ids": [
+    2,
+    3
+  ],
+  "all_actual_original_fruit_actor_donor_assignments_exact": true,
+  "actual_original_fruit_variant_counts": {
+    "Green actual legume 1": 48,
+    "Dry actual legume 1": 48,
+    "Green actual legume 0": 47,
+    "Dry actual legume 0": 47
+  },
+  "actual_native_all_organ_owner_counts": {
+    "leaf": 1309,
+    "flower": 460,
+    "fruit": 190
+  },
+  "actual_native_all_organ_seat_key_count": 107745,
+  "actual_organ_source_native_max_location_error_m": 0.0,
+  "old_original_binary_scene_identity_not_claimed": true,
+  "complete_native_original_stock_scope_pass": true
+}

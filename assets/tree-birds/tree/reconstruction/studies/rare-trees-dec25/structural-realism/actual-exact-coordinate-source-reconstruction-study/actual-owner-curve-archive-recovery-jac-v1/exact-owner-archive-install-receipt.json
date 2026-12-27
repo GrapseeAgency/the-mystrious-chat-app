@@ -1,0 +1,10 @@
+{
+  "species": "jac",
+  "kind": "exact historical numeric owner transform curve archive",
+  "mode": "exact local byte-copy",
+  "exact_local_path": "structural-realism/jacaranda-v31-supported-emergence/jacaranda-v31-offline-emergence-attempt1/jacaranda-v31-actual-emergence-transform-curves.npz",
+  "sha256": "92b3945a8f82474f5187d6588b6fa3a02508ec5be76fea6227a98fa5aace019b",
+  "bytes": 2325602,
+  "actual_reconstruction_receipt_sha256": "232cd4992256d92658dd507b3c1e010ced4e36de3ba26f90114d7ce3a2c104e2",
+  "original_native_scene_not_recovered": true
+}

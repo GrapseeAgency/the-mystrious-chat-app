@@ -1,0 +1,33 @@
+{
+  "scope": "New deterministic full native original-source reconstruction from original published artist/specimen source. All old author witness fields strictly equal. Local raw native file newly saved; independently reopening and actual source donor/axis/action tests required.",
+  "species": "silk",
+  "expected_historical_master_sha256": "02d13c95d0f6f813a97c6bd14b6430c9cc721db05db89a67b8e0660fa3688cc3",
+  "new_reconstructed_master_sha256": "54511d9d1bd714ba363ce09f930ced1e0edd057149d6893013ada342bf45934a",
+  "new_reconstructed_master_bytes": 24428117,
+  "new_reconstructed_author_sha256": "015e1542304f6dd807e8307fed14af660d92f3a820ce70d1f92c0aa2c94eaf08",
+  "original_author_receipt_sha256": "c065ece8dc5215cfae703eca9badd224e887415637f5acd136326ee9ac2a38cd",
+  "exact_specimen_sha256": "33ab9d24ab8fcbfc092c5dd90f73427e82f6cca03d02cd85b7dd24c75d473b67",
+  "original_full_native_master_byte_identical_to_historical": false,
+  "all_original_author_witness_fields_exact": {
+    "species": true,
+    "status": true,
+    "seed": true,
+    "full_profile_camera": true,
+    "native_macro_optics": true,
+    "summary": true,
+    "stable_axis_history": true,
+    "real_leaf_traits": true,
+    "leaf_anchor_witnesses": true,
+    "flower_anchor_witnesses": true,
+    "fruit_anchor_witnesses": true,
+    "life_camera_rows": true,
+    "physical_pose_frames": true
+  },
+  "actual_native_author_summary": {
+    "owned_wood_axis_count": 461,
+    "real_compound_leaf_count": 1309,
+    "native_flowering_cohorts": 460,
+    "native_persistent_and_green_fruit_actors": 190
+  },
+  "independent_actual_stock_pending": true
+}

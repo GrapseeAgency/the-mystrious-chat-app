@@ -1,0 +1,35 @@
+{
+  "blender_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "effective_guard": {
+    "address_space_bytes": 5368709120,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "author",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 80000000,
+    "socket_eperm_proofs": 3
+  },
+  "mode": "author",
+  "outputs": {
+    "Autumn-Gold-Ginkgo-Rooted-Reconstruction-v3.author.json": {
+      "bytes": 18619,
+      "sha256": "539a264eb537a45d1c7966108c0a32d57ea70a7133780f6f074bfeae34725357"
+    },
+    "Autumn-Gold-Ginkgo-Rooted-Reconstruction-v3.blend": {
+      "bytes": 60956290,
+      "sha256": "62eddd00158eb2fa3e4e987d7add5980f21444dbacfaa23fa74d27f8921c150c"
+    }
+  },
+  "result": "success",
+  "sampled_peak_rss_kib": 915532,
+  "schema": "anuxeve.ginkgo.reconstructed-basal-roots-v3.native-author-guard",
+  "scope": "Actual local author only; lost R10C/R11 not restored, independent native reopen and art acceptance required.",
+  "source_bark_cache_sha256": "392aaab5e268dcc068efab3384ef5916785edb138fff62f3fd72892baaec0756",
+  "source_cache_sha256": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a",
+  "source_stage_sha256": "5097c42924ba67e92829f7cdb4a5298147c1c33821a0a88412d2310eabbbd24f",
+  "species": "ginkgo",
+  "wall_s": 62.381
+}

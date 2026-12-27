@@ -1,0 +1,16 @@
+{
+  "actualDependencyAlreadyPresent": true,
+  "actualFailedNativeExit": 19,
+  "actualFailedNativeLogSHA256": "c3acaa7742f482ef81b576db44a840084c76f2f5c6eb10568afa58464ef3b299",
+  "actualFailure": "ModuleNotFoundError: No module named leaf_mass_contact",
+  "actualImmutableDependencyPath": "rising-sun-redbud/revision-c3-10-1-aperture-root-crest/src/leaf_mass_contact.py",
+  "actualImmutableDependencySHA256": "ed3a17e77c81ed09ba1a09b39c64e1cf2197d7e03cc78ac8594af36ef39f770a",
+  "actualNativeAuthorReceiptExists": false,
+  "actualNativeOutputExists": false,
+  "actualOriginalPatchPathMissingDependencyImportRoot": true,
+  "actualPureImportResolutionCheckPassed": true,
+  "distinctRepairGuardSHA256": "911c25f7cec7345559abfe706ad7e5e8d05413045beafe7182fbcb9908e66968",
+  "distinctRepairPatchSHA256": "691629b0d800b29a62b47cd6882803d418d7d2309dc8a8958d3976c1ee32b8a9",
+  "kind": "Actual first Redbud native leaf author import-only failure and distinct local pure import resolution correction; no native retry by worker",
+  "nativeRetryExecutedByWorker": false
+}

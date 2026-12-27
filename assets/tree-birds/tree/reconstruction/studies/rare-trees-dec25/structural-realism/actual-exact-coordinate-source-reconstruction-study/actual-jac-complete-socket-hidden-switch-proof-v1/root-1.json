@@ -1,0 +1,23 @@
+{
+  "scope": "Actual complete original removed socket plus introduced collar/body first activation, old and new changed full body skin second activation. Exact physical clipping, unchanged original source dates, root6 measured distal correction. Native and old existing root terminal contact gate separate.",
+  "species": "jac",
+  "axis": 1,
+  "actual_original_root_archived_host_sha256": "6295d4c7a6e0bb76097d5ec51baec42b9528e8a24f97980ed01818f9d833e281",
+  "actual_exact_new_source_rounded_body_sha256": "cfce80a542cd976306c5d5123a9ad6e98190d8276ea9250541632e12698b2884",
+  "actual_both_full_changed_skin_hidden_switches_pass": true,
+  "actual_switch_rows": [
+    {
+      "frame": 220,
+      "source_switch": "actual_initial_welded_socket_activation",
+      "actual_full_removed_and_introduced_skin_upper_grade_m": -0.003392758222065289,
+      "strict_whole_changed_surface_hidden_pass": true
+    },
+    {
+      "frame": 245,
+      "source_switch": "actual_rounded_body_resolution_change",
+      "actual_full_removed_and_introduced_skin_upper_grade_m": -0.0034504217955844876,
+      "strict_whole_changed_surface_hidden_pass": true
+    }
+  ],
+  "actual_native_file_unrun": true
+}

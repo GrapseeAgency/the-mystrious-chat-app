@@ -1,0 +1,10 @@
+{
+  "species": "jac",
+  "kind": "corrected native source coordinate array archive",
+  "mode": "exact local byte-copy",
+  "exact_local_path": "structural-realism/persian-jacaranda-reviewed-v4-v3/jacaranda-v3-offline-precompute-attempt1/corrected-native-ring-arrays.npz",
+  "sha256": "1a7a9cc556120b3955de5448dfd9f109b86901be4668e6556b785244cc0be849",
+  "bytes": 25881062,
+  "actual_reconstruction_receipt_sha256": "5f3a6b0d911ef1c38b48c1150be9159058606d6591d556272b3b33ec9951e605",
+  "original_native_scene_not_recovered": true
+}

@@ -1,0 +1,57 @@
+{
+  "actual_new_candidate_master_sha256": "62eddd00158eb2fa3e4e987d7add5980f21444dbacfaa23fa74d27f8921c150c",
+  "new_roi_integer_bottom_origin_exclusive": [
+    250,
+    66,
+    538,
+    318
+  ],
+  "old_full_integer_ray_lattice": [
+    768,
+    512
+  ],
+  "samples": 16,
+  "schema": "anuxeve.ginkgo.reconstructed-v3.original-root-ray-plan",
+  "scope": "Original Ginkgo V5.1 physical camera/lens/full integer ray lattice from exact prior plan. New bounded 288x252 ROI based on current candidate source projection (not old cropped pixels). Actual native camera and projection witness required; no historical PNG recovery or art acceptance.",
+  "source_candidate_adult_approx_bark_front_projection_px": [
+    [
+      298.9316467,
+      234.13062721
+    ],
+    [
+      464.55340985,
+      313.63563192
+    ]
+  ],
+  "source_candidate_adult_approx_root7_projection_px": [
+    [
+      309.38015241,
+      63.44691207
+    ],
+    [
+      398.39198099,
+      161.91175211
+    ]
+  ],
+  "source_historical_review_plan_sha256": "f82a1f69406fba75f15ce83f3275755296903f7060d74a4e8263c9e0a63d09cd",
+  "source_original_shot": {
+    "dof": false,
+    "eye": [
+      2.293846601765247,
+      -2.010166104472471,
+      1.62
+    ],
+    "frame": 506,
+    "lens_mm": 42,
+    "resolution": [
+      768,
+      512
+    ],
+    "target": [
+      0,
+      0,
+      0.2
+    ],
+    "view": "root"
+  }
+}

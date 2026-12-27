@@ -1,0 +1,167 @@
+{
+  "actual_source_bark_cache_sha256": "392aaab5e268dcc068efab3384ef5916785edb138fff62f3fd72892baaec0756",
+  "actual_source_cache_sha256": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a",
+  "actual_static_source_stock": {
+    "actual_20_native_shape_keys": [
+      {
+        "age": 0.0,
+        "index": 0,
+        "name": "Basis | living nursery stem",
+        "sha256": "c202f87af4caaf23b1ee726863f065845dc9ea902e1cb448ec2f543592fa7028"
+      },
+      {
+        "age": 0.038,
+        "index": 1,
+        "name": "Age 01 | 0.038 structural envelope",
+        "sha256": "b9fa25075c9dd284f036b0c69b3480f2d66bbd1881f1bfb438737e6034dca003"
+      },
+      {
+        "age": 0.083,
+        "index": 2,
+        "name": "Age 02 | 0.083 structural envelope",
+        "sha256": "55e4c2fd85b053ebc135c9eb3c32138d2872d0f1524bdb1843c8eb75f8684fb7"
+      },
+      {
+        "age": 0.13,
+        "index": 3,
+        "name": "Age 03 | 0.130 structural envelope",
+        "sha256": "fc03d63e4d4fed51b2f0565166c8db3394efe79698be167faf6a7ee1f5a23b5a"
+      },
+      {
+        "age": 0.18,
+        "index": 4,
+        "name": "Age 04 | 0.180 structural envelope",
+        "sha256": "ba8d204dfa4c0568c6aed6da46c52354062383c931b00d44bfd651ee8ab25de4"
+      },
+      {
+        "age": 0.236,
+        "index": 5,
+        "name": "Age 05 | 0.236 structural envelope",
+        "sha256": "4a0e81e01f3f1d07ce92de9946fa4903121340ea625f646786f7ede04659ce96"
+      },
+      {
+        "age": 0.29,
+        "index": 6,
+        "name": "Age 06 | 0.290 structural envelope",
+        "sha256": "84b738787c5a026b4c467445cbc9a13af72d526cd8f6f3f7ffb488a8a54cce6e"
+      },
+      {
+        "age": 0.345,
+        "index": 7,
+        "name": "Age 07 | 0.345 structural envelope",
+        "sha256": "3d91f625d9cbf884e82c2f3d4ac37828b45192b07f2c2d62a7adb8b848d4ef44"
+      },
+      {
+        "age": 0.404,
+        "index": 8,
+        "name": "Age 08 | 0.404 structural envelope",
+        "sha256": "3fc644d9e56b815123c896da274e10f9c688000ed7ec713dc5754ae4585d6937"
+      },
+      {
+        "age": 0.46,
+        "index": 9,
+        "name": "Age 09 | 0.460 structural envelope",
+        "sha256": "3abe89e78a4ced3b0bc9db415f3386ffcafdc0ce3ba45bbb3ebd461471ea2535"
+      },
+      {
+        "age": 0.516,
+        "index": 10,
+        "name": "Age 10 | 0.516 structural envelope",
+        "sha256": "f5207d5139d5c4d904c004c320d1064b8b5ecd3b0fbe8784634b2dff48e801cb"
+      },
+      {
+        "age": 0.576,
+        "index": 11,
+        "name": "Age 11 | 0.576 structural envelope",
+        "sha256": "f0a68950539d06886a43ec571720089b8445ba5a70552287f150d43f376a7876"
+      },
+      {
+        "age": 0.635,
+        "index": 12,
+        "name": "Age 12 | 0.635 structural envelope",
+        "sha256": "8520410841695045604772ee5c57b3ee419823b5bc090699af35eaf8b91e4ec9"
+      },
+      {
+        "age": 0.691,
+        "index": 13,
+        "name": "Age 13 | 0.691 structural envelope",
+        "sha256": "03c239df3c61d49611a64a44f4612cfd36e337e416935e73132bba5c545beb04"
+      },
+      {
+        "age": 0.748,
+        "index": 14,
+        "name": "Age 14 | 0.748 structural envelope",
+        "sha256": "0db4e26c9a2e752ba3c02a33e14e37244ebe592267ba645a3079bef2fceb68b9"
+      },
+      {
+        "age": 0.807,
+        "index": 15,
+        "name": "Age 15 | 0.807 structural envelope",
+        "sha256": "8806331c106ee6f306892785ef2de01372660d9997537858d6aaf8199e7a5722"
+      },
+      {
+        "age": 0.86,
+        "index": 16,
+        "name": "Age 16 | 0.860 structural envelope",
+        "sha256": "125f88935f67cb3f51521a8aed1c617ae5f42d33037277bec5562dc4c03900cd"
+      },
+      {
+        "age": 0.906,
+        "index": 17,
+        "name": "Age 17 | 0.906 structural envelope",
+        "sha256": "d5356b85052cd3a41ebe3cd8d20d744ab6fb0f86c800d6c7c270cd6b96ed9e5a"
+      },
+      {
+        "age": 0.955,
+        "index": 18,
+        "name": "Age 18 | 0.955 structural envelope",
+        "sha256": "c91db25327ea0e5612351664d138dc4bc2879c68699a9407e9685c72893b1833"
+      },
+      {
+        "age": 1.0,
+        "index": 19,
+        "name": "Age 19 | 1.000 structural envelope",
+        "sha256": "4698eb615c6c597a41cba432072952c6f9c8b24edcef8786591442e7c54453b6"
+      }
+    ],
+    "actual_native_face_indices_sha256": "eb6124021c990159e63947d8b1af46b566d709110a5d741c56d477ce0ca66fbd",
+    "actual_native_face_offsets_sha256": "39f7b930efd1ceb276293c0878477020da91ecd12bb843da42adc04baf8712dd",
+    "actual_native_face_roles_sha256": "ce98bb9420b34b6eaab7c92f10395dce57ea596256fd130d9e2024a880dddfa3",
+    "actual_native_metric_bark_fields": {
+      "cambial_bark_axis_flow": {
+        "float_count": 1589970,
+        "sha256": "4846ca1623baab07b984cd0f6ae78b40ca9593883c92b603dafdb83ec7296fb7"
+      },
+      "cambial_bark_birth_age": {
+        "float_count": 529990,
+        "sha256": "718e7bdf05181483677aa0ab36bd01e9c35f5272e94661afae39f1050bb463fc"
+      },
+      "living_bark_axial_metres": {
+        "float_count": 529990,
+        "sha256": "7c7e0aab323425bfc859605ff87751a271455de72907a7090dbc4b6b73161e80"
+      },
+      "living_bark_radial_metres": {
+        "float_count": 1589970,
+        "sha256": "5f1c5a63dbe7172c623f886b3ee444e4d4e03805134b4643d4ce023bbf408883"
+      }
+    },
+    "actual_native_packed_atlas_sha256": "4a553227894ad3edfd38badab6ef695b2e1973a3793702581f4d656009a656a6",
+    "actual_native_role_materials_preserved": true,
+    "native_topology": {
+      "native_boundary_edges": 0,
+      "native_closed_edges": 1102832,
+      "native_connected_components": 1,
+      "native_euler": 2,
+      "native_oriented_edge_pairs": 1102832,
+      "native_surface_faces": 572844,
+      "native_surface_vertices": 529990,
+      "native_welded_parent_sockets": 19091
+    }
+  },
+  "edition": "native-source-reconstruction-basal-roots-v3-ginkgo",
+  "master_sha256": "62eddd00158eb2fa3e4e987d7add5980f21444dbacfaa23fa74d27f8921c150c",
+  "no_render_or_app_claim": true,
+  "scope": "static",
+  "source_unchanged": true,
+  "species": "ginkgo"
+}

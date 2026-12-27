@@ -1,0 +1,86 @@
+{
+  "actual_all_original_numeric_actor_field_tables_exact": true,
+  "actual_fresh_pure_raw_decode_both_species": true,
+  "actual_independent_stage_readable_source_members": 146,
+  "actual_redbud_primary_and_adaptive_source_fields_exact": true,
+  "kind": "Dec27 Redbud and Copper cold source-only native recipe closure; exact local stage and pure fixture regeneration verified, remote native execution not attempted",
+  "members": [
+    {
+      "bytes": 3834,
+      "path": "redbud-copper-root-reconstruction-feec6f/cold_receipt_validation.py",
+      "sha256": "7f90d2784ea0c5f463ab97a1c9571ed9a6882d9627727704e4fa202967d53715"
+    },
+    {
+      "bytes": 16845,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-HISTORICAL-PRIMARY-RELATIVE-HELD.json",
+      "sha256": "dbb9d89c91669d82972cfc5241bf85a90f09d5e789eecb7d366715520c96f70a"
+    },
+    {
+      "bytes": 12666,
+      "path": "redbud-copper-root-reconstruction-feec6f/recompute_reconstructed_redbud_primary_fixtures_cold.py",
+      "sha256": "319b184352eceaf532487b6d86e74e6affc67e72d68aefb9e720123e1f79e04d"
+    },
+    {
+      "bytes": 14018,
+      "path": "redbud-copper-root-reconstruction-feec6f/reconstruct_new_primary_adaptive_material_cold.py",
+      "sha256": "c70350c93e5a557b024b4626d88c3476116a500e8af36e42de11041465b83936"
+    },
+    {
+      "bytes": 5573,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_copper_leaf_transfer_cold.py",
+      "sha256": "f8eb5d5943a93afded5e4ad24cb69ecd688d48d55a0ae2bcfb234ef1ce9741b7"
+    },
+    {
+      "bytes": 4913,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_redbud_leaf_transfer_cold.py",
+      "sha256": "0b68e227aa244ddc59c61014ed4e702482b66d227bf70ce94fcab06495314d12"
+    },
+    {
+      "bytes": 11460,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_cold_reconstructed_species_recipe.py",
+      "sha256": "4eb090b3b72beecfbd4df97ad4a7328a4484064b91211b2670534b03dc3a6970"
+    },
+    {
+      "bytes": 34197,
+      "path": "redbud-copper-root-reconstruction-feec6f/COLD-SPECIES-RECIPE-SOURCE-ROSTER.json",
+      "sha256": "991cd29f8638026f074895910e003be0ec93a2152ad932895ba8ba1ac4288603"
+    },
+    {
+      "bytes": 2308,
+      "path": "redbud-copper-root-reconstruction-feec6f/stage_cold_species_source_checkout.py",
+      "sha256": "aa510786377a37c61ccacd3182961ae421cfcdab304018803e33f48675f2f915"
+    },
+    {
+      "bytes": 2430,
+      "path": "redbud-copper-root-reconstruction-feec6f/COLD-SPECIES-RECIPE-INDEPENDENT-STAGE-PREFLIGHT.json",
+      "sha256": "2ab136c0f9d2c8ed255912217054d7167519ce2e44c49342279f9ef706e32e91"
+    },
+    {
+      "bytes": 4462,
+      "path": "redbud-copper-root-reconstruction-feec6f/COLD-SPECIES-RECIPE-RUNNER.md",
+      "sha256": "3884afb558b65713fa9ba13fd629a7b23c46d54b318320758c3b6ec1614bc12c"
+    },
+    {
+      "bytes": 2582,
+      "path": "redbud-copper-root-reconstruction-feec6f/COLD-SPECIES-PURE-REGENERATION-RECEIPT.json",
+      "sha256": "f4a8451b18b52f720466d09966ee1f47608dadea9c3abe7de38a8a29872d07be"
+    },
+    {
+      "bytes": 166648,
+      "path": "rising-sun-redbud/cold-replay-official-py-dec27/RECONSTRUCTED-REDBUD-LEAF-FIELD-REPLAY.json",
+      "sha256": "00465e0df500f3f8929dd0b9e3be5f6757498cc4469324a5d74cc54df6f21653"
+    },
+    {
+      "bytes": 82970,
+      "path": "copper-beech/cold-replay-official-py-dec27/RECONSTRUCTED-COPPER-DETACHED-FIELD-REPLAY.json",
+      "sha256": "7dd1806834b2a70be9b0c0cec1e26a7fe33abe01e2b72d358861cc2e1fa6a853"
+    },
+    {
+      "bytes": 54572,
+      "path": "rising-sun-redbud/cold-adaptive-official-py-dec27/NEW-PRIMARY-ADAPTIVE-MATERIAL-SOURCE.json",
+      "sha256": "eb44a096bbd00b3e6b934daf322e7c36dbf344676427a176d551d6c2f60c514c"
+    }
+  ],
+  "nativeColdGitHubRunnerExecuted": false,
+  "native_visual_acceptance": false
+}

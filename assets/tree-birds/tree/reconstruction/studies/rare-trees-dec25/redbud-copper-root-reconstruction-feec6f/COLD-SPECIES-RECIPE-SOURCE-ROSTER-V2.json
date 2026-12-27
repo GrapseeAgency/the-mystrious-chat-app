@@ -1,0 +1,756 @@
+{
+  "kind": "Cold GitHub source-only V2 recipe readable checkout roster; actual first Redbud leaf import path failure corrected using existing immutable source; no workflow deployment",
+  "member_count": 149,
+  "members": [
+    {
+      "bytes": 82878,
+      "path": "copper-beech/revision-c2-10-2-exact-c29-local-transfer-patch/src/ACTUAL-C29-LOCAL-DETACHED-FIELD-FIXTURES.json",
+      "sha256": "7d1aa0c9e902d888786f20ef0cd63028955656fb93bee3ebf229899ebd2f7493"
+    },
+    {
+      "bytes": 469477,
+      "path": "copper-beech/revision-c2-10-2-exact-c29-local-transfer-patch/src/ACTUAL-DETACHED-TRANSFER-EXPECTATIONS.json",
+      "sha256": "fb7aebb8572c75c4141ab8b999b81ff33d01643865e987ba05d3457feebb4483"
+    },
+    {
+      "bytes": 17829,
+      "path": "copper-beech/revision-c2-10-2-exact-c29-local-transfer-patch/src/detached_petiole_transfer.py",
+      "sha256": "263bc9ba5541989aacb380140718a5f5b10ad4e5483653dae443c4895abc0f6a"
+    },
+    {
+      "bytes": 9976,
+      "path": "copper-beech/revision-c2-10-2-exact-c29-local-transfer-patch/src/exact_detached_native_graph.py",
+      "sha256": "932ccfa3a2997148ec3cceb638b2b45976f295163753888185b43a90042a5885"
+    },
+    {
+      "bytes": 8636,
+      "path": "copper-beech/revision-c2-10-2-exact-c29-local-transfer-patch/src/parent_scene_source_inventory.py",
+      "sha256": "4fb6183c7fe59e0df0b807e2cb5a118b403a9003cc41dd0a3c1d81f4a5aa3650"
+    },
+    {
+      "bytes": 13552,
+      "path": "copper-beech/revision-c2-10-2-exact-c29-local-transfer-patch/src/patch_actual_native_c29.py",
+      "sha256": "ff35abe582d6cb945f618b2cc2502249b77a81ce17afa0b7021a4990c0a9464d"
+    },
+    {
+      "bytes": 6276,
+      "path": "copper-beech/revision-c2-10-actual-leaf-release-continuity/proof/actual_native_source_fields.py",
+      "sha256": "7d634757c18dbcd2464e4af60fedb5a7be9f5a5300d5baa5078e69cd66f11c3d"
+    },
+    {
+      "bytes": 22450,
+      "path": "copper-beech/revision-c2-11-1-physical-root-aperture-receipt-key-fix/src/PHYSICAL-ROOT-CONTINUITY-EXECUTION-POLICY.json",
+      "sha256": "65e23145a80e0b91d4b8e0e8d22742eeb458547c1505f6c27d4942ff8ed2dbbf"
+    },
+    {
+      "bytes": 642674,
+      "path": "copper-beech/revision-c2-11-1-physical-root-aperture-receipt-key-fix/src/ROOT-LOCAL-EXACT-PHYSICAL-COORDINATES.csv",
+      "sha256": "5e72b48cf2941c0cd64cb18f37b205393d3cbf097c6d8d9450fda6b74ba4b749"
+    },
+    {
+      "bytes": 8636,
+      "path": "copper-beech/revision-c2-11-1-physical-root-aperture-receipt-key-fix/src/parent_scene_source_inventory.py",
+      "sha256": "4fb6183c7fe59e0df0b807e2cb5a118b403a9003cc41dd0a3c1d81f4a5aa3650"
+    },
+    {
+      "bytes": 530465,
+      "path": "copper-beech/revision-c2-8-1-true-host-wind-agefill-lineage-fix/native-true-host-wind-stock-v6-1/EXPECTED-TRUE-HOST-WIND-NATIVE-STOCK.json",
+      "sha256": "5096d5fce6cb99441269d18db431e93bb185570ac4b1b9c5e6fc1ec2da0c7041"
+    },
+    {
+      "bytes": 2190,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/EXECUTION-PINS.json",
+      "sha256": "fcfddf04a35ef9af53004cb5476b3e2586105f683ac5ec80aa3c1db9d2e34cd1"
+    },
+    {
+      "bytes": 3361,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/README-C2-9-PERSISTENT-ANNUAL-WOOD.md",
+      "sha256": "fa9050e9a414b51581d2abd4e0477a7758001045b365a2e018a116671ffd87c2"
+    },
+    {
+      "bytes": 5751,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/SOURCE-CHECKPOINT-C2-9.json",
+      "sha256": "e6e221005245475c80f412bbbad3fa7606c79415bb70cbf219c4ce5693aa490f"
+    },
+    {
+      "bytes": 23174,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/proof/ACTUAL-PARENT-DONOR-MESH-CLOSED-SHELL-READBACK.json",
+      "sha256": "fa7a9cc6d0c75e048840e8c2e36548b53d94cb492bd9adebeb3a4bb409093b94"
+    },
+    {
+      "bytes": 23174,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/proof/BUNDLED-PYTHON-PARENT-DONOR-MESH-CLOSED-SHELL-READBACK.json",
+      "sha256": "fa7a9cc6d0c75e048840e8c2e36548b53d94cb492bd9adebeb3a4bb409093b94"
+    },
+    {
+      "bytes": 3581,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/proof/actual_bundled_parent_donor_mesh_readback.py",
+      "sha256": "0bec8677860256dde3939ddb488771f519a3e9e87ee8f9b87d457b38c5000088"
+    },
+    {
+      "bytes": 3573,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/proof/actual_parent_donor_mesh_closed_shell_readback.py",
+      "sha256": "0947a08b7f6b67971ee65f47fc97408a072648d0667341b8dff9859fe448999e"
+    },
+    {
+      "bytes": 9595,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/proof/audit_actual_annual_wood_and_leaf_schedules.py",
+      "sha256": "e2cc415842e4244d2c0ec64136bf7af867dbc3bd11f74bd48af91f056e222655"
+    },
+    {
+      "bytes": 17251,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/DISTAL-HOST-SEAT-POLICY.json",
+      "sha256": "5c4786b4ecc33d7546e1a9f1980656e48f7a6c23b323cc9fac78780da9c32911"
+    },
+    {
+      "bytes": 36071,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/DISTAL-HOST-STATION-EXPECTATIONS.json",
+      "sha256": "d20dcbe25f14dfa054846e399ea844e5f36460d253a963410e9c9dd20ff662ac"
+    },
+    {
+      "bytes": 86104,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/PERSISTENT-ANNUAL-SPRAY-EXPECTATIONS.json",
+      "sha256": "4edf538a988769b04c262354229cf0e379ea8ee3f96c7a7f131d8febe2f8a5a5"
+    },
+    {
+      "bytes": 4280,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/TRUE-HOST-WIND-MOTION-POLICY.json",
+      "sha256": "bbfed18e6e76fdc151b7e16bf0ef23478012ace999e5c588d7faff85d9e5ea19"
+    },
+    {
+      "bytes": 6442,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/apical_growth.py",
+      "sha256": "acef106c6b35e322754a8da2d14c2747bb9ef17792c1db36548dbb841bbeb08c"
+    },
+    {
+      "bytes": 2732,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/bark_age_fields.py",
+      "sha256": "5020e0f34f335609c20f131694937b03452b460a7cc1d39760d22c1b5c2ff3b9"
+    },
+    {
+      "bytes": 6544,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/botanical_primitives.py",
+      "sha256": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6"
+    },
+    {
+      "bytes": 8006,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/bounded_native_entry.py",
+      "sha256": "d58bfba1c3b3cef70a6ca5017a72aabf36cee7c4df639f9d96e1d1c7d2239fab"
+    },
+    {
+      "bytes": 59597,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/build_species.py",
+      "sha256": "5cd10de6f4a7028f0d0068aba9465d69ed3b14199291c0caaf8c2e7c1b13ae85"
+    },
+    {
+      "bytes": 28655,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/cambial_wood.py",
+      "sha256": "dbfef2c55b099894153bebb5cfe76841e896520ecd16c6bb5749ec11d3970a2d"
+    },
+    {
+      "bytes": 4374,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/fast_exact_author.py",
+      "sha256": "5f0d148240031a78e368cd3b92cbf2c0d937bb2cc9cf5edbc7d6935d11a20479"
+    },
+    {
+      "bytes": 3225,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/host_wind_routes.py",
+      "sha256": "4de2e753a335e5804a0357a76f676a181a20392b282872af394b0ffceae27e26"
+    },
+    {
+      "bytes": 3855,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/juvenile_node_coverage.py",
+      "sha256": "484ddf3450f9f168099e371d2418e3fa247c5704df6b0c6dc15ab63e1b74c54f"
+    },
+    {
+      "bytes": 1795,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/leader_sync.py",
+      "sha256": "deafbc865690984d62140b7aa04f306a7e8b040f8dfe37aae53534583a660528"
+    },
+    {
+      "bytes": 1075,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/leaf_fold_clock.py",
+      "sha256": "f72674321fe666e1505562555d8dd0bd0277d2e6fdb135ccec6ba03be39fc6ad"
+    },
+    {
+      "bytes": 4900,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/offline_blender_child.py",
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    {
+      "bytes": 10093,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/persistent_spray_wood.py",
+      "sha256": "d781f69e5ecdd1c0f6f8a1e4e97497d5ca15e3548c3f0b41fc4d93b0bedd23c3"
+    },
+    {
+      "bytes": 24096,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/plant_model.py",
+      "sha256": "cd436c7d069fe4904f4cbf76b64166db2062315f079d1ac4af9ad71f636d6c69"
+    },
+    {
+      "bytes": 4050,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/probe_species.py",
+      "sha256": "3d3b28e584a4a7a74c62a7caa0930c094be5ecff9d95d68a3100eb6ff6958637"
+    },
+    {
+      "bytes": 3668,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/season_handoff.py",
+      "sha256": "98ef93a1fba0f090b97e29ef96bf9dd7913213443679a641af859204b0d900f5"
+    },
+    {
+      "bytes": 26351,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/species_anatomy.py",
+      "sha256": "94585e800745fd2baf2a07361d44dc8b1a7d68a6e8eef0475aad3045642c032f"
+    },
+    {
+      "bytes": 950,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/spray_shedding.py",
+      "sha256": "09758ee9b86e682f82cc611f058ff2b937e01ec10ac4d19d1df74b265aea76ff"
+    },
+    {
+      "bytes": 9915,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/true_host_seats.py",
+      "sha256": "c2f85d52278eedb79a8b92da676ea0ca9d94e2840be598bc9868cc9164b2902a"
+    },
+    {
+      "bytes": 1506,
+      "path": "redbud-copper-root-reconstruction-feec6f/BARK-LOCAL-SPECIES-FINISH-SOURCE.json",
+      "sha256": "63d5c660805d03a6ca8aff8fc4160327516efdccf344fe5cd369ff4017a351b0"
+    },
+    {
+      "bytes": 82969,
+      "path": "redbud-copper-root-reconstruction-feec6f/COPPER-DETACHED-FIELD-REPLAY.json",
+      "sha256": "cf4090072e5dbd50532954c7c8f343147b595188b96529996ad26f694eb0385b"
+    },
+    {
+      "bytes": 6174,
+      "path": "redbud-copper-root-reconstruction-feec6f/COPPER-EXACT-ROOT-REPLAY.json",
+      "sha256": "ef59ba4d0a7a6c9d10b8069dc8f8882237cbc4c914148f227fdfe7342427f927"
+    },
+    {
+      "bytes": 17799,
+      "path": "redbud-copper-root-reconstruction-feec6f/COPPER-FOUR-SECTOR-BASAL-SOURCE.json",
+      "sha256": "60f7e62372408daf3de1ebce1cdebecf4c9ce4df60ad5b54aa5041388c1736c2"
+    },
+    {
+      "bytes": 1082,
+      "path": "redbud-copper-root-reconstruction-feec6f/COPPER-LOCAL-BARK-AXIS-PROOF.json",
+      "sha256": "ba9b605e71af6bc286f6d80b6df70a5fdcc2cdffc8f5b2853f6489a8bee6310e"
+    },
+    {
+      "bytes": 43253,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-EXACT-ROOT-REPLAY-V2.json",
+      "sha256": "f4b567672bd170e4c93edbc2cb2a68fb16d97d3139ae778c1ba70a1d89d06b23"
+    },
+    {
+      "bytes": 46453,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-FOUR-BUTTRESS-SOURCE-KEYS-V3.json",
+      "sha256": "3bb92720f04fe020f6bd3a5278f18aaa0f05671b5630290e4022eaca71fe4feb"
+    },
+    {
+      "bytes": 55163,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-FOUR-BUTTRESS-SOURCE-V3.json",
+      "sha256": "f953fe352be45be531d6922503fd6ab644c90cd5be8ad106c91168482aaad449"
+    },
+    {
+      "bytes": 16845,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-HISTORICAL-PRIMARY-RELATIVE-HELD.json",
+      "sha256": "dbb9d89c91669d82972cfc5241bf85a90f09d5e789eecb7d366715520c96f70a"
+    },
+    {
+      "bytes": 166648,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-LEAF-FIELD-REPLAY.json",
+      "sha256": "48a9dc3915f1d7efe5fad6018985856ae68c64870d6eeb72fe15c059e2f267fa"
+    },
+    {
+      "bytes": 1030,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-LOCAL-BARK-AXIS-PROOF.json",
+      "sha256": "c7721ec312d48402309fa6dd45f97d93bd2c6ac564ab5926707e4bde6c0002ca"
+    },
+    {
+      "bytes": 54572,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-NEW-PRIMARY-ADAPTIVE-MATERIAL-SOURCE.json",
+      "sha256": "7c4a35481777b245fd5aa61c7b1f89e01ddb1adf80a1bcbb4067f08a4207888b"
+    },
+    {
+      "bytes": 6407,
+      "path": "redbud-copper-root-reconstruction-feec6f/bark_local_species_finish.py",
+      "sha256": "2f209604f01dea07bf4916f4a7bef5d390d093431b124cb542be91d502b81a28"
+    },
+    {
+      "bytes": 3834,
+      "path": "redbud-copper-root-reconstruction-feec6f/cold_receipt_validation.py",
+      "sha256": "7f90d2784ea0c5f463ab97a1c9571ed9a6882d9627727704e4fa202967d53715"
+    },
+    {
+      "bytes": 14640,
+      "path": "redbud-copper-root-reconstruction-feec6f/copper_four_sector_basal_source.py",
+      "sha256": "daecdf0896d023a9247a5bc24d2b424cc141a410df0f463b9444ff5b5dca6577"
+    },
+    {
+      "bytes": 6711,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_copper_four_sector.py",
+      "sha256": "387d1aaffe0aa6f2686230f9ab7b1822bf8cdb4c8b7772cacd3079dba341efff"
+    },
+    {
+      "bytes": 13885,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_copper_leaf_transfer.py",
+      "sha256": "89a9cbd58c209e77e923140409635c56c8ea8e71d32fe34f409df5a8cfd5dc42"
+    },
+    {
+      "bytes": 7515,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_native_root.py",
+      "sha256": "4555de8973d70ae30a605a98418e72b515de07e85fbdca5fb24b1deaa28ac70f"
+    },
+    {
+      "bytes": 5799,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_redbud_four_buttress.py",
+      "sha256": "028027bc5894fd263006a6064d7244ccc0c6848ca8371861b4cd20405cc54847"
+    },
+    {
+      "bytes": 11210,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_redbud_leaf_transfer.py",
+      "sha256": "139b6e535f6b346c6e02767417ed08de8a4f6b37388b2a9b675beb42394f328b"
+    },
+    {
+      "bytes": 11712,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_redbud_leaf_transfer_v2.py",
+      "sha256": "691629b0d800b29a62b47cd6882803d418d7d2309dc8a8958d3976c1ee32b8a9"
+    },
+    {
+      "bytes": 16508,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_redbud_primary_adaptive.py",
+      "sha256": "2ded492e28af0079d0017891d58ad25f79c751654c0a4e8fb5593a8a646c649c"
+    },
+    {
+      "bytes": 7613,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_species_bark_finish_v2.py",
+      "sha256": "c3e2215944768545251a8e7c89a86f54f2c0647e0f7b1e512e77cd09bca4ef8b"
+    },
+    {
+      "bytes": 18528,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_reconstructed_native_stock_v6.py",
+      "sha256": "5f09cafb6c26eea922ebc69df42fa7a338fe9fa5a8b4d6f2d3b4c322d4fdc3ef"
+    },
+    {
+      "bytes": 4243,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_reconstructed_species_bark_finish_v2.py",
+      "sha256": "9c04d32f268c6cc5750e02843766a598bf7990d4aee685690e92c374c6ceb13b"
+    },
+    {
+      "bytes": 4404,
+      "path": "redbud-copper-root-reconstruction-feec6f/read_reconstructed_copper_single_donors.py",
+      "sha256": "b9807f75ba1ab6087044273af088df4265c686116bf96b1fb28e6afd4497140c"
+    },
+    {
+      "bytes": 6169,
+      "path": "redbud-copper-root-reconstruction-feec6f/read_reconstructed_copper_source_fields.py",
+      "sha256": "c16e4370d0732096c2840b1d82c897f30619afb7313965aa8ffec7fb7276fe48"
+    },
+    {
+      "bytes": 7314,
+      "path": "redbud-copper-root-reconstruction-feec6f/read_reconstructed_redbud_native_leaf_geometry.py",
+      "sha256": "eece5e8268d1ca1cb1c8137f2f41330ee71553a2d4b3e32843b4f215d21cfe78"
+    },
+    {
+      "bytes": 10166,
+      "path": "redbud-copper-root-reconstruction-feec6f/recompute_reconstructed_copper_leaf_transfer.py",
+      "sha256": "3fb7647f33a38a05659e2390b1934d542f0c08e3fba3843d1790bcc7e93602e8"
+    },
+    {
+      "bytes": 9967,
+      "path": "redbud-copper-root-reconstruction-feec6f/recompute_reconstructed_redbud_leaf_transfer.py",
+      "sha256": "d1c0397bba9c95f3b85aaf11e32573fed17039010772fea784267cee178bc3b0"
+    },
+    {
+      "bytes": 12666,
+      "path": "redbud-copper-root-reconstruction-feec6f/recompute_reconstructed_redbud_primary_fixtures_cold.py",
+      "sha256": "319b184352eceaf532487b6d86e74e6affc67e72d68aefb9e720123e1f79e04d"
+    },
+    {
+      "bytes": 14018,
+      "path": "redbud-copper-root-reconstruction-feec6f/reconstruct_new_primary_adaptive_material_cold.py",
+      "sha256": "c70350c93e5a557b024b4626d88c3476116a500e8af36e42de11041465b83936"
+    },
+    {
+      "bytes": 15238,
+      "path": "redbud-copper-root-reconstruction-feec6f/redbud_integrated_four_buttress_source_v3.py",
+      "sha256": "85b11135bb43313d69b8b461e60e3922c2f6d5628bb19e11b1199749faea51c0"
+    },
+    {
+      "bytes": 8158,
+      "path": "redbud-copper-root-reconstruction-feec6f/replay_surviving_root_source_v2.py",
+      "sha256": "2308f70e605b1eb669a003e54e501155b0773588d7e0b6fc67261d1e65910cfd"
+    },
+    {
+      "bytes": 11460,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_cold_reconstructed_species_recipe.py",
+      "sha256": "4eb090b3b72beecfbd4df97ad4a7328a4484064b91211b2670534b03dc3a6970"
+    },
+    {
+      "bytes": 11563,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_cold_reconstructed_species_recipe_v2.py",
+      "sha256": "3834d3ecc249bb309c61d61881c7a4ec0631d54469b8ae5d6675a8fc724fb835"
+    },
+    {
+      "bytes": 3638,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_copper_four_sector.py",
+      "sha256": "7bf47f09a601ebfed1de0f2a8b73b5b600d844e8a833369fc9fd11c668795fa2"
+    },
+    {
+      "bytes": 5573,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_copper_leaf_transfer_cold.py",
+      "sha256": "f8eb5d5943a93afded5e4ad24cb69ecd688d48d55a0ae2bcfb234ef1ce9741b7"
+    },
+    {
+      "bytes": 5121,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_native_root_patch.py",
+      "sha256": "50b0be2a2f86fa92994f7926f32a284baf13cea49b9501ce38cf426904582313"
+    },
+    {
+      "bytes": 5849,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_native_stock_v6.py",
+      "sha256": "c605bf6495187c361f11e4f4e42fdb858bb66102c79b7ab6c7773a3a823e275d"
+    },
+    {
+      "bytes": 3700,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_redbud_four_buttress.py",
+      "sha256": "7a7bc0a48ee9031e95024332505d2489536400b9fe6ea4a0e56af67f3711186f"
+    },
+    {
+      "bytes": 4913,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_redbud_leaf_transfer_cold.py",
+      "sha256": "0b68e227aa244ddc59c61014ed4e702482b66d227bf70ce94fcab06495314d12"
+    },
+    {
+      "bytes": 5071,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_redbud_leaf_transfer_cold_v2.py",
+      "sha256": "911c25f7cec7345559abfe706ad7e5e8d05413045beafe7182fbcb9908e66968"
+    },
+    {
+      "bytes": 5236,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_redbud_primary_adaptive.py",
+      "sha256": "ce5431ff12376e56ca228d17114e3af240c6a7b500179f88971601cf027c74de"
+    },
+    {
+      "bytes": 3658,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_species_bark_finish_stock_v2.py",
+      "sha256": "306b3efb87d5e390e65305d7c77ab5d177ea7d0b524d66eec943d88d954e01e2"
+    },
+    {
+      "bytes": 4145,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_species_bark_finish_v2.py",
+      "sha256": "60fc3003fc8559fda62f3e4069a13e19cdec023ead508254c485cad0a225a1e9"
+    },
+    {
+      "bytes": 10126,
+      "path": "rising-sun-redbud/revision-c3-10-1-aperture-root-crest/src/ROOT03-EXPOSED-CREST-POLICY.json",
+      "sha256": "c3ee32fe930ec1a58ebaaf418dcc3bfaeff1be41041ac293e4049f39e06604d5"
+    },
+    {
+      "bytes": 13298,
+      "path": "rising-sun-redbud/revision-c3-10-1-aperture-root-crest/src/leaf_mass_contact.py",
+      "sha256": "ed3a17e77c81ed09ba1a09b39c64e1cf2197d7e03cc78ac8594af36ef39f770a"
+    },
+    {
+      "bytes": 1211,
+      "path": "rising-sun-redbud/revision-c3-10-1-aperture-root-crest/src/root_crest_author.py",
+      "sha256": "754ba6ee93d15288fa2fc0a7d9e72fc404d6c93c9a4d6c41186c5a79c96d478c"
+    },
+    {
+      "bytes": 3658,
+      "path": "rising-sun-redbud/revision-c3-10-1-aperture-root-crest/src/root_plate_crest_candidate_v2.py",
+      "sha256": "02b0d49650fe348b9b8f6b6d6244bb7f47ce290cc46ba87034b47e9c8c95cecc"
+    },
+    {
+      "bytes": 583696,
+      "path": "rising-sun-redbud/revision-c3-10-actual-leaf-flight-and-soil/src/ACTUAL-REDBUD-LEAF-FLIGHT-CONTACT-EXPECTATIONS.json",
+      "sha256": "4c166646a1bf778df4f02f2f69bb4391949a5f2d9f597ea842302f893b3814b3"
+    },
+    {
+      "bytes": 166797,
+      "path": "rising-sun-redbud/revision-c3-10-l-exact-c39-local-leaf-transfer/src/ACTUAL-C39-LOCAL-LEAF-TRANSFER-FIXTURES.json",
+      "sha256": "5d2428cc70828c651c0ecdc995b563dfd4cc4eb69536c3cf52de81f025f9eac3"
+    },
+    {
+      "bytes": 8385,
+      "path": "rising-sun-redbud/revision-c3-10-l-exact-c39-local-leaf-transfer/src/exact_preserved_leaf_native_graph.py",
+      "sha256": "dfb257e85135d04fd71dab01185d0c19fac7e9e6e38f2bca0594d1699f8af5d3"
+    },
+    {
+      "bytes": 8680,
+      "path": "rising-sun-redbud/revision-c3-10-l-exact-c39-local-leaf-transfer/src/parent_scene_source_inventory.py",
+      "sha256": "f6eacf7376d53a4f5ad75788098d00aa57c1f36f6c1ce244ae698fc11debc804"
+    },
+    {
+      "bytes": 11185,
+      "path": "rising-sun-redbud/revision-c3-10-l-exact-c39-local-leaf-transfer/src/patch_actual_native_c39_leaf_transfer.py",
+      "sha256": "234a6de87cb11c17646a83148e98495e7c58720bcbe89ace8580a4f3c1de8d26"
+    },
+    {
+      "bytes": 46100,
+      "path": "rising-sun-redbud/revision-c3-11-l-2-exact-stock-parent-primary-cambial/src/ACTUAL-C311-LOCAL-COMPACT-PER-DATE-FIXTURES.json",
+      "sha256": "f517180f1cdf9fb120da5a96d453d12fcb846303b9b207d7acd91ca4beb6a6ba"
+    },
+    {
+      "bytes": 19206,
+      "path": "rising-sun-redbud/revision-c3-11-l-2-exact-stock-parent-primary-cambial/src/ACTUAL-C311-LOCAL-JUVENILE-TRANSFER-RELATIVE-KEY-FIXTURES.json",
+      "sha256": "4d8e96b29825ba2075d38d7c7750c22b7b5840f036328a5216626b275893ba80"
+    },
+    {
+      "bytes": 5755,
+      "path": "rising-sun-redbud/revision-c3-11-l-2-exact-stock-parent-primary-cambial/src/PRIMARY-EXACT-JUVENILE-LEAF-MATERIAL-TRANSFER-ROWS.csv",
+      "sha256": "538e49f6630802b6a1cc49c0c990fbe9e7b843c36d338563b3bc4c789bd86e9b"
+    },
+    {
+      "bytes": 774,
+      "path": "rising-sun-redbud/revision-c3-11-l-2-exact-stock-parent-primary-cambial/src/PRIMARY-EXACT-flower-cluster-0.csv",
+      "sha256": "b5829445dbe9f432f8f9444b2a5dfdcda0e4abea00d3b71ac2845496589ecfec"
+    },
+    {
+      "bytes": 532,
+      "path": "rising-sun-redbud/revision-c3-11-l-2-exact-stock-parent-primary-cambial/src/PRIMARY-EXACT-flower-cluster-1.csv",
+      "sha256": "468933039810a1485a4dd9173a6bffbc5af83f984443f8a3f9a7120faa50acfd"
+    },
+    {
+      "bytes": 701,
+      "path": "rising-sun-redbud/revision-c3-11-l-2-exact-stock-parent-primary-cambial/src/PRIMARY-EXACT-flower-cluster-2.csv",
+      "sha256": "329368146c5ebe1e5db2231ac281c5da559f9db2b741ff51be93869f47ca028a"
+    },
+    {
+      "bytes": 18077,
+      "path": "rising-sun-redbud/revision-c3-11-l-2-exact-stock-parent-primary-cambial/src/patch_exact_primary_cambial_current_native.py",
+      "sha256": "40ab3ff5fff7e57ac9a4cbe4def7d99fc037bdd8d21f8d2cc025ecbd56aa321c"
+    },
+    {
+      "bytes": 2486,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/EXECUTION-PINS.json",
+      "sha256": "d2cd2588ee2051f1aad4955328548737e9a0d3068391bc5fc6ccf34992e7f7f0"
+    },
+    {
+      "bytes": 2220,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/README-C3-9-TRUE-ROOT-COLLAR-CONTINUITY.md",
+      "sha256": "187235d46283ce7fd5831f0ea5c38a74c1918c159145fb9c10aba24f135ac4d8"
+    },
+    {
+      "bytes": 5926,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/SOURCE-CHECKPOINT-C3-9.json",
+      "sha256": "3a22dcce626c0221b24fc1363b8af7b19b244a16fa43c291f0a5d0947f15c8e4"
+    },
+    {
+      "bytes": 391068,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/actual-f282-native-primary-junction-audit-v1/ACTUAL-PRIMARY-DORMANT-COUPLED-ALL-KEY-TRIAL-V1.json",
+      "sha256": "67574e34b340f27cc08f1144a6b10da204700210346c760d1b90ac15335606fa"
+    },
+    {
+      "bytes": 5059,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/actual-f282-native-primary-junction-audit-v1/ACTUAL-PRIMARY-GEOMETRY-ALL-LIFE-SOURCE-CONTACT-PASS-V1.json",
+      "sha256": "2c12067ceb24b1a4362782c19453d8474a4c20f47a0d853947e164096ba799a1"
+    },
+    {
+      "bytes": 267583,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/actual-f282-native-primary-junction-audit-v1/ACTUAL-PRIMARY-LIVING-MATERIAL-SEAT-KEY-AUDIT-V1.json",
+      "sha256": "808d31df286c136dbd0efab805bf219beccd1f4d791cf4d1177583de4acaf56f"
+    },
+    {
+      "bytes": 65179,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/actual-f282-native-primary-junction-audit-v1/ACTUAL-PRIMARY-MATERIAL-ORGAN-DENSE-AGE-RELEASE-V1.json",
+      "sha256": "b8738320bd569dbe1769d5f7b7d247a27dd591a0b45214f0d1c2935ac354ff5a"
+    },
+    {
+      "bytes": 5880,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/actual-f282-native-primary-junction-audit-v1/primary_aerial_candidate_v2.py",
+      "sha256": "3e245c271d453cb45f96736ba3580605e406817dec8bf2f06934d2fdc17787cb"
+    },
+    {
+      "bytes": 3278,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/actual-f282-native-primary-junction-audit-v1/primary_aerial_geometry.py",
+      "sha256": "d82e234089956386996d791481b8e77f2a6dffcb4334aca31bec2387555cca2d"
+    },
+    {
+      "bytes": 2437,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/actual-f282-native-primary-junction-audit-v1/primary_aperture_surface_candidate.py",
+      "sha256": "787f3eafa0e7266fc9df0b79f4306743fdbb9fa3e9afa35d9c59754293529ca3"
+    },
+    {
+      "bytes": 2914,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/actual-f282-native-primary-junction-audit-v1/primary_attachment_material.py",
+      "sha256": "76c5756a0b4044f911028dcd75f93301277064398dc94f9f4960c78e400d28e6"
+    },
+    {
+      "bytes": 4909,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/actual-f282-native-primary-junction-audit-v1/primary_coupled_candidate_v1.py",
+      "sha256": "e44b9dc032386b9fb04faeb1481a9c01705c1a5f4754d5a409176d3b7ad65b02"
+    },
+    {
+      "bytes": 5287,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/actual-f282-native-primary-junction-audit-v1/primary_tiny_emergence_candidate_v2.py",
+      "sha256": "d48de07c087189864954c26786356da01a8901647ae248d0435b92d8a467f517"
+    },
+    {
+      "bytes": 415570,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/native-true-root-stock-v6/EXPECTED-TRUE-ROOT-NATIVE-STOCK.json",
+      "sha256": "aaa3a02150fe6b404da1862f86c5458c4fd6dbecc6abcdc16242a08ee7618e48"
+    },
+    {
+      "bytes": 32069,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/proof/ACTUAL-LATE-ROOT-SUPPORT-GATE-DIAGNOSIS.json",
+      "sha256": "2ad350492f72d19552c05acea204d0b319c43cdf21dd9404838ebf223015519d"
+    },
+    {
+      "bytes": 62159,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/proof/ACTUAL-ROOT01-MEASURED-ANGULAR-CORRESPONDENCE-PILOT.json",
+      "sha256": "c821d5323fd49cc9564cba196440f6406e50b53ce4058dea0379b6513ecb4c89"
+    },
+    {
+      "bytes": 43475,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/proof/ACTUAL-ROOT02-LATE-TRANSITION-CONTACT-SOLUTION.json",
+      "sha256": "65d4bb093730e60152cd67235199809dad1e453c923c183312ff34b56feef881"
+    },
+    {
+      "bytes": 6417,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/proof/BUNDLED-PYTHON-ROOT-CONTINUITY-AUTHOR-PARITY.json",
+      "sha256": "2a319d0fd0bd628e934e3ea7d88522f13f71cc07a3081361895e4d32cae43b92"
+    },
+    {
+      "bytes": 353543,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/proof/COMBINED-ACTUAL-ROOT-COLLAR-SOURCE-CONTINUITY-TRIAL-V2.json",
+      "sha256": "dd1ccb34e4e8ec81f63b45310718b08c096145ca803bd4d07d0a3da39b1f07eb"
+    },
+    {
+      "bytes": 13255,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/DISTAL-HOST-SEAT-POLICY.json",
+      "sha256": "ec315d12cb7f0d386d1a55913b7b6c3b4f0ef267b2a52867a5fcd132fce42650"
+    },
+    {
+      "bytes": 55578,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/DISTAL-HOST-STATION-EXPECTATIONS.json",
+      "sha256": "244f6ba2dc2404d7072b5d953ee2f17c6c0fba27b7db6b60faa8e11372b29f08"
+    },
+    {
+      "bytes": 7059,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/ROOT-PLATE-COLLAR-CONTINUITY-POLICY.json",
+      "sha256": "315e28d31fd5777da899ea0d70e66d31fa926ae316380924b5bf366ea1d5fb9e"
+    },
+    {
+      "bytes": 6442,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/apical_growth.py",
+      "sha256": "acef106c6b35e322754a8da2d14c2747bb9ef17792c1db36548dbb841bbeb08c"
+    },
+    {
+      "bytes": 2732,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/bark_age_fields.py",
+      "sha256": "5020e0f34f335609c20f131694937b03452b460a7cc1d39760d22c1b5c2ff3b9"
+    },
+    {
+      "bytes": 1602,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/bark_axis_texture.py",
+      "sha256": "d49c0289bcf18cf558f98eb17f4775601f9d47989f2edca3d977f0f4a99414a9"
+    },
+    {
+      "bytes": 6544,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/botanical_primitives.py",
+      "sha256": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6"
+    },
+    {
+      "bytes": 8082,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/bounded_native_entry.py",
+      "sha256": "0d50474b6bf85dc1311fd26630598dfe2b2d3ccff802eb19ef0c6e7bf6e0171e"
+    },
+    {
+      "bytes": 55804,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/build_species.py",
+      "sha256": "5684c83e5eecf3a60a11aca3bad18e31cc58cdade40827b829024f0326c35c25"
+    },
+    {
+      "bytes": 31758,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/cambial_wood.py",
+      "sha256": "78ee28a7f3f4419933693d9e919f396cf5277a9d5473ec297ee340f162684b38"
+    },
+    {
+      "bytes": 1072,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/cultivar_leaf_pigment.py",
+      "sha256": "f5b251ecc3e5f4b5148630bf058ae1e70fce5af86e98c44d3b457c6542d4409c"
+    },
+    {
+      "bytes": 3490,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/fast_exact_author.py",
+      "sha256": "c5bdfc93307da20bb4d9f58ae9fafe0670a00fd7ed59b3e4c2a2b6893d0feea3"
+    },
+    {
+      "bytes": 2561,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/fruit_node_continuity.py",
+      "sha256": "9a7527136735c84751e52e8446cdff1c58e4d990760b7ddf89e06653ab522c5c"
+    },
+    {
+      "bytes": 3855,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/juvenile_node_coverage.py",
+      "sha256": "484ddf3450f9f168099e371d2418e3fa247c5704df6b0c6dc15ab63e1b74c54f"
+    },
+    {
+      "bytes": 1603,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/late_leaf_fall.py",
+      "sha256": "e5fea4ce2ca25697ee7e742f4b69ddb4703d8c26f07843257eb14cb2d02cd61b"
+    },
+    {
+      "bytes": 1075,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/leaf_fold_clock.py",
+      "sha256": "f72674321fe666e1505562555d8dd0bd0277d2e6fdb135ccec6ba03be39fc6ad"
+    },
+    {
+      "bytes": 4900,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/offline_blender_child.py",
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    {
+      "bytes": 20583,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/plant_model.py",
+      "sha256": "a946771981e1dab924cdad04fc0969a81bce80a3234692e66e3047a4bb2056e3"
+    },
+    {
+      "bytes": 4044,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/probe_species.py",
+      "sha256": "e3b330bc1a16c5bb34851afc3d35e1d57fc8219f9c5804471943300d7edc4a5e"
+    },
+    {
+      "bytes": 7917,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/root_collar_fairing.py",
+      "sha256": "5a83283ed4c33c00ad571ebce74eb401318195d2d3d0c3091cd1a0e1b80568c4"
+    },
+    {
+      "bytes": 1716,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/root_continuity_author_source.py",
+      "sha256": "3b760ac5174527a225d7b4e4de5d9e39aaab983e8ff7f60f0086904e548c48c6"
+    },
+    {
+      "bytes": 4682,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/root_loft.py",
+      "sha256": "85c67f0ed05ef4d16ccb63980bdfbc359161652cf1be50aadb5d20f6baa4ac7d"
+    },
+    {
+      "bytes": 3131,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/root_mapped_loft.py",
+      "sha256": "a85b6ff4554eb6832d850d47560fdff15e77c77be31147e56d262a22111e92a4"
+    },
+    {
+      "bytes": 3668,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/season_handoff.py",
+      "sha256": "98ef93a1fba0f090b97e29ef96bf9dd7913213443679a641af859204b0d900f5"
+    },
+    {
+      "bytes": 29157,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/species_anatomy.py",
+      "sha256": "a09ff08034c62ccfa022ec45d1b985fe483f9eb2aa96afecfd78054c418f2334"
+    },
+    {
+      "bytes": 9915,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/true_host_seats.py",
+      "sha256": "c2f85d52278eedb79a8b92da676ea0ca9d94e2840be598bc9868cc9164b2902a"
+    }
+  ],
+  "nativeStarted": false,
+  "official_bundled_numpy": "1.24.3",
+  "official_bundled_python_sha256": "8cdd0a850fb71c7d83e8c8748651f7175ab9af85167ca5c08d0f0acac1ca7d85",
+  "official_runtime_blender_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "total_readable_source_bytes": 5889268
+}

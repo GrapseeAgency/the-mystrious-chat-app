@@ -1,0 +1,36 @@
+{
+  "actual_pure_run_official_bundled_numpy": "1.24.3",
+  "copper": {
+    "actual_current_root_native_sha256": "f8f25cc315d52d6d2b84aa8716e4fafecf96e30ea4b581e738483e4079e357d8",
+    "actual_current_root_stock_sha256": "c5d62b24b04469610c0cbc89de018e609176e81680f9077ed6b3f8469b8266a4",
+    "actual_original_detached_representative_rows": 11988,
+    "all_5_field_table_bytes_exact": true,
+    "all_immutable_semantic_proof_fields_exact": true,
+    "fresh_dynamic_leaf_receipt_sha256": "7dd1806834b2a70be9b0c0cec1e26a7fe33abe01e2b72d358861cc2e1fa6a853",
+    "new_raw_bytes": 131107138,
+    "new_raw_sha256": "6c8062e1efbac1fb5bcbd3f69d26c8f0bb3365ef482785a376db9a07db748635"
+  },
+  "kind": "Actual independent pure raw native decode and exact semantic/numeric field regeneration from current immutable compressed native root parents; no cold remote native factory execution, no historical binary claim",
+  "nativeColdGitHubRunnerExecuted": false,
+  "nativeStarted": false,
+  "redbud": {
+    "actual_current_root_native_sha256": "7c219d2734a7ee12db892e7da5e504f1c64f3a27c88ec85a4b101119eb6849c7",
+    "actual_current_root_stock_sha256": "339520e3a21862636b2a3900d6dae5364e05f1ed8b6cdf419caba34bc4a6aff0",
+    "actual_numeric_source_rows": 14870,
+    "actual_primary_axial_bark_csv_sha256": "2f6f20431b78268a847f910d8111c2c8f58db40588aa2b1878f192ba45607cb0",
+    "actual_primary_sparse_wood_csv_sha256": "7d00b8884a819135b76ef890ded9e2091d1e2be84dde30e2a3e6b13b045ae43b",
+    "all_10_field_table_bytes_exact": true,
+    "all_26_original_fascicle_material_actor_witnesses_exact": true,
+    "all_immutable_semantic_proof_fields_exact": true,
+    "fresh_dynamic_leaf_receipt_sha256": "00465e0df500f3f8929dd0b9e3be5f6757498cc4469324a5d74cc54df6f21653",
+    "historical_73_relative_keys_held_exact_negative_sha256": "dbb9d89c91669d82972cfc5241bf85a90f09d5e789eecb7d366715520c96f70a",
+    "new_actual_adaptive_keys": 282,
+    "new_adaptive_dynamic_receipt_sha256": "eb44a096bbd00b3e6b934daf322e7c36dbf344676427a176d551d6c2f60c514c",
+    "new_adaptive_numeric_csv_sha256": "7965072f5654e82b9e41e0ad1f2a7cde74b98d2baa0012ce9c182a70bbc2b7da",
+    "new_adaptive_physical_leaf_fields_csv_sha256": "5f6a4af2a702e70c8f460f96aa0fa6d5fe82b7f0b22fd4c15f45415250e8030a",
+    "new_raw_bytes": 85026538,
+    "new_raw_sha256": "327c33f9a0e39716960292734c82d58b949526cffd400d5a43ae6feaed46ac84"
+  },
+  "source_only_checkout_preflight_sha256": "2ab136c0f9d2c8ed255912217054d7167519ce2e44c49342279f9ef706e32e91",
+  "source_roster_sha256": "991cd29f8638026f074895910e003be0ec93a2152ad932895ba8ba1ac4288603"
+}

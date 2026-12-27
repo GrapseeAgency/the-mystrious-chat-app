@@ -1,0 +1,22 @@
+{
+  "scope": "Actual complete Silk original removed socket + new collar/body first activation; old and new full rounded skin second activation, exact pressure terrain fans with polygon clipping. Native switch implementation and optics unrun.",
+  "species": "silk",
+  "exact_original_host_archive_sha256": "3e9bb71ea4aa1b000ae857d10a3efc040ea4a4950cdc9b895aa7e55961e955fe",
+  "exact_original_stock_archive_sha256": "eb6ac29354f4488cb6270acc689f538d81e728689def25896379119fbc4e7ac4",
+  "actual_rounded_candidate_archive_sha256": "a4dffb83551dd0243e26acbe4c6dd0869e8efde8b1b3169bd931ad2cfce77ac7",
+  "actual_both_full_changed_skin_hidden_switches_pass": true,
+  "actual_switch_rows": [
+    {
+      "frame": 220,
+      "source_switch": "actual_initial_welded_socket_activation",
+      "actual_full_removed_and_introduced_skin_upper_grade_m": -0.0066459216623290535,
+      "strict_whole_changed_surface_hidden_pass": true
+    },
+    {
+      "frame": 245,
+      "source_switch": "actual_rounded_body_resolution_change",
+      "actual_full_removed_and_introduced_skin_upper_grade_m": -0.011408104791258792,
+      "strict_whole_changed_surface_hidden_pass": true
+    }
+  ]
+}

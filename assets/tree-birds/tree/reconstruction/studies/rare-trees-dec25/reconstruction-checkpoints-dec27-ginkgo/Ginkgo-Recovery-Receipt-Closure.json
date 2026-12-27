@@ -1,0 +1,45 @@
+{
+  "actual_local_diagnostic_png_sha256": "0fcbebfca55d9ca0365f4bf2efef1a9350fdcb37f8fe1c6aa556b28b0e328075",
+  "members": [
+    {
+      "bytes": 18619,
+      "path": "reconstruction-checkpoints-dec27-ginkgo/Ginkgo-Author.json",
+      "sha256": "539a264eb537a45d1c7966108c0a32d57ea70a7133780f6f074bfeae34725357"
+    },
+    {
+      "bytes": 1324,
+      "path": "reconstruction-checkpoints-dec27-ginkgo/Ginkgo-Author-Guard.json",
+      "sha256": "37029430d592d04675cccd513cf6a0088d76eb68efaec2df9aea92719ec88353"
+    },
+    {
+      "bytes": 6017,
+      "path": "reconstruction-checkpoints-dec27-ginkgo/Ginkgo-Static.json",
+      "sha256": "5d8403f8a303bab91758508d0c6c4fcc4146136f736669aa9fea0a0ec79f3a5b"
+    },
+    {
+      "bytes": 1176,
+      "path": "reconstruction-checkpoints-dec27-ginkgo/Ginkgo-Static-Guard.json",
+      "sha256": "2ad65761872b189741f0d982ada540e07cfc7a510563d7ef4efb669317afcc16"
+    },
+    {
+      "bytes": 16116,
+      "path": "reconstruction-checkpoints-dec27-ginkgo/Ginkgo-Lifecycle.json",
+      "sha256": "47887a6c0fd91d85c8aec0b0742664a2e7f25d0d310be33b910844f208ab14c2"
+    },
+    {
+      "bytes": 1241,
+      "path": "reconstruction-checkpoints-dec27-ginkgo/Ginkgo-Lifecycle-Guard.json",
+      "sha256": "48a7b83c94ac79acad1f8d73be70e28ade7a0dbb7d0a987c86e911d60114e58b"
+    },
+    {
+      "bytes": 7392,
+      "path": "reconstruction-checkpoints-dec27-ginkgo/Ginkgo-Matched-Root-Optic-Guard.json",
+      "sha256": "aae6dacde23b130d0f2d06b08d708bc8a94e70ed652f569e0cbce7ed58dd8954"
+    }
+  ],
+  "native_binary_remotely_verified": false,
+  "native_local_bytes": 60956290,
+  "native_local_sha256": "62eddd00158eb2fa3e4e987d7add5980f21444dbacfaa23fa74d27f8921c150c",
+  "scope": "Actual newly authored Ginkgo V3 local editable and independent static/lifecycle/optic receipts. Not historical original, no remote binary publication, no artistic acceptance. Actual diagnostic root image reviewed and rejected for plastic smooth bark and blunt exposed roots.",
+  "visual_acceptance": false
+}

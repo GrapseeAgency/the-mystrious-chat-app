@@ -1,0 +1,260 @@
+{
+  "actual_camera": {
+    "lens_mm": 42.0,
+    "location": [
+      2.293846607208252,
+      -2.0101661682128906,
+      1.6200000047683716
+    ],
+    "rotation_euler": [
+      1.1350672245025635,
+      4.201550396487619e-08,
+      0.851213812828064
+    ],
+    "sensor_height_mm": 24.0
+  },
+  "actual_clean_png": {
+    "bytes": 81290,
+    "name": "Ginkgo-Reconstructed-V3-Matched-Root-Bark-f0506.png",
+    "sha256": "0fcbebfca55d9ca0365f4bf2efef1a9350fdcb37f8fe1c6aa556b28b0e328075"
+  },
+  "actual_filtered_scanline_sha256": "8a8341499d692885d441d37deb4097c0f85e8ef35c7a936339922593e3192146",
+  "actual_lifecycle_stock_sha256": "47887a6c0fd91d85c8aec0b0742664a2e7f25d0d310be33b910844f208ab14c2",
+  "actual_matched_historical_root_camera_and_rays": true,
+  "actual_raw_witness_sha256": "b567800c1493372937b5d02f243207864dc5987f0a68fad0a1255fece2ddccf0",
+  "actual_same_idat_sha256": "c0bb7dfca60c4108ab902975bc39663d0ab843f38c7d536abd11e950bd61636c",
+  "actual_source_projection": {
+    "actual_bark_height_band_m": [
+      0.2,
+      0.56
+    ],
+    "actual_evaluated_root_axes": [
+      {
+        "actual_crest_max_above_grade_m": 0.10476625141687944,
+        "actual_visible_above_grade_source_points": 29,
+        "axis": 1,
+        "current_root_projection": {
+          "actual_in_roi": 28,
+          "actual_in_roi_fraction": 0.9655172413793104,
+          "actual_points": 29,
+          "depth_range_m": [
+            2.742619752883911,
+            3.1005828380584717
+          ],
+          "pixel_bounds_bottom_origin": [
+            [
+              437.52882385253906,
+              93.25446319580078
+            ],
+            [
+              539.3051147460938,
+              173.73178100585938
+            ]
+          ]
+        }
+      },
+      {
+        "actual_crest_max_above_grade_m": 0.0875489411284501,
+        "actual_visible_above_grade_source_points": 26,
+        "axis": 2,
+        "current_root_projection": {
+          "actual_in_roi": 22,
+          "actual_in_roi_fraction": 0.8461538461538461,
+          "actual_points": 26,
+          "depth_range_m": [
+            3.3354849815368652,
+            3.520625591278076
+          ],
+          "pixel_bounds_bottom_origin": [
+            [
+              499.4070281982422,
+              196.34950256347656
+            ],
+            [
+              547.2571105957031,
+              230.735107421875
+            ]
+          ]
+        }
+      },
+      {
+        "actual_crest_max_above_grade_m": 0.0999998727609829,
+        "actual_visible_above_grade_source_points": 29,
+        "axis": 3,
+        "current_root_projection": {
+          "actual_in_roi": 28,
+          "actual_in_roi_fraction": 0.9655172413793104,
+          "actual_points": 29,
+          "depth_range_m": [
+            3.6889734268188477,
+            4.079444885253906
+          ],
+          "pixel_bounds_bottom_origin": [
+            [
+              446.2738952636719,
+              243.53477478027344
+            ],
+            [
+              541.6058807373047,
+              282.34735107421875
+            ]
+          ]
+        }
+      },
+      {
+        "actual_crest_max_above_grade_m": 0.0829543446767623,
+        "actual_visible_above_grade_source_points": 26,
+        "axis": 4,
+        "current_root_projection": {
+          "actual_in_roi": 26,
+          "actual_in_roi_fraction": 1.0,
+          "actual_points": 26,
+          "depth_range_m": [
+            3.781182050704956,
+            4.022449493408203
+          ],
+          "pixel_bounds_bottom_origin": [
+            [
+              323.5425109863281,
+              255.71556091308594
+            ],
+            [
+              367.9889144897461,
+              280.15545654296875
+            ]
+          ]
+        }
+      },
+      {
+        "actual_crest_max_above_grade_m": 0.10845936083102091,
+        "actual_visible_above_grade_source_points": 30,
+        "axis": 5,
+        "current_root_projection": {
+          "actual_in_roi": 5,
+          "actual_in_roi_fraction": 0.16666666666666666,
+          "actual_points": 30,
+          "depth_range_m": [
+            3.47957706451416,
+            3.756866931915283
+          ],
+          "pixel_bounds_bottom_origin": [
+            [
+              166.82094955444336,
+              218.11526489257812
+            ],
+            [
+              270.6775588989258,
+              255.70458984375
+            ]
+          ]
+        }
+      },
+      {
+        "actual_crest_max_above_grade_m": 0.09516631016718848,
+        "actual_visible_above_grade_source_points": 28,
+        "axis": 6,
+        "current_root_projection": {
+          "actual_in_roi": 12,
+          "actual_in_roi_fraction": 0.42857142857142855,
+          "actual_points": 28,
+          "depth_range_m": [
+            3.0972564220428467,
+            3.326052188873291
+          ],
+          "pixel_bounds_bottom_origin": [
+            [
+              194.0580825805664,
+              157.7413330078125
+            ],
+            [
+              283.109619140625,
+              204.59019470214844
+            ]
+          ]
+        }
+      },
+      {
+        "actual_crest_max_above_grade_m": 0.11852445756349872,
+        "actual_visible_above_grade_source_points": 31,
+        "axis": 7,
+        "current_root_projection": {
+          "actual_in_roi": 31,
+          "actual_in_roi_fraction": 1.0,
+          "actual_points": 31,
+          "depth_range_m": [
+            2.7167773246765137,
+            2.987488031387329
+          ],
+          "pixel_bounds_bottom_origin": [
+            [
+              309.6338653564453,
+              87.27082061767578
+            ],
+            [
+              398.39231872558594,
+              161.90989685058594
+            ]
+          ]
+        }
+      }
+    ],
+    "actual_front_bark_projection": {
+      "actual_in_roi": 42,
+      "actual_in_roi_fraction": 1.0,
+      "actual_points": 42,
+      "depth_range_m": [
+        2.979163646697998,
+        3.316798448562622
+      ],
+      "pixel_bounds_bottom_origin": [
+        [
+          298.99134063720703,
+          234.12107849121094
+        ],
+        [
+          464.61566162109375,
+          313.6066589355469
+        ]
+      ]
+    }
+  },
+  "actual_static_stock_sha256": "5d8403f8a303bab91758508d0c6c4fcc4146136f736669aa9fea0a0ec79f3a5b",
+  "effective_guard": {
+    "address_space_bytes": 6442450944,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "proof",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 4000000,
+    "socket_eperm_proofs": 3
+  },
+  "frame": 506,
+  "historical_png_pixels_unavailable": true,
+  "historical_root_plan_sha256": "d536f305cd2533b9f0dc39fdca265a2b524198da09b995c189840e6d982f6ef5",
+  "mode": "matched-root-bark",
+  "native_master_sha256": "62eddd00158eb2fa3e4e987d7add5980f21444dbacfaa23fa74d27f8921c150c",
+  "removed_nonimage_ancillary": [
+    "eXIf",
+    "oFFs",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt"
+  ],
+  "result": "success",
+  "sampled_peak_rss_kib": 1377252,
+  "schema": "anuxeve.ginkgo.reconstructed-basal-roots-v3.native-one-optic-guard",
+  "scope": "Actual one local native optical candidate; independent matched camera evidence, not old PNG recovery, production/art acceptance or app proof.",
+  "source_optic_sha256": "80f0689e265d71908ca791f8d44316e221c147b917550570aa5387c55cad1c01",
+  "wall_s": 39.551
+}
