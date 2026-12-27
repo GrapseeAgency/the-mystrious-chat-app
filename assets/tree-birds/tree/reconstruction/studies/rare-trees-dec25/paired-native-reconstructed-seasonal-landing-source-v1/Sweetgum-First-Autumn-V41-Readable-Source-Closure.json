@@ -1,0 +1,262 @@
+{
+  "actual_native_master_sha256": "d5620b39e9edb18a38e6f8a5e02ae9a69ff00ac8d9a576a139ceff90c89fb7b8",
+  "cold_compact_plan_replay": "Reran compile_first_autumn_gn_plan.py using independently regenerated main872 stage and geometry rows (not old cache), V3 exact readable per-actor source and exact clock receipt. cmp exit 0, 478 rows.",
+  "cold_compact_plan_sha256": "034cd8397684f80d047f3b04df20fe8920b74c679ec9cce70553e81b04606b0b",
+  "early_route_negative_screen": {
+    "all_terrain_samples_pass": true,
+    "failed_conservative_root_sample_count": 97,
+    "failed_unique_rows": 18,
+    "samples": 31070,
+    "source_report_sha256": "b8ed359c5936b511f53493cc7a4fafefa4503ccdd17969cb2e8cb44a3e1f23bd",
+    "status": "not native contact proof; conservative root overlap unresolved. Source hold, retain V4.1 as draft."
+  },
+  "immutable_cold_replay_base_main": "8721864e861a9e173d32070923907d47bc84eecf",
+  "independent_reconstruction_bark_sha256": "608278db77b4e19b77473f2577f994232822e31ecf044a4c2229ae3256fa7240",
+  "independent_reconstruction_geometry_sha256": "6fd14674c54216f47101f4df4838010f16abbfa81db5b733e71275784d241ceb",
+  "independent_reconstruction_stage_sha256": "90be7489da8dcb5c5b2dd5763491ea86b28f24059553744da936e503ddde91bb",
+  "native_master_scope": "Exact historical-in-session reconstructed V1 binary itself required to repeat raw SDNA/native application. The cold source build can regenerate stage/cache/bark; exact native master SHA recreation from source is not established. Do not substitute a new master and reuse old actual native receipt pins.",
+  "ordinary_file_count": 47,
+  "ordinary_readable_dependency_files": [
+    {
+      "bytes": 2318,
+      "path": "paired-native-r10C-first-year-true-donor-root-clear-source-study/actual_stored_bezier_vectorized.py",
+      "sha256": "b91287be56c7fcaa325e9783ac08b325791eaab9659a2f86ca6967f00d0a3add"
+    },
+    {
+      "bytes": 6545,
+      "path": "paired-fine-root-garden-r3-source-study/selective_native_key_read.py",
+      "sha256": "11017a9450be15b371818012f246b71938b958c87c4463b73dc2307fa006401c"
+    },
+    {
+      "bytes": 9542,
+      "path": "paired-native-source-reconstruction-basal-roots-v1/reproduce_sweetgum_main872_source.py",
+      "sha256": "3ebf7755e4f94f0707eb9e4112d88cedec10f8233ffe8aa286c460f6bea62013"
+    },
+    {
+      "bytes": 1704,
+      "path": "paired-native-source-reconstruction-basal-roots-v1/sweetgum-main872-source-only-independent-reproduction-receipt.json",
+      "sha256": "5dc35e73ce158ab637a6e81c97c59c67e86b239651e3e16433d5551cb56b0c70"
+    }
+  ],
+  "ordinary_readable_source_files": [
+    {
+      "bytes": 5881,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/actual_first_autumn_late_vertical_approach.py",
+      "sha256": "cba5fb34f5313405f734bbb47fcc4ae223ff8bac1fe1a9215bba82b600fe2c37"
+    },
+    {
+      "bytes": 8687,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/actual_first_autumn_true_native_soil_bound.py",
+      "sha256": "8400e25f33d137a1f0eccdbfca37ea1bc86025aaacfad63eb5f4939c75a56f33"
+    },
+    {
+      "bytes": 14389,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/actual_saved_clock_first_autumn_landing.py",
+      "sha256": "d8621e8576ef1299249ff8e4659b61991feb6e70ea331959c906de1e48c1d9b7"
+    },
+    {
+      "bytes": 12030,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/extract_reconstructed_saved_clock_and_donors.py",
+      "sha256": "16f7967d7d0c1593dea0d7717c8e64b47c97bd488a93081b3b5378149a48605d"
+    },
+    {
+      "bytes": 17553,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/source-closure-input-receipts-v41/American-Sweetgum-Rooted-Reconstruction-v1.author.json",
+      "sha256": "5824ebd7a9b159461315838c6d832ed2422782c9577a9d1958a0db13f84bf13f"
+    },
+    {
+      "bytes": 21895,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/source-closure-input-receipts-v41/Native-Lifecycle-Readback.json",
+      "sha256": "6cd7cef80a9873e2f1967b70af91254344a6838edb1423227b1e66e67fd9d77d"
+    },
+    {
+      "bytes": 6007,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/source-closure-input-receipts-v41/Native-Static-Readback.json",
+      "sha256": "db0bc2b52dd5ef64b04aeba7a34c4f7db55489a1d45c2fceb5537a138f4090b1"
+    },
+    {
+      "bytes": 37038,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-Actual-Reconstructed-Saved-Clock-And-Donors.json",
+      "sha256": "16ad06a22e877daec7e5b749456211c4e1430c54a2577a08490fe742d2cb686e"
+    },
+    {
+      "bytes": 770,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-Saved-Native-Clock-Actual-Lifecycle-Crosscheck.json",
+      "sha256": "ed3eefb2c51ec019ff196b03fa9d3c9aed467ad1038fd0e2ed7acec1b34b47b1"
+    },
+    {
+      "bytes": 4987,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v1/First-Autumn-Aggregate-Source-Proof.json",
+      "sha256": "5234d458703b6bff1870fa6ecac4ad6e9ad34a427029b6f2e3d921f68888ad60"
+    },
+    {
+      "bytes": 179047,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v1/sweetgum-leaf-0-First-Autumn-Landing.json",
+      "sha256": "cea40016cf796ad001fd0cd4a64e3bea35767b5d7118ecee76efc1769f67df8b"
+    },
+    {
+      "bytes": 161269,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v1/sweetgum-leaf-1-First-Autumn-Landing.json",
+      "sha256": "c0b4bbbcbd8f613b41b2a5c5ed9cde54a4ae1a9f0c3afc58c7e16ee046b9da37"
+    },
+    {
+      "bytes": 199451,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v1/sweetgum-leaf-2-First-Autumn-Landing.json",
+      "sha256": "1fbe90596237fb0b6742723d16e29b529fcbd9392356bf1b640d9ab2617743a2"
+    },
+    {
+      "bytes": 62995,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v1/sweetgum-leaf-3-First-Autumn-Landing.json",
+      "sha256": "752ebd6c8683426bd093bf11f846d8070aed11ee004cbb1b09beb575c7012344"
+    },
+    {
+      "bytes": 3033,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v1/sweetgum-nursery-0-First-Autumn-Landing.json",
+      "sha256": "11ce9a71b816dab0df7d189870ca0822f88ca4680f1393772909e614e409a84a"
+    },
+    {
+      "bytes": 4316,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v1/sweetgum-nursery-1-First-Autumn-Landing.json",
+      "sha256": "587efd288186ce38b8ea367a46879a8bf8b9e786c58d543c3cc8e8f2f85d3c24"
+    },
+    {
+      "bytes": 1767,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v1/sweetgum-nursery-2-First-Autumn-Landing.json",
+      "sha256": "280043fb7870e3ac14ca576f1697b0c2aa09b71b9119b15ba12e951e6c707f7b"
+    },
+    {
+      "bytes": 1768,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v1/sweetgum-nursery-3-First-Autumn-Landing.json",
+      "sha256": "819d7e7f930f4dcb0ed23ed01700d79dab249e9176e2479d3ab0ddb8893e1c42"
+    },
+    {
+      "bytes": 5263,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v2-actual-soil/First-Autumn-Actual-Native-Soil-Aggregate-Proof.json",
+      "sha256": "0510851c7f993b9b5f2dca9ebc9d8177c40ec90a7ef36b7b77a6045a9978bbd9"
+    },
+    {
+      "bytes": 250329,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v2-actual-soil/sweetgum-leaf-0-First-Autumn-Landing-Actual-Native-Soil.json",
+      "sha256": "3dfadbbb630ebbede339b5dc326ee0c5a8773eb549b9c18f018921ea34c7328e"
+    },
+    {
+      "bytes": 225488,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v2-actual-soil/sweetgum-leaf-1-First-Autumn-Landing-Actual-Native-Soil.json",
+      "sha256": "5abae02b76d09f517608ae0f474404cb43264dc65db3f4436b195c5b77f3c9bc"
+    },
+    {
+      "bytes": 278892,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v2-actual-soil/sweetgum-leaf-2-First-Autumn-Landing-Actual-Native-Soil.json",
+      "sha256": "e6a75f4337eee49abc806769f0f8a37c13a7d862d59f0c507d3ede62393d941f"
+    },
+    {
+      "bytes": 88071,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v2-actual-soil/sweetgum-leaf-3-First-Autumn-Landing-Actual-Native-Soil.json",
+      "sha256": "244a74e7e08602a267f2c02e14412d70acbee927b71191de2207508289ab5bb7"
+    },
+    {
+      "bytes": 4215,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v2-actual-soil/sweetgum-nursery-0-First-Autumn-Landing-Actual-Native-Soil.json",
+      "sha256": "65e73ca815aa3b70499090ee5ab4d99322401c4d2d85e4cdb8a01c9ed7813e2d"
+    },
+    {
+      "bytes": 6011,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v2-actual-soil/sweetgum-nursery-1-First-Autumn-Landing-Actual-Native-Soil.json",
+      "sha256": "ce254a9db07b63a4cf8d3f8763b1eee852bdf6ddd6edd2de7607905423e1bfa3"
+    },
+    {
+      "bytes": 2438,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v2-actual-soil/sweetgum-nursery-2-First-Autumn-Landing-Actual-Native-Soil.json",
+      "sha256": "8e393220439c05b35b085fece2a7a915396dbc56aeaa0b16f4e378d8d73a875e"
+    },
+    {
+      "bytes": 2442,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v2-actual-soil/sweetgum-nursery-3-First-Autumn-Landing-Actual-Native-Soil.json",
+      "sha256": "96fa0f37ebe2dd5b38370db91c79389fac1daad572f05cb016c9bfc9605100e7"
+    },
+    {
+      "bytes": 3673,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v3-late-approach/First-Autumn-Late-Vertical-Approach-Proof.json",
+      "sha256": "e8153799e696a33d791b1913f751ce1be6a3a0ddbf98944acfa41452f2db3a9e"
+    },
+    {
+      "bytes": 296324,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v3-late-approach/sweetgum-leaf-0-First-Autumn-Landing-Actual-Native-Soil-Late-Approach.json",
+      "sha256": "00f1070f5a14b099193fa20e6815059af63e0931805f9ac7ac714a0e6f2bc930"
+    },
+    {
+      "bytes": 266912,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v3-late-approach/sweetgum-leaf-1-First-Autumn-Landing-Actual-Native-Soil-Late-Approach.json",
+      "sha256": "c2442ce45b3b531406ed58b3bff5e247f9acf23fd440256ccfefb2f0e8f7a594"
+    },
+    {
+      "bytes": 330149,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v3-late-approach/sweetgum-leaf-2-First-Autumn-Landing-Actual-Native-Soil-Late-Approach.json",
+      "sha256": "2b164365835f1290fa4cea857ce666e97eb75182dcd694a7f3a6db6c328ba488"
+    },
+    {
+      "bytes": 104246,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v3-late-approach/sweetgum-leaf-3-First-Autumn-Landing-Actual-Native-Soil-Late-Approach.json",
+      "sha256": "af63380fc617135ee8c746e3d299f1c934fa1f973fe497b4159eb68f642fe85b"
+    },
+    {
+      "bytes": 4987,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v3-late-approach/sweetgum-nursery-0-First-Autumn-Landing-Actual-Native-Soil-Late-Approach.json",
+      "sha256": "c059f003fedca0b8e05f6662d589f4c12d74878244bd5ce662dbfbb79f872c00"
+    },
+    {
+      "bytes": 7113,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v3-late-approach/sweetgum-nursery-1-First-Autumn-Landing-Actual-Native-Soil-Late-Approach.json",
+      "sha256": "51ca466b17285b42c87686dc895ca3771077181ddc2d938a69a3d69b890fd218"
+    },
+    {
+      "bytes": 2883,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v3-late-approach/sweetgum-nursery-2-First-Autumn-Landing-Actual-Native-Soil-Late-Approach.json",
+      "sha256": "758b2e95f94cb5f921639c25da26c8fc4ffbbd6312ae269fd821eced6aac7c40"
+    },
+    {
+      "bytes": 2888,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-current-first-autumn-source-v3-late-approach/sweetgum-nursery-3-First-Autumn-Landing-Actual-Native-Soil-Late-Approach.json",
+      "sha256": "0cc8efe3683d8721dc1660c37899e2b751e5df965944b78258036a49942b1516"
+    },
+    {
+      "bytes": 21977,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-first-autumn-application-v4/Early-Descent-Actual-Root-Terrain-Sampled-Screen.json",
+      "sha256": "b8ed359c5936b511f53493cc7a4fafefa4503ccdd17969cb2e8cb44a3e1f23bd"
+    },
+    {
+      "bytes": 220953,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-first-autumn-application-v4/Sweetgum-First-Autumn-Native-GN-Plan.json",
+      "sha256": "034cd8397684f80d047f3b04df20fe8920b74c679ec9cce70553e81b04606b0b"
+    },
+    {
+      "bytes": 9328,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-first-autumn-application-v4/apply_first_autumn_native_gn.py",
+      "sha256": "6d09463e29188df9027e0e5013d5634625ab3accbd3f6c06d4b8a77ef659269d"
+    },
+    {
+      "bytes": 9340,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-first-autumn-application-v4/apply_first_autumn_native_gn_v41_legacy_stock_compatible.py",
+      "sha256": "ce8c39673e133f3af7aa1be07bf165e16fb4a293058755db004a927725b2dc9c"
+    },
+    {
+      "bytes": 4339,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-first-autumn-application-v4/audit_early_descent_root_terrain_v41.py",
+      "sha256": "cdd0e4353289fe75ffdde45fb6e64c40209511f60efb8cb36774f36e2f30e432"
+    },
+    {
+      "bytes": 5080,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-first-autumn-application-v4/compile_first_autumn_gn_plan.py",
+      "sha256": "6dc0330a9f0d72803d46637ad5d5b19e7147664888366ec9f3cbb5201e49c687"
+    },
+    {
+      "bytes": 6532,
+      "path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-first-autumn-application-v4/stock_first_autumn_gn_v41.py",
+      "sha256": "e732ab98bdef296ff432653db7e88194b7736d22eec446861c06ccb55c75e87c"
+    }
+  ],
+  "ordinary_total_bytes": 2922865,
+  "rare_repository_root": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25",
+  "schema": "anuxeve.sweetgum.first-autumn-v41.readable-source-closure",
+  "scope": "Pure source closure and actual independent source compact replay, ordinary UTF-8 JSON and Python; no new native application or optics acceptance."
+}

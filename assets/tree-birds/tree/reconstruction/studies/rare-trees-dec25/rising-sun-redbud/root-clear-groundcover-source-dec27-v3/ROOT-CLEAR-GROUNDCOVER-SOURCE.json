@@ -1,0 +1,315 @@
+{
+  "actual_all_base_edge_seats_within_1micrometer_of_target": true,
+  "actual_all_blade_footprints_clear": true,
+  "actual_near_soil_upper_bound_m": 0.04158725216984749,
+  "actual_raw_parent_sha256": "327c33f9a0e39716960292734c82d58b949526cffd400d5a43ae6feaed46ac84",
+  "actual_real_blades": 5200,
+  "actual_root_source_proof_sha256": "f953fe352be45be531d6922503fd6ab644c90cd5be8ad106c91168482aaad449",
+  "actual_source_interval_witnesses": [
+    {
+      "source_dates": [
+        1,
+        9
+      ],
+      "swept_near_grade_face_envelopes": 93591
+    },
+    {
+      "source_dates": [
+        9,
+        18
+      ],
+      "swept_near_grade_face_envelopes": 93591
+    },
+    {
+      "source_dates": [
+        18,
+        28
+      ],
+      "swept_near_grade_face_envelopes": 27420
+    },
+    {
+      "source_dates": [
+        28,
+        37
+      ],
+      "swept_near_grade_face_envelopes": 27400
+    },
+    {
+      "source_dates": [
+        37,
+        38
+      ],
+      "swept_near_grade_face_envelopes": 27400
+    },
+    {
+      "source_dates": [
+        38,
+        48
+      ],
+      "swept_near_grade_face_envelopes": 27400
+    },
+    {
+      "source_dates": [
+        48,
+        58
+      ],
+      "swept_near_grade_face_envelopes": 7164
+    },
+    {
+      "source_dates": [
+        58,
+        70
+      ],
+      "swept_near_grade_face_envelopes": 7166
+    },
+    {
+      "source_dates": [
+        70,
+        82
+      ],
+      "swept_near_grade_face_envelopes": 7166
+    },
+    {
+      "source_dates": [
+        82,
+        90
+      ],
+      "swept_near_grade_face_envelopes": 7176
+    },
+    {
+      "source_dates": [
+        90,
+        106
+      ],
+      "swept_near_grade_face_envelopes": 7185
+    },
+    {
+      "source_dates": [
+        106,
+        119
+      ],
+      "swept_near_grade_face_envelopes": 7189
+    },
+    {
+      "source_dates": [
+        119,
+        125
+      ],
+      "swept_near_grade_face_envelopes": 7190
+    },
+    {
+      "source_dates": [
+        125,
+        132
+      ],
+      "swept_near_grade_face_envelopes": 7191
+    },
+    {
+      "source_dates": [
+        132,
+        135
+      ],
+      "swept_near_grade_face_envelopes": 7192
+    },
+    {
+      "source_dates": [
+        135,
+        143
+      ],
+      "swept_near_grade_face_envelopes": 7194
+    },
+    {
+      "source_dates": [
+        143,
+        152
+      ],
+      "swept_near_grade_face_envelopes": 7192
+    },
+    {
+      "source_dates": [
+        152,
+        161
+      ],
+      "swept_near_grade_face_envelopes": 7194
+    },
+    {
+      "source_dates": [
+        161,
+        173
+      ],
+      "swept_near_grade_face_envelopes": 7193
+    },
+    {
+      "source_dates": [
+        173,
+        183
+      ],
+      "swept_near_grade_face_envelopes": 7194
+    },
+    {
+      "source_dates": [
+        183,
+        192
+      ],
+      "swept_near_grade_face_envelopes": 7195
+    },
+    {
+      "source_dates": [
+        192,
+        193
+      ],
+      "swept_near_grade_face_envelopes": 7194
+    },
+    {
+      "source_dates": [
+        193,
+        205
+      ],
+      "swept_near_grade_face_envelopes": 7194
+    },
+    {
+      "source_dates": [
+        205,
+        216
+      ],
+      "swept_near_grade_face_envelopes": 7194
+    },
+    {
+      "source_dates": [
+        216,
+        225
+      ],
+      "swept_near_grade_face_envelopes": 7195
+    },
+    {
+      "source_dates": [
+        225,
+        226
+      ],
+      "swept_near_grade_face_envelopes": 7195
+    },
+    {
+      "source_dates": [
+        226,
+        233
+      ],
+      "swept_near_grade_face_envelopes": 7195
+    },
+    {
+      "source_dates": [
+        233,
+        240
+      ],
+      "swept_near_grade_face_envelopes": 7194
+    },
+    {
+      "source_dates": [
+        240,
+        248
+      ],
+      "swept_near_grade_face_envelopes": 7195
+    },
+    {
+      "source_dates": [
+        248,
+        254
+      ],
+      "swept_near_grade_face_envelopes": 7196
+    },
+    {
+      "source_dates": [
+        254,
+        263
+      ],
+      "swept_near_grade_face_envelopes": 7199
+    },
+    {
+      "source_dates": [
+        263,
+        270
+      ],
+      "swept_near_grade_face_envelopes": 7199
+    },
+    {
+      "source_dates": [
+        270,
+        275
+      ],
+      "swept_near_grade_face_envelopes": 7199
+    },
+    {
+      "source_dates": [
+        275,
+        282
+      ],
+      "swept_near_grade_face_envelopes": 7199
+    }
+  ],
+  "actual_source_mature_wood_sha256": "23a3149215608ac73d3420b5a66d5656f625b513f8cdf40edbdc73ee531c7835",
+  "actual_terrain_sha256": "543f0799fe2ef141b49f39a1a0871ebe2848c7b387d5f40b8c224189a7d9849b",
+  "actual_tufts": 894,
+  "blocked_projected_cells": 8832,
+  "cache_files": {
+    "blade-material.npy": {
+      "bytes": 5328,
+      "sha256": "082e88b98a3a60cc7e9c650f7842767dc4bdb43a2cbe3775a91b85dc1e9bfa91"
+    },
+    "blade-vertices.npy": {
+      "bytes": 436928,
+      "sha256": "310ad7215007f272aa769aa1a8f3962044c3cfdc677a03b51b620cc1223723e4"
+    },
+    "tuft-roster.npy": {
+      "bytes": 28736,
+      "sha256": "5d444156862bc8ff81f26d9cc185b44d2e1c8ac70be631c64cc6f10d6e33c426"
+    }
+  },
+  "elapsedSeconds": 14.354,
+  "kind": "New editable rooted near-field grass blade source geometry, conservative exact-source swept wood exclusion; not native optic acceptance",
+  "max_height_m": 0.084,
+  "nativeStarted": false,
+  "original_shape_dates": [
+    1,
+    9,
+    18,
+    28,
+    37,
+    38,
+    48,
+    58,
+    70,
+    82,
+    90,
+    106,
+    119,
+    125,
+    132,
+    135,
+    143,
+    152,
+    161,
+    173,
+    183,
+    192,
+    193,
+    205,
+    216,
+    225,
+    226,
+    233,
+    240,
+    248,
+    254,
+    263,
+    270,
+    275,
+    282
+  ],
+  "root_clearance_grid_cell_m": 0.014,
+  "species": "rising-sun-redbud",
+  "total_projected_cells": 108900,
+  "xyz_wind_bound_m": [
+    0.105,
+    0.05,
+    0.009
+  ]
+}

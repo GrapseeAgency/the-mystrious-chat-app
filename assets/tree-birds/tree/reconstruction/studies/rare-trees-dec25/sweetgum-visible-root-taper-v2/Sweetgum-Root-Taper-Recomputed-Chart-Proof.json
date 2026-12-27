@@ -1,0 +1,34 @@
+{
+  "actual_charts": {
+    "Axial.f32le": {
+      "changed_root_chart_rows": 1470,
+      "new_sha256": "3713cac36cab3e767d020e2d1076b2c6dbd8624522146b145a575af983d55ba0",
+      "old_sha256": "e73cd068f2dcfccc041270966080def9c958353747273fc6e23dbf89ea7d9e3f",
+      "raw_recalc_nonroot_diff_before_exact_preservation": 0
+    },
+    "Birth.f32le": {
+      "changed_root_chart_rows": 0,
+      "new_sha256": "9d866028775891b1a591f3ef24ff05b69713b6eda1452a332d6d3811a129cc42",
+      "old_sha256": "9d866028775891b1a591f3ef24ff05b69713b6eda1452a332d6d3811a129cc42",
+      "raw_recalc_nonroot_diff_before_exact_preservation": 0
+    },
+    "Flow.f32le": {
+      "changed_root_chart_rows": 1274,
+      "new_sha256": "82c3324c20ece7e73f4942a5dfe2bd4eac87c8ef20c7e592973fea5d9b385ea7",
+      "old_sha256": "a756f1384eff42d509b0b5217fda9493e009ef2453a41ff8738216dcbd54b3bf",
+      "raw_recalc_nonroot_diff_before_exact_preservation": 0
+    },
+    "Radial.f32le": {
+      "changed_root_chart_rows": 1274,
+      "new_sha256": "0ee04072713c3e1365cb8bf1efeac161d0d0e45155b3188a137b85d1b33ac885",
+      "old_sha256": "3f8b6797465d620a2228e2360c535e3610a92f45c58ccd78c8ccd5b870a0d189",
+      "raw_recalc_nonroot_diff_before_exact_preservation": 0
+    }
+  },
+  "geometry_audit_sha256": "21576fa2a5ff5d6cbef6de9aac5ca1a05ecb44fe533a064a631908e6e12c6091",
+  "new_adult_sha256": "e5fad18c99fd05eac3da64d968471d1022764854e4ba1eb89f499baab65d588e",
+  "retained_nonroot_vertices": 288991,
+  "root_domain_vertices": 1470,
+  "schema": "anuxeve.sweetgum.visible-root-taper-v2-actual-curvilinear-chart-source",
+  "scope": "Pure recalculation of rooted source material chart from exact new adult geometry. Outside root domain byte-identical. Native and optics pending."
+}

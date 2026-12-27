@@ -1,0 +1,62 @@
+{
+  "actual_actor_source_row_count": 2,
+  "actual_first_autumn_eligible_rows": 1,
+  "actual_first_autumn_planned_rows": [
+    {
+      "actual_donor_vertex_floor_margin_m": 0.00025029839223352987,
+      "actual_entire_donor_vs_root_top_clearance_m": 0.9825082105024245,
+      "actual_native_actor_row": 0,
+      "actual_native_soil_cell_max_span_m": [
+        0.11578941345214844,
+        0.1157895028591156
+      ],
+      "actual_native_soil_quad_triangle_upper_error_bound_m": 0.00026814760473465037,
+      "actual_nearby_root_clear_deflection_m": 4.8326446441858994e-08,
+      "actual_nominal_landing_xy_m": [
+        2.279763660174259,
+        -0.5921688382519351
+      ],
+      "actual_previous_native_ground_m": [
+        3.555844783782959,
+        -0.4738199710845947,
+        -0.011075924150645733
+      ],
+      "actual_previous_release_to_ground_xy_m": 3.4577030120273853,
+      "actual_root_interval_count": 5,
+      "actual_saved_clock_release_frame": 153.57925823941656,
+      "actual_triangle_floor_minimum_bound_m": 0.0002502977737285263,
+      "original_host": 1909,
+      "source_actual_native_soil_microseat_raise_m": 0.000218147411942482,
+      "source_arrival_age": 0.4774816630725121,
+      "source_frozen_release_origin_m": [
+        0.13357475399971008,
+        0.019918816164135933,
+        3.3797218799591064
+      ],
+      "source_frozen_release_scale": 0.1302585005760193,
+      "source_full_donor_vs_actual_native_soil_min_clearance_bound_m": 0.0002000004257128352,
+      "source_new_f32_ground_m": [
+        2.279763698577881,
+        -0.5921688675880432,
+        -0.01668478734791279
+      ],
+      "source_new_release_to_ground_xy_m": 2.2317657361356225,
+      "source_previous_analytic_ground_m": [
+        2.279763698577881,
+        -0.5921688675880432,
+        -0.01690293475985527
+      ],
+      "source_release_age": 0.45329865095155103,
+      "stable_id": 2
+    }
+  ],
+  "actual_native_soil_triangle_upper_bound_proved": true,
+  "actual_original_actor_host_sha256": "f952ffbaeee429d1abd04f4aca503fa56b47cb79140498ac235dffb5f1e24daa",
+  "actual_original_actor_ids_sha256": "52e30238f3f076eaee985aa3066bca930599b1df446d74078cea1495d47eb3c0",
+  "actual_original_actor_name": "Nursery form 2",
+  "mode": "nursery",
+  "source_original_noneligible_rows": 1,
+  "source_previous_actor_proof_sha256": "280043fb7870e3ac14ca576f1697b0c2aa09b71b9119b15ba12e951e6c707f7b",
+  "species": "sweetgum",
+  "variant": 2
+}

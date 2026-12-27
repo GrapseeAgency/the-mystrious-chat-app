@@ -1,0 +1,72 @@
+{
+  "actual_native_master_sha256": "d5620b39e9edb18a38e6f8a5e02ae9a69ff00ac8d9a576a139ceff90c89fb7b8",
+  "actual_native_source_cache_sha256": "6fd14674c54216f47101f4df4838010f16abbfa81db5b733e71275784d241ceb",
+  "all_actor_metrics": [
+    {
+      "actor": "Leaf and falling cohort 0",
+      "changed_ground_rows": 1,
+      "early_detours": 3,
+      "min_sample_root_clearance_m": 0.04258849919879526,
+      "min_solid_trunk_landing_clearance_m": 0.029761374655494166
+    },
+    {
+      "actor": "Nursery form 0",
+      "changed_ground_rows": 0,
+      "early_detours": 0,
+      "min_sample_root_clearance_m": 1.3973711258250316,
+      "min_solid_trunk_landing_clearance_m": 2.14219550061988
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "changed_ground_rows": 2,
+      "early_detours": 6,
+      "min_sample_root_clearance_m": 0.006195920513036857,
+      "min_solid_trunk_landing_clearance_m": 0.006314539248016171
+    },
+    {
+      "actor": "Nursery form 1",
+      "changed_ground_rows": 0,
+      "early_detours": 0,
+      "min_sample_root_clearance_m": 1.3993633542798034,
+      "min_solid_trunk_landing_clearance_m": 2.04730919496476
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "changed_ground_rows": 1,
+      "early_detours": 6,
+      "min_sample_root_clearance_m": 0.061740984974348656,
+      "min_solid_trunk_landing_clearance_m": 0.007445761416988661
+    },
+    {
+      "actor": "Nursery form 2",
+      "changed_ground_rows": 0,
+      "early_detours": 0,
+      "min_sample_root_clearance_m": 1.4025082105048907,
+      "min_solid_trunk_landing_clearance_m": 1.9470282789875502
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "changed_ground_rows": 0,
+      "early_detours": 2,
+      "min_sample_root_clearance_m": 0.33121029645922806,
+      "min_solid_trunk_landing_clearance_m": 0.10704849978776637
+    },
+    {
+      "actor": "Nursery form 3",
+      "changed_ground_rows": 0,
+      "early_detours": 0,
+      "min_sample_root_clearance_m": 1.3894977284680388,
+      "min_solid_trunk_landing_clearance_m": 3.526816921515442
+    }
+  ],
+  "early_detours": 17,
+  "early_samples": 31070,
+  "elapsed_s": 28.692,
+  "held_rows": [],
+  "new_ground_rows": 4,
+  "new_plan_sha256": "f4d2942787a529da4d230ca49462527943c9b6fdffeb26e5d2ac06c20eb806f4",
+  "schema": "anuxeve.sweetgum.first-autumn-v42-root-detour-solid-trunk-source",
+  "scope": "Actual finite sampled early root/soil (65 per actor row); actual source root/trunk envelope through late/settled first winter; all branches and continuous early path remain unproven.",
+  "source_plan_sha256": "034cd8397684f80d047f3b04df20fe8920b74c679ec9cce70553e81b04606b0b",
+  "source_previous_screen_sha256": "b8ed359c5936b511f53493cc7a4fafefa4503ccdd17969cb2e8cb44a3e1f23bd"
+}

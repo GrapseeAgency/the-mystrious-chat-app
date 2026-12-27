@@ -1,0 +1,48 @@
+{
+  "actual_actor_source_row_count": 2,
+  "actual_first_autumn_eligible_rows": 1,
+  "actual_first_autumn_planned_rows": [
+    {
+      "actual_donor_vertex_floor_margin_m": 0.00025021717033930566,
+      "actual_entire_donor_vs_root_top_clearance_m": 0.9692795810551668,
+      "actual_native_actor_row": 1,
+      "actual_nearby_root_clear_deflection_m": 4.0403202313485186e-08,
+      "actual_nominal_landing_xy_m": [
+        3.9274721549608893,
+        -0.02323888680222204
+      ],
+      "actual_previous_native_ground_m": [
+        5.328981399536133,
+        0.07844538986682892,
+        -0.008025361225008965
+      ],
+      "actual_previous_release_to_ground_xy_m": 5.132004415397823,
+      "actual_root_interval_count": 5,
+      "actual_saved_clock_release_frame": 152.49119897022484,
+      "actual_triangle_floor_minimum_bound_m": 0.0002502162909190249,
+      "original_host": 2830,
+      "source_arrival_age": 0.4728399021188576,
+      "source_frozen_release_origin_m": [
+        0.19700264930725098,
+        0.0622171126306057,
+        4.910899639129639
+      ],
+      "source_frozen_release_scale": 0.14160801470279694,
+      "source_new_f32_ground_m": [
+        3.9274721145629883,
+        -0.023238886147737503,
+        -0.02982974238693714
+      ],
+      "source_new_release_to_ground_xy_m": 3.7314481384615124,
+      "source_release_age": 0.4489023710125138,
+      "stable_id": 7
+    }
+  ],
+  "actual_original_actor_host_sha256": "93c583929c61ed72521a4fcfbeadb52fb24fa3d905199ed25e4d18529af10f09",
+  "actual_original_actor_ids_sha256": "d1a01f2820956d6d18fcc029dca33b6c1513c97451fc9d29ad00dbefab11b787",
+  "actual_original_actor_name": "Nursery form 3",
+  "mode": "nursery",
+  "source_original_noneligible_rows": 1,
+  "species": "sweetgum",
+  "variant": 3
+}

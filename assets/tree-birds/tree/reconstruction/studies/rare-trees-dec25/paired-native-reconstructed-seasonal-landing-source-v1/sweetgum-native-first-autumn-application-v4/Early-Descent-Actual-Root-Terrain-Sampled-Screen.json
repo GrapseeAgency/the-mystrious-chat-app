@@ -1,0 +1,752 @@
+{
+  "actual_soil": {
+    "actual_native_corner_sha256": "f1e81b515a1838d6f147156d4a68e21511f8febc3a93da7cc0c8380eaf3c3ed5",
+    "actual_native_face_offset_sha256": "5fb58a72c1aaae94ccdf1dfd2cbd7a89a654a2dc4d36b2748bebfd62950db513",
+    "actual_native_position_sha256": "4c9ae827affb6054442a1b6626462917890a527244bbaa5467080ae95ce97fdd",
+    "actual_native_quads": 13225,
+    "actual_native_vertices": 13456,
+    "float32_actual_soil_vertex_vs_analytic_max_error_m": 3.6323351132461212e-09,
+    "grid_station_count": 116,
+    "near_grid_spacing_m": 0.11578989028930664
+  },
+  "elapsed_s": 32.4,
+  "failed_samples": [
+    {
+      "actor": "Leaf and falling cohort 0",
+      "conservative_root_top_m": -0.009030476393458553,
+      "f": 0.43875000000000003,
+      "id": 65,
+      "source_floor_m": 1.081165919088335
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "conservative_root_top_m": -0.005768230205607683,
+      "f": 0.43875000000000003,
+      "id": 1382,
+      "source_floor_m": 1.095477101118013
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "conservative_root_top_m": -0.054566191854382495,
+      "f": 0.4509375,
+      "id": 1382,
+      "source_floor_m": 1.0425205197441882
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "conservative_root_top_m": -0.1038710129986109,
+      "f": 0.463125,
+      "id": 1382,
+      "source_floor_m": 0.9919425148100031
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "conservative_root_top_m": -0.15047032127287707,
+      "f": 0.4753125,
+      "id": 1382,
+      "source_floor_m": 0.9431777425033849
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "conservative_root_top_m": -0.2015816900397034,
+      "f": 0.48750000000000004,
+      "id": 1382,
+      "source_floor_m": 0.8952198653782396
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "conservative_root_top_m": -0.2421865597112247,
+      "f": 0.4996875,
+      "id": 1382,
+      "source_floor_m": 0.8534876442923982
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "conservative_root_top_m": -0.2754687240214704,
+      "f": 0.511875,
+      "id": 1382,
+      "source_floor_m": 0.817748165051219
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "conservative_root_top_m": -0.03756139274441517,
+      "f": 0.463125,
+      "id": 1398,
+      "source_floor_m": 1.0647023552705777
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "conservative_root_top_m": -0.07561026800349224,
+      "f": 0.4753125,
+      "id": 1398,
+      "source_floor_m": 1.0161558382534113
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "conservative_root_top_m": -0.12225897245896777,
+      "f": 0.48750000000000004,
+      "id": 1398,
+      "source_floor_m": 0.9705405743378749
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "conservative_root_top_m": -0.16420577418876015,
+      "f": 0.4996875,
+      "id": 1398,
+      "source_floor_m": 0.9298558817000686
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "conservative_root_top_m": -0.20174599785277347,
+      "f": 0.511875,
+      "id": 1398,
+      "source_floor_m": 0.8937073104243337
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "conservative_root_top_m": -0.23401605403909842,
+      "f": 0.5240625,
+      "id": 1398,
+      "source_floor_m": 0.8614850025504163
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "conservative_root_top_m": -0.2651445810167278,
+      "f": 0.53625,
+      "id": 1398,
+      "source_floor_m": 0.830316008531558
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "conservative_root_top_m": -0.29091416078143717,
+      "f": 0.5484375,
+      "id": 1398,
+      "source_floor_m": 0.8010627706871034
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.019972481678161902,
+      "f": 0.48750000000000004,
+      "id": 75,
+      "source_floor_m": 1.07692679326793
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.06108151522585503,
+      "f": 0.4996875,
+      "id": 75,
+      "source_floor_m": 1.0312147794474922
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.10529792974987318,
+      "f": 0.511875,
+      "id": 75,
+      "source_floor_m": 0.9845058097261601
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.1498248555562549,
+      "f": 0.5240625,
+      "id": 75,
+      "source_floor_m": 0.9394270873528742
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.034566314284167454,
+      "f": 0.463125,
+      "id": 76,
+      "source_floor_m": 1.065215500743251
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.08011798637540912,
+      "f": 0.4753125,
+      "id": 76,
+      "source_floor_m": 1.021064726962006
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.11912315225061598,
+      "f": 0.48750000000000004,
+      "id": 76,
+      "source_floor_m": 0.9792431776217561
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.15474222159682038,
+      "f": 0.4996875,
+      "id": 76,
+      "source_floor_m": 0.9397130167729728
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.18837054965726252,
+      "f": 0.511875,
+      "id": 76,
+      "source_floor_m": 0.9023993845052364
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.22299271311171842,
+      "f": 0.5240625,
+      "id": 76,
+      "source_floor_m": 0.8671639701693367
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.2572746802351432,
+      "f": 0.53625,
+      "id": 76,
+      "source_floor_m": 0.833767717601366
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.29098403018944397,
+      "f": 0.5484375,
+      "id": 76,
+      "source_floor_m": 0.8018762588737509
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.3199835255234701,
+      "f": 0.560625,
+      "id": 76,
+      "source_floor_m": 0.7711198684616533
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.11246189287097286,
+      "f": 0.511875,
+      "id": 1386,
+      "source_floor_m": 0.8520745454206426
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.28797865469949846,
+      "f": 0.5240625,
+      "id": 1386,
+      "source_floor_m": 0.8181738758375224
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.3211280122972282,
+      "f": 0.53625,
+      "id": 1386,
+      "source_floor_m": 0.7850069103643783
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.3533847999594705,
+      "f": 0.5484375,
+      "id": 1386,
+      "source_floor_m": 0.7527349171431955
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.3848155760340427,
+      "f": 0.560625,
+      "id": 1386,
+      "source_floor_m": 0.7214309320459598
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.41560391074950986,
+      "f": 0.5728125000000001,
+      "id": 1386,
+      "source_floor_m": 0.6911686214669616
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.4448922683160149,
+      "f": 0.585,
+      "id": 1386,
+      "source_floor_m": 0.6620222825198946
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.4728409623507732,
+      "f": 0.5971875,
+      "id": 1386,
+      "source_floor_m": 0.6340666351120611
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.49930616822653895,
+      "f": 0.609375,
+      "id": 1386,
+      "source_floor_m": 0.6073765447383562
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.5245520849139977,
+      "f": 0.6215625,
+      "id": 1386,
+      "source_floor_m": 0.5820267830125717
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.5484844438843286,
+      "f": 0.63375,
+      "id": 1386,
+      "source_floor_m": 0.558091886930238
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.5710562951795118,
+      "f": 0.6459375,
+      "id": 1386,
+      "source_floor_m": 0.5356155157341485
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.5925615481750729,
+      "f": 0.6581250000000001,
+      "id": 1386,
+      "source_floor_m": 0.5143293334876812
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.6121606823776377,
+      "f": 0.6703125,
+      "id": 1386,
+      "source_floor_m": 0.4947301688826181
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.6299923172236082,
+      "f": 0.6825,
+      "id": 1386,
+      "source_floor_m": 0.47689891986783045
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.6459819390203256,
+      "f": 0.6946875,
+      "id": 1386,
+      "source_floor_m": 0.4609100307145733
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.6600594494449121,
+      "f": 0.706875,
+      "id": 1386,
+      "source_floor_m": 0.4468335123213715
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.6721572660051929,
+      "f": 0.7190625,
+      "id": 1386,
+      "source_floor_m": 0.4347368396488175
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.6822087680994374,
+      "f": 0.7312500000000001,
+      "id": 1386,
+      "source_floor_m": 0.42468651226475196
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.018228537502271047,
+      "f": 0.414375,
+      "id": 1391,
+      "source_floor_m": 1.0886704595944612
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.061449016250404664,
+      "f": 0.4265625,
+      "id": 1391,
+      "source_floor_m": 1.0447817238609924
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.10223607294956305,
+      "f": 0.43875000000000003,
+      "id": 1391,
+      "source_floor_m": 1.0020503714845928
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.14451077923557265,
+      "f": 0.4509375,
+      "id": 1391,
+      "source_floor_m": 0.9587862236371811
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.18377517763941364,
+      "f": 0.463125,
+      "id": 1391,
+      "source_floor_m": 0.9167686974830965
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.22221474367491045,
+      "f": 0.4753125,
+      "id": 1391,
+      "source_floor_m": 0.8783589428778837
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.25576730143985327,
+      "f": 0.48750000000000004,
+      "id": 1391,
+      "source_floor_m": 0.8434955819644259
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.2859551715801194,
+      "f": 0.4996875,
+      "id": 1391,
+      "source_floor_m": 0.812027886738697
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.3129513554567852,
+      "f": 0.511875,
+      "id": 1391,
+      "source_floor_m": 0.7837344194812668
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.016161542842660692,
+      "f": 0.4265625,
+      "id": 1405,
+      "source_floor_m": 1.0740490472467639
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.03699275849152084,
+      "f": 0.463125,
+      "id": 1412,
+      "source_floor_m": 1.063521001592543
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.07352563247905697,
+      "f": 0.4753125,
+      "id": 1412,
+      "source_floor_m": 1.0230477995038947
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.11125769770173721,
+      "f": 0.48750000000000004,
+      "id": 1412,
+      "source_floor_m": 0.9828429630157507
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.031180794051631988,
+      "f": 0.53625,
+      "id": 2724,
+      "source_floor_m": 1.2740856414224004
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "conservative_root_top_m": -0.10234684112209447,
+      "f": 0.5484375,
+      "id": 2724,
+      "source_floor_m": 1.2009066226491778
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.021323434581033807,
+      "f": 0.463125,
+      "id": 72,
+      "source_floor_m": 1.0743375098322603
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.065074930361257,
+      "f": 0.4753125,
+      "id": 72,
+      "source_floor_m": 1.0284517150570573
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.10408966445700818,
+      "f": 0.48750000000000004,
+      "id": 72,
+      "source_floor_m": 0.9874114954148108
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.1412979385323737,
+      "f": 0.4996875,
+      "id": 72,
+      "source_floor_m": 0.9506789630016352
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.00493130642599704,
+      "f": 0.511875,
+      "id": 187,
+      "source_floor_m": 1.0903246252549832
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.060225300835155204,
+      "f": 0.5240625,
+      "id": 187,
+      "source_floor_m": 1.036279300516167
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.11036928287771874,
+      "f": 0.53625,
+      "id": 187,
+      "source_floor_m": 0.986192664335809
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.15438443288422665,
+      "f": 0.5484375,
+      "id": 187,
+      "source_floor_m": 0.9397097574231078
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.19656025735242455,
+      "f": 0.560625,
+      "id": 187,
+      "source_floor_m": 0.8946964624651422
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.00034769813082280443,
+      "f": 0.4509375,
+      "id": 1384,
+      "source_floor_m": 1.106704260443228
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.061285771045787696,
+      "f": 0.463125,
+      "id": 1384,
+      "source_floor_m": 1.0456644531019788
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.11678499742926418,
+      "f": 0.4753125,
+      "id": 1384,
+      "source_floor_m": 0.9900904346910647
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.168597014972107,
+      "f": 0.48750000000000004,
+      "id": 1384,
+      "source_floor_m": 0.9379771845480054
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.20969634021950123,
+      "f": 0.4996875,
+      "id": 1384,
+      "source_floor_m": 0.8935671261507719
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.24227986109322464,
+      "f": 0.511875,
+      "id": 1384,
+      "source_floor_m": 0.8569413750744143
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.26832797740808745,
+      "f": 0.5240625,
+      "id": 1384,
+      "source_floor_m": 0.8271372419359815
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.026473476162401477,
+      "f": 0.4753125,
+      "id": 1389,
+      "source_floor_m": 1.0674913775406136
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.06495125194421125,
+      "f": 0.48750000000000004,
+      "id": 1389,
+      "source_floor_m": 1.025202406221511
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.032646187175213504,
+      "f": 0.463125,
+      "id": 1399,
+      "source_floor_m": 1.0656319334750162
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.08138414120834336,
+      "f": 0.4753125,
+      "id": 1399,
+      "source_floor_m": 1.0121397582485716
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.13021282030245596,
+      "f": 0.48750000000000004,
+      "id": 1399,
+      "source_floor_m": 0.96396052034461
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.03515519136130707,
+      "f": 0.463125,
+      "id": 1417,
+      "source_floor_m": 1.06809246815062
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.07294943569003465,
+      "f": 0.4753125,
+      "id": 1417,
+      "source_floor_m": 1.027537626911694
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "conservative_root_top_m": -0.10904567084049477,
+      "f": 0.48750000000000004,
+      "id": 1417,
+      "source_floor_m": 0.9874810690751765
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "conservative_root_top_m": -0.0010178840084698049,
+      "f": 0.414375,
+      "id": 58,
+      "source_floor_m": 1.1042342618625332
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "conservative_root_top_m": -0.035528679473734615,
+      "f": 0.4265625,
+      "id": 58,
+      "source_floor_m": 1.0677495744332643
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "conservative_root_top_m": -0.07042379741924609,
+      "f": 0.43875000000000003,
+      "id": 58,
+      "source_floor_m": 1.0314979860868159
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "conservative_root_top_m": -0.0077537728640011405,
+      "f": 0.4509375,
+      "id": 1392,
+      "source_floor_m": 1.099126289647877
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "conservative_root_top_m": -0.04831670226228302,
+      "f": 0.463125,
+      "id": 1392,
+      "source_floor_m": 1.0585606643154883
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "conservative_root_top_m": -0.0837343510862325,
+      "f": 0.4753125,
+      "id": 1392,
+      "source_floor_m": 1.0173352242219584
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "conservative_root_top_m": -0.1191394470144197,
+      "f": 0.48750000000000004,
+      "id": 1392,
+      "source_floor_m": 0.9761890504383238
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "conservative_root_top_m": -0.16254661916780988,
+      "f": 0.4996875,
+      "id": 1392,
+      "source_floor_m": 0.9340589030999725
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "conservative_root_top_m": -0.2047650550588136,
+      "f": 0.511875,
+      "id": 1392,
+      "source_floor_m": 0.8906476907244479
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "conservative_root_top_m": -0.24747853826486033,
+      "f": 0.5240625,
+      "id": 1392,
+      "source_floor_m": 0.8445114234708515
+    }
+  ],
+  "failed_unique_actors_rows": 18,
+  "frame_fraction_samples": 65,
+  "metrics": [
+    {
+      "actor": "Leaf and falling cohort 0",
+      "rows": 140,
+      "sample_min_actual_native_soil_clearance_m": 0.2937079732551292,
+      "sample_min_conservative_root_top_clearance_m": -0.29091416078143717
+    },
+    {
+      "actor": "Nursery form 0",
+      "rows": 2,
+      "sample_min_actual_native_soil_clearance_m": 0.42020000164870913,
+      "sample_min_conservative_root_top_clearance_m": 1.3973711258250316
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "rows": 126,
+      "sample_min_actual_native_soil_clearance_m": 0.2984696799938458,
+      "sample_min_conservative_root_top_clearance_m": -0.6822087680994374
+    },
+    {
+      "actor": "Nursery form 1",
+      "rows": 3,
+      "sample_min_actual_native_soil_clearance_m": 0.4202000006435462,
+      "sample_min_conservative_root_top_clearance_m": 1.3993633542798034
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "rows": 156,
+      "sample_min_actual_native_soil_clearance_m": 0.30215643105426315,
+      "sample_min_conservative_root_top_clearance_m": -0.26832797740808745
+    },
+    {
+      "actor": "Nursery form 2",
+      "rows": 1,
+      "sample_min_actual_native_soil_clearance_m": 0.420200000427759,
+      "sample_min_conservative_root_top_clearance_m": 1.4025082105048907
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "rows": 49,
+      "sample_min_actual_native_soil_clearance_m": 0.3643502696268924,
+      "sample_min_conservative_root_top_clearance_m": -0.24747853826486033
+    },
+    {
+      "actor": "Nursery form 3",
+      "rows": 1,
+      "sample_min_actual_native_soil_clearance_m": 0.4202000002045185,
+      "sample_min_conservative_root_top_clearance_m": 1.3894977284680388
+    }
+  ],
+  "root_low_trunk_triangles": 3954,
+  "samples": 31070,
+  "schema": "anuxeve.sweetgum.first-autumn-early-route-v41-sampled-conservative-screen",
+  "scope": "65 actual source donor poses per row before late approach; conservative root sweep tops and actual native soil bound. Failed conservative overlap is not proof of contact. Full continuous and whole-branch flight collision unproven.",
+  "source_master_sha256": "d5620b39e9edb18a38e6f8a5e02ae9a69ff00ac8d9a576a139ceff90c89fb7b8",
+  "source_plan_sha256": "034cd8397684f80d047f3b04df20fe8920b74c679ec9cce70553e81b04606b0b"
+}

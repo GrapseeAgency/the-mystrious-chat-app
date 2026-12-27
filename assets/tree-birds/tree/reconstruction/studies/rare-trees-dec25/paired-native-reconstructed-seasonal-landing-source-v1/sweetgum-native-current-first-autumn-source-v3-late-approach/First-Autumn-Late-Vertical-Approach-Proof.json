@@ -1,0 +1,71 @@
+{
+  "actor_plans": [
+    {
+      "actual_eligible_rows": 140,
+      "bytes": 296324,
+      "minimum_late_approach_and_persistence_root_clearance_m": 0.009193765169280655,
+      "name": "sweetgum-leaf-0-First-Autumn-Landing-Actual-Native-Soil-Late-Approach.json",
+      "sha256": "00f1070f5a14b099193fa20e6815059af63e0931805f9ac7ac714a0e6f2bc930"
+    },
+    {
+      "actual_eligible_rows": 2,
+      "bytes": 4987,
+      "minimum_late_approach_and_persistence_root_clearance_m": 0.9773711258263902,
+      "name": "sweetgum-nursery-0-First-Autumn-Landing-Actual-Native-Soil-Late-Approach.json",
+      "sha256": "c059f003fedca0b8e05f6662d589f4c12d74878244bd5ce662dbfbb79f872c00"
+    },
+    {
+      "actual_eligible_rows": 126,
+      "bytes": 266912,
+      "minimum_late_approach_and_persistence_root_clearance_m": 0.006968722448174677,
+      "name": "sweetgum-leaf-1-First-Autumn-Landing-Actual-Native-Soil-Late-Approach.json",
+      "sha256": "c2442ce45b3b531406ed58b3bff5e247f9acf23fd440256ccfefb2f0e8f7a594"
+    },
+    {
+      "actual_eligible_rows": 3,
+      "bytes": 7113,
+      "minimum_late_approach_and_persistence_root_clearance_m": 0.9793633542774155,
+      "name": "sweetgum-nursery-1-First-Autumn-Landing-Actual-Native-Soil-Late-Approach.json",
+      "sha256": "51ca466b17285b42c87686dc895ca3771077181ddc2d938a69a3d69b890fd218"
+    },
+    {
+      "actual_eligible_rows": 156,
+      "bytes": 330149,
+      "minimum_late_approach_and_persistence_root_clearance_m": 0.011136631628980398,
+      "name": "sweetgum-leaf-2-First-Autumn-Landing-Actual-Native-Soil-Late-Approach.json",
+      "sha256": "2b164365835f1290fa4cea857ce666e97eb75182dcd694a7f3a6db6c328ba488"
+    },
+    {
+      "actual_eligible_rows": 1,
+      "bytes": 2883,
+      "minimum_late_approach_and_persistence_root_clearance_m": 0.9825082105024245,
+      "name": "sweetgum-nursery-2-First-Autumn-Landing-Actual-Native-Soil-Late-Approach.json",
+      "sha256": "758b2e95f94cb5f921639c25da26c8fc4ffbbd6312ae269fd821eced6aac7c40"
+    },
+    {
+      "actual_eligible_rows": 49,
+      "bytes": 104246,
+      "minimum_late_approach_and_persistence_root_clearance_m": 0.007974622713805899,
+      "name": "sweetgum-leaf-3-First-Autumn-Landing-Actual-Native-Soil-Late-Approach.json",
+      "sha256": "af63380fc617135ee8c746e3d299f1c934fa1f973fe497b4159eb68f642fe85b"
+    },
+    {
+      "actual_eligible_rows": 1,
+      "bytes": 2888,
+      "minimum_late_approach_and_persistence_root_clearance_m": 0.9694977284671092,
+      "name": "sweetgum-nursery-3-First-Autumn-Landing-Actual-Native-Soil-Late-Approach.json",
+      "sha256": "0cc8efe3683d8721dc1660c37899e2b751e5df965944b78258036a49942b1516"
+    }
+  ],
+  "actual_all_eligible_rows": 478,
+  "actual_late_fixed_xy_fraction": 0.78,
+  "actual_native_master_sha256": "d5620b39e9edb18a38e6f8a5e02ae9a69ff00ac8d9a576a139ceff90c89fb7b8",
+  "actual_native_soil_v2_source_sha256": "0510851c7f993b9b5f2dca9ebc9d8177c40ec90a7ef36b7b77a6045a9978bbd9",
+  "actual_saved_clock_donor_source_sha256": "16ad06a22e877daec7e5b749456211c4e1430c54a2577a08490fe742d2cb686e",
+  "actual_source_cache_sha256": "6fd14674c54216f47101f4df4838010f16abbfa81db5b733e71275784d241ceb",
+  "all_late_approach_and_settled_root_clear": true,
+  "held": [],
+  "schema": "anuxeve.reconstructed-native.actual-first-autumn-late-vertical-approach-v3",
+  "scope": "Actual saved-clock final vertical approach from f=.78 of drop with fixed planned ground XY and identical settled Euler and scale. Entire true donor terrain floor V2 and extended conservative actual root/low-trunk swept wind bounds. Flight before .78, arbitrary native GN evaluation, and optics remain separate.",
+  "species": "sweetgum"
+}

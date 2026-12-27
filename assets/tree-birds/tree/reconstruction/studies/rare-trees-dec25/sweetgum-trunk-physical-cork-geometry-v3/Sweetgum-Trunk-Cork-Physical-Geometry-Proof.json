@@ -1,0 +1,15 @@
+{
+  "actual_cork_plates": 170,
+  "actual_plate_faces": 3400,
+  "actual_plate_vertices": 3570,
+  "actual_source_key_dates": 20,
+  "maximum_both_diagonal_source_support_error_m": 0.0007310902549527952,
+  "maximum_cork_relief_m": 0.006257824759547825,
+  "maximum_edge_above_surface_m": 8.001835463542993e-05,
+  "minimum_edge_above_surface_m": 7.998176331373965e-05,
+  "original_trunk_faces": 170,
+  "plan_sha256": "93519149ef77bc86417f6aa4476beeff919891e7e1671b6871836beb68d4768b",
+  "schema": "anuxeve.sweetgum.trunk-physical-cork-v3-source-proof",
+  "scope": "Actual source physical cork plate plan, not native. Plates attach within original trunk quads and respect both triangulations at all 20 keys; face interior continuous and optical/native stability await independent verification.",
+  "source_cache_sha256": "6fd14674c54216f47101f4df4838010f16abbfa81db5b733e71275784d241ceb"
+}

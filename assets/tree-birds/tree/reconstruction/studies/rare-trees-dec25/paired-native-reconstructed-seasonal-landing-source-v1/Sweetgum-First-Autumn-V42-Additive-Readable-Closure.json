@@ -1,0 +1,38 @@
+{
+  "actual_native_master_sha256": "d5620b39e9edb18a38e6f8a5e02ae9a69ff00ac8d9a576a139ceff90c89fb7b8",
+  "additive_source_bytes": 353495,
+  "additive_source_files": [
+    {
+      "bytes": 9674,
+      "relative_path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-first-autumn-application-v4/correct_early_root_detours_and_solid_trunk_v42.py",
+      "sha256": "f5a2f65808be25a617bc0650475307f4fd9d2a6cf432753120a522d491dd9bc1"
+    },
+    {
+      "bytes": 2768,
+      "relative_path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-first-autumn-application-v4/Early-Descent-V42-Solid-Trunk-Detour-Proof.json",
+      "sha256": "5ae5904367e5d972848d711f2e1aa9e82d9f24b35268008849b2176f41c20102"
+    },
+    {
+      "bytes": 324401,
+      "relative_path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-first-autumn-application-v4/Sweetgum-First-Autumn-Native-GN-Plan-v42.json",
+      "sha256": "f4d2942787a529da4d230ca49462527943c9b6fdffeb26e5d2ac06c20eb806f4"
+    },
+    {
+      "bytes": 9873,
+      "relative_path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-first-autumn-application-v4/apply_first_autumn_native_gn_v42_root_detours.py",
+      "sha256": "617d147a0e111a7c2cd063779050660d7090117b834e26707ada3e4b026f72df"
+    },
+    {
+      "bytes": 6779,
+      "relative_path": "paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-native-first-autumn-application-v4/stock_first_autumn_gn_v42_root_detours.py",
+      "sha256": "c060563de671bba92366a1674a9e7cccd5b115b033ff4d3f8f523d14e4e82efb"
+    }
+  ],
+  "prior_full_v41_closure": {
+    "relative_path": "paired-native-reconstructed-seasonal-landing-source-v1/Sweetgum-First-Autumn-V41-Readable-Source-Closure.json",
+    "sha256": "9472e91e9cb9f6165fb688fa855e4d06501700de9a9c1d90510667adf34e7191"
+  },
+  "repository_rare_root": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25",
+  "schema": "anuxeve.sweetgum.first-autumn-v42-additive-readable-closure",
+  "scope": "All new ordinary source/plan files, plus exact V41 full closure and immutable main872 source replay. New V42 source proof is a finite first-autumn root/soil screen; native and whole-branch continuous proof still pending."
+}

@@ -1,0 +1,172 @@
+{
+  "actual_actor_source_row_count": 3,
+  "actual_first_autumn_eligible_rows": 3,
+  "actual_first_autumn_planned_rows": [
+    {
+      "actual_donor_vertex_floor_margin_m": 0.00025021566680467205,
+      "actual_entire_donor_vs_root_top_clearance_m": 0.9793633542774155,
+      "actual_extended_root_sweep_interval_count": 5,
+      "actual_late_approach_and_persistence_root_clearance_m": 0.9793633542774155,
+      "actual_native_actor_row": 0,
+      "actual_native_soil_cell_max_span_m": [
+        0.11578965187072754,
+        0.11578947305679321
+      ],
+      "actual_native_soil_quad_triangle_upper_error_bound_m": 0.0002681480878462544,
+      "actual_nearby_root_clear_deflection_m": 1.13360229652449e-07,
+      "actual_nominal_landing_xy_m": [
+        2.5072900116082573,
+        -0.21038656349828466
+      ],
+      "actual_previous_native_ground_m": [
+        3.6827340126037598,
+        0.01824677176773548,
+        -0.008112473413348198
+      ],
+      "actual_previous_release_to_ground_xy_m": 3.582271470025983,
+      "actual_root_interval_count": 5,
+      "actual_saved_clock_release_frame": 152.8987190054765,
+      "actual_triangle_floor_minimum_bound_m": 0.0002502162094454741,
+      "original_host": 1732,
+      "source_actual_native_soil_microseat_raise_m": 0.00021814927458763123,
+      "source_arrival_age": 0.4745727836138941,
+      "source_frozen_release_origin_m": [
+        0.10140927135944366,
+        0.10059960931539536,
+        3.052044153213501
+      ],
+      "source_frozen_release_scale": 0.12329027056694031,
+      "source_full_donor_vs_actual_native_soil_min_clearance_bound_m": 0.00020000064410057475,
+      "source_late_route_fixed_xy_fraction": 0.78,
+      "source_late_vertical_approach_start_age": 0.4693940612800277,
+      "source_late_vertical_approach_start_frame": 157.54287426807304,
+      "source_new_f32_ground_m": [
+        2.5072901248931885,
+        -0.21038655936717987,
+        -0.01979275420308113
+      ],
+      "source_new_release_to_ground_xy_m": 2.4258967567533056,
+      "source_previous_analytic_ground_m": [
+        2.5072901248931885,
+        -0.21038655936717987,
+        -0.020010903477668762
+      ],
+      "source_release_age": 0.45054754331244473,
+      "stable_id": 1
+    },
+    {
+      "actual_donor_vertex_floor_margin_m": 0.00025000875998362065,
+      "actual_entire_donor_vs_root_top_clearance_m": 0.9802790117232004,
+      "actual_extended_root_sweep_interval_count": 5,
+      "actual_late_approach_and_persistence_root_clearance_m": 0.9802790117232004,
+      "actual_native_actor_row": 1,
+      "actual_native_soil_cell_max_span_m": [
+        0.11578965187072754,
+        0.11578947305679321
+      ],
+      "actual_native_soil_quad_triangle_upper_error_bound_m": 0.0002681480878462544,
+      "actual_nearby_root_clear_deflection_m": 2.486738895751771e-08,
+      "actual_nominal_landing_xy_m": [
+        2.510673500842135,
+        -0.6895804519082452
+      ],
+      "actual_previous_native_ground_m": [
+        3.8301146030426025,
+        -0.3969179689884186,
+        -0.008564094081521034
+      ],
+      "actual_previous_release_to_ground_xy_m": 3.6366876926086418,
+      "actual_root_interval_count": 5,
+      "actual_saved_clock_release_frame": 159.81391278543833,
+      "actual_triangle_floor_minimum_bound_m": 0.00025000883534435854,
+      "original_host": 2419,
+      "source_actual_native_soil_microseat_raise_m": 0.00021814927458763123,
+      "source_arrival_age": 0.5049213238280236,
+      "source_frozen_release_origin_m": [
+        0.22305530309677124,
+        0.0663536787033081,
+        4.683295249938965
+      ],
+      "source_frozen_release_scale": 0.024923166260123253,
+      "source_full_donor_vs_actual_native_soil_min_clearance_bound_m": 0.0002000011113806389,
+      "source_late_route_fixed_xy_fraction": 0.78,
+      "source_late_vertical_approach_start_age": 0.49915477383095275,
+      "source_late_vertical_approach_start_frame": 164.84628294230615,
+      "source_new_f32_ground_m": [
+        2.5106735229492188,
+        -0.6895804405212402,
+        -0.019593073055148125
+      ],
+      "source_new_release_to_ground_xy_m": 2.409280699092989,
+      "source_previous_analytic_ground_m": [
+        2.5106735229492188,
+        -0.6895804405212402,
+        -0.019811222329735756
+      ],
+      "source_release_age": 0.4786499737908356,
+      "stable_id": 5
+    },
+    {
+      "actual_donor_vertex_floor_margin_m": 0.0002501386601023378,
+      "actual_entire_donor_vs_root_top_clearance_m": 0.9801670725535294,
+      "actual_extended_root_sweep_interval_count": 5,
+      "actual_late_approach_and_persistence_root_clearance_m": 0.9801670725535294,
+      "actual_native_actor_row": 2,
+      "actual_native_soil_cell_max_span_m": [
+        0.11578965187072754,
+        0.11578947305679321
+      ],
+      "actual_native_soil_quad_triangle_upper_error_bound_m": 0.0002681480878462544,
+      "actual_nearby_root_clear_deflection_m": 1.1137965690443235e-07,
+      "actual_nominal_landing_xy_m": [
+        2.437384017210414,
+        -0.24414873331655101
+      ],
+      "actual_previous_native_ground_m": [
+        4.465909481048584,
+        -0.10943534970283508,
+        -0.009999321773648262
+      ],
+      "actual_previous_release_to_ground_xy_m": 4.227182894731274,
+      "actual_root_interval_count": 5,
+      "actual_saved_clock_release_frame": 155.0349664580462,
+      "actual_triangle_floor_minimum_bound_m": 0.0002501386471608624,
+      "original_host": 3157,
+      "source_actual_native_soil_microseat_raise_m": 0.00021814927458763123,
+      "source_arrival_age": 0.48376453206580583,
+      "source_frozen_release_origin_m": [
+        0.2419203668832779,
+        0.054854508489370346,
+        5.706382751464844
+      ],
+      "source_frozen_release_scale": 0.09872950613498688,
+      "source_full_donor_vs_actual_native_soil_min_clearance_bound_m": 0.0002000011996828522,
+      "source_late_route_fixed_xy_fraction": 0.78,
+      "source_late_vertical_approach_start_age": 0.4784392611193127,
+      "source_late_vertical_approach_start_frame": 159.76224015102332,
+      "source_new_f32_ground_m": [
+        2.4373841285705566,
+        -0.24414873123168945,
+        -0.019248781725764275
+      ],
+      "source_new_release_to_ground_xy_m": 2.215731049391131,
+      "source_previous_analytic_ground_m": [
+        2.4373841285705566,
+        -0.24414873123168945,
+        -0.019466931000351906
+      ],
+      "source_release_age": 0.4591973773191247,
+      "stable_id": 9
+    }
+  ],
+  "actual_native_soil_triangle_upper_bound_proved": true,
+  "actual_original_actor_host_sha256": "a6b9f80f94d971e02b4b4c59a29b5098aa86dddd7c9b9c40c7ff2f7b55cf3cce",
+  "actual_original_actor_ids_sha256": "635f6e1cc26e8308362b460a02cd5cd62cd2f5b2d6613740fa6f31eebd866a8c",
+  "actual_original_actor_name": "Nursery form 1",
+  "mode": "nursery",
+  "source_exact_prior_native_soil_actor_sha256": "ce254a9db07b63a4cf8d3f8763b1eee852bdf6ddd6edd2de7607905423e1bfa3",
+  "source_original_noneligible_rows": 0,
+  "source_previous_actor_proof_sha256": "587efd288186ce38b8ea367a46879a8bf8b9e786c58d543c3cc8e8f2f85d3c24",
+  "species": "sweetgum",
+  "variant": 1
+}

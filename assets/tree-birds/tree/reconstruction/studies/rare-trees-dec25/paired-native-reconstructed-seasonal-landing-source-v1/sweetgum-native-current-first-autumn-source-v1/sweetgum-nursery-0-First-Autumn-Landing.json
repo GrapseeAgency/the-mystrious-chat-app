@@ -1,0 +1,83 @@
+{
+  "actual_actor_source_row_count": 3,
+  "actual_first_autumn_eligible_rows": 2,
+  "actual_first_autumn_planned_rows": [
+    {
+      "actual_donor_vertex_floor_margin_m": 0.00025004259471183773,
+      "actual_entire_donor_vs_root_top_clearance_m": 0.9771529765518026,
+      "actual_native_actor_row": 0,
+      "actual_nearby_root_clear_deflection_m": 2.1503963608764654e-08,
+      "actual_nominal_landing_xy_m": [
+        2.461720940835542,
+        0.6137471412478894
+      ],
+      "actual_previous_native_ground_m": [
+        3.6806094646453857,
+        0.6689935922622681,
+        -0.012065105140209198
+      ],
+      "actual_previous_release_to_ground_xy_m": 3.5330135565599408,
+      "actual_root_interval_count": 5,
+      "actual_saved_clock_release_frame": 157.27136389529764,
+      "actual_triangle_floor_minimum_bound_m": 0.00025004213174913267,
+      "original_host": 1549,
+      "source_arrival_age": 0.49356803045156405,
+      "source_frozen_release_origin_m": [
+        0.2017688900232315,
+        0.05267137289047241,
+        2.9521853923797607
+      ],
+      "source_frozen_release_scale": 0.05988185480237007,
+      "source_new_f32_ground_m": [
+        2.4617209434509277,
+        0.6137471199035645,
+        -0.02251555398106575
+      ],
+      "source_new_release_to_ground_xy_m": 2.328559481342888,
+      "source_release_age": 0.46828855773113487,
+      "stable_id": 0
+    },
+    {
+      "actual_donor_vertex_floor_margin_m": 0.0002500056367239177,
+      "actual_entire_donor_vs_root_top_clearance_m": 0.9786492195004454,
+      "actual_native_actor_row": 2,
+      "actual_nearby_root_clear_deflection_m": 3.860013242157098e-08,
+      "actual_nominal_landing_xy_m": [
+        2.638049802973078,
+        -0.5960728455787183
+      ],
+      "actual_previous_native_ground_m": [
+        4.387755393981934,
+        -0.3424808979034424,
+        -0.014245059341192245
+      ],
+      "actual_previous_release_to_ground_xy_m": 4.125164138490737,
+      "actual_root_interval_count": 5,
+      "actual_saved_clock_release_frame": 160.2572465919191,
+      "actual_triangle_floor_minimum_bound_m": 0.0002500054789343798,
+      "original_host": 2971,
+      "source_arrival_age": 0.506922792276563,
+      "source_frozen_release_origin_m": [
+        0.2830595076084137,
+        0.06794683635234833,
+        5.852170944213867
+      ],
+      "source_frozen_release_scale": 0.021594271063804626,
+      "source_new_f32_ground_m": [
+        2.638049840927124,
+        -0.5960728526115417,
+        -0.021240033209323883
+      ],
+      "source_new_release_to_ground_xy_m": 2.446814576562665,
+      "source_release_age": 0.4804579025468457,
+      "stable_id": 8
+    }
+  ],
+  "actual_original_actor_host_sha256": "8ccc3a9cd0fdfdddb78b86433ed217af696486f522706763f9cc01cd5d2d6a14",
+  "actual_original_actor_ids_sha256": "a793829a02facc184584d96f9b5ab078907a0894a4588be70485afd1741001f1",
+  "actual_original_actor_name": "Nursery form 0",
+  "mode": "nursery",
+  "source_original_noneligible_rows": 1,
+  "species": "sweetgum",
+  "variant": 0
+}

@@ -1,0 +1,94 @@
+{
+  "immutable_source_reconstruction_main": "8721864e861a9e173d32070923907d47bc84eecf",
+  "original_native_master_sha256": "d5620b39e9edb18a38e6f8a5e02ae9a69ff00ac8d9a576a139ceff90c89fb7b8",
+  "repository_rare_root": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25",
+  "schema": "anuxeve.sweetgum.visible-bark-root-v2-readable-closure",
+  "scope": "Exact ordinary source and source proof closure. Root original stage/cache/bark independently recoverable main872. Native candidate author requests exact actual parent binary, not assumed re-created byte identity.",
+  "source_bark_sha256": "608278db77b4e19b77473f2577f994232822e31ecf044a4c2229ae3256fa7240",
+  "source_cache_sha256": "6fd14674c54216f47101f4df4838010f16abbfa81db5b733e71275784d241ceb",
+  "source_file_count": 16,
+  "source_files": [
+    {
+      "bytes": 3083,
+      "relative_path": "sweetgum-f506-visible-bark-material-v2/Ginkgo-Visible-Physical-Bark-Atlas-Source.json",
+      "sha256": "431747c04bc2643e69bef2139e8f4d01e63f26afcda677ef5d27b8f784e8c79a"
+    },
+    {
+      "bytes": 3435,
+      "relative_path": "sweetgum-f506-visible-bark-material-v2/Sweetgum-Visible-Physical-Bark-Atlas-Source.json",
+      "sha256": "48b43140507533dee81e4f5fcaf97df8a76b2edd873b8815d8782fe5961a30f5"
+    },
+    {
+      "bytes": 5701,
+      "relative_path": "sweetgum-f506-visible-bark-material-v2/age_specific_visible_bark_atlas.py",
+      "sha256": "1a537da3bd8c58fcef7c80f7c89f6908dd776597e4d79f80dda078cef044245f"
+    },
+    {
+      "bytes": 7710,
+      "relative_path": "sweetgum-f506-visible-bark-material-v2/apply_visible_bark_material_v2.py",
+      "sha256": "400304dd137e77105546d8c6a994bda2a8f567d97e3e60636e59cf866224aedb"
+    },
+    {
+      "bytes": 1742,
+      "relative_path": "sweetgum-visible-root-taper-v2/Sweetgum-Root-Taper-Recomputed-Chart-Proof.json",
+      "sha256": "8042f19eb29de96c552578d2855617fabfe064700ed2d24a3dd241d5cf028529"
+    },
+    {
+      "bytes": 166314,
+      "relative_path": "sweetgum-visible-root-taper-v2/Sweetgum-Root-Taper-Source-Audit.json",
+      "sha256": "21576fa2a5ff5d6cbef6de9aac5ca1a05ecb44fe533a064a631908e6e12c6091"
+    },
+    {
+      "bytes": 4366,
+      "relative_path": "sweetgum-visible-root-taper-v2/apply_root_taper_native_v2.py",
+      "sha256": "c71846b28644ee653888d70021d56e7671cc65c3e3ecf19d631b268318171ffd"
+    },
+    {
+      "bytes": 10450,
+      "relative_path": "sweetgum-visible-root-taper-v2/render_visible_bark_root_v2_same_rays.py",
+      "sha256": "e7cb21e6b5e36d82361959925a2de7230a68c4e83dddd0035c7c40e27cfb0fd5"
+    },
+    {
+      "bytes": 3341,
+      "relative_path": "sweetgum-visible-root-taper-v2/root_taper_recomputed_chart.py",
+      "sha256": "06376804b4e237e1d2edb2db8fa7219e75bee023c411f225ac40c2b991bd86f0"
+    },
+    {
+      "bytes": 7744,
+      "relative_path": "sweetgum-visible-root-taper-v2/root_taper_source.py",
+      "sha256": "6657b1bd079049a32989adee303f80d097707777b886b9a9016ba8cc6b131851"
+    },
+    {
+      "bytes": 5720,
+      "relative_path": "sweetgum-visible-root-taper-v2/stock_visible_bark_root_v2.py",
+      "sha256": "b6a6b2877e44790cfd89dfb467242ddbf652bd99abf89673102bccadf765a31e"
+    },
+    {
+      "bytes": 8127,
+      "relative_path": "paired-native-source-reconstruction-basal-roots-v1/audit_exact_local_root_lifecycle.py",
+      "sha256": "3ee970df3049b6af5c55322d8c736005c55a71b07af53be3abf81a5e31e5a7b8"
+    },
+    {
+      "bytes": 8875,
+      "relative_path": "paired-native-source-reconstruction-basal-roots-v1/audit_reconstructed_basal_roots.py",
+      "sha256": "2d01b0f93301d70e444dcbe33fcb176c88393ebf1c55e701290dcc2b7aafeed1"
+    },
+    {
+      "bytes": 9542,
+      "relative_path": "paired-native-source-reconstruction-basal-roots-v1/reproduce_sweetgum_main872_source.py",
+      "sha256": "3ebf7755e4f94f0707eb9e4112d88cedec10f8233ffe8aa286c460f6bea62013"
+    },
+    {
+      "bytes": 1704,
+      "relative_path": "paired-native-source-reconstruction-basal-roots-v1/sweetgum-main872-source-only-independent-reproduction-receipt.json",
+      "sha256": "5dc35e73ce158ab637a6e81c97c59c67e86b239651e3e16433d5551cb56b0c70"
+    },
+    {
+      "bytes": 9672,
+      "relative_path": "paired-native-source-reconstruction-basal-roots-v1/native_reconstructed_sweetgum_optic_pin_corrected.py",
+      "sha256": "da00bcea1c3daf6e6a550342f63ae153ba63866d9242a9be9a7c08cea0d35325"
+    }
+  ],
+  "source_stage_sha256": "90be7489da8dcb5c5b2dd5763491ea86b28f24059553744da936e503ddde91bb",
+  "source_total_bytes": 257526
+}

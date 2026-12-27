@@ -1,0 +1,102 @@
+{
+  "actor_plans": [
+    {
+      "actual_eligible_rows": 140,
+      "bytes": 250329,
+      "max_microseat_raise_m": 0.00021814927458763123,
+      "microseat_rows_raised": 140,
+      "min_actual_entire_donor_native_soil_clear_bound_m": 0.00020000000771330117,
+      "min_actual_entire_donor_root_clear_bound_m": 0.009193765169280655,
+      "name": "sweetgum-leaf-0-First-Autumn-Landing-Actual-Native-Soil.json",
+      "sha256": "3dfadbbb630ebbede339b5dc326ee0c5a8773eb549b9c18f018921ea34c7328e"
+    },
+    {
+      "actual_eligible_rows": 2,
+      "bytes": 4215,
+      "max_microseat_raise_m": 0.00021814927458763123,
+      "microseat_rows_raised": 2,
+      "min_actual_entire_donor_native_soil_clear_bound_m": 0.00020000164970408185,
+      "min_actual_entire_donor_root_clear_bound_m": 0.9773711258263902,
+      "name": "sweetgum-nursery-0-First-Autumn-Landing-Actual-Native-Soil.json",
+      "sha256": "65e73ca815aa3b70499090ee5ab4d99322401c4d2d85e4cdb8a01c9ed7813e2d"
+    },
+    {
+      "actual_eligible_rows": 126,
+      "bytes": 225488,
+      "max_microseat_raise_m": 0.00021814927458763123,
+      "microseat_rows_raised": 126,
+      "min_actual_entire_donor_native_soil_clear_bound_m": 0.0002000000011255523,
+      "min_actual_entire_donor_root_clear_bound_m": 0.006968722448174677,
+      "name": "sweetgum-leaf-1-First-Autumn-Landing-Actual-Native-Soil.json",
+      "sha256": "5abae02b76d09f517608ae0f474404cb43264dc65db3f4436b195c5b77f3c9bc"
+    },
+    {
+      "actual_eligible_rows": 3,
+      "bytes": 6011,
+      "max_microseat_raise_m": 0.00021814927458763123,
+      "microseat_rows_raised": 3,
+      "min_actual_entire_donor_native_soil_clear_bound_m": 0.00020000064410057475,
+      "min_actual_entire_donor_root_clear_bound_m": 0.9793633542774155,
+      "name": "sweetgum-nursery-1-First-Autumn-Landing-Actual-Native-Soil.json",
+      "sha256": "ce254a9db07b63a4cf8d3f8763b1eee852bdf6ddd6edd2de7607905423e1bfa3"
+    },
+    {
+      "actual_eligible_rows": 156,
+      "bytes": 278892,
+      "max_microseat_raise_m": 0.00021814927458763123,
+      "microseat_rows_raised": 156,
+      "min_actual_entire_donor_native_soil_clear_bound_m": 0.000200000000266728,
+      "min_actual_entire_donor_root_clear_bound_m": 0.011136631628980398,
+      "name": "sweetgum-leaf-2-First-Autumn-Landing-Actual-Native-Soil.json",
+      "sha256": "e6a75f4337eee49abc806769f0f8a37c13a7d862d59f0c507d3ede62393d941f"
+    },
+    {
+      "actual_eligible_rows": 1,
+      "bytes": 2438,
+      "max_microseat_raise_m": 0.000218147411942482,
+      "microseat_rows_raised": 1,
+      "min_actual_entire_donor_native_soil_clear_bound_m": 0.0002000004257128352,
+      "min_actual_entire_donor_root_clear_bound_m": 0.9825082105024245,
+      "name": "sweetgum-nursery-2-First-Autumn-Landing-Actual-Native-Soil.json",
+      "sha256": "8e393220439c05b35b085fece2a7a915396dbc56aeaa0b16f4e378d8d73a875e"
+    },
+    {
+      "actual_eligible_rows": 49,
+      "bytes": 88071,
+      "max_microseat_raise_m": 0.00021814927458763123,
+      "microseat_rows_raised": 49,
+      "min_actual_entire_donor_native_soil_clear_bound_m": 0.00020000000050201584,
+      "min_actual_entire_donor_root_clear_bound_m": 0.007974622713805899,
+      "name": "sweetgum-leaf-3-First-Autumn-Landing-Actual-Native-Soil.json",
+      "sha256": "244a74e7e08602a267f2c02e14412d70acbee927b71191de2207508289ab5bb7"
+    },
+    {
+      "actual_eligible_rows": 1,
+      "bytes": 2442,
+      "max_microseat_raise_m": 0.000218147411942482,
+      "microseat_rows_raised": 1,
+      "min_actual_entire_donor_native_soil_clear_bound_m": 0.0002000002035165083,
+      "min_actual_entire_donor_root_clear_bound_m": 0.9694977284671092,
+      "name": "sweetgum-nursery-3-First-Autumn-Landing-Actual-Native-Soil.json",
+      "sha256": "96fa0f37ebe2dd5b38370db91c79389fac1daad572f05cb016c9bfc9605100e7"
+    }
+  ],
+  "actual_all_landing_eligible_rows": 478,
+  "actual_analytic_and_root_swept_v1_source_sha256": "5234d458703b6bff1870fa6ecac4ad6e9ad34a427029b6f2e3d921f68888ad60",
+  "actual_native_master_sha256": "d5620b39e9edb18a38e6f8a5e02ae9a69ff00ac8d9a576a139ceff90c89fb7b8",
+  "actual_native_soil_mesh": {
+    "actual_native_corner_sha256": "f1e81b515a1838d6f147156d4a68e21511f8febc3a93da7cc0c8380eaf3c3ed5",
+    "actual_native_face_offset_sha256": "5fb58a72c1aaae94ccdf1dfd2cbd7a89a654a2dc4d36b2748bebfd62950db513",
+    "actual_native_position_sha256": "4c9ae827affb6054442a1b6626462917890a527244bbaa5467080ae95ce97fdd",
+    "actual_native_quads": 13225,
+    "actual_native_vertices": 13456,
+    "float32_actual_soil_vertex_vs_analytic_max_error_m": 3.6323351132461212e-09,
+    "grid_station_count": 116,
+    "near_grid_spacing_m": 0.11578989028930664
+  },
+  "actual_source_cache_sha256": "6fd14674c54216f47101f4df4838010f16abbfa81db5b733e71275784d241ceb",
+  "all_actual_full_donor_triangle_vs_real_native_soil_and_previous_root_clear": true,
+  "schema": "anuxeve.reconstructed-native.actual-first-autumn-native-soil-v2",
+  "scope": "Original stored native physical terrain vertices/quads exact, both possible actual grid triangulations full donor conservative bound. Preserved actual original root-swept first-autumn source plans, all IDs/XY and frozen scales. Source-only; GN and optical acceptance separate.",
+  "species": "sweetgum"
+}

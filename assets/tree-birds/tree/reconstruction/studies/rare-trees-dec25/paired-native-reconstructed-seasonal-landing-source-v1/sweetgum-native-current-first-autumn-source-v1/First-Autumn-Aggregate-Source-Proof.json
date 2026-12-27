@@ -1,0 +1,98 @@
+{
+  "actor_plans": [
+    {
+      "actual_eligible_rows": 140,
+      "actual_old_mean_xy_travel_m": 2.725822182770818,
+      "bytes": 179047,
+      "name": "sweetgum-leaf-0-First-Autumn-Landing.json",
+      "sha256": "cea40016cf796ad001fd0cd4a64e3bea35767b5d7118ecee76efc1769f67df8b",
+      "source_maximum_root_clear_deflection_m": 0.6500000160112961,
+      "source_minimum_entire_donor_vs_root_top_m": 0.008975617291676886,
+      "source_new_mean_xy_travel_m": 1.6603656036631682
+    },
+    {
+      "actual_eligible_rows": 2,
+      "actual_old_mean_xy_travel_m": 3.829088847525339,
+      "bytes": 3033,
+      "name": "sweetgum-nursery-0-First-Autumn-Landing.json",
+      "sha256": "11ce9a71b816dab0df7d189870ca0822f88ca4680f1393772909e614e409a84a",
+      "source_maximum_root_clear_deflection_m": 3.860013242157098e-08,
+      "source_minimum_entire_donor_vs_root_top_m": 0.9771529765518026,
+      "source_new_mean_xy_travel_m": 2.3876870289527767
+    },
+    {
+      "actual_eligible_rows": 126,
+      "actual_old_mean_xy_travel_m": 2.623527505661766,
+      "bytes": 161269,
+      "name": "sweetgum-leaf-1-First-Autumn-Landing.json",
+      "sha256": "c0b4bbbcbd8f613b41b2a5c5ed9cde54a4ae1a9f0c3afc58c7e16ee046b9da37",
+      "source_maximum_root_clear_deflection_m": 0.45000002425755065,
+      "source_minimum_entire_donor_vs_root_top_m": 0.00675057468698623,
+      "source_new_mean_xy_travel_m": 1.5764745184421092
+    },
+    {
+      "actual_eligible_rows": 3,
+      "actual_old_mean_xy_travel_m": 3.8153806857886328,
+      "bytes": 4316,
+      "name": "sweetgum-nursery-1-First-Autumn-Landing.json",
+      "sha256": "587efd288186ce38b8ea367a46879a8bf8b9e786c58d543c3cc8e8f2f85d3c24",
+      "source_maximum_root_clear_deflection_m": 1.13360229652449e-07,
+      "source_minimum_entire_donor_vs_root_top_m": 0.9791452050028279,
+      "source_new_mean_xy_travel_m": 2.350302835079142
+    },
+    {
+      "actual_eligible_rows": 156,
+      "actual_old_mean_xy_travel_m": 2.6497880025521057,
+      "bytes": 199451,
+      "name": "sweetgum-leaf-2-First-Autumn-Landing.json",
+      "sha256": "1fbe90596237fb0b6742723d16e29b529fcbd9392356bf1b640d9ab2617743a2",
+      "source_maximum_root_clear_deflection_m": 0.6500000152673703,
+      "source_minimum_entire_donor_vs_root_top_m": 0.010918483751376629,
+      "source_new_mean_xy_travel_m": 1.588867103293706
+    },
+    {
+      "actual_eligible_rows": 1,
+      "actual_old_mean_xy_travel_m": 3.4577030120273853,
+      "bytes": 1767,
+      "name": "sweetgum-nursery-2-First-Autumn-Landing.json",
+      "sha256": "280043fb7870e3ac14ca576f1697b0c2aa09b71b9119b15ba12e951e6c707f7b",
+      "source_maximum_root_clear_deflection_m": 4.8326446441858994e-08,
+      "source_minimum_entire_donor_vs_root_top_m": 0.9822900630904821,
+      "source_new_mean_xy_travel_m": 2.2317657361356225
+    },
+    {
+      "actual_eligible_rows": 49,
+      "actual_old_mean_xy_travel_m": 2.484990393018292,
+      "bytes": 62995,
+      "name": "sweetgum-leaf-3-First-Autumn-Landing.json",
+      "sha256": "752ebd6c8683426bd093bf11f846d8070aed11ee004cbb1b09beb575c7012344",
+      "source_maximum_root_clear_deflection_m": 0.2999999822311195,
+      "source_minimum_entire_donor_vs_root_top_m": 0.007756475039928943,
+      "source_new_mean_xy_travel_m": 1.676190934829183
+    },
+    {
+      "actual_eligible_rows": 1,
+      "actual_old_mean_xy_travel_m": 5.132004415397823,
+      "bytes": 1768,
+      "name": "sweetgum-nursery-3-First-Autumn-Landing.json",
+      "sha256": "819d7e7f930f4dcb0ed23ed01700d79dab249e9176e2479d3ab0ddb8893e1c42",
+      "source_maximum_root_clear_deflection_m": 4.0403202313485186e-08,
+      "source_minimum_entire_donor_vs_root_top_m": 0.9692795810551668,
+      "source_new_mean_xy_travel_m": 3.7314481384615124
+    }
+  ],
+  "actual_clock_donor_actor_receipt_sha256": "16ad06a22e877daec7e5b749456211c4e1430c54a2577a08490fe742d2cb686e",
+  "actual_first_autumn_total_eligible_original_rows": 478,
+  "actual_native_master_sha256": "d5620b39e9edb18a38e6f8a5e02ae9a69ff00ac8d9a576a139ceff90c89fb7b8",
+  "actual_native_static_stock_sha256": "db0bc2b52dd5ef64b04aeba7a34c4f7db55489a1d45c2fceb5537a138f4090b1",
+  "actual_original_root_trunk_source_triangles": 3954,
+  "actual_source_cache_sha256": "6fd14674c54216f47101f4df4838010f16abbfa81db5b733e71275784d241ceb",
+  "actual_source_first_winter_fade_age": 0.7424753891400635,
+  "actual_source_root_sweep_age_intervals": 19,
+  "all_eligible_root_and_true_donor_terrain_bounds_clear": true,
+  "elapsed_s": 48.306,
+  "schema": "anuxeve.reconstructed-native.actual-saved-clock-first-autumn-landing-source-v1",
+  "scope": "Actual stored native Bezier clock, independently native-stocked source shape arrays, original exact donor/actor source rows and conservative full interpolated root triangle wind-swept AABBs. Source first-cycle landing/scale/origin plan only; no native GN application/in-flight collision/optical acceptance.",
+  "source_actual_triangle_floor_hessian_bound": 0.02,
+  "species": "sweetgum"
+}
