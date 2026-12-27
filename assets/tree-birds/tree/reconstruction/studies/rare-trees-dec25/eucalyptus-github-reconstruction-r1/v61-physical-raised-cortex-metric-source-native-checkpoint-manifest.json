@@ -1,0 +1,90 @@
+{
+  "files": [
+    {
+      "bytes": 13773,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v60_weather_phase_spatially_balanced_host_cortex.py",
+      "sha256": "0cef82ca62244374077d7516f514f835be2df56c7c05faeb2fbef703d9ebf80f"
+    },
+    {
+      "bytes": 14422,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v61_weather_phase_metric_raised_free_lip_cortex.py",
+      "sha256": "459529d0a6d9cbdc9c73a6a838655c50e713f4c89bc8d04b8fb10c1ec50b28d8"
+    },
+    {
+      "bytes": 24475,
+      "path": "eucalyptus-github-reconstruction-r1/v61-weather-phase-metric-raised-free-lip-cortex-source-proof.json",
+      "sha256": "43f60a5f871d802fdf92c03c902f7a90c05d558896d8c24c1ba5b91c9757800f"
+    },
+    {
+      "bytes": 6890,
+      "path": "eucalyptus-github-reconstruction-r1/verify_v61_actual_swept_host_source_and_visibility.py",
+      "sha256": "55532f3cf55e4b2d9415ecb2aa5d797888a905c11e32adf2943a8cf1ea896195"
+    },
+    {
+      "bytes": 15195,
+      "path": "eucalyptus-github-reconstruction-r1/v61-actual-swept-host-source-and-visibility-proof.json",
+      "sha256": "7152cc0542a118851a16c8ec18f2b24646f36cd53c444accec2a58f158a21775"
+    },
+    {
+      "bytes": 8114,
+      "path": "eucalyptus-github-reconstruction-r1/forecast_v61_actual_host_shell_source_projection.py",
+      "sha256": "0ef4e696d26b508c112cc7c22e565e7d20cfda2d8a95c5567afa011900992953"
+    },
+    {
+      "bytes": 6469,
+      "path": "eucalyptus-github-reconstruction-r1/v61-actual-host-shell-source-projection-proof.json",
+      "sha256": "c4ae77af33de8522d4e5e0a1971c99bed246ccf8514167463667b628a6ae98e7"
+    },
+    {
+      "bytes": 8668,
+      "path": "eucalyptus-github-reconstruction-r1/native_install_v61_temporally_separated_host_bound_cortex.py",
+      "sha256": "c478df79cc12f3b5a83985d1098ed03dd26ac3830a3b5f8a18e2a3cef76ccf42"
+    },
+    {
+      "bytes": 6774,
+      "path": "eucalyptus-github-reconstruction-r1/verify_native_v61_actual_host_bound_cortex.py",
+      "sha256": "0a3e7e00d0d8d3c9bae31e42e7a8ca2a2428d44f08fd0fed62684e7b2e481f7a"
+    },
+    {
+      "bytes": 12465,
+      "path": "eucalyptus-github-reconstruction-r1/native_rebuild_from_exact_replay_source_v61.py",
+      "sha256": "fd178843553982ed80f7b68e0000ba7dd29ebf25298dbca97505e1e3c9db809b"
+    },
+    {
+      "bytes": 14003,
+      "path": "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_source_v61.py",
+      "sha256": "cb173018ca5b09d6d7656a83a55f605ec4f11fbce3c5d07cae5708aafa79a35c"
+    },
+    {
+      "bytes": 4750,
+      "path": "eucalyptus-github-reconstruction-r1/v59-physical-layer-source-checkpoint-held-optic-projection-manifest.json",
+      "sha256": "09b0ea742e1ac97fd06912e590daed647180640b6721a10801d577a0735f0d3f"
+    },
+    {
+      "bytes": 14540,
+      "path": "eucalyptus-github-reconstruction-r1/native_age_specific_strata_from_exact_fields_v50.py",
+      "sha256": "4ac5d99260b2e6cd42ec22301b40b9e7361dd55e371fc1f929e17d933617c4ed"
+    },
+    {
+      "bytes": 9337,
+      "path": "eucalyptus-github-reconstruction-r1/v50-real-exposed-cortex-pigment-source-proof.json",
+      "sha256": "d7f477f6fbac817570faa848a6fe82008cf4cc532b6b9a3470a60d200ffaad4c"
+    },
+    {
+      "bytes": 8928,
+      "path": "fresh-replay-native-root-lane-v1/run_fresh_replay_v61_guarded.sh",
+      "sha256": "18c0604f09964d8a225220837cd1a8bf813ac065b80ae4f79eec7c4d91661794"
+    },
+    {
+      "bytes": 10442,
+      "path": "fresh-replay-native-root-lane-v1/render_euc_v61_actual_scout.py",
+      "sha256": "740ab0e1886f90e2f5a80822f2cca8eb10129547c08f55ea54241b4ff8e79e41"
+    },
+    {
+      "bytes": 2746,
+      "path": "fresh-replay-native-root-lane-v1/run_euc_v61_actual_scout_guarded.sh",
+      "sha256": "5d81670738c419ff9135a465f36d83fd70624a8afb5bebd67c6ec2a3636826a5"
+    }
+  ],
+  "scope": "Actual V61 45 physical shells source geometry and independent swept/clock/source optics all pass, V50 true material source, earlier held negatives preserved. Actual native guarded author/stock and photographic optics pending. No final acceptance."
+}

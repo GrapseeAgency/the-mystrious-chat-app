@@ -1,0 +1,235 @@
+{
+  "actual_camellia_variants": [
+    {
+      "S2_bud_and_V1_flower_exact": true,
+      "actual_mature_leaf_count": 8,
+      "actual_mature_metric_field_vertices": 8232,
+      "actual_max_mild_wilt_m": 0.006274161558534589,
+      "actual_young_metric_field_vertices": {
+        "juvenile_upper_leaf_geo": 993,
+        "pioneer_geo": 1057,
+        "renewal": 3075,
+        "upper_individual_leaf_geo": 993
+      },
+      "detached_original_metric_vertices_exact": 2114,
+      "old_leaf_original_thresholds": [
+        0.68,
+        0.9500000000000001
+      ],
+      "rest_geometry_and_petiole_exact": true,
+      "variant": 0
+    },
+    {
+      "S2_bud_and_V1_flower_exact": true,
+      "actual_mature_leaf_count": 8,
+      "actual_mature_metric_field_vertices": 8104,
+      "actual_max_mild_wilt_m": 0.006591583240460994,
+      "actual_young_metric_field_vertices": {
+        "juvenile_upper_leaf_geo": 993,
+        "pioneer_geo": 1057,
+        "renewal": 3011,
+        "upper_individual_leaf_geo": 993
+      },
+      "detached_original_metric_vertices_exact": 2114,
+      "old_leaf_original_thresholds": [
+        0.68,
+        0.9500000000000001
+      ],
+      "rest_geometry_and_petiole_exact": true,
+      "variant": 1
+    },
+    {
+      "S2_bud_and_V1_flower_exact": true,
+      "actual_mature_leaf_count": 9,
+      "actual_mature_metric_field_vertices": 9097,
+      "actual_max_mild_wilt_m": 0.0065861327950673745,
+      "actual_young_metric_field_vertices": {
+        "juvenile_upper_leaf_geo": 1057,
+        "pioneer_geo": 993,
+        "renewal": 3043,
+        "upper_individual_leaf_geo": 1057
+      },
+      "detached_original_metric_vertices_exact": 2082,
+      "old_leaf_original_thresholds": [
+        0.68,
+        0.9500000000000001
+      ],
+      "rest_geometry_and_petiole_exact": true,
+      "variant": 2
+    },
+    {
+      "S2_bud_and_V1_flower_exact": true,
+      "actual_mature_leaf_count": 10,
+      "actual_mature_metric_field_vertices": 10346,
+      "actual_max_mild_wilt_m": 0.006159672479481503,
+      "actual_young_metric_field_vertices": {
+        "juvenile_upper_leaf_geo": 1025,
+        "pioneer_geo": 993,
+        "renewal": 3075,
+        "upper_individual_leaf_geo": 1025
+      },
+      "detached_original_metric_vertices_exact": 2050,
+      "old_leaf_original_thresholds": [
+        0.68,
+        0.9500000000000001
+      ],
+      "rest_geometry_and_petiole_exact": true,
+      "variant": 3
+    },
+    {
+      "S2_bud_and_V1_flower_exact": true,
+      "actual_mature_leaf_count": 10,
+      "actual_mature_metric_field_vertices": 10122,
+      "actual_max_mild_wilt_m": 0.006862613848663995,
+      "actual_young_metric_field_vertices": {
+        "juvenile_upper_leaf_geo": 1057,
+        "pioneer_geo": 993,
+        "renewal": 3043,
+        "upper_individual_leaf_geo": 1057
+      },
+      "detached_original_metric_vertices_exact": 1986,
+      "old_leaf_original_thresholds": [
+        0.68,
+        0.9500000000000001
+      ],
+      "rest_geometry_and_petiole_exact": true,
+      "variant": 4
+    },
+    {
+      "S2_bud_and_V1_flower_exact": true,
+      "actual_mature_leaf_count": 9,
+      "actual_mature_metric_field_vertices": 9225,
+      "actual_max_mild_wilt_m": 0.00720584107552966,
+      "actual_young_metric_field_vertices": {
+        "juvenile_upper_leaf_geo": 1057,
+        "pioneer_geo": 993,
+        "renewal": 3075,
+        "upper_individual_leaf_geo": 1057
+      },
+      "detached_original_metric_vertices_exact": 2114,
+      "old_leaf_original_thresholds": [
+        0.68,
+        0.9500000000000001
+      ],
+      "rest_geometry_and_petiole_exact": true,
+      "variant": 5
+    },
+    {
+      "S2_bud_and_V1_flower_exact": true,
+      "actual_mature_leaf_count": 10,
+      "actual_mature_metric_field_vertices": 10346,
+      "actual_max_mild_wilt_m": 0.007468643803970965,
+      "actual_young_metric_field_vertices": {
+        "juvenile_upper_leaf_geo": 993,
+        "pioneer_geo": 1057,
+        "renewal": 3107,
+        "upper_individual_leaf_geo": 993
+      },
+      "detached_original_metric_vertices_exact": 1986,
+      "old_leaf_original_thresholds": [
+        0.68,
+        0.9500000000000001
+      ],
+      "rest_geometry_and_petiole_exact": true,
+      "variant": 6
+    },
+    {
+      "S2_bud_and_V1_flower_exact": true,
+      "actual_mature_leaf_count": 10,
+      "actual_mature_metric_field_vertices": 10218,
+      "actual_max_mild_wilt_m": 0.0079715012043111,
+      "actual_young_metric_field_vertices": {
+        "juvenile_upper_leaf_geo": 1057,
+        "pioneer_geo": 993,
+        "renewal": 3139,
+        "upper_individual_leaf_geo": 1057
+      },
+      "detached_original_metric_vertices_exact": 2018,
+      "old_leaf_original_thresholds": [
+        0.68,
+        0.9500000000000001
+      ],
+      "rest_geometry_and_petiole_exact": true,
+      "variant": 7
+    }
+  ],
+  "actual_source_actor_colour_metadata_census": {
+    "adult_tip_fixed_leaf": 16,
+    "fixed_renewal": 1298,
+    "foliage": 2169,
+    "individual_upper": 60,
+    "permanent_young_meristem": 1,
+    "pioneer": 1582,
+    "second_annual_fixed_leaf": 704,
+    "seed": 1
+  },
+  "actual_source_clock_bounds": {
+    "adult_tip_fixed_leaf": [
+      430.0,
+      480.0
+    ],
+    "fixed_renewal": [
+      419.00000000000006,
+      489.0
+    ],
+    "foliage": [
+      43.0,
+      362.0
+    ],
+    "individual_upper": [
+      25.999999999999996,
+      165.0
+    ],
+    "permanent_young_meristem": [
+      1.0,
+      65.0
+    ],
+    "pioneer": [
+      62.99999999999999,
+      320.0
+    ],
+    "second_annual_fixed_leaf": [
+      479.0,
+      538.0
+    ],
+    "seed": [
+      1.0,
+      35.0
+    ]
+  },
+  "all_existing_geometry_source_rest_exact": true,
+  "all_original_W5_flower_functions_AST_exact": true,
+  "botanical_sources": [
+    "https://efloras.org/florataxon.aspx?flora_id=2&taxon_id=200014034",
+    "https://camellia.iflora.cn/Species/Detail?latin=Camellia+japonica",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10943193/"
+  ],
+  "native_material_or_visual_acceptance": false,
+  "no_shape_positions_called": true,
+  "original_animation_plan_sha256": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+  "original_native_anatomy_sha256": "dfba12df4dddf09607a4f49b6aef438d7d9cd3a19da8f1f6c33fbe178397326d",
+  "source_only": true,
+  "source_sha256": {
+    "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "author.py": "304a5bb5ceee6a602c0c15134e84da4d358bfc9253e9ce88cf47fa08972ce354",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "camellia_flower_surface.py": "fadc94afd701873a3f2813d80070e2302ff290303013288e2d3823581e942359",
+    "camellia_leaf_surface.py": "623fc677633b612988db1b9579bbe5af73d682b5b81ee3eafe87ebf7e2376338",
+    "camellia_wood_surface.py": "d6f074050ff02bb81d1dcdd8fb0d34d632ca9a7f6162b12e25fb7339b533e63b",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "dfba12df4dddf09607a4f49b6aef438d7d9cd3a19da8f1f6c33fbe178397326d",
+    "native_metric_source_cache.py": "5774e76cfefe0239ef2a7f55e633a9e35b6d962914255739f18e8c2b7be5671d",
+    "organs.py": "04f8ad6875be0f25e1e68b68164b6e692ca2cd357de371eb020b3f07c64f1c5c",
+    "physical_bark_flakes.py": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517",
+    "plant_graph.py": "58d6ca0a49842916c7cec78d2389edd64375ce29ff664c54fd6b776fe0614686",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "rhododendron_flower_surface.py": "0a6236743d91e6dccd0a04dc89bbd8e26bbe7b86bd0a43e36406fed20155d5c0",
+    "rhododendron_mature_surface.py": "8ce89da519cee18ec3d65b25d47081cb968058464993d7f92ef6284b868e4ff3",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "seasonal_tip_renewal.py": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "3ef18c09a4ca868dea7a85df2baeadb7446fccf97e11886f276168311979cc4f"
+  }
+}

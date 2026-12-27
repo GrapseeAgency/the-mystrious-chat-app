@@ -1,0 +1,9 @@
+{
+  "actual_blender_version": "4.3.2",
+  "actual_exact_source_guard_sha256": "19934bc9497e44a97ff0b2c815cfa22a599856ec3b1de152fe6f1467b00f1afc",
+  "actual_native_author_log_sha256": "129c688ac558efcf056c5bbeadf1971ec8d7b85e9556027d1397b415b97226ef",
+  "actual_native_log": "Info: Saved \"fresh-source-native.blend\"\nINDEPENDENT_MAPLE_ACTUAL_SOURCE_AUTHOR 147911355 cd3a56e50acc7ab2526b0f21afb18f0a6bc2caa529dfe47d0d6f68a62da09d7e\nBlender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)\n\nBlender quit\n",
+  "actual_native_master_bytes": 147911355,
+  "actual_native_master_sha256": "cd3a56e50acc7ab2526b0f21afb18f0a6bc2caa529dfe47d0d6f68a62da09d7e",
+  "scope": "Actual fresh independent Maple V174 native author success; actual Blender saved output exact local bytes. Static/date/optic and artistic acceptance pending, not historical original Maple recovery or GitHub binary publication."
+}

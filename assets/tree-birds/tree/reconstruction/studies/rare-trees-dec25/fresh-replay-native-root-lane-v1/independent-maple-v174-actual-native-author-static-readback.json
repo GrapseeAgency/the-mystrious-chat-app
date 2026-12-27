@@ -1,0 +1,42 @@
+{
+  "actual_native_author": {
+    "actual_blender_version": "4.3.2",
+    "actual_exact_source_guard_sha256": "19934bc9497e44a97ff0b2c815cfa22a599856ec3b1de152fe6f1467b00f1afc",
+    "actual_native_author_log_sha256": "129c688ac558efcf056c5bbeadf1971ec8d7b85e9556027d1397b415b97226ef",
+    "actual_native_log": "Info: Saved \"fresh-source-native.blend\"\nINDEPENDENT_MAPLE_ACTUAL_SOURCE_AUTHOR 147911355 cd3a56e50acc7ab2526b0f21afb18f0a6bc2caa529dfe47d0d6f68a62da09d7e\nBlender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)\n\nBlender quit\n",
+    "actual_native_master_bytes": 147911355,
+    "actual_native_master_sha256": "cd3a56e50acc7ab2526b0f21afb18f0a6bc2caa529dfe47d0d6f68a62da09d7e",
+    "scope": "Actual fresh independent Maple V174 native author success; actual Blender saved output exact local bytes. Static/date/optic and artistic acceptance pending, not historical original Maple recovery or GitHub binary publication."
+  },
+  "actual_native_static_receipt_sha256": "ae7d6653cb6a748e9ea88623ede87abe221186c68e9a8a3b0412e7c377e08264",
+  "actual_native_static_summary": {
+    "actual_31824_raw_vertex_count": 31824,
+    "actual_34805_temporal_face_count": 34805,
+    "actual_36_own_opposed_palmate_source_blade_vertices_exact_count": 6696,
+    "actual_actual_petioles_literal_material_roles_exact": true,
+    "actual_all_2648_leaf_host_ids_exact": true,
+    "actual_all_2648_literal_physical_leaf_meshes_exact": true,
+    "actual_all_2648_original_leaf_hosts_exact": true,
+    "actual_all_38_real_terminal_cap_bud_hosts_and_faces_exact": true,
+    "actual_all_native_age_drivers_simple": true,
+    "actual_juvenile_leaf_source_sha256": "9909eaa576afb2798c16544081fa0758e9f8829f59af89db7c5922b42a3719a9",
+    "actual_mode": "static",
+    "actual_native_master_sha256": "cd3a56e50acc7ab2526b0f21afb18f0a6bc2caa529dfe47d0d6f68a62da09d7e",
+    "actual_native_physical_leaf_triangles": 868852,
+    "actual_native_physical_leaf_vertices": 525548,
+    "actual_native_shape_key_count": 560,
+    "actual_native_vein_field_exact": true,
+    "actual_reproductive_136_source_hosts_exact": true,
+    "actual_samara_terrain_landing_pending": true,
+    "actual_six_juvenile_twig_source_local_geometry_exact": true,
+    "actual_source_age_keys_sha256": "3583c6a02ce52e56e0bec635846547546a4cc97e595547aa290f03b9fc74c042",
+    "actual_source_face_schedule_sha256": "2a3dee301ac336569d0892d153ce1017fce24906b5535b4d2b4a1ad5bbe027cd",
+    "actual_source_geometry_sha256": "0276669d57928cf05ebc0fc6b4f698134f93b3a51d3a5d4ef78de6390a31d48b",
+    "actual_stock_version": "4.3.2",
+    "actual_two_first_opposite_living_edge_source_attachment_fields_exact": true,
+    "actual_v173_original_325_keys_separately_exact": true,
+    "actual_v173_source_noneligible_coordinates_exact": true,
+    "scope": "Fresh independent native V14 source stock, no optic or final art acceptance."
+  },
+  "scope": "Actual native V174 author/static PASS, actual date/f43 optic pending, no art acceptance."
+}

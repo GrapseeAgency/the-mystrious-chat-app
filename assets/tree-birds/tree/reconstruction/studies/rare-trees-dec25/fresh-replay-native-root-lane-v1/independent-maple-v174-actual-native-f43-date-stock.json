@@ -1,0 +1,39 @@
+{
+  "actual_all_visible_physical_leaf_source_ids_exact": true,
+  "actual_clock_age_years": 0.8500000238418579,
+  "actual_frame": 43,
+  "actual_juvenile_leaf_source_sha256": "9909eaa576afb2798c16544081fa0758e9f8829f59af89db7c5922b42a3719a9",
+  "actual_leaf_ids_exact": true,
+  "actual_live_terminal_bud_actor_id": 3,
+  "actual_live_terminal_bud_source_error_m": 7.144032562989056e-09,
+  "actual_live_terminal_bud_tip_beyond_cap_m": 0.001537304106781864,
+  "actual_local_day": 160.0,
+  "actual_mode": "date",
+  "actual_native_master_sha256": "cd3a56e50acc7ab2526b0f21afb18f0a6bc2caa529dfe47d0d6f68a62da09d7e",
+  "actual_native_source_juvenile_wood_max_error_m": 0,
+  "actual_native_source_own_palmate_blade_count": 0,
+  "actual_native_source_own_palmate_blade_max_error_m": 0.0,
+  "actual_palmate_blade_source_vertex_max_error_m": 1.5704822002561044e-08,
+  "actual_reproduction_fields": {
+    "flower": {
+      "actual_exact_visible_source_ids": 0,
+      "actual_terminal_host_seat_error_m": 0.0
+    },
+    "samara": {
+      "actual_exact_visible_source_ids": 0,
+      "actual_terminal_host_seat_error_m": 0.0
+    }
+  },
+  "actual_samara_terrain_landing_pending": true,
+  "actual_source_age_keys_sha256": "3583c6a02ce52e56e0bec635846547546a4cc97e595547aa290f03b9fc74c042",
+  "actual_source_face_schedule_sha256": "2a3dee301ac336569d0892d153ce1017fce24906b5535b4d2b4a1ad5bbe027cd",
+  "actual_source_geometry_sha256": "0276669d57928cf05ebc0fc6b4f698134f93b3a51d3a5d4ef78de6390a31d48b",
+  "actual_stock_version": "4.3.2",
+  "actual_visible_juvenile_wood_ids": [],
+  "actual_visible_leaf_count": 2,
+  "actual_visible_physical_leaf_widget_vertex_count": 452,
+  "actual_visible_wood_faces": 182,
+  "actual_wood_face_id_set_exact": true,
+  "actual_wood_max_source_vertex_error_m": 1.0661356169592174e-08,
+  "scope": "Fresh independent native V14 source stock, no optic or final art acceptance."
+}

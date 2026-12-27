@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "bytes": 15999,
+      "path": "eucalyptus-github-reconstruction-r1/native_patch_euc_v5011_actual_exposed_cortex_material.py",
+      "sha256": "98f84bd7c5455827b5b01331f15b4c0080ea9f678668a7ff864b769170436914"
+    },
+    {
+      "bytes": 5422,
+      "path": "eucalyptus-github-reconstruction-r1/native_author_euc_v5011_actual_material_patch.py",
+      "sha256": "f279b91192c52707534023ace7f6efb00632bc5748cc98bbcf19dffb55629c0e"
+    },
+    {
+      "bytes": 14319,
+      "path": "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_source_v5011.py",
+      "sha256": "20e8dc6e18321fbbb2c9f062784b9b95fda99f9ad104860c12051afe88126f32"
+    },
+    {
+      "bytes": 2648,
+      "path": "eucalyptus-github-reconstruction-r1/v501-actual-v49-native-material-variant-source-checkpoint.json",
+      "sha256": "4a9454ba529e2dcf4c2ba854c95b1af6aa25b60e5b1ffef9a2fb2cbf85944e76"
+    },
+    {
+      "bytes": 8460,
+      "path": "fresh-replay-native-root-lane-v1/run_fresh_replay_v5011_material_guarded.sh",
+      "sha256": "b836ea80b6b62e26ce6fc6fd63e7b0c9fb933a50cc219abe65c6dae3f076e809"
+    },
+    {
+      "bytes": 10092,
+      "path": "fresh-replay-native-root-lane-v1/render_euc_v5011_actual_scout.py",
+      "sha256": "2d3d0694dacfa2581e46047f93005fc17628daedc52720d27f55bb94d8cc77ef"
+    },
+    {
+      "bytes": 2758,
+      "path": "fresh-replay-native-root-lane-v1/run_euc_v5011_actual_scout_guarded.sh",
+      "sha256": "4d759f9d2d4b1f7b4135710a604e42e1269871ae6c7269ef915cc22aa7acade8"
+    }
+  ],
+  "scope": "Direct native V5011 variant corrects source-review lookup of all actual donor material role slots, rather than guessed names subject to Blender ID truncation. Earlier V501 source not native run and preserved. No final art acceptance."
+}
