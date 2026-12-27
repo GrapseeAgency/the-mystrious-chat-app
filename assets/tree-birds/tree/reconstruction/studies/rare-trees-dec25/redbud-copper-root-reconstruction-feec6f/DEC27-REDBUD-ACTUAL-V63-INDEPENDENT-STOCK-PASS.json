@@ -1,0 +1,82 @@
+{
+  "actualAll35WoodKeysExact": true,
+  "actualFullPrimaryAdaptiveReadback": {
+    "actualAll282NewRelativeMaterialKeysAndTimingExact": true,
+    "actualAllAdaptiveCurvesReopenedEvaluationSamplesPerCurve": 563,
+    "actualIndependentSameSavedNativeRepresentationDiagnosisSHA256": "14d3409dfbcee6a2c94192079b6c842a6fb2071bb85818bde341bbf0f48a839a",
+    "actualMatureBarkFieldSHA256": "387ad0b4fbe8f65704684c271bb09f65a629f7be71652c3570527895769c3e1b",
+    "actualReopenedMaximumAdaptiveCurveEvaluationError": 4.301852607468959e-08,
+    "actualReopenedMaximumBothNativeRequestReturnDifference": 0.0,
+    "actualReopenedMaximumTheoreticalUnrepresentableRequestExpectedError": 0.00010699033737182617,
+    "actualReopenedNearKeySceneValueWitnesses": [
+      {
+        "actualNativeFrame": 109.15625,
+        "maximumError": 0.0,
+        "requestedFrame": 109.15625
+      },
+      {
+        "actualNativeFrame": 109.16015625,
+        "maximumError": 0.0,
+        "requestedFrame": 109.16015625
+      },
+      {
+        "actualNativeFrame": 109.1640625,
+        "maximumError": 0.0,
+        "requestedFrame": 109.1640625
+      },
+      {
+        "actualNativeFrame": 109.16796875,
+        "maximumError": 0.0,
+        "requestedFrame": 109.16796875
+      },
+      {
+        "actualNativeFrame": 109.171875,
+        "maximumError": 0.0,
+        "requestedFrame": 109.171875
+      },
+      {
+        "actualNativeFrame": 109.1796875,
+        "maximumError": 0.0,
+        "requestedFrame": 109.1796875
+      }
+    ]
+  },
+  "actualNativeAuthorSHA256": "553fb55d5e56a8bb8b80bb73296cfc14a7ff513c0206a9458d24b43399884015",
+  "actualNativeMasterSHA256": "6ef398886330de352df72ce1a5a86a35db35e6a6ca5bbac2d361b3d331a28881",
+  "actualNativeStockPassed": true,
+  "actualOpticalAndLaterFourButtressBarkStagesPending": true,
+  "actualOrganStationCount": 23729,
+  "kind": "Actual full independent saved Redbud V6.3 source stock pass after actual native no-update and float-frame representation diagnosis; original source schedule/tolerance unchanged; no optical or final native tree claim",
+  "members": [
+    {
+      "bytes": 117234,
+      "path": "rising-sun-redbud/reconstructed-native-primary-adaptive-v3-stock-v63-float-input/actual-native-stock.json",
+      "sha256": "3f8b71bb8b898c93ff7a42ac095eeef1b163e0fc86686185c0174d480520a9ec"
+    },
+    {
+      "bytes": 1832,
+      "path": "rising-sun-redbud/reconstructed-native-primary-adaptive-v3-stock-v63-float-input/actual-native-stock.log",
+      "sha256": "67c862853bce30b4cf314f06239d1430feb2fa537ff0cc5b4d7e0a705d342f76"
+    },
+    {
+      "bytes": 2896,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-REDBUD-ACTUAL-SAVED-FLOAT-INPUT-DIAGNOSTIC-PASS-SOURCE.json",
+      "sha256": "99c0e99cf41d9a5adad668f91ee8939e991fba57767f71f00cac04d2802ec389"
+    },
+    {
+      "bytes": 3195,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-REDBUD-ACTUAL-NO-DEDUP-NATIVE-AUTHOR-PASS.json",
+      "sha256": "c131fb7f53a97e000ec8f1848eea3871dbe7c1ac0c8e84261adfc76f22702d23"
+    },
+    {
+      "bytes": 22230,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_reconstructed_native_stock_v6_3_float_input_candidate.py",
+      "sha256": "5e35c44d54dda72a4e8516ea0847340ed55ff580ea27362156bfc005ea593852"
+    },
+    {
+      "bytes": 7180,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_native_stock_v6_3_float_input_candidate.py",
+      "sha256": "7c89be10a49e0dfc0547a2aac9e6e3e1d705a2a5333c2e2a35a7d80b065c71fa"
+    }
+  ]
+}

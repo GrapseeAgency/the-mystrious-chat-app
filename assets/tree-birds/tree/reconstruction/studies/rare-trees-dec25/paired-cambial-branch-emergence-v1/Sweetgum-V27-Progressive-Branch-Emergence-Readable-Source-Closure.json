@@ -1,0 +1,152 @@
+{
+  "actual_original_cache_sha256": "6fd14674c54216f47101f4df4838010f16abbfa81db5b733e71275784d241ceb",
+  "files": [
+    {
+      "bytes": 4261,
+      "path": "Paired-Branch-Emergence-Ginkgo-V22-Sweetgum-V12-Readable-Source-Closure-Exact.json",
+      "sha256": "5923c100e524a11c3b703b6f45d99869886d8481b9e2206ef10c53e525ec4820"
+    },
+    {
+      "bytes": 2328,
+      "path": "diagnose_actual_sweetgum_branch_collar_outward_sweep.py",
+      "sha256": "f9a88cff470d32e76d6e7f8837f222441a122e63160253c8d4be041ce5cd18ad"
+    },
+    {
+      "bytes": 6738,
+      "path": "Sweetgum-Actual-Branch-Collar-Adult-Outward-Sweep-Diagnostic.json",
+      "sha256": "44e58f5e1e9077dbcb55b9e2dcef41079cc86d1949246ca75db247eccbfff33e"
+    },
+    {
+      "bytes": 3596,
+      "path": "diagnose_actual_sweetgum_branch_collar_proximal_wood_sweep_v2.py",
+      "sha256": "051d83f8820579adb321dff8e436a72d396e99179aaa990e25a03ce823a0a0ad"
+    },
+    {
+      "bytes": 8327,
+      "path": "Sweetgum-Actual-Branch-Collar-Proximal-Adult-Sweep-V2-Diagnostic.json",
+      "sha256": "e26b52d48c59ce496875d4a184d49f05b93aeda3d9116bb64035054c3eb0916f"
+    },
+    {
+      "bytes": 4850,
+      "path": "actual_sweetgum_branch_collar_intersection_repair_v2.py",
+      "sha256": "b487b6b6c187906661b2e212d301261f656d798d0048da3b0d3e5ef70c6baebb"
+    },
+    {
+      "bytes": 46716,
+      "path": "Sweetgum-Actual-Seven-Branch-Collar-Intersection-Repair-V2-Source-Proof.json",
+      "sha256": "f515ec34cea523c0058863c9cdb88d7fd50d03367e1b8db199a7bc098e541863"
+    },
+    {
+      "bytes": 5000,
+      "path": "actual_sweetgum_branch_collar_intersection_repair_v21.py",
+      "sha256": "38dc5d03f4f605225d377bebe7c617255cbfe2d59cbe0f106530409df99cc953"
+    },
+    {
+      "bytes": 45229,
+      "path": "Sweetgum-Actual-Seven-Branch-Collar-Intersection-Repair-V21-Source-Proof.json",
+      "sha256": "3eed9386e17a07f85001a6ae4aa11a932acd729141ab9c822e94a1f05ada8673"
+    },
+    {
+      "bytes": 5109,
+      "path": "actual_sweetgum_branch_collar_intersection_repair_v22.py",
+      "sha256": "e9611209214b728fe177b1cc73965827ec5ef273f3223958dda306031f068bcd"
+    },
+    {
+      "bytes": 43755,
+      "path": "Sweetgum-Actual-Seven-Branch-Collar-Intersection-Repair-V22-Source-Proof.json",
+      "sha256": "300cefb99ac0e34878d8c694c746f0c2e04c1196d791dbf2f36a574b3e223997"
+    },
+    {
+      "bytes": 5216,
+      "path": "actual_sweetgum_branch_collar_intersection_repair_v23.py",
+      "sha256": "3e22af31be1e96c22cef70d5d23b3a3afd5547aea978a6e9c97940407aeaaf81"
+    },
+    {
+      "bytes": 42279,
+      "path": "Sweetgum-Actual-Seven-Branch-Collar-Intersection-Repair-V23-Source-Proof.json",
+      "sha256": "dbe4852b2e99a3e8523ba227d70266c3c39eab967f73760b90491e592655973b"
+    },
+    {
+      "bytes": 5352,
+      "path": "actual_sweetgum_branch_collar_intersection_repair_v24.py",
+      "sha256": "1aa68371d2ff6bcecc9155bda9e850d4ddfb6d1b90cf74b891b2d71562d38a31"
+    },
+    {
+      "bytes": 42391,
+      "path": "Sweetgum-Actual-Seven-Branch-Collar-Intersection-Repair-V24-Source-Proof.json",
+      "sha256": "d4a2909b892937bb5402ca8d9b19d6d2985f05d4596f8268b6ec5b349fc39c62"
+    },
+    {
+      "bytes": 5284,
+      "path": "actual_sweetgum_branch_collar_intersection_repair_v25_path.py",
+      "sha256": "c33348c415722abf2d75502574baaf51b5d8b65f849048a910e86806279c36d3"
+    },
+    {
+      "bytes": 32842,
+      "path": "Sweetgum-Actual-Seven-Branch-Collar-Intersection-Repair-V25-Path-Source-Proof.json",
+      "sha256": "601468fa4cb0018bcab01bfa4047630ffa2ffd326e33a7978b428d4da3a38b96"
+    },
+    {
+      "bytes": 4126,
+      "path": "replay_sweetgum_combined_branch_emergence_v26.py",
+      "sha256": "f94f471631bb7afa3b7224ee30515ae5b0798a543de90773a22e5c9d343ae862"
+    },
+    {
+      "bytes": 148784,
+      "path": "Sweetgum-Actual-Combined-Branch-Emergence-V26-Source-Proof.json",
+      "sha256": "4986b3df837c7dfe66aa6214965ed3600d530d12f9c9db440f887669ec6930d0"
+    },
+    {
+      "bytes": 2646,
+      "path": "diagnose_sweetgum_v26_upper_collar_axial_folds_v3.py",
+      "sha256": "2c0cb6ee0ed2da9ae7336cb27059fcb12a35b33d9a60a83f214c33281ab310fe"
+    },
+    {
+      "bytes": 10130,
+      "path": "Sweetgum-V26-Actual-Upper-Collar-Axial-Folds-V3-Adult-Diagnostic.json",
+      "sha256": "96290c7d823ea0366a5f59795d82626747b686abd436cf159df9900e18bd424a"
+    },
+    {
+      "bytes": 6649,
+      "path": "optimize_sweetgum_developmental_upper_collar_path_v27.py",
+      "sha256": "6d007ed3ec970b3e7a1f1d8e5482c61baabfe8bb7c821a5d4cdc7921d8eda83e"
+    },
+    {
+      "bytes": 50412,
+      "path": "Sweetgum-Actual-Developmental-Upper-Collar-Path-V27-Source-Proof.json",
+      "sha256": "4f63838bf1c2e75afae6c6dedbb808ec6e89a0ddc8a85da2a3540c95ef3d9aad"
+    },
+    {
+      "bytes": 4037,
+      "path": "replay_sweetgum_developmental_branch_v27_all28.py",
+      "sha256": "b25f98c3200f456c28451640cfb659a7720dedf674646978a68f04fdfa639e9b"
+    },
+    {
+      "bytes": 128698,
+      "path": "Sweetgum-V27-Actual-Cold-Replay-All28-Branch-Source-Proof.json",
+      "sha256": "d6216fb7903840a3e7c6c532a3b62c3955530e5eb11124f1f4455aa1cbe0f6f5"
+    },
+    {
+      "bytes": 6328,
+      "path": "apply_sweetgum_v27_combined_branch_emergence_native.py",
+      "sha256": "ed2c61c83cbb768a2e36f66dbd06ca642c686a18dabb2d32d3ccc7715e74d25e"
+    },
+    {
+      "bytes": 5646,
+      "path": "stock_sweetgum_v27_combined_branch_emergence_topology.py",
+      "sha256": "8cbf2690073228096db71f4e76f8c4d0bbe72b369fba47c3e891840fc448c553"
+    },
+    {
+      "bytes": 13004,
+      "path": "guard_sweetgum_v27_combined_branch_emergence_author_stock.py",
+      "sha256": "51e2e48e83e0477dc6513eba81f6d1bec791dca1808d18d0b012b143bf091214"
+    },
+    {
+      "bytes": 2002,
+      "path": "../sweetgum-f506-visible-bark-material-v2/Sweetgum-V2-Optic-Exact-Clean-Stage-V3-Readable-Closure.json",
+      "sha256": "415e5c35de0559bd79568df4978ee3fdca8a50db7a198738c4edd4bcdfeb5177"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.v27-progressive-branch-emergence-readable-source-closure",
+  "scope": "Actual deterministic source progressive first-order branch collar/fold biology and negative older passes, exact cold independent all28 source proof, latest distinct bounded native author/full stock source. Actual native/optics/remaining immature crossings separate."
+}

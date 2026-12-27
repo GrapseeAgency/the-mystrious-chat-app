@@ -1,0 +1,26 @@
+{
+  "actual_native_clean_png_bytes": 67039,
+  "actual_native_clean_png_sha256": "2d9439dfb7fc110bb26fc1162bb434ccd0a68ce201cb02a8bd51d9898586cd59",
+  "actual_native_master_sha256": "71496ce1369d56bb9043e3affd0d8c6e17884f4698ffe9d2fd522ac3e447bd01",
+  "actual_visual_accepted": false,
+  "actual_visual_review": "Actual mature age shader now visible but excessive black-gray wavy engraving/pleated cloth striping, root pattern stretches into chevrons and perceived root/ground contact clipped. Needs genuine rough interlaced rounded cork ridges and physical weathered plates, natural root shoulder, subdued residual material contrast. Not photorealistic approval.",
+  "files": [
+    {
+      "bytes": 2002,
+      "path": "Sweetgum-V2-Optic-Exact-Clean-Stage-V3-Readable-Closure.json",
+      "sha256": "415e5c35de0559bd79568df4978ee3fdca8a50db7a198738c4edd4bcdfeb5177"
+    },
+    {
+      "bytes": 7397,
+      "path": "sweetgum-v2-actual-native-optic-receipts/Native-V2-Optic-Exact-Clean-Stage-V3-Guard-Receipt.json",
+      "sha256": "568a6353d62cbdcd855fe3b948d1c2ef3afc40a9f8730f8334af2e7fc45fc904"
+    },
+    {
+      "bytes": 6698,
+      "path": "sweetgum-v2-actual-native-optic-receipts/Native-Optic-Witness.json",
+      "sha256": "1a9b3a095a74636a62b19e7f5947080fa784b2a300c6ef84e7e5b215932bc0d1"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.v2-actual-native-repaired-bark-optic-readable-receipt-closure",
+  "scope": "Actual same original f506 clean stage source optical pass, prior roster hold preserved. Actual image reviewed and PBR/geometry art rejected; final/native root taper/branch ecology separate."
+}

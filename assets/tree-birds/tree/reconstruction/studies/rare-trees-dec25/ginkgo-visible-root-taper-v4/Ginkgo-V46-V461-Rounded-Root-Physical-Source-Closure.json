@@ -1,0 +1,72 @@
+{
+  "actual_v43_visual_accepted": false,
+  "files": [
+    {
+      "bytes": 6343,
+      "path": "ginkgo-visible-root-taper-v4/Ginkgo-Visible-Root-V41-Readable-Source-Closure.json",
+      "sha256": "c48e103a15f467733123060772e1c643b80f3ad89afe79f308d99345795d13da"
+    },
+    {
+      "bytes": 1499,
+      "path": "ginkgo-visible-root-taper-v4/Ginkgo-V43-Actual-Native-Weathered-Optic-Readable-Receipt-Closure.json",
+      "sha256": "f1f5c2ddcb47e4d72f3e25dfe4ccab84e6a430e3f93b417988394a71018a714b"
+    },
+    {
+      "bytes": 8317,
+      "path": "ginkgo-visible-root-taper-v4/ginkgo_v46_rounded_root_shoulder_source.py",
+      "sha256": "e3092fc04c004a42e91b59336248df8f7cfac7fa533da8bd4c05de8f166cf77a"
+    },
+    {
+      "bytes": 333338,
+      "path": "ginkgo-visible-root-taper-v4/Ginkgo-V46-Rounded-Root-Shoulder-Basal-Cambial-Source-Proof.json",
+      "sha256": "e8dd21f1cff029a1ed1023a7219b99bf352f85e5d00151819597f5986c625416"
+    },
+    {
+      "bytes": 3825,
+      "path": "ginkgo-visible-root-taper-v4/ginkgo_v46_recomputed_basal_chart.py",
+      "sha256": "ef842a6b1e1733b979228f67ab26e639e4544c3eab4512ccbb4f09b3c087778c"
+    },
+    {
+      "bytes": 1886,
+      "path": "ginkgo-visible-root-taper-v4/Ginkgo-V46-Rounded-Basal-Root-Recomputed-Physical-Chart-Proof.json",
+      "sha256": "5a3c48ff635474246cbe81d087644894e85fbbeeaa757a89ea8626d73fc41339"
+    },
+    {
+      "bytes": 7028,
+      "path": "ginkgo-visible-root-taper-v4/apply_ginkgo_v46_rounded_root_shoulder_native.py",
+      "sha256": "4296c6b5bf7a29f93dc55aaf2e23b85d4d85bab5c00abdef5058689bc4d491b3"
+    },
+    {
+      "bytes": 7657,
+      "path": "ginkgo-visible-root-taper-v4/stock_ginkgo_v46_rounded_root_shoulder.py",
+      "sha256": "dc1547073b491b89bb51c3ac9857660e46bb208320615e69e35f6747e5c12316"
+    },
+    {
+      "bytes": 11926,
+      "path": "ginkgo-visible-root-taper-v4/guard_ginkgo_v46_rounded_root_author_stock.py",
+      "sha256": "f31d461a5668dcfb8e25fb43505e281d77b496886ab5a8e5e083c448f392062d"
+    },
+    {
+      "bytes": 5535,
+      "path": "ginkgo-visible-root-taper-v4/ginkgo_v461_rounded_root_variable_contact_soil_source.py",
+      "sha256": "b33a05d978f7b037a1498a374d59719e3b41b7d992373027030c0653af986088"
+    },
+    {
+      "bytes": 346428,
+      "path": "ginkgo-visible-root-taper-v4/Ginkgo-V461-Rounded-Root-Variable-Contact-Soil-Source-Proof.json",
+      "sha256": "9fc9afe1f70bedee22107669f461c8725013116f2a5e7865f0e7416f9098e02d"
+    },
+    {
+      "bytes": 8127,
+      "path": "paired-native-source-reconstruction-basal-roots-v1/audit_exact_local_root_lifecycle.py",
+      "sha256": "3ee970df3049b6af5c55322d8c736005c55a71b07af53be3abf81a5e31e5a7b8"
+    },
+    {
+      "bytes": 8875,
+      "path": "paired-native-source-reconstruction-basal-roots-v1/audit_reconstructed_basal_roots.py",
+      "sha256": "2d01b0f93301d70e444dcbe33fcb176c88393ebf1c55e701290dcc2b7aafeed1"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v46-v461-physical-rounded-root-source-closure",
+  "scope": "Actually verified original source root contact and exact recalculated charts, independently regenerated derived arrays. Actual native candidate author and stock sources; native execution/visual and new variable-soil donor seating pending. Paths relative to shared source root, binary cache not included."
+}

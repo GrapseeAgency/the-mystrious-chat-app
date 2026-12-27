@@ -1,0 +1,72 @@
+{
+  "actualBothNativeRequestReturnParityMaximum": 0.0,
+  "actualFirstV62FailedSample": {
+    "actualSourcePoints": [
+      [
+        100.75,
+        0.0
+      ],
+      [
+        101.0,
+        1.0
+      ],
+      [
+        101.97449493408203,
+        0.0
+      ]
+    ],
+    "maxError": 3.933906555175781e-06,
+    "path": "key_blocks[\"Primary living material station 136\"].value",
+    "samples": [
+      {
+        "actualError": 3.933906555175781e-06,
+        "actualNativeReturned": 0.5000039339065552,
+        "actualRepresentableFrame": 101.48724365234375,
+        "expectedValue": 0.5,
+        "requestedTheoreticalFrame": 101.48724746704102
+      }
+    ],
+    "station": 136
+  },
+  "actualOriginalSourceTimeScheduleUnchanged": true,
+  "actualOriginalTolerance": 2e-06,
+  "actualRealSceneFrameWitnesses": 21,
+  "actualRepresentableSourceValueMaximumError": 4.301852607468959e-08,
+  "actualSavedFullInventoryMatchesAuthor": true,
+  "actualSavedNativeRepresentationDiagnosisPass": true,
+  "actualTheoreticalUnrepresentableFrameMaximumError": 0.00010699033737182617,
+  "actualV63FullStockPending": true,
+  "kind": "Actual independent read-only saved Redbud native diagnostic proves exact persisted source points and full author inventory, V6.2 erroneous unrepresentable theoretical frame request expectation; distinct V6.3 full stock candidate eligible with unchanged source schedule/tolerance; actual full stock pending",
+  "members": [
+    {
+      "bytes": 1405,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-REDBUD-ACTUAL-PERSISTED-SDNA-AND-STOCK-HOLD-SOURCE-CLOSURE.json",
+      "sha256": "f41721c2e6e9a2c61099794372b591d85aa21b5b013f2342ca5ee13140845c7b"
+    },
+    {
+      "bytes": 2562,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-REDBUD-V62-SAVED-STOCK-HOLD-FLOAT-INPUT-DIAGNOSTIC-SOURCE.json",
+      "sha256": "b825d79790e6726f7f6f7339372d7ea016a4464a9afcebf9e152d55bb66ae4e1"
+    },
+    {
+      "bytes": 62838,
+      "path": "rising-sun-redbud/actual-saved-adaptive-float-input-diagnostic-v3/actual-saved-float-input-diagnostic-v3.json",
+      "sha256": "14d3409dfbcee6a2c94192079b6c842a6fb2071bb85818bde341bbf0f48a839a"
+    },
+    {
+      "bytes": 1571,
+      "path": "rising-sun-redbud/actual-saved-adaptive-float-input-diagnostic-v3/actual-saved-float-input-diagnostic-v3.log",
+      "sha256": "660eae9407d5cf1fe8321e66ffd679e6419d5d5d06694ae85da1e4ea260b89bf"
+    },
+    {
+      "bytes": 22230,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_reconstructed_native_stock_v6_3_float_input_candidate.py",
+      "sha256": "5e35c44d54dda72a4e8516ea0847340ed55ff580ea27362156bfc005ea593852"
+    },
+    {
+      "bytes": 7180,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_native_stock_v6_3_float_input_candidate.py",
+      "sha256": "7c89be10a49e0dfc0547a2aac9e6e3e1d705a2a5333c2e2a35a7d80b065c71fa"
+    }
+  ]
+}

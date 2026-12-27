@@ -1,0 +1,26 @@
+{
+  "actual_native_master_sha256": "a7d4957a2940c0dc4d63a5b0b0a47b62dc4571d60ff3c119dd13b7527e4c61d1",
+  "actual_native_optic_bytes": 91240,
+  "actual_native_optic_sha256": "7b9a4e8cbe18eec18951975dd169c1eda2534c79d4470a59dfe6c6d82529f1dc",
+  "actual_visual_accepted": false,
+  "actual_visual_review": "Actual root macro shows improved softer bark surface but still gray wrinkled-cloth appearance and broad pointed triangular root fins against relatively flat ground. Needs genuine physical root shoulder/soil geometry and bark relief. Not photorealistic approval.",
+  "files": [
+    {
+      "bytes": 2050,
+      "path": "Ginkgo-V43-Actual-Native-Weathered-Material-Full-Stock-Readable-Closure.json",
+      "sha256": "991346ee21cb60fc23cae796d3ba9c59e8e729423b79441628470505273d8ba5"
+    },
+    {
+      "bytes": 7285,
+      "path": "ginkgo-v43-actual-native-weathered-optic-receipts/Native-V43-Weathered-Optic-Guard-Receipt.json",
+      "sha256": "66d4c58753f15bd27cd00fd36faa5d6dc227612413878c014fd557fb42019d7c"
+    },
+    {
+      "bytes": 6715,
+      "path": "ginkgo-v43-actual-native-weathered-optic-receipts/Native-Optic-Witness.json",
+      "sha256": "07b210cea25ea3f0ab9c7a01fb1164b57f5f5e0cd4f6d117f9ebf05d3cd2bb67"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v43-actual-native-weathered-optic-readable-receipt-closure",
+  "scope": "Actual guarded same-ray f506 optic source proof only; prior V42 optical hold not substituted; full production/artist/native branch/soil acceptance not claimed."
+}
