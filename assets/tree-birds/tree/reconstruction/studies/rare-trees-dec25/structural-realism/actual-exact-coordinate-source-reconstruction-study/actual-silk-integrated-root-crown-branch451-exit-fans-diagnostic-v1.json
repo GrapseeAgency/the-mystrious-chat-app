@@ -1,0 +1,412 @@
+{
+  "scope": "Independent source branch451 direct cambial seat issue classification at all exact held dates. Every actual old direct child centerline classification has contiguous exit; every contact must lie inside intersection of all six physical exit brackets. No old unrelated or other source threshold weakened.",
+  "actual_prior_held_receipts": {
+    "actual-silk-integrated-root-crown-all-halfdate-other-wood-v1/400-599.json": "fe8587b6faa716dde80f4dd99ea0cbfe9ad86d950ba827938402f04b5e1090e5",
+    "actual-silk-integrated-root-crown-all-halfdate-other-wood-v1/600-799.json": "69f15d1d84b9b4f81e222401c11c9b2c8f245202fcec794bfbe1496a4bb2557e"
+  },
+  "actual_source_held_contact_pairs": 1042,
+  "actual_source_held_dates": 21,
+  "actual_all_held_are_actual_common_direct_cambial_contacts": true,
+  "actual_remaining_held": [],
+  "rows": [
+    {
+      "frame": 211.0,
+      "actual_all_six_ray_fan_exit_ring_ids": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "actual_all_contiguous_inside_to_outside": true,
+      "actual_all_fan_exit_max_difference": 1,
+      "actual_intersection_common_unchanged_bracket": [
+        0,
+        2
+      ],
+      "actual_strict_held_contacts": 50,
+      "actual_all_held_contacts_in_every_fan_bracket": true
+    },
+    {
+      "frame": 211.5,
+      "actual_all_six_ray_fan_exit_ring_ids": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "actual_all_contiguous_inside_to_outside": true,
+      "actual_all_fan_exit_max_difference": 1,
+      "actual_intersection_common_unchanged_bracket": [
+        0,
+        2
+      ],
+      "actual_strict_held_contacts": 50,
+      "actual_all_held_contacts_in_every_fan_bracket": true
+    },
+    {
+      "frame": 212.0,
+      "actual_all_six_ray_fan_exit_ring_ids": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "actual_all_contiguous_inside_to_outside": true,
+      "actual_all_fan_exit_max_difference": 1,
+      "actual_intersection_common_unchanged_bracket": [
+        0,
+        2
+      ],
+      "actual_strict_held_contacts": 50,
+      "actual_all_held_contacts_in_every_fan_bracket": true
+    },
+    {
+      "frame": 259.5,
+      "actual_all_six_ray_fan_exit_ring_ids": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3
+      ],
+      "actual_all_contiguous_inside_to_outside": true,
+      "actual_all_fan_exit_max_difference": 1,
+      "actual_intersection_common_unchanged_bracket": [
+        1,
+        3
+      ],
+      "actual_strict_held_contacts": 50,
+      "actual_all_held_contacts_in_every_fan_bracket": true
+    },
+    {
+      "frame": 260.0,
+      "actual_all_six_ray_fan_exit_ring_ids": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3
+      ],
+      "actual_all_contiguous_inside_to_outside": true,
+      "actual_all_fan_exit_max_difference": 1,
+      "actual_intersection_common_unchanged_bracket": [
+        1,
+        3
+      ],
+      "actual_strict_held_contacts": 50,
+      "actual_all_held_contacts_in_every_fan_bracket": true
+    },
+    {
+      "frame": 260.5,
+      "actual_all_six_ray_fan_exit_ring_ids": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3
+      ],
+      "actual_all_contiguous_inside_to_outside": true,
+      "actual_all_fan_exit_max_difference": 1,
+      "actual_intersection_common_unchanged_bracket": [
+        1,
+        3
+      ],
+      "actual_strict_held_contacts": 50,
+      "actual_all_held_contacts_in_every_fan_bracket": true
+    },
+    {
+      "frame": 261.0,
+      "actual_all_six_ray_fan_exit_ring_ids": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3
+      ],
+      "actual_all_contiguous_inside_to_outside": true,
+      "actual_all_fan_exit_max_difference": 1,
+      "actual_intersection_common_unchanged_bracket": [
+        1,
+        3
+      ],
+      "actual_strict_held_contacts": 50,
+      "actual_all_held_contacts_in_every_fan_bracket": true
+    },
+    {
+      "frame": 301.0,
+      "actual_all_six_ray_fan_exit_ring_ids": [
+        3,
+        3,
+        3,
+        4,
+        4,
+        4
+      ],
+      "actual_all_contiguous_inside_to_outside": true,
+      "actual_all_fan_exit_max_difference": 1,
+      "actual_intersection_common_unchanged_bracket": [
+        2,
+        4
+      ],
+      "actual_strict_held_contacts": 52,
+      "actual_all_held_contacts_in_every_fan_bracket": true
+    },
+    {
+      "frame": 301.5,
+      "actual_all_six_ray_fan_exit_ring_ids": [
+        3,
+        3,
+        3,
+        4,
+        4,
+        4
+      ],
+      "actual_all_contiguous_inside_to_outside": true,
+      "actual_all_fan_exit_max_difference": 1,
+      "actual_intersection_common_unchanged_bracket": [
+        2,
+        4
+      ],
+      "actual_strict_held_contacts": 52,
+      "actual_all_held_contacts_in_every_fan_bracket": true
+    },
+    {
+      "frame": 302.0,
+      "actual_all_six_ray_fan_exit_ring_ids": [
+        3,
+        3,
+        3,
+        4,
+        4,
+        4
+      ],
+      "actual_all_contiguous_inside_to_outside": true,
+      "actual_all_fan_exit_max_difference": 1,
+      "actual_intersection_common_unchanged_bracket": [
+        2,
+        4
+      ],
+      "actual_strict_held_contacts": 52,
+      "actual_all_held_contacts_in_every_fan_bracket": true
+    },
+    {
+      "frame": 302.5,
+      "actual_all_six_ray_fan_exit_ring_ids": [
+        3,
+        3,
+        3,
+        4,
+        4,
+        4
+      ],
+      "actual_all_contiguous_inside_to_outside": true,
+      "actual_all_fan_exit_max_difference": 1,
+      "actual_intersection_common_unchanged_bracket": [
+        2,
+        4
+      ],
+      "actual_strict_held_contacts": 52,
+      "actual_all_held_contacts_in_every_fan_bracket": true
+    },
+    {
+      "frame": 303.0,
+      "actual_all_six_ray_fan_exit_ring_ids": [
+        3,
+        3,
+        3,
+        4,
+        4,
+        4
+      ],
+      "actual_all_contiguous_inside_to_outside": true,
+      "actual_all_fan_exit_max_difference": 1,
+      "actual_intersection_common_unchanged_bracket": [
+        2,
+        4
+      ],
+      "actual_strict_held_contacts": 52,
+      "actual_all_held_contacts_in_every_fan_bracket": true
+    },
+    {
+      "frame": 303.5,
+      "actual_all_six_ray_fan_exit_ring_ids": [
+        3,
+        3,
+        3,
+        4,
+        4,
+        4
+      ],
+      "actual_all_contiguous_inside_to_outside": true,
+      "actual_all_fan_exit_max_difference": 1,
+      "actual_intersection_common_unchanged_bracket": [
+        2,
+        4
+      ],
+      "actual_strict_held_contacts": 52,
+      "actual_all_held_contacts_in_every_fan_bracket": true
+    },
+    {
+      "frame": 332.0,
+      "actual_all_six_ray_fan_exit_ring_ids": [
+        4,
+        4,
+        4,
+        5,
+        5,
+        5
+      ],
+      "actual_all_contiguous_inside_to_outside": true,
+      "actual_all_fan_exit_max_difference": 1,
+      "actual_intersection_common_unchanged_bracket": [
+        3,
+        5
+      ],
+      "actual_strict_held_contacts": 52,
+      "actual_all_held_contacts_in_every_fan_bracket": true
+    },
+    {
+      "frame": 332.5,
+      "actual_all_six_ray_fan_exit_ring_ids": [
+        4,
+        4,
+        4,
+        5,
+        5,
+        5
+      ],
+      "actual_all_contiguous_inside_to_outside": true,
+      "actual_all_fan_exit_max_difference": 1,
+      "actual_intersection_common_unchanged_bracket": [
+        3,
+        5
+      ],
+      "actual_strict_held_contacts": 52,
+      "actual_all_held_contacts_in_every_fan_bracket": true
+    },
+    {
+      "frame": 333.0,
+      "actual_all_six_ray_fan_exit_ring_ids": [
+        4,
+        4,
+        4,
+        5,
+        5,
+        5
+      ],
+      "actual_all_contiguous_inside_to_outside": true,
+      "actual_all_fan_exit_max_difference": 1,
+      "actual_intersection_common_unchanged_bracket": [
+        3,
+        5
+      ],
+      "actual_strict_held_contacts": 52,
+      "actual_all_held_contacts_in_every_fan_bracket": true
+    },
+    {
+      "frame": 333.5,
+      "actual_all_six_ray_fan_exit_ring_ids": [
+        4,
+        4,
+        4,
+        5,
+        5,
+        5
+      ],
+      "actual_all_contiguous_inside_to_outside": true,
+      "actual_all_fan_exit_max_difference": 1,
+      "actual_intersection_common_unchanged_bracket": [
+        3,
+        5
+      ],
+      "actual_strict_held_contacts": 52,
+      "actual_all_held_contacts_in_every_fan_bracket": true
+    },
+    {
+      "frame": 358.0,
+      "actual_all_six_ray_fan_exit_ring_ids": [
+        5,
+        5,
+        5,
+        6,
+        6,
+        6
+      ],
+      "actual_all_contiguous_inside_to_outside": true,
+      "actual_all_fan_exit_max_difference": 1,
+      "actual_intersection_common_unchanged_bracket": [
+        4,
+        6
+      ],
+      "actual_strict_held_contacts": 48,
+      "actual_all_held_contacts_in_every_fan_bracket": true
+    },
+    {
+      "frame": 358.5,
+      "actual_all_six_ray_fan_exit_ring_ids": [
+        5,
+        5,
+        5,
+        6,
+        6,
+        6
+      ],
+      "actual_all_contiguous_inside_to_outside": true,
+      "actual_all_fan_exit_max_difference": 1,
+      "actual_intersection_common_unchanged_bracket": [
+        4,
+        6
+      ],
+      "actual_strict_held_contacts": 48,
+      "actual_all_held_contacts_in_every_fan_bracket": true
+    },
+    {
+      "frame": 387.0,
+      "actual_all_six_ray_fan_exit_ring_ids": [
+        6,
+        6,
+        6,
+        7,
+        7,
+        7
+      ],
+      "actual_all_contiguous_inside_to_outside": true,
+      "actual_all_fan_exit_max_difference": 1,
+      "actual_intersection_common_unchanged_bracket": [
+        5,
+        7
+      ],
+      "actual_strict_held_contacts": 38,
+      "actual_all_held_contacts_in_every_fan_bracket": true
+    },
+    {
+      "frame": 387.5,
+      "actual_all_six_ray_fan_exit_ring_ids": [
+        6,
+        6,
+        6,
+        7,
+        7,
+        7
+      ],
+      "actual_all_contiguous_inside_to_outside": true,
+      "actual_all_fan_exit_max_difference": 1,
+      "actual_intersection_common_unchanged_bracket": [
+        5,
+        7
+      ],
+      "actual_strict_held_contacts": 38,
+      "actual_all_held_contacts_in_every_fan_bracket": true
+    }
+  ]
+}

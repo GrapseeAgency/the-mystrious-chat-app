@@ -1,0 +1,1417 @@
+{
+  "scope": "Actual connected Silk root crown changed-region vs all old nonroot woods, 566 conservative disjoint and remaining three actual exact source both polygon fans. Strict direct child cambial contact only actual contiguous parent exit bracket. Indirect/unrelated held. Native/optical held.",
+  "actual_age_source_sha256": "d35ffec0f47c0c803891813e83abcd9fbd14dbdc898f2f4976471bfc55edb79a",
+  "actual_global_wood_bound_sha256": "5c42ca65470139fd7f63da422c81033445553af618036eba1f3baa35427ea7a9",
+  "actual_halfdate_index_range": [
+    200,
+    399
+  ],
+  "actual_halfdates": 200,
+  "actual_narrow_triangle_pairs": 361052,
+  "actual_intentional_actual_direct_child_cambial_contact_pairs": 19341,
+  "actual_all_selected_halfdate_contacts_pass": true,
+  "actual_held_contact_count": 0,
+  "actual_held_contact_rows": [],
+  "rows": [
+    {
+      "frame": 101.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1326,
+      "actual_actual_direct_child_cambial_contact_pairs": 90,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 101.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1332,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 102.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1322,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 102.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1326,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 103.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1260,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 103.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1249,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 104.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1243,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 104.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1174,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 105.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1150,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 105.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1140,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 106.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1128,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 106.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1118,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 107.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1126,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 107.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1118,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 108.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1072,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 108.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1066,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 109.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1074,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 109.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1062,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 110.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1067,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 110.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1080,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 111.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1089,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 111.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1092,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 112.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1096,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 112.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1116,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 113.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1132,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 113.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1150,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 114.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1185,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 114.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1218,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 115.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1278,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 115.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1304,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 116.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1310,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 116.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1388,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 117.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1414,
+      "actual_actual_direct_child_cambial_contact_pairs": 94,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 117.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1466,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 118.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1501,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 118.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1519,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 119.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1552,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 119.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1618,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 120.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1676,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 120.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1706,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 121.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1752,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 121.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1766,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 122.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1788,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 122.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1800,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 123.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1806,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 123.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1817,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 124.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 124.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 125.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 125.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 126.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 126.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 127.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 127.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 128.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 128.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 129.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 129.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 96,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 130.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 130.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 131.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 131.5,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 132.0,
+      "actual_active_possible_axes": 2,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 132.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 133.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 133.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 134.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 134.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 135.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 135.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 136.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 136.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 137.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 137.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 138.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 138.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 139.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 139.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 140.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 140.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 141.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 141.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 142.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 142.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 143.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 143.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 144.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 144.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 145.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1828,
+      "actual_actual_direct_child_cambial_contact_pairs": 99,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 145.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1870,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 146.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1870,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 146.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1894,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 147.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1894,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 147.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1894,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 148.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1918,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 148.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1918,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 149.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1942,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 149.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1942,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 150.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1960,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 150.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1988,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 151.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1988,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 151.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2004,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 152.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2002,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 152.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2002,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 153.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2018,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 153.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2010,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 154.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2010,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 154.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2018,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 155.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2026,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 155.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2026,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 156.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2026,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 156.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2038,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 157.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2038,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 157.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2038,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 158.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2038,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 158.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2034,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 159.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2034,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 159.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2034,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 160.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2034,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 160.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2034,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 161.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2030,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 161.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2030,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 162.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2030,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 162.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2030,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 163.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2030,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 163.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2030,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 164.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2058,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 164.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2058,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 165.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2058,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 165.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2058,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 166.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2058,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 166.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2074,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 167.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2074,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 167.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2074,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 168.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2070,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 168.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2070,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 169.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2066,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 169.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2066,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 170.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2078,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 170.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2078,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 171.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2070,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 171.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2058,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 172.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2058,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 172.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2058,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 173.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2078,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 173.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2078,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 174.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2070,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 174.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2070,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 175.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2070,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 175.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2078,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 176.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2078,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 176.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2070,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 177.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2070,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 177.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2058,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 178.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2050,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 178.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2038,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 179.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2038,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 179.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2026,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 180.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2020,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 180.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2020,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 181.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2020,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 181.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2020,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 182.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2020,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 182.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2009,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 183.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 2008,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 183.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1992,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 184.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1992,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 184.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1992,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 185.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1984,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 185.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1984,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 186.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1984,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 186.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1984,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 187.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1984,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 187.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1976,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 188.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1976,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 188.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1976,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 189.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1960,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 189.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1952,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 190.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1952,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 190.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1951,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 191.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1943,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 191.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1943,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 192.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1935,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 192.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1934,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 193.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1921,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 193.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1913,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 194.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1913,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 194.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1901,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 195.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1901,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 195.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1898,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 196.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1897,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 196.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1887,
+      "actual_actual_direct_child_cambial_contact_pairs": 98,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 197.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1886,
+      "actual_actual_direct_child_cambial_contact_pairs": 95,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 197.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1882,
+      "actual_actual_direct_child_cambial_contact_pairs": 92,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 198.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1880,
+      "actual_actual_direct_child_cambial_contact_pairs": 89,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 198.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1878,
+      "actual_actual_direct_child_cambial_contact_pairs": 88,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 199.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1862,
+      "actual_actual_direct_child_cambial_contact_pairs": 88,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 199.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1856,
+      "actual_actual_direct_child_cambial_contact_pairs": 86,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 200.0,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1851,
+      "actual_actual_direct_child_cambial_contact_pairs": 86,
+      "actual_held_source_contacts": []
+    },
+    {
+      "frame": 200.5,
+      "actual_active_possible_axes": 3,
+      "actual_narrow_triangle_pairs": 1861,
+      "actual_actual_direct_child_cambial_contact_pairs": 86,
+      "actual_held_source_contacts": []
+    }
+  ]
+}

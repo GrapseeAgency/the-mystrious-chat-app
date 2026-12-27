@@ -1,0 +1,42 @@
+{
+  "scope": "Actual seasonal source four safe outer release trajectories, eight rejected actors restored; exact old wood, other original daylit leaves and new falling donor source half-date sample contacts. Existing release pose contacts disclosed (same unchanged old pose); all later contacts held. Persistent ground source through actual next spring f840 tested; native and visual held.",
+  "actual_source_plan_sha256": "320763fc0b4c99f35baf506701876fab68dc3fe5f2df9c2d81a07968f07f7368",
+  "actual_halfdate_global_samples": 421,
+  "actual_source_candidate_rows": {
+    "Silk V3 \u2022 truly seated compound frond 2965": {
+      "actual_active_pose_dates": 421,
+      "actual_narrow_triangle_pairs": 3092,
+      "actual_exact_release_preexisting_contact_pairs": 64,
+      "actual_held_contact_pairs": 0,
+      "actual_first_held_rows": []
+    },
+    "Silk V3 \u2022 truly seated compound frond 2674": {
+      "actual_active_pose_dates": 419,
+      "actual_narrow_triangle_pairs": 372,
+      "actual_exact_release_preexisting_contact_pairs": 32,
+      "actual_held_contact_pairs": 0,
+      "actual_first_held_rows": []
+    },
+    "Leaf 0126 \u2022 048 axis actual station": {
+      "actual_active_pose_dates": 421,
+      "actual_narrow_triangle_pairs": 184,
+      "actual_exact_release_preexisting_contact_pairs": 25,
+      "actual_held_contact_pairs": 0,
+      "actual_first_held_rows": []
+    },
+    "Silk V3 \u2022 truly seated compound frond 2851": {
+      "actual_active_pose_dates": 397,
+      "actual_narrow_triangle_pairs": 14322,
+      "actual_exact_release_preexisting_contact_pairs": 302,
+      "actual_held_contact_pairs": 0,
+      "actual_first_held_rows": []
+    }
+  },
+  "actual_clear_candidate_actors": [
+    "Silk V3 \u2022 truly seated compound frond 2965",
+    "Silk V3 \u2022 truly seated compound frond 2674",
+    "Leaf 0126 \u2022 048 axis actual station",
+    "Silk V3 \u2022 truly seated compound frond 2851"
+  ],
+  "actual_held_candidate_actors": []
+}

@@ -1,0 +1,963 @@
+{
+  "scope": "All selected actual halfdates new connected Silk crown distal skirt soil burial, every active actual old low branch root center +11 cap vertices exact source seat classification, both source triangle fans and three nearly vertical rays. Full other wood/3D/natively separate.",
+  "actual_age_source_sha256": "d35ffec0f47c0c803891813e83abcd9fbd14dbdc898f2f4976471bfc55edb79a",
+  "actual_halfdate_index_range": [
+    1600,
+    1678
+  ],
+  "actual_halfdate_count": 79,
+  "actual_min_distal_soil_burial_m": 0.035999996700680506,
+  "actual_low_branch_root_cap_point_checks": 4740,
+  "actual_all_halfdate_distal_and_low_branch_seat_pass": true,
+  "actual_held": [],
+  "rows": [
+    {
+      "frame": 801.0,
+      "actual_min_distal_soil_burial_m": 0.03599999826837397,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 801.5,
+      "actual_min_distal_soil_burial_m": 0.035999999458366926,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 802.0,
+      "actual_min_distal_soil_burial_m": 0.035999996700680506,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 802.5,
+      "actual_min_distal_soil_burial_m": 0.0359999983117315,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 803.0,
+      "actual_min_distal_soil_burial_m": 0.035999999472005065,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 803.5,
+      "actual_min_distal_soil_burial_m": 0.035999996827695085,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 804.0,
+      "actual_min_distal_soil_burial_m": 0.03599999835087465,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 804.5,
+      "actual_min_distal_soil_burial_m": 0.03599999836392237,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 805.0,
+      "actual_min_distal_soil_burial_m": 0.03599999837697007,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 805.5,
+      "actual_min_distal_soil_burial_m": 0.03599999836350645,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 806.0,
+      "actual_min_distal_soil_burial_m": 0.03599999824377749,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 806.5,
+      "actual_min_distal_soil_burial_m": 0.03599999812404869,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 807.0,
+      "actual_min_distal_soil_burial_m": 0.03599999800431973,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 807.5,
+      "actual_min_distal_soil_burial_m": 0.03599999788459076,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 808.0,
+      "actual_min_distal_soil_burial_m": 0.03599999776486197,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 808.5,
+      "actual_min_distal_soil_burial_m": 0.035999997645133,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 809.0,
+      "actual_min_distal_soil_burial_m": 0.03599999752540404,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 809.5,
+      "actual_min_distal_soil_burial_m": 0.03599999740567525,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 810.0,
+      "actual_min_distal_soil_burial_m": 0.03599999728594628,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 810.5,
+      "actual_min_distal_soil_burial_m": 0.0359999969075047,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 811.0,
+      "actual_min_distal_soil_burial_m": 0.03599999788291568,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 811.5,
+      "actual_min_distal_soil_burial_m": 0.035999997607814666,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 812.0,
+      "actual_min_distal_soil_burial_m": 0.035999997447161036,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 812.5,
+      "actual_min_distal_soil_burial_m": 0.03599999807732056,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 813.0,
+      "actual_min_distal_soil_burial_m": 0.03599999792968305,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 813.5,
+      "actual_min_distal_soil_burial_m": 0.035999998546826444,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 814.0,
+      "actual_min_distal_soil_burial_m": 0.03599999674530748,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 814.5,
+      "actual_min_distal_soil_burial_m": 0.03599999825155144,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 815.0,
+      "actual_min_distal_soil_burial_m": 0.03599999886869483,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 815.5,
+      "actual_min_distal_soil_burial_m": 0.03599999701845218,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 816.0,
+      "actual_min_distal_soil_burial_m": 0.035999998494900536,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 816.5,
+      "actual_min_distal_soil_burial_m": 0.03599999840427221,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 817.0,
+      "actual_min_distal_soil_burial_m": 0.03599999831364401,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 817.5,
+      "actual_min_distal_soil_burial_m": 0.03599999822301568,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 818.0,
+      "actual_min_distal_soil_burial_m": 0.035999998132387356,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 818.5,
+      "actual_min_distal_soil_burial_m": 0.03599999804175916,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 819.0,
+      "actual_min_distal_soil_burial_m": 0.03599999795113083,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 819.5,
+      "actual_min_distal_soil_burial_m": 0.03599999786050251,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 820.0,
+      "actual_min_distal_soil_burial_m": 0.03599999776987431,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 820.5,
+      "actual_min_distal_soil_burial_m": 0.035999997679245985,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 821.0,
+      "actual_min_distal_soil_burial_m": 0.035999997588617653,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 821.5,
+      "actual_min_distal_soil_burial_m": 0.035999997497989454,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 822.0,
+      "actual_min_distal_soil_burial_m": 0.03599999740736113,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 822.5,
+      "actual_min_distal_soil_burial_m": 0.0359999971461898,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 823.0,
+      "actual_min_distal_soil_burial_m": 0.03599999792790272,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 823.5,
+      "actual_min_distal_soil_burial_m": 0.03599999760155112,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 824.0,
+      "actual_min_distal_soil_burial_m": 0.035999997405560064,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 824.5,
+      "actual_min_distal_soil_burial_m": 0.03599999799173217,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 825.0,
+      "actual_min_distal_soil_burial_m": 0.03599999779574111,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 825.5,
+      "actual_min_distal_soil_burial_m": 0.035999998381913215,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 826.0,
+      "actual_min_distal_soil_burial_m": 0.035999997345044346,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 826.5,
+      "actual_min_distal_soil_burial_m": 0.0359999979899311,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 827.0,
+      "actual_min_distal_soil_burial_m": 0.0359999985761032,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 827.5,
+      "actual_min_distal_soil_burial_m": 0.03599999735331223,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 828.0,
+      "actual_min_distal_soil_burial_m": 0.0359999981841211,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 828.5,
+      "actual_min_distal_soil_burial_m": 0.035999998248851126,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 829.0,
+      "actual_min_distal_soil_burial_m": 0.035999998313581055,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 829.5,
+      "actual_min_distal_soil_burial_m": 0.03599999837831108,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 830.0,
+      "actual_min_distal_soil_burial_m": 0.03599999838968335,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 830.5,
+      "actual_min_distal_soil_burial_m": 0.035999998360681656,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 831.0,
+      "actual_min_distal_soil_burial_m": 0.03599999830646991,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 831.5,
+      "actual_min_distal_soil_burial_m": 0.035999998252258164,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 832.0,
+      "actual_min_distal_soil_burial_m": 0.03599999819804649,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 832.5,
+      "actual_min_distal_soil_burial_m": 0.03599999814383474,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 833.0,
+      "actual_min_distal_soil_burial_m": 0.035999998089622995,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 833.5,
+      "actual_min_distal_soil_burial_m": 0.03599999803541133,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 834.0,
+      "actual_min_distal_soil_burial_m": 0.03599999798119958,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 834.5,
+      "actual_min_distal_soil_burial_m": 0.0359999986767959,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 835.0,
+      "actual_min_distal_soil_burial_m": 0.035999997659580285,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 835.5,
+      "actual_min_distal_soil_burial_m": 0.03599999819079937,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 836.0,
+      "actual_min_distal_soil_burial_m": 0.03599999706554521,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 836.5,
+      "actual_min_distal_soil_burial_m": 0.03599999859704732,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 837.0,
+      "actual_min_distal_soil_burial_m": 0.03599999803539029,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 837.5,
+      "actual_min_distal_soil_burial_m": 0.03599999798358729,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 838.0,
+      "actual_min_distal_soil_burial_m": 0.03599999793178424,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 838.5,
+      "actual_min_distal_soil_burial_m": 0.03599999787998123,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 839.0,
+      "actual_min_distal_soil_burial_m": 0.035999997828178226,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 839.5,
+      "actual_min_distal_soil_burial_m": 0.03599999777637518,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    },
+    {
+      "frame": 840.0,
+      "actual_min_distal_soil_burial_m": 0.03599999772457217,
+      "actual_active_low_branch_axes": [
+        451,
+        453,
+        455,
+        457,
+        459
+      ],
+      "actual_failures": []
+    }
+  ]
+}

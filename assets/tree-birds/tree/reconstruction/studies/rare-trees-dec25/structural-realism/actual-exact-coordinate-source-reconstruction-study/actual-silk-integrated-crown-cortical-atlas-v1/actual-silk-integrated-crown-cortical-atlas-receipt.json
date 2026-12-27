@@ -1,0 +1,14 @@
+{
+  "scope": "New integrated actual root crown stable material-space root0 rest atlas. Original upper cylindrical bark coordinates exact, fine radial surface physical arclength and seam-free root azimuth. Other visible nonroot materials/age from exact old atlas, archived previous root objects unchanged.",
+  "actual_integrated_source_numeric_sha256": "9fe76871b10e261839c0bcd5a2178e01e88bed0674906506da89b7d8be37179a",
+  "actual_old_cortical_atlas_sha256": "858a62246b49848c7857f02fde9091c9db670d8c7475bd4356a15becf9500494",
+  "actual_new_integrated_root0_points": 4225,
+  "actual_old_upper_unchanged_material_points": 132,
+  "actual_basal_roof_surface_arclength_max_residual_m": 7.979727989493313e-17,
+  "actual_min_circumferential_material_neighbor_m": 0.015075323830371527,
+  "actual_min_radial_material_neighbor_m": 0.005139537297094742,
+  "actual_integrated_root0_cortical_coord_sha256": "fa78eda1680fc1ffdd92e4bda3b0eefcba4688c7feecc467ceafca49483f6985",
+  "actual_original_root0_age_curve_sha256": "ae209ac59ba53f7aa527c488e055120e3732ba35b2e0f1449bd80060cddc6d95",
+  "actual_atlas_archive_sha256": "22459e3913922d4b2e14ec8f07bd7be63bab8dbaf58708d6139d51e815fa4bfd",
+  "actual_atlas_archive_bytes": 46133
+}

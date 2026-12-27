@@ -1,0 +1,14 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-root-upper-diagnostic-native-v1/Persian-Silk-Rebuilt-Root-Upper-Diagnostic-v1.blend"
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/render_actual_silk_integrated_root_crown_mature_optic_v1.py", line 53, in <module>
+    m,h,s,ss,p,ps,c,cs,o,permit=sys.argv[sys.argv.index('--')+1:];main(Path(m).resolve(),h,Path(s).resolve(),ss,Path(p).resolve(),ps,Path(c).resolve(),cs,Path(o).resolve(),permit)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/render_actual_silk_integrated_root_crown_mature_optic_v1.py", line 30, in main
+    oldmesh=root.data;mat=oldmesh.materials[0];assert mat.name=='Mature lenticelled gray-brown bark'
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: '/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/render_actual_silk_integrated_root_crown_mature_optic_v1.py', exiting.
+
+Blender quit

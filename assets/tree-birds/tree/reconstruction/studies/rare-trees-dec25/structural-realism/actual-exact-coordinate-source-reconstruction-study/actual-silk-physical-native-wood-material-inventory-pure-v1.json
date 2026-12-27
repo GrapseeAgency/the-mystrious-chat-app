@@ -1,0 +1,3462 @@
+{
+  "scope": "Pure exact actual current physical master SDNA material slot inventory; native rendering failure literal old bark name checked against actual source. No native execution or file changes.",
+  "actual_master_sha256": "137f43a3983e083cdc1ebeed0465a2080de483329039561142a3e2048b80f43a",
+  "rows": [
+    {
+      "axis": 0,
+      "actor": "000 \u2022 seed-origin leader",
+      "native_mesh": "Wood taper | 000",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 1,
+      "actor": "001 \u2022 root toe",
+      "native_mesh": "Wood taper | 001",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 2,
+      "actor": "002 \u2022 root toe",
+      "native_mesh": "Wood taper | 002",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 3,
+      "actor": "003 \u2022 root toe",
+      "native_mesh": "Wood taper | 003",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 4,
+      "actor": "004 \u2022 root toe",
+      "native_mesh": "Wood taper | 004",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 5,
+      "actor": "005 \u2022 root toe",
+      "native_mesh": "Wood taper | 005",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 6,
+      "actor": "006 \u2022 root toe",
+      "native_mesh": "Wood taper | 006",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 7,
+      "actor": "007 \u2022 living axis depth 1",
+      "native_mesh": "Wood taper | 007",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 8,
+      "actor": "008 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 008",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 9,
+      "actor": "009 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 009",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 10,
+      "actor": "010 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 010",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 11,
+      "actor": "011 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 011",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 12,
+      "actor": "012 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 012",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 13,
+      "actor": "013 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 013",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 14,
+      "actor": "014 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 014",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 15,
+      "actor": "015 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 015",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 16,
+      "actor": "016 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 016",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 17,
+      "actor": "017 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 017",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 18,
+      "actor": "018 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 018",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 19,
+      "actor": "019 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 019",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 20,
+      "actor": "020 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 020",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 21,
+      "actor": "021 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 021",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 22,
+      "actor": "022 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 022",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 23,
+      "actor": "023 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 023",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 24,
+      "actor": "024 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 024",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 25,
+      "actor": "025 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 025",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 26,
+      "actor": "026 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 026",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 27,
+      "actor": "027 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 027",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 28,
+      "actor": "028 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 028",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 29,
+      "actor": "029 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 029",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 30,
+      "actor": "030 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 030",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 31,
+      "actor": "031 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 031",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 32,
+      "actor": "032 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 032",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 33,
+      "actor": "033 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 033",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 34,
+      "actor": "034 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 034",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 35,
+      "actor": "035 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 035",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 36,
+      "actor": "036 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 036",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 37,
+      "actor": "037 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 037",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 38,
+      "actor": "038 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 038",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 39,
+      "actor": "039 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 039",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 40,
+      "actor": "040 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 040",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 41,
+      "actor": "041 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 041",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 42,
+      "actor": "042 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 042",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 43,
+      "actor": "043 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 043",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 44,
+      "actor": "044 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 044",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 45,
+      "actor": "045 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 045",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 46,
+      "actor": "046 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 046",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 47,
+      "actor": "047 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 047",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 48,
+      "actor": "048 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 048",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 49,
+      "actor": "049 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 049",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 50,
+      "actor": "050 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 050",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 51,
+      "actor": "051 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 051",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 52,
+      "actor": "052 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 052",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 53,
+      "actor": "053 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 053",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 54,
+      "actor": "054 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 054",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 55,
+      "actor": "055 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 055",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 56,
+      "actor": "056 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 056",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 57,
+      "actor": "057 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 057",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 58,
+      "actor": "058 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 058",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 59,
+      "actor": "059 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 059",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 60,
+      "actor": "060 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 060",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 61,
+      "actor": "061 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 061",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 62,
+      "actor": "062 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 062",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 63,
+      "actor": "063 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 063",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 64,
+      "actor": "064 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 064",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 65,
+      "actor": "065 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 065",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 66,
+      "actor": "066 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 066",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 67,
+      "actor": "067 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 067",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 68,
+      "actor": "068 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 068",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 69,
+      "actor": "069 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 069",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 70,
+      "actor": "070 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 070",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 71,
+      "actor": "071 \u2022 living axis depth 1",
+      "native_mesh": "Wood taper | 071",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 72,
+      "actor": "072 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 072",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 73,
+      "actor": "073 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 073",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 74,
+      "actor": "074 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 074",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 75,
+      "actor": "075 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 075",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 76,
+      "actor": "076 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 076",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 77,
+      "actor": "077 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 077",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 78,
+      "actor": "078 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 078",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 79,
+      "actor": "079 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 079",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 80,
+      "actor": "080 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 080",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 81,
+      "actor": "081 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 081",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 82,
+      "actor": "082 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 082",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 83,
+      "actor": "083 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 083",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 84,
+      "actor": "084 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 084",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 85,
+      "actor": "085 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 085",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 86,
+      "actor": "086 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 086",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 87,
+      "actor": "087 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 087",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 88,
+      "actor": "088 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 088",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 89,
+      "actor": "089 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 089",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 90,
+      "actor": "090 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 090",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 91,
+      "actor": "091 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 091",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 92,
+      "actor": "092 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 092",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 93,
+      "actor": "093 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 093",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 94,
+      "actor": "094 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 094",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 95,
+      "actor": "095 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 095",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 96,
+      "actor": "096 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 096",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 97,
+      "actor": "097 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 097",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 98,
+      "actor": "098 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 098",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 99,
+      "actor": "099 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 099",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 100,
+      "actor": "100 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 100",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 101,
+      "actor": "101 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 101",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 102,
+      "actor": "102 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 102",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 103,
+      "actor": "103 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 103",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 104,
+      "actor": "104 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 104",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 105,
+      "actor": "105 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 105",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 106,
+      "actor": "106 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 106",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 107,
+      "actor": "107 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 107",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 108,
+      "actor": "108 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 108",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 109,
+      "actor": "109 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 109",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 110,
+      "actor": "110 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 110",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 111,
+      "actor": "111 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 111",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 112,
+      "actor": "112 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 112",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 113,
+      "actor": "113 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 113",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 114,
+      "actor": "114 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 114",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 115,
+      "actor": "115 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 115",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 116,
+      "actor": "116 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 116",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 117,
+      "actor": "117 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 117",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 118,
+      "actor": "118 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 118",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 119,
+      "actor": "119 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 119",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 120,
+      "actor": "120 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 120",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 121,
+      "actor": "121 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 121",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 122,
+      "actor": "122 \u2022 living axis depth 1",
+      "native_mesh": "Wood taper | 122",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 123,
+      "actor": "123 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 123",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 124,
+      "actor": "124 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 124",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 125,
+      "actor": "125 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 125",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 126,
+      "actor": "126 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 126",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 127,
+      "actor": "127 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 127",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 128,
+      "actor": "128 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 128",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 129,
+      "actor": "129 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 129",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 130,
+      "actor": "130 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 130",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 131,
+      "actor": "131 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 131",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 132,
+      "actor": "132 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 132",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 133,
+      "actor": "133 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 133",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 134,
+      "actor": "134 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 134",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 135,
+      "actor": "135 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 135",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 136,
+      "actor": "136 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 136",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 137,
+      "actor": "137 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 137",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 138,
+      "actor": "138 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 138",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 139,
+      "actor": "139 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 139",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 140,
+      "actor": "140 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 140",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 141,
+      "actor": "141 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 141",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 142,
+      "actor": "142 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 142",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 143,
+      "actor": "143 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 143",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 144,
+      "actor": "144 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 144",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 145,
+      "actor": "145 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 145",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 146,
+      "actor": "146 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 146",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 147,
+      "actor": "147 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 147",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 148,
+      "actor": "148 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 148",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 149,
+      "actor": "149 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 149",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 150,
+      "actor": "150 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 150",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 151,
+      "actor": "151 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 151",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 152,
+      "actor": "152 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 152",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 153,
+      "actor": "153 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 153",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 154,
+      "actor": "154 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 154",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 155,
+      "actor": "155 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 155",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 156,
+      "actor": "156 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 156",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 157,
+      "actor": "157 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 157",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 158,
+      "actor": "158 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 158",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 159,
+      "actor": "159 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 159",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 160,
+      "actor": "160 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 160",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 161,
+      "actor": "161 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 161",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 162,
+      "actor": "162 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 162",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 163,
+      "actor": "163 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 163",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 164,
+      "actor": "164 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 164",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 165,
+      "actor": "165 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 165",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 166,
+      "actor": "166 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 166",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 167,
+      "actor": "167 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 167",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 168,
+      "actor": "168 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 168",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 169,
+      "actor": "169 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 169",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 170,
+      "actor": "170 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 170",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 171,
+      "actor": "171 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 171",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 172,
+      "actor": "172 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 172",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 173,
+      "actor": "173 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 173",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 174,
+      "actor": "174 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 174",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 175,
+      "actor": "175 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 175",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 176,
+      "actor": "176 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 176",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 177,
+      "actor": "177 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 177",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 178,
+      "actor": "178 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 178",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 179,
+      "actor": "179 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 179",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 180,
+      "actor": "180 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 180",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 181,
+      "actor": "181 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 181",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 182,
+      "actor": "182 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 182",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 183,
+      "actor": "183 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 183",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 184,
+      "actor": "184 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 184",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 185,
+      "actor": "185 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 185",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 186,
+      "actor": "186 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 186",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 187,
+      "actor": "187 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 187",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 188,
+      "actor": "188 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 188",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 189,
+      "actor": "189 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 189",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 190,
+      "actor": "190 \u2022 living axis depth 1",
+      "native_mesh": "Wood taper | 190",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 191,
+      "actor": "191 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 191",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 192,
+      "actor": "192 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 192",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 193,
+      "actor": "193 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 193",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 194,
+      "actor": "194 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 194",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 195,
+      "actor": "195 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 195",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 196,
+      "actor": "196 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 196",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 197,
+      "actor": "197 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 197",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 198,
+      "actor": "198 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 198",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 199,
+      "actor": "199 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 199",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 200,
+      "actor": "200 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 200",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 201,
+      "actor": "201 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 201",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 202,
+      "actor": "202 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 202",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 203,
+      "actor": "203 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 203",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 204,
+      "actor": "204 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 204",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 205,
+      "actor": "205 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 205",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 206,
+      "actor": "206 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 206",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 207,
+      "actor": "207 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 207",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 208,
+      "actor": "208 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 208",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 209,
+      "actor": "209 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 209",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 210,
+      "actor": "210 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 210",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 211,
+      "actor": "211 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 211",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 212,
+      "actor": "212 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 212",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 213,
+      "actor": "213 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 213",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 214,
+      "actor": "214 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 214",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 215,
+      "actor": "215 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 215",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 216,
+      "actor": "216 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 216",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 217,
+      "actor": "217 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 217",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 218,
+      "actor": "218 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 218",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 219,
+      "actor": "219 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 219",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 220,
+      "actor": "220 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 220",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 221,
+      "actor": "221 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 221",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 222,
+      "actor": "222 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 222",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 223,
+      "actor": "223 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 223",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 224,
+      "actor": "224 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 224",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 225,
+      "actor": "225 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 225",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 226,
+      "actor": "226 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 226",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 227,
+      "actor": "227 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 227",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 228,
+      "actor": "228 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 228",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 229,
+      "actor": "229 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 229",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 230,
+      "actor": "230 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 230",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 231,
+      "actor": "231 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 231",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 232,
+      "actor": "232 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 232",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 233,
+      "actor": "233 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 233",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 234,
+      "actor": "234 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 234",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 235,
+      "actor": "235 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 235",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 236,
+      "actor": "236 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 236",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 237,
+      "actor": "237 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 237",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 238,
+      "actor": "238 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 238",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 239,
+      "actor": "239 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 239",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 240,
+      "actor": "240 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 240",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 241,
+      "actor": "241 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 241",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 242,
+      "actor": "242 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 242",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 243,
+      "actor": "243 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 243",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 244,
+      "actor": "244 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 244",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 245,
+      "actor": "245 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 245",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 246,
+      "actor": "246 \u2022 living axis depth 1",
+      "native_mesh": "Wood taper | 246",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 247,
+      "actor": "247 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 247",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 248,
+      "actor": "248 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 248",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 249,
+      "actor": "249 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 249",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 250,
+      "actor": "250 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 250",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 251,
+      "actor": "251 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 251",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 252,
+      "actor": "252 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 252",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 253,
+      "actor": "253 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 253",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 254,
+      "actor": "254 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 254",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 255,
+      "actor": "255 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 255",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 256,
+      "actor": "256 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 256",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 257,
+      "actor": "257 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 257",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 258,
+      "actor": "258 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 258",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 259,
+      "actor": "259 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 259",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 260,
+      "actor": "260 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 260",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 261,
+      "actor": "261 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 261",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 262,
+      "actor": "262 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 262",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 263,
+      "actor": "263 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 263",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 264,
+      "actor": "264 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 264",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 265,
+      "actor": "265 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 265",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 266,
+      "actor": "266 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 266",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 267,
+      "actor": "267 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 267",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 268,
+      "actor": "268 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 268",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 269,
+      "actor": "269 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 269",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 270,
+      "actor": "270 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 270",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 271,
+      "actor": "271 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 271",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 272,
+      "actor": "272 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 272",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 273,
+      "actor": "273 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 273",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 274,
+      "actor": "274 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 274",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 275,
+      "actor": "275 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 275",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 276,
+      "actor": "276 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 276",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 277,
+      "actor": "277 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 277",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 278,
+      "actor": "278 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 278",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 279,
+      "actor": "279 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 279",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 280,
+      "actor": "280 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 280",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 281,
+      "actor": "281 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 281",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 282,
+      "actor": "282 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 282",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 283,
+      "actor": "283 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 283",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 284,
+      "actor": "284 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 284",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 285,
+      "actor": "285 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 285",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 286,
+      "actor": "286 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 286",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 287,
+      "actor": "287 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 287",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 288,
+      "actor": "288 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 288",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 289,
+      "actor": "289 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 289",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 290,
+      "actor": "290 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 290",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 291,
+      "actor": "291 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 291",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 292,
+      "actor": "292 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 292",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 293,
+      "actor": "293 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 293",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 294,
+      "actor": "294 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 294",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 295,
+      "actor": "295 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 295",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 296,
+      "actor": "296 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 296",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 297,
+      "actor": "297 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 297",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 298,
+      "actor": "298 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 298",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 299,
+      "actor": "299 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 299",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 300,
+      "actor": "300 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 300",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 301,
+      "actor": "301 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 301",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 302,
+      "actor": "302 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 302",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 303,
+      "actor": "303 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 303",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 304,
+      "actor": "304 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 304",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 305,
+      "actor": "305 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 305",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 306,
+      "actor": "306 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 306",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 307,
+      "actor": "307 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 307",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 308,
+      "actor": "308 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 308",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 309,
+      "actor": "309 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 309",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 310,
+      "actor": "310 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 310",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 311,
+      "actor": "311 \u2022 living axis depth 1",
+      "native_mesh": "Wood taper | 311",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 312,
+      "actor": "312 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 312",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 313,
+      "actor": "313 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 313",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 314,
+      "actor": "314 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 314",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 315,
+      "actor": "315 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 315",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 316,
+      "actor": "316 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 316",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 317,
+      "actor": "317 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 317",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 318,
+      "actor": "318 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 318",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 319,
+      "actor": "319 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 319",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 320,
+      "actor": "320 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 320",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 321,
+      "actor": "321 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 321",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 322,
+      "actor": "322 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 322",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 323,
+      "actor": "323 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 323",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 324,
+      "actor": "324 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 324",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 325,
+      "actor": "325 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 325",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 326,
+      "actor": "326 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 326",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 327,
+      "actor": "327 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 327",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 328,
+      "actor": "328 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 328",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 329,
+      "actor": "329 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 329",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 330,
+      "actor": "330 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 330",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 331,
+      "actor": "331 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 331",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 332,
+      "actor": "332 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 332",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 333,
+      "actor": "333 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 333",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 334,
+      "actor": "334 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 334",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 335,
+      "actor": "335 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 335",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 336,
+      "actor": "336 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 336",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 337,
+      "actor": "337 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 337",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 338,
+      "actor": "338 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 338",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 339,
+      "actor": "339 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 339",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 340,
+      "actor": "340 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 340",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 341,
+      "actor": "341 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 341",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 342,
+      "actor": "342 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 342",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 343,
+      "actor": "343 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 343",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 344,
+      "actor": "344 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 344",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 345,
+      "actor": "345 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 345",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 346,
+      "actor": "346 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 346",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 347,
+      "actor": "347 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 347",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 348,
+      "actor": "348 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 348",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 349,
+      "actor": "349 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 349",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 350,
+      "actor": "350 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 350",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 351,
+      "actor": "351 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 351",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 352,
+      "actor": "352 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 352",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 353,
+      "actor": "353 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 353",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 354,
+      "actor": "354 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 354",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 355,
+      "actor": "355 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 355",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 356,
+      "actor": "356 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 356",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 357,
+      "actor": "357 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 357",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 358,
+      "actor": "358 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 358",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 359,
+      "actor": "359 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 359",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 360,
+      "actor": "360 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 360",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 361,
+      "actor": "361 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 361",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 362,
+      "actor": "362 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 362",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 363,
+      "actor": "363 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 363",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 364,
+      "actor": "364 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 364",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 365,
+      "actor": "365 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 365",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 366,
+      "actor": "366 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 366",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 367,
+      "actor": "367 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 367",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 368,
+      "actor": "368 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 368",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 369,
+      "actor": "369 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 369",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 370,
+      "actor": "370 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 370",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 371,
+      "actor": "371 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 371",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 372,
+      "actor": "372 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 372",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 373,
+      "actor": "373 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 373",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 374,
+      "actor": "374 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 374",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 375,
+      "actor": "375 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 375",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 376,
+      "actor": "376 \u2022 living axis depth 1",
+      "native_mesh": "Wood taper | 376",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 377,
+      "actor": "377 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 377",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 378,
+      "actor": "378 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 378",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 379,
+      "actor": "379 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 379",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 380,
+      "actor": "380 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 380",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 381,
+      "actor": "381 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 381",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 382,
+      "actor": "382 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 382",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 383,
+      "actor": "383 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 383",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 384,
+      "actor": "384 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 384",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 385,
+      "actor": "385 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 385",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 386,
+      "actor": "386 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 386",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 387,
+      "actor": "387 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 387",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 388,
+      "actor": "388 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 388",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 389,
+      "actor": "389 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 389",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 390,
+      "actor": "390 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 390",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 391,
+      "actor": "391 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 391",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 392,
+      "actor": "392 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 392",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 393,
+      "actor": "393 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 393",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 394,
+      "actor": "394 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 394",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 395,
+      "actor": "395 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 395",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 396,
+      "actor": "396 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 396",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 397,
+      "actor": "397 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 397",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 398,
+      "actor": "398 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 398",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 399,
+      "actor": "399 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 399",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 400,
+      "actor": "400 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 400",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 401,
+      "actor": "401 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 401",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 402,
+      "actor": "402 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 402",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 403,
+      "actor": "403 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 403",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 404,
+      "actor": "404 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 404",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 405,
+      "actor": "405 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 405",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 406,
+      "actor": "406 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 406",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 407,
+      "actor": "407 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 407",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 408,
+      "actor": "408 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 408",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 409,
+      "actor": "409 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 409",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 410,
+      "actor": "410 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 410",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 411,
+      "actor": "411 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 411",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 412,
+      "actor": "412 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 412",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 413,
+      "actor": "413 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 413",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 414,
+      "actor": "414 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 414",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 415,
+      "actor": "415 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 415",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 416,
+      "actor": "416 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 416",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 417,
+      "actor": "417 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 417",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 418,
+      "actor": "418 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 418",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 419,
+      "actor": "419 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 419",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 420,
+      "actor": "420 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 420",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 421,
+      "actor": "421 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 421",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 422,
+      "actor": "422 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 422",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 423,
+      "actor": "423 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 423",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 424,
+      "actor": "424 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 424",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 425,
+      "actor": "425 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 425",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 426,
+      "actor": "426 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 426",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 427,
+      "actor": "427 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 427",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 428,
+      "actor": "428 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 428",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 429,
+      "actor": "429 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 429",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 430,
+      "actor": "430 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 430",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 431,
+      "actor": "431 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 431",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 432,
+      "actor": "432 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 432",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 433,
+      "actor": "433 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 433",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 434,
+      "actor": "434 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 434",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 435,
+      "actor": "435 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 435",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 436,
+      "actor": "436 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 436",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 437,
+      "actor": "437 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 437",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 438,
+      "actor": "438 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 438",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 439,
+      "actor": "439 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 439",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 440,
+      "actor": "440 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 440",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 441,
+      "actor": "441 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 441",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 442,
+      "actor": "442 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 442",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 443,
+      "actor": "443 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 443",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 444,
+      "actor": "444 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 444",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 445,
+      "actor": "445 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 445",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 446,
+      "actor": "446 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 446",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 447,
+      "actor": "447 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 447",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 448,
+      "actor": "448 \u2022 living axis depth 3",
+      "native_mesh": "Wood taper | 448",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 449,
+      "actor": "449 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 449",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 450,
+      "actor": "450 \u2022 living axis depth 4",
+      "native_mesh": "Wood taper | 450",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 451,
+      "actor": "451 \u2022 living axis depth 1",
+      "native_mesh": "Wood taper | 451",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 452,
+      "actor": "452 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 452",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 453,
+      "actor": "453 \u2022 living axis depth 1",
+      "native_mesh": "Wood taper | 453",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 454,
+      "actor": "454 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 454",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 455,
+      "actor": "455 \u2022 living axis depth 1",
+      "native_mesh": "Wood taper | 455",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 456,
+      "actor": "456 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 456",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 457,
+      "actor": "457 \u2022 living axis depth 1",
+      "native_mesh": "Wood taper | 457",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 458,
+      "actor": "458 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 458",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 459,
+      "actor": "459 \u2022 living axis depth 1",
+      "native_mesh": "Wood taper | 459",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 460,
+      "actor": "460 \u2022 living axis depth 2",
+      "native_mesh": "Wood taper | 460",
+      "actual_native_material": "Silk V3 \u2022 sappy cambium to mature bark"
+    },
+    {
+      "axis": 461,
+      "actor": "Silk V3 \u2022 native subordinate branch 461",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 461",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 462,
+      "actor": "Silk V3 \u2022 native subordinate branch 462",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 462",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 463,
+      "actor": "Silk V3 \u2022 native subordinate branch 463",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 463",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 464,
+      "actor": "Silk V3 \u2022 native subordinate branch 464",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 464",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 465,
+      "actor": "Silk V3 \u2022 native subordinate branch 465",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 465",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 466,
+      "actor": "Silk V3 \u2022 native subordinate branch 466",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 466",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 467,
+      "actor": "Silk V3 \u2022 native subordinate branch 467",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 467",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 468,
+      "actor": "Silk V3 \u2022 native subordinate branch 468",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 468",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 469,
+      "actor": "Silk V3 \u2022 native subordinate branch 469",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 469",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 470,
+      "actor": "Silk V3 \u2022 native subordinate branch 470",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 470",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 471,
+      "actor": "Silk V3 \u2022 native subordinate branch 471",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 471",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 472,
+      "actor": "Silk V3 \u2022 native subordinate branch 472",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 472",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 473,
+      "actor": "Silk V3 \u2022 native subordinate branch 473",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 473",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 474,
+      "actor": "Silk V3 \u2022 native subordinate branch 474",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 474",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 475,
+      "actor": "Silk V3 \u2022 native subordinate branch 475",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 475",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 476,
+      "actor": "Silk V3 \u2022 native subordinate branch 476",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 476",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 477,
+      "actor": "Silk V3 \u2022 native subordinate branch 477",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 477",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 478,
+      "actor": "Silk V3 \u2022 native subordinate branch 478",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 478",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 479,
+      "actor": "Silk V3 \u2022 native subordinate branch 479",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 479",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 480,
+      "actor": "Silk V3 \u2022 native subordinate branch 480",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 480",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 481,
+      "actor": "Silk V3 \u2022 native subordinate branch 481",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 481",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 482,
+      "actor": "Silk V3 \u2022 native subordinate branch 482",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 482",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 483,
+      "actor": "Silk V3 \u2022 native subordinate branch 483",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 483",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 484,
+      "actor": "Silk V3 \u2022 native subordinate branch 484",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 484",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 485,
+      "actor": "Silk V3 \u2022 native subordinate branch 485",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 485",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 486,
+      "actor": "Silk V3 \u2022 native subordinate branch 486",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 486",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 487,
+      "actor": "Silk V3 \u2022 native subordinate branch 487",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 487",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 488,
+      "actor": "Silk V3 \u2022 native subordinate branch 488",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 488",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 489,
+      "actor": "Silk V3 \u2022 native subordinate branch 489",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 489",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 490,
+      "actor": "Silk V3 \u2022 native subordinate branch 490",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 490",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 491,
+      "actor": "Silk V3 \u2022 native subordinate branch 491",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 491",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 492,
+      "actor": "Silk V3 \u2022 native subordinate branch 492",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 492",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 493,
+      "actor": "Silk V3 \u2022 native subordinate branch 493",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 493",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 494,
+      "actor": "Silk V3 \u2022 native subordinate branch 494",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 494",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 495,
+      "actor": "Silk V3 \u2022 native subordinate branch 495",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 495",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 496,
+      "actor": "Silk V3 \u2022 native subordinate branch 496",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 496",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 497,
+      "actor": "Silk V3 \u2022 native subordinate branch 497",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 497",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 498,
+      "actor": "Silk V3 \u2022 native subordinate branch 498",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 498",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 499,
+      "actor": "Silk V3 \u2022 native subordinate branch 499",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 499",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 500,
+      "actor": "Silk V3 \u2022 native subordinate branch 500",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 500",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 501,
+      "actor": "Silk V3 \u2022 native subordinate branch 501",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 501",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 502,
+      "actor": "Silk V3 \u2022 native subordinate branch 502",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 502",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 503,
+      "actor": "Silk V3 \u2022 native subordinate branch 503",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 503",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 504,
+      "actor": "Silk V3 \u2022 native subordinate branch 504",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 504",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 505,
+      "actor": "Silk V3 \u2022 native subordinate branch 505",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 505",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 506,
+      "actor": "Silk V3 \u2022 native subordinate branch 506",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 506",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 507,
+      "actor": "Silk V3 \u2022 native subordinate branch 507",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 507",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 508,
+      "actor": "Silk V3 \u2022 native subordinate branch 508",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 508",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 509,
+      "actor": "Silk V3 \u2022 native subordinate branch 509",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 509",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 510,
+      "actor": "Silk V3 \u2022 native subordinate branch 510",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 510",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 511,
+      "actor": "Silk V3 \u2022 native subordinate branch 511",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 511",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 512,
+      "actor": "Silk V3 \u2022 native subordinate branch 512",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 512",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 513,
+      "actor": "Silk V3 \u2022 native subordinate branch 513",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 513",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 514,
+      "actor": "Silk V3 \u2022 native subordinate branch 514",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 514",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 515,
+      "actor": "Silk V3 \u2022 native subordinate branch 515",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 515",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 516,
+      "actor": "Silk V3 \u2022 native subordinate branch 516",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 516",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 517,
+      "actor": "Silk V3 \u2022 native subordinate branch 517",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 517",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 518,
+      "actor": "Silk V3 \u2022 native subordinate branch 518",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 518",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 519,
+      "actor": "Silk V3 \u2022 native subordinate branch 519",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 519",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 520,
+      "actor": "Silk V3 \u2022 native subordinate branch 520",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 520",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 521,
+      "actor": "Silk V3 \u2022 native subordinate branch 521",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 521",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 522,
+      "actor": "Silk V3 \u2022 native subordinate branch 522",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 522",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 523,
+      "actor": "Silk V3 \u2022 native subordinate branch 523",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 523",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 524,
+      "actor": "Silk V3 \u2022 native subordinate branch 524",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 524",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 525,
+      "actor": "Silk V3 \u2022 native subordinate branch 525",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 525",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 526,
+      "actor": "Silk V3 \u2022 native subordinate branch 526",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 526",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 527,
+      "actor": "Silk V3 \u2022 native subordinate branch 527",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 527",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 528,
+      "actor": "Silk V3 \u2022 native subordinate branch 528",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 528",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 529,
+      "actor": "Silk V3 \u2022 native subordinate branch 529",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 529",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 530,
+      "actor": "Silk V3 \u2022 native subordinate branch 530",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 530",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 531,
+      "actor": "Silk V3 \u2022 native subordinate branch 531",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 531",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 532,
+      "actor": "Silk V3 \u2022 native subordinate branch 532",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 532",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 533,
+      "actor": "Silk V3 \u2022 native subordinate branch 533",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 533",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 534,
+      "actor": "Silk V3 \u2022 native subordinate branch 534",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 534",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 535,
+      "actor": "Silk V3 \u2022 native subordinate branch 535",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 535",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 536,
+      "actor": "Silk V3 \u2022 native subordinate branch 536",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 536",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 537,
+      "actor": "Silk V3 \u2022 native subordinate branch 537",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 537",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 538,
+      "actor": "Silk V3 \u2022 native subordinate branch 538",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 538",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 539,
+      "actor": "Silk V3 \u2022 native subordinate branch 539",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 539",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 540,
+      "actor": "Silk V3 \u2022 native subordinate branch 540",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 540",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 541,
+      "actor": "Silk V3 \u2022 native subordinate branch 541",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 541",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 542,
+      "actor": "Silk V3 \u2022 native subordinate branch 542",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 542",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 543,
+      "actor": "Silk V3 \u2022 native subordinate branch 543",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 543",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 544,
+      "actor": "Silk V3 \u2022 native subordinate branch 544",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 544",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 545,
+      "actor": "Silk V3 \u2022 native subordinate branch 545",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 545",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 546,
+      "actor": "Silk V3 \u2022 native subordinate branch 546",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 546",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 547,
+      "actor": "Silk V3 \u2022 native subordinate branch 547",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 547",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 548,
+      "actor": "Silk V3 \u2022 native subordinate branch 548",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 548",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 549,
+      "actor": "Silk V3 \u2022 native subordinate branch 549",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 549",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 550,
+      "actor": "Silk V3 \u2022 native subordinate branch 550",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 550",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 551,
+      "actor": "Silk V3 \u2022 native subordinate branch 551",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 551",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 552,
+      "actor": "Silk V3 \u2022 native subordinate branch 552",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 552",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 553,
+      "actor": "Silk V3 \u2022 native subordinate branch 553",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 553",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 554,
+      "actor": "Silk V3 \u2022 native subordinate branch 554",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 554",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 555,
+      "actor": "Silk V3 \u2022 native subordinate branch 555",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 555",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 556,
+      "actor": "Silk V3 \u2022 native subordinate branch 556",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 556",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 557,
+      "actor": "Silk V3 \u2022 native subordinate branch 557",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 557",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 558,
+      "actor": "Silk V3 \u2022 native subordinate branch 558",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 558",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 559,
+      "actor": "Silk V3 \u2022 native subordinate branch 559",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 559",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 560,
+      "actor": "Silk V3 \u2022 native subordinate branch 560",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 560",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 561,
+      "actor": "Silk V3 \u2022 native subordinate branch 561",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 561",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 562,
+      "actor": "Silk V3 \u2022 native subordinate branch 562",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 562",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 563,
+      "actor": "Silk V3 \u2022 native subordinate branch 563",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 563",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 564,
+      "actor": "Silk V3 \u2022 native subordinate branch 564",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 564",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 565,
+      "actor": "Silk V3 \u2022 native subordinate branch 565",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 565",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 566,
+      "actor": "Silk V3 \u2022 native subordinate branch 566",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 566",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 567,
+      "actor": "Silk V3 \u2022 native subordinate branch 567",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 567",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 568,
+      "actor": "Silk V3 \u2022 native subordinate branch 568",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 568",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 569,
+      "actor": "Silk V3 \u2022 native subordinate branch 569",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 569",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 570,
+      "actor": "Silk V3 \u2022 native subordinate branch 570",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 570",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 571,
+      "actor": "Silk V3 \u2022 native subordinate branch 571",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 571",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 572,
+      "actor": "Silk V3 \u2022 native subordinate branch 572",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 572",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 573,
+      "actor": "Silk V3 \u2022 native subordinate branch 573",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 573",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 574,
+      "actor": "Silk V3 \u2022 native subordinate branch 574",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 574",
+      "actual_native_material": "Native green-gray current twig"
+    },
+    {
+      "axis": 575,
+      "actor": "Silk V3 \u2022 native subordinate branch 575",
+      "native_mesh": "Silk V3 \u2022 actual branchlet taper 575",
+      "actual_native_material": "Native green-gray current twig"
+    }
+  ]
+}

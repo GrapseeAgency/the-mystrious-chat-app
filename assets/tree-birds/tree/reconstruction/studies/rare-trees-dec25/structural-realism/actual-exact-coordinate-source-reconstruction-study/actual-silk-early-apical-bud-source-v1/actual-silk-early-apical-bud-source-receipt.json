@@ -1,0 +1,108 @@
+{
+  "scope": "Actual source early living apex candidate from real original tip center/tangent, latent ring microbud instead of coincident needles before new juvenile upper leaf cohort. Basal integrated V5 source unaffected and all f115+ source exact keys. Source old organ attachment/full physical contact/native held.",
+  "actual_source_v5_root_crown_sha256": "d35ffec0f47c0c803891813e83abcd9fbd14dbdc898f2f4976471bfc55edb79a",
+  "actual_prior_inherited_negative_diagnostic_sha256": "8e04382b8767b1eb7e7b7369477552ec4837a72c4d905e728af9db43ecc75702",
+  "actual_candidate_numeric_sha256": "1b85c9380e4d9cc53d3ad313f84198f090a4c215b34b6c8a46bdec7a66283b53",
+  "actual_candidate_numeric_bytes": 2686386,
+  "actual_changed_original_source_dates": 7,
+  "rows": [
+    {
+      "frame": 1.0,
+      "actual_first_latent_original_ring": 2,
+      "actual_replaced_dormant_ring_count": 11,
+      "actual_old_source_active_apex_world": [
+        0.019101057032292538,
+        0.03484165939417752,
+        0.40787548368627374
+      ],
+      "actual_new_bud_base_radius_m": 0.000500436677918222,
+      "actual_new_bud_length_m": 0.0015013100337546662,
+      "actual_exact_active_apex_center_max_error_m": 5.4186040654435885e-09,
+      "actual_max_new_tip_vertex_change_m": 0.0015367602907442788
+    },
+    {
+      "frame": 15.0,
+      "actual_first_latent_original_ring": 2,
+      "actual_replaced_dormant_ring_count": 11,
+      "actual_old_source_active_apex_world": [
+        0.025234317237680607,
+        0.04582117430188439,
+        0.5377401546998457
+      ],
+      "actual_new_bud_base_radius_m": 0.0008334662130545168,
+      "actual_new_bud_length_m": 0.0025003986391635502,
+      "actual_exact_active_apex_center_max_error_m": 5.41860412095474e-09,
+      "actual_max_new_tip_vertex_change_m": 0.0025316560493279733
+    },
+    {
+      "frame": 30.0,
+      "actual_first_latent_original_ring": 3,
+      "actual_replaced_dormant_ring_count": 10,
+      "actual_old_source_active_apex_world": [
+        0.031596943736076355,
+        0.05717199736020782,
+        0.6681223349137739
+      ],
+      "actual_new_bud_base_radius_m": 0.0005290444314026908,
+      "actual_new_bud_length_m": 0.0015871332942080725,
+      "actual_exact_active_apex_center_max_error_m": 1.0837208130887177e-08,
+      "actual_max_new_tip_vertex_change_m": 0.001612981404567139
+    },
+    {
+      "frame": 48.0,
+      "actual_first_latent_original_ring": 3,
+      "actual_replaced_dormant_ring_count": 10,
+      "actual_old_source_active_apex_world": [
+        0.038502879440784454,
+        0.069686352529309,
+        0.8161985603245822
+      ],
+      "actual_new_bud_base_radius_m": 0.0009667942394852231,
+      "actual_new_bud_length_m": 0.002900382718455669,
+      "actual_exact_active_apex_center_max_error_m": 6.773255012415547e-10,
+      "actual_max_new_tip_vertex_change_m": 0.0029379164961600155
+    },
+    {
+      "frame": 70.0,
+      "actual_first_latent_original_ring": 4,
+      "actual_replaced_dormant_ring_count": 9,
+      "actual_old_source_active_apex_world": [
+        0.04846051030538299,
+        0.08790838786146858,
+        1.0245048891414295
+      ],
+      "actual_new_bud_base_radius_m": 0.000923742922333097,
+      "actual_new_bud_length_m": 0.002771228766999291,
+      "actual_exact_active_apex_center_max_error_m": 1.083720824190948e-08,
+      "actual_max_new_tip_vertex_change_m": 0.00277580119469862
+    },
+    {
+      "frame": 90.0,
+      "actual_first_latent_original_ring": 5,
+      "actual_replaced_dormant_ring_count": 8,
+      "actual_old_source_active_apex_world": [
+        0.054748707874254746,
+        0.10237785835157741,
+        1.2043192386627197
+      ],
+      "actual_new_bud_base_radius_m": 0.000402712150616311,
+      "actual_new_bud_length_m": 0.001208136451848933,
+      "actual_exact_active_apex_center_max_error_m": 1.083720824190948e-08,
+      "actual_max_new_tip_vertex_change_m": 0.0012335362109080572
+    },
+    {
+      "frame": 108.0,
+      "actual_first_latent_original_ring": 5,
+      "actual_replaced_dormant_ring_count": 8,
+      "actual_old_source_active_apex_world": [
+        0.05816260047934272,
+        0.11462704972787337,
+        1.3603947812860662
+      ],
+      "actual_new_bud_base_radius_m": 8.471251785596281e-05,
+      "actual_new_bud_length_m": 0.00025413755356788845,
+      "actual_exact_active_apex_center_max_error_m": 6.773255081804486e-10,
+      "actual_max_new_tip_vertex_change_m": 0.0003463832742359846
+    }
+  ]
+}
