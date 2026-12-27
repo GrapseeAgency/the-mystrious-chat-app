@@ -1,0 +1,38 @@
+{
+  "actual_changed_files": [
+    "author.py",
+    "native_anatomy.py"
+  ],
+  "actual_source_field_witness": [
+    {
+      "actual_growth": 0,
+      "source_maturity": 0.0
+    },
+    {
+      "actual_growth": 0.015,
+      "source_maturity": 0.0
+    },
+    {
+      "actual_growth": 0.35,
+      "source_maturity": 0.0
+    },
+    {
+      "actual_growth": 0.48,
+      "source_maturity": 0.2
+    },
+    {
+      "actual_growth": 0.65,
+      "source_maturity": 0.46153846153846156
+    },
+    {
+      "actual_growth": 0.8,
+      "source_maturity": 0.6923076923076924
+    },
+    {
+      "actual_growth": 1.0,
+      "source_maturity": 1.0
+    }
+  ],
+  "actual_source_manifest_sha256": "3fa3bf8f138e38a25bbaec6bfa8d195c0ba257e4a06b8cce29fe78eb65d51a0a",
+  "scope": "Source-only native material field maturation of actual new fixed-petiole leaf. All graph, geometry, original juvenile donor, adult schedules, roots and original donor source files exact. Native shader/geometry evaluation pending."
+}

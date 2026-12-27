@@ -1,0 +1,265 @@
+{
+  "actualDirectUpdateMaximumEvaluationError": 1.0,
+  "actualDirectUpdateMismatches": [
+    {
+      "actual": [
+        [
+          109.125,
+          0.0
+        ],
+        [
+          109.15625,
+          0.0
+        ]
+      ],
+      "expected": [
+        [
+          109.125,
+          0.0
+        ],
+        [
+          109.15625,
+          1.0
+        ],
+        [
+          109.1640625,
+          0.0
+        ]
+      ],
+      "interpolation": [
+        "LINEAR",
+        "LINEAR"
+      ],
+      "path": "key_blocks[\"Primary living material station 176\"].value"
+    },
+    {
+      "actual": [
+        [
+          109.15625,
+          1.0
+        ],
+        [
+          109.171875,
+          0.0
+        ]
+      ],
+      "expected": [
+        [
+          109.15625,
+          0.0
+        ],
+        [
+          109.1640625,
+          1.0
+        ],
+        [
+          109.171875,
+          0.0
+        ]
+      ],
+      "interpolation": [
+        "LINEAR",
+        "LINEAR"
+      ],
+      "path": "key_blocks[\"Primary living material station 177\"].value"
+    },
+    {
+      "actual": [
+        [
+          109.1640625,
+          1.0
+        ],
+        [
+          109.1875,
+          0.0
+        ]
+      ],
+      "expected": [
+        [
+          109.1640625,
+          0.0
+        ],
+        [
+          109.171875,
+          1.0
+        ],
+        [
+          109.1875,
+          0.0
+        ]
+      ],
+      "interpolation": [
+        "LINEAR",
+        "LINEAR"
+      ],
+      "path": "key_blocks[\"Primary living material station 178\"].value"
+    }
+  ],
+  "actualNewNoDedupMethodNativeDiagnosticPending": true,
+  "actualOriginalInsertionMismatches": [
+    {
+      "actual": [
+        [
+          109.125,
+          0.0
+        ],
+        [
+          109.15625,
+          0.0
+        ]
+      ],
+      "actualInterpolation": [
+        "LINEAR",
+        "LINEAR"
+      ],
+      "expected": [
+        [
+          109.125,
+          0.0
+        ],
+        [
+          109.15625,
+          1.0
+        ],
+        [
+          109.1640625,
+          0.0
+        ]
+      ],
+      "path": "key_blocks[\"Primary living material station 176\"].value"
+    },
+    {
+      "actual": [
+        [
+          109.15625,
+          1.0
+        ],
+        [
+          109.171875,
+          0.0
+        ]
+      ],
+      "actualInterpolation": [
+        "LINEAR",
+        "LINEAR"
+      ],
+      "expected": [
+        [
+          109.15625,
+          0.0
+        ],
+        [
+          109.1640625,
+          1.0
+        ],
+        [
+          109.171875,
+          0.0
+        ]
+      ],
+      "path": "key_blocks[\"Primary living material station 177\"].value"
+    },
+    {
+      "actual": [
+        [
+          109.1640625,
+          1.0
+        ],
+        [
+          109.1875,
+          0.0
+        ]
+      ],
+      "actualInterpolation": [
+        "LINEAR",
+        "LINEAR"
+      ],
+      "expected": [
+        [
+          109.1640625,
+          0.0
+        ],
+        [
+          109.171875,
+          1.0
+        ],
+        [
+          109.1875,
+          0.0
+        ]
+      ],
+      "path": "key_blocks[\"Primary living material station 178\"].value"
+    }
+  ],
+  "actualRepairNativeAuthorPending": true,
+  "kind": "Actual Redbud relative key schedule native insertion and FCurve.update() close knot failure preserved; conditional sorted explicit no-update native diagnostic/author and stronger independent native stock only; exact source times and all original thresholds preserved",
+  "nativeAuthorV1Held": true,
+  "nativeDiagnosticV1ActualCompleted": true,
+  "source_members": [
+    {
+      "bytes": 1352,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-PRIMARY-ADAPTIVE-NATIVE-V1-INTERPOLATION-HOLD.json",
+      "sha256": "367e1ae67036851232bfd834caab9cd77b89485d28f970ae10cbb20b0fefca70"
+    },
+    {
+      "bytes": 8300,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_redbud_adaptive_native_key_insertion_diagnostic.py",
+      "sha256": "c44158d7e5116362651645cecafcceede860c350d0ff68804410e183b25db561"
+    },
+    {
+      "bytes": 3221,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_redbud_adaptive_native_key_insertion_diagnostic.py",
+      "sha256": "b35e8c380661579a5ce4b4425fdb894d6001ea9413654d33bba110c5d7a2eec6"
+    },
+    {
+      "bytes": 18988,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_redbud_primary_adaptive_v2_candidate.py",
+      "sha256": "325d71ea81221d0db71f30202b625d32b46b41de66a7ee8fcf4b27e5a505bc51"
+    },
+    {
+      "bytes": 5935,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_redbud_primary_adaptive_v2_candidate.py",
+      "sha256": "ca81594c78d26e1d8e9b3f7de3608e238039c6e835b12b5cd580263d35f5c2a4"
+    },
+    {
+      "bytes": 9858,
+      "path": "rising-sun-redbud/actual-adaptive-key-insertion-diagnostic-v1/actual-key-insertion-diagnostic.json",
+      "sha256": "170edfc6211e32e1354d72aa7bffb290ced52251fd34b2c6ce28211f14d8eb4c"
+    },
+    {
+      "bytes": 3026,
+      "path": "rising-sun-redbud/reconstructed-native-primary-adaptive-v1/Rising-Sun-Redbud-Fresh-Primary-Cambial-Adaptive-Material.author.log",
+      "sha256": "55214156f5f57aa3fdca0f3667619184657581bb34c53eb0bd72a90a5fd7a5f7"
+    },
+    {
+      "bytes": 8487,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_redbud_adaptive_native_no_dedup_diagnostic_v2.py",
+      "sha256": "833e87e955d3aad594e41ebdea978c26133aa6efecd4f9847ca398db93fe236b"
+    },
+    {
+      "bytes": 3414,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_redbud_adaptive_native_no_dedup_diagnostic_v2.py",
+      "sha256": "789ed3659cc5b95f2537aded7fd35bad2bb993e8bde337d1bce40d384eba469b"
+    },
+    {
+      "bytes": 19626,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_redbud_primary_adaptive_v3_no_dedup_candidate.py",
+      "sha256": "85f16802b4fa249ceff790ce54155c451ee501ee8e3ef59cbdbadd411a2ed192"
+    },
+    {
+      "bytes": 6273,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_redbud_primary_adaptive_v3_no_dedup_candidate.py",
+      "sha256": "b060223509561834996356f54b87129a33bcf18a2e67feb0e3565f90b50b7e27"
+    },
+    {
+      "bytes": 20032,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_reconstructed_native_stock_v6_2.py",
+      "sha256": "45495e41e4d6bd9c64ea38a7a34aaca9463d4da973a5b21ecc2c26a61fdb0644"
+    },
+    {
+      "bytes": 5881,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_native_stock_v6_2.py",
+      "sha256": "0860bc33f43fd288e629d9e199f0498d28eb1ac35b5dbf009d199fbbf663d9d2"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{"kind": "fresh-redbud-primary-adaptive-material-author", "pinManifestSHA256": "d2cd2588ee2051f1aad4955328548737e9a0d3068391bc5fc6ccf34992e7f7f0", "binarySHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4", "asAndProcessRssUpperBoundBytes": 2684354560, "CPUs": [0, 1], "fileCapBytes": 134217728, "wallBudgetSec": 165, "HostFreeMemoryBefore": 8559894528, "diskBefore": 59499597824, "envKeyCount": 21, "network": "mandatory child unprivileged seccomp; no fallback", "denoising": false}
+MAGNOLIA_OFFLINE_CAPABILITY {"outerFilters":1,"childFilters":2,"seccompMode":2,"noNewPrivileges":1,"twoCPUIds":[0,1],"rawAddressLimitBytes":[2684354560,2684354560],"environmentKeyCount":21,"deniedNativeSyscalls":["socket","socketpair","connect","bind","listen","accept","accept4","sendto","sendmsg","sendmmsg","recvfrom","recvmsg","recvmmsg","shutdown","getsockname","getpeername","setsockopt","getsockopt","io_uring_setup","io_uring_enter","io_uring_register","pidfd_getfd","ptrace","bpf","setns","unshare"],"ordinarySocketProbesErrno":{"IPv4":1,"IPv6":1,"AF_UNIX":1,"socketpair":1},"capabilityRSSKiB":9600,"nativeStarted":false}
+RARE_TREE_V1 {"barkRows": 43326, "changedSourceVertexPoseRows": 70838, "elapsedSeconds": 3.992, "stage": "actual_primary_native_wood_and_bark_source_keys_ready"}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/workspace/shared/rare-trees-dec25/rising-sun-redbud/reconstructed-native-root-leaf-transfer-v2-import-path-repair/Rising-Sun-Redbud-Fresh-Reconstructed-Root-And-Leaf-Transfer.blend"
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/patch_reconstructed_redbud_primary_adaptive.py", line 129, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/patch_reconstructed_redbud_primary_adaptive.py", line 110, in main
+    got=[tuple(map(float,k.co)) for k in c.keyframe_points];need(np.array_equal(np.asarray(got,dtype='<f4'),np.asarray(newpaths[c.data_path],dtype='<f4')) and all(k.interpolation=='LINEAR' for k in c.keyframe_points),'new adaptive exact source relative interpolation')
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/patch_reconstructed_redbud_primary_adaptive.py", line 15, in need
+    if not c:raise RuntimeError(m)
+             ^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: new adaptive exact source relative interpolation
+
+Error: script failed, file: '/workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/patch_reconstructed_redbud_primary_adaptive.py', exiting.
+
+Blender quit
+{"exit": 19, "wallSeconds": 10.809, "outputExists": false}

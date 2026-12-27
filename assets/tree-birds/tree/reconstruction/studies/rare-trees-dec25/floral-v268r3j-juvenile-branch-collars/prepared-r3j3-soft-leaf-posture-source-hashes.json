@@ -1,0 +1,34 @@
+{
+  "prepared_source_sha256": {
+    "animation_plan.py": "0358381717868db064e9269a46560b4588ab69363dd21d5a187fca3ae2f70979",
+    "author.py": "2b342afb4fbd5cc2a3a2dd0d48aae98bb76c5f243ef9457892f37efb5df571e8",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "71d9368915ac1633dc361c063c60161b836bd67510a502cad6454a6b3017f238",
+    "organs.py": "a4a3063a12acae32ffeb643d0bf48280ec119e7295e68df28bbe26cc637ad986",
+    "plant_graph.py": "5c3ec5f2e18e3acce0d81b5e25179561b66c8d7ccf45c2f176ff07df1245adca",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "surface_floor.py": "bbd367b63279bf89123ae7c68e68a62a9b798557d4848ada20baf9fff3bda3ce",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "7fc5c0d046ee4d7ee4d7ef3e6c6ce6aba333be6d76d07d790da5ceb1a1d92d26"
+  },
+  "previous_manifest_sha256": "293b154b887d85645e2f5d07507ad44065d1f8d3d080c97d23d2bbd4f7fb6efd",
+  "previous_source_sha256": {
+    "animation_plan.py": "0358381717868db064e9269a46560b4588ab69363dd21d5a187fca3ae2f70979",
+    "author.py": "f5f3203660ee8b7d954157848eb1368806290c6ab39f86acbc2436f6cb1f3ecf",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "71d9368915ac1633dc361c063c60161b836bd67510a502cad6454a6b3017f238",
+    "organs.py": "c24299a81e0f37feab326bf298b2ae9a53d4b91fccab2037f811c76c3395b50f",
+    "plant_graph.py": "5c3ec5f2e18e3acce0d81b5e25179561b66c8d7ccf45c2f176ff07df1245adca",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "surface_floor.py": "bbd367b63279bf89123ae7c68e68a62a9b798557d4848ada20baf9fff3bda3ce",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "7fc5c0d046ee4d7ee4d7ef3e6c6ce6aba333be6d76d07d790da5ceb1a1d92d26"
+  },
+  "scope": "Only actual upper single-leaf geometry posture changed; identical graph/root/wood/seasonal mature donor source. Native optics still required."
+}

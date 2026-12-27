@@ -1,0 +1,288 @@
+[
+  {
+    "actual_individual_leaf_donors": [
+      {
+        "actual_new_leaf_extent_m": 0.09624869999923512,
+        "actual_old_leaf_extent_m": 0.09645611551768667,
+        "actual_old_mature_spray_and_flower_donors_exact": true,
+        "actual_petiole_root_center_m": [
+          -2.5132418018393073e-20,
+          -1.807003620809174e-20,
+          9.573279236372827e-20
+        ],
+        "actual_true_leaf_vertices": 1213,
+        "new_leaf_tip_z_m": 0.005220547827636118,
+        "new_petiole_inclination_deg": 13.71299565894791,
+        "old_leaf_tip_z_m": 0.03688205262700262,
+        "old_petiole_inclination_deg": 31.31747304687871,
+        "same_material_faces": true,
+        "variant": 0
+      },
+      {
+        "actual_new_leaf_extent_m": 0.12074366234650483,
+        "actual_old_leaf_extent_m": 0.11951794393043873,
+        "actual_old_mature_spray_and_flower_donors_exact": true,
+        "actual_petiole_root_center_m": [
+          6.079020509499378e-21,
+          -1.807003620809174e-20,
+          9.672325418925757e-20
+        ],
+        "actual_true_leaf_vertices": 1277,
+        "new_leaf_tip_z_m": -0.03900020047778188,
+        "new_petiole_inclination_deg": -7.2755339466284115,
+        "old_leaf_tip_z_m": 0.019300713100739525,
+        "old_petiole_inclination_deg": 19.056906801181054,
+        "same_material_faces": true,
+        "variant": 1
+      },
+      {
+        "actual_new_leaf_extent_m": 0.09301194342491356,
+        "actual_old_leaf_extent_m": 0.09267835645684065,
+        "actual_old_mature_spray_and_flower_donors_exact": true,
+        "actual_petiole_root_center_m": [
+          -1.2525581925392676e-20,
+          -1.807003620809174e-20,
+          6.038300700079695e-20
+        ],
+        "actual_true_leaf_vertices": 1181,
+        "new_leaf_tip_z_m": -0.012030471079569848,
+        "new_petiole_inclination_deg": 4.295556907313128,
+        "old_leaf_tip_z_m": 0.026193184117420065,
+        "old_petiole_inclination_deg": 26.346641809288506,
+        "same_material_faces": true,
+        "variant": 2
+      },
+      {
+        "actual_new_leaf_extent_m": 0.10323036487017002,
+        "actual_old_leaf_extent_m": 0.10317734961630863,
+        "actual_old_mature_spray_and_flower_donors_exact": true,
+        "actual_petiole_root_center_m": [
+          -1.508971827444869e-20,
+          -1.807003620809174e-20,
+          9.601291793015869e-20
+        ],
+        "actual_true_leaf_vertices": 1149,
+        "new_leaf_tip_z_m": -0.0033118210445589615,
+        "new_petiole_inclination_deg": 10.271887754539927,
+        "old_leaf_tip_z_m": 0.03470878975472357,
+        "old_petiole_inclination_deg": 29.841052684456958,
+        "same_material_faces": true,
+        "variant": 3
+      },
+      {
+        "actual_new_leaf_extent_m": 0.1096562132965357,
+        "actual_old_leaf_extent_m": 0.10842046457131368,
+        "actual_old_mature_spray_and_flower_donors_exact": true,
+        "actual_petiole_root_center_m": [
+          1.2805131045084547e-20,
+          -1.807003620809174e-20,
+          1.3262125362050271e-19
+        ],
+        "actual_true_leaf_vertices": 1149,
+        "new_leaf_tip_z_m": -0.04212996030887205,
+        "new_petiole_inclination_deg": -11.951765125539215,
+        "old_leaf_tip_z_m": 0.012625645533140786,
+        "old_petiole_inclination_deg": 15.704802316294833,
+        "same_material_faces": true,
+        "variant": 4
+      },
+      {
+        "actual_new_leaf_extent_m": 0.1312968259137432,
+        "actual_old_leaf_extent_m": 0.1295120446955553,
+        "actual_old_mature_spray_and_flower_donors_exact": true,
+        "actual_petiole_root_center_m": [
+          2.2791157209801567e-20,
+          -1.807003620809174e-20,
+          1.3245383806506408e-19
+        ],
+        "actual_true_leaf_vertices": 1213,
+        "new_leaf_tip_z_m": -0.05535284079857502,
+        "new_petiole_inclination_deg": -14.12667041757744,
+        "old_leaf_tip_z_m": 0.011465406958976219,
+        "old_petiole_inclination_deg": 14.130498017020841,
+        "same_material_faces": true,
+        "variant": 5
+      },
+      {
+        "actual_new_leaf_extent_m": 0.10718290018498713,
+        "actual_old_leaf_extent_m": 0.10749805238946736,
+        "actual_old_mature_spray_and_flower_donors_exact": true,
+        "actual_petiole_root_center_m": [
+          -3.473934976331135e-20,
+          -1.807003620809174e-20,
+          5.941283430704918e-20
+        ],
+        "actual_true_leaf_vertices": 1213,
+        "new_leaf_tip_z_m": 0.00895310668715378,
+        "new_petiole_inclination_deg": 15.249763671964283,
+        "old_leaf_tip_z_m": 0.04260164851882324,
+        "old_petiole_inclination_deg": 32.1029580155311,
+        "same_material_faces": true,
+        "variant": 6
+      },
+      {
+        "actual_new_leaf_extent_m": 0.13324887852233755,
+        "actual_old_leaf_extent_m": 0.13110044123096226,
+        "actual_old_mature_spray_and_flower_donors_exact": true,
+        "actual_petiole_root_center_m": [
+          4.696450116501618e-21,
+          -1.807003620809174e-20,
+          6.017852638826652e-20
+        ],
+        "actual_true_leaf_vertices": 1181,
+        "new_leaf_tip_z_m": -0.06250352946463496,
+        "new_petiole_inclination_deg": -15.432748398896496,
+        "old_leaf_tip_z_m": 0.0064075825996193405,
+        "old_petiole_inclination_deg": 13.52020821301964,
+        "same_material_faces": true,
+        "variant": 7
+      }
+    ],
+    "original_graph_wood_clock_root_exact": true,
+    "scope": "Pure source donor morphology and exact fixed world seat center; actual native/optical acceptance pending.",
+    "species": "rhododendron-arboreum"
+  },
+  {
+    "actual_individual_leaf_donors": [
+      {
+        "actual_new_leaf_extent_m": 0.06432501262188531,
+        "actual_old_leaf_extent_m": 0.06428317092872995,
+        "actual_old_mature_spray_and_flower_donors_exact": true,
+        "actual_petiole_root_center_m": [
+          -1.3461587439862721e-20,
+          9.03501810404587e-21,
+          7.203849708240917e-20
+        ],
+        "actual_true_leaf_vertices": 993,
+        "new_leaf_tip_z_m": -0.002833970240659917,
+        "new_petiole_inclination_deg": 7.545128581080504,
+        "old_leaf_tip_z_m": 0.008786390837597385,
+        "old_petiole_inclination_deg": 16.037344868545823,
+        "same_material_faces": true,
+        "variant": 0
+      },
+      {
+        "actual_new_leaf_extent_m": 0.0916704539647918,
+        "actual_old_leaf_extent_m": 0.09187377748448608,
+        "actual_old_mature_spray_and_flower_donors_exact": true,
+        "actual_petiole_root_center_m": [
+          -2.4585513020389105e-20,
+          9.03501810404587e-21,
+          7.138551292831806e-20
+        ],
+        "actual_true_leaf_vertices": 993,
+        "new_leaf_tip_z_m": 0.008902539534596618,
+        "new_petiole_inclination_deg": 15.011658927089575,
+        "old_leaf_tip_z_m": 0.02006999204241825,
+        "old_petiole_inclination_deg": 20.880830137922697,
+        "same_material_faces": true,
+        "variant": 1
+      },
+      {
+        "actual_new_leaf_extent_m": 0.059529673261621396,
+        "actual_old_leaf_extent_m": 0.059801952052825784,
+        "actual_old_mature_spray_and_flower_donors_exact": true,
+        "actual_petiole_root_center_m": [
+          -2.7001444803797465e-20,
+          9.03501810404587e-21,
+          7.026239480399031e-20
+        ],
+        "actual_true_leaf_vertices": 1057,
+        "new_leaf_tip_z_m": 0.013404843071118637,
+        "new_petiole_inclination_deg": 22.845799467486597,
+        "old_leaf_tip_z_m": 0.018851156045725827,
+        "old_petiole_inclination_deg": 26.323171761054944,
+        "same_material_faces": true,
+        "variant": 2
+      },
+      {
+        "actual_new_leaf_extent_m": 0.0632556027910542,
+        "actual_old_leaf_extent_m": 0.06360418638796997,
+        "actual_old_mature_spray_and_flower_donors_exact": true,
+        "actual_petiole_root_center_m": [
+          -3.682069539292901e-20,
+          9.03501810404587e-21,
+          5.173020613877088e-20
+        ],
+        "actual_true_leaf_vertices": 1025,
+        "new_leaf_tip_z_m": 0.016340368719676476,
+        "new_petiole_inclination_deg": 25.295917288853644,
+        "old_leaf_tip_z_m": 0.021420283737895007,
+        "old_petiole_inclination_deg": 28.11587454596495,
+        "same_material_faces": true,
+        "variant": 3
+      },
+      {
+        "actual_new_leaf_extent_m": 0.08389314639708792,
+        "actual_old_leaf_extent_m": 0.0841346306291173,
+        "actual_old_mature_spray_and_flower_donors_exact": true,
+        "actual_petiole_root_center_m": [
+          -2.5233496955698487e-20,
+          9.03501810404587e-21,
+          7.11255093353555e-20
+        ],
+        "actual_true_leaf_vertices": 1057,
+        "new_leaf_tip_z_m": 0.011446690081592758,
+        "new_petiole_inclination_deg": 17.199702137061763,
+        "old_leaf_tip_z_m": 0.02132251205340894,
+        "old_petiole_inclination_deg": 22.34973513553235,
+        "same_material_faces": true,
+        "variant": 4
+      },
+      {
+        "actual_new_leaf_extent_m": 0.07397657643489386,
+        "actual_old_leaf_extent_m": 0.07429962584929384,
+        "actual_old_mature_spray_and_flower_donors_exact": true,
+        "actual_petiole_root_center_m": [
+          -2.6678642189925272e-20,
+          9.03501810404587e-21,
+          7.04377965109847e-20
+        ],
+        "actual_true_leaf_vertices": 1057,
+        "new_leaf_tip_z_m": 0.01451855396702418,
+        "new_petiole_inclination_deg": 21.498282652196757,
+        "old_leaf_tip_z_m": 0.02189192342627777,
+        "old_petiole_inclination_deg": 25.482637495561818,
+        "same_material_faces": true,
+        "variant": 5
+      },
+      {
+        "actual_new_leaf_extent_m": 0.060929923304192286,
+        "actual_old_leaf_extent_m": 0.060953954136700496,
+        "actual_old_mature_spray_and_flower_donors_exact": true,
+        "actual_petiole_root_center_m": [
+          -1.8333828539782173e-20,
+          9.03501810404587e-21,
+          7.194665586935703e-20
+        ],
+        "actual_true_leaf_vertices": 993,
+        "new_leaf_tip_z_m": 0.0006141735876016739,
+        "new_petiole_inclination_deg": 9.572289308638354,
+        "old_leaf_tip_z_m": 0.010553519744041864,
+        "old_petiole_inclination_deg": 17.123370401003903,
+        "same_material_faces": true,
+        "variant": 6
+      },
+      {
+        "actual_new_leaf_extent_m": 0.06645407669095858,
+        "actual_old_leaf_extent_m": 0.06652234105552715,
+        "actual_old_mature_spray_and_flower_donors_exact": true,
+        "actual_petiole_root_center_m": [
+          -2.4294460477948318e-20,
+          9.03501810404587e-21,
+          7.149312032963892e-20
+        ],
+        "actual_true_leaf_vertices": 1057,
+        "new_leaf_tip_z_m": 0.0025025472508137074,
+        "new_petiole_inclination_deg": 12.889162222948784,
+        "old_leaf_tip_z_m": 0.012762310693279657,
+        "old_petiole_inclination_deg": 19.846786353379727,
+        "same_material_faces": true,
+        "variant": 7
+      }
+    ],
+    "original_graph_wood_clock_root_exact": true,
+    "scope": "Pure source donor morphology and exact fixed world seat center; actual native/optical acceptance pending.",
+    "species": "camellia-japonica"
+  }
+]

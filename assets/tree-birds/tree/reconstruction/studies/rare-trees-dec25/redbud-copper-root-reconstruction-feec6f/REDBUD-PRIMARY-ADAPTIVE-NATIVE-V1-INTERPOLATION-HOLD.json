@@ -1,0 +1,29 @@
+{
+  "actualCauseNotConfirmedWithoutNativeDiagnostic": true,
+  "actualFailedExit": 19,
+  "actualFailedNativeLogSHA256": "55214156f5f57aa3fdca0f3667619184657581bb34c53eb0bd72a90a5fd7a5f7",
+  "actualInMemoryPrimaryBarkRowsReady": 43326,
+  "actualInMemoryPrimaryWoodPoseRowsReady": 70838,
+  "actualNativeSavedOutputExists": false,
+  "actualObservedFailure": "RuntimeError new adaptive exact source relative interpolation",
+  "actualReadOnlyNativeDiagnosticGuardSHA256": "b35e8c380661579a5ce4b4425fdb894d6001ea9413654d33bba110c5d7a2eec6",
+  "actualReadOnlyNativeDiagnosticProbeSHA256": "c44158d7e5116362651645cecafcceede860c350d0ff68804410e183b25db561",
+  "actualSourceCloseFrameGapsBelowPoint01": [
+    {
+      "from": 109.15625,
+      "gap": 0.0078125,
+      "index": 176,
+      "to": 109.1640625
+    },
+    {
+      "from": 109.1640625,
+      "gap": 0.0078125,
+      "index": 177,
+      "to": 109.171875
+    }
+  ],
+  "conditionalDirectExactCandidateSHA256": "325d71ea81221d0db71f30202b625d32b46b41de66a7ee8fcf4b27e5a505bc51",
+  "conditionalDirectExactGuardSHA256": "ca81594c78d26e1d8e9b3f7de3608e238039c6e835b12b5cd580263d35f5c2a4",
+  "kind": "Actual first native Redbud adaptive author held after exact primary source shape/bark write in memory; actual sampled mismatch diagnostic required, no cause asserted yet",
+  "workerNativeRetryExecuted": false
+}

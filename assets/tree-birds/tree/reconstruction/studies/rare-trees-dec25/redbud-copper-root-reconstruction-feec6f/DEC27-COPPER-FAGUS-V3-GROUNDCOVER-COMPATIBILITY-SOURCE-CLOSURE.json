@@ -1,0 +1,42 @@
+{
+  "actualAllOriginal7400CopperBladeFootprintsClear": true,
+  "kind": "Pure root-safe groundcover source compatibility now proven after Copper Fagus V3 physical bole/collar source; additive prepared native grass author and independent stock, no native or optical acceptance",
+  "members": [
+    {
+      "bytes": 4683,
+      "path": "redbud-copper-root-reconstruction-feec6f/audit_copper_fagus_groundcover_compatibility_v3.py",
+      "sha256": "cb6179bc15069b8ef32ccc973e8c081d0d80d368223e797511e8bd56dd2c2bd0"
+    },
+    {
+      "bytes": 3699,
+      "path": "redbud-copper-root-reconstruction-feec6f/COPPER-FAGUS-PHYSICAL-V3-GROUNDCOVER-COMPATIBILITY-PROOF.json",
+      "sha256": "99a192635aabba953b60af9a33e6d17e1bafa59f49e44c02ec82d375f0e1a731"
+    },
+    {
+      "bytes": 8602,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_root_clear_groundcover_v3.py",
+      "sha256": "9bec2ded52d0b06ef92a9d8e70767af05122236198f988bc2d563ca7a5eb58f3"
+    },
+    {
+      "bytes": 4564,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_root_clear_groundcover_v3.py",
+      "sha256": "5c55a188cab3edf94d4a6dda2f8041aead8cfd4c59094ffb839520b2c277782d"
+    },
+    {
+      "bytes": 4063,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_reconstructed_root_clear_groundcover_v3.py",
+      "sha256": "51f9c06184261a476d403899422a144296c7ec3719e288a06b82e90686b5d0a4"
+    },
+    {
+      "bytes": 3681,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_root_clear_groundcover_stock_v3.py",
+      "sha256": "8e8b35e690ce0728f7c1622556fcb3a37a0d84d14a987ec7ffb85047449ef204"
+    },
+    {
+      "bytes": 4341,
+      "path": "copper-beech/root-clear-groundcover-source-dec27-v3/ROOT-CLEAR-GROUNDCOVER-SOURCE.json",
+      "sha256": "6c0b8ccee3b4ffe96a188b8b750772c911861cc2e8c5ee842a3a56e061623922"
+    }
+  ],
+  "nativeStarted": false
+}

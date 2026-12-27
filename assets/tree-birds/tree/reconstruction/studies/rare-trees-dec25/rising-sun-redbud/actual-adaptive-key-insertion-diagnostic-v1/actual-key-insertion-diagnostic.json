@@ -1,0 +1,532 @@
+{
+  "actualDirectExactKeyPointMismatches": [
+    {
+      "actual": [
+        [
+          109.125,
+          0.0
+        ],
+        [
+          109.15625,
+          0.0
+        ]
+      ],
+      "expected": [
+        [
+          109.125,
+          0.0
+        ],
+        [
+          109.15625,
+          1.0
+        ],
+        [
+          109.1640625,
+          0.0
+        ]
+      ],
+      "interpolation": [
+        "LINEAR",
+        "LINEAR"
+      ],
+      "path": "key_blocks[\"Primary living material station 176\"].value"
+    },
+    {
+      "actual": [
+        [
+          109.15625,
+          1.0
+        ],
+        [
+          109.171875,
+          0.0
+        ]
+      ],
+      "expected": [
+        [
+          109.15625,
+          0.0
+        ],
+        [
+          109.1640625,
+          1.0
+        ],
+        [
+          109.171875,
+          0.0
+        ]
+      ],
+      "interpolation": [
+        "LINEAR",
+        "LINEAR"
+      ],
+      "path": "key_blocks[\"Primary living material station 177\"].value"
+    },
+    {
+      "actual": [
+        [
+          109.1640625,
+          1.0
+        ],
+        [
+          109.1875,
+          0.0
+        ]
+      ],
+      "expected": [
+        [
+          109.1640625,
+          0.0
+        ],
+        [
+          109.171875,
+          1.0
+        ],
+        [
+          109.1875,
+          0.0
+        ]
+      ],
+      "interpolation": [
+        "LINEAR",
+        "LINEAR"
+      ],
+      "path": "key_blocks[\"Primary living material station 178\"].value"
+    }
+  ],
+  "actualDirectFCurveEvaluationSamplesPerCurve": 563,
+  "actualDirectFCurveEvaluationViolations": [
+    {
+      "bad_samples": [
+        {
+          "actual": 0.0,
+          "expected": 0.5,
+          "frame": 109.140625
+        },
+        {
+          "actual": 0.0,
+          "expected": 1.0,
+          "frame": 109.15625
+        },
+        {
+          "actual": 0.0,
+          "expected": 0.5,
+          "frame": 109.16015625
+        }
+      ],
+      "maximum_error": 1.0,
+      "path": "key_blocks[\"Primary living material station 176\"].value"
+    },
+    {
+      "bad_samples": [
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 1.0
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 5.0
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 9.0
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 13.5
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 18.0
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 23.0
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 28.0
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 32.5
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 37.0
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 37.5
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 38.0
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 41.875
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 45.75
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 45.875
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 46.0
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 46.875
+        }
+      ],
+      "maximum_error": 1.0,
+      "path": "key_blocks[\"Primary living material station 177\"].value"
+    },
+    {
+      "bad_samples": [
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 1.0
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 5.0
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 9.0
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 13.5
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 18.0
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 23.0
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 28.0
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 32.5
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 37.0
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 37.5
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 38.0
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 41.875
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 45.75
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 45.875
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 46.0
+        },
+        {
+          "actual": 1.0,
+          "expected": 0.0,
+          "frame": 46.875
+        }
+      ],
+      "maximum_error": 1.0,
+      "path": "key_blocks[\"Primary living material station 178\"].value"
+    }
+  ],
+  "actualDirectFCurveMaximumEvaluationError": 1.0,
+  "actualDirectPointAndEvaluationPass": false,
+  "actualNearKeyClusterSceneValueWitnesses": [
+    {
+      "actual_max_error": 1.0,
+      "actual_nonzero_keys": [
+        [
+          177,
+          1.0
+        ],
+        [
+          178,
+          1.0
+        ]
+      ],
+      "expected_nonzero_keys": [
+        [
+          176,
+          1.0
+        ]
+      ],
+      "frame": 109.15625
+    },
+    {
+      "actual_max_error": 1.0,
+      "actual_nonzero_keys": [
+        [
+          177,
+          0.75
+        ],
+        [
+          178,
+          1.0
+        ]
+      ],
+      "expected_nonzero_keys": [
+        [
+          176,
+          0.5
+        ],
+        [
+          177,
+          0.5
+        ]
+      ],
+      "frame": 109.16015625
+    },
+    {
+      "actual_max_error": 1.0,
+      "actual_nonzero_keys": [
+        [
+          177,
+          0.5
+        ],
+        [
+          178,
+          1.0
+        ]
+      ],
+      "expected_nonzero_keys": [
+        [
+          177,
+          1.0
+        ]
+      ],
+      "frame": 109.1640625
+    },
+    {
+      "actual_max_error": 0.3333333134651184,
+      "actual_nonzero_keys": [
+        [
+          177,
+          0.25
+        ],
+        [
+          178,
+          0.8333333134651184
+        ]
+      ],
+      "expected_nonzero_keys": [
+        [
+          177,
+          0.5
+        ],
+        [
+          178,
+          0.5
+        ]
+      ],
+      "frame": 109.16796875
+    },
+    {
+      "actual_max_error": 0.3333333730697632,
+      "actual_nonzero_keys": [
+        [
+          178,
+          0.6666666269302368
+        ]
+      ],
+      "expected_nonzero_keys": [
+        [
+          178,
+          1.0
+        ]
+      ],
+      "frame": 109.171875
+    },
+    {
+      "actual_max_error": 0.1666666865348816,
+      "actual_nonzero_keys": [
+        [
+          178,
+          0.3333333134651184
+        ],
+        [
+          179,
+          0.5
+        ]
+      ],
+      "expected_nonzero_keys": [
+        [
+          178,
+          0.5
+        ],
+        [
+          179,
+          0.5
+        ]
+      ],
+      "frame": 109.1796875
+    }
+  ],
+  "actualOriginalCurveInventoryExact": true,
+  "actualOriginalInsertionCurveCount": 282,
+  "actualOriginalInsertionMismatches": [
+    {
+      "actual": [
+        [
+          109.125,
+          0.0
+        ],
+        [
+          109.15625,
+          0.0
+        ]
+      ],
+      "actualInterpolation": [
+        "LINEAR",
+        "LINEAR"
+      ],
+      "expected": [
+        [
+          109.125,
+          0.0
+        ],
+        [
+          109.15625,
+          1.0
+        ],
+        [
+          109.1640625,
+          0.0
+        ]
+      ],
+      "path": "key_blocks[\"Primary living material station 176\"].value"
+    },
+    {
+      "actual": [
+        [
+          109.15625,
+          1.0
+        ],
+        [
+          109.171875,
+          0.0
+        ]
+      ],
+      "actualInterpolation": [
+        "LINEAR",
+        "LINEAR"
+      ],
+      "expected": [
+        [
+          109.15625,
+          0.0
+        ],
+        [
+          109.1640625,
+          1.0
+        ],
+        [
+          109.171875,
+          0.0
+        ]
+      ],
+      "path": "key_blocks[\"Primary living material station 177\"].value"
+    },
+    {
+      "actual": [
+        [
+          109.1640625,
+          1.0
+        ],
+        [
+          109.1875,
+          0.0
+        ]
+      ],
+      "actualInterpolation": [
+        "LINEAR",
+        "LINEAR"
+      ],
+      "expected": [
+        [
+          109.1640625,
+          0.0
+        ],
+        [
+          109.171875,
+          1.0
+        ],
+        [
+          109.1875,
+          0.0
+        ]
+      ],
+      "path": "key_blocks[\"Primary living material station 178\"].value"
+    }
+  ],
+  "actualParentIndependentStockSHA256": "4123cfd298bbf1ba515ebf7e70a6e43bff156887c1462914b17ba02269fbf61c",
+  "actualParentMasterSHA256": "4c5212e01245a628fdccb82ac0aa62a764b933cdb8447196caf494f4162a40df",
+  "actualSourceProofSHA256": "7c4a35481777b245fd5aa61c7b1f89e01ddb1adf80a1bcbb4067f08a4207888b",
+  "actualSourceRelativeKeyCount": 282,
+  "kind": "Actual current native in-memory source relative insertion diagnostic only, no native save or render",
+  "nativeRendered": false,
+  "nativeSaved": false,
+  "originalSourceUnchanged": true,
+  "processRssPeakKiB": 506912,
+  "wallSeconds": 8.748
+}

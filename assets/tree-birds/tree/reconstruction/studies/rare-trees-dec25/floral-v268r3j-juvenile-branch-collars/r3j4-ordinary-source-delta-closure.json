@@ -1,0 +1,167 @@
+{
+  "actual_final_source": {
+    "animation_plan.py": {
+      "bytes": 7266,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-30-r3j4-developmental-spacing/animation_plan.py",
+      "sha256": "0358381717868db064e9269a46560b4588ab69363dd21d5a187fca3ae2f70979"
+    },
+    "author.py": {
+      "bytes": 43908,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-30-r3j4-developmental-spacing/author.py",
+      "sha256": "977a581a380783c3f63c99e96f249a601b5a26387971e620209adf1c00414cc1"
+    },
+    "bark_refinement.py": {
+      "bytes": 7917,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-30-r3j4-developmental-spacing/bark_refinement.py",
+      "sha256": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5"
+    },
+    "graph_text_codec.py": {
+      "bytes": 2882,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-30-r3j4-developmental-spacing/graph_text_codec.py",
+      "sha256": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641"
+    },
+    "legacy_plant_graph.py": {
+      "bytes": 10733,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-30-r3j4-developmental-spacing/legacy_plant_graph.py",
+      "sha256": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406"
+    },
+    "native_anatomy.py": {
+      "bytes": 6841,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-30-r3j4-developmental-spacing/native_anatomy.py",
+      "sha256": "71d9368915ac1633dc361c063c60161b836bd67510a502cad6454a6b3017f238"
+    },
+    "organs.py": {
+      "bytes": 22482,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-30-r3j4-developmental-spacing/organs.py",
+      "sha256": "a4a3063a12acae32ffeb643d0bf48280ec119e7295e68df28bbe26cc637ad986"
+    },
+    "plant_graph.py": {
+      "bytes": 20561,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-30-r3j4-developmental-spacing/plant_graph.py",
+      "sha256": "5c3ec5f2e18e3acce0d81b5e25179561b66c8d7ccf45c2f176ff07df1245adca"
+    },
+    "prior_plant_graph.py": {
+      "bytes": 8262,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-30-r3j4-developmental-spacing/prior_plant_graph.py",
+      "sha256": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8"
+    },
+    "root_refinement.py": {
+      "bytes": 5220,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-30-r3j4-developmental-spacing/root_refinement.py",
+      "sha256": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f"
+    },
+    "surface_floor.py": {
+      "bytes": 7556,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-30-r3j4-developmental-spacing/surface_floor.py",
+      "sha256": "bbd367b63279bf89123ae7c68e68a62a9b798557d4848ada20baf9fff3bda3ce"
+    },
+    "vascular_skin.py": {
+      "bytes": 13424,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-30-r3j4-developmental-spacing/vascular_skin.py",
+      "sha256": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0"
+    },
+    "vascular_skin_final.py": {
+      "bytes": 28548,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-30-r3j4-developmental-spacing/vascular_skin_final.py",
+      "sha256": "04470d91429a2a64f764e8330b9dd64f362e6ab54985c9ba4fa7c7e553cf5613"
+    }
+  },
+  "base_closure": {
+    "bytes": 26583,
+    "sha256": "d6237940ec22e1e982f7178f49ea93af5164226ce2d75723efa96478ae40afa2"
+  },
+  "base_closure_relative": "floral-v268r3h-early-branch-canopy/r3h3-ordinary-source-closure.json",
+  "ordinary_source_bytes": 227130,
+  "ordinary_source_count": 22,
+  "ordinary_source_files": {
+    "floral-v268r3j-juvenile-branch-collars/actual-r3j3-soft-leaf-posture-audit.json": {
+      "bytes": 11195,
+      "sha256": "521c0b238a1f6d2fdb643146f9e3b2751a4ba0d782cb4cc56f6c52298d7e6e08"
+    },
+    "floral-v268r3j-juvenile-branch-collars/actual-r3j4-independent-source-replay.json": {
+      "bytes": 8977,
+      "sha256": "7ffd99dca8997a3432b5375af06242266ec9d554b07c3160ac9b45218b010c54"
+    },
+    "floral-v268r3j-juvenile-branch-collars/audit_intermediate_juvenile_collar_quality.py": {
+      "bytes": 5451,
+      "sha256": "238153e4f32255e9d33acd29fbff677cc7f7a9a3075c6f75d5e49c898b6624d0"
+    },
+    "floral-v268r3j-juvenile-branch-collars/audit_juvenile_collar_quality.py": {
+      "bytes": 5425,
+      "sha256": "cf5988f26eb894aba1b39791aab7a8a4dbedbffdec57a72dc88351a460db0b3e"
+    },
+    "floral-v268r3j-juvenile-branch-collars/audit_soft_young_leaf_posture.py": {
+      "bytes": 3448,
+      "sha256": "59651883cb7a1c0b57f161eba3905849d3d5e476b34a7cc5c5ca776873266557"
+    },
+    "floral-v268r3j-juvenile-branch-collars/camellia-r3j4-collar-quality-audit.json": {
+      "bytes": 39858,
+      "sha256": "f7e13ffc9bc484d42a5c3cb181b5e21ba7da28a3e52d7f4e36e88ed3f6077cbe"
+    },
+    "floral-v268r3j-juvenile-branch-collars/cold_replay_r3j4_ordinary_source.py": {
+      "bytes": 1885,
+      "sha256": "03f6bd20cb77a1cf6fe9949e796b1a6a9f1b6ec3d7abfd40a7fe1670fd831507"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepare_age_sized_branch_collar_source.py": {
+      "bytes": 4551,
+      "sha256": "290a1ad602e0c044e3c5cc1627415380b149f29ae8852c73984bc45a06ce5992"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepare_collar_clearance_solution_source.py": {
+      "bytes": 2066,
+      "sha256": "ffa52cd4901301bb40f65174756b199bf06e1a7dd50a4fc0c2b8fc9bb4f41762"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepare_developmental_collar_spacing_source.py": {
+      "bytes": 2366,
+      "sha256": "405ee98b5387d77edd4bf76228ab7fa75d7a0617853dcb915f5ac7f709bf496f"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepare_subset_safe_collar_source.py": {
+      "bytes": 1685,
+      "sha256": "7c93106a56e012adcdcf0cb0b67b06d3c422b0c0e340292f2be8072af2d8979c"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepare_young_leaf_posture_source.py": {
+      "bytes": 2696,
+      "sha256": "33d9cb82f9c5be313424166de144514efce16c770f6624241a1537d56749391a"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepared-r3j-juvenile-collar-source-hashes.json": {
+      "bytes": 2780,
+      "sha256": "cddb7dcde089ec7508ab351add02f6deaf4f8bc53870369a8853590ef5b167d2"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepared-r3j1-subset-collar-source-hashes.json": {
+      "bytes": 2711,
+      "sha256": "fccd960b1904acd3665b906fc60dcadea7ed4caaa68e828ffbc296073daa4205"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepared-r3j2-clear-collar-source-hashes.json": {
+      "bytes": 2887,
+      "sha256": "293b154b887d85645e2f5d07507ad44065d1f8d3d080c97d23d2bbd4f7fb6efd"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepared-r3j3-soft-leaf-posture-source-hashes.json": {
+      "bytes": 2733,
+      "sha256": "70f20d1e9a6c6eec7f85b003814ddc8eade1f4c0ae9c527673572987c950a4bd"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepared-r3j4-developmental-spacing-source-hashes.json": {
+      "bytes": 2778,
+      "sha256": "d7817c379ca89d3764b4b0f6623ca937b5a544a1f103f9b6c3202acd10cc743c"
+    },
+    "floral-v268r3j-juvenile-branch-collars/rhododendron-r3j-scout-clear-23-068.json": {
+      "bytes": 18588,
+      "sha256": "146f24c3ef8af53352cdc2988a4414a32a69b61d93727ff07d43dc5c0a064b6b"
+    },
+    "floral-v268r3j-juvenile-branch-collars/rhododendron-r3j4-collar-quality-audit.json": {
+      "bytes": 39781,
+      "sha256": "eafaf4add6239bba560aac6f402eb0649903b94cf53231c56d0e0641c1d5872a"
+    },
+    "floral-v268r3j-juvenile-branch-collars/rhododendron-r3j4-intermediate-collar-audit.json": {
+      "bytes": 62750,
+      "sha256": "5bd26115cfc4fcf921a5e3c54fd96b04356ffecfd09a348f4206b4e3724d0ff4"
+    },
+    "floral-v268r3j-juvenile-branch-collars/rhododendron-r3j4-raw-petiole-audit.json": {
+      "bytes": 449,
+      "sha256": "1a24617b1b4976d2aef293755b8db3723e43274d345251fe33331132611d6684"
+    },
+    "floral-v268r3j-juvenile-branch-collars/seal_j4_native_source_contract.py": {
+      "bytes": 2070,
+      "sha256": "e5fe8e6259ee190fb106f19c28045405ad8b0d91f22f2c3b2eb12bc5ea5e98d7"
+    }
+  },
+  "scope": "Additive ordinary source closure: exact cold H3 plus J4 5-stage replay; actual Rhodo full source gates, Cam landmark gate; no native/art."
+}
