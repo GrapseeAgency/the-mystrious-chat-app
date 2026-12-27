@@ -1,0 +1,11 @@
+{
+  "actual_mature_source_maximum_physical_relief_m": 0.010033923885628017,
+  "actual_max_mature_physical_center_height_m": 0.009953927500971196,
+  "actual_minimum_visible_both_diagonal_point_support_clearance_m": 7.997995926677429e-05,
+  "actual_plate_count": 264,
+  "new_plan_sha256": "0c54a0afe9dd8b23ee2b50594d08babcdbfeb65c776540bb308c56f922454a45",
+  "schema": "anuxeve.ginkgo.v531-rounded-root-thicker-physical-cortex-point-support-source",
+  "scope": "New actual physical irregular mature plate geometry attached to exact new rounded root/mother wood source, all20 actual source keys point support. Interior surface and native/optics separate.",
+  "source_new_root_geometry_sha256": "e8dd21f1cff029a1ed1023a7219b99bf352f85e5d00151819597f5986c625416",
+  "source_original_cortex_v52_plan_sha256": "40c867694c13ec535d9806a6182a23673226c82c21e5e75388064516628260a4"
+}

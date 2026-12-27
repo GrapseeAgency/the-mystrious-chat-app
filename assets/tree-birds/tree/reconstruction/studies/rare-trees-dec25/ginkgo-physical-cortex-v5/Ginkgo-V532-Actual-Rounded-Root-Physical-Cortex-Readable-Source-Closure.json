@@ -1,0 +1,66 @@
+{
+  "files": [
+    {
+      "bytes": 5492,
+      "path": "ginkgo-physical-cortex-v5/ginkgo_v531_physical_cortex_rounded_root_source.py",
+      "sha256": "53089454db63ec3c8d38bba59bc7fb578680c344a771c37a2e4a7e7d5e9d4759"
+    },
+    {
+      "bytes": 568633,
+      "path": "ginkgo-physical-cortex-v5/Ginkgo-Physical-Cortex-V531-Rounded-Root-Plan.json",
+      "sha256": "0c54a0afe9dd8b23ee2b50594d08babcdbfeb65c776540bb308c56f922454a45"
+    },
+    {
+      "bytes": 872,
+      "path": "ginkgo-physical-cortex-v5/Ginkgo-Physical-Cortex-V531-Rounded-Root-Point-Support-Proof.json",
+      "sha256": "a066fc03d3b733fcfd25c7382d7c14b6ed2fa4d176cde8428eaeb40a79558629"
+    },
+    {
+      "bytes": 6967,
+      "path": "ginkgo-physical-cortex-v5/audit_ginkgo_cortex_interiors_v531.py",
+      "sha256": "8db7dda7799d8621251d7a2950db4a9a0c7b0b66a7ffb441c136ec900e041130"
+    },
+    {
+      "bytes": 70116,
+      "path": "ginkgo-physical-cortex-v5/Ginkgo-Physical-Cortex-V531-Rounded-Root-Strict-Interiors-Proof.json",
+      "sha256": "42c6e8a424b93d45644b6d941483eb0c10441b9c2dd46361609eaa109b52a87f"
+    },
+    {
+      "bytes": 3635,
+      "path": "ginkgo-physical-cortex-v5/filter_ginkgo_physical_cortex_v532.py",
+      "sha256": "8dd3f8d950c7c4851b794a7732b85694a4ee8c5cb1fddba0aeb54acb9b905855"
+    },
+    {
+      "bytes": 523118,
+      "path": "ginkgo-physical-cortex-v5/Ginkgo-Physical-Cortex-V532-Rounded-Root-Filtered-Plan.json",
+      "sha256": "41e4964b8d30f0438ec993fe329e85b854607976234d89339440f92d1d73c9d5"
+    },
+    {
+      "bytes": 6967,
+      "path": "ginkgo-physical-cortex-v5/audit_ginkgo_cortex_interiors_v532.py",
+      "sha256": "323f0226a78839171e19e36f84f624ff76f46cd26b6b679de100daccd25c1dda"
+    },
+    {
+      "bytes": 8122,
+      "path": "ginkgo-physical-cortex-v5/Ginkgo-Physical-Cortex-V532-Rounded-Root-Strict-Interiors-Proof.json",
+      "sha256": "51d932ad4f59a62cb9ba15680d7c505d26525d48818e7397fade831e254438f3"
+    },
+    {
+      "bytes": 485226,
+      "path": "ginkgo-physical-cortex-v5/Ginkgo-Physical-Cortex-V52-Filtered-Plan.json",
+      "sha256": "40c867694c13ec535d9806a6182a23673226c82c21e5e75388064516628260a4"
+    },
+    {
+      "bytes": 9897,
+      "path": "ginkgo-physical-cortex-v5/ginkgo_physical_cortex_v51_prebirth.py",
+      "sha256": "a0f0d1d7f32ced9790738f2f4476681bfc50f5ab73c59d2ee0690bbe2684be49"
+    },
+    {
+      "bytes": 3287,
+      "path": "ginkgo-visible-root-taper-v4/Ginkgo-V46-V461-Rounded-Root-Physical-Source-Closure.json",
+      "sha256": "2c2faecc1857b44948fefbb6d40fda98684ec2019308d2eb917a049a283519e1"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v532-actual-rounded-root-physical-cortex-readable-source-closure",
+  "scope": "Actual full source both-diagonal strict screen after exact V531 negative filter, source only; parent V46 native/independent stock, new physical cortex author and optics pending. Numerical readable plan retained. All paths relative project root."
+}

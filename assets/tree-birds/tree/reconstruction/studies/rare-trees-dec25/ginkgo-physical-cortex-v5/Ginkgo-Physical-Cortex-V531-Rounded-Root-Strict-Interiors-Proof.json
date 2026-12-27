@@ -1,0 +1,3208 @@
+{
+  "actual_source_cache_sha256": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a",
+  "actual_source_plan_sha256": "0c54a0afe9dd8b23ee2b50594d08babcdbfeb65c776540bb308c56f922454a45",
+  "actual_source_plate_count": 264,
+  "elapsed_s": 79.296,
+  "failures": [
+    {
+      "age": 0.6054999999999999,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.6054999999999999,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.635,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.635,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.663,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.663,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.663,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.663,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.691,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.691,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.691,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.691,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.7195,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.7195,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.7195,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.7195,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.7195,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.7195,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.748,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.748,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.748,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.748,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.748,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.748,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.748,
+      "original_source_face": 97,
+      "plate": 7,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.748,
+      "original_source_face": 97,
+      "plate": 7,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.748,
+      "original_source_face": 132,
+      "plate": 23,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.748,
+      "original_source_face": 132,
+      "plate": 23,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.748,
+      "original_source_face": 172,
+      "plate": 44,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.748,
+      "original_source_face": 172,
+      "plate": 44,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.748,
+      "original_source_face": 199,
+      "plate": 57,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.748,
+      "original_source_face": 199,
+      "plate": 57,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.7775000000000001,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.7775000000000001,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.7775000000000001,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.7775000000000001,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.7775000000000001,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.7775000000000001,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.7775000000000001,
+      "original_source_face": 96,
+      "plate": 6,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.7775000000000001,
+      "original_source_face": 96,
+      "plate": 6,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.7775000000000001,
+      "original_source_face": 97,
+      "plate": 7,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.7775000000000001,
+      "original_source_face": 97,
+      "plate": 7,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.7775000000000001,
+      "original_source_face": 113,
+      "plate": 15,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.7775000000000001,
+      "original_source_face": 113,
+      "plate": 15,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.7775000000000001,
+      "original_source_face": 132,
+      "plate": 23,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.7775000000000001,
+      "original_source_face": 132,
+      "plate": 23,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.7775000000000001,
+      "original_source_face": 155,
+      "plate": 37,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.7775000000000001,
+      "original_source_face": 155,
+      "plate": 37,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.7775000000000001,
+      "original_source_face": 172,
+      "plate": 44,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.7775000000000001,
+      "original_source_face": 172,
+      "plate": 44,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.7775000000000001,
+      "original_source_face": 199,
+      "plate": 57,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.7775000000000001,
+      "original_source_face": 199,
+      "plate": 57,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.807,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.807,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.807,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.807,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.807,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.807,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.807,
+      "original_source_face": 88,
+      "plate": 2,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.807,
+      "original_source_face": 88,
+      "plate": 2,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.807,
+      "original_source_face": 96,
+      "plate": 6,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.807,
+      "original_source_face": 96,
+      "plate": 6,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.807,
+      "original_source_face": 97,
+      "plate": 7,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.807,
+      "original_source_face": 97,
+      "plate": 7,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.807,
+      "original_source_face": 113,
+      "plate": 15,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.807,
+      "original_source_face": 113,
+      "plate": 15,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.807,
+      "original_source_face": 132,
+      "plate": 23,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.807,
+      "original_source_face": 132,
+      "plate": 23,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.807,
+      "original_source_face": 155,
+      "plate": 37,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.807,
+      "original_source_face": 155,
+      "plate": 37,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.807,
+      "original_source_face": 172,
+      "plate": 44,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.807,
+      "original_source_face": 172,
+      "plate": 44,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.807,
+      "original_source_face": 199,
+      "plate": 57,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.807,
+      "original_source_face": 199,
+      "plate": 57,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 100,
+      "plate": 9,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 100,
+      "plate": 9,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 88,
+      "plate": 2,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 88,
+      "plate": 2,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 96,
+      "plate": 6,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 96,
+      "plate": 6,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 97,
+      "plate": 7,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 97,
+      "plate": 7,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 109,
+      "plate": 13,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 109,
+      "plate": 13,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 113,
+      "plate": 15,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 113,
+      "plate": 15,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 132,
+      "plate": 23,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 132,
+      "plate": 23,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 155,
+      "plate": 37,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 155,
+      "plate": 37,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 172,
+      "plate": 44,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 172,
+      "plate": 44,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 199,
+      "plate": 57,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.8335,
+      "original_source_face": 199,
+      "plate": 57,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 100,
+      "plate": 9,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 100,
+      "plate": 9,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 121,
+      "plate": 20,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 121,
+      "plate": 20,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 88,
+      "plate": 2,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 88,
+      "plate": 2,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 96,
+      "plate": 6,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 96,
+      "plate": 6,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 97,
+      "plate": 7,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 97,
+      "plate": 7,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 109,
+      "plate": 13,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 109,
+      "plate": 13,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 113,
+      "plate": 15,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 113,
+      "plate": 15,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 115,
+      "plate": 16,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 115,
+      "plate": 16,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 132,
+      "plate": 23,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 132,
+      "plate": 23,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 139,
+      "plate": 27,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 139,
+      "plate": 27,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 155,
+      "plate": 37,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 155,
+      "plate": 37,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 172,
+      "plate": 44,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 172,
+      "plate": 44,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 199,
+      "plate": 57,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 199,
+      "plate": 57,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 3370,
+      "plate": 196,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.86,
+      "original_source_face": 3370,
+      "plate": 196,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 100,
+      "plate": 9,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 100,
+      "plate": 9,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 105,
+      "plate": 11,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 105,
+      "plate": 11,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 121,
+      "plate": 20,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 121,
+      "plate": 20,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 88,
+      "plate": 2,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 88,
+      "plate": 2,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 96,
+      "plate": 6,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 96,
+      "plate": 6,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 97,
+      "plate": 7,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 97,
+      "plate": 7,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 109,
+      "plate": 13,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 109,
+      "plate": 13,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 113,
+      "plate": 15,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 113,
+      "plate": 15,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 115,
+      "plate": 16,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 115,
+      "plate": 16,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 132,
+      "plate": 23,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 132,
+      "plate": 23,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 139,
+      "plate": 27,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 139,
+      "plate": 27,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 155,
+      "plate": 37,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 155,
+      "plate": 37,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 172,
+      "plate": 44,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 172,
+      "plate": 44,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 199,
+      "plate": 57,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 199,
+      "plate": 57,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 3370,
+      "plate": 196,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.883,
+      "original_source_face": 3370,
+      "plate": 196,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 93,
+      "plate": 3,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 93,
+      "plate": 3,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 100,
+      "plate": 9,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 100,
+      "plate": 9,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 105,
+      "plate": 11,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 105,
+      "plate": 11,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 121,
+      "plate": 20,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 121,
+      "plate": 20,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 88,
+      "plate": 2,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 88,
+      "plate": 2,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 96,
+      "plate": 6,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 96,
+      "plate": 6,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 97,
+      "plate": 7,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 97,
+      "plate": 7,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 109,
+      "plate": 13,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 109,
+      "plate": 13,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 113,
+      "plate": 15,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 113,
+      "plate": 15,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 115,
+      "plate": 16,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 115,
+      "plate": 16,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 132,
+      "plate": 23,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 132,
+      "plate": 23,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 139,
+      "plate": 27,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 139,
+      "plate": 27,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 155,
+      "plate": 37,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 155,
+      "plate": 37,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 172,
+      "plate": 44,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 172,
+      "plate": 44,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 199,
+      "plate": 57,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 199,
+      "plate": 57,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 3370,
+      "plate": 196,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 3370,
+      "plate": 196,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 93,
+      "plate": 3,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 93,
+      "plate": 3,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 100,
+      "plate": 9,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 100,
+      "plate": 9,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 105,
+      "plate": 11,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 105,
+      "plate": 11,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 121,
+      "plate": 20,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 121,
+      "plate": 20,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 88,
+      "plate": 2,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 88,
+      "plate": 2,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 96,
+      "plate": 6,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 96,
+      "plate": 6,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 97,
+      "plate": 7,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 97,
+      "plate": 7,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 109,
+      "plate": 13,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 109,
+      "plate": 13,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 113,
+      "plate": 15,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 113,
+      "plate": 15,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 115,
+      "plate": 16,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 115,
+      "plate": 16,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 132,
+      "plate": 23,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 132,
+      "plate": 23,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 139,
+      "plate": 27,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 139,
+      "plate": 27,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 155,
+      "plate": 37,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 155,
+      "plate": 37,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 162,
+      "plate": 40,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 162,
+      "plate": 40,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 172,
+      "plate": 44,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 172,
+      "plate": 44,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 199,
+      "plate": 57,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 199,
+      "plate": 57,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 3370,
+      "plate": 196,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 3370,
+      "plate": 196,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 93,
+      "plate": 3,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 93,
+      "plate": 3,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 100,
+      "plate": 9,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 100,
+      "plate": 9,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 105,
+      "plate": 11,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 105,
+      "plate": 11,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 121,
+      "plate": 20,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 121,
+      "plate": 20,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 88,
+      "plate": 2,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 88,
+      "plate": 2,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 96,
+      "plate": 6,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 96,
+      "plate": 6,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 97,
+      "plate": 7,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 97,
+      "plate": 7,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 109,
+      "plate": 13,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 109,
+      "plate": 13,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 113,
+      "plate": 15,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 113,
+      "plate": 15,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 115,
+      "plate": 16,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 115,
+      "plate": 16,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 132,
+      "plate": 23,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 132,
+      "plate": 23,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 139,
+      "plate": 27,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 139,
+      "plate": 27,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 155,
+      "plate": 37,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 155,
+      "plate": 37,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 162,
+      "plate": 40,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 162,
+      "plate": 40,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 172,
+      "plate": 44,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 172,
+      "plate": 44,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 199,
+      "plate": 57,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 199,
+      "plate": 57,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 3370,
+      "plate": 196,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 3370,
+      "plate": 196,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 93,
+      "plate": 3,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 93,
+      "plate": 3,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 100,
+      "plate": 9,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 100,
+      "plate": 9,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 105,
+      "plate": 11,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 105,
+      "plate": 11,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 121,
+      "plate": 20,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 121,
+      "plate": 20,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 88,
+      "plate": 2,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 88,
+      "plate": 2,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 96,
+      "plate": 6,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 96,
+      "plate": 6,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 97,
+      "plate": 7,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 97,
+      "plate": 7,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 109,
+      "plate": 13,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 109,
+      "plate": 13,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 113,
+      "plate": 15,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 113,
+      "plate": 15,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 115,
+      "plate": 16,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 115,
+      "plate": 16,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 132,
+      "plate": 23,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 132,
+      "plate": 23,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 139,
+      "plate": 27,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 139,
+      "plate": 27,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 155,
+      "plate": 37,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 155,
+      "plate": 37,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 162,
+      "plate": 40,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 162,
+      "plate": 40,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 172,
+      "plate": 44,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 172,
+      "plate": 44,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 199,
+      "plate": 57,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 199,
+      "plate": 57,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 3370,
+      "plate": 196,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 3370,
+      "plate": 196,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 93,
+      "plate": 3,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 93,
+      "plate": 3,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 100,
+      "plate": 9,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 100,
+      "plate": 9,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 105,
+      "plate": 11,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 105,
+      "plate": 11,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 121,
+      "plate": 20,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 121,
+      "plate": 20,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 135,
+      "plate": 25,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 147,
+      "plate": 32,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 177,
+      "plate": 47,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 88,
+      "plate": 2,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 88,
+      "plate": 2,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 96,
+      "plate": 6,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 96,
+      "plate": 6,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 97,
+      "plate": 7,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 97,
+      "plate": 7,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 109,
+      "plate": 13,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 109,
+      "plate": 13,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 113,
+      "plate": 15,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 113,
+      "plate": 15,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 115,
+      "plate": 16,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 115,
+      "plate": 16,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 132,
+      "plate": 23,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 132,
+      "plate": 23,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 139,
+      "plate": 27,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 139,
+      "plate": 27,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 155,
+      "plate": 37,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 155,
+      "plate": 37,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 162,
+      "plate": 40,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 162,
+      "plate": 40,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 172,
+      "plate": 44,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 172,
+      "plate": 44,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 199,
+      "plate": 57,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 199,
+      "plate": 57,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 3370,
+      "plate": 196,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 3370,
+      "plate": 196,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 1
+    }
+  ],
+  "original_local_wood_faces": 2415,
+  "original_local_wood_triangles_each_diagonal": [
+    4794,
+    4794
+  ],
+  "samples": [
+    {
+      "actual_broad_triangle_pairs": 0,
+      "age": 0.0,
+      "both_actual_native_plate_age_alpha_zero": true,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "age": 0.019,
+      "both_actual_native_plate_age_alpha_zero": true,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "age": 0.038,
+      "both_actual_native_plate_age_alpha_zero": true,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "age": 0.0605,
+      "both_actual_native_plate_age_alpha_zero": true,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "age": 0.083,
+      "both_actual_native_plate_age_alpha_zero": true,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "age": 0.10650000000000001,
+      "both_actual_native_plate_age_alpha_zero": true,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "age": 0.13,
+      "both_actual_native_plate_age_alpha_zero": true,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "age": 0.155,
+      "both_actual_native_plate_age_alpha_zero": true,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "age": 0.18,
+      "both_actual_native_plate_age_alpha_zero": true,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "age": 0.208,
+      "both_actual_native_plate_age_alpha_zero": true,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "age": 0.236,
+      "both_actual_native_plate_age_alpha_zero": true,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "age": 0.263,
+      "both_actual_native_plate_age_alpha_zero": true,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "age": 0.29,
+      "both_actual_native_plate_age_alpha_zero": true,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 67592,
+      "age": 0.3175,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 67939,
+      "age": 0.345,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 68216,
+      "age": 0.3745,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 68410,
+      "age": 0.404,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 68589,
+      "age": 0.43200000000000005,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 68812,
+      "age": 0.46,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 69127,
+      "age": 0.488,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 69473,
+      "age": 0.516,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 70234,
+      "age": 0.546,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 70967,
+      "age": 0.576,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 71437,
+      "age": 0.6054999999999999,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 4
+    },
+    {
+      "actual_broad_triangle_pairs": 72147,
+      "age": 0.635,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 4
+    },
+    {
+      "actual_broad_triangle_pairs": 72618,
+      "age": 0.663,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 8
+    },
+    {
+      "actual_broad_triangle_pairs": 73351,
+      "age": 0.691,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 8
+    },
+    {
+      "actual_broad_triangle_pairs": 74039,
+      "age": 0.7195,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 12
+    },
+    {
+      "actual_broad_triangle_pairs": 74741,
+      "age": 0.748,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 28
+    },
+    {
+      "actual_broad_triangle_pairs": 75400,
+      "age": 0.7775000000000001,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 40
+    },
+    {
+      "actual_broad_triangle_pairs": 76191,
+      "age": 0.807,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 44
+    },
+    {
+      "actual_broad_triangle_pairs": 76485,
+      "age": 0.8335,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 52
+    },
+    {
+      "actual_broad_triangle_pairs": 76911,
+      "age": 0.86,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 68
+    },
+    {
+      "actual_broad_triangle_pairs": 77014,
+      "age": 0.883,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 72
+    },
+    {
+      "actual_broad_triangle_pairs": 77183,
+      "age": 0.906,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 76
+    },
+    {
+      "actual_broad_triangle_pairs": 77346,
+      "age": 0.9305,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 80
+    },
+    {
+      "actual_broad_triangle_pairs": 77427,
+      "age": 0.955,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 80
+    },
+    {
+      "actual_broad_triangle_pairs": 77485,
+      "age": 0.9775,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 80
+    },
+    {
+      "actual_broad_triangle_pairs": 77545,
+      "age": 1.0,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 80
+    }
+  ],
+  "schema": "anuxeve.ginkgo.physical-cortex-v531-strict-interiors-source",
+  "scope": "Strict transverse plate-vs-original local wood and plate-vs-other-plate triangle crossing checks, both triangulations of source and plate faces, all actually visible source key/midpoint meshes; invisible prebirth shapes explicitly excluded. Coplanar/tangency and arbitrary time not certified; native/optics separate."
+}

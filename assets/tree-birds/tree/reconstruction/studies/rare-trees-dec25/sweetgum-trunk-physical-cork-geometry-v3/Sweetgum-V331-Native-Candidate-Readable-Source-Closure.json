@@ -1,0 +1,26 @@
+{
+  "files": [
+    {
+      "bytes": 3723,
+      "path": "sweetgum-trunk-physical-cork-geometry-v3/Sweetgum-V331-V221-Actual-Physical-Cork-Soil-Readable-Source-Closure.json",
+      "sha256": "2c0dbd0702a65e7ae31670656c66eee583295890fbfaac2c84b0f51d581fe4ab"
+    },
+    {
+      "bytes": 11841,
+      "path": "sweetgum-trunk-physical-cork-geometry-v3/apply_sweetgum_physical_cork_native_v331.py",
+      "sha256": "04df2dbfadd30cb550f52cac1b0d3fda0afa386da23a37577fb12a010d3d78ae"
+    },
+    {
+      "bytes": 10846,
+      "path": "sweetgum-trunk-physical-cork-geometry-v3/stock_sweetgum_physical_cork_v331.py",
+      "sha256": "b354952877ee8d6749c95be833c85d4530675abaaab184302bafe6d54a5ccd40"
+    },
+    {
+      "bytes": 11340,
+      "path": "sweetgum-trunk-physical-cork-geometry-v3/guard_sweetgum_physical_cork_v331_author_stock.py",
+      "sha256": "03eda1702241cf0b5d00947711e51d6d63461894d59d11311448ec0f85d0cf46"
+    }
+  ],
+  "schema": "anuxeve.actual-physical-cortex-native-candidate-source-closure",
+  "scope": "Exact actual V331 mature physical cork geometry combined with restrained V31 angular cortex atlas candidate after actual V22 full stock. Native/optics pending; no visual acceptance."
+}

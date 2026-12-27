@@ -1,0 +1,169 @@
+{
+  "actual_candidate_grass_blade_clearance_all_exact": true,
+  "actual_new_intersecting_conservative_footprint_rows": [],
+  "actual_new_mature_wood_sha256": "995b8cfb7e1e76b5d06566004301c692204fbf98ec2b09e31c0ee820f88c2d27",
+  "actual_new_source_interval_witnesses": [
+    {
+      "source_dates": [
+        1,
+        9
+      ],
+      "swept_near_grade_face_envelopes": 205257
+    },
+    {
+      "source_dates": [
+        9,
+        18
+      ],
+      "swept_near_grade_face_envelopes": 10886
+    },
+    {
+      "source_dates": [
+        18,
+        28
+      ],
+      "swept_near_grade_face_envelopes": 10891
+    },
+    {
+      "source_dates": [
+        28,
+        38
+      ],
+      "swept_near_grade_face_envelopes": 10892
+    },
+    {
+      "source_dates": [
+        38,
+        48
+      ],
+      "swept_near_grade_face_envelopes": 10894
+    },
+    {
+      "source_dates": [
+        48,
+        58
+      ],
+      "swept_near_grade_face_envelopes": 10894
+    },
+    {
+      "source_dates": [
+        58,
+        70
+      ],
+      "swept_near_grade_face_envelopes": 10894
+    },
+    {
+      "source_dates": [
+        70,
+        82
+      ],
+      "swept_near_grade_face_envelopes": 10895
+    },
+    {
+      "source_dates": [
+        82,
+        96
+      ],
+      "swept_near_grade_face_envelopes": 10895
+    },
+    {
+      "source_dates": [
+        96,
+        106
+      ],
+      "swept_near_grade_face_envelopes": 10896
+    },
+    {
+      "source_dates": [
+        106,
+        111
+      ],
+      "swept_near_grade_face_envelopes": 10896
+    },
+    {
+      "source_dates": [
+        111,
+        117
+      ],
+      "swept_near_grade_face_envelopes": 10896
+    },
+    {
+      "source_dates": [
+        117,
+        129
+      ],
+      "swept_near_grade_face_envelopes": 10896
+    },
+    {
+      "source_dates": [
+        129,
+        132
+      ],
+      "swept_near_grade_face_envelopes": 10896
+    },
+    {
+      "source_dates": [
+        132,
+        138
+      ],
+      "swept_near_grade_face_envelopes": 10896
+    },
+    {
+      "source_dates": [
+        138,
+        148
+      ],
+      "swept_near_grade_face_envelopes": 10896
+    },
+    {
+      "source_dates": [
+        148,
+        161
+      ],
+      "swept_near_grade_face_envelopes": 10893
+    },
+    {
+      "source_dates": [
+        161,
+        169
+      ],
+      "swept_near_grade_face_envelopes": 10882
+    },
+    {
+      "source_dates": [
+        169,
+        193
+      ],
+      "swept_near_grade_face_envelopes": 10864
+    },
+    {
+      "source_dates": [
+        193,
+        226
+      ],
+      "swept_near_grade_face_envelopes": 10822
+    },
+    {
+      "source_dates": [
+        226,
+        254
+      ],
+      "swept_near_grade_face_envelopes": 10762
+    },
+    {
+      "source_dates": [
+        254,
+        282
+      ],
+      "swept_near_grade_face_envelopes": 10719
+    }
+  ],
+  "actual_old_terrain_sha256": "3845335b016dd01e0aeef48670ff278ca9a95146629a506d7fc66cee6abadfc2",
+  "actual_original_grass_mesh_source_sha256": "7926e18c3750f3ca75e0f6502c9d607baa776483f526e4174e13388cc81fdf69",
+  "kind": "Actual V9 Fagus source grass compatibility, independently replayed all 7400 grass blades; no native/optics",
+  "nativeStarted": false,
+  "original_grass_blade_rows": 7400,
+  "original_grass_source_proof_sha256": "6c0b8ccee3b4ffe96a188b8b750772c911861cc2e8c5ee842a3a56e061623922",
+  "physical_relief_source_proof_sha256": "bae1ed86f41156385598d77305e879e8d33e495316e29ba218238342a3fbfe88",
+  "wallSeconds": 147.59
+}

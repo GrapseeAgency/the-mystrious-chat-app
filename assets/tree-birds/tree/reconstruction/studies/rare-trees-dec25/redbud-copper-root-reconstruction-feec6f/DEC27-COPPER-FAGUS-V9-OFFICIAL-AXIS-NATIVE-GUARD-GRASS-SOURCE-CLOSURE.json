@@ -1,0 +1,85 @@
+{
+  "kind": "Actual V9 full source geometry, independent official exact axis and grass PASS, bounded native author and independent stock guards ready after actual V4 independent saved stock; no native or optical acceptance claimed. Larger V10 search diagnostic only pending",
+  "members": [
+    {
+      "bytes": 1643,
+      "path": "DEC27-COPPER-FAGUS-AERIAL-CONTACT-V9-COMPLETE-SOURCE-GATE.json",
+      "sha256": "40c2b39ff85a816690ab878d62bfece125965344952682dd548cad0259b2e972"
+    },
+    {
+      "bytes": 6392,
+      "path": "COPPER-FAGUS-AERIAL-COLLAR-LOCAL-CONTACT-AXIS-V9-PROOF.json",
+      "sha256": "2b69b6a1ca9d9a3f56266661052ae56e94c9e9d1a874ccd73d4b3fcc5529e0ff"
+    },
+    {
+      "bytes": 3488,
+      "path": "COPPER-FAGUS-AERIAL-COLLAR-LOCAL-CONTACT-GROUNDCOVER-V9-PROOF.json",
+      "sha256": "17780ed50f7183e581e09de5154b44a16209452c7552c41b651508cb8b7f1a14"
+    },
+    {
+      "bytes": 31060,
+      "path": "COPPER-FAGUS-COLLAR-SADDLE-GEOMETRY-DIAGNOSTIC-V1.json",
+      "sha256": "3e86727404a13022ee3830863643a4c4b5178db092228862a914df3cca619bcd"
+    },
+    {
+      "bytes": 3959,
+      "path": "copper_fagus_collar_saddle_geometry_diagnostic_v1.py",
+      "sha256": "316fb671444a7a7c59476d790bf5f8bcfa825076dddb38d537188c2cbf5304c0"
+    },
+    {
+      "bytes": 8712,
+      "path": "patch_reconstructed_copper_fagus_aerial_collar_contact_v9.py",
+      "sha256": "1e657851b0e083ba4e04579be6843b77871273781b47481f54316d82da0333be"
+    },
+    {
+      "bytes": 3928,
+      "path": "probe_reconstructed_copper_fagus_aerial_collar_contact_v9.py",
+      "sha256": "b109f0386701156c2b374e5cd38b0527afce755bef941fbb02b43b44f6c3790b"
+    },
+    {
+      "bytes": 5491,
+      "path": "run_reconstructed_copper_fagus_aerial_collar_contact_v9.py",
+      "sha256": "9b05b8e49c48ca2c68cb81334a381026ddd00c7415d5ecd2900a9837532b00a5"
+    },
+    {
+      "bytes": 3735,
+      "path": "run_reconstructed_copper_fagus_aerial_collar_contact_v9_stock.py",
+      "sha256": "85e175837494725102dfe02287e58c47cd26428853273d9e16fc517579deed80"
+    },
+    {
+      "bytes": 10807,
+      "path": "probe_reconstructed_physical_art_optic_v5.py",
+      "sha256": "1b1c06a5395ac0aff4071eaa484817c9bbcccfd501c353e55f03e8591bd71ed3"
+    },
+    {
+      "bytes": 4280,
+      "path": "run_reconstructed_physical_art_optic_v5.py",
+      "sha256": "b01e0ede88ad9d69ead0ebd5dca8c78a9adf1ca04d08dfe4813f2f25a6aa169d"
+    },
+    {
+      "bytes": 11613,
+      "path": "patch_reconstructed_root_clear_groundcover_v6.py",
+      "sha256": "6565568267a471a563dca6628db60d8ba7caf14714ab2dbf1c4cda6bcddcbb73"
+    },
+    {
+      "bytes": 5144,
+      "path": "probe_reconstructed_root_clear_groundcover_v6.py",
+      "sha256": "620910aab428e190cec35927c3562e6fb3542122d05a72a744406c13b41828bc"
+    },
+    {
+      "bytes": 5250,
+      "path": "run_reconstructed_root_clear_groundcover_v6.py",
+      "sha256": "c49c75543dfa3fc61d3561d25f061b17517bd43e545046b0e7faec34cd9bed19"
+    },
+    {
+      "bytes": 3681,
+      "path": "run_reconstructed_root_clear_groundcover_stock_v6.py",
+      "sha256": "b42b87d2dd0310c8baa1b20e843347eba6dc26894516af58257b580824195868"
+    },
+    {
+      "bytes": 7952,
+      "path": "copper_fagus_whole_primary_anchor_search_v10.py",
+      "sha256": "3dd658bc6c3e31ea0211988e6be6f3cedd6fc566c7d1927ade3aa26a322b03b4"
+    }
+  ]
+}

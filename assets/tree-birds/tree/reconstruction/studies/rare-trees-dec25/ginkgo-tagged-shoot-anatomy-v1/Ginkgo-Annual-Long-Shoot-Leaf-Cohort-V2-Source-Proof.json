@@ -1,0 +1,158 @@
+{
+  "actual_first_visible_year_counts": {
+    "0": 41,
+    "1": 11748
+  },
+  "actual_new_repeated_old_long_shoot_attached_leaf_frame_count": 0,
+  "actual_original_first_attachment_preserved_count": 11789,
+  "actual_plan_sha256": "34184d104be7fb7902503ccf2ecdb01ec04b049ddb9fc8c8200511683e76a307",
+  "actual_repeated_old_long_shoot_attached_leaf_frame_count": 1638976,
+  "actual_saved_frame_count": 640,
+  "actual_source_lifecycle_witness_frames": [
+    {
+      "actual_new_tagged_long_ids": [],
+      "actual_old_tagged_long_ids": [],
+      "actual_season_clock": 0.6438628426171648,
+      "frame": 129,
+      "new_annual_long_shoot_attached_rows": 0,
+      "old_all_long_shoot_attached_rows": 0
+    },
+    {
+      "actual_new_tagged_long_ids": [
+        51356,
+        51357,
+        51358
+      ],
+      "actual_old_tagged_long_ids": [
+        51356,
+        51357,
+        51358
+      ],
+      "actual_season_clock": 0.7300000190734863,
+      "frame": 145,
+      "new_annual_long_shoot_attached_rows": 9,
+      "old_all_long_shoot_attached_rows": 9
+    },
+    {
+      "actual_new_tagged_long_ids": [],
+      "actual_old_tagged_long_ids": [],
+      "actual_season_clock": 0.9819999933242798,
+      "frame": 175,
+      "new_annual_long_shoot_attached_rows": 0,
+      "old_all_long_shoot_attached_rows": 0
+    },
+    {
+      "actual_new_tagged_long_ids": [],
+      "actual_old_tagged_long_ids": [],
+      "actual_season_clock": 1.1330000162124634,
+      "frame": 196,
+      "new_annual_long_shoot_attached_rows": 0,
+      "old_all_long_shoot_attached_rows": 0
+    },
+    {
+      "actual_new_tagged_long_ids": [],
+      "actual_old_tagged_long_ids": [
+        51356,
+        51357,
+        51358
+      ],
+      "actual_season_clock": 1.3300000429153442,
+      "frame": 226,
+      "new_annual_long_shoot_attached_rows": 4123,
+      "old_all_long_shoot_attached_rows": 4164
+    },
+    {
+      "actual_new_tagged_long_ids": [],
+      "actual_old_tagged_long_ids": [
+        51356,
+        51357,
+        51358
+      ],
+      "actual_season_clock": 1.5140000581741333,
+      "frame": 264,
+      "new_annual_long_shoot_attached_rows": 11748,
+      "old_all_long_shoot_attached_rows": 11789
+    },
+    {
+      "actual_new_tagged_long_ids": [],
+      "actual_old_tagged_long_ids": [
+        51356,
+        51357,
+        51358
+      ],
+      "actual_season_clock": 1.656999945640564,
+      "frame": 304,
+      "new_annual_long_shoot_attached_rows": 11748,
+      "old_all_long_shoot_attached_rows": 11789
+    },
+    {
+      "actual_new_tagged_long_ids": [],
+      "actual_old_tagged_long_ids": [],
+      "actual_season_clock": 1.940000057220459,
+      "frame": 390,
+      "new_annual_long_shoot_attached_rows": 0,
+      "old_all_long_shoot_attached_rows": 0
+    },
+    {
+      "actual_new_tagged_long_ids": [],
+      "actual_old_tagged_long_ids": [
+        51356,
+        51357,
+        51358
+      ],
+      "actual_season_clock": 2.312999963760376,
+      "frame": 467,
+      "new_annual_long_shoot_attached_rows": 0,
+      "old_all_long_shoot_attached_rows": 11789
+    },
+    {
+      "actual_new_tagged_long_ids": [],
+      "actual_old_tagged_long_ids": [
+        51356,
+        51357,
+        51358
+      ],
+      "actual_season_clock": 2.5299602704892923,
+      "frame": 506,
+      "new_annual_long_shoot_attached_rows": 0,
+      "old_all_long_shoot_attached_rows": 11789
+    },
+    {
+      "actual_new_tagged_long_ids": [],
+      "actual_old_tagged_long_ids": [
+        51356,
+        51357
+      ],
+      "actual_season_clock": 2.8310000896453857,
+      "frame": 585,
+      "new_annual_long_shoot_attached_rows": 0,
+      "old_all_long_shoot_attached_rows": 1533
+    },
+    {
+      "actual_new_tagged_long_ids": [],
+      "actual_old_tagged_long_ids": [],
+      "actual_season_clock": 2.971362227229056,
+      "frame": 615,
+      "new_annual_long_shoot_attached_rows": 0,
+      "old_all_long_shoot_attached_rows": 0
+    },
+    {
+      "actual_new_tagged_long_ids": [],
+      "actual_old_tagged_long_ids": [
+        51356,
+        51357,
+        51358
+      ],
+      "actual_season_clock": 3.319999933242798,
+      "frame": 640,
+      "new_annual_long_shoot_attached_rows": 0,
+      "old_all_long_shoot_attached_rows": 11789
+    }
+  ],
+  "actual_source_long_leaf_rows": 11789,
+  "actual_source_long_shoot_count": 3090,
+  "actual_source_short_spur_leaf_rows_unchanged": 57732,
+  "actual_tagged_negative_sha256": "80e2916c418bb5b513080b9df9f179afd44d9d18404724e2548b0a8e71ac2510",
+  "schema": "anuxeve.ginkgo.annual-long-shoot-leaf-cohort-v2-source-proof",
+  "scope": "All 11789 actual long axis leaves restricted to true first observed season; exact stable IDs unchanged. Independent native leaf/litter/bud gate and actual visuals still required; existing genuine short-spur rows exactly untouched."
+}

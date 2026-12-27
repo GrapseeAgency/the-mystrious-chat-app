@@ -1,0 +1,727 @@
+{
+  "actualRecords": [
+    {
+      "actualGeometrySHA256": "0d80938ecf3237562449f2037d6c0b26ca71e79c47bf5b826ccac0a90ae11b2d",
+      "actualHostToShaftAxialChordMaximumM": 0.3756556546566293,
+      "actualHostToShaftAxialChordMinimumM": -0.28127288416831386,
+      "actualHostToShaftBackwardAxialChordCount": 10,
+      "actualRings": [
+        {
+          "angularCorrespondenceRmsDeg": 73.12795536940972,
+          "perimeterMeanRadiusM": 0.4295586019572859,
+          "projectedAngularWindingTurns": 1.0000000000000002,
+          "projectedMaximumAbsoluteAngularStepDeg": 141.93943153159623,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualHostApertureBoundary"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 62.18463761391625,
+          "perimeterMeanRadiusM": 0.2657023856215774,
+          "projectedAngularWindingTurns": 1.0000000000000002,
+          "projectedMaximumAbsoluteAngularStepDeg": 110.35416304331366,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualTransition1"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 27.494975609581388,
+          "perimeterMeanRadiusM": 0.13239311079914995,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 58.674777072544885,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualTransition2"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 0.0,
+          "perimeterMeanRadiusM": 0.10178102518315005,
+          "projectedAngularWindingTurns": 1.0000000000000002,
+          "projectedMaximumAbsoluteAngularStepDeg": 18.61366585010227,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualBranchFirstShaft"
+        }
+      ],
+      "actualShaftRadiusM": 0.10245975329838312,
+      "actualShaftVersusHostPatchNormalDot": 0.7621919882992073,
+      "branch": "arm/01",
+      "frame": 138
+    },
+    {
+      "actualGeometrySHA256": "0d80938ecf3237562449f2037d6c0b26ca71e79c47bf5b826ccac0a90ae11b2d",
+      "actualHostToShaftAxialChordMaximumM": 0.3350228010961365,
+      "actualHostToShaftAxialChordMinimumM": -0.278653759833134,
+      "actualHostToShaftBackwardAxialChordCount": 8,
+      "actualRings": [
+        {
+          "angularCorrespondenceRmsDeg": 71.99193789491729,
+          "perimeterMeanRadiusM": 0.3098278052855473,
+          "projectedAngularWindingTurns": 0.9999999999999999,
+          "projectedMaximumAbsoluteAngularStepDeg": 88.50390528144382,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 18,
+          "surface": "actualHostApertureBoundary"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 58.70413808371503,
+          "perimeterMeanRadiusM": 0.19230291135604724,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 104.89399074923283,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 18,
+          "surface": "actualTransition1"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 20.8652031085442,
+          "perimeterMeanRadiusM": 0.0973345629255566,
+          "projectedAngularWindingTurns": 0.9999999999999999,
+          "projectedMaximumAbsoluteAngularStepDeg": 57.56563414454005,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 18,
+          "surface": "actualTransition2"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 0.0,
+          "perimeterMeanRadiusM": 0.07932237093510211,
+          "projectedAngularWindingTurns": 1.0000000000000004,
+          "projectedMaximumAbsoluteAngularStepDeg": 21.56796101961981,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 18,
+          "surface": "actualBranchFirstShaft"
+        }
+      ],
+      "actualShaftRadiusM": 0.07985645728646634,
+      "actualShaftVersusHostPatchNormalDot": 0.5421008217080854,
+      "branch": "arm/02",
+      "frame": 138
+    },
+    {
+      "actualGeometrySHA256": "0d80938ecf3237562449f2037d6c0b26ca71e79c47bf5b826ccac0a90ae11b2d",
+      "actualHostToShaftAxialChordMaximumM": 0.4335542624141435,
+      "actualHostToShaftAxialChordMinimumM": -0.39400792883710284,
+      "actualHostToShaftBackwardAxialChordCount": 10,
+      "actualRings": [
+        {
+          "angularCorrespondenceRmsDeg": 72.75287110201153,
+          "perimeterMeanRadiusM": 0.47358284222802977,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 155.68489886778937,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualHostApertureBoundary"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 68.28301283252762,
+          "perimeterMeanRadiusM": 0.2784742496755532,
+          "projectedAngularWindingTurns": 0.9999999999999999,
+          "projectedMaximumAbsoluteAngularStepDeg": 142.56754918412724,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualTransition1"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 45.14086845366731,
+          "perimeterMeanRadiusM": 0.10142276124817622,
+          "projectedAngularWindingTurns": 1.0000000000000002,
+          "projectedMaximumAbsoluteAngularStepDeg": 65.94614147753393,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualTransition2"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 0.0,
+          "perimeterMeanRadiusM": 0.04165094265187933,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 18.246757539909243,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualBranchFirstShaft"
+        }
+      ],
+      "actualShaftRadiusM": 0.04192762376279506,
+      "actualShaftVersusHostPatchNormalDot": 0.6558709754351669,
+      "branch": "arm/03",
+      "frame": 138
+    },
+    {
+      "actualGeometrySHA256": "83b4273a0de495f1f0368fdca6b1ab1888553562d27b2c6c906f18093018d350",
+      "actualHostToShaftAxialChordMaximumM": 0.4006760923899733,
+      "actualHostToShaftAxialChordMinimumM": -0.29055487382598977,
+      "actualHostToShaftBackwardAxialChordCount": 10,
+      "actualRings": [
+        {
+          "angularCorrespondenceRmsDeg": 71.3618866059155,
+          "perimeterMeanRadiusM": 0.4309576334833964,
+          "projectedAngularWindingTurns": 0.9999999999999997,
+          "projectedMaximumAbsoluteAngularStepDeg": 133.39063356337806,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualHostApertureBoundary"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 58.15709298289325,
+          "perimeterMeanRadiusM": 0.27169946563129393,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 96.60449297561357,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualTransition1"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 22.85354613308754,
+          "perimeterMeanRadiusM": 0.14803477098335596,
+          "projectedAngularWindingTurns": 0.9999999999999997,
+          "projectedMaximumAbsoluteAngularStepDeg": 51.35207985610198,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualTransition2"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 0.0,
+          "perimeterMeanRadiusM": 0.12267730531213379,
+          "projectedAngularWindingTurns": 1.0000000000000002,
+          "projectedMaximumAbsoluteAngularStepDeg": 18.77925619067681,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualBranchFirstShaft"
+        }
+      ],
+      "actualShaftRadiusM": 0.12349598495318986,
+      "actualShaftVersusHostPatchNormalDot": 0.7369821914961285,
+      "branch": "arm/01",
+      "frame": 148
+    },
+    {
+      "actualGeometrySHA256": "83b4273a0de495f1f0368fdca6b1ab1888553562d27b2c6c906f18093018d350",
+      "actualHostToShaftAxialChordMaximumM": 0.3590134383267966,
+      "actualHostToShaftAxialChordMinimumM": -0.28349123502141704,
+      "actualHostToShaftBackwardAxialChordCount": 8,
+      "actualRings": [
+        {
+          "angularCorrespondenceRmsDeg": 69.50766775412349,
+          "perimeterMeanRadiusM": 0.31130569763799554,
+          "projectedAngularWindingTurns": 1.0000000000000002,
+          "projectedMaximumAbsoluteAngularStepDeg": 86.06936557874415,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 18,
+          "surface": "actualHostApertureBoundary"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 51.429062063464464,
+          "perimeterMeanRadiusM": 0.20006251215331783,
+          "projectedAngularWindingTurns": 0.9999999999999999,
+          "projectedMaximumAbsoluteAngularStepDeg": 92.91658359516643,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 18,
+          "surface": "actualTransition1"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 14.59648641851895,
+          "perimeterMeanRadiusM": 0.11960160460283989,
+          "projectedAngularWindingTurns": 1.0000000000000002,
+          "projectedMaximumAbsoluteAngularStepDeg": 45.67919907256629,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 18,
+          "surface": "actualTransition2"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 0.0,
+          "perimeterMeanRadiusM": 0.10956764398028997,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 21.834581651933036,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 18,
+          "surface": "actualBranchFirstShaft"
+        }
+      ],
+      "actualShaftRadiusM": 0.11030534378493057,
+      "actualShaftVersusHostPatchNormalDot": 0.5128723018570469,
+      "branch": "arm/02",
+      "frame": 148
+    },
+    {
+      "actualGeometrySHA256": "83b4273a0de495f1f0368fdca6b1ab1888553562d27b2c6c906f18093018d350",
+      "actualHostToShaftAxialChordMaximumM": 0.5028095438798608,
+      "actualHostToShaftAxialChordMinimumM": -0.4239304629796948,
+      "actualHostToShaftBackwardAxialChordCount": 10,
+      "actualRings": [
+        {
+          "angularCorrespondenceRmsDeg": 69.80952373187698,
+          "perimeterMeanRadiusM": 0.4746204991072395,
+          "projectedAngularWindingTurns": 0.9999999999999999,
+          "projectedMaximumAbsoluteAngularStepDeg": 140.75247503414397,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualHostApertureBoundary"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 57.77521777413904,
+          "perimeterMeanRadiusM": 0.2876605439631422,
+          "projectedAngularWindingTurns": 1.0000000000000002,
+          "projectedMaximumAbsoluteAngularStepDeg": 105.13456504299992,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualTransition1"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 23.600142338766037,
+          "perimeterMeanRadiusM": 0.131503487415871,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 51.494597761987556,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualTransition2"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 0.0,
+          "perimeterMeanRadiusM": 0.09467509757475519,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 18.333677319120053,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualBranchFirstShaft"
+        }
+      ],
+      "actualShaftRadiusM": 0.09530356297991731,
+      "actualShaftVersusHostPatchNormalDot": 0.5432105265581454,
+      "branch": "arm/03",
+      "frame": 148
+    },
+    {
+      "actualGeometrySHA256": "1ce2973b22cd6f3a66c536a4cb3f02a4d1b1df019c2e286f81751ae632c7007e",
+      "actualHostToShaftAxialChordMaximumM": 0.5192734787955179,
+      "actualHostToShaftAxialChordMinimumM": -0.3035796752795803,
+      "actualHostToShaftBackwardAxialChordCount": 9,
+      "actualRings": [
+        {
+          "angularCorrespondenceRmsDeg": 58.94039723700468,
+          "perimeterMeanRadiusM": 0.4449003757209299,
+          "projectedAngularWindingTurns": 1.0000000000000002,
+          "projectedMaximumAbsoluteAngularStepDeg": 83.22168795731194,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualHostApertureBoundary"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 36.66426347825807,
+          "perimeterMeanRadiusM": 0.32827278893831396,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 48.782687083663355,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualTransition1"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 9.422017848279367,
+          "perimeterMeanRadiusM": 0.27100923968941293,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 29.041670020466576,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualTransition2"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 0.0,
+          "perimeterMeanRadiusM": 0.2722450547817972,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 19.75795742472471,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualBranchFirstShaft"
+        }
+      ],
+      "actualShaftRadiusM": 0.2740725537719161,
+      "actualShaftVersusHostPatchNormalDot": 0.6277568857133717,
+      "branch": "arm/01",
+      "frame": 226
+    },
+    {
+      "actualGeometrySHA256": "1ce2973b22cd6f3a66c536a4cb3f02a4d1b1df019c2e286f81751ae632c7007e",
+      "actualHostToShaftAxialChordMaximumM": 0.4270184929906282,
+      "actualHostToShaftAxialChordMinimumM": -0.2819676085600209,
+      "actualHostToShaftBackwardAxialChordCount": 9,
+      "actualRings": [
+        {
+          "angularCorrespondenceRmsDeg": 52.0299433945136,
+          "perimeterMeanRadiusM": 0.3244510361758659,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 63.4588739523589,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 18,
+          "surface": "actualHostApertureBoundary"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 27.230616137337705,
+          "perimeterMeanRadiusM": 0.24410161647746412,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 47.85784321006364,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 18,
+          "surface": "actualTransition1"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 6.324741826176601,
+          "perimeterMeanRadiusM": 0.20954300033723994,
+          "projectedAngularWindingTurns": 1.0000000000000002,
+          "projectedMaximumAbsoluteAngularStepDeg": 29.357205912668537,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 18,
+          "surface": "actualTransition2"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 0.0,
+          "perimeterMeanRadiusM": 0.2146906877787242,
+          "projectedAngularWindingTurns": 1.0000000000000002,
+          "projectedMaximumAbsoluteAngularStepDeg": 22.85107132845913,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 18,
+          "surface": "actualBranchFirstShaft"
+        }
+      ],
+      "actualShaftRadiusM": 0.21613527652075604,
+      "actualShaftVersusHostPatchNormalDot": 0.43097932091991065,
+      "branch": "arm/02",
+      "frame": 226
+    },
+    {
+      "actualGeometrySHA256": "1ce2973b22cd6f3a66c536a4cb3f02a4d1b1df019c2e286f81751ae632c7007e",
+      "actualHostToShaftAxialChordMaximumM": 0.6409973212050575,
+      "actualHostToShaftAxialChordMinimumM": -0.48605357543899863,
+      "actualHostToShaftBackwardAxialChordCount": 10,
+      "actualRings": [
+        {
+          "angularCorrespondenceRmsDeg": 49.69239619981053,
+          "perimeterMeanRadiusM": 0.4857965343381025,
+          "projectedAngularWindingTurns": 1.0000000000000002,
+          "projectedMaximumAbsoluteAngularStepDeg": 42.82663478898975,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualHostApertureBoundary"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 22.752208631353074,
+          "perimeterMeanRadiusM": 0.335321089527052,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 30.453392920181965,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualTransition1"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 5.128743795024867,
+          "perimeterMeanRadiusM": 0.2479680998175414,
+          "projectedAngularWindingTurns": 0.9999999999999999,
+          "projectedMaximumAbsoluteAngularStepDeg": 23.890981181712316,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualTransition2"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 0.0,
+          "perimeterMeanRadiusM": 0.2453580221536127,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 20.270261895911187,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualBranchFirstShaft"
+        }
+      ],
+      "actualShaftRadiusM": 0.24698156433037327,
+      "actualShaftVersusHostPatchNormalDot": 0.22514106778235937,
+      "branch": "arm/03",
+      "frame": 226
+    },
+    {
+      "actualGeometrySHA256": "8be24296f0e28edfe89fb1f676e01bf573de6a4ccffafc19e913416df939cab7",
+      "actualHostToShaftAxialChordMaximumM": 0.5300933574865642,
+      "actualHostToShaftAxialChordMinimumM": -0.30064316328724566,
+      "actualHostToShaftBackwardAxialChordCount": 9,
+      "actualRings": [
+        {
+          "angularCorrespondenceRmsDeg": 56.58396936359289,
+          "perimeterMeanRadiusM": 0.44846348814493453,
+          "projectedAngularWindingTurns": 0.9999999999999997,
+          "projectedMaximumAbsoluteAngularStepDeg": 76.42336309177017,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualHostApertureBoundary"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 34.19302926618407,
+          "perimeterMeanRadiusM": 0.3385255974851492,
+          "projectedAngularWindingTurns": 1.0000000000000002,
+          "projectedMaximumAbsoluteAngularStepDeg": 45.3064039860342,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualTransition1"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 8.651718920718432,
+          "perimeterMeanRadiusM": 0.28835038607774544,
+          "projectedAngularWindingTurns": 1.0000000000000002,
+          "projectedMaximumAbsoluteAngularStepDeg": 27.62334446756963,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualTransition2"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 0.0,
+          "perimeterMeanRadiusM": 0.29167593206208875,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 19.84342684685983,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualBranchFirstShaft"
+        }
+      ],
+      "actualShaftRadiusM": 0.2936363272863926,
+      "actualShaftVersusHostPatchNormalDot": 0.6182552317090181,
+      "branch": "arm/01",
+      "frame": 254
+    },
+    {
+      "actualGeometrySHA256": "8be24296f0e28edfe89fb1f676e01bf573de6a4ccffafc19e913416df939cab7",
+      "actualHostToShaftAxialChordMaximumM": 0.42567853881438455,
+      "actualHostToShaftAxialChordMinimumM": -0.2784949262172142,
+      "actualHostToShaftBackwardAxialChordCount": 9,
+      "actualRings": [
+        {
+          "angularCorrespondenceRmsDeg": 48.86311089339835,
+          "perimeterMeanRadiusM": 0.3276417878232581,
+          "projectedAngularWindingTurns": 0.9999999999999999,
+          "projectedMaximumAbsoluteAngularStepDeg": 59.49273132587739,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 18,
+          "surface": "actualHostApertureBoundary"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 25.79681849214498,
+          "perimeterMeanRadiusM": 0.24798458102054596,
+          "projectedAngularWindingTurns": 0.9999999999999999,
+          "projectedMaximumAbsoluteAngularStepDeg": 44.75040684680665,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 18,
+          "surface": "actualTransition1"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 6.187026311715665,
+          "perimeterMeanRadiusM": 0.21148263114634752,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 28.774995715814182,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 18,
+          "surface": "actualTransition2"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 0.0,
+          "perimeterMeanRadiusM": 0.2146909202022794,
+          "projectedAngularWindingTurns": 0.9999999999999997,
+          "projectedMaximumAbsoluteAngularStepDeg": 22.87949630310907,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 18,
+          "surface": "actualBranchFirstShaft"
+        }
+      ],
+      "actualShaftRadiusM": 0.21613527725943957,
+      "actualShaftVersusHostPatchNormalDot": 0.4290141538695604,
+      "branch": "arm/02",
+      "frame": 254
+    },
+    {
+      "actualGeometrySHA256": "8be24296f0e28edfe89fb1f676e01bf573de6a4ccffafc19e913416df939cab7",
+      "actualHostToShaftAxialChordMaximumM": 0.6517302250592463,
+      "actualHostToShaftAxialChordMinimumM": -0.48212120952784954,
+      "actualHostToShaftBackwardAxialChordCount": 9,
+      "actualRings": [
+        {
+          "angularCorrespondenceRmsDeg": 46.71111768487122,
+          "perimeterMeanRadiusM": 0.48877109993235746,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 34.29814314195061,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualHostApertureBoundary"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 19.91913315524376,
+          "perimeterMeanRadiusM": 0.34733879323334604,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 27.45567481855093,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualTransition1"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 4.538822420555687,
+          "perimeterMeanRadiusM": 0.2730685596095842,
+          "projectedAngularWindingTurns": 1.0000000000000002,
+          "projectedMaximumAbsoluteAngularStepDeg": 23.24993602119731,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualTransition2"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 0.0,
+          "perimeterMeanRadiusM": 0.27558188511071957,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 20.559185396976787,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualBranchFirstShaft"
+        }
+      ],
+      "actualShaftRadiusM": 0.27740497629598854,
+      "actualShaftVersusHostPatchNormalDot": 0.20190899092777326,
+      "branch": "arm/03",
+      "frame": 254
+    },
+    {
+      "actualGeometrySHA256": "6f829fc33fe6d8e6ce78d7d1967e5161ba85f87a5612be20269a2eb1f831694a",
+      "actualHostToShaftAxialChordMaximumM": 0.5305583202338523,
+      "actualHostToShaftAxialChordMinimumM": -0.30023200783310905,
+      "actualHostToShaftBackwardAxialChordCount": 9,
+      "actualRings": [
+        {
+          "angularCorrespondenceRmsDeg": 55.644466784170525,
+          "perimeterMeanRadiusM": 0.4499746270557764,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 74.12596646248934,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualHostApertureBoundary"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 33.69932848202863,
+          "perimeterMeanRadiusM": 0.34031693238065264,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 44.595925214739395,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualTransition1"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 8.60490599306886,
+          "perimeterMeanRadiusM": 0.2891809665148365,
+          "projectedAngularWindingTurns": 1.0000000000000002,
+          "projectedMaximumAbsoluteAngularStepDeg": 27.44274197708655,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualTransition2"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 0.0,
+          "perimeterMeanRadiusM": 0.2916749819389081,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 19.846403843070277,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualBranchFirstShaft"
+        }
+      ],
+      "actualShaftRadiusM": 0.2936363564337465,
+      "actualShaftVersusHostPatchNormalDot": 0.6170946315076853,
+      "branch": "arm/01",
+      "frame": 282
+    },
+    {
+      "actualGeometrySHA256": "6f829fc33fe6d8e6ce78d7d1967e5161ba85f87a5612be20269a2eb1f831694a",
+      "actualHostToShaftAxialChordMaximumM": 0.4251045274591477,
+      "actualHostToShaftAxialChordMinimumM": -0.27709763797890774,
+      "actualHostToShaftBackwardAxialChordCount": 8,
+      "actualRings": [
+        {
+          "angularCorrespondenceRmsDeg": 47.617236998333965,
+          "perimeterMeanRadiusM": 0.3289864181840468,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 57.96183793820141,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 18,
+          "surface": "actualHostApertureBoundary"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 25.236500607076753,
+          "perimeterMeanRadiusM": 0.24955698878652427,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 43.61130873093314,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 18,
+          "surface": "actualTransition1"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 6.128224265643909,
+          "perimeterMeanRadiusM": 0.2122674203218696,
+          "projectedAngularWindingTurns": 0.9999999999999997,
+          "projectedMaximumAbsoluteAngularStepDeg": 28.542417325642436,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 18,
+          "surface": "actualTransition2"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 0.0,
+          "perimeterMeanRadiusM": 0.21469096476081118,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 22.885494279421472,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 18,
+          "surface": "actualBranchFirstShaft"
+        }
+      ],
+      "actualShaftRadiusM": 0.21613523893403164,
+      "actualShaftVersusHostPatchNormalDot": 0.4283805704477539,
+      "branch": "arm/02",
+      "frame": 282
+    },
+    {
+      "actualGeometrySHA256": "6f829fc33fe6d8e6ce78d7d1967e5161ba85f87a5612be20269a2eb1f831694a",
+      "actualHostToShaftAxialChordMaximumM": 0.6515251624883653,
+      "actualHostToShaftAxialChordMinimumM": -0.48081798426920236,
+      "actualHostToShaftBackwardAxialChordCount": 9,
+      "actualRings": [
+        {
+          "angularCorrespondenceRmsDeg": 45.6429787611241,
+          "perimeterMeanRadiusM": 0.49003898475560714,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 32.22297354680478,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualHostApertureBoundary"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 19.556578105985945,
+          "perimeterMeanRadiusM": 0.3496811048202686,
+          "projectedAngularWindingTurns": 1.0000000000000002,
+          "projectedMaximumAbsoluteAngularStepDeg": 28.402024644300944,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualTransition1"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 4.520692356681368,
+          "perimeterMeanRadiusM": 0.275765845179063,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 23.3730469855336,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualTransition2"
+        },
+        {
+          "angularCorrespondenceRmsDeg": 0.0,
+          "perimeterMeanRadiusM": 0.27794250254060526,
+          "projectedAngularWindingTurns": 1.0,
+          "projectedMaximumAbsoluteAngularStepDeg": 20.61036555195543,
+          "projectedNegativeStepCount": 0,
+          "projectedPositiveStepCount": 20,
+          "surface": "actualBranchFirstShaft"
+        }
+      ],
+      "actualShaftRadiusM": 0.2797811002981701,
+      "actualShaftVersusHostPatchNormalDot": 0.19832153273560413,
+      "branch": "arm/03",
+      "frame": 282
+    }
+  ],
+  "actualV4SourceSHA256": "45136eb5b9eaf26983469c263163035e3ff96ee04fa3ace59f923f7195726b56",
+  "kind": "Actual Fagus V4 source saddle boundary/transition/shaft angular correspondence and local fold diagnostic at 5 exact age shape keys; projected winding is geometric context, not collision proof or native optics; source unmodified",
+  "nativeStarted": false
+}
