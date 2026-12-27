@@ -1,0 +1,92 @@
+{
+  "scope": "Distinct actual full integer source safe terminal woody subset after preserving all 790 V2 negative rows. 41 previously implicated terminal axes restored exactly; 21 actual remaining selected old wood axes, unchanged nonselected donor/organ/wood, centerlines exact within declared tolerance. Independent integer source (not halfdate/native optical acceptance).",
+  "species": "silk",
+  "source_plan_sha256": "0f48becd7674ec3baca98461d98434f2dff88a2ace6ebaaf63e287b98cd4260a",
+  "source_focal_sha256": "a851b3b2fa1abf9ccccd4ff7dd56c43bd75ae8f464ba46e6f82a936160925687",
+  "source_merge_sha256": "7c461dfdb4cc90b0482b52a965f0ea586069a4535017809fd0b6f0a1a56d945b",
+  "actual_unchanged_integer_prefix": 380,
+  "actual_changed_integer_checks": 460,
+  "actual_total_integer_source_coverage": 840,
+  "actual_retained_axes": [
+    110,
+    114,
+    142,
+    152,
+    200,
+    244,
+    263,
+    287,
+    295,
+    298,
+    324,
+    359,
+    372,
+    427,
+    442,
+    462,
+    492,
+    495,
+    537,
+    551,
+    559
+  ],
+  "actual_edited_source_native_keys": 722,
+  "actual_prior_negative_count": 790,
+  "actual_minimum_touched_area_ratio": 0.9959711188656413,
+  "actual_minimum_non_annulus_normal_cosine": 0.5001965619203843,
+  "actual_minimum_aligned_annulus_outward_cosine": 1.0,
+  "actual_maximum_centerline_residual_m": 2.0435878234081883e-07,
+  "actual_held_source_rows": [],
+  "actual_missing_ranges": [],
+  "actual_complete_integer_source_safe_subset_pass": true,
+  "receipts": [
+    {
+      "path": "actual-rebuilt-silk-distal-safe-subset-all-integer-v3/381-443.json",
+      "sha256": "7c818c818a6e5fc858400127cdb7fab71772948a1ecc1145ddea0a1ce567a76f",
+      "actual_integer_source_date_count": 63,
+      "actual_failure_count": 0
+    },
+    {
+      "path": "actual-rebuilt-silk-distal-safe-subset-all-integer-v3/444-506.json",
+      "sha256": "330ada784369121feb7a7d272c97f9cb354ef9e1cc4b1e272e332fd72342a672",
+      "actual_integer_source_date_count": 63,
+      "actual_failure_count": 0
+    },
+    {
+      "path": "actual-rebuilt-silk-distal-safe-subset-all-integer-v3/507-569.json",
+      "sha256": "2549a66394ee8a49c58d4b53283a61ef52bad09e689cdeb35bef32d607617a28",
+      "actual_integer_source_date_count": 63,
+      "actual_failure_count": 0
+    },
+    {
+      "path": "actual-rebuilt-silk-distal-safe-subset-all-integer-v3/570-632.json",
+      "sha256": "0d64ec33788058446e31c177958d9256bd3aded5c083fc8a446b3decf10f9df5",
+      "actual_integer_source_date_count": 63,
+      "actual_failure_count": 0
+    },
+    {
+      "path": "actual-rebuilt-silk-distal-safe-subset-all-integer-v3/633-695.json",
+      "sha256": "ce1c79c69a56f3f6ada014d3ff24d48e14bd3ed6230070df2fb9672c75d1fa79",
+      "actual_integer_source_date_count": 63,
+      "actual_failure_count": 0
+    },
+    {
+      "path": "actual-rebuilt-silk-distal-safe-subset-all-integer-v3/696-758.json",
+      "sha256": "272e8233a2f51b8e814e462f7a11c1aab3f3b9241ea553ebb206da18aa78aab3",
+      "actual_integer_source_date_count": 63,
+      "actual_failure_count": 0
+    },
+    {
+      "path": "actual-rebuilt-silk-distal-safe-subset-all-integer-v3/759-821.json",
+      "sha256": "095e442cf8b8d2a19847d3ec25a98b91479ec48b7ff6e6ee77b498610fcec1a1",
+      "actual_integer_source_date_count": 63,
+      "actual_failure_count": 0
+    },
+    {
+      "path": "actual-rebuilt-silk-distal-safe-subset-all-integer-v3/822-840.json",
+      "sha256": "7883e3133f1da93e899456aadc9d4ad4c2a4268bb33547dab8d0e6b0d495a48c",
+      "actual_integer_source_date_count": 19,
+      "actual_failure_count": 0
+    }
+  ]
+}
