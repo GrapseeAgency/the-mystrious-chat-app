@@ -1,0 +1,40 @@
+{
+  "paths": [
+    {
+      "bytes": 1029,
+      "path": "japanese-maple-independent-reconstruction-r1/maple_v1751_exact_curve_parameters_native_v17521.py",
+      "sha256": "6c1e37f7723880c080a3dc5242f2e4c983702da932f0b2661928103a0210cdd2"
+    },
+    {
+      "bytes": 4637,
+      "path": "japanese-maple-independent-reconstruction-r1/verify_native_maple_v1751_actual_curved_internode_v17521.py",
+      "sha256": "eb84615f61a10f1a595adb1437bf75c5026f6d5ae20f277690dc9d6619bf46a7"
+    },
+    {
+      "bytes": 8493,
+      "path": "japanese-maple-independent-reconstruction-r1/verify_native_maple_v17521_independent_patch.py",
+      "sha256": "87065740415909a153f7882984759aefcf2a2e7124bd54a035f5e084ac3f06cf"
+    },
+    {
+      "bytes": 1116,
+      "path": "japanese-maple-independent-reconstruction-r1/v17521-distinct-native-stock-import-only-source-proof.json",
+      "sha256": "fc12b8eaeea1a4915cc43ea3df80a2d03600573acf3b981797a8b3df0ec45341"
+    },
+    {
+      "bytes": 2326,
+      "path": "fresh-replay-native-root-lane-v1/independent-maple-v1752-static-native-importfailure-readback.json",
+      "sha256": "e9cd98009a0e172f4514534a90a3579b1004deb1d85b302ab18cb448f35e1962"
+    },
+    {
+      "bytes": 10774,
+      "path": "fresh-replay-native-root-lane-v1/run_independent_maple_v17521_static_date_guarded.sh",
+      "sha256": "af7346a4581ac2e775abd3c2251fa2d246360c0fceac78ecd7d5517fd7e28508"
+    },
+    {
+      "bytes": 2041,
+      "path": "fresh-replay-native-root-lane-v1/run_independent_maple_v17521_matched_f43_guarded.sh",
+      "sha256": "8fefced07882dee18b76dbd748e00cf30c4ab5ef83f938c4fe90e169172ce78e"
+    }
+  ],
+  "scope": "Distinct static/date stock import-only correction; actual native author exact unchanged; original failed receipt preserved; original functions and predicates unchanged."
+}

@@ -1,0 +1,30 @@
+{
+  "paths": [
+    {
+      "bytes": 7647,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v63_real_inset_torn_cortex_margin_source.py",
+      "sha256": "c08aa32fe6f53454b2169f1c8c1bfbd5479f8a4948631f7043eb71154c1d7a28"
+    },
+    {
+      "bytes": 7075,
+      "path": "eucalyptus-github-reconstruction-r1/v63-real-inset-torn-cortex-margin-source-proof.json",
+      "sha256": "ee9c93aaa64eb7d1522d4d774188bb4067efe2323e1e78693ff0aa56b213f3e1"
+    },
+    {
+      "bytes": 5904,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v64_actual_cortex_fibre_chart_source.py",
+      "sha256": "7ef2c975a364524ce57c8f6d28ac0b5b967a725775c77561034637b4e4f4e417"
+    },
+    {
+      "bytes": 15149,
+      "path": "eucalyptus-github-reconstruction-r1/v64-actual-cortex-fibre-chart-source-proof.json",
+      "sha256": "b6684aedeb1cbf6ecdaa1e0539b5b2832a9cd7a17ef2be6453ad5f736371ba1a"
+    },
+    {
+      "bytes": 11598,
+      "path": "eucalyptus-github-reconstruction-r1/native_install_v63_v64_inset_cortex_and_metric_fibres.py",
+      "sha256": "4413aa672a2b5f2fe0066333d573b5137c957fcf8305cecafd067d4db78ae796"
+    }
+  ],
+  "scope": "Actual source physical torn margins and source metric fibre chart. Native installer draft only, source topology proof not native or optical acceptance."
+}

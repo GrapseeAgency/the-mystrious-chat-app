@@ -1,0 +1,11 @@
+{
+  "actual_guard_exit_zero_root_confirmed": true,
+  "actual_independent_static_date_optic_pending": true,
+  "actual_native_log": "V1752 exact old560 source keys preserved; new root physical keys installed\nInfo: Saved \"fresh-source-native.blend\"\nINDEPENDENT_MAPLE_V1752_ACTUAL_NATIVE_PATCH 151953058 bc78c6a11e570484d96579e93e829c3fad9cd5678916bb0a58e7ff0e6d39e3ef\nBlender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)\nRead blend: \"/workspace/shared/rare-trees-dec25/fresh-replay-native-root-lane-v1/independent-maple-author-v174/fresh-source-native.blend\"\n\nBlender quit\n",
+  "actual_native_log_sha256": "c9e7527aff3f44d11ad57833997a432cd3a7fbf8a9ac8a7a4cdd898314ab1d99",
+  "actual_new_native_master_bytes": 151953058,
+  "actual_new_native_master_sha256": "bc78c6a11e570484d96579e93e829c3fad9cd5678916bb0a58e7ff0e6d39e3ef",
+  "actual_old560_source_keys_preserved_native_log": true,
+  "actual_parent_v174_native_sha256": "cd3a56e50acc7ab2526b0f21afb18f0a6bc2caa529dfe47d0d6f68a62da09d7e",
+  "formal_art_acceptance": false
+}

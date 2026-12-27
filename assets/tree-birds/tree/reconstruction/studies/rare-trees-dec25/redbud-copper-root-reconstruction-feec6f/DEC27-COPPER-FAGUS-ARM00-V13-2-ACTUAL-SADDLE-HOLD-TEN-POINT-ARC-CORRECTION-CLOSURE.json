@@ -1,0 +1,47 @@
+{
+  "actualBestCandidatePairsSubsetOriginal33Held": true,
+  "actualBestCandidateUniqueRemainingPairs": 13,
+  "actualBestF117NewRestPairCount": 7,
+  "actualV13_2All13PoliciesHeld": true,
+  "actualV13_4LocalChronologyScreenNotRun": true,
+  "actualV13_4OnlyTenRecordedArcPointCandidatePrepared": true,
+  "kind": "Actual Fagus V13.2 held saddle source and distinct ten actual material arc corrective source preparation; no new actual scan or native",
+  "nativeStarted": false,
+  "roster": [
+    {
+      "bytes": 10879,
+      "path": "screen_fagus_arm00_living_saddle_transition_v13_2.py",
+      "sha256": "79b60d5d60e06e2a65d82c0b6295c5a4491c0fdb3abc04a9484fac02e3adc6c7"
+    },
+    {
+      "bytes": 3039,
+      "path": "fagus_arm00_living_saddle_transition_v13_2.py",
+      "sha256": "cbae130d7b8ffe5df70fff5bc56c312c792f06a37a3b5e22a6b16e4a5e8e6a14"
+    },
+    {
+      "bytes": 280403,
+      "path": "COPPER-FAGUS-ARM00-LIVING-SADDLE-TRANSITION-V13-2-LOCAL-PROOF.json",
+      "sha256": "34f78ea077cb9db04054a7e7dd51e6eafa00eeec858f14518d72f289c2b92c6d"
+    },
+    {
+      "bytes": 1162,
+      "path": "copper-fagus-arm00-living-saddle-transition-v13-2.log",
+      "sha256": "8dd6ea4eb23030d79dbc65de994a1df72e0b4a20b01cdd95c5d7b409001679f6"
+    },
+    {
+      "bytes": 10405,
+      "path": "COPPER-FAGUS-ARM00-V13-2-REMAINING-LOCAL-ARC-DIAGNOSTIC.json",
+      "sha256": "e63f5ecab109ebce936fc0bd9fc35aad81b0673cf6ab10547e3b49f34c8059a4"
+    },
+    {
+      "bytes": 4054,
+      "path": "fagus_arm00_actual_angular_arc_fairing_v13_4.py",
+      "sha256": "293db18c35c26d37b6bbd31d83c5bd1cad6617782cff767787998f3e8af2cb80"
+    },
+    {
+      "bytes": 12835,
+      "path": "screen_fagus_arm00_actual_angular_arc_fairing_v13_4.py",
+      "sha256": "91389c4b66887beec329975e6378b7f381038ccfc9305d340c41e25daac24d11"
+    }
+  ]
+}

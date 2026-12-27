@@ -1,0 +1,39 @@
+{
+  "actual_corrected_dependency_closure_imported_with_scipy_blocked": true,
+  "actual_native_run_or_acceptance": false,
+  "actual_original_main_only_import_line_changed": true,
+  "actual_original_stock_function_ast_exact": true,
+  "actual_original_two_parameter_function_ast_exact": true,
+  "actual_source_date_rows": [
+    {
+      "actual_amplitude_m": 0.0004897455017305362,
+      "age": 0.825,
+      "exact_original_parameter_vectors_equal": true
+    },
+    {
+      "actual_amplitude_m": 0.0032,
+      "age": 0.85,
+      "exact_original_parameter_vectors_equal": true
+    },
+    {
+      "actual_amplitude_m": 0.0032,
+      "age": 1.07926,
+      "exact_original_parameter_vectors_equal": true
+    },
+    {
+      "actual_amplitude_m": 0.0029474271187830583,
+      "age": 1.4,
+      "exact_original_parameter_vectors_equal": true
+    },
+    {
+      "actual_amplitude_m": 0.0001658452581081633,
+      "age": 2.4,
+      "exact_original_parameter_vectors_equal": true
+    },
+    {
+      "actual_amplitude_m": 4.565782916188255e-11,
+      "age": 2.5999,
+      "exact_original_parameter_vectors_equal": true
+    }
+  ]
+}
