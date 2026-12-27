@@ -1,0 +1,4251 @@
+{
+  "scope": "Actual detached Silk low branch V3 first release through second landing; all living source wood and other detached twig, both fans, strict contact witness. Only exact cut rim same-date parent seam intentionally contact. Old source checked unchanged; no old leaf/long term/native proof.",
+  "source_sha256": "21db398f5c0cb02652997dabf5d6e6da933fa2d4d1a0496cd441ebe15ceb2c10",
+  "actual_halfdates": 89,
+  "actual_narrow_triangle_pairs": 7443,
+  "actual_held_count": 634,
+  "actual_held_first": [
+    [
+      527.0,
+      453,
+      0,
+      0,
+      0,
+      9,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      0,
+      1,
+      9,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      0,
+      10,
+      30,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      0,
+      12,
+      9,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      0,
+      12,
+      30,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      0,
+      13,
+      30,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      0,
+      14,
+      9,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      0,
+      15,
+      9,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      0,
+      16,
+      9,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      0,
+      17,
+      9,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      0,
+      18,
+      9,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      0,
+      19,
+      9,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      0,
+      20,
+      9,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      0,
+      21,
+      9,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      0,
+      179,
+      9,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      0,
+      179,
+      30,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      0,
+      180,
+      9,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      0,
+      181,
+      9,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      0,
+      182,
+      9,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      0,
+      183,
+      9,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      0,
+      184,
+      9,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      1,
+      1,
+      8,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      1,
+      12,
+      8,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      1,
+      13,
+      8,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      1,
+      13,
+      31,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      1,
+      14,
+      8,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      1,
+      15,
+      8,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      1,
+      16,
+      8,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      1,
+      17,
+      8,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      1,
+      18,
+      8,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      1,
+      19,
+      8,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      1,
+      20,
+      8,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      1,
+      21,
+      8,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      1,
+      177,
+      31,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      1,
+      178,
+      8,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      1,
+      178,
+      31,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      1,
+      179,
+      8,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      1,
+      180,
+      8,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      1,
+      181,
+      8,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      1,
+      182,
+      8,
+      0.0
+    ],
+    [
+      527.0,
+      453,
+      0,
+      1,
+      183,
+      8,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      0,
+      0,
+      9,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      0,
+      1,
+      9,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      0,
+      10,
+      9,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      0,
+      10,
+      30,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      0,
+      12,
+      9,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      0,
+      13,
+      9,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      0,
+      14,
+      9,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      0,
+      15,
+      9,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      0,
+      16,
+      9,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      0,
+      17,
+      9,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      0,
+      18,
+      9,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      0,
+      19,
+      9,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      0,
+      20,
+      9,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      0,
+      21,
+      9,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      0,
+      179,
+      9,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      0,
+      179,
+      30,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      0,
+      180,
+      9,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      0,
+      181,
+      9,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      0,
+      182,
+      9,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      0,
+      183,
+      9,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      0,
+      184,
+      9,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      1,
+      1,
+      8,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      1,
+      10,
+      8,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      1,
+      11,
+      8,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      1,
+      11,
+      31,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      1,
+      12,
+      8,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      1,
+      13,
+      8,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      1,
+      14,
+      8,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      1,
+      15,
+      8,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      1,
+      16,
+      8,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      1,
+      17,
+      8,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      1,
+      18,
+      8,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      1,
+      19,
+      8,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      1,
+      20,
+      8,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      1,
+      21,
+      8,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      1,
+      178,
+      8,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      1,
+      178,
+      31,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      1,
+      179,
+      8,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      1,
+      180,
+      8,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      1,
+      181,
+      8,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      1,
+      182,
+      8,
+      0.0
+    ],
+    [
+      527.5,
+      453,
+      0,
+      1,
+      183,
+      8,
+      0.0
+    ],
+    [
+      528.0,
+      453,
+      0,
+      0,
+      0,
+      9,
+      0.0
+    ],
+    [
+      528.0,
+      453,
+      0,
+      0,
+      1,
+      9,
+      0.0
+    ],
+    [
+      528.0,
+      453,
+      0,
+      0,
+      2,
+      9,
+      0.0
+    ],
+    [
+      528.0,
+      453,
+      0,
+      0,
+      3,
+      9,
+      0.0
+    ],
+    [
+      528.0,
+      453,
+      0,
+      0,
+      8,
+      9,
+      0.0
+    ],
+    [
+      528.0,
+      453,
+      0,
+      0,
+      10,
+      9,
+      0.0
+    ],
+    [
+      528.0,
+      453,
+      0,
+      0,
+      11,
+      9,
+      0.0
+    ],
+    [
+      528.0,
+      453,
+      0,
+      0,
+      12,
+      9,
+      0.0
+    ],
+    [
+      528.0,
+      453,
+      0,
+      0,
+      13,
+      9,
+      0.0
+    ],
+    [
+      528.0,
+      453,
+      0,
+      0,
+      14,
+      9,
+      0.0
+    ],
+    [
+      528.0,
+      453,
+      0,
+      0,
+      15,
+      9,
+      0.0
+    ],
+    [
+      528.0,
+      453,
+      0,
+      0,
+      16,
+      9,
+      0.0
+    ],
+    [
+      528.0,
+      453,
+      0,
+      0,
+      17,
+      9,
+      0.0
+    ],
+    [
+      528.0,
+      453,
+      0,
+      0,
+      18,
+      9,
+      0.0
+    ],
+    [
+      528.0,
+      453,
+      0,
+      0,
+      19,
+      9,
+      0.0
+    ],
+    [
+      528.0,
+      453,
+      0,
+      0,
+      20,
+      9,
+      0.0
+    ],
+    [
+      528.0,
+      453,
+      0,
+      0,
+      21,
+      9,
+      0.0
+    ]
+  ],
+  "actual_pass": false,
+  "rows": [
+    {
+      "frame": 498.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 178,
+      "intended_exact_release_root_seam_pairs": 53,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 498.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 148,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 499.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 131,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 499.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 98,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 500.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 118,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 500.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 48,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 501.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 501.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 502.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 502.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 503.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 503.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 504.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 504.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 505.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 505.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 506.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 506.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 507.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 507.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 508.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 508.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 509.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 509.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 510.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 510.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 511.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 511.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 512.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 512.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 513.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 513.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 514.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 514.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 515.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 515.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 516.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 516.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 517.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 517.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 518.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 518.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 519.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 519.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 520.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 520.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 521.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 521.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 522.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 522.0,
+      "branch": 453,
+      "narrow_triangle_pairs": 197,
+      "intended_exact_release_root_seam_pairs": 56,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 522.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 522.5,
+      "branch": 453,
+      "narrow_triangle_pairs": 190,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 523.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 523.0,
+      "branch": 453,
+      "narrow_triangle_pairs": 157,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 523.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 523.5,
+      "branch": 453,
+      "narrow_triangle_pairs": 153,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 524.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 524.0,
+      "branch": 453,
+      "narrow_triangle_pairs": 137,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 524.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 524.5,
+      "branch": 453,
+      "narrow_triangle_pairs": 116,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 525.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 525.0,
+      "branch": 453,
+      "narrow_triangle_pairs": 93,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 525.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 525.5,
+      "branch": 453,
+      "narrow_triangle_pairs": 93,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 526.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 526.0,
+      "branch": 453,
+      "narrow_triangle_pairs": 119,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 526.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 526.5,
+      "branch": 453,
+      "narrow_triangle_pairs": 137,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 527.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 527.0,
+      "branch": 453,
+      "narrow_triangle_pairs": 161,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 41,
+      "first_held": [
+        [
+          0,
+          0,
+          0,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          10,
+          30,
+          0.0
+        ],
+        [
+          0,
+          0,
+          12,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          12,
+          30,
+          0.0
+        ],
+        [
+          0,
+          0,
+          13,
+          30,
+          0.0
+        ],
+        [
+          0,
+          0,
+          14,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          15,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          16,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          17,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          18,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          19,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          20,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          21,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          179,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          179,
+          30,
+          0.0
+        ],
+        [
+          0,
+          0,
+          180,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          181,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          182,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          183,
+          9,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 527.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 527.5,
+      "branch": 453,
+      "narrow_triangle_pairs": 180,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 42,
+      "first_held": [
+        [
+          0,
+          0,
+          0,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          10,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          10,
+          30,
+          0.0
+        ],
+        [
+          0,
+          0,
+          12,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          13,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          14,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          15,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          16,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          17,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          18,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          19,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          20,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          21,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          179,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          179,
+          30,
+          0.0
+        ],
+        [
+          0,
+          0,
+          180,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          181,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          182,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          183,
+          9,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 528.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 528.0,
+      "branch": 453,
+      "narrow_triangle_pairs": 208,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 42,
+      "first_held": [
+        [
+          0,
+          0,
+          0,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          8,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          10,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          11,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          12,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          13,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          14,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          15,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          16,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          17,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          18,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          19,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          20,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          21,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          180,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          181,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          182,
+          9,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 528.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 528.5,
+      "branch": 453,
+      "narrow_triangle_pairs": 217,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 42,
+      "first_held": [
+        [
+          0,
+          0,
+          0,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          8,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          10,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          11,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          12,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          13,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          14,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          15,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          16,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          17,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          18,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          19,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          20,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          21,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          180,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          181,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          182,
+          9,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 529.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 529.0,
+      "branch": 453,
+      "narrow_triangle_pairs": 228,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 42,
+      "first_held": [
+        [
+          0,
+          0,
+          0,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          8,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          10,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          11,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          12,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          13,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          14,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          15,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          16,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          17,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          18,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          19,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          20,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          21,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          180,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          181,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          182,
+          9,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 529.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 529.5,
+      "branch": 453,
+      "narrow_triangle_pairs": 240,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 42,
+      "first_held": [
+        [
+          0,
+          0,
+          0,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          8,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          10,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          11,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          12,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          13,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          14,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          15,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          16,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          17,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          18,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          19,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          20,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          21,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          180,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          181,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          182,
+          9,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 530.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 530.0,
+      "branch": 453,
+      "narrow_triangle_pairs": 254,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 42,
+      "first_held": [
+        [
+          0,
+          0,
+          0,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          8,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          10,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          11,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          12,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          13,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          14,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          15,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          16,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          17,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          18,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          19,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          20,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          21,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          180,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          181,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          182,
+          9,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 530.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 530.5,
+      "branch": 453,
+      "narrow_triangle_pairs": 266,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 42,
+      "first_held": [
+        [
+          0,
+          0,
+          0,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          8,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          10,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          11,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          12,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          13,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          14,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          15,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          16,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          17,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          18,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          19,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          20,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          21,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          180,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          181,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          182,
+          9,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 531.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 531.0,
+      "branch": 453,
+      "narrow_triangle_pairs": 273,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 42,
+      "first_held": [
+        [
+          0,
+          0,
+          0,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          8,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          10,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          11,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          12,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          13,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          14,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          15,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          16,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          17,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          18,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          19,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          20,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          21,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          180,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          181,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          182,
+          9,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 531.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 531.5,
+      "branch": 453,
+      "narrow_triangle_pairs": 247,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 43,
+      "first_held": [
+        [
+          0,
+          0,
+          0,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          2,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          3,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          8,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          10,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          11,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          12,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          13,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          14,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          15,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          16,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          17,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          18,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          19,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          20,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          21,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          180,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          181,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          182,
+          9,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 532.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 532.0,
+      "branch": 453,
+      "narrow_triangle_pairs": 233,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 40,
+      "first_held": [
+        [
+          0,
+          0,
+          0,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          10,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          12,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          13,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          14,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          15,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          16,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          17,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          18,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          19,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          20,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          21,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          179,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          180,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          181,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          182,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          183,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          184,
+          9,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          8,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 532.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 532.5,
+      "branch": 453,
+      "narrow_triangle_pairs": 205,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 40,
+      "first_held": [
+        [
+          0,
+          0,
+          0,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          10,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          12,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          13,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          14,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          15,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          16,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          17,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          18,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          19,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          20,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          21,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          179,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          180,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          181,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          182,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          183,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          184,
+          9,
+          0.0
+        ],
+        [
+          0,
+          1,
+          1,
+          8,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 533.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 533.0,
+      "branch": 453,
+      "narrow_triangle_pairs": 190,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 39,
+      "first_held": [
+        [
+          0,
+          0,
+          0,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          1,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          10,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          12,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          13,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          14,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          15,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          16,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          17,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          18,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          19,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          20,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          21,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          179,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          180,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          181,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          182,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          183,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          184,
+          9,
+          0.0
+        ],
+        [
+          0,
+          1,
+          10,
+          9,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 533.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 533.5,
+      "branch": 453,
+      "narrow_triangle_pairs": 190,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 33,
+      "first_held": [
+        [
+          0,
+          0,
+          12,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          14,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          15,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          16,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          17,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          18,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          19,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          20,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          21,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          178,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          179,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          180,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          181,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          182,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          183,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          184,
+          9,
+          0.0
+        ],
+        [
+          0,
+          1,
+          12,
+          9,
+          0.0
+        ],
+        [
+          0,
+          1,
+          13,
+          9,
+          0.0
+        ],
+        [
+          0,
+          1,
+          14,
+          9,
+          0.0
+        ],
+        [
+          0,
+          1,
+          15,
+          9,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 534.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 534.0,
+      "branch": 453,
+      "narrow_triangle_pairs": 190,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 33,
+      "first_held": [
+        [
+          0,
+          0,
+          12,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          14,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          15,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          16,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          17,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          18,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          19,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          20,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          21,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          178,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          179,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          180,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          181,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          182,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          183,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          184,
+          9,
+          0.0
+        ],
+        [
+          0,
+          1,
+          12,
+          9,
+          0.0
+        ],
+        [
+          0,
+          1,
+          13,
+          9,
+          0.0
+        ],
+        [
+          0,
+          1,
+          14,
+          9,
+          0.0
+        ],
+        [
+          0,
+          1,
+          15,
+          9,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 534.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 534.5,
+      "branch": 453,
+      "narrow_triangle_pairs": 190,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 23,
+      "first_held": [
+        [
+          0,
+          0,
+          14,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          16,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          17,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          18,
+          8,
+          0.0
+        ],
+        [
+          0,
+          0,
+          18,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          19,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          176,
+          8,
+          0.0
+        ],
+        [
+          0,
+          0,
+          177,
+          8,
+          0.0
+        ],
+        [
+          0,
+          0,
+          177,
+          9,
+          0.0
+        ],
+        [
+          0,
+          1,
+          14,
+          9,
+          0.0
+        ],
+        [
+          0,
+          1,
+          15,
+          9,
+          0.0
+        ],
+        [
+          0,
+          1,
+          16,
+          9,
+          0.0
+        ],
+        [
+          0,
+          1,
+          17,
+          9,
+          0.0
+        ],
+        [
+          0,
+          1,
+          19,
+          9,
+          0.0
+        ],
+        [
+          0,
+          1,
+          176,
+          9,
+          0.0
+        ],
+        [
+          0,
+          1,
+          177,
+          9,
+          0.0
+        ],
+        [
+          0,
+          1,
+          178,
+          9,
+          0.0
+        ],
+        [
+          0,
+          1,
+          179,
+          9,
+          0.0
+        ],
+        [
+          0,
+          1,
+          180,
+          9,
+          0.0
+        ],
+        [
+          0,
+          1,
+          181,
+          9,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 535.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 535.0,
+      "branch": 453,
+      "narrow_triangle_pairs": 185,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 6,
+      "first_held": [
+        [
+          0,
+          0,
+          16,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          18,
+          8,
+          0.0
+        ],
+        [
+          0,
+          0,
+          18,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          19,
+          9,
+          0.0
+        ],
+        [
+          0,
+          0,
+          176,
+          8,
+          0.0
+        ],
+        [
+          0,
+          0,
+          176,
+          9,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 535.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 535.5,
+      "branch": 453,
+      "narrow_triangle_pairs": 181,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 536.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 536.0,
+      "branch": 453,
+      "narrow_triangle_pairs": 151,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 536.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 536.5,
+      "branch": 453,
+      "narrow_triangle_pairs": 120,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 537.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 537.0,
+      "branch": 453,
+      "narrow_triangle_pairs": 93,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 537.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 537.5,
+      "branch": 453,
+      "narrow_triangle_pairs": 93,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 538.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 538.0,
+      "branch": 453,
+      "narrow_triangle_pairs": 84,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 538.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 538.5,
+      "branch": 453,
+      "narrow_triangle_pairs": 72,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 539.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 539.0,
+      "branch": 453,
+      "narrow_triangle_pairs": 92,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 539.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 539.5,
+      "branch": 453,
+      "narrow_triangle_pairs": 240,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 540.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 540.0,
+      "branch": 453,
+      "narrow_triangle_pairs": 259,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 540.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 540.5,
+      "branch": 453,
+      "narrow_triangle_pairs": 189,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 541.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 541.0,
+      "branch": 453,
+      "narrow_triangle_pairs": 99,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 541.5,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 541.5,
+      "branch": 453,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 542.0,
+      "branch": 451,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    },
+    {
+      "frame": 542.0,
+      "branch": 453,
+      "narrow_triangle_pairs": 0,
+      "intended_exact_release_root_seam_pairs": 0,
+      "held_pairs": 0,
+      "first_held": []
+    }
+  ]
+}

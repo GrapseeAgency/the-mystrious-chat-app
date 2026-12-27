@@ -1,0 +1,19 @@
+{
+  "AP_engine_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "compact_source_sha256": {
+    "ap3-exact-shader-label-fix-audit.json": "961cda920d0f3a5a117568da227da4e80b78b762e3d6ea5125796e9deeea1c7e",
+    "ap3-fixed-material-helper-arity-audit.json": "54cb7b3570fb78dca2bb658a0aeb4215e74c53b34ace95662c8fab8cfedd2574",
+    "ap3_rooted_f115_artist_specimen_author.py": "b1207120c1adf85728009d77064f972ba59aee52c4e41b02e33d6821994da0b6",
+    "audit_ap3_exact_shader_label_fix.py": "0ce305bbbd59c9c9f7015891c46287b63eba74458316d7244872bbbc438f134b",
+    "audit_ap3_material_helper_arity.py": "f579a9f0987cfa504e272cf50a065fb47eb94d7222222a7a7b5d81290882a545",
+    "guard_ap3_rooted_f115_artist_specimen.py": "78d7f0a06333a34bc2a29af1b7d7c402b083be3bef96c9d4df3d8e80580e92d9",
+    "render_ap3_rooted_f115_artist_specimen.py": "5d1071d295002fc6ecd1c819f6b28ae0ce6cbc0c790ca4174333132444d6c6ac",
+    "verify_ap3_rooted_f115_artist_specimen.py": "fd95274bcc288c19f584e1cf9fe7f8aa9fb9f734e919bb9bae60295c5bfc6dbf"
+  },
+  "native_or_art_acceptance": false,
+  "no_old_retry": true,
+  "original_native_limits_unchanged": true,
+  "prior_AP2_artist_contract_sha256": "74e2563bb46f23ab1a489b630847b9b7001856e90d9e11d4f965a1cc2c4d64c4",
+  "prior_failed_native_log_sha256": "69ffd752e86c9740613f83286a8e5950691f8d7f10327a022ad4bfd5889554ca",
+  "revision": "AP3 exact two material label corrections"
+}
