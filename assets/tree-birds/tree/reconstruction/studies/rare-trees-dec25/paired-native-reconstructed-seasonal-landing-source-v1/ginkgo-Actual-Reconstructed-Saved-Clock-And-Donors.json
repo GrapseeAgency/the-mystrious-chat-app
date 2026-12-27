@@ -1,0 +1,1089 @@
+{
+  "actual_exact_native_donor_variants": {
+    "True ginkgo leaf 0 | lamina and veins": {
+      "actual_native_corner_sha256": "8fe1a46932401afb9f65aacf85e255deca46b20edc74ce656ab9692b26fa65bb",
+      "actual_native_material_sha256": "1986c89a498166cc7fc225a5032c9acca6e42271b688aec82db80738539d2f52",
+      "actual_native_offsets_sha256": "e0cf19205ebc3d3a982c73642a1b791fbe1d9dc5084180644e38f3b4a4278172",
+      "actual_native_position_sha256": "ebc926c72c28a8b7e54ab3db9b41e087bee120c015b923b6378ab63d59373160",
+      "actual_native_vertices": 607,
+      "corners": 1340,
+      "faces": 357
+    },
+    "True ginkgo leaf 1 | lamina and veins": {
+      "actual_native_corner_sha256": "8fe1a46932401afb9f65aacf85e255deca46b20edc74ce656ab9692b26fa65bb",
+      "actual_native_material_sha256": "1986c89a498166cc7fc225a5032c9acca6e42271b688aec82db80738539d2f52",
+      "actual_native_offsets_sha256": "e0cf19205ebc3d3a982c73642a1b791fbe1d9dc5084180644e38f3b4a4278172",
+      "actual_native_position_sha256": "0a6871fc4b5f44e69a785b7d47cd24aa8207691cf7290e88cc698ac85e55a6c8",
+      "actual_native_vertices": 607,
+      "corners": 1340,
+      "faces": 357
+    },
+    "True ginkgo leaf 2 | lamina and veins": {
+      "actual_native_corner_sha256": "8fe1a46932401afb9f65aacf85e255deca46b20edc74ce656ab9692b26fa65bb",
+      "actual_native_material_sha256": "1986c89a498166cc7fc225a5032c9acca6e42271b688aec82db80738539d2f52",
+      "actual_native_offsets_sha256": "e0cf19205ebc3d3a982c73642a1b791fbe1d9dc5084180644e38f3b4a4278172",
+      "actual_native_position_sha256": "044396eb9354c0f9c6821eb172e481a0c0a0b1ae2681b28bc93c6bd614006569",
+      "actual_native_vertices": 607,
+      "corners": 1340,
+      "faces": 357
+    },
+    "True ginkgo leaf 3 | lamina and veins": {
+      "actual_native_corner_sha256": "8fe1a46932401afb9f65aacf85e255deca46b20edc74ce656ab9692b26fa65bb",
+      "actual_native_material_sha256": "1986c89a498166cc7fc225a5032c9acca6e42271b688aec82db80738539d2f52",
+      "actual_native_offsets_sha256": "e0cf19205ebc3d3a982c73642a1b791fbe1d9dc5084180644e38f3b4a4278172",
+      "actual_native_position_sha256": "af92c017a607ab459a4d9cc3b4f85f4855d0cf7d6a190d2dca8125e30ae91880",
+      "actual_native_vertices": 607,
+      "corners": 1340,
+      "faces": 357
+    },
+    "Verified persistence ginkgo leaf 0": {
+      "actual_native_corner_sha256": "8fe1a46932401afb9f65aacf85e255deca46b20edc74ce656ab9692b26fa65bb",
+      "actual_native_material_sha256": "1986c89a498166cc7fc225a5032c9acca6e42271b688aec82db80738539d2f52",
+      "actual_native_offsets_sha256": "e0cf19205ebc3d3a982c73642a1b791fbe1d9dc5084180644e38f3b4a4278172",
+      "actual_native_position_sha256": "ebc926c72c28a8b7e54ab3db9b41e087bee120c015b923b6378ab63d59373160",
+      "actual_native_vertices": 607,
+      "corners": 1340,
+      "faces": 357
+    },
+    "Verified persistence ginkgo leaf 1": {
+      "actual_native_corner_sha256": "8fe1a46932401afb9f65aacf85e255deca46b20edc74ce656ab9692b26fa65bb",
+      "actual_native_material_sha256": "1986c89a498166cc7fc225a5032c9acca6e42271b688aec82db80738539d2f52",
+      "actual_native_offsets_sha256": "e0cf19205ebc3d3a982c73642a1b791fbe1d9dc5084180644e38f3b4a4278172",
+      "actual_native_position_sha256": "0a6871fc4b5f44e69a785b7d47cd24aa8207691cf7290e88cc698ac85e55a6c8",
+      "actual_native_vertices": 607,
+      "corners": 1340,
+      "faces": 357
+    },
+    "Verified persistence ginkgo leaf 2": {
+      "actual_native_corner_sha256": "8fe1a46932401afb9f65aacf85e255deca46b20edc74ce656ab9692b26fa65bb",
+      "actual_native_material_sha256": "1986c89a498166cc7fc225a5032c9acca6e42271b688aec82db80738539d2f52",
+      "actual_native_offsets_sha256": "e0cf19205ebc3d3a982c73642a1b791fbe1d9dc5084180644e38f3b4a4278172",
+      "actual_native_position_sha256": "044396eb9354c0f9c6821eb172e481a0c0a0b1ae2681b28bc93c6bd614006569",
+      "actual_native_vertices": 607,
+      "corners": 1340,
+      "faces": 357
+    },
+    "Verified persistence ginkgo leaf 3": {
+      "actual_native_corner_sha256": "8fe1a46932401afb9f65aacf85e255deca46b20edc74ce656ab9692b26fa65bb",
+      "actual_native_material_sha256": "1986c89a498166cc7fc225a5032c9acca6e42271b688aec82db80738539d2f52",
+      "actual_native_offsets_sha256": "e0cf19205ebc3d3a982c73642a1b791fbe1d9dc5084180644e38f3b4a4278172",
+      "actual_native_position_sha256": "af92c017a607ab459a4d9cc3b4f85f4855d0cf7d6a190d2dca8125e30ae91880",
+      "actual_native_vertices": 607,
+      "corners": 1340,
+      "faces": 357
+    }
+  },
+  "actual_exact_native_leaf_actors": {
+    "Leaf and falling cohort 0": {
+      "actual_original_source_field_sha256s": {
+        "born_age": "bcce61b95ded5b6722c6587e3ce1adfc403daddc3a477a039ff19d76ef3d2125",
+        "branch_id": "30b1f537ce1c5ff70d110a8ea5a38c4c29225f2a4c70820d41f6c8d60450ac9d",
+        "leaf_phase": "db0dee3fed7f53d850bec617f9acae4cf3d220ee9496834cb524676b794c7a1e",
+        "leaf_scale": "e11b24ee00c7273f3ed70f0448c516dbb4f89b9c064ad590c80bbd5f81c3655f",
+        "original_host": "2a5d9200d88c202c13411918db0b083ab9595d994540318f7441c5772e2a7247",
+        "rest_angles": "0ab9834505fd15371e7197c5c28ac29741c08aadcf7df28c95fab87b880a7d78",
+        "spur_id": "bcb7e572878eca084edec8cf4a47a8ee18e5f65e7110315ee0f5ede87b45cff8",
+        "stable_organ_id": "cecc80dca320f583c01ab16549c69bbb5f4f2aae7127cd76c0c484506e79a116"
+      },
+      "actual_previous_native_ground_field_sha256": "cb8a26b624ac6bfb5025dac74f5d7237bf3917a0d93fb58ce9ec1476aa465425",
+      "actual_rows": 23327,
+      "ground_bounds_m": [
+        [
+          -3.380643844604492,
+          -6.023977756500244,
+          -0.0218783151358366
+        ],
+        [
+          8.542245864868164,
+          6.191184997558594,
+          0.017998941242694855
+        ]
+      ],
+      "native_mesh_name": "Leaf and falling cohort 0"
+    },
+    "Leaf and falling cohort 1": {
+      "actual_original_source_field_sha256s": {
+        "born_age": "3952112a4e99b97501879df8bc6c96036fb418bef3637b33076816fd770a9344",
+        "branch_id": "b5b1a1446c41ca8d723dee598355b6a4e59df40e5ed1fef87a6897e5a7e8f0eb",
+        "leaf_phase": "bc1af37c4f0ecc3fcae45b0d26742cea030098d109cbf7327773d531e122cc65",
+        "leaf_scale": "91139d54dbd323917a41070a1676ff7b895e824987cae2092cfac1432428c4f1",
+        "original_host": "fafe621d9e3a8a9155369da1c3e3d283cbd3f5a43128f01c603fa52864993b85",
+        "rest_angles": "ae85e7133ac221ae530213b71be8cb0e3faa8c8229d8f9148af36a620a4ba607",
+        "spur_id": "f1ac127de9b99031068889cf34d9c1f669c76dd3657526427e231dbb820945a5",
+        "stable_organ_id": "76e6ff1eaa01b2cf770b598c40708287094a1bc6fe926d64f47ddff29d396613"
+      },
+      "actual_previous_native_ground_field_sha256": "da12735875ff90c9b417e2cce052226f54444270a3fc9df03da0927bc3fefbb8",
+      "actual_rows": 23319,
+      "ground_bounds_m": [
+        [
+          -3.3964011669158936,
+          -6.020927429199219,
+          -0.017995677888393402
+        ],
+        [
+          8.5862398147583,
+          6.199488639831543,
+          0.02199001982808113
+        ]
+      ],
+      "native_mesh_name": "Leaf and falling cohort 1"
+    },
+    "Leaf and falling cohort 2": {
+      "actual_original_source_field_sha256s": {
+        "born_age": "e4fa16b310002953aad4392bf1b8bfced1158f10f53842ce40fba11730980c6a",
+        "branch_id": "9a85e05d5ecc9cedd8d564c81ec0d4f7dbc94cdec96e470d2bcef36e9ff4b404",
+        "leaf_phase": "5e46af23eca52b1e2929bd4ab60d212c99baa9493571226a6d886024c4d2e587",
+        "leaf_scale": "0412869035a06c04268f57f07b0920b0b14a7779fcb8ed38bef156469ebabd1f",
+        "original_host": "d957d53ec212fe9f41bc950c85cbd3c83bb871a0e1d1e2115a69f67961804f9c",
+        "rest_angles": "a29bea1976caff82397d68fb9f1396c328328b03a5e6cda28ff51506932874b5",
+        "spur_id": "5da61a170537efd23c8d31d45339840e2408d6e443cf371d1b8e4420ca422690",
+        "stable_organ_id": "c425dc3d8cee7ba450b9b682a4b64c6bb57c3d3796337f0e7e78cacc0fe5b299"
+      },
+      "actual_previous_native_ground_field_sha256": "f9b8344075b26191d7fa441ab65014a9422b8f59a163245b990f0a1cff66c85a",
+      "actual_rows": 23696,
+      "ground_bounds_m": [
+        [
+          -3.248483419418335,
+          -6.04102897644043,
+          -0.022138459607958794
+        ],
+        [
+          8.665261268615723,
+          6.155176162719727,
+          0.017987076193094254
+        ]
+      ],
+      "native_mesh_name": "Leaf and falling cohort 2"
+    },
+    "Leaf and falling cohort 3": {
+      "actual_original_source_field_sha256s": {
+        "born_age": "72a8c5f469df08bd58bb3d29ea5795708a0d6dea9907284c132abc9c056ad15d",
+        "branch_id": "bb8cabac78980bc899a9c2dbf2377122371e0e33af39927902b5af4ed6ac25e0",
+        "leaf_phase": "f1eb77995ad8672af160a6a7063420f3c402997279d517e16ed42e798b0b0945",
+        "leaf_scale": "019d73f4b76a37e2718b7f3da39ec1a786d013bdfb4a97d7071ebaea619ab088",
+        "original_host": "2a4aaeffcfddb0ef15b7beb4842acf952870f5bcbac2dd17e1fdf0b8f98f27dd",
+        "rest_angles": "5d584f7a425c94a0d5eedd9bb964a5e0b10bd7573b79d7ffb456d091dc50f095",
+        "spur_id": "5e68156a4e08113b03b84541d54b29b6b4ed0951833bdd1f7b2ddb653cff6657",
+        "stable_organ_id": "847848a5b72ee0f0075482512755d6ebe75ed141e8c30ab6603a854a5d6af5cc"
+      },
+      "actual_previous_native_ground_field_sha256": "469c211d72ec700a9b0a1f485fa0baef13461476aac10ee977cf51751455ee8f",
+      "actual_rows": 12022,
+      "ground_bounds_m": [
+        [
+          -3.3654518127441406,
+          -6.091315269470215,
+          -0.018386954441666603
+        ],
+        [
+          8.55256462097168,
+          6.12607479095459,
+          0.02199772372841835
+        ]
+      ],
+      "native_mesh_name": "Leaf and falling cohort 3"
+    },
+    "Nursery form 0": {
+      "actual_original_source_field_sha256s": {
+        "born_age": "70e6d3404727ba010c5d36ce7fe5e7482f09608b5f036ff25405d1448eb19cba",
+        "branch_id": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+        "leaf_phase": "27cee4a1094262bdbd9db170f505e980e6080b4ce50a2dd3c21751041c0bee8d",
+        "leaf_scale": "14927abafeed10dcd234e91219b687a6fd535817b0b652e9bc7eaacfd4732bbd",
+        "original_host": "6f81c18232252ac210351dbea241b96c2ae85b812cd87e77b4711cc08c96473d",
+        "rest_angles": "83a661f9755a40649f6f4382b7954bf3c8399b306c88c88408ed7c7c517626b6",
+        "spur_id": "8688d249e9d047b4fc2fb89ce05afe9ec89252ffccdd969de6eef260dd7ffb21",
+        "stable_organ_id": "a793829a02facc184584d96f9b5ab078907a0894a4588be70485afd1741001f1"
+      },
+      "actual_previous_native_ground_field_sha256": "84dd4949f5e278a9fe40ae3383758b12d9ef5a5a7439e85d86e54a295a4d4a0d",
+      "actual_rows": 3,
+      "ground_bounds_m": [
+        [
+          3.367389678955078,
+          0.21900105476379395,
+          -0.012732008472084999
+        ],
+        [
+          4.8163933753967285,
+          0.6806957721710205,
+          -0.010772952809929848
+        ]
+      ],
+      "native_mesh_name": "Nursery form 0"
+    },
+    "Nursery form 1": {
+      "actual_original_source_field_sha256s": {
+        "born_age": "06bd0fb0ba6d750c8f6a6b520d00ac05ed1d8c690045238226ea924c72e9f9d0",
+        "branch_id": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+        "leaf_phase": "9fe5d233000b4a61cb57d2f9e53a4fbd0742df47975e99201e5e747b682790f8",
+        "leaf_scale": "e51881a02d275309cb4e5f140189b37e5978880be1bedef119f8b2803b032e00",
+        "original_host": "50d5deb332bf3f3b692dec55f5cc7dd7a17772e4cef882b7539c820e0a889d3a",
+        "rest_angles": "ff32111b2b4cfc3dae7670260b1ce440781f8eadde26a88cedf4f81a97ff2c19",
+        "spur_id": "8688d249e9d047b4fc2fb89ce05afe9ec89252ffccdd969de6eef260dd7ffb21",
+        "stable_organ_id": "635f6e1cc26e8308362b460a02cd5cd62cd2f5b2d6613740fa6f31eebd866a8c"
+      },
+      "actual_previous_native_ground_field_sha256": "36a4990dfc41097a7003c043346c20dffa0d45d6c47457175f8b132dbd46276e",
+      "actual_rows": 3,
+      "ground_bounds_m": [
+        [
+          2.0727720260620117,
+          -0.2159125953912735,
+          -0.009064841084182262
+        ],
+        [
+          3.968456983566284,
+          0.21957901120185852,
+          0.004297844134271145
+        ]
+      ],
+      "native_mesh_name": "Nursery form 1"
+    },
+    "Nursery form 2": {
+      "actual_original_source_field_sha256s": {
+        "born_age": "0b38135b893cce6396145872f043a5a01d95db829cd57fd81a044e58aeb0ca6f",
+        "branch_id": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+        "leaf_phase": "e1d3cbcb41d8d0878795aa1a359b4ecb8d1742e74bdfecbaf295401c2016affb",
+        "leaf_scale": "3c3594ec92bfb6da61a5e978261cd5b6b46c74a9d2cde78d1f9f388643b30c52",
+        "original_host": "8d644531610e8d497422bfb084dcfbda7bf34fe91f4f1c6c0bb694b159d67c06",
+        "rest_angles": "70378977fc40b17fe7dbd9a9ac697a84bbfbea72ae9e0bb63cb9f3f5d31463dc",
+        "spur_id": "12a3ae445661ce5dee78d0650d33362dec29c4f82af05e7e57fb595bbbacf0ca",
+        "stable_organ_id": "52e30238f3f076eaee985aa3066bca930599b1df446d74078cea1495d47eb3c0"
+      },
+      "actual_previous_native_ground_field_sha256": "b108a92d7d823d3f0298305fed89a783bc08021f7c7d735e51ef2f21a471d08d",
+      "actual_rows": 2,
+      "ground_bounds_m": [
+        [
+          3.431588888168335,
+          0.09843102842569351,
+          -0.01358737237751484
+        ],
+        [
+          4.378802299499512,
+          0.1020684540271759,
+          -0.010994736105203629
+        ]
+      ],
+      "native_mesh_name": "Nursery form 2"
+    },
+    "Nursery form 3": {
+      "actual_original_source_field_sha256s": {
+        "born_age": "e4765678d2f96a3f9611f3797b6a9dde9687fc1a0a1e04dad3029161e091ab0f",
+        "branch_id": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+        "leaf_phase": "ca2f5d691edc37158c36d23c1fe70e93ebd8fb65dcb8d73a9ac12c8c204e200f",
+        "leaf_scale": "27974681a25fd00a7424cacf06b43a6f16533a8778e3472fb7d51dc2430a458c",
+        "original_host": "6baffa05137672d468e129d36bf64d955324fc501449e99e890a029e1391a963",
+        "rest_angles": "4712c4cd28bbf572ca60327503a3efac4580abba467035e327a40d5af8d51f41",
+        "spur_id": "12a3ae445661ce5dee78d0650d33362dec29c4f82af05e7e57fb595bbbacf0ca",
+        "stable_organ_id": "d1a01f2820956d6d18fcc029dca33b6c1513c97451fc9d29ad00dbefab11b787"
+      },
+      "actual_previous_native_ground_field_sha256": "f424b657695d81f4fa3fa5117c3bacb428ba871f741906cefba39783a9113848",
+      "actual_rows": 2,
+      "ground_bounds_m": [
+        [
+          3.755206346511841,
+          0.5674259066581726,
+          -0.008416970260441303
+        ],
+        [
+          4.4538116455078125,
+          0.5741822719573975,
+          -0.008277992717921734
+        ]
+      ],
+      "native_mesh_name": "Nursery form 3"
+    },
+    "Own last-fall litter 0": {
+      "actual_original_source_field_sha256s": {
+        "born_age": "e72d5abddcac738eabd085f08ad5ff3200592c5c5d6d0f692486784063d15586",
+        "branch_id": "80b8b62e35a243d435ec5a105150a02c60eaee9c7363dfa70f8ddb5763410564",
+        "leaf_phase": "d0956772f89ca9d29c70f3f404f4d19a734d1adc58e37b71700949d9006f2d41",
+        "leaf_scale": "ac0892528a6a182e088f932d20f0d8984d1615b699a66d74181cf3b199e02243",
+        "original_host": "bd9679127ed64c40e840e5194b7b3b33b66c28fa357cd3418e8251a9439e0037",
+        "rest_angles": "24f2a6ccc37506bde37c8c3f62df134da2cdec5e8c6b7c03dd0b181c5e3d0dee",
+        "spur_id": "7eb0552dc2c0b655bf82f8f10d4e15c285c98fe2dabd48d6a604283d02be3d38",
+        "stable_organ_id": "4b940ad691f80b7aa2b0aff063a5d3e8a653d8b40a3ebd4d342403ad1cdfe98e"
+      },
+      "actual_previous_native_ground_field_sha256": "fc306bf658eb8cf135b61b7be72698b13733d8bfe99ea106840e7932fe5c71f0",
+      "actual_rows": 5867,
+      "ground_bounds_m": [
+        [
+          -3.1566929817199707,
+          -6.020832538604736,
+          -0.021601494401693344
+        ],
+        [
+          8.421016693115234,
+          6.191184997558594,
+          0.01795053295791149
+        ]
+      ],
+      "native_mesh_name": "Own last-fall litter 0"
+    },
+    "Own last-fall litter 1": {
+      "actual_original_source_field_sha256s": {
+        "born_age": "6798e07405406a1c7d97206c67e3eb239d5712c0fc2be09811c7178f5b5a27ef",
+        "branch_id": "de11143f5ea3ac7bd0587f99267047e4d3e701182c285d2bb612505daf7f3215",
+        "leaf_phase": "2bc660f9be20d1529bff9179e2e0475475d6a48854d52f3f0903ad629888f48b",
+        "leaf_scale": "9daefff24f23f7784f6b72b6190c366a4da0997b207db2c88d0a99adce9deca2",
+        "original_host": "239877fda889a819e0278562702b2d1efc3236c52af5eed7515a284896a1fe02",
+        "rest_angles": "f217e81a3346b94f03a50f44d972a7eed6aa4a20331ac51981659a3935aaa9a6",
+        "spur_id": "c5db285a38907c1829e577580ce38141d2a32f03df569bb6e7420251e66678d1",
+        "stable_organ_id": "b9833823eff8c14d7f895feb2e72aeeec2cbdc6568dd1c44f10606b1f8b88c6e"
+      },
+      "actual_previous_native_ground_field_sha256": "f2f9374295f41fbb913727a5afb85da9a58b544e1d0895f37ba033e21222cf7f",
+      "actual_rows": 5832,
+      "ground_bounds_m": [
+        [
+          -3.148310422897339,
+          -6.009405612945557,
+          -0.0174366794526577
+        ],
+        [
+          8.471294403076172,
+          6.199488639831543,
+          0.021981900557875633
+        ]
+      ],
+      "native_mesh_name": "Own last-fall litter 1"
+    },
+    "Own last-fall litter 2": {
+      "actual_original_source_field_sha256s": {
+        "born_age": "1010cbf6a8b0150a8681425df051901269e4dcc6a90ec58a1c4936313159c2b8",
+        "branch_id": "43bc5f7deb1c0a53fb8196a608464c71f7b9e9b7a404fca2a8a94588fbd51cde",
+        "leaf_phase": "886e48040a1d3488e317b8f512cd46812d2311e7d6fe89f260c0c230d85d5372",
+        "leaf_scale": "ee58996c94faaab9419aeb20510f3e7b3d9b8ef67dd0a51d96668692e2645dfa",
+        "original_host": "c81b028e44b7c1f1c6db7ff7b131e98e5c9a1391240dbcc42f8ad9db73d63153",
+        "rest_angles": "fde74aa10a47cb60c66ef96b1a71a60912fe9f2cb6519c534eea0d06d715b825",
+        "spur_id": "fa96ab6d137a365ccc0c1c7d702f9c1966eb11a2cadde8ef5bbe1719049e10be",
+        "stable_organ_id": "f77f1441e1eb49f9343c09ac5be18663e22c10297a91c1a391873d9ca5dd6870"
+      },
+      "actual_previous_native_ground_field_sha256": "b1fdddd52a63b3129af4f1b0c9e2b214d3568f086793f6dba8a9fed84edea42d",
+      "actual_rows": 5885,
+      "ground_bounds_m": [
+        [
+          -3.248483419418335,
+          -6.04102897644043,
+          -0.021297672763466835
+        ],
+        [
+          8.665261268615723,
+          6.1384358406066895,
+          0.01798100769519806
+        ]
+      ],
+      "native_mesh_name": "Own last-fall litter 2"
+    },
+    "Own last-fall litter 3": {
+      "actual_original_source_field_sha256s": {
+        "born_age": "e75180d65bfe78fc049a4991b714196c95751a24e7402baff98ac1a0c7179bd8",
+        "branch_id": "bf1eb3f3a3297585c47e6e1928748ebb0fdc530e54d0e6dced4658b1f0b35ed4",
+        "leaf_phase": "f71bbe59b56088a3fa837421e21cddc742bcc646694fed9769b83794de80935c",
+        "leaf_scale": "f69f93e71a82e1742cedd04531ef54b23ed653ad9a68cda09ad25f144700e7d8",
+        "original_host": "6de388f25d15d706dc19415f248e3fc0f91b3cd5756de5a01971e3336cfee08d",
+        "rest_angles": "edb53464052213663d7ecb5cd24ef6c676e104c3b1512f615d1a8fb8d047161a",
+        "spur_id": "4f16512366f3457d241b175765c46ac5fb17bb502a78d5afb04a88b3f9440e4d",
+        "stable_organ_id": "200d8bcc6cd78690178de31fd2240551deeac645e06161c10daece1c5c00abc5"
+      },
+      "actual_previous_native_ground_field_sha256": "508b6443d18b71eb3b19939490e6ebd8e6f3fdc8831a39e5d47bdaa82572b039",
+      "actual_rows": 3003,
+      "ground_bounds_m": [
+        [
+          -3.027550458908081,
+          -5.989653587341309,
+          -0.0176785197108984
+        ],
+        [
+          8.437432289123535,
+          6.099020004272461,
+          0.021997539326548576
+        ]
+      ],
+      "native_mesh_name": "Own last-fall litter 3"
+    }
+  },
+  "actual_native_author_sha256": "539a264eb537a45d1c7966108c0a32d57ea70a7133780f6f074bfeae34725357",
+  "actual_native_growth_season_fcurves": {
+    "[\"Growth age\"]": {
+      "actual_native_key_rows": [
+        {
+          "actual_native_bezier_vec": [
+            [
+              -12.666666984558105,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              14.666666984558105,
+              0.0,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              28.333332061767578,
+              0.04230843111872673,
+              0.0
+            ],
+            [
+              42.0,
+              0.08799999952316284,
+              0.0
+            ],
+            [
+              55.33333206176758,
+              0.13257713615894318,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              68.66666412353516,
+              0.1803743988275528,
+              0.0
+            ],
+            [
+              82.0,
+              0.22100000083446503,
+              0.0
+            ],
+            [
+              97.66666412353516,
+              0.2687350809574127,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              113.33333587646484,
+              0.30656877160072327,
+              0.0
+            ],
+            [
+              129.0,
+              0.36000001430511475,
+              0.0
+            ],
+            [
+              142.6666717529297,
+              0.40661025047302246,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              156.3333282470703,
+              0.4650898575782776,
+              0.0
+            ],
+            [
+              170.0,
+              0.5199999809265137,
+              0.0
+            ],
+            [
+              183.3333282470703,
+              0.5735708475112915,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              196.6666717529297,
+              0.6237441301345825,
+              0.0
+            ],
+            [
+              210.0,
+              0.6800000071525574,
+              0.0
+            ],
+            [
+              223.3333282470703,
+              0.7362558841705322,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              236.6666717529297,
+              0.7985942363739014,
+              0.0
+            ],
+            [
+              250.0,
+              0.8600000143051147,
+              0.0
+            ],
+            [
+              265.3333435058594,
+              0.9306166768074036,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              280.6666564941406,
+              1.0,
+              0.0
+            ],
+            [
+              296.0,
+              1.0,
+              0.0
+            ],
+            [
+              410.6666564941406,
+              1.0,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              525.3333129882812,
+              1.0,
+              0.0
+            ],
+            [
+              640.0,
+              1.0,
+              0.0
+            ],
+            [
+              754.6666870117188,
+              1.0,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        }
+      ],
+      "actual_saved_bezier_block_sha256": "967427bc5f6693c9c9bde2faa422b40d95e3204e00ff482b8b5f4eacd0491a9e",
+      "actual_saved_curve_block_sha256": "376f79d07c1aeb91df4a330fb34e1aba7f2f55b7c034008986378d64f4a02082",
+      "key_count": 9
+    },
+    "[\"Season clock\"]": {
+      "actual_native_key_rows": [
+        {
+          "actual_native_bezier_vec": [
+            [
+              -9.333333015441895,
+              0.2840000092983246,
+              0.0
+            ],
+            [
+              1.0,
+              0.2840000092983246,
+              0.0
+            ],
+            [
+              11.333333015441895,
+              0.2840000092983246,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              21.666667938232422,
+              0.31437164545059204,
+              0.0
+            ],
+            [
+              32.0,
+              0.33500000834465027,
+              0.0
+            ],
+            [
+              48.666664123535156,
+              0.3682715892791748,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              65.33333587646484,
+              0.3761965036392212,
+              0.0
+            ],
+            [
+              82.0,
+              0.43799999356269836,
+              0.0
+            ],
+            [
+              91.66666412353516,
+              0.4738460183143616,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              101.33333587646484,
+              0.5278167724609375,
+              0.0
+            ],
+            [
+              111.0,
+              0.5699999928474426,
+              0.0
+            ],
+            [
+              122.33333587646484,
+              0.6194561719894409,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              133.6666717529297,
+              0.6527098417282104,
+              0.0
+            ],
+            [
+              145.0,
+              0.7300000190734863,
+              0.0
+            ],
+            [
+              155.0,
+              0.7981972694396973,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              165.0,
+              0.9006789922714233,
+              0.0
+            ],
+            [
+              175.0,
+              0.9819999933242798,
+              0.0
+            ],
+            [
+              182.0,
+              1.0389246940612793,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              189.0,
+              1.0854805707931519,
+              0.0
+            ],
+            [
+              196.0,
+              1.1330000162124634,
+              0.0
+            ],
+            [
+              206.0,
+              1.2008849382400513,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              216.0,
+              1.2707364559173584,
+              0.0
+            ],
+            [
+              226.0,
+              1.3300000429153442,
+              0.0
+            ],
+            [
+              238.6666717529297,
+              1.4050673246383667,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              251.3333282470703,
+              1.4631469249725342,
+              0.0
+            ],
+            [
+              264.0,
+              1.5140000581741333,
+              0.0
+            ],
+            [
+              277.3333435058594,
+              1.5675296783447266,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              290.6666564941406,
+              1.6130518913269043,
+              0.0
+            ],
+            [
+              304.0,
+              1.656999945640564,
+              0.0
+            ],
+            [
+              320.0,
+              1.7097376585006714,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              336.0,
+              1.7602084875106812,
+              0.0
+            ],
+            [
+              352.0,
+              1.809999942779541,
+              0.0
+            ],
+            [
+              364.6666564941406,
+              1.8494181632995605,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              377.3333435058594,
+              1.8884105682373047,
+              0.0
+            ],
+            [
+              390.0,
+              1.940000057220459,
+              0.0
+            ],
+            [
+              398.0,
+              1.9725829362869263,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              406.0,
+              2.010190725326538,
+              0.0
+            ],
+            [
+              414.0,
+              2.049999952316284,
+              0.0
+            ],
+            [
+              422.0,
+              2.0898091793060303,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              430.0,
+              2.1318199634552,
+              0.0
+            ],
+            [
+              438.0,
+              2.1710000038146973,
+              0.0
+            ],
+            [
+              447.6666564941406,
+              2.2183425426483154,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              457.3333435058594,
+              2.261552333831787,
+              0.0
+            ],
+            [
+              467.0,
+              2.312999963760376,
+              0.0
+            ],
+            [
+              479.3333435058594,
+              2.3786401748657227,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              491.6666564941406,
+              2.4576900005340576,
+              0.0
+            ],
+            [
+              504.0,
+              2.5199999809265137,
+              0.0
+            ],
+            [
+              517.3333129882812,
+              2.587362051010132,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              530.6666870117188,
+              2.635159492492676,
+              0.0
+            ],
+            [
+              544.0,
+              2.684999942779541,
+              0.0
+            ],
+            [
+              557.6666870117188,
+              2.736086368560791,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              571.3333129882812,
+              2.7893195152282715,
+              0.0
+            ],
+            [
+              585.0,
+              2.8310000896453857,
+              0.0
+            ],
+            [
+              594.6666870117188,
+              2.8604815006256104,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              604.3333129882812,
+              2.884182929992676,
+              0.0
+            ],
+            [
+              614.0,
+              2.9630000591278076,
+              0.0
+            ],
+            [
+              618.0,
+              2.9956140518188477,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              622.0,
+              3.0376651287078857,
+              0.0
+            ],
+            [
+              626.0,
+              3.109999895095825,
+              0.0
+            ],
+            [
+              630.6666870117188,
+              3.194390296936035,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        },
+        {
+          "actual_native_bezier_vec": [
+            [
+              635.3333129882812,
+              3.319999933242798,
+              0.0
+            ],
+            [
+              640.0,
+              3.319999933242798,
+              0.0
+            ],
+            [
+              644.6666870117188,
+              3.319999933242798,
+              0.0
+            ]
+          ],
+          "h1": 4,
+          "h2": 4,
+          "ipo": 2
+        }
+      ],
+      "actual_saved_bezier_block_sha256": "d045eff642663ac939125a130d34f2091d943ea38c5241ac5d2356e54dc7c97a",
+      "actual_saved_curve_block_sha256": "378e926699e29182727a272a5116541561d7ea783d3f7d8114ff2c704ecf2044",
+      "key_count": 21
+    }
+  },
+  "actual_native_master_sha256": "62eddd00158eb2fa3e4e987d7add5980f21444dbacfaa23fa74d27f8921c150c",
+  "actual_native_original_leaf_rows": 82374,
+  "actual_native_prior_litter_rows": 20587,
+  "actual_native_source_cache_sha256": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a",
+  "native_saved_decoded_bytes": 204769277,
+  "native_saved_header_blocks": 30464,
+  "native_seek_frames_decoded": 56,
+  "schema": "anuxeve.reconstructed-native.saved-source-clock-and-donors-v1",
+  "scope": "Exact current stored native scene action\u2192FCurve\u2192Bezier and donor/actor SDNA data, compared with source arrays. No Blender/native process, actual arbitrary-time native evaluation or visual proof.",
+  "species": "ginkgo"
+}

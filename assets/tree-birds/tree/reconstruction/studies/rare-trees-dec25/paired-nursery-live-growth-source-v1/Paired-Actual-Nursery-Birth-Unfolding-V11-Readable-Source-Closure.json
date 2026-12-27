@@ -1,0 +1,76 @@
+{
+  "files": [
+    {
+      "bytes": 7063,
+      "path": "actual_pair_nursery_birth_and_unfolding_source.py",
+      "sha256": "1a803584316b3d9ccac932f8380ece3acf1b654e5c231dbbc0069405d6e6ee98"
+    },
+    {
+      "bytes": 10809,
+      "path": "Ginkgo-Actual-Nursery-Birth-Unfolding-V1-Source-Proof.json",
+      "sha256": "803180f05e5cc56573f20b73181fc7f6d51a2beb9134fdd71eeb1d963bd7d893"
+    },
+    {
+      "bytes": 10579,
+      "path": "Sweetgum-Actual-Nursery-Birth-Unfolding-V1-Source-Proof.json",
+      "sha256": "191fa5e42592ed486f108dde92da84a3bc1bbfc36097f5edca6edd18ab340248"
+    },
+    {
+      "bytes": 7552,
+      "path": "actual_pair_nursery_birth_and_unfolding_source_v11.py",
+      "sha256": "bdf4e6430ae2d74a20f793ee5584a3b922950e03ccd4eff41fe9a2cbb8e677c0"
+    },
+    {
+      "bytes": 37613,
+      "path": "Ginkgo-Actual-Nursery-Birth-Unfolding-V11-Source-Proof.json",
+      "sha256": "dff9f98ab3bd548ab66b5e2e9e13a6c9c7c2dbd533ee9995f87bd023f307cc87"
+    },
+    {
+      "bytes": 36957,
+      "path": "Sweetgum-Actual-Nursery-Birth-Unfolding-V11-Source-Proof.json",
+      "sha256": "571be4a75b82358da2f7f204da684eccb052c605cdb13a15ca711d4dfd735e90"
+    },
+    {
+      "bytes": 9167,
+      "path": "apply_actual_pair_nursery_birth_unfolding_native.py",
+      "sha256": "51d5f033475212b5bcc77ef0a49cfc13b9d28a7678dbec3409ae539fa6f60718"
+    },
+    {
+      "bytes": 5204,
+      "path": "stock_actual_pair_nursery_birth_unfolding_native_v2.py",
+      "sha256": "aff597ada0a79070452679527093b6176e210598481fa841dacbace673b7ce30"
+    },
+    {
+      "bytes": 11747,
+      "path": "guard_actual_pair_nursery_birth_unfolding_native.py",
+      "sha256": "d216c0dcc7ef771632e64ee1fbd54a5c7b1a7e406475dd99a8b3af53e3eb6492"
+    },
+    {
+      "bytes": 2002,
+      "path": "../sweetgum-f506-visible-bark-material-v2/Sweetgum-V2-Optic-Exact-Clean-Stage-V3-Readable-Closure.json",
+      "sha256": "415e5c35de0559bd79568df4978ee3fdca8a50db7a198738c4edd4bcdfeb5177"
+    },
+    {
+      "bytes": 2050,
+      "path": "../ginkgo-visible-root-taper-v4/Ginkgo-V43-Actual-Native-Weathered-Material-Full-Stock-Readable-Closure.json",
+      "sha256": "991346ee21cb60fc23cae796d3ba9c59e8e729423b79441628470505273d8ba5"
+    },
+    {
+      "bytes": 892913,
+      "path": "../paired-native-reconstructed-seasonal-landing-source-v1/ginkgo-native-first-autumn-application-v4/Ginkgo-First-Autumn-Native-GN-Plan-v46-Nursery-Outward-Release.json",
+      "sha256": "f2c6294202cd1c6baccd1fe3f6a1db1327b00dace17cd77de8e76a28b11e5340"
+    },
+    {
+      "bytes": 34786,
+      "path": "../paired-native-reconstructed-seasonal-landing-source-v1/ginkgo-Actual-Reconstructed-Saved-Clock-And-Donors.json",
+      "sha256": "d28b73e9433c24d4320598a25c06edc3d90e9f1762b56f8b9a7d77822f83aa05"
+    },
+    {
+      "bytes": 37038,
+      "path": "../paired-native-reconstructed-seasonal-landing-source-v1/sweetgum-Actual-Reconstructed-Saved-Clock-And-Donors.json",
+      "sha256": "16ad06a22e877daec7e5b749456211c4e1430c54a2577a08490fe742d2cb686e"
+    }
+  ],
+  "schema": "anuxeve.paired.actual-nursery-birth-unfolding-v11-readable-source-closure",
+  "scope": "Actual original source seed-before-birth nursery defect both species and corrected smooth born-age/height gate, source per-frame actual instance scales, Ginkgo outward attached yaw. Bounded native author and independent cold stock source, not actual native or optical evidence."
+}
