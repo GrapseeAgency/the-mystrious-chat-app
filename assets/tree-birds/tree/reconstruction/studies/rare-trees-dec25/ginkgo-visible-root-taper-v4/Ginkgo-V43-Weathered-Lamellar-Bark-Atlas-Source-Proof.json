@@ -1,0 +1,139 @@
+{
+  "actual_4mm_footprint_height_pigment_quantiles": [
+    [
+      0.1666797385620915,
+      0.39608496732026144
+    ],
+    [
+      0.40839869281045754,
+      0.4604575163398693
+    ],
+    [
+      0.5694117647058823,
+      0.5550326797385621
+    ],
+    [
+      0.7050980392156864,
+      0.6482352941176471
+    ],
+    [
+      0.8073516339869281,
+      0.6975477124183006
+    ]
+  ],
+  "actual_channel_quantiles": [
+    [
+      0.1450980392156863,
+      0.39215686274509803,
+      0.7568627450980392
+    ],
+    [
+      0.403921568627451,
+      0.4588235294117647,
+      0.7686274509803922
+    ],
+    [
+      0.5725490196078431,
+      0.5568627450980392,
+      0.8117647058823529
+    ],
+    [
+      0.7098039215686275,
+      0.6509803921568628,
+      0.8509803921568627
+    ],
+    [
+      0.8156862745098039,
+      0.7019607843137254,
+      0.8666666666666667
+    ]
+  ],
+  "actual_primary_tracks": [
+    {
+      "fissure_halfwidth_m": 0.006990335080806772,
+      "pitch_m": 0.04807878934682855,
+      "strong_track_fraction": 0.625,
+      "track": 0
+    },
+    {
+      "fissure_halfwidth_m": 0.007112076432755284,
+      "pitch_m": 0.04995583386854701,
+      "strong_track_fraction": 0.5590277777777778,
+      "track": 1
+    },
+    {
+      "fissure_halfwidth_m": 0.0035549226217575264,
+      "pitch_m": 0.03675280953886545,
+      "strong_track_fraction": 0.3776041666666667,
+      "track": 2
+    },
+    {
+      "fissure_halfwidth_m": 0.0034589890345564367,
+      "pitch_m": 0.031870580351757855,
+      "strong_track_fraction": 0.5677083333333334,
+      "track": 3
+    },
+    {
+      "fissure_halfwidth_m": 0.005821406058289982,
+      "pitch_m": 0.041613005618762064,
+      "strong_track_fraction": 0.4453125,
+      "track": 4
+    },
+    {
+      "fissure_halfwidth_m": 0.0053941116969142295,
+      "pitch_m": 0.04354235778921611,
+      "strong_track_fraction": 0.2708333333333333,
+      "track": 5
+    },
+    {
+      "fissure_halfwidth_m": 0.006256271970135748,
+      "pitch_m": 0.04186127310963289,
+      "strong_track_fraction": 0.4774305555555556,
+      "track": 6
+    },
+    {
+      "fissure_halfwidth_m": 0.006746627687822385,
+      "pitch_m": 0.04453260804118819,
+      "strong_track_fraction": 0.7048611111111112,
+      "track": 7
+    },
+    {
+      "fissure_halfwidth_m": 0.006974814317874631,
+      "pitch_m": 0.048700276929518796,
+      "strong_track_fraction": 0.2552083333333333,
+      "track": 8
+    },
+    {
+      "fissure_halfwidth_m": 0.005112107752236807,
+      "pitch_m": 0.03412829532987018,
+      "strong_track_fraction": 0.4262152777777778,
+      "track": 9
+    },
+    {
+      "fissure_halfwidth_m": 0.005732713519964873,
+      "pitch_m": 0.03896417007581294,
+      "strong_track_fraction": 0.23524305555555555,
+      "track": 10
+    }
+  ],
+  "actual_source_halfwidth_m_range": [
+    0.0034589890345564367,
+    0.007112076432755284
+  ],
+  "full_4mm_footprint_height_pigment_std": [
+    0.12728104414861333,
+    0.07126749674857581
+  ],
+  "nominal_bump_m": 0.0075,
+  "physical_size_m": [
+    0.46,
+    1.23
+  ],
+  "rgba_sha256": "4c966dd58cc81ae8d4ab38b5e251a15d6b6fbb3c351b20e3ba8d94b2a37036f1",
+  "schema": "anuxeve.ginkgo.v43.weathered-lamellar-bark-atlas-source",
+  "scope": "Species-grounded authored interrupted longitudinal relief and weathered lamellar texture reference. Actual V42 painted charcoal fold artifact motivated reduced relief/contrast. Native optic/emotional acceptance separate.",
+  "size_px": [
+    640,
+    1152
+  ]
+}

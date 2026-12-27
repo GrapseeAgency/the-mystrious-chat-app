@@ -1,0 +1,109 @@
+{
+  "V2ScopeCorrection": "Protect exact failed triangle vertices and actual one-hop neighbor triangle vertices, shrink shoulder correction and isolate lower bole clear of first aerial socket",
+  "V2SourceSHA256": "caf5c51bbc29a5b8911c661c9ab05d9cf9946f3bbb79680d802ebb0526596d02",
+  "actualAffectedSourceCollarTransitionOwners": [
+    "arm/00",
+    "arm/02",
+    "arm/03"
+  ],
+  "actualFailedHalfDates": 21,
+  "actualFailedInterval": [
+    226,
+    254
+  ],
+  "actualGradeSignChanges": 0,
+  "actualSourceProofSHA256": "dd9872eb3acd2c04d2c1578e5f9006c0d7d236315d5e197e887cf0f4a94b0c44",
+  "actualStemNeighborTrianglesAtRings": [
+    40,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48
+  ],
+  "actualUniqueNewNonadjacentTrianglePairs": [
+    [
+      5239,
+      26057
+    ],
+    [
+      5239,
+      26094
+    ],
+    [
+      5439,
+      27382
+    ],
+    [
+      5439,
+      27383
+    ],
+    [
+      5566,
+      27382
+    ],
+    [
+      5566,
+      27383
+    ],
+    [
+      5567,
+      27382
+    ],
+    [
+      5569,
+      27466
+    ],
+    [
+      22033,
+      23291
+    ],
+    [
+      24776,
+      26030
+    ],
+    [
+      24782,
+      26034
+    ],
+    [
+      24782,
+      26037
+    ],
+    [
+      24783,
+      26034
+    ],
+    [
+      24783,
+      26037
+    ],
+    [
+      26020,
+      26094
+    ],
+    [
+      26021,
+      26094
+    ],
+    [
+      26143,
+      27474
+    ],
+    [
+      26186,
+      27403
+    ],
+    [
+      26188,
+      27400
+    ],
+    [
+      26188,
+      27403
+    ]
+  ],
+  "kind": "Actual Fagus V1 contact hold and measured local anatomical owner diagnosis; V2 source new conservative protection pending",
+  "nativeStarted": false
+}

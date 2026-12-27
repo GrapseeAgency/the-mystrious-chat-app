@@ -1,0 +1,38 @@
+{
+  "actualFreshPlan": {
+    "blender_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "bundled_python_sha256": "8cdd0a850fb71c7d83e8c8748651f7175ab9af85167ca5c08d0f0acac1ca7d85",
+    "native_started": false,
+    "plan_only": true,
+    "source_members_verified": 179,
+    "source_roster_sha256": "3417ab4ad9f9b5c5cad74211886f70dd967249006d2fe48507afdfba3ff646c6",
+    "species": "copper-beech",
+    "steps": [
+      "factory fresh author",
+      "base independent stock",
+      "physical root author",
+      "root independent stock",
+      "pure zstd raw decode and exact full numeric leaf fields",
+      "four-sector native author",
+      "four-sector stock",
+      "detached leaf native author",
+      "detached leaf stock",
+      "geometry-bound species bark native author",
+      "full independent material/wood stock",
+      "source-proven actual Fagus physical lower-bole/branch collar V3 native author",
+      "Fagus physical geometry and material independent stock"
+    ]
+  },
+  "actualGitHubRemoteVerificationNotPerformedHere": true,
+  "actualOrdinaryTextSourceCSVFiles": [
+    "copper-beech/revision-c2-11-1-physical-root-aperture-receipt-key-fix/src/ROOT-LOCAL-EXACT-PHYSICAL-COORDINATES.csv",
+    "rising-sun-redbud/revision-c3-11-l-2-exact-stock-parent-primary-cambial/src/PRIMARY-EXACT-JUVENILE-LEAF-MATERIAL-TRANSFER-ROWS.csv",
+    "rising-sun-redbud/revision-c3-11-l-2-exact-stock-parent-primary-cambial/src/PRIMARY-EXACT-flower-cluster-0.csv",
+    "rising-sun-redbud/revision-c3-11-l-2-exact-stock-parent-primary-cambial/src/PRIMARY-EXACT-flower-cluster-1.csv",
+    "rising-sun-redbud/revision-c3-11-l-2-exact-stock-parent-primary-cambial/src/PRIMARY-EXACT-flower-cluster-2.csv"
+  ],
+  "actualVerifiedFiles": 179,
+  "actualVerifiedSourceBytes": 6287663,
+  "kind": "Actual locally staged immutable ordinary UTF8 source bytes only, exact source preflight; no native binary caches or .blend/NPY staged; five published text geometry source CSV files retained; no native execution",
+  "nativeStarted": false
+}

@@ -1,0 +1,155 @@
+{
+  "actualChangedBolePoints": 362,
+  "actualChangedUniqueWoodPoints": 443,
+  "actualContactSamplesRestAndWind": 895,
+  "actualGeometrySourcePassed": true,
+  "actualMatureLocalBarkPoints": 221272,
+  "actualNativeStarted": false,
+  "actualNativeStockVisualAcceptancePending": true,
+  "actualOriginalActorMaterialSeatWitnesses": 718,
+  "actualOriginalCompleteRootLockedPoints": 11186,
+  "coldRawPrerequisite": "V4 closure raw generation/decode recipe; do not require private temporary raw binary as source input; raw derived from factory and exact current source",
+  "existing_dependency_members": [
+    {
+      "bytes": 3935,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-COLD-SPECIES-SOURCE-RECIPE-V4-CLOSURE.json",
+      "sha256": "d97e6ac9c050e298c40e64e8ba073d6d47fcafbf676f19a32aadccd25b150469"
+    },
+    {
+      "bytes": 11202,
+      "path": "redbud-copper-root-reconstruction-feec6f/build_root_clear_near_groundcover_source_v3.py",
+      "sha256": "6b6993326054388b6dc9fc4423fdc3addeaf994a4403d37c13174b64a76399b9"
+    },
+    {
+      "bytes": 1506,
+      "path": "redbud-copper-root-reconstruction-feec6f/BARK-LOCAL-SPECIES-FINISH-SOURCE.json",
+      "sha256": "63d5c660805d03a6ca8aff8fc4160327516efdccf344fe5cd369ff4017a351b0"
+    },
+    {
+      "bytes": 6407,
+      "path": "redbud-copper-root-reconstruction-feec6f/bark_local_species_finish.py",
+      "sha256": "2f209604f01dea07bf4916f4a7bef5d390d093431b124cb542be91d502b81a28"
+    },
+    {
+      "bytes": 7613,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_species_bark_finish_v2.py",
+      "sha256": "c3e2215944768545251a8e7c89a86f54f2c0647e0f7b1e512e77cd09bca4ef8b"
+    },
+    {
+      "bytes": 4243,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_reconstructed_species_bark_finish_v2.py",
+      "sha256": "9c04d32f268c6cc5750e02843766a598bf7990d4aee685690e92c374c6ceb13b"
+    },
+    {
+      "bytes": 2190,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/EXECUTION-PINS.json",
+      "sha256": "fcfddf04a35ef9af53004cb5476b3e2586105f683ac5ec80aa3c1db9d2e34cd1"
+    },
+    {
+      "bytes": 8006,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/bounded_native_entry.py",
+      "sha256": "d58bfba1c3b3cef70a6ca5017a72aabf36cee7c4df639f9d96e1d1c7d2239fab"
+    },
+    {
+      "bytes": 28655,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/cambial_wood.py",
+      "sha256": "dbfef2c55b099894153bebb5cfe76841e896520ecd16c6bb5749ec11d3970a2d"
+    },
+    {
+      "bytes": 4900,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/offline_blender_child.py",
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    {
+      "bytes": 3225,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/host_wind_routes.py",
+      "sha256": "4de2e753a335e5804a0357a76f676a181a20392b282872af394b0ffceae27e26"
+    },
+    {
+      "bytes": 7917,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/root_collar_fairing.py",
+      "sha256": "5a83283ed4c33c00ad571ebce74eb401318195d2d3d0c3091cd1a0e1b80568c4"
+    },
+    {
+      "bytes": 1602,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/bark_axis_texture.py",
+      "sha256": "d49c0289bcf18cf558f98eb17f4775601f9d47989f2edca3d977f0f4a99414a9"
+    },
+    {
+      "bytes": 8636,
+      "path": "copper-beech/revision-c2-11-1-physical-root-aperture-receipt-key-fix/src/parent_scene_source_inventory.py",
+      "sha256": "4fb6183c7fe59e0df0b807e2cb5a118b403a9003cc41dd0a3c1d81f4a5aa3650"
+    }
+  ],
+  "kind": "Dec27 Fagus actual four-sector native-derived contact-safe physical lower bole and branch collar V3, source-only proof and independent official bundled NumPy parity; prior rejected geometry retained; native author and optics pending",
+  "nativeAuthorPrerequisite": "independently reopened actual Copper species-bark-finish after exact four-sector plus leaf transfer; no historical missing binary assumed recovered",
+  "positive_members": [
+    {
+      "bytes": 20291,
+      "path": "redbud-copper-root-reconstruction-feec6f/copper_beech_lower_bole_collar_source_v3.py",
+      "sha256": "f423d05b0391470a3ef13e04fc42a70acafe96c2be9f1ccf3f279b52678d42af"
+    },
+    {
+      "bytes": 9623,
+      "path": "redbud-copper-root-reconstruction-feec6f/COPPER-FAGUS-LOWER-BOLE-COLLAR-SOURCE-V3.json",
+      "sha256": "e893175de3ceac11598e3bf0cb4a558a2621711bd4a73dea736c5f8de2d5c932"
+    },
+    {
+      "bytes": 6878,
+      "path": "redbud-copper-root-reconstruction-feec6f/audit_copper_fagus_lower_bole_collar_axis_v3.py",
+      "sha256": "8ebf5f53274dcde2e458e2123695c5a3907771962fd4d68907b4d8eb719012ef"
+    },
+    {
+      "bytes": 11465,
+      "path": "redbud-copper-root-reconstruction-feec6f/COPPER-FAGUS-LOWER-BOLE-COLLAR-AXIS-V3-PROOF.json",
+      "sha256": "118aeb9a880d06204c8601484b3a9f5d27945c0446f87cef0fec77abbd003187"
+    },
+    {
+      "bytes": 8587,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_copper_fagus_lower_bole_collar_v3.py",
+      "sha256": "aab014575acb643a538405978b732e92412ceff193e869a484f7c7951c8a1b2b"
+    },
+    {
+      "bytes": 5176,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_copper_fagus_lower_bole_collar_v3.py",
+      "sha256": "e4ccd24c3d8f91203eec72cf365703016c93c56f933a9bf41730bf7ec095cf84"
+    },
+    {
+      "bytes": 3656,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_reconstructed_copper_fagus_lower_bole_collar_v3.py",
+      "sha256": "9fa81a3df3f072f56882e1c1501fca76ff9ed54da5a64197bb1c0274c5c2b270"
+    },
+    {
+      "bytes": 3693,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_copper_fagus_lower_bole_collar_v3_stock.py",
+      "sha256": "f89e2030a79d2200089edd6111c5dc0adc399c17be6bb95b5c46772dc3ac18f1"
+    }
+  ],
+  "preserved_negative_members": [
+    {
+      "bytes": 18976,
+      "path": "redbud-copper-root-reconstruction-feec6f/copper_beech_lower_bole_collar_source_v1.py",
+      "sha256": "37e2b7e69cc132702d88b177ef256bdb480f0f8dd2820eb5ddadb827a7da3766"
+    },
+    {
+      "bytes": 15556,
+      "path": "redbud-copper-root-reconstruction-feec6f/COPPER-FAGUS-LOWER-BOLE-COLLAR-SOURCE-V1.json",
+      "sha256": "dd9872eb3acd2c04d2c1578e5f9006c0d7d236315d5e197e887cf0f4a94b0c44"
+    },
+    {
+      "bytes": 1653,
+      "path": "redbud-copper-root-reconstruction-feec6f/COPPER-FAGUS-V1-CONTACT-DIAGNOSIS-V2.json",
+      "sha256": "d73bc7dfc8ff8d86245b33570b83539c4f75db1782b696d534aeb81ba7d056ef"
+    },
+    {
+      "bytes": 19899,
+      "path": "redbud-copper-root-reconstruction-feec6f/copper_beech_lower_bole_collar_source_v2.py",
+      "sha256": "caf5c51bbc29a5b8911c661c9ab05d9cf9946f3bbb79680d802ebb0526596d02"
+    },
+    {
+      "bytes": 10583,
+      "path": "redbud-copper-root-reconstruction-feec6f/COPPER-FAGUS-LOWER-BOLE-COLLAR-SOURCE-V2.json",
+      "sha256": "376725a44129c0c41be29cd232a5f24429cc10bc2c92f5745b0475e4663ba90f"
+    }
+  ]
+}

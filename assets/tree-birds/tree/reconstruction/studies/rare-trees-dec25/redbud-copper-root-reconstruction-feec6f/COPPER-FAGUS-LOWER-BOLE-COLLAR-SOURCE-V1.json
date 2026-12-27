@@ -1,0 +1,609 @@
+{
+  "actualAllAffectedRestWindGradeAndContactClear": false,
+  "actualAllOriginalWindRouteControlCoordinatesExact": true,
+  "actualAllOtherAerialRootOwnerAxisRingGeometryExact": true,
+  "actualChangedBolePoints": 380,
+  "actualChangedUniqueWoodPoints": 536,
+  "actualContactIntervalWitnesses": [
+    {
+      "actualSweptNonadjacentPairs": 11563,
+      "half_frames": 57,
+      "interval": [
+        226,
+        254
+      ],
+      "newContactOrGradeIssues": [
+        {
+          "frame": 232.5,
+          "grade_sign_changes": 0,
+          "new_rest_pairs": [
+            [
+              5239,
+              26094
+            ]
+          ],
+          "new_wind_pairs": []
+        },
+        {
+          "frame": 235.5,
+          "grade_sign_changes": 0,
+          "new_rest_pairs": [
+            [
+              26188,
+              27400
+            ],
+            [
+              26188,
+              27403
+            ]
+          ],
+          "new_wind_pairs": [
+            [
+              26188,
+              27400
+            ],
+            [
+              26188,
+              27403
+            ]
+          ]
+        },
+        {
+          "frame": 236.5,
+          "grade_sign_changes": 0,
+          "new_rest_pairs": [
+            [
+              5566,
+              27383
+            ],
+            [
+              24776,
+              26030
+            ]
+          ],
+          "new_wind_pairs": []
+        },
+        {
+          "frame": 237.0,
+          "grade_sign_changes": 0,
+          "new_rest_pairs": [
+            [
+              5566,
+              27383
+            ]
+          ],
+          "new_wind_pairs": [
+            [
+              5566,
+              27383
+            ]
+          ]
+        },
+        {
+          "frame": 237.5,
+          "grade_sign_changes": 0,
+          "new_rest_pairs": [],
+          "new_wind_pairs": [
+            [
+              5566,
+              27383
+            ]
+          ]
+        },
+        {
+          "frame": 238.5,
+          "grade_sign_changes": 0,
+          "new_rest_pairs": [],
+          "new_wind_pairs": [
+            [
+              22033,
+              23291
+            ]
+          ]
+        },
+        {
+          "frame": 239.0,
+          "grade_sign_changes": 0,
+          "new_rest_pairs": [
+            [
+              26143,
+              27474
+            ]
+          ],
+          "new_wind_pairs": []
+        },
+        {
+          "frame": 241.0,
+          "grade_sign_changes": 0,
+          "new_rest_pairs": [
+            [
+              24783,
+              26034
+            ],
+            [
+              24783,
+              26037
+            ]
+          ],
+          "new_wind_pairs": [
+            [
+              24783,
+              26034
+            ],
+            [
+              24783,
+              26037
+            ]
+          ]
+        },
+        {
+          "frame": 244.0,
+          "grade_sign_changes": 0,
+          "new_rest_pairs": [
+            [
+              5566,
+              27382
+            ],
+            [
+              5567,
+              27382
+            ]
+          ],
+          "new_wind_pairs": []
+        },
+        {
+          "frame": 244.5,
+          "grade_sign_changes": 0,
+          "new_rest_pairs": [
+            [
+              5566,
+              27382
+            ],
+            [
+              5567,
+              27382
+            ]
+          ],
+          "new_wind_pairs": [
+            [
+              5566,
+              27382
+            ],
+            [
+              5567,
+              27382
+            ]
+          ]
+        },
+        {
+          "frame": 245.0,
+          "grade_sign_changes": 0,
+          "new_rest_pairs": [
+            [
+              5239,
+              26057
+            ],
+            [
+              5566,
+              27382
+            ],
+            [
+              5567,
+              27382
+            ]
+          ],
+          "new_wind_pairs": [
+            [
+              5239,
+              26057
+            ],
+            [
+              5566,
+              27382
+            ],
+            [
+              5567,
+              27382
+            ]
+          ]
+        },
+        {
+          "frame": 245.5,
+          "grade_sign_changes": 0,
+          "new_rest_pairs": [
+            [
+              5239,
+              26057
+            ]
+          ],
+          "new_wind_pairs": [
+            [
+              5566,
+              27382
+            ],
+            [
+              5567,
+              27382
+            ],
+            [
+              26021,
+              26094
+            ]
+          ]
+        },
+        {
+          "frame": 246.0,
+          "grade_sign_changes": 0,
+          "new_rest_pairs": [
+            [
+              5439,
+              27382
+            ],
+            [
+              5439,
+              27383
+            ]
+          ],
+          "new_wind_pairs": []
+        },
+        {
+          "frame": 246.5,
+          "grade_sign_changes": 0,
+          "new_rest_pairs": [
+            [
+              5439,
+              27382
+            ],
+            [
+              5439,
+              27383
+            ]
+          ],
+          "new_wind_pairs": [
+            [
+              5439,
+              27382
+            ],
+            [
+              5439,
+              27383
+            ]
+          ]
+        },
+        {
+          "frame": 247.0,
+          "grade_sign_changes": 0,
+          "new_rest_pairs": [
+            [
+              5439,
+              27382
+            ],
+            [
+              5439,
+              27383
+            ]
+          ],
+          "new_wind_pairs": [
+            [
+              5439,
+              27382
+            ],
+            [
+              5439,
+              27383
+            ]
+          ]
+        },
+        {
+          "frame": 247.5,
+          "grade_sign_changes": 0,
+          "new_rest_pairs": [],
+          "new_wind_pairs": [
+            [
+              5439,
+              27382
+            ],
+            [
+              5439,
+              27383
+            ]
+          ]
+        },
+        {
+          "frame": 248.0,
+          "grade_sign_changes": 0,
+          "new_rest_pairs": [
+            [
+              5569,
+              27466
+            ]
+          ],
+          "new_wind_pairs": [
+            [
+              5569,
+              27466
+            ]
+          ]
+        },
+        {
+          "frame": 250.0,
+          "grade_sign_changes": 0,
+          "new_rest_pairs": [],
+          "new_wind_pairs": [
+            [
+              26186,
+              27403
+            ]
+          ]
+        },
+        {
+          "frame": 250.5,
+          "grade_sign_changes": 0,
+          "new_rest_pairs": [
+            [
+              26186,
+              27403
+            ]
+          ],
+          "new_wind_pairs": [
+            [
+              26020,
+              26094
+            ]
+          ]
+        },
+        {
+          "frame": 251.0,
+          "grade_sign_changes": 0,
+          "new_rest_pairs": [
+            [
+              26020,
+              26094
+            ]
+          ],
+          "new_wind_pairs": [
+            [
+              26020,
+              26094
+            ]
+          ]
+        },
+        {
+          "frame": 251.5,
+          "grade_sign_changes": 0,
+          "new_rest_pairs": [
+            [
+              24782,
+              26034
+            ],
+            [
+              24782,
+              26037
+            ]
+          ],
+          "new_wind_pairs": [
+            [
+              24782,
+              26034
+            ],
+            [
+              24782,
+              26037
+            ]
+          ]
+        }
+      ],
+      "oldNewRestWindCounts": [
+        11574,
+        11555,
+        11582,
+        11562
+      ]
+    }
+  ],
+  "actualHalfFrameSamples": 57,
+  "actualMatureDisplacementMm": [
+    0.0,
+    1.8781994963526525,
+    3.298584468938805
+  ],
+  "actualMaximumMaterialOrientationComponentError": 4.440892098500626e-16,
+  "actualMaximumMaterialSeatErrorM": 0.0,
+  "actualMeasuredCollarGeometry": {
+    "arm/00": {
+      "actualChildShaftMeanRadiusM": 0.2370758335138409,
+      "actualHostApertureHeightM": 0.9271917343139648,
+      "actualTransitionCount": 20
+    },
+    "arm/01": {
+      "actualChildShaftMeanRadiusM": 0.2936363564337465,
+      "actualHostApertureHeightM": 1.0002024173736572,
+      "actualTransitionCount": 20
+    },
+    "arm/02": {
+      "actualChildShaftMeanRadiusM": 0.21613523893403164,
+      "actualHostApertureHeightM": 0.701411247253418,
+      "actualTransitionCount": 18
+    },
+    "arm/03": {
+      "actualChildShaftMeanRadiusM": 0.2797811002981701,
+      "actualHostApertureHeightM": 1.1064553260803223,
+      "actualTransitionCount": 20
+    }
+  },
+  "actualMinimumPhysicalRingInsideMarginM": 0.00031863763633632053,
+  "actualOriginalCompleteRootLockedPoints": 11186,
+  "actualOriginalStemMaterialActorWitnessCount": 718,
+  "actualOutsideGeometryExact": 220736,
+  "actualParentFourSectorSourceProofSHA256": "60f7e62372408daf3de1ebce1cdebecf4c9ce4df60ad5b54aa5041388c1736c2",
+  "actualProtectedPointCount": 15222,
+  "earlyJuvenileSmoothSkinExact": true,
+  "held": true,
+  "kind": "Actual source-derived Fagus smooth lower bole mature cambial asymmetry and measured primary collar angular shoulder correction; existing four-sector root exact; no native optical acceptance",
+  "matureReliefSourceStartFrame": 226,
+  "nativeStarted": false,
+  "newShapeKeyHashes": [
+    {
+      "actualChangedRows": 0,
+      "actualSmoothMaturityWeight": 0.0,
+      "frame": 1,
+      "new": "d97a567e9b734bdd9a750040b9abb663d4c3bd8540a73fe2c488b41f7d10d1f0",
+      "old": "d97a567e9b734bdd9a750040b9abb663d4c3bd8540a73fe2c488b41f7d10d1f0"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualSmoothMaturityWeight": 0.0,
+      "frame": 9,
+      "new": "777ea8738ef639a53511aad3b3f2a636597bdd4bb26a40e27d2d15a1ad94ca56",
+      "old": "777ea8738ef639a53511aad3b3f2a636597bdd4bb26a40e27d2d15a1ad94ca56"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualSmoothMaturityWeight": 0.0,
+      "frame": 18,
+      "new": "860bd44c022f679d853c4f79ce54b99d549e194e1d2c65a0fe72ee2237b5e27f",
+      "old": "860bd44c022f679d853c4f79ce54b99d549e194e1d2c65a0fe72ee2237b5e27f"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualSmoothMaturityWeight": 0.0,
+      "frame": 28,
+      "new": "dde5e576d5f0b7fee7ac62e8d62e2338bf4d3657cd1c93ab3bdf6c75b0ab6c73",
+      "old": "dde5e576d5f0b7fee7ac62e8d62e2338bf4d3657cd1c93ab3bdf6c75b0ab6c73"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualSmoothMaturityWeight": 0.0,
+      "frame": 38,
+      "new": "3ae5675309120db14fe04399e8f43ffea530a66d7dc1d54fc7d82e6a33246cc8",
+      "old": "3ae5675309120db14fe04399e8f43ffea530a66d7dc1d54fc7d82e6a33246cc8"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualSmoothMaturityWeight": 0.0,
+      "frame": 48,
+      "new": "2056aa5d2bbda1f39fa32da256a47942e8c2f3f7c8c23ce0894a2e083131fcb5",
+      "old": "2056aa5d2bbda1f39fa32da256a47942e8c2f3f7c8c23ce0894a2e083131fcb5"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualSmoothMaturityWeight": 0.0,
+      "frame": 58,
+      "new": "c0e958c0093878fc16c0ec1320caf800efc42cb4a998c6a3814121aac08233cc",
+      "old": "c0e958c0093878fc16c0ec1320caf800efc42cb4a998c6a3814121aac08233cc"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualSmoothMaturityWeight": 0.0,
+      "frame": 70,
+      "new": "dbbec4373a2e0e272f89f809747a4d98cfd176f88716166770a92311db0f5c17",
+      "old": "dbbec4373a2e0e272f89f809747a4d98cfd176f88716166770a92311db0f5c17"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualSmoothMaturityWeight": 0.0,
+      "frame": 82,
+      "new": "69f7fa53daafbdd900db72c67c749ca2a8059c21b91d07bf0f9e8c15aa67aa67",
+      "old": "69f7fa53daafbdd900db72c67c749ca2a8059c21b91d07bf0f9e8c15aa67aa67"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualSmoothMaturityWeight": 0.0,
+      "frame": 96,
+      "new": "e9981cf095fff8dbef76fc766c0ba3226812e82508b02f33c4de59d145bb1f8e",
+      "old": "e9981cf095fff8dbef76fc766c0ba3226812e82508b02f33c4de59d145bb1f8e"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualSmoothMaturityWeight": 0.0,
+      "frame": 106,
+      "new": "d1bc4ed3109942be190608bc4896745f8774416ea5fc8371d24f1aad5851659c",
+      "old": "d1bc4ed3109942be190608bc4896745f8774416ea5fc8371d24f1aad5851659c"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualSmoothMaturityWeight": 0.0,
+      "frame": 111,
+      "new": "87b20e408a02003e6c6c1b4544cb244fb83b6b8b9cf1a7dfcbb51256f0565fb0",
+      "old": "87b20e408a02003e6c6c1b4544cb244fb83b6b8b9cf1a7dfcbb51256f0565fb0"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualSmoothMaturityWeight": 0.0,
+      "frame": 117,
+      "new": "2cc15b18df3363cbe8fa9f30f0cc2a2182764d5336a17d9897f2faeed9f3ea00",
+      "old": "2cc15b18df3363cbe8fa9f30f0cc2a2182764d5336a17d9897f2faeed9f3ea00"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualSmoothMaturityWeight": 0.0,
+      "frame": 129,
+      "new": "219fa1680fcac42c358f993c445b476175ad54012a9e23ac49c9d69b2049f02c",
+      "old": "219fa1680fcac42c358f993c445b476175ad54012a9e23ac49c9d69b2049f02c"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualSmoothMaturityWeight": 0.0,
+      "frame": 132,
+      "new": "72eac35824bb8b8eb64b060b288e6c370cf8ce41ece21a278e7915b7846e0325",
+      "old": "72eac35824bb8b8eb64b060b288e6c370cf8ce41ece21a278e7915b7846e0325"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualSmoothMaturityWeight": 0.0,
+      "frame": 138,
+      "new": "0d80938ecf3237562449f2037d6c0b26ca71e79c47bf5b826ccac0a90ae11b2d",
+      "old": "0d80938ecf3237562449f2037d6c0b26ca71e79c47bf5b826ccac0a90ae11b2d"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualSmoothMaturityWeight": 0.0,
+      "frame": 148,
+      "new": "83b4273a0de495f1f0368fdca6b1ab1888553562d27b2c6c906f18093018d350",
+      "old": "83b4273a0de495f1f0368fdca6b1ab1888553562d27b2c6c906f18093018d350"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualSmoothMaturityWeight": 0.0,
+      "frame": 161,
+      "new": "190bf4f2b73d098767dd353920655a8c062a1bf732ddc8df3494f4563f3ae8b6",
+      "old": "190bf4f2b73d098767dd353920655a8c062a1bf732ddc8df3494f4563f3ae8b6"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualSmoothMaturityWeight": 0.0,
+      "frame": 169,
+      "new": "d9a6d93181000abb2aee9e78991ea56aea3b4c9a11f277bc9ae2433a0b7e3c94",
+      "old": "d9a6d93181000abb2aee9e78991ea56aea3b4c9a11f277bc9ae2433a0b7e3c94"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualSmoothMaturityWeight": 0.0,
+      "frame": 193,
+      "new": "c51ae8655c366364168c5dc0beb56d08e0bd7fb8723754c3b597d9f0ecc55c05",
+      "old": "c51ae8655c366364168c5dc0beb56d08e0bd7fb8723754c3b597d9f0ecc55c05"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualSmoothMaturityWeight": 0.0,
+      "frame": 226,
+      "new": "1ce2973b22cd6f3a66c536a4cb3f02a4d1b1df019c2e286f81751ae632c7007e",
+      "old": "1ce2973b22cd6f3a66c536a4cb3f02a4d1b1df019c2e286f81751ae632c7007e"
+    },
+    {
+      "actualChangedRows": 530,
+      "actualSmoothMaturityWeight": 0.5,
+      "frame": 254,
+      "new": "5b86922997428a7715c91d6916bac964b99526fff47cee6cd35b768f22d00f04",
+      "old": "71d383f082890c13bbb4f2fde049d50ab6cbac70bc093aab13ba5311faa1080b"
+    },
+    {
+      "actualChangedRows": 530,
+      "actualSmoothMaturityWeight": 1.0,
+      "frame": 282,
+      "new": "eb2acb96e10c4218029ecae317c047ff7ef756da03926591f4511acd1818aa95",
+      "old": "8ec0011a57d88964bf9f7a3f79a49116f8c07749cdf4d30c3eb5cccb525e481e"
+    }
+  ],
+  "wallSeconds": 76.35
+}

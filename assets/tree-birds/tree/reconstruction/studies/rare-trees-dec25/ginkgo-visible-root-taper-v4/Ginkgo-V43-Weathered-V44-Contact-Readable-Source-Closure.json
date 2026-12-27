@@ -1,0 +1,69 @@
+{
+  "derived_rgba_sha256": "4c966dd58cc81ae8d4ab38b5e251a15d6b6fbb3c351b20e3ba8d94b2a37036f1",
+  "prior_held_optical_log_sha256": "6b3c8125fe74b72c6e9e8e70abaa24e3323eff405f16d9436141fd9fd94c15be",
+  "prior_native_full_stock_sha256": "d5f554fd6cda72587d006bb944e00f50ee8831dfd857b84c85bbdc7a9537e316",
+  "required_ordinary_source": [
+    {
+      "bytes": 5124,
+      "path": "ginkgo_v43_weathered_lamellar_bark_atlas.py",
+      "sha256": "ee3f8ceb70a528d180126990671ebaa10cb4235de1227393f913e6e10d5a13c5"
+    },
+    {
+      "bytes": 3456,
+      "path": "Ginkgo-V43-Weathered-Lamellar-Bark-Atlas-Source-Proof.json",
+      "sha256": "61b1d521ae660067f3d45ecefa7369a29da4389f0c3cd3cefab0512edc741b93"
+    },
+    {
+      "bytes": 6153,
+      "path": "apply_ginkgo_v43_weathered_lamellar_bark_native.py",
+      "sha256": "0f2f85084cf675d9e761e123e332621c1487ff60cf7fc88c139c35c3870e4dcf"
+    },
+    {
+      "bytes": 6541,
+      "path": "stock_ginkgo_v43_weathered_lamellar_bark.py",
+      "sha256": "674ac6b4aed15faf176642641a3898cd40d5ab3d375113b902a1f90f08a1485b"
+    },
+    {
+      "bytes": 10142,
+      "path": "guard_ginkgo_v43_weathered_lamellar_bark_author_stock.py",
+      "sha256": "f14ed9fc3065043b95d093ee60d1634c7cb0661db62eeeae064e08a62ba6e758"
+    },
+    {
+      "bytes": 9727,
+      "path": "apply_ginkgo_patchy_soil_contact_native_v44_weathered_parent.py",
+      "sha256": "bb63ccfad9e5f368bde0fad52a891c06ba2380cb4c4c64e9206734d1b1e44af1"
+    },
+    {
+      "bytes": 7365,
+      "path": "stock_ginkgo_patchy_soil_contact_v44_weathered_parent.py",
+      "sha256": "e5b2629d46fe5163710d64e481e494ad1db1489a646cf7f764d3d6fd740b62de"
+    },
+    {
+      "bytes": 11566,
+      "path": "guard_ginkgo_v44_patchy_soil_contact_after_weathered_author_stock.py",
+      "sha256": "a88a572d4bbee01e09d59afe1fad139ea0f4fb51a925d7dce50b990779290b54"
+    },
+    {
+      "bytes": 4802,
+      "path": "ginkgo_patchy_soil_contact_source.py",
+      "sha256": "42c70c014cf86576f1146354b848bf8c31d74c41900fb4db479daf3155726a68"
+    },
+    {
+      "bytes": 3102,
+      "path": "Ginkgo-V41-Patchy-Soil-Contact-Material-Source-Proof.json",
+      "sha256": "95968404751d88af4127660c56db7c67fe1c8554f471d829c7500c706173a144"
+    },
+    {
+      "bytes": 7897,
+      "path": "Ginkgo-V42-Actual-Native-Material-Repair-Readable-Closure.json",
+      "sha256": "448afcc9ed9141028069cc3fc5383ea19f15622ba9c4a15217fda2d8e634b2b3"
+    },
+    {
+      "bytes": 6343,
+      "path": "Ginkgo-Visible-Root-V41-Readable-Source-Closure.json",
+      "sha256": "c48e103a15f467733123060772e1c643b80f3ad89afe79f308d99345795d13da"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v43-weathered-material-v44-soil-readable-source-closure",
+  "scope": "Source code and proof closure for distinct V43 weathered artist correction and future V44 physically unchanged contact pigment. Parent actual native binary not ordinary source, native acceptance separate."
+}
