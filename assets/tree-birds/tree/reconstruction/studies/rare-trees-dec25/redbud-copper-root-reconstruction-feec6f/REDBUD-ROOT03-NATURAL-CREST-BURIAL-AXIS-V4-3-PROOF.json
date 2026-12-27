@@ -1,0 +1,232 @@
+{
+  "actualAll35SourceKeysExact": true,
+  "actualAllAttachedChildApertureAndFanSourcePointsExact": true,
+  "actualAllOriginalOtherSourceGeometryExact": true,
+  "actualIntentionallyNewlyBuriedRootPoints": 24,
+  "actualMatureBarkPointCount": 99506,
+  "actualMatureGeometrySHA256": "5661ee0ea07bc59707056cd23bffeb8942d1e19f0cc3c03834ab8f831037a6d3",
+  "actualMatureLocalBarkAxisSHA256": "4883a49447079dfb3aabc142c38d49cd3edcefd2f71ffb96f4c134b9f6bb1777",
+  "actualNaturalCrestBurialSourceProofSHA256": "bcb39501510817320ed05e4063d092c01953396c865a0e9882facff54c73496a",
+  "actualNoLivingRootOrganOwnership": true,
+  "actualOnlySelectedRoot03ShaftPointsChanged": 190,
+  "actualOriginalMatureLocalBarkAxisSHA256": "58bedbebc719e043590615b759bede0f2f14c53a3eaef486c167b9df9023835a",
+  "actualOriginalRootTaperSourceProofSHA256": "511f236d6ae15029c461cefa7f41b00c33e4da300cb793e2ec0bacfdf1a7af52",
+  "actualProtectedChildRootSourcePointCount": 104,
+  "actualSharedSocketCoordinateWitnesses": 191,
+  "actualSourceKeyRecords": [
+    {
+      "actualChangedRows": 0,
+      "frame": 1,
+      "new": "bd2733cb3b5f1df1d65e1ffbf1c63dbeb22c0e4524e85e0bbb1e27c36c6cca16",
+      "old": "bd2733cb3b5f1df1d65e1ffbf1c63dbeb22c0e4524e85e0bbb1e27c36c6cca16"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 9,
+      "new": "9a2e3647a721ea15a66b48e638f7efce97f5acea1b83ca373f97f840a9762488",
+      "old": "9a2e3647a721ea15a66b48e638f7efce97f5acea1b83ca373f97f840a9762488"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 18,
+      "new": "5586462f2ced57ec7eda0988d09fff7a19e7ec69ef8e7eb65a4a06e3ba193610",
+      "old": "5586462f2ced57ec7eda0988d09fff7a19e7ec69ef8e7eb65a4a06e3ba193610"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 28,
+      "new": "e91e15576ee1ce7ad9da02bda1f9bfb3bb7f789b8c54fb606fb0a9112e859bb4",
+      "old": "e91e15576ee1ce7ad9da02bda1f9bfb3bb7f789b8c54fb606fb0a9112e859bb4"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 37,
+      "new": "147214c93a526500f1ea0333adecc61e1fddb5e87e1cf1a0a47f1eedd31bb846",
+      "old": "147214c93a526500f1ea0333adecc61e1fddb5e87e1cf1a0a47f1eedd31bb846"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 38,
+      "new": "b930022b8c47d875e22a1d4487f76f5de0d1bbb1344092ddf9516f965dcb53fa",
+      "old": "b930022b8c47d875e22a1d4487f76f5de0d1bbb1344092ddf9516f965dcb53fa"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 48,
+      "new": "fc1730d6034d7c6834294fa1c3ded1ec6217a7d8e212ae6906f09345019b77cd",
+      "old": "fc1730d6034d7c6834294fa1c3ded1ec6217a7d8e212ae6906f09345019b77cd"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 58,
+      "new": "66b4a0082331b559d639cb9ef714d6aa3ac993d32198994435a3de98aee88f22",
+      "old": "66b4a0082331b559d639cb9ef714d6aa3ac993d32198994435a3de98aee88f22"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 70,
+      "new": "20ee30cfdbf49a728bd0181d3d157a986f7380e1de0d3be946a811310f9d1568",
+      "old": "20ee30cfdbf49a728bd0181d3d157a986f7380e1de0d3be946a811310f9d1568"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 82,
+      "new": "032d6ae5a084738bc40c480264fdf137299ea10ade5656382c791cdb75ed256e",
+      "old": "032d6ae5a084738bc40c480264fdf137299ea10ade5656382c791cdb75ed256e"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 90,
+      "new": "09a858fca1d5bf9ccf54fdfcd5d73231d3a9df3561a2404319d26c1cc957ebd7",
+      "old": "09a858fca1d5bf9ccf54fdfcd5d73231d3a9df3561a2404319d26c1cc957ebd7"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 106,
+      "new": "b73af8527e8fb016059631ab2bb463622c5c96842cf8a2a8ac0b3dfbb2b85cf6",
+      "old": "b73af8527e8fb016059631ab2bb463622c5c96842cf8a2a8ac0b3dfbb2b85cf6"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 119,
+      "new": "baea07823c60e7897b8348e2dfa6b15c0814560332063c81572176e538c918f3",
+      "old": "baea07823c60e7897b8348e2dfa6b15c0814560332063c81572176e538c918f3"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 125,
+      "new": "44517f3d9acd63ee045b42e900514f02abd8359281677bd29080ddc642a2e741",
+      "old": "44517f3d9acd63ee045b42e900514f02abd8359281677bd29080ddc642a2e741"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 132,
+      "new": "88f64bef23e353297247b2e629f89e165e5ec3886df8e8c872b1beff7a97fff3",
+      "old": "88f64bef23e353297247b2e629f89e165e5ec3886df8e8c872b1beff7a97fff3"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 135,
+      "new": "da88b8ac422cbcfc70b7518fe435f46b285e51eb86a47fbcbc7df756e5dedffc",
+      "old": "da88b8ac422cbcfc70b7518fe435f46b285e51eb86a47fbcbc7df756e5dedffc"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 143,
+      "new": "abce51642c898b2482a6501d686c46c583057e1da642e2bfd4103e6d9660ef52",
+      "old": "abce51642c898b2482a6501d686c46c583057e1da642e2bfd4103e6d9660ef52"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 152,
+      "new": "7f7b5bedabb0256cb1592d2d8c7971a27e995f2a081b1e917a3709c9ffd02375",
+      "old": "7f7b5bedabb0256cb1592d2d8c7971a27e995f2a081b1e917a3709c9ffd02375"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 161,
+      "new": "e1afc48f7d65193da36d81cc872a0ac0f68965f0769a58e4e8d9a76eaab930d1",
+      "old": "e1afc48f7d65193da36d81cc872a0ac0f68965f0769a58e4e8d9a76eaab930d1"
+    },
+    {
+      "actualChangedRows": 190,
+      "frame": 173,
+      "new": "9a39188625835c9152c8ec890b431e9d8adbb059c1c795dff083ba17a98a00d7",
+      "old": "078ebba8e3ffa211fda5b4868c1a782c70ffe07de2764099775d14b7dc68e01b"
+    },
+    {
+      "actualChangedRows": 190,
+      "frame": 183,
+      "new": "85cb254282d60d8a6318cbd0830c358e6b3cbcaf433946ad1012a62ce108d8be",
+      "old": "8a08ca313bdcb310d73a4dcc4b84f80e249bac712fe1a212e9d25372f9291a98"
+    },
+    {
+      "actualChangedRows": 190,
+      "frame": 192,
+      "new": "6d2f168fb082445aafe6844bd262f40f8aaf7abe219d5841cf0b22f3f533988b",
+      "old": "2e0101555e8671be64d7bea60b7e35bdf77fcaaa0f2e6334ae2580951025610d"
+    },
+    {
+      "actualChangedRows": 190,
+      "frame": 193,
+      "new": "9ac9c200753110afbed13dec696a98d8f1b65622dfa6ead6f8e33a94b2106151",
+      "old": "f16163c2fa4d13d03e76531fc0db8315cc1223559f4b05a84cfa608af992a02d"
+    },
+    {
+      "actualChangedRows": 190,
+      "frame": 205,
+      "new": "785065a58160b93d30862157f08b3f5ec9682f80ccf9e719573998145a315894",
+      "old": "8b0a1b8dc0d2c5625142e5825bc4daa1dfdc3067068eadb7fee75fe05e1175dd"
+    },
+    {
+      "actualChangedRows": 190,
+      "frame": 216,
+      "new": "c02d6483f4e73123da50f5826272fe15627ab0947f40df285672c0db4fde2adf",
+      "old": "3088eefbda64d6efac500928298c619f29f007a1c1e58158fc4360e1466f38f3"
+    },
+    {
+      "actualChangedRows": 190,
+      "frame": 225,
+      "new": "2dff2bd2d1305834deb65be64e2fbfce6c27932d653cd983d7dfc5305cc7cc82",
+      "old": "63097d9319ade72aac935df988882bf8d6429ecc5c94782aaba2227d0007dfb9"
+    },
+    {
+      "actualChangedRows": 190,
+      "frame": 226,
+      "new": "37b3681733c988242a2cfa0be129ce212b489d3d5d59c9a260023c6d47b4e2bd",
+      "old": "bcb1f02f61641b93c1268b07207dfab04da8e0d374c27869bfc6f8fff278510a"
+    },
+    {
+      "actualChangedRows": 190,
+      "frame": 233,
+      "new": "13c707e0f2ae653bd4b4abf939dcae31a94dc7ce5137bffbdb2ce388e9a65298",
+      "old": "0e7c0ab8c07fe4b2b6fd333c9fdfff02d63d61094c7b1bcf931c8a9db5317350"
+    },
+    {
+      "actualChangedRows": 190,
+      "frame": 240,
+      "new": "6c51ec6840f48133a570d6fdbd0bd432ff8df25440bdab515e6e30e73ebf5d16",
+      "old": "26e83547537cd179ad58f59b1a4eb37930e9c2a71cba6e88d90a18d63b7f3c8d"
+    },
+    {
+      "actualChangedRows": 190,
+      "frame": 248,
+      "new": "a3ffb1bf51d0ffc403e01d073a2e4c5045a5c2fbfeb9e8d5689ac94456461afe",
+      "old": "f37d292c4446044e2bbcd2abf3f895c0d6f9370c3971c2bad5a748db7a85cd15"
+    },
+    {
+      "actualChangedRows": 190,
+      "frame": 254,
+      "new": "9c4dbc8231df2535a81509592a231cc61a074fe087b3fcbcea9be558a5f66bf3",
+      "old": "ae8ea4e941b283d0af79f6514dacd0e77537c35ac313fd91b21f15b3c0c164b0"
+    },
+    {
+      "actualChangedRows": 190,
+      "frame": 263,
+      "new": "d99be45a805fb74a37d4654eeb6f9af535d1e9c5503304b682dcf226712db61b",
+      "old": "140c8c95251f4388419b7bc328afc0d529eefc09db3ae6a368003ecb11cac215"
+    },
+    {
+      "actualChangedRows": 190,
+      "frame": 270,
+      "new": "ab048ddc1b8632ceb320494cd27642f5b212a09b47bea84e8d59a1c094a77593",
+      "old": "16add11e3588372906f82a6c5d7d61a01b4b7d12bc13518c4251eaf9bfc2aa36"
+    },
+    {
+      "actualChangedRows": 190,
+      "frame": 275,
+      "new": "86428d5e3b8c573a0aaee2ce0c1496cf8d0b07aff8917d517a931ac7ace49b5f",
+      "old": "3614bf6c7e67bc524d3e3983b91156bc53d4687139b801a047dfcb4191212b13"
+    },
+    {
+      "actualChangedRows": 190,
+      "frame": 282,
+      "new": "5661ee0ea07bc59707056cd23bffeb8942d1e19f0cc3c03834ab8f831037a6d3",
+      "old": "c245dd27e5943820fcd8a13a678c8d743b76cd2556466e46075abbd1a371b9f4"
+    }
+  ],
+  "actualV10ParentSourceProofSHA256": "0dae6a148a2d722a1777c4f27a504d633b550b2886ac1deaac23658be7a784cd",
+  "kind": "Independent official bundled NumPy actual Redbud root03 natural crest burial all35 keys and mature axial material source, no native execution",
+  "nativeStarted": false,
+  "wallSeconds": 286.513
+}

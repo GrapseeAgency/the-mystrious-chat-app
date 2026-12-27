@@ -1,0 +1,369 @@
+{
+  "actual_39_source_samples": [
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "actual_cortex_alpha_zero": true,
+      "age": 0.0,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "actual_cortex_alpha_zero": true,
+      "age": 0.038,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "actual_cortex_alpha_zero": true,
+      "age": 0.019,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "actual_cortex_alpha_zero": true,
+      "age": 0.083,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "actual_cortex_alpha_zero": true,
+      "age": 0.0605,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "actual_cortex_alpha_zero": true,
+      "age": 0.13,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "actual_cortex_alpha_zero": true,
+      "age": 0.10650000000000001,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "actual_cortex_alpha_zero": true,
+      "age": 0.18,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "actual_cortex_alpha_zero": true,
+      "age": 0.155,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "actual_cortex_alpha_zero": true,
+      "age": 0.236,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "actual_cortex_alpha_zero": true,
+      "age": 0.208,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "actual_cortex_alpha_zero": true,
+      "age": 0.29,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "actual_cortex_alpha_zero": true,
+      "age": 0.263,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.345,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.3175,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.404,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.3745,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.46,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.43200000000000005,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.516,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.488,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.576,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.546,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.635,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.6054999999999999,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.691,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.663,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.748,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.7195,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.807,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.7775000000000001,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.86,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.8335,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.906,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.883,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.955,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.9305,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 1.0,
+      "strict_crossings": 0
+    },
+    {
+      "actual_broad_changed_branch_cortex_triangle_pairs": 0,
+      "age": 0.9775,
+      "strict_crossings": 0
+    }
+  ],
+  "actual_all_original_cortex_hosts_and_physical_keys_exact": true,
+  "actual_branch_changed_face_source_vertices": 2552,
+  "actual_branch_changed_source_faces": 2460,
+  "actual_combined_source_keys": [
+    {
+      "actual_combined_root_branch_source_sha256": "bb6f987c69dbe53bb9dbf7e3b6747c139d4417731a098103a29425efba5cd7f1",
+      "actual_exact_physical_cortex_source_positions_sha256": "216edc48515536bbfdd8471f415806ddbaa6a58b5d10dfc9fe6450c849516ba5",
+      "actual_exact_root_source_sha256": "bb6f987c69dbe53bb9dbf7e3b6747c139d4417731a098103a29425efba5cd7f1",
+      "actual_modified_branch_rows_sha256": "c540bfd181644ba92c593c483c6ff53146ac254408ad8812813995909897c5e4",
+      "age": 0.0
+    },
+    {
+      "actual_combined_root_branch_source_sha256": "7818b093977258f76af64048673f3ccd1953500c038785cf4bf198bc2d90433f",
+      "actual_exact_physical_cortex_source_positions_sha256": "68636bbc72f0f90dd3ec2d33d75264214814a21b057021290f33d7045c5f9569",
+      "actual_exact_root_source_sha256": "7818b093977258f76af64048673f3ccd1953500c038785cf4bf198bc2d90433f",
+      "actual_modified_branch_rows_sha256": "f49f86501c5515d9d59a01b1f353e1705df4a63d6a6ffef329dc43318c000e4e",
+      "age": 0.038
+    },
+    {
+      "actual_combined_root_branch_source_sha256": "4eff8de3a5ec581a88e39de5853dd7fa0b708f7a8d6faaa586f7b4ba5cc3793c",
+      "actual_exact_physical_cortex_source_positions_sha256": "85166da008c038cc0ff96f9bbf3ebfbde7b37c9ffd9488c139e4abd840e7db42",
+      "actual_exact_root_source_sha256": "4eff8de3a5ec581a88e39de5853dd7fa0b708f7a8d6faaa586f7b4ba5cc3793c",
+      "actual_modified_branch_rows_sha256": "dda5916ef23c772b48d30ce239445586ae5646a9033290723fc5fe9c22572f09",
+      "age": 0.083
+    },
+    {
+      "actual_combined_root_branch_source_sha256": "9771938e8a82a76136ea2cf5499af14348e3acc404e9e3da583a33d8ac2d2de9",
+      "actual_exact_physical_cortex_source_positions_sha256": "f83c0767fc73d8505f585de18142877a6b02bb8ab6e80d643de895de7795c383",
+      "actual_exact_root_source_sha256": "9771938e8a82a76136ea2cf5499af14348e3acc404e9e3da583a33d8ac2d2de9",
+      "actual_modified_branch_rows_sha256": "4303f91bf61e84c4db0e6b0d17ecd7a303ae9a5d11c50e52db2e5b54a7d41d8b",
+      "age": 0.13
+    },
+    {
+      "actual_combined_root_branch_source_sha256": "b8c79cd4450f0a3a29b368756fd89c73fab4646404b91e600b2070da74c86c7c",
+      "actual_exact_physical_cortex_source_positions_sha256": "f3b10796bc5342d62bcbae09cbfc911f6a851e29a812a36836e5976ef6a4c4f0",
+      "actual_exact_root_source_sha256": "e5d35ed5e7f7599efd2634b34875b3d1678cd5fc8eeb6da79e1e4fe228ff54ac",
+      "actual_modified_branch_rows_sha256": "e4abad535f52c156ed26b0adaab75c348acb75bce2468eb50868fa52cf1919a0",
+      "age": 0.18
+    },
+    {
+      "actual_combined_root_branch_source_sha256": "76eaf3a4fbad6f838040c9b42a8252182b4bb37dd8bd67f66ad1f22ea2e659e8",
+      "actual_exact_physical_cortex_source_positions_sha256": "02bc80022bc6ebb4132ac6b9b632cd4bb31e03b8d8681c6a2cb49b353dd8726b",
+      "actual_exact_root_source_sha256": "16b20d87bdde37f8597c072a5a70178450115b5450c32f12877d939e93427483",
+      "actual_modified_branch_rows_sha256": "ac89a4037c0c8e4a5be40108d2ec4700a99f79c4dcf167496a1fdf4f01bfc951",
+      "age": 0.236
+    },
+    {
+      "actual_combined_root_branch_source_sha256": "44bbe5b9ff93a9b183bfb69f8c5c70092df35060b338b37dbda0a8ca41d821e7",
+      "actual_exact_physical_cortex_source_positions_sha256": "5884a01845964b95752a3ebad1578b015c1d175507b4199a4192c6c6f291b3dc",
+      "actual_exact_root_source_sha256": "9115aa08919961a39277804b27c7a33908c963a08b9143f5bc6eef5481ae255f",
+      "actual_modified_branch_rows_sha256": "29637ef741994424041930fd0f02484d5d52ec02991bab45d43ffe314df3d663",
+      "age": 0.29
+    },
+    {
+      "actual_combined_root_branch_source_sha256": "6e3be0e308c569b5aedf487068b38fcbb71f300f7e97897ddfc65fc48f676fe0",
+      "actual_exact_physical_cortex_source_positions_sha256": "94c5889e4e11b8d8425b90c1084460b73061579be483303ab2f2ee6ee6dd866b",
+      "actual_exact_root_source_sha256": "569874de492c851987123f8d7c28934842bbc94ef97b7624161d0bc7d7561ca5",
+      "actual_modified_branch_rows_sha256": "3068453af388ac7fa622169659b0838ba1aabc31cd4b353fec4a4772b538fa80",
+      "age": 0.345
+    },
+    {
+      "actual_combined_root_branch_source_sha256": "00243bc629a6ed8ed51dae4e6471583fc1c558fc9e3f0c44c4bf6bb0ea1ba9a2",
+      "actual_exact_physical_cortex_source_positions_sha256": "b4191f4c12a774c7528a5a661a5f0e98579e7ced3e9622d4100f42420b307740",
+      "actual_exact_root_source_sha256": "56c525382294a413ef4bab8011f03b6d6a2631183f8306aefbf79a44668d6d85",
+      "actual_modified_branch_rows_sha256": "3f47e333c34caa80444626451aed25fa9382bc91113a63d86fc332597ddda535",
+      "age": 0.404
+    },
+    {
+      "actual_combined_root_branch_source_sha256": "c09c1b699325299eb87366187a919b903f7ab007be4e5dc9a58d61db809df1b9",
+      "actual_exact_physical_cortex_source_positions_sha256": "f5d629ee66ab0d8a94df3c3e1b5522a8f487a91d75ec221da023b16ce97fe030",
+      "actual_exact_root_source_sha256": "d768366d66ecd7430f50c05b4e3685b7be6fe0b52e68566104adeff2c83dea55",
+      "actual_modified_branch_rows_sha256": "750c7b733eab8c5f2f1513c1aa92ea4b6da7f06d2bf688700e8ebb8221e5c370",
+      "age": 0.46
+    },
+    {
+      "actual_combined_root_branch_source_sha256": "6155e3225019379bf90b09c330dccea04780407f8f05e770e3b50c135dd5be89",
+      "actual_exact_physical_cortex_source_positions_sha256": "71dbdaf1b3d737ddcddbd3842197df00b7ccc7c8c0169805b26ac8f20dd529fa",
+      "actual_exact_root_source_sha256": "bfcab0667959411fe2666d667a1ae5d7bd750db1571ecd6f3e1d112bf10bb9a6",
+      "actual_modified_branch_rows_sha256": "034200627c85e72e217e994cf49ef175ed84f4fcf81c3bdd17432107a20a42dc",
+      "age": 0.516
+    },
+    {
+      "actual_combined_root_branch_source_sha256": "4bb120ce22f3eb5463e73884591660adb0a3fb392f5755968511694dd67d4b3f",
+      "actual_exact_physical_cortex_source_positions_sha256": "e578422aca50ad2b9cd3a124834f0e945beb0f4b679ca1036d73cb6f7e387cb1",
+      "actual_exact_root_source_sha256": "739e2248ed2ed407f5f20cb9179edabc4e100210eb48a2b0aaa7a1a43e8e7b8f",
+      "actual_modified_branch_rows_sha256": "7d5b2ef40e120c484b293d2ab557d07a4be02f21dd6af1bc8fa629d7b4c61488",
+      "age": 0.576
+    },
+    {
+      "actual_combined_root_branch_source_sha256": "baa9ffee418fad798833cb4dfca8a094ea230a536b6ba8c9d148225adf2e6760",
+      "actual_exact_physical_cortex_source_positions_sha256": "ed74b1ccdd3b14e330da574d20ef3e26b36dcbf8ee1d0b70d8efb02e9b8d2609",
+      "actual_exact_root_source_sha256": "f7d20f42ab16a69e50e9b5e121a89c56a7b006c1972ad88d9f4f285ee6175e34",
+      "actual_modified_branch_rows_sha256": "0990c6ab3e91c0fcc69c7dae5a3a47bc8241d4c633a88dde632297776781c0f6",
+      "age": 0.635
+    },
+    {
+      "actual_combined_root_branch_source_sha256": "6898338b3c4461c9978f9bbc960885ac800f6a66ee5c22a8252d478b783b118c",
+      "actual_exact_physical_cortex_source_positions_sha256": "3f2b7d8a0ad9e1eb6b9c9cc233a1d7656d1c7850df2ec4a188778ffac677e230",
+      "actual_exact_root_source_sha256": "3725cdc250aa957ad02dd23e6f778e58952532dfe80a2133228c55ddc47133b0",
+      "actual_modified_branch_rows_sha256": "edaf569c920d9cd469db52d5d43716bc682f40b31fac8f8d448791a6ffab5b3d",
+      "age": 0.691
+    },
+    {
+      "actual_combined_root_branch_source_sha256": "583c40eb454adca8b82f8626682404b3b70e09ee52eba57f93c4b84f0c8847e8",
+      "actual_exact_physical_cortex_source_positions_sha256": "abe837f14cff3ee497d38bb79cbda5874e1194613b27f92218ab52ca51d86f28",
+      "actual_exact_root_source_sha256": "04d6f38b42b2c6e7583522872b3f989538b8bbb2e6c87372483e09500b187492",
+      "actual_modified_branch_rows_sha256": "35c72bf155f6dfeb18646d318fa627c0fd325efc5b0337975d6e13b126e60694",
+      "age": 0.748
+    },
+    {
+      "actual_combined_root_branch_source_sha256": "d2fae79dc8d8a807ab7c926cf9a245355158e0a28c2518983fd965c6f4f59ed5",
+      "actual_exact_physical_cortex_source_positions_sha256": "a0c7dc10f9027ab7a7c6eb07e68eb6f636985190b755ff826180f1a5bd6a123a",
+      "actual_exact_root_source_sha256": "6c4b2fb4dd45903957ffe491f97fc86166bf2b7056360ed8fc332e3f31bf3b79",
+      "actual_modified_branch_rows_sha256": "5e878548a6755c1432e3b301514ed52b26a2ff52db536175e7ebd42dc06f4191",
+      "age": 0.807
+    },
+    {
+      "actual_combined_root_branch_source_sha256": "27f31a727794965ee65c67edc90bb87da5b4f65cdd6ba3382f4036c9e238f44b",
+      "actual_exact_physical_cortex_source_positions_sha256": "cf13b3029f10f844fac61dd5dbbc46ff665a772dfee80b97ac8802fb49cc8547",
+      "actual_exact_root_source_sha256": "b6f0649275a7ca5a127a090bf57cd49df595c2df0b1a7af4910b5e3a5678cc72",
+      "actual_modified_branch_rows_sha256": "7b6d4906b584769aa0c5bd8d975962f01bf07bbe8092ddf9571bfb99bf463b63",
+      "age": 0.86
+    },
+    {
+      "actual_combined_root_branch_source_sha256": "6f59fb138d5d6f1bddedee07d6b893e01e1b0c998e885ace36c7686a1f5cdb0a",
+      "actual_exact_physical_cortex_source_positions_sha256": "83075b6f62bf219556f5e7031c5337720e62daccfccb095c3068516cbd3bf829",
+      "actual_exact_root_source_sha256": "0acd3bae490ba9a9021685f255d22ac4d57a556547e74bd737dc507bc203597a",
+      "actual_modified_branch_rows_sha256": "cacd3a3a5d6ed5673dbffb0f19b65821ac74d6e62f44e32bd790eef9f7b72035",
+      "age": 0.906
+    },
+    {
+      "actual_combined_root_branch_source_sha256": "3e55eab1297fb776ebfd8a9e7a336a70af83d20af421b2052a4de59acaf54ab8",
+      "actual_exact_physical_cortex_source_positions_sha256": "ad535aeef47c90a214e3a36b22540c5cd01510412365d6c42f9d41bb190b5c4d",
+      "actual_exact_root_source_sha256": "1cd683c5739d4e307fa9d23286adc3ec626bba264ca91ac65aad39394684204d",
+      "actual_modified_branch_rows_sha256": "fa4ce1fc87f96e7b3a33ecd25b8bfa9dcc0e3d4877654a10bb2591a0fcc23637",
+      "age": 0.955
+    },
+    {
+      "actual_combined_root_branch_source_sha256": "c63b6b637c1091c807104244d8632b010681db731270875298b33b27fa92560d",
+      "actual_exact_physical_cortex_source_positions_sha256": "9e9e6a3bdc04dbe9f4499116b9d87f498bc5c0b3bb4b486bc822b70aa487d0d5",
+      "actual_exact_root_source_sha256": "63b3c26833317295797861d77ecab812bb574377f1eae5ab18c919b2bc8e0235",
+      "actual_modified_branch_rows_sha256": "e260a700e433c2cfadd9ebdc24d691e233d7d2a39cd22a9feafd5e8599bbfa9a",
+      "age": 1.0
+    }
+  ],
+  "actual_domain_proof_sha256": "dfc50b346450b81d27a47f5ccdf09e92e43d83b49ffd65a3b6b1f5bdb20d622f",
+  "actual_independent_prior_root_and_branch_local_support_exact": true,
+  "actual_source_pins": {
+    "branch": "d6216fb7903840a3e7c6c532a3b62c3955530e5eb11124f1f4455aa1cbe0f6f5",
+    "cortex": "6cfd7af4fedc6b394274c0ab4af1760eafdc6822fc2d1e2724e4e92b2dc8131e",
+    "cortex_strict": "5111182702a8a66687a4ab3a29e323b42d990c52af8e5e0660a306530d4c794d",
+    "plan": "4f63838bf1c2e75afae6c6dedbb808ec6e89a0ddc8a85da2a3540c95ef3d9aad",
+    "root": "a016ebb876939f687cdbac58fb98b14452425b4349c871b685a383b090d2af7b"
+  },
+  "actual_strict_changed_branch_cortex_crossings": [],
+  "schema": "anuxeve.sweetgum.actual-rounded-root-branch-cortex-combined-source-replay",
+  "scope": "Exact combined mother source at all20 raw keys; root/branch local supports mutually disjoint verified by domain proof, all unchanged original outer cortex geometry and prior original unchanged wood collision predicates exact. Every actual branch-target-incident wood face vs actual cortex re-screened at all39 source key/midpoints, visible cortical age only; native and optics separate."
+}

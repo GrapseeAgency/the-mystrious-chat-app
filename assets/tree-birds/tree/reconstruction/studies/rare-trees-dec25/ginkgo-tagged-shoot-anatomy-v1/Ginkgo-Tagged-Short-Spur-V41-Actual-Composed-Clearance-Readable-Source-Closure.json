@@ -1,0 +1,56 @@
+{
+  "files": [
+    {
+      "bytes": 2446,
+      "path": "Ginkgo-Tagged-Annual-Terminal-Renewal-Spur-Cluster-V4-Readable-Source-Closure.json",
+      "sha256": "1c3e3cd673050f9bc97dcd063ffa5570f9576edd7100145ad9300075910a54e7"
+    },
+    {
+      "bytes": 2423,
+      "path": "Ginkgo-Tagged-Spur-V51-Annual-Scar-Source-And-V4-Donor-Hold-Readable-Closure.json",
+      "sha256": "ef34cf2aa9f02c500a3a046ee3975dcd383bb490bc75e3cf7a216cbda6d135f1"
+    },
+    {
+      "bytes": 129237,
+      "path": "Ginkgo-Tagged-Short-Spur-Cluster-V4-Live-Donor-Wood-Strict-Source-Proof.json",
+      "sha256": "f19178ecce8623f3b0d0f7e1727a1ff125e1414d3f35afa05bdfe5b2c1ad8069"
+    },
+    {
+      "bytes": 7711,
+      "path": "diagnose_ginkgo_tagged_short_spur_v4_far_contact_faces.py",
+      "sha256": "dc846daca0ab06ea075cdc7a49eeb242b448be26301278f396a6b6ce15932c52"
+    },
+    {
+      "bytes": 175875,
+      "path": "Ginkgo-Tagged-Short-Spur-V4-Far-Contact-Actual-Face-Diagnostic.json",
+      "sha256": "0c54e8425a0ee5ce41f87927b7fd004ccbb4b785059a675f1f442a346a4e47e9"
+    },
+    {
+      "bytes": 10469,
+      "path": "optimize_ginkgo_tagged_spur_v41_three_actual_held_poses.py",
+      "sha256": "bd04a2f6b07f0b7006cf0f2010c424af58b46f032cc2906654f8bc92b924570f"
+    },
+    {
+      "bytes": 56796,
+      "path": "Ginkgo-Tagged-Short-Spur-Cluster-V41-Three-Pose-Correction-Source-Plan.json",
+      "sha256": "9f097db469ac7b5a0c9d25c0522354b06d70d2c78028de0d0cc14cde01994895"
+    },
+    {
+      "bytes": 3443,
+      "path": "Ginkgo-Tagged-Short-Spur-Cluster-V41-Three-Pose-Correction-Source-Proof.json",
+      "sha256": "b7297f78471605a4a6fe5886194f292fee426cd939468970c6e12b943f65f627"
+    },
+    {
+      "bytes": 4410,
+      "path": "compose_ginkgo_tagged_spur_v41_all12_source_clearance.py",
+      "sha256": "c0593c0319ce11ddd32c424980d51c0fc43fa61d02f9174f7fa1fa376f43e1a4"
+    },
+    {
+      "bytes": 1657,
+      "path": "Ginkgo-Tagged-Short-Spur-V41-All12-Composed-Actual-Donor-Wood-Source-Clearance.json",
+      "sha256": "6490268666bfc22290458f717556757554164bec418e3b6458df26c3a3f6e3ee"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.tagged-spur-v41-actual-composed-donor-clearance-readable-source-closure",
+  "scope": "Original V4 donor/wood collision hold preserved. Actual problematic faces located on exact source; three corrected poses independently checked over all845 held-actor frames, remaining9 earlier exact unchanged positions/source proofs retained. Combined actual12 actor source over3388 frame scopes zero far donor/wood contacts; individual native leaves and leaf-vs-leaf source still pending. Separate V51 real short spur scars/annual renewal source retained."
+}

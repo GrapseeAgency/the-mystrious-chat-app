@@ -1,0 +1,30 @@
+{
+  "kind": "Actual mature distributed anchor global source hold with exact new pair owner diagnosis all arm02; targeted before-first-child fan source candidate prepared, no new global/art acceptance",
+  "members": [
+    {
+      "bytes": 16449,
+      "path": "COPPER-FAGUS-MATURE-DISTRIBUTED-PRIMARY-GLOBAL-STATIC-V13-1.json",
+      "sha256": "a301dcbc1aad9ee3de40bc8425de55abf405dd946c87ac2d0db5ecf3fcdc5303"
+    },
+    {
+      "bytes": 2979,
+      "path": "diagnose_copper_fagus_v13_global_new_pair_owners.py",
+      "sha256": "55f12647ab18605471c0aad734c77651d174830937a54ac2b23615e891819631"
+    },
+    {
+      "bytes": 68800,
+      "path": "COPPER-FAGUS-V13-GLOBAL-NEW-PAIR-OWNER-DIAGNOSTIC.json",
+      "sha256": "2012447acb2354f8940f491daa0dcc050a3ca7de80bbc034106110c2e0168815"
+    },
+    {
+      "bytes": 10871,
+      "path": "copper_fagus_mature_distributed_primary_anchor_search_v13_2.py",
+      "sha256": "a7b85e806101f636b51df21a1f99c07eb3205e655bb9d6bde153edc840aa2626"
+    },
+    {
+      "bytes": 12291,
+      "path": "copper_fagus_mature_distributed_primary_anchor_search_v13_3_targeted.py",
+      "sha256": "4eea38b870abb125abbb644ec20da60fb40ebc64e03cc911782f06be8dec0f29"
+    }
+  ]
+}

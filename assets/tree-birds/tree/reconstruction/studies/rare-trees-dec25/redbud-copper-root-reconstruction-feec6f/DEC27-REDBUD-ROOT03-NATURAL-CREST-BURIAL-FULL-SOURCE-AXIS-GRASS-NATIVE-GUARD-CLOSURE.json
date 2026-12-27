@@ -1,0 +1,80 @@
+{
+  "kind": "Actual Redbud natural root03 crest burial complete 1039 source rest/wind/no-emergence proof, official 35-key axis and 5200 grass source pass; conditional bounded native author and independent stock guard ready after actual V10/root03 stock, no native or optic acceptance yet",
+  "members": [
+    {
+      "bytes": 1647,
+      "path": "DEC27-REDBUD-NATURAL-ROOT03-CREST-BURIAL-MATURE-SOURCE-PASS-AGE-GATE-CLOSURE.json",
+      "sha256": "9bcdf29e0e3cbf58909b09fcfe3e0c6083aa8e5d517a2405900e4997519913a6"
+    },
+    {
+      "bytes": 19157,
+      "path": "REDBUD-ROOT03-CAMBIAL-CREST-NATURAL-BURIAL-AGE-SOURCE-V4-3.json",
+      "sha256": "bcb39501510817320ed05e4063d092c01953396c865a0e9882facff54c73496a"
+    },
+    {
+      "bytes": 8062,
+      "path": "audit_redbud_root03_natural_crest_burial_axis_and_grass_v4_3.py",
+      "sha256": "a46b36996ad14530208d0bb50fd9cf83f2f3a503ce146845f1d258814ba8db17"
+    },
+    {
+      "bytes": 9197,
+      "path": "REDBUD-ROOT03-NATURAL-CREST-BURIAL-AXIS-V4-3-PROOF.json",
+      "sha256": "cdde81130a4a67c40dbe68761ae27c9e1dbf09a4eb5203b4ea2adb4937abadc5"
+    },
+    {
+      "bytes": 5033,
+      "path": "REDBUD-ROOT03-NATURAL-CREST-BURIAL-GROUNDCOVER-V4-3-PROOF.json",
+      "sha256": "390cf297b13d76f4b784a9a60dca5cfcb983473c7bf3a77db67b23812ea76f79"
+    },
+    {
+      "bytes": 9347,
+      "path": "patch_reconstructed_redbud_root03_natural_crest_burial_v4_3.py",
+      "sha256": "d50a636bf15d3ada7fb31cbb77e160dd485358baed6599aa5ea782e50ddf0cdd"
+    },
+    {
+      "bytes": 4178,
+      "path": "probe_reconstructed_redbud_root03_natural_crest_burial_v4_3.py",
+      "sha256": "5cc687cc331c8d30e9b4e335fdac9f8febab3e8785762e9ad631606dc2b1f58c"
+    },
+    {
+      "bytes": 5905,
+      "path": "run_reconstructed_redbud_root03_natural_crest_burial_v4_3.py",
+      "sha256": "2764a2c5cb843264124d16e41a78e496d1d4180fc119a87f7a2b8afd024c91ff"
+    },
+    {
+      "bytes": 3731,
+      "path": "run_reconstructed_redbud_root03_natural_crest_burial_v4_3_stock.py",
+      "sha256": "848e4285dd9a2c8a2601f42f7a30f259fdeac881f21378ae44d33b070d959b70"
+    },
+    {
+      "bytes": 10844,
+      "path": "probe_reconstructed_physical_art_optic_v6.py",
+      "sha256": "0ad0f67db22a40ab59dc1ec76bae08cd408aa4f080cac90eb385cd14b63ceb0c"
+    },
+    {
+      "bytes": 4280,
+      "path": "run_reconstructed_physical_art_optic_v6.py",
+      "sha256": "862489272f43da624f76fdacbda73b89a5505c97c69fb05e4f9a1011ff2fc48b"
+    },
+    {
+      "bytes": 12545,
+      "path": "patch_reconstructed_root_clear_groundcover_v7.py",
+      "sha256": "281052ab6fc915a42ade49a7bb26dd8238d5894e6e5e533ad4d855b15dc26515"
+    },
+    {
+      "bytes": 5557,
+      "path": "probe_reconstructed_root_clear_groundcover_v7.py",
+      "sha256": "011322c7681bd8ddce8ea9481573936292f838778d31f7c65c1ac00a61cc4a3b"
+    },
+    {
+      "bytes": 5394,
+      "path": "run_reconstructed_root_clear_groundcover_v7.py",
+      "sha256": "e377e373d4974215cd476e6b9c733368324e4a6b4e89e16f0cc9b3ab193a0a78"
+    },
+    {
+      "bytes": 3681,
+      "path": "run_reconstructed_root_clear_groundcover_stock_v7.py",
+      "sha256": "d2a6524e3e8d343206777df3a092a68293d1d9a962294e5faac613beadfa51b8"
+    }
+  ]
+}

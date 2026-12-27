@@ -1,0 +1,3214 @@
+{
+  "actualGlobalHoldSHA256": "a301dcbc1aad9ee3de40bc8425de55abf405dd946c87ac2d0db5ecf3fcdc5303",
+  "actualNewPairCount": 74,
+  "actualNewPairOwnerRows": [
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00/03",
+            "arm/02/00/03",
+            "arm/02/00/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 104658,
+          "vertices": [
+            45511,
+            45512,
+            45518
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/02/03",
+            "arm/02/02/03",
+            "arm/02/02/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 106002,
+          "vertices": [
+            45929,
+            45924,
+            45930
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00/03",
+            "arm/02/00/03",
+            "arm/02/00/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 104659,
+          "vertices": [
+            45511,
+            45518,
+            45517
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/02/03",
+            "arm/02/02/03",
+            "arm/02/02/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 106002,
+          "vertices": [
+            45929,
+            45924,
+            45930
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00/03",
+            "arm/02/00/03",
+            "arm/02/00/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 104656,
+          "vertices": [
+            45510,
+            45511,
+            45517
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/02/03",
+            "arm/02/02/03",
+            "arm/02/02/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 106003,
+          "vertices": [
+            45929,
+            45930,
+            45935
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00/03",
+            "arm/02/00/03",
+            "arm/02/00/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 104656,
+          "vertices": [
+            45510,
+            45511,
+            45517
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/02/03",
+            "arm/02/02/03",
+            "arm/02/02/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 106002,
+          "vertices": [
+            45929,
+            45924,
+            45930
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00/03",
+            "arm/02/00/03",
+            "arm/02/00/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 104659,
+          "vertices": [
+            45511,
+            45518,
+            45517
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/02/03",
+            "arm/02/02/03",
+            "arm/02/02/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 106009,
+          "vertices": [
+            45932,
+            45939,
+            45938
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00/03",
+            "arm/02/00/03",
+            "arm/02/00/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 104656,
+          "vertices": [
+            45510,
+            45511,
+            45517
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/02/03",
+            "arm/02/02/03",
+            "arm/02/02/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 106009,
+          "vertices": [
+            45932,
+            45939,
+            45938
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00/03",
+            "arm/02/00/03",
+            "arm/02/00/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 104658,
+          "vertices": [
+            45511,
+            45512,
+            45518
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/02/03",
+            "arm/02/02/03",
+            "arm/02/02/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 106008,
+          "vertices": [
+            45932,
+            45933,
+            45939
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00/03",
+            "arm/02/00/03",
+            "arm/02/00/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 104659,
+          "vertices": [
+            45511,
+            45518,
+            45517
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/02/03",
+            "arm/02/02/03",
+            "arm/02/02/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 106008,
+          "vertices": [
+            45932,
+            45933,
+            45939
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00/03",
+            "arm/02/00/03",
+            "arm/02/00/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 104656,
+          "vertices": [
+            45510,
+            45511,
+            45517
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/02/03",
+            "arm/02/02/03",
+            "arm/02/02/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 106008,
+          "vertices": [
+            45932,
+            45933,
+            45939
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00/03",
+            "arm/02/00/03",
+            "arm/02/00/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 104666,
+          "vertices": [
+            45515,
+            45510,
+            45516
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/02/03",
+            "arm/02/02/03",
+            "arm/02/02/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 106010,
+          "vertices": [
+            45933,
+            45934,
+            45940
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00/03",
+            "arm/02/00/03",
+            "arm/02/00/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 104666,
+          "vertices": [
+            45515,
+            45510,
+            45516
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/02/03",
+            "arm/02/02/03",
+            "arm/02/02/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 106001,
+          "vertices": [
+            45928,
+            45935,
+            45934
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00/03",
+            "arm/02/00/03",
+            "arm/02/00/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 104658,
+          "vertices": [
+            45511,
+            45512,
+            45518
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/02/03",
+            "arm/02/02/03",
+            "arm/02/02/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 105997,
+          "vertices": [
+            45926,
+            45933,
+            45932
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00/03",
+            "arm/02/00/03",
+            "arm/02/00/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 104660,
+          "vertices": [
+            45512,
+            45513,
+            45519
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/02/03",
+            "arm/02/02/03",
+            "arm/02/02/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 106000,
+          "vertices": [
+            45928,
+            45929,
+            45935
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00/03",
+            "arm/02/00/03",
+            "arm/02/00/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 104657,
+          "vertices": [
+            45510,
+            45517,
+            45516
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/02/03",
+            "arm/02/02/03",
+            "arm/02/02/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 106000,
+          "vertices": [
+            45928,
+            45929,
+            45935
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00/03",
+            "arm/02/00/03",
+            "arm/02/00/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 104657,
+          "vertices": [
+            45510,
+            45517,
+            45516
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/02/03",
+            "arm/02/02/03",
+            "arm/02/02/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 106003,
+          "vertices": [
+            45929,
+            45930,
+            45935
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00/03",
+            "arm/02/00/03",
+            "arm/02/00/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 104663,
+          "vertices": [
+            45513,
+            45520,
+            45519
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/02/03",
+            "arm/02/02/03",
+            "arm/02/02/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 105998,
+          "vertices": [
+            45927,
+            45928,
+            45934
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00/03",
+            "arm/02/00/03",
+            "arm/02/00/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 104660,
+          "vertices": [
+            45512,
+            45513,
+            45519
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/02/03",
+            "arm/02/02/03",
+            "arm/02/02/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 105996,
+          "vertices": [
+            45926,
+            45927,
+            45933
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00/03",
+            "arm/02/00/03",
+            "arm/02/00/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 104660,
+          "vertices": [
+            45512,
+            45513,
+            45519
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/02/03",
+            "arm/02/02/03",
+            "arm/02/02/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 105999,
+          "vertices": [
+            45927,
+            45934,
+            45933
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00/03",
+            "arm/02/00/03",
+            "arm/02/00/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 104661,
+          "vertices": [
+            45512,
+            45519,
+            45518
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/02/03",
+            "arm/02/02/03",
+            "arm/02/02/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 105997,
+          "vertices": [
+            45926,
+            45933,
+            45932
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00/03",
+            "arm/02/00/03",
+            "arm/02/00/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 104657,
+          "vertices": [
+            45510,
+            45517,
+            45516
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/02/03",
+            "arm/02/02/03",
+            "arm/02/02/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 106011,
+          "vertices": [
+            45933,
+            45940,
+            45939
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00/03",
+            "arm/02/00/03",
+            "arm/02/00/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 104657,
+          "vertices": [
+            45510,
+            45517,
+            45516
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/02/03",
+            "arm/02/02/03",
+            "arm/02/02/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 106010,
+          "vertices": [
+            45933,
+            45934,
+            45940
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00/03",
+            "arm/02/00/03",
+            "arm/02/00/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 104657,
+          "vertices": [
+            45510,
+            45517,
+            45516
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/02/03",
+            "arm/02/02/03",
+            "arm/02/02/03"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 106001,
+          "vertices": [
+            45928,
+            45935,
+            45934
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49786,
+          "vertices": [
+            23445,
+            23446,
+            23458
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269250,
+          "vertices": [
+            131356,
+            131357,
+            131363
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49786,
+          "vertices": [
+            23445,
+            23446,
+            23458
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269252,
+          "vertices": [
+            131357,
+            131352,
+            131358
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49786,
+          "vertices": [
+            23445,
+            23446,
+            23458
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269253,
+          "vertices": [
+            131357,
+            131358,
+            131363
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49786,
+          "vertices": [
+            23445,
+            23446,
+            23458
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269243,
+          "vertices": [
+            131352,
+            131359,
+            131358
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49786,
+          "vertices": [
+            23445,
+            23446,
+            23458
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269244,
+          "vertices": [
+            131353,
+            131354,
+            131360
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49786,
+          "vertices": [
+            23445,
+            23446,
+            23458
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269245,
+          "vertices": [
+            131353,
+            131360,
+            131359
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49786,
+          "vertices": [
+            23445,
+            23446,
+            23458
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269242,
+          "vertices": [
+            131352,
+            131353,
+            131359
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49786,
+          "vertices": [
+            23445,
+            23446,
+            23458
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269248,
+          "vertices": [
+            131355,
+            131356,
+            131362
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49786,
+          "vertices": [
+            23445,
+            23446,
+            23458
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269247,
+          "vertices": [
+            131354,
+            131361,
+            131360
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49786,
+          "vertices": [
+            23445,
+            23446,
+            23458
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269249,
+          "vertices": [
+            131355,
+            131362,
+            131361
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49786,
+          "vertices": [
+            23445,
+            23446,
+            23458
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269251,
+          "vertices": [
+            131356,
+            131363,
+            131362
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49786,
+          "vertices": [
+            23445,
+            23446,
+            23458
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269246,
+          "vertices": [
+            131354,
+            131355,
+            131361
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49799,
+          "vertices": [
+            23451,
+            23464,
+            23463
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269255,
+          "vertices": [
+            131358,
+            131365,
+            131364
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49799,
+          "vertices": [
+            23451,
+            23464,
+            23463
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269260,
+          "vertices": [
+            131361,
+            131362,
+            131368
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49799,
+          "vertices": [
+            23451,
+            23464,
+            23463
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269261,
+          "vertices": [
+            131361,
+            131368,
+            131367
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49799,
+          "vertices": [
+            23451,
+            23464,
+            23463
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269265,
+          "vertices": [
+            131363,
+            131364,
+            131369
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49799,
+          "vertices": [
+            23451,
+            23464,
+            23463
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269262,
+          "vertices": [
+            131362,
+            131363,
+            131369
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49799,
+          "vertices": [
+            23451,
+            23464,
+            23463
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269263,
+          "vertices": [
+            131362,
+            131369,
+            131368
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49799,
+          "vertices": [
+            23451,
+            23464,
+            23463
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269254,
+          "vertices": [
+            131358,
+            131359,
+            131365
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49799,
+          "vertices": [
+            23451,
+            23464,
+            23463
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269257,
+          "vertices": [
+            131359,
+            131366,
+            131365
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49799,
+          "vertices": [
+            23451,
+            23464,
+            23463
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269258,
+          "vertices": [
+            131360,
+            131361,
+            131367
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49799,
+          "vertices": [
+            23451,
+            23464,
+            23463
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269256,
+          "vertices": [
+            131359,
+            131360,
+            131366
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49799,
+          "vertices": [
+            23451,
+            23464,
+            23463
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269259,
+          "vertices": [
+            131360,
+            131367,
+            131366
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49799,
+          "vertices": [
+            23451,
+            23464,
+            23463
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00",
+            "arm/04/01/00/01/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/04"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 269264,
+          "vertices": [
+            131363,
+            131358,
+            131364
+          ]
+        }
+      ],
+      "scopeType": "inter-primary-or-anchor-transition"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "arm/02/00",
+            "shaft"
+          ],
+          "triangle": 49863,
+          "vertices": [
+            12260,
+            214073,
+            214072
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "arm/02/00",
+            "shaft"
+          ],
+          "triangle": 49902,
+          "vertices": [
+            214078,
+            214079,
+            23302
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "arm/02/00",
+            "shaft"
+          ],
+          "triangle": 49860,
+          "vertices": [
+            12261,
+            12260,
+            214072
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "arm/02/00",
+            "shaft"
+          ],
+          "triangle": 49902,
+          "vertices": [
+            214078,
+            214079,
+            23302
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "arm/02/00",
+            "shaft"
+          ],
+          "triangle": 49861,
+          "vertices": [
+            12261,
+            214072,
+            214071
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "arm/02/00",
+            "shaft"
+          ],
+          "triangle": 49903,
+          "vertices": [
+            214079,
+            23303,
+            23302
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "arm/02/00",
+            "shaft"
+          ],
+          "triangle": 49861,
+          "vertices": [
+            12261,
+            214072,
+            214071
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "arm/02/00",
+            "shaft"
+          ],
+          "triangle": 49902,
+          "vertices": [
+            214078,
+            214079,
+            23302
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49498,
+          "vertices": [
+            23301,
+            23302,
+            23314
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "arm/02/00",
+            "shaft"
+          ],
+          "triangle": 49862,
+          "vertices": [
+            12260,
+            12259,
+            214073
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 25054,
+          "vertices": [
+            12275,
+            12276,
+            12298
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49501,
+          "vertices": [
+            23302,
+            23315,
+            23314
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 25054,
+          "vertices": [
+            12275,
+            12276,
+            12298
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49500,
+          "vertices": [
+            23302,
+            23303,
+            23315
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 25055,
+          "vertices": [
+            12275,
+            12298,
+            12297
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49500,
+          "vertices": [
+            23302,
+            23303,
+            23315
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 25053,
+          "vertices": [
+            12274,
+            12297,
+            12296
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49502,
+          "vertices": [
+            23303,
+            23304,
+            23316
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 25052,
+          "vertices": [
+            12274,
+            12275,
+            12297
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49502,
+          "vertices": [
+            23303,
+            23304,
+            23316
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 25050,
+          "vertices": [
+            12273,
+            12274,
+            12296
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49502,
+          "vertices": [
+            23303,
+            23304,
+            23316
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 25050,
+          "vertices": [
+            12273,
+            12274,
+            12296
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49505,
+          "vertices": [
+            23304,
+            23317,
+            23316
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 25004,
+          "vertices": [
+            12250,
+            12251,
+            12273
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49507,
+          "vertices": [
+            23305,
+            23318,
+            23317
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 25010,
+          "vertices": [
+            12253,
+            12254,
+            12276
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49501,
+          "vertices": [
+            23302,
+            23315,
+            23314
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 25013,
+          "vertices": [
+            12254,
+            12277,
+            12276
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49501,
+          "vertices": [
+            23302,
+            23315,
+            23314
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 25015,
+          "vertices": [
+            12255,
+            12256,
+            12277
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49499,
+          "vertices": [
+            23301,
+            23314,
+            23313
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 25014,
+          "vertices": [
+            12255,
+            12234,
+            12256
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49496,
+          "vertices": [
+            23300,
+            23301,
+            23313
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 24974,
+          "vertices": [
+            12235,
+            12236,
+            12258
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49494,
+          "vertices": [
+            23299,
+            23300,
+            23312
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 24974,
+          "vertices": [
+            12235,
+            12236,
+            12258
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49497,
+          "vertices": [
+            23300,
+            23313,
+            23312
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 24974,
+          "vertices": [
+            12235,
+            12236,
+            12258
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 49496,
+          "vertices": [
+            23300,
+            23301,
+            23313
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "arm/02/00",
+            "shaft"
+          ],
+          "triangle": 49864,
+          "vertices": [
+            12259,
+            12237,
+            214060
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "arm/02/00"
+          ],
+          "triangle": 49869,
+          "vertices": [
+            214061,
+            214076,
+            214075
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 24974,
+          "vertices": [
+            12235,
+            12236,
+            12258
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "arm/02/00",
+            "shaft"
+          ],
+          "triangle": 49899,
+          "vertices": [
+            214077,
+            23301,
+            23300
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 24977,
+          "vertices": [
+            12236,
+            12259,
+            12258
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "arm/02/00",
+            "shaft"
+          ],
+          "triangle": 49898,
+          "vertices": [
+            214076,
+            214077,
+            23300
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 24977,
+          "vertices": [
+            12236,
+            12259,
+            12258
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "arm/02/00",
+            "shaft"
+          ],
+          "triangle": 49899,
+          "vertices": [
+            214077,
+            23301,
+            23300
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 24976,
+          "vertices": [
+            12236,
+            12237,
+            12259
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "arm/02/00"
+          ],
+          "triangle": 49869,
+          "vertices": [
+            214061,
+            214076,
+            214075
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 24974,
+          "vertices": [
+            12235,
+            12236,
+            12258
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "arm/02/00",
+            "shaft"
+          ],
+          "triangle": 49897,
+          "vertices": [
+            214076,
+            23300,
+            23299
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 24977,
+          "vertices": [
+            12236,
+            12259,
+            12258
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "arm/02/00",
+            "shaft"
+          ],
+          "triangle": 49897,
+          "vertices": [
+            214076,
+            23300,
+            23299
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    },
+    {
+      "actualSourceNewPair": [
+        {
+          "actualOwners": [
+            "arm/02",
+            "arm/02",
+            "arm/02"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "shaft"
+          ],
+          "triangle": 24976,
+          "vertices": [
+            12236,
+            12237,
+            12259
+          ]
+        },
+        {
+          "actualOwners": [
+            "arm/02/00",
+            "arm/02/00",
+            "arm/02/00"
+          ],
+          "actualPrimaryGroups": [
+            "arm/02"
+          ],
+          "actualTransitionScopes": [
+            "arm/02/00",
+            "shaft"
+          ],
+          "triangle": 49896,
+          "vertices": [
+            214075,
+            214076,
+            23299
+          ]
+        }
+      ],
+      "scopeType": "same-primary-distributed-deformation"
+    }
+  ],
+  "actualPrimaryGroupHistogram": {
+    "arm/02": 50,
+    "arm/02 | arm/04": 24
+  },
+  "actualScopeClassification": {
+    "inter-primary-or-anchor-transition": 24,
+    "same-primary-distributed-deformation": 50
+  },
+  "kind": "Actual held mature V13.1 source newly contacting triangle owner roster classification, not contact tolerance change or geometric acceptance",
+  "nativeStarted": false
+}

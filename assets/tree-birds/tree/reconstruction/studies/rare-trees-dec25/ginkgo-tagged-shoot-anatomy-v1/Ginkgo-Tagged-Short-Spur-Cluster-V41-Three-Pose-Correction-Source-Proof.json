@@ -1,0 +1,152 @@
+{
+  "actual_held": [],
+  "actual_new_plan_sha256": "9f097db469ac7b5a0c9d25c0522354b06d70d2c78028de0d0cc14cde01994895",
+  "actual_original_negative_source_sha256": "f19178ecce8623f3b0d0f7e1727a1ff125e1414d3f35afa05bdfe5b2c1ad8069",
+  "actual_original_other_nine_poses_exact": true,
+  "actual_three_targeted_pose_results": [
+    {
+      "actual_all_source_attached_frames": 283,
+      "actual_candidates_screened": 76,
+      "actual_final_candidate_full_frames": 5,
+      "actual_new_worst_intersection_distance_m": 0.0007287352421592135,
+      "actual_old_held_frames": [
+        223,
+        234,
+        235,
+        236,
+        249,
+        262,
+        288,
+        314,
+        524,
+        550
+      ],
+      "new_far_contacts": 0,
+      "new_min_live_outward_dot": 0.6781976782542535,
+      "new_pose_angles": [
+        -0.28308707438173214,
+        -0.46116738359158654,
+        2.355683665032659
+      ],
+      "old_far_contacts": 928,
+      "old_pose_angles": [
+        -0.5769151145477247,
+        -0.5089935098824896,
+        2.2379498483195683
+      ],
+      "stable_id": 21644
+    },
+    {
+      "actual_all_source_attached_frames": 282,
+      "actual_candidates_screened": 76,
+      "actual_final_candidate_full_frames": 1,
+      "actual_new_worst_intersection_distance_m": 0.0,
+      "actual_old_held_frames": [
+        235,
+        236
+      ],
+      "new_far_contacts": 0,
+      "new_min_live_outward_dot": 0.8410214890816863,
+      "new_pose_angles": [
+        -1.6724414865986965,
+        1.0989379925547174,
+        -0.8378112446719744
+      ],
+      "old_far_contacts": 328,
+      "old_pose_angles": [
+        -1.6529620491090653,
+        1.0742613327551933,
+        -0.8329255813882008
+      ],
+      "stable_id": 21645
+    },
+    {
+      "actual_all_source_attached_frames": 280,
+      "actual_candidates_screened": 76,
+      "actual_final_candidate_full_frames": 1,
+      "actual_new_worst_intersection_distance_m": 0.0,
+      "actual_old_held_frames": [
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        303,
+        304,
+        305,
+        306,
+        307,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        355,
+        356,
+        357,
+        358,
+        460,
+        461,
+        462,
+        463,
+        464,
+        465,
+        486,
+        487,
+        488,
+        489,
+        490,
+        491,
+        512,
+        513,
+        514,
+        515,
+        516,
+        517,
+        538,
+        539,
+        540,
+        541,
+        542,
+        543,
+        544,
+        565,
+        566,
+        567,
+        568,
+        569,
+        570
+      ],
+      "new_far_contacts": 0,
+      "new_min_live_outward_dot": 0.7867522378737878,
+      "new_pose_angles": [
+        -0.07102019801274399,
+        -0.8167411129116837,
+        1.0957121722568968
+      ],
+      "old_far_contacts": 34648,
+      "old_pose_angles": [
+        0.09722540892820168,
+        -0.816944859671187,
+        1.118426482021512
+      ],
+      "stable_id": 21648
+    }
+  ],
+  "schema": "anuxeve.ginkgo.actual-tagged-short-spur-v41-three-pose-source-proof",
+  "scope": "Actual new candidate targeted donor angle optimization; independent full actual source all12 donor/wood screen separate. No native."
+}

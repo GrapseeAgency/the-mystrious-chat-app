@@ -1,0 +1,31 @@
+{
+  "actual_native_master_sha256": "fa0a51c4111bed96ff4a51e4f46054cae2a513bbb813e9f906ac31dda45f3218",
+  "actual_native_optic_bytes": 67056,
+  "actual_native_optic_guard_sha256": "010a904fa9eadea107b0b49fe4e36c708a4ed54c28bad478b96ecbbb9db26111",
+  "actual_native_optic_sha256": "5bc9d2774d56ee4446d64eeed0fedc74800ead261e7869a0fb5ca9217abc4eed",
+  "actual_visual_accepted": false,
+  "actual_visual_review": "Viewed final actual f506 same rays. Basal root shoulder forms somewhat fuller and rounder but black-grey high contrast pleated-cloth / chevron grooves on all trunk and roots give fake uniformly rubberized texture. Huge projected front root fingers cross crop and remain visually pointed without variable organic soil adaptation; abrupt basal cut between lobes. This is not photographic bark or natural roots. Distinct real V34 physical angular cork and true contact soil next; V23 root recession candidate separate.",
+  "files": [
+    {
+      "bytes": 1920,
+      "path": "Sweetgum-V22-Actual-Native-Rounded-Root-Full-Stock-Readable-Receipt-Closure.json",
+      "sha256": "8cbd6fe82257585dff4d6a07471df7338013f3dce87c8793ac8ffde90b14116c"
+    },
+    {
+      "bytes": 7362,
+      "path": "sweetgum-v22-actual-native-rounded-root-optic-receipts/Native-V22-Rounded-Root-Optic-Guard-Receipt.json",
+      "sha256": "010a904fa9eadea107b0b49fe4e36c708a4ed54c28bad478b96ecbbb9db26111"
+    },
+    {
+      "bytes": 6670,
+      "path": "sweetgum-v22-actual-native-rounded-root-optic-receipts/Native-Optic-Witness.json",
+      "sha256": "76c1318dcb59604f636a51f6218dcbbb1dc116f5fe24acf631f11e4c694e5216"
+    },
+    {
+      "bytes": 10286,
+      "path": "../sweetgum-f506-visible-bark-material-v2/guard_sweetgum_v22_rounded_root_same_rays_exact_clean_stage.py",
+      "sha256": "90a7956f20372734200a56f258d4f1e6a7470fe093b6eda5fe25253a3d6b2f3d"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.v22-actual-native-rounded-root-optic-readable-receipt-closure"
+}
