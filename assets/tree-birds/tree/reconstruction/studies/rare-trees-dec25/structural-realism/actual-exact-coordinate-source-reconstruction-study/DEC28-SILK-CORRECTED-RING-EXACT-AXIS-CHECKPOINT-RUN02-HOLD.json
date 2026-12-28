@@ -1,0 +1,19 @@
+{
+  "actual_wrapper_exit": 4,
+  "elapsed_s": 125.424,
+  "exact_original_log_sha256": "dcf5e38bd0a855607028d8115091cacd1a2d6b88d9054dd9904a42982d7c637b",
+  "exact_original_raw_archive_sha256": "f3e25d88fd66e76d753cca04336eff43d95bcac31f1ca0cfdda62ac93cd531f5",
+  "expected_total_axes": 576,
+  "held_before_axis": 558,
+  "original_corrected_source_receipt_sha256": "820a36b788efb42574314b1ffb2bdcd46238b3643cdbbfa0e1be98dd165842b4",
+  "original_kernel_sha256": "3912406d2b2e5060c4e4bcabcfcb1d62c250b9c3e0981550eadf49f021a8c2c4",
+  "previous_resume_axes": 269,
+  "previous_whole_replay_exit_code": null,
+  "raw_compatibility_receipt_sha256": "e311d8d8656e766cea6699a600824257a88b8bd669dba2f41f92c463819dd901",
+  "scope": "Exact ordinary structural source numerical replay with per-axis SHA-verified checkpoint; not native scene.",
+  "separate_original_checkpoint_resume_authorized": true,
+  "species": "silk",
+  "this_run_new_axes": 289,
+  "verified_corrected_axes": 558,
+  "whole_corrected_archive_complete": false
+}
