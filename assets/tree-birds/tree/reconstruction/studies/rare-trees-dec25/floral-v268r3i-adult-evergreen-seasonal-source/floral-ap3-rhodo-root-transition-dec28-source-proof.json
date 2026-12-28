@@ -1,0 +1,634 @@
+{
+  "audit_sha256": "28ddba0803fc8eec27664d7d8c4f8fd72c440661aebd19c7ba08df785ce1a8b6",
+  "candidate_sha256": "1f80612079c87501af56d2eade47ace3d864e857bf56a5b678f17458d61680cb",
+  "kind": "Dec28 fresh source root transition; not original unsaved AP5 recovery",
+  "pass_local": true,
+  "rows": [
+    {
+      "basal_radius_m": 0.02706759259259259,
+      "frame": 105,
+      "new_faces_sha256": "6a22d11a42f32ecfc8b0d0eab00c2a223338dde5523056d495653d96aedf2315",
+      "new_raw_sha256": "e0e9e895d76f0c189a33f0ff6ed4a1167659208f6c08fcaa8bb6bc4979cb26ab",
+      "original_raw_sha256": "c1db3e3f28bea4c51340de62cb9dad7bef85e95e570bb9941d6c6443f47880a2",
+      "root_doses": [
+        {
+          "fraction": 0.3333333333333333,
+          "new_crest_m": 0.00595487037037037,
+          "old_crest_m": 0.009620611582606537,
+          "root": 5,
+          "whole_ring_lowering_m": 0.003665741212236167
+        },
+        {
+          "fraction": 0.6666666666666666,
+          "new_crest_m": 0.0006766898148148149,
+          "old_crest_m": 0.0015153958134800339,
+          "root": 5,
+          "whole_ring_lowering_m": 0.000838705998665219
+        },
+        {
+          "fraction": 0.3333333333333333,
+          "new_crest_m": 0.005954870370370371,
+          "old_crest_m": 0.014703305355837911,
+          "root": 6,
+          "whole_ring_lowering_m": 0.00874843498546754
+        },
+        {
+          "fraction": 0.6666666666666666,
+          "new_crest_m": 0.0006766898148148149,
+          "old_crest_m": 0.006348126022109291,
+          "root": 6,
+          "whole_ring_lowering_m": 0.005671436207294476
+        }
+      ],
+      "roots": [
+        {
+          "axis": 5,
+          "checks": [
+            {
+              "after": {
+                "outside_face_contact_ids": [
+                  33,
+                  4172,
+                  34876
+                ],
+                "outside_pair_tests": 250,
+                "self_contacts": 0,
+                "self_pair_tests": 474
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.0031988819593098384,
+                "sampled_visible_radius_m": 0.11084407642753322
+              },
+              "before": {
+                "outside_face_contact_ids": [
+                  33,
+                  4172,
+                  34876
+                ],
+                "outside_pair_tests": 3097,
+                "self_contacts": 0,
+                "self_pair_tests": 432
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.004035761900426131,
+                "sampled_visible_radius_m": 0.11893172191634989
+              },
+              "diagonal": 0,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            },
+            {
+              "after": {
+                "outside_face_contact_ids": [
+                  33,
+                  4172,
+                  34876
+                ],
+                "outside_pair_tests": 245,
+                "self_contacts": 0,
+                "self_pair_tests": 477
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.003198711798639267,
+                "sampled_visible_radius_m": 0.11084407642753322
+              },
+              "before": {
+                "outside_face_contact_ids": [
+                  33,
+                  4172,
+                  34876
+                ],
+                "outside_pair_tests": 3094,
+                "self_contacts": 0,
+                "self_pair_tests": 432
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.004039681033304535,
+                "sampled_visible_radius_m": 0.11893172191634989
+              },
+              "diagonal": 1,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            }
+          ]
+        },
+        {
+          "axis": 6,
+          "checks": [
+            {
+              "after": {
+                "outside_face_contact_ids": [
+                  34874,
+                  34875,
+                  34876,
+                  34877,
+                  34878,
+                  34879,
+                  34880,
+                  34881,
+                  34882,
+                  34912,
+                  34913
+                ],
+                "outside_pair_tests": 979,
+                "self_contacts": 0,
+                "self_pair_tests": 1146
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.0004956222530306746,
+                "sampled_visible_radius_m": 0.06931369972222415
+              },
+              "before": {
+                "outside_face_contact_ids": [
+                  34874,
+                  34875,
+                  34876,
+                  34877,
+                  34878,
+                  34879,
+                  34880,
+                  34881,
+                  34882,
+                  34912,
+                  34913
+                ],
+                "outside_pair_tests": 1145,
+                "self_contacts": 0,
+                "self_pair_tests": 432
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.00047079151443134786,
+                "sampled_visible_radius_m": 0.07586083294761459
+              },
+              "diagonal": 0,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            },
+            {
+              "after": {
+                "outside_face_contact_ids": [
+                  34874,
+                  34875,
+                  34876,
+                  34877,
+                  34878,
+                  34879,
+                  34880,
+                  34881,
+                  34882,
+                  34912,
+                  34913
+                ],
+                "outside_pair_tests": 985,
+                "self_contacts": 0,
+                "self_pair_tests": 1146
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.0004956322011965068,
+                "sampled_visible_radius_m": 0.06931369972222415
+              },
+              "before": {
+                "outside_face_contact_ids": [
+                  34874,
+                  34875,
+                  34876,
+                  34877,
+                  34878,
+                  34879,
+                  34880,
+                  34881,
+                  34882,
+                  34912,
+                  34913
+                ],
+                "outside_pair_tests": 1146,
+                "self_contacts": 0,
+                "self_pair_tests": 432
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.000470791500872658,
+                "sampled_visible_radius_m": 0.07586083294761459
+              },
+              "diagonal": 1,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            }
+          ]
+        }
+      ],
+      "topology": {
+        "connected": true,
+        "edges": 75798,
+        "euler": 2,
+        "faces": 38118,
+        "vertices": 37682
+      },
+      "unchanged_old_vertex_prefix": true,
+      "unchanged_organ_tracks": true
+    },
+    {
+      "basal_radius_m": 0.029724999999999994,
+      "frame": 115,
+      "new_faces_sha256": "6a22d11a42f32ecfc8b0d0eab00c2a223338dde5523056d495653d96aedf2315",
+      "new_raw_sha256": "716faa250747e7f420c8841ed0704d04b197270064f287de9321e559146bbb3a",
+      "original_raw_sha256": "b906784d772b6c700a1474d1583cef8214777fc37c2495bd307d9245f533d44c",
+      "root_doses": [
+        {
+          "fraction": 0.3333333333333333,
+          "new_crest_m": 0.0065394999999999984,
+          "old_crest_m": 0.013212759599455028,
+          "root": 5,
+          "whole_ring_lowering_m": 0.00667325959945503
+        },
+        {
+          "fraction": 0.6666666666666666,
+          "new_crest_m": 0.0007431249999999999,
+          "old_crest_m": 0.004507781873464678,
+          "root": 5,
+          "whole_ring_lowering_m": 0.003764656873464678
+        },
+        {
+          "fraction": 0.3333333333333333,
+          "new_crest_m": 0.0065394999999999984,
+          "old_crest_m": 0.013067765835279297,
+          "root": 6,
+          "whole_ring_lowering_m": 0.006528265835279299
+        },
+        {
+          "fraction": 0.6666666666666666,
+          "new_crest_m": 0.0007431249999999999,
+          "old_crest_m": 0.001947151061628384,
+          "root": 6,
+          "whole_ring_lowering_m": 0.0012040260616283842
+        }
+      ],
+      "roots": [
+        {
+          "axis": 5,
+          "checks": [
+            {
+              "after": {
+                "outside_face_contact_ids": [
+                  25,
+                  32,
+                  4172,
+                  34874
+                ],
+                "outside_pair_tests": 211,
+                "self_contacts": 0,
+                "self_pair_tests": 438
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.003474847525383339,
+                "sampled_visible_radius_m": 0.1143501915118539
+              },
+              "before": {
+                "outside_face_contact_ids": [
+                  25,
+                  32,
+                  4172,
+                  34874
+                ],
+                "outside_pair_tests": 720,
+                "self_contacts": 0,
+                "self_pair_tests": 432
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.004943708339656201,
+                "sampled_visible_radius_m": 0.12920808183059762
+              },
+              "diagonal": 0,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            },
+            {
+              "after": {
+                "outside_face_contact_ids": [
+                  25,
+                  32,
+                  4172,
+                  34874
+                ],
+                "outside_pair_tests": 219,
+                "self_contacts": 0,
+                "self_pair_tests": 443
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.0034766230265510607,
+                "sampled_visible_radius_m": 0.1143501915118539
+              },
+              "before": {
+                "outside_face_contact_ids": [
+                  25,
+                  32,
+                  4172,
+                  34874
+                ],
+                "outside_pair_tests": 716,
+                "self_contacts": 0,
+                "self_pair_tests": 432
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.004945502672267148,
+                "sampled_visible_radius_m": 0.12920808183059762
+              },
+              "diagonal": 1,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            }
+          ]
+        },
+        {
+          "axis": 6,
+          "checks": [
+            {
+              "after": {
+                "outside_face_contact_ids": [
+                  34874,
+                  34875,
+                  34876,
+                  34877,
+                  34878,
+                  34879,
+                  34880,
+                  34881,
+                  34882,
+                  34912,
+                  34913
+                ],
+                "outside_pair_tests": 242,
+                "self_contacts": 0,
+                "self_pair_tests": 1192
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.0013863402916776601,
+                "sampled_visible_radius_m": 0.09809207188309606
+              },
+              "before": {
+                "outside_face_contact_ids": [
+                  34874,
+                  34875,
+                  34876,
+                  34877,
+                  34878,
+                  34879,
+                  34880,
+                  34881,
+                  34882,
+                  34912,
+                  34913
+                ],
+                "outside_pair_tests": 708,
+                "self_contacts": 0,
+                "self_pair_tests": 432
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.001454323015057819,
+                "sampled_visible_radius_m": 0.10072367450603228
+              },
+              "diagonal": 0,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            },
+            {
+              "after": {
+                "outside_face_contact_ids": [
+                  34874,
+                  34875,
+                  34876,
+                  34877,
+                  34878,
+                  34879,
+                  34880,
+                  34881,
+                  34882,
+                  34912,
+                  34913
+                ],
+                "outside_pair_tests": 247,
+                "self_contacts": 0,
+                "self_pair_tests": 1192
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.0013862124581501313,
+                "sampled_visible_radius_m": 0.09809207188309606
+              },
+              "before": {
+                "outside_face_contact_ids": [
+                  34874,
+                  34875,
+                  34876,
+                  34877,
+                  34878,
+                  34879,
+                  34880,
+                  34881,
+                  34882,
+                  34912,
+                  34913
+                ],
+                "outside_pair_tests": 712,
+                "self_contacts": 0,
+                "self_pair_tests": 432
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.0014543671338049916,
+                "sampled_visible_radius_m": 0.10072367450603228
+              },
+              "diagonal": 1,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            }
+          ]
+        }
+      ],
+      "topology": {
+        "connected": true,
+        "edges": 75798,
+        "euler": 2,
+        "faces": 38118,
+        "vertices": 37682
+      },
+      "unchanged_old_vertex_prefix": true,
+      "unchanged_organ_tracks": true
+    },
+    {
+      "basal_radius_m": 0.03697668639999999,
+      "frame": 129,
+      "new_faces_sha256": "6a22d11a42f32ecfc8b0d0eab00c2a223338dde5523056d495653d96aedf2315",
+      "new_raw_sha256": "5a5b03794f4d5e177ac07481ebea7b71e73b2be0abdbe1e9cad08475c8b89e0d",
+      "original_raw_sha256": "35d8016bdc9eea61faf2c2c99d9a83cbf4e56d6c1971a6bf0fdb6a930946fde1",
+      "root_doses": [
+        {
+          "fraction": 0.3333333333333333,
+          "new_crest_m": 0.008134871007999998,
+          "old_crest_m": 0.018702108011673456,
+          "root": 5,
+          "whole_ring_lowering_m": 0.010567237003673458
+        },
+        {
+          "fraction": 0.6666666666666666,
+          "new_crest_m": 0.0009244171599999997,
+          "old_crest_m": 0.00898654727773374,
+          "root": 5,
+          "whole_ring_lowering_m": 0.00806213011773374
+        },
+        {
+          "fraction": 0.3333333333333333,
+          "new_crest_m": 0.008134871007999998,
+          "old_crest_m": 0.010390922718553625,
+          "root": 6,
+          "whole_ring_lowering_m": 0.0022560517105536266
+        },
+        {
+          "fraction": 0.6666666666666666,
+          "new_crest_m": -0.0025656270958240406,
+          "old_crest_m": -0.0025656270958240406,
+          "root": 6,
+          "whole_ring_lowering_m": 0.0
+        }
+      ],
+      "roots": [
+        {
+          "axis": 5,
+          "checks": [
+            {
+              "after": {
+                "outside_face_contact_ids": [
+                  31,
+                  67,
+                  4172
+                ],
+                "outside_pair_tests": 254,
+                "self_contacts": 0,
+                "self_pair_tests": 328
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.004132507537754891,
+                "sampled_visible_radius_m": 0.13609194621580886
+              },
+              "before": {
+                "outside_face_contact_ids": [
+                  31,
+                  67,
+                  4172
+                ],
+                "outside_pair_tests": 722,
+                "self_contacts": 0,
+                "self_pair_tests": 432
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.00624303588096198,
+                "sampled_visible_radius_m": 0.14205421668344145
+              },
+              "diagonal": 0,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            },
+            {
+              "after": {
+                "outside_face_contact_ids": [
+                  31,
+                  67,
+                  4172
+                ],
+                "outside_pair_tests": 252,
+                "self_contacts": 0,
+                "self_pair_tests": 336
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.004150962429217086,
+                "sampled_visible_radius_m": 0.13609194621580886
+              },
+              "before": {
+                "outside_face_contact_ids": [
+                  31,
+                  67,
+                  4172
+                ],
+                "outside_pair_tests": 725,
+                "self_contacts": 0,
+                "self_pair_tests": 432
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.006241664525042907,
+                "sampled_visible_radius_m": 0.14205421668344145
+              },
+              "diagonal": 1,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            }
+          ]
+        },
+        {
+          "axis": 6,
+          "checks": [
+            {
+              "after": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 247,
+                "self_contacts": 0,
+                "self_pair_tests": 764
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.0030753109591354394,
+                "sampled_visible_radius_m": 0.1188510991452281
+              },
+              "before": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 724,
+                "self_contacts": 0,
+                "self_pair_tests": 432
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.0035858278703261052,
+                "sampled_visible_radius_m": 0.12558632888060348
+              },
+              "diagonal": 0,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            },
+            {
+              "after": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 259,
+                "self_contacts": 0,
+                "self_pair_tests": 764
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.0030747314455431495,
+                "sampled_visible_radius_m": 0.1188510991452281
+              },
+              "before": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 727,
+                "self_contacts": 0,
+                "self_pair_tests": 432
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.003585762003778173,
+                "sampled_visible_radius_m": 0.12558632888060348
+              },
+              "diagonal": 1,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            }
+          ]
+        }
+      ],
+      "topology": {
+        "connected": true,
+        "edges": 75798,
+        "euler": 2,
+        "faces": 38118,
+        "vertices": 37682
+      },
+      "unchanged_old_vertex_prefix": true,
+      "unchanged_organ_tracks": true
+    }
+  ],
+  "scope": "three actual AP3 juvenile dates; both diagonals local source body only; no continuous/native/art acceptance",
+  "source_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "species": "rhododendron-arboreum",
+  "strength": 1.0
+}
