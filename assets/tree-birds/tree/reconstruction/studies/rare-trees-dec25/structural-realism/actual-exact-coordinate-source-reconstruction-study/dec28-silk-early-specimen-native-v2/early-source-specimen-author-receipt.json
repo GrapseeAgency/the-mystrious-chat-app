@@ -1,0 +1,1568 @@
+{
+  "scope": "Distinct newly authored editable early specimen f1\u201322 only. Actual source root/first donor/old source-action carriers and original-source camera. All selected source pose checks passed; no historical .blend recovery, native action byte identity to old scene, full lifecycle, app or final art claim.",
+  "source_receipt_sha256": "15ac5c40482aeb2c34614cac9d7569d6f89cac73618141dda3946e70cc4200d0",
+  "source_archive_sha256": "8ee623ef47b38602e76794d40366772aee10fb93acf4a77f8dbdfe8199ce64d4",
+  "actual_fresh_native_author_pass": true,
+  "source_visibility_verifier_revision": "V2 hidden-zero-size fresh depsgraph evaluation; original visibility FCurves restored and exact",
+  "actual_native_master_sha256": "8cff7efb53c78408172491a8c7bc93e42962f9b417344a3b167095b78069cf90",
+  "actual_native_master_bytes": 1283883,
+  "source_camera_key_stat_witness": [
+    {
+      "frame": 1,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 15,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 30,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 48,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 70,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 90,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 108,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 132,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 154,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 175,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 198,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 220,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 245,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 270,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 290,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 315,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 338,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 362,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 380,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 401,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 425,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 451,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 462,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 474,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 486,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 498,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 510,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 522,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 534,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 546,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 558,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 570,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 582,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 594,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 606,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 618,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 630,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 642,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 654,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 666,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 678,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 690,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 702,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 714,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 726,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 738,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 750,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 762,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 774,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 786,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 798,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 810,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 822,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 834,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 840,
+      "source_camera_stat_max_error_m": 0.0
+    }
+  ],
+  "fresh_source_camera_action_signature": [
+    {
+      "owner": "object",
+      "path": "location",
+      "index": 0,
+      "co": "1f81536989e706a34c8cb845c39e830c2e3fe6fae5b4ed825ae91e0d624d276f",
+      "left": "49d8b777cb38c1e7132cce4cf4eff9b019306517da0ca47b0bd2e2f28d9a49cb",
+      "right": "6e8e63713bbc8d79858e79200d0fb8aac2e17268075e8d1b97b488d08f40249b",
+      "interpolation": [
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER"
+      ]
+    },
+    {
+      "owner": "object",
+      "path": "location",
+      "index": 1,
+      "co": "2c1994ae9e16425acd4031c9e8e2a3b787f0d9b80252d217b552b559ccf64a9a",
+      "left": "c3f2dc12de58bdabc00877365bde748fd991df951c5616a06247c27a0f26074d",
+      "right": "725171d5c743bedb4a264e9fc8341becbf058a05447a5417260a2d1efea99d80",
+      "interpolation": [
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER"
+      ]
+    },
+    {
+      "owner": "object",
+      "path": "location",
+      "index": 2,
+      "co": "26cbf8e9f843b0153573a8c85ce788b39854f0e325cc95a4d523b3e00292fa95",
+      "left": "5af6842305f51d59ca1f737a8b8ef49e70f1343ed64b00f31d8c9fa246b8645c",
+      "right": "6613e9cba401c6af0849a86745f155af3c6c3325f968c2944a3cf6a63f6e44d2",
+      "interpolation": [
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER"
+      ]
+    },
+    {
+      "owner": "object",
+      "path": "rotation_euler",
+      "index": 0,
+      "co": "13ae38f51941172f97db2f98140d0089e7b939125187d6990e786ec2f3209f7f",
+      "left": "639c84fa578010fa55db3951c1d1449ffe0a376aeebcf9617ae44722de2d1c6c",
+      "right": "485616f63d6f5d0e641283181f26efd75ef98de95b86936e417fba203bc80a5b",
+      "interpolation": [
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER"
+      ]
+    },
+    {
+      "owner": "object",
+      "path": "rotation_euler",
+      "index": 1,
+      "co": "56bc685249e65c6bb6f61a34e75fa1b96273d5407bca664407af320467d8d3d3",
+      "left": "27b195e1642f769443257c53137ec9827c5fa82b67e4569fe8eb69395af96688",
+      "right": "8fe53baac52129552f47ea6e473f13320352d52f177250733a683da7fb1a1b54",
+      "interpolation": [
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER"
+      ]
+    },
+    {
+      "owner": "object",
+      "path": "rotation_euler",
+      "index": 2,
+      "co": "5bc9cc322087f9c6dc4c2eeb632998dfbc84a2f11dfc93cfcc32347558ee86a5",
+      "left": "6cf34c5a5be3bbca395831d2805233db7a758eae03b79b42e8ed1d74c8814ef6",
+      "right": "216b8d8ab426270562b442cee90e72ecb17537e34e0a71480a1dc002160ed49b",
+      "interpolation": [
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER"
+      ]
+    },
+    {
+      "owner": "data",
+      "path": "ortho_scale",
+      "index": 0,
+      "co": "64be2c7957b847319740cf3807b4a34e1e9388aff87ef4a3bf7935899f7661e3",
+      "left": "ec487681c3b82719eb62be001871b7ee4679170d561f8a0e440f7f49a1642331",
+      "right": "7a89712dfff79687f4739a69129511967ec4e4f841b611335f8a4ce1672b1eb6",
+      "interpolation": [
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER",
+        "BEZIER"
+      ]
+    }
+  ],
+  "old_donor_witness": {
+    "1": {
+      "native_fresh_geometry_sha256": "e5221d6354419e13aee215107ce19c71f89dd25db9c4d83104be3e7af3a5de1e",
+      "source_adapter_max_coordinate_error_m": 2.9802322387695312e-08,
+      "source_scalar_traits": {
+        "pinna_pairs": 4,
+        "leaflet_pairs_per_pinna": 16,
+        "rachis_length_m": 0.16773103232159006
+      }
+    },
+    "0": {
+      "native_fresh_geometry_sha256": "edde9f6bb8e877c6e57488690b52f15b39e38e7ae76e696f6c81564791aac102",
+      "source_adapter_max_coordinate_error_m": 2.9802322387695312e-08,
+      "source_scalar_traits": {
+        "pinna_pairs": 6,
+        "leaflet_pairs_per_pinna": 14,
+        "rachis_length_m": 0.14376137498726196
+      }
+    }
+  },
+  "actual_sampled_native_world_rows": [
+    {
+      "frame": 1.0,
+      "root_source_world_error_m": 0.0,
+      "first_pinnate_source_world_error_m": 1.862645149230957e-09,
+      "companion_source_world_samples": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 5.989463647271265e-10,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 3.1813959799897873e-10,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 9.94343773985662e-11,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0004 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 8.500991577342631e-11,
+          "source_gate_hidden": true,
+          "source_hidden_zero_scale": true,
+          "transient_visibility_override_for_evaluation": true,
+          "original_gate_restored": true
+        }
+      ],
+      "camera_matrix_world": [
+        [
+          0.9975589513778687,
+          0.011006086133420467,
+          -0.06895633041858673,
+          -1.3704328536987305
+        ],
+        [
+          -0.06982915103435516,
+          0.15722975134849548,
+          -0.9850901961326599,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007271766663,
+          0.15761449933052063,
+          3.3603079319000244
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_ortho_scale": 1.1699999570846558
+    },
+    {
+      "frame": 1.5,
+      "root_source_world_error_m": 0.0,
+      "first_pinnate_source_world_error_m": 2.2808710059551984e-09,
+      "companion_source_world_samples": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 1.7362694545997037e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 1.1204847813472973e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 1.7544264027669065e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0004 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 1.2874214611047208e-09,
+          "source_gate_hidden": true,
+          "source_hidden_zero_scale": true,
+          "transient_visibility_override_for_evaluation": true,
+          "original_gate_restored": true
+        }
+      ],
+      "camera_matrix_world": [
+        [
+          0.9975589513778687,
+          0.011006086133420467,
+          -0.06895633041858673,
+          -1.3704249858856201
+        ],
+        [
+          -0.06982915103435516,
+          0.15722975134849548,
+          -0.9850901961326599,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007271766663,
+          0.15761449933052063,
+          3.360452890396118
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_ortho_scale": 1.1699999570846558
+    },
+    {
+      "frame": 2.0,
+      "root_source_world_error_m": 0.0,
+      "first_pinnate_source_world_error_m": 2.8758275448514947e-09,
+      "companion_source_world_samples": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 2.0107172940542206e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 6.277517464181592e-10,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 3.801180592510889e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0004 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 3.347624608074362e-09,
+          "source_gate_hidden": true,
+          "source_hidden_zero_scale": true,
+          "transient_visibility_override_for_evaluation": true,
+          "original_gate_restored": true
+        }
+      ],
+      "camera_matrix_world": [
+        [
+          0.9975589513778687,
+          0.011006086133420467,
+          -0.06895633041858673,
+          -1.370402216911316
+        ],
+        [
+          -0.06982915103435516,
+          0.15722975134849548,
+          -0.9850901961326599,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007271766663,
+          0.15761449933052063,
+          3.3608782291412354
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_ortho_scale": 1.1699999570846558
+    },
+    {
+      "frame": 2.5,
+      "root_source_world_error_m": 0.0,
+      "first_pinnate_source_world_error_m": 2.0274416485943636e-09,
+      "companion_source_world_samples": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 2.1071566783104068e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 1.904307579680964e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 1.884406380936454e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0004 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 9.313225746154785e-10,
+          "source_gate_hidden": true,
+          "source_hidden_zero_scale": true,
+          "transient_visibility_override_for_evaluation": true,
+          "original_gate_restored": true
+        }
+      ],
+      "camera_matrix_world": [
+        [
+          0.9975589513778687,
+          0.011006086133420467,
+          -0.06895633041858673,
+          -1.3703655004501343
+        ],
+        [
+          -0.06982915103435516,
+          0.15722975134849548,
+          -0.9850901961326599,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007271766663,
+          0.15761449933052063,
+          3.3615708351135254
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_ortho_scale": 1.1699999570846558
+    },
+    {
+      "frame": 3.0,
+      "root_source_world_error_m": 0.0,
+      "first_pinnate_source_world_error_m": 1.1893065837709216e-09,
+      "companion_source_world_samples": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 1.3893584225807554e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 3.4839959528465414e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 1.702976488993091e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0004 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 3.678375867788297e-09,
+          "source_gate_hidden": true,
+          "source_hidden_zero_scale": true,
+          "transient_visibility_override_for_evaluation": true,
+          "original_gate_restored": true
+        }
+      ],
+      "camera_matrix_world": [
+        [
+          0.9975589513778687,
+          0.011006086133420467,
+          -0.06895633041858673,
+          -1.3703157901763916
+        ],
+        [
+          -0.06982915103435516,
+          0.15722975134849548,
+          -0.9850901961326599,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007271766663,
+          0.15761449933052063,
+          3.3625175952911377
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_ortho_scale": 1.1699999570846558
+    },
+    {
+      "frame": 4.0,
+      "root_source_world_error_m": 0.0,
+      "first_pinnate_source_world_error_m": 2.775629809326219e-09,
+      "companion_source_world_samples": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 3.24257562987762e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 2.737783048878395e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 9.86080890552632e-10,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0004 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 1.5965529870376471e-09,
+          "source_gate_hidden": true,
+          "source_hidden_zero_scale": true,
+          "transient_visibility_override_for_evaluation": true,
+          "original_gate_restored": true
+        }
+      ],
+      "camera_matrix_world": [
+        [
+          0.9975589513778687,
+          0.011006086133420467,
+          -0.06895633041858673,
+          -1.370180606842041
+        ],
+        [
+          -0.06982915103435516,
+          0.15722975134849548,
+          -0.9850901961326599,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007271766663,
+          0.15761449933052063,
+          3.3651187419891357
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_ortho_scale": 1.1699999570846558
+    },
+    {
+      "frame": 5.0,
+      "root_source_world_error_m": 0.0,
+      "first_pinnate_source_world_error_m": 1.3903321029185012e-09,
+      "companion_source_world_samples": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 2.8455146572348156e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 4.25059252379123e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 1.3093836223609934e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0004 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 1.5965529870376471e-09,
+          "source_gate_hidden": true,
+          "source_hidden_zero_scale": true,
+          "transient_visibility_override_for_evaluation": true,
+          "original_gate_restored": true
+        }
+      ],
+      "camera_matrix_world": [
+        [
+          0.9975589513778687,
+          0.011006086133420467,
+          -0.06895633041858673,
+          -1.3700042963027954
+        ],
+        [
+          -0.06982915103435516,
+          0.15722975134849548,
+          -0.9850901961326599,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007271766663,
+          0.15761449933052063,
+          3.368574380874634
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_ortho_scale": 1.1699999570846558
+    },
+    {
+      "frame": 6.0,
+      "root_source_world_error_m": 0.0,
+      "first_pinnate_source_world_error_m": 2.15218205756873e-09,
+      "companion_source_world_samples": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 4.2340801559292984e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 3.6170283608527587e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 1.7746213804015198e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0004 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 1.1802008537120656e-09,
+          "source_gate_hidden": true,
+          "source_hidden_zero_scale": true,
+          "transient_visibility_override_for_evaluation": true,
+          "original_gate_restored": true
+        }
+      ],
+      "camera_matrix_world": [
+        [
+          0.9975589513778687,
+          0.011006086133420467,
+          -0.06895633041858673,
+          -1.369794487953186
+        ],
+        [
+          -0.06982915103435516,
+          0.15722975134849548,
+          -0.9850901961326599,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007271766663,
+          0.15761449933052063,
+          3.3727774620056152
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_ortho_scale": 1.1699999570846558
+    },
+    {
+      "frame": 8.0,
+      "root_source_world_error_m": 0.0,
+      "first_pinnate_source_world_error_m": 4.885566583234802e-09,
+      "companion_source_world_samples": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 5.428540200691501e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 4.320581288574932e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 2.537529859847343e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0004 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 5.742634090477594e-09,
+          "source_gate_hidden": true,
+          "source_hidden_zero_scale": true,
+          "transient_visibility_override_for_evaluation": true,
+          "original_gate_restored": true
+        }
+      ],
+      "camera_matrix_world": [
+        [
+          0.9975589513778687,
+          0.011006086133420467,
+          -0.06895633041858673,
+          -1.3693041801452637
+        ],
+        [
+          -0.06982915103435516,
+          0.15722975134849548,
+          -0.9850901961326599,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007271766663,
+          0.15761449933052063,
+          3.3829965591430664
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_ortho_scale": 1.1699999570846558
+    },
+    {
+      "frame": 10.0,
+      "root_source_world_error_m": 0.0,
+      "first_pinnate_source_world_error_m": 2.6136268947707375e-09,
+      "companion_source_world_samples": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 5.922047872919389e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 6.618873463204444e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 4.313867610350464e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0004 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 1.0643686557121335e-09,
+          "source_gate_hidden": true,
+          "source_hidden_zero_scale": true,
+          "transient_visibility_override_for_evaluation": true,
+          "original_gate_restored": true
+        }
+      ],
+      "camera_matrix_world": [
+        [
+          0.9975589513778687,
+          0.011006086133420467,
+          -0.06895633041858673,
+          -1.3687694072723389
+        ],
+        [
+          -0.06982915103435516,
+          0.15722975134849548,
+          -0.9850901961326599,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007271766663,
+          0.15761449933052063,
+          3.394918203353882
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_ortho_scale": 1.1699999570846558
+    },
+    {
+      "frame": 12.0,
+      "root_source_world_error_m": 0.0,
+      "first_pinnate_source_world_error_m": 2.933596032761443e-09,
+      "companion_source_world_samples": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 6.885620670860071e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 6.2919953414120044e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 2.2962331758247245e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0004 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 2.349730687800644e-09,
+          "source_gate_hidden": true,
+          "source_hidden_zero_scale": true,
+          "transient_visibility_override_for_evaluation": true,
+          "original_gate_restored": true
+        }
+      ],
+      "camera_matrix_world": [
+        [
+          0.9975589513778687,
+          0.011006086133420467,
+          -0.06895633041858673,
+          -1.3682502508163452
+        ],
+        [
+          -0.06982915103435516,
+          0.15722975134849548,
+          -0.9850901961326599,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007271766663,
+          0.15761449933052063,
+          3.407684087753296
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_ortho_scale": 1.1699999570846558
+    },
+    {
+      "frame": 15.0,
+      "root_source_world_error_m": 0.0,
+      "first_pinnate_source_world_error_m": 2.750895948533394e-09,
+      "companion_source_world_samples": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 1.271025557025851e-08,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 8.281562102752105e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 2.14726575062385e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0004 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 5.2408685169424984e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        }
+      ],
+      "camera_matrix_world": [
+        [
+          0.9975589513778687,
+          0.011006086133420467,
+          -0.06895633041858673,
+          -1.3676321506500244
+        ],
+        [
+          -0.06982915103435516,
+          0.15722975134849548,
+          -0.9850901961326599,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007271766663,
+          0.15761449933052063,
+          3.426539659500122
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_ortho_scale": 1.1699999570846558
+    },
+    {
+      "frame": 22.0,
+      "root_source_world_error_m": 0.0,
+      "first_pinnate_source_world_error_m": 5.104565228841729e-09,
+      "companion_source_world_samples": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 1.3990021641152595e-08,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 1.7826348591709618e-08,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 1.082212654213155e-08,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0004 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 6.1267801942932465e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        }
+      ],
+      "camera_matrix_world": [
+        [
+          0.9975589513778687,
+          0.011006086133420467,
+          -0.06895633041858673,
+          -1.3670239448547363
+        ],
+        [
+          -0.06982915103435516,
+          0.15722975134849548,
+          -0.9850901961326599,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007271766663,
+          0.15761449933052063,
+          3.461674451828003
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_ortho_scale": 1.1714614629745483
+    }
+  ]
+}

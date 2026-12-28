@@ -1,0 +1,106 @@
+{
+  "actualBroadphasePairs": [
+    4198,
+    4195,
+    4187
+  ],
+  "actualFiniteRows": 19990,
+  "actualFiniteTriangles": 23198,
+  "actualGeometrySHA256": "10f137037e88316989b38a6b46432b6a316b50a1b1b0e7333f5109b88fc48b31",
+  "actualMovedRingTriangles": 92,
+  "actualNewIntroducedPairs": [],
+  "actualNewVersusPrior": [
+    [
+      32006,
+      32057
+    ],
+    [
+      32008,
+      32043
+    ]
+  ],
+  "actualPhysicalCorrection": {
+    "actualOriginalCrossFractionRecords": [
+      {
+        "actualFixedShaftSignedDistanceM": -0.0016022516901083859,
+        "actualTransitionChanges": [
+          {
+            "actualCorrectedCrossingFraction": 0.6941619003614671,
+            "actualNormalShiftM": 0.0008656440324818619,
+            "originalMaterialCrossingFraction": 0.6941626112888473,
+            "originalTransitionVertexID": 94910
+          },
+          {
+            "actualCorrectedCrossingFraction": 0.36726710858276135,
+            "actualNormalShiftM": 0.00020718583468194848,
+            "originalMaterialCrossingFraction": 0.36726371954295745,
+            "originalTransitionVertexID": 94911
+          }
+        ],
+        "fixedShaftEndpointOriginalVertexID": 15224,
+        "measuredScale": 1.2890494515115178,
+        "originalFixedShaftSignedDistanceM": -0.0012429714688056478,
+        "originalPair": [
+          18176,
+          32042
+        ],
+        "referenceFaceOriginalVertexIDs": [
+          8986,
+          8987,
+          9009
+        ]
+      },
+      {
+        "actualFixedShaftSignedDistanceM": -0.0016236969366992683,
+        "actualTransitionChanges": [
+          {
+            "actualCorrectedCrossingFraction": 0.747340871006824,
+            "actualNormalShiftM": -3.876235435050935e-05,
+            "originalMaterialCrossingFraction": 0.7473412365216212,
+            "originalTransitionVertexID": 94918
+          },
+          {
+            "actualCorrectedCrossingFraction": 0.6228879125055814,
+            "actualNormalShiftM": 0.0001841847109477551,
+            "originalMaterialCrossingFraction": 0.6228880008346839,
+            "originalTransitionVertexID": 94919
+          }
+        ],
+        "fixedShaftEndpointOriginalVertexID": 15230,
+        "measuredScale": 0.9153443696697147,
+        "originalFixedShaftSignedDistanceM": -0.001773864559067698,
+        "originalPair": [
+          32007,
+          32056
+        ],
+        "referenceFaceOriginalVertexIDs": [
+          9031,
+          94909,
+          94908
+        ]
+      }
+    ],
+    "actualOriginalFixedApertureAndShaftExact": true,
+    "actualOutsideRowsExact": 19986,
+    "actualRowsChanged": 4
+  },
+  "actualPreviousIntroducedPairs": [
+    [
+      18176,
+      32042
+    ],
+    [
+      32007,
+      32056
+    ]
+  ],
+  "artAccepted": false,
+  "fullSweptClearance": false,
+  "held": false,
+  "kind": "Actual saved source original cross-plane edge fractions, one physically motivated correction; all finite moved-ring strict contacts",
+  "nativeStarted": false,
+  "npzSHA256": "68635032454af694fac752005483a4035159d0df493145fd2aec2cd3cc240a18",
+  "priorV6ReceiptSHA256": "820b227f4fb65c441fb0ce6ed9bc103b99d22b7b1043799ca70a51a4845b300f",
+  "sourceSHA256": "a4314b58d90f7faa2de36ba7ee3a4fa89ebf07a2291b9785846d7246b36d3eef",
+  "uncomputedAerialScopeHeld": true
+}

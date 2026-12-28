@@ -1,0 +1,71 @@
+{
+  "status": "DISTINCT_VERIFICATION_CORRECTION_PREPARED_NO_NATIVE_RUN",
+  "prior_attempt": {
+    "exit_code": 17,
+    "native_log_sha256": "84c7cba1d1ab1a8d6e8ec36d17a104c6c5cb943b4e86dcaf8ef61f4ae0fbda7e",
+    "old_script_sha256": "2158bb4745ce1302060261023a3c8d4ecbc92e21cc3aac5170934ab2473fb5a9",
+    "failed_frame": 1.0,
+    "failed_actor": "Leaf 0004 \u2022 000 axis actual station",
+    "actual_failed_world_error_m": 0.12868661060929298,
+    "no_scene_saved": true
+  },
+  "actual_original_source": {
+    "numeric_archive_sha256": "8ee623ef47b38602e76794d40366772aee10fb93acf4a77f8dbdfe8199ce64d4",
+    "source_receipt_sha256": "15ac5c40482aeb2c34614cac9d7569d6f89cac73618141dda3946e70cc4200d0",
+    "original_gate": [
+      [
+        1.0,
+        1.0
+      ],
+      [
+        15.0,
+        0.0
+      ],
+      [
+        338.0,
+        1.0
+      ]
+    ],
+    "source_scale_f1": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_expected_collapsed_world_location_m": [
+      0.019040990620851517,
+      0.034856077283620834,
+      0.04678278407894196
+    ],
+    "legacy_source_raw_donor_max_y_m": 0.16354268789291382,
+    "actual_raw_untransformed_donor_vs_collapsed_world_max_error_m": 0.12868661060929298,
+    "actual_exact_numeric_match_to_prior_failure": true
+  },
+  "diagnosis": "Original hidden viewport actor excluded from depsgraph; failed read is raw donor positions instead of collapsed world transform. Exact error matches source raw local Y extrema minus expected collapsed world Y. No source actor or geometry defect proven.",
+  "correction": "Distinct V2 transient visibility-only evaluation for original hidden zero-size actor. Verify exact constant visibility gates and source zero scale; mute two visibility curves only, unhide, re-evaluate fresh depsgraph, verify all coordinates at unchanged 3 micron tolerance, restore both curves/property flags and assert original gate exact. Visible actors all evaluated normally. No actor omitted and no retained change to source action/gates.",
+  "geometry_action_author_functions_ast_exact_to_v1": true,
+  "original_world_error_tolerances_unchanged_m": {
+    "root_and_first": 5e-07,
+    "companions": 3e-06
+  },
+  "kernel_security_resource_AST_parity": 23,
+  "new_ordinary_sources": [
+    {
+      "path": "native_dec28_silk_early_specimen_author_stock_v2.py",
+      "bytes": 21960,
+      "sha256": "66e59755afba1e6ac18c630f5758e1c99b612f3d77e2a6bbbc33028bbad88295"
+    },
+    {
+      "path": "no_network_dec28_system_silk_early_specimen_exec_v2.py",
+      "bytes": 4178,
+      "sha256": "7e90f81e68db582e9f69dc380fe8c5b61f3c7779a0f051a3ffac5c2b30b1c252"
+    },
+    {
+      "path": "run_dec28_system_silk_early_specimen_guarded_v2.sh",
+      "bytes": 2666,
+      "sha256": "3f58dc9df3d5422693c3b88b35e0230403f4e298dff9f07f7f073ec815d13bdd"
+    }
+  ],
+  "author_command": "bash run_dec28_system_silk_early_specimen_guarded_v2.sh author $(printf \"%064d\" 0) $(printf \"%064d\" 0) ROOT_COORDINATED_DEC28_SILK_EARLY_SPECIMEN_V2_AUTHOR_ONLY",
+  "stock_command": "bash run_dec28_system_silk_early_specimen_guarded_v2.sh stock ACTUAL_FRESH_MASTER_SHA ACTUAL_AUTHOR_RECEIPT_SHA ROOT_COORDINATED_DEC28_SILK_EARLY_SPECIMEN_V2_STOCK_ONLY",
+  "native_execution_performed": false
+}
