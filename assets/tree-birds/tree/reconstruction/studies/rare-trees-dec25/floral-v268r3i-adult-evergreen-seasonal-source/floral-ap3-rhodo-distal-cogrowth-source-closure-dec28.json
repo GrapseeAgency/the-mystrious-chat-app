@@ -1,0 +1,25 @@
+{
+  "members": [
+    {
+      "path": "floral_ap3_rhodo_juvenile_distal_internode_cogrowth_dec28.py",
+      "sha256": "b56bdd98a38da739f29101a981439f53eff201049c85c2bd01ddb08dbe688c73",
+      "size_bytes": 3490
+    },
+    {
+      "path": "audit_floral_ap3_rhodo_juvenile_distal_internode_cogrowth_dec28.py",
+      "sha256": "2fa1bbfd633843041b515e95157757427cddd685d2dfc7ccf6a0bea25420e8f5",
+      "size_bytes": 4781
+    },
+    {
+      "path": "audit_floral_ap3_rhodo_distal_cogrowth_measure_dec28.py",
+      "sha256": "8681dd5ebcd3c597b2579dcb6014a212787facde78931e58b42d959cf02c96f7",
+      "size_bytes": 2950
+    },
+    {
+      "path": "floral-ap3-rhodo-distal-cogrowth-actual-measure-dec28.json",
+      "sha256": "1f05ce688751cbd59887c8806ab96945b5829c4a670506fc07236a0259f01c23",
+      "size_bytes": 5953
+    }
+  ],
+  "scope": "actual source juvenile terminal internode draft and metric checkpoint only; source collision gate held before first narrow result, timeout 150s; no native, optical or full-life acceptance"
+}

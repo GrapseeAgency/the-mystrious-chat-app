@@ -1,0 +1,1481 @@
+{
+  "scope": "Bounded genuine early specimen only, f1\u201322 selected source poses. No full lifecycle, old native/matched camera byte identity, app integration, cotyledon identity or final optics. Historical actual nonroot old wood zero throughout window; all source-active root0 old foliage included. Original first leaf action keys retained, source corrected local skin shape with common affine parent. Ground source geometry and pressure exact. Original old camera source recipe and source V4 camera stats to be checked in native author. Legacy neighbor source geometry adapter is not native byte proof.",
+  "source_inputs": {
+    "author_native_tree.py": "7fa6aea85a77d03c1e3a31a2ee1fb62489fa7381c3a58ddd4e65281a4c747837",
+    "persian-silk-tree/specimen.json": "33ab9d24ab8fcbfc092c5dd90f73427e82f6cca03d02cd85b7dd24c75d473b67",
+    "persian-silk-tree/v4-structural-clean-native-source/persian-silk-tree-native-v4-living-junctions.author.json": "0a3e26294e3e515e4f386295730d66b7a4dd160e7cdacc31755472db6c856dbe",
+    "structural-realism/persian-jacaranda-reviewed-v4-v3/living_structural_axes.py": "3912406d2b2e5060c4e4bcabcfcb1d62c250b9c3e0981550eadf49f021a8c2c4",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/DEC28-SILK-FIRST-PINNATE-ORIGINAL-CLOCK-SOURCE-SUPPORT-v1.json": "d4415c6a835b61e56a72bb1df38d074356051fed72acb4c9b0ca8659c89e482a",
+    "structural-realism/persian-jacaranda-reviewed-v4-v3/persian-v4-offline-precompute-attempt1/corrected-native-ring-arrays.npz": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/DEC28-SILK-FIRST-PINNATE-ACTUAL-CLOCK-NEIGHBOR-SOURCE-v2.json": "8b1a4b800d53108bf1cc78ba3bb92f2d517c990aecbf389392c82a23438306fd",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-young-height-wood-affine-source-v1.json": "ea306030d8bfbe9541121e8e312dae9f2e636b3f5bc2dca93fd569aa9387d527",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-young-height-organ-affine-source-v1.json": "8827773317c4e948f6b5173623865705047cc3e2e705f3666e05a2e4c05f4cbf",
+    "structural-realism/actual-welded-lateral-root-emergence-source-study/exact-original-ground-payload-attempt1/silk.json": "20448fd302cd2aa0de44dceb1103298c34cbc2f42b66f2b8ee54135adeb516aa",
+    "structural-realism/jacaranda-v33-opaque-continued-bed-study/opaque_continued_bed_kernel.py": "1356b46e9c5c16e626597416cba23632ad068fe4fe7eb33a91ea9a92af449798",
+    "persian-silk-tree/v3-1-fruit-binding-source/existing_axis_recipe.py": "0999c0eec3a67692f1c2524d82e8e902e8b95a735484e32b2dd68ec3cfb2ea81",
+    "structural-realism/native-upper-cambium-source-study/native_changed_triangle_collision_kernel.py": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8"
+  },
+  "array_archive_sha256": "8ee623ef47b38602e76794d40366772aee10fb93acf4a77f8dbdfe8199ce64d4",
+  "array_archive_bytes": 1153289,
+  "source_arrays": {
+    "sample_frames": {
+      "shape": [
+        13
+      ],
+      "sha256": "21c9aa1201eaa6eaab5df02797d9d4ef360e12272685aaca19158767c3906ace"
+    },
+    "action_frames": {
+      "shape": [
+        55
+      ],
+      "sha256": "ce0585850c1aabc22979cfed502dcb992a39a0c8ea77a8002af6d95d28107d0d"
+    },
+    "actor_0000_location": {
+      "shape": [
+        55,
+        3
+      ],
+      "sha256": "ae41b49e4fa5c2024c14c7bec248bbb771ecb779164bf449b725a62d4d092a3f"
+    },
+    "actor_0000_rotation": {
+      "shape": [
+        55,
+        3
+      ],
+      "sha256": "81d430f83ab3feb817c206b40a56cb04241bd52961cf645f27d526b3839b2e8d"
+    },
+    "actor_0000_scale": {
+      "shape": [
+        55,
+        3
+      ],
+      "sha256": "5ee0872fb5aa4922dbf8e4a0e291d7e17ed8f0f22d61e6dfa920b4a258a6c709"
+    },
+    "actor_0000_gate": {
+      "shape": [
+        2,
+        2
+      ],
+      "sha256": "03967f764dde65d24888d060fc04eb9bf477195bfea4195aa782e8d6dd7892de"
+    },
+    "actor_0001_location": {
+      "shape": [
+        55,
+        3
+      ],
+      "sha256": "2e7ebac8f7a9508a0150f1034db47f0aa7149e4af4844f58b566fc062f0b78ce"
+    },
+    "actor_0001_rotation": {
+      "shape": [
+        55,
+        3
+      ],
+      "sha256": "6c6076e870aad9fbddd4433a83b56e0b312c207fa6f337482eb01a8381442520"
+    },
+    "actor_0001_scale": {
+      "shape": [
+        55,
+        3
+      ],
+      "sha256": "32c1e00ddbd6c99b2ecb3c53a92308865822979932e4753dda38c2c971ae831c"
+    },
+    "actor_0001_gate": {
+      "shape": [
+        2,
+        2
+      ],
+      "sha256": "03967f764dde65d24888d060fc04eb9bf477195bfea4195aa782e8d6dd7892de"
+    },
+    "actor_0002_location": {
+      "shape": [
+        55,
+        3
+      ],
+      "sha256": "46525ba3633072b099bcd9a41319b7b4e2086c2dba89084a896568f1b94d49b1"
+    },
+    "actor_0002_rotation": {
+      "shape": [
+        55,
+        3
+      ],
+      "sha256": "34f3db6e57ea44b94a3fad9d07875652fb34dfb2d44f58acc685795d0366c71d"
+    },
+    "actor_0002_scale": {
+      "shape": [
+        55,
+        3
+      ],
+      "sha256": "d839694b51c8ccbfec030bfbe9aaf2a3b579f5f1154cd214c82c9ffe0aa07b66"
+    },
+    "actor_0002_gate": {
+      "shape": [
+        2,
+        2
+      ],
+      "sha256": "03967f764dde65d24888d060fc04eb9bf477195bfea4195aa782e8d6dd7892de"
+    },
+    "actor_0003_location": {
+      "shape": [
+        55,
+        3
+      ],
+      "sha256": "c29f59fda36ab2e19d04594f4ea69f2b970f5909bc3249818a11893bfbcebc03"
+    },
+    "actor_0003_rotation": {
+      "shape": [
+        55,
+        3
+      ],
+      "sha256": "e61502b064f6302c1bc8e5229a5928386eeafe9f271dd37f43a751984f8f85bb"
+    },
+    "actor_0003_scale": {
+      "shape": [
+        55,
+        3
+      ],
+      "sha256": "13382fb2f18e024f8b7624f9ffd8939b677b54a4a546d5f9fbb80fa900190904"
+    },
+    "actor_0003_gate": {
+      "shape": [
+        2,
+        2
+      ],
+      "sha256": "03967f764dde65d24888d060fc04eb9bf477195bfea4195aa782e8d6dd7892de"
+    },
+    "actor_0004_location": {
+      "shape": [
+        55,
+        3
+      ],
+      "sha256": "4745b3011a3d6c869c6b941a37eb7c5021e03a2ad916308e674b58d0e5ea4089"
+    },
+    "actor_0004_rotation": {
+      "shape": [
+        55,
+        3
+      ],
+      "sha256": "a29153e5e3fa97e604017b3d158e92208056cbdf6aed37cf7dd4617a0b6ae054"
+    },
+    "actor_0004_scale": {
+      "shape": [
+        55,
+        3
+      ],
+      "sha256": "d950acb3e06aeba2ed8e32f782832cbad7fd27fbe5ed4ac5409946343b79af98"
+    },
+    "actor_0004_gate": {
+      "shape": [
+        3,
+        2
+      ],
+      "sha256": "0a2284e85c4c1913c983109634a34817ea360a957721934412fc8e81699ede49"
+    },
+    "legacy_donor_0_positions": {
+      "shape": [
+        2516,
+        3
+      ],
+      "sha256": "2d48b5abdb6d95947594c49bead8d2ded0c30470045516174ee303713ac5c029"
+    },
+    "legacy_donor_0_faces_flat": {
+      "shape": [
+        6598
+      ],
+      "sha256": "9e615d6d0dd9e19fa84b914d7563df41fd4a7125ac7dfc34de17e90f4c909a0a"
+    },
+    "legacy_donor_0_face_offsets": {
+      "shape": [
+        2154
+      ],
+      "sha256": "1a6be467a06d52bcbb169401fd5a58a354b2543cad9b68cb0820e76c36e07008"
+    },
+    "legacy_donor_1_positions": {
+      "shape": [
+        1908,
+        3
+      ],
+      "sha256": "b3760beef1fb421cbfa01554ea603243c02070f024da15ff8e4aa4269fb7a5c5"
+    },
+    "legacy_donor_1_faces_flat": {
+      "shape": [
+        4998
+      ],
+      "sha256": "987e5fda7c17055f9fd800e11c9a27f9b4e5d5e3e173012238bf3078c58aa0d3"
+    },
+    "legacy_donor_1_face_offsets": {
+      "shape": [
+        1634
+      ],
+      "sha256": "392ec6014143a7b2916ebd5d29fa6111cfe04c6bd3359b24b64579141f89490f"
+    },
+    "root_faces_flat": {
+      "shape": [
+        17732
+      ],
+      "sha256": "6d8f8a8fb93f3ad58057753876b5f224380e55fcf4aee64003d86d9264a43a3b"
+    },
+    "root_face_offsets": {
+      "shape": [
+        4501
+      ],
+      "sha256": "59fc0d5fdda5efacb0501c1f2cce8e868182305e0f008eab0d6d6821f69d63ba"
+    },
+    "ground_basis": {
+      "shape": [
+        3937,
+        3
+      ],
+      "sha256": "4ff49f43424f395fadb17106f3936a550aaba219cd6acb8f110b66617adb41b7"
+    },
+    "ground_pressure": {
+      "shape": [
+        3937,
+        3
+      ],
+      "sha256": "747d510cbfa7af06e7ec84f872e01e3479ab8f2b6143cdcdd4f3e28a4fb0baa0"
+    },
+    "ground_faces_flat": {
+      "shape": [
+        15648
+      ],
+      "sha256": "85f8b3a2b622ef99b23fd6b9e01b65a684b1c76220586e1cb84ea9130fb265e6"
+    },
+    "ground_face_offsets": {
+      "shape": [
+        3937
+      ],
+      "sha256": "c4bad8c171119baeab00f3c5c56862ebf471afff61d8dac8d76d7501d901f345"
+    },
+    "ground_pressure_samples": {
+      "shape": [
+        13
+      ],
+      "sha256": "bc4f17f0aef93c596ef4b5f87399ed5eb49ca0c9a82acf56bfe52b81bb9fc08f"
+    },
+    "root_world_positions": {
+      "shape": [
+        13,
+        4368,
+        3
+      ],
+      "sha256": "6f4c0cda4fde8e545de988ea75ab5de8ce969d9f2f1942915d22bf727fbef7e2"
+    },
+    "growth_samples": {
+      "shape": [
+        13
+      ],
+      "sha256": "9dc8f13ea6207ff45d0438df02513cbbf7ecc105cae4597fb59c30775eb67b7e"
+    },
+    "first_local_positions": {
+      "shape": [
+        13,
+        1540,
+        3
+      ],
+      "sha256": "2ec78c661e5deaf92cbcf5846854e301f3389608fedb7f75672bc5a71229152b"
+    },
+    "first_world_positions": {
+      "shape": [
+        13,
+        1540,
+        3
+      ],
+      "sha256": "cc1bc656fc19c509270db485a0d1aa7bc97b63b0a6cac0167ad942c63ee6bed9"
+    },
+    "first_triangles": {
+      "shape": [
+        3024,
+        3
+      ],
+      "sha256": "9cf38f05d44068bdba05e1939a13a39e4f89ed5dce1b5ced120862799f6a2bae"
+    }
+  },
+  "frames": [
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    8.0,
+    10.0,
+    12.0,
+    15.0,
+    22.0
+  ],
+  "source_active_root0_actor_count": 5,
+  "actual_root0_actors": [
+    {
+      "actor": {
+        "axis": 0,
+        "station": 0.07,
+        "first": 1,
+        "name": "Leaf 0000 \u2022 000 axis actual station"
+      },
+      "source_variant": 0,
+      "gate": [
+        [
+          1,
+          false
+        ],
+        [
+          338,
+          true
+        ]
+      ]
+    },
+    {
+      "actor": {
+        "axis": 0,
+        "station": 0.094,
+        "first": 1,
+        "name": "Leaf 0001 \u2022 000 axis actual station"
+      },
+      "source_variant": 1,
+      "gate": [
+        [
+          1,
+          false
+        ],
+        [
+          338,
+          true
+        ]
+      ]
+    },
+    {
+      "actor": {
+        "axis": 0,
+        "station": 0.119,
+        "first": 1,
+        "name": "Leaf 0002 \u2022 000 axis actual station"
+      },
+      "source_variant": 1,
+      "gate": [
+        [
+          1,
+          false
+        ],
+        [
+          338,
+          true
+        ]
+      ]
+    },
+    {
+      "actor": {
+        "axis": 0,
+        "station": 0.151,
+        "first": 9,
+        "name": "Leaf 0003 \u2022 000 axis actual station"
+      },
+      "source_variant": 0,
+      "gate": [
+        [
+          1,
+          false
+        ],
+        [
+          338,
+          true
+        ]
+      ]
+    },
+    {
+      "actor": {
+        "axis": 0,
+        "station": 0.192,
+        "first": 24,
+        "name": "Leaf 0004 \u2022 000 axis actual station"
+      },
+      "source_variant": 0,
+      "gate": [
+        [
+          1,
+          true
+        ],
+        [
+          15,
+          false
+        ],
+        [
+          338,
+          true
+        ]
+      ]
+    }
+  ],
+  "old_nonroot_wood_active_through_f22": 0,
+  "original_camera_name": "01 | Portrait from seedling through standing seasons",
+  "original_camera_source_key_rows": [
+    {
+      "frame": 1,
+      "age": 0.032,
+      "max_tip_z_m": 0.4078804552555084,
+      "actual_x_span_m": 0.018898768350481987,
+      "ortho_scale_m": 1.1699999570846558
+    },
+    {
+      "frame": 15,
+      "age": 0.045404255319148934,
+      "max_tip_z_m": 0.5377463698387146,
+      "actual_x_span_m": 0.024987176060676575,
+      "ortho_scale_m": 1.1699999570846558
+    },
+    {
+      "frame": 30,
+      "age": 0.059765957446808515,
+      "max_tip_z_m": 0.6681240200996399,
+      "actual_x_span_m": 0.03138643130660057,
+      "ortho_scale_m": 1.1843801736831665
+    },
+    {
+      "frame": 48,
+      "age": 0.077,
+      "max_tip_z_m": 0.8162004947662354,
+      "actual_x_span_m": 0.0815807655453682,
+      "ortho_scale_m": 1.3517065048217773
+    },
+    {
+      "frame": 70,
+      "age": 0.10266666666666666,
+      "max_tip_z_m": 1.0244988203048706,
+      "actual_x_span_m": 0.19754738360643387,
+      "ortho_scale_m": 1.5870836973190308
+    },
+    {
+      "frame": 90,
+      "age": 0.126,
+      "max_tip_z_m": 1.2043113708496094,
+      "actual_x_span_m": 0.3239510655403137,
+      "ortho_scale_m": 1.7902718782424927
+    },
+    {
+      "frame": 108,
+      "age": 0.147,
+      "max_tip_z_m": 1.3603880405426025,
+      "actual_x_span_m": 0.42651693522930145,
+      "ortho_scale_m": 1.966638445854187
+    },
+    {
+      "frame": 132,
+      "age": 0.1821044776119403,
+      "max_tip_z_m": 1.6111763715744019,
+      "actual_x_span_m": 0.5835728198289871,
+      "ortho_scale_m": 2.2500293254852295
+    },
+    {
+      "frame": 154,
+      "age": 0.21428358208955223,
+      "max_tip_z_m": 1.831984281539917,
+      "actual_x_span_m": 0.730519562959671,
+      "ortho_scale_m": 2.499542236328125
+    },
+    {
+      "frame": 175,
+      "age": 0.245,
+      "max_tip_z_m": 2.036576509475708,
+      "actual_x_span_m": 0.8433244824409485,
+      "ortho_scale_m": 3.6573314666748047
+    },
+    {
+      "frame": 198,
+      "age": 0.3061142857142857,
+      "max_tip_z_m": 2.7518422603607178,
+      "actual_x_span_m": 0.934699684381485,
+      "ortho_scale_m": 4.465581893920898
+    },
+    {
+      "frame": 220,
+      "age": 0.36457142857142855,
+      "max_tip_z_m": 3.5102574825286865,
+      "actual_x_span_m": 1.0420839190483093,
+      "ortho_scale_m": 5.3225908279418945
+    },
+    {
+      "frame": 245,
+      "age": 0.431,
+      "max_tip_z_m": 4.1961188316345215,
+      "actual_x_span_m": 1.5483633875846863,
+      "ortho_scale_m": 6.097614288330078
+    },
+    {
+      "frame": 270,
+      "age": 0.5027857142857143,
+      "max_tip_z_m": 4.540022373199463,
+      "actual_x_span_m": 2.346556782722473,
+      "ortho_scale_m": 6.486225128173828
+    },
+    {
+      "frame": 290,
+      "age": 0.5602142857142858,
+      "max_tip_z_m": 5.030333518981934,
+      "actual_x_span_m": 3.201770782470703,
+      "ortho_scale_m": 7.040277004241943
+    },
+    {
+      "frame": 315,
+      "age": 0.632,
+      "max_tip_z_m": 5.416136741638184,
+      "actual_x_span_m": 4.43923282623291,
+      "ortho_scale_m": 9.119483947753906
+    },
+    {
+      "frame": 338,
+      "age": 0.7151538461538461,
+      "max_tip_z_m": 5.641452789306641,
+      "actual_x_span_m": 5.887665271759033,
+      "ortho_scale_m": 11.883308410644531
+    },
+    {
+      "frame": 362,
+      "age": 0.801923076923077,
+      "max_tip_z_m": 5.897838592529297,
+      "actual_x_span_m": 6.7501726150512695,
+      "ortho_scale_m": 13.529099464416504
+    },
+    {
+      "frame": 380,
+      "age": 0.867,
+      "max_tip_z_m": 6.0995707511901855,
+      "actual_x_span_m": 7.0367865562438965,
+      "ortho_scale_m": 14.076001167297363
+    },
+    {
+      "frame": 401,
+      "age": 0.9063380281690141,
+      "max_tip_z_m": 6.201136112213135,
+      "actual_x_span_m": 7.358150482177734,
+      "ortho_scale_m": 14.68921184539795
+    },
+    {
+      "frame": 425,
+      "age": 0.9512957746478873,
+      "max_tip_z_m": 6.248189926147461,
+      "actual_x_span_m": 7.5710060596466064,
+      "ortho_scale_m": 15.09537124633789
+    },
+    {
+      "frame": 451,
+      "age": 1.0,
+      "max_tip_z_m": 6.256708145141602,
+      "actual_x_span_m": 7.695560455322266,
+      "ortho_scale_m": 15.333040237426758
+    },
+    {
+      "frame": 462,
+      "age": 1.0,
+      "max_tip_z_m": 6.256369590759277,
+      "actual_x_span_m": 7.7057716846466064,
+      "ortho_scale_m": 15.352524757385254
+    },
+    {
+      "frame": 474,
+      "age": 1.0,
+      "max_tip_z_m": 6.25541353225708,
+      "actual_x_span_m": 7.710571765899658,
+      "ortho_scale_m": 15.36168384552002
+    },
+    {
+      "frame": 486,
+      "age": 1.0,
+      "max_tip_z_m": 6.2570295333862305,
+      "actual_x_span_m": 7.700109004974365,
+      "ortho_scale_m": 15.341718673706055
+    },
+    {
+      "frame": 498,
+      "age": 1.0,
+      "max_tip_z_m": 6.255575180053711,
+      "actual_x_span_m": 7.694836854934692,
+      "ortho_scale_m": 15.331659317016602
+    },
+    {
+      "frame": 510,
+      "age": 1.0,
+      "max_tip_z_m": 6.2561259269714355,
+      "actual_x_span_m": 7.70505428314209,
+      "ortho_scale_m": 15.351155281066895
+    },
+    {
+      "frame": 522,
+      "age": 1.0,
+      "max_tip_z_m": 6.256759166717529,
+      "actual_x_span_m": 7.7107932567596436,
+      "ortho_scale_m": 15.362106323242188
+    },
+    {
+      "frame": 534,
+      "age": 1.0,
+      "max_tip_z_m": 6.255266189575195,
+      "actual_x_span_m": 7.700836658477783,
+      "ortho_scale_m": 15.343107223510742
+    },
+    {
+      "frame": 546,
+      "age": 1.0,
+      "max_tip_z_m": 6.256859302520752,
+      "actual_x_span_m": 7.694637298583984,
+      "ortho_scale_m": 15.331277847290039
+    },
+    {
+      "frame": 558,
+      "age": 1.0,
+      "max_tip_z_m": 6.25597620010376,
+      "actual_x_span_m": 7.704317808151245,
+      "ortho_scale_m": 15.349750518798828
+    },
+    {
+      "frame": 570,
+      "age": 1.0,
+      "max_tip_z_m": 6.2556986808776855,
+      "actual_x_span_m": 7.710958003997803,
+      "ortho_scale_m": 15.362421035766602
+    },
+    {
+      "frame": 582,
+      "age": 1.0,
+      "max_tip_z_m": 6.256996154785156,
+      "actual_x_span_m": 7.70158052444458,
+      "ortho_scale_m": 15.344527244567871
+    },
+    {
+      "frame": 594,
+      "age": 1.0,
+      "max_tip_z_m": 6.255340099334717,
+      "actual_x_span_m": 7.694518566131592,
+      "ortho_scale_m": 15.33105182647705
+    },
+    {
+      "frame": 606,
+      "age": 1.0,
+      "max_tip_z_m": 6.256511688232422,
+      "actual_x_span_m": 7.703567981719971,
+      "ortho_scale_m": 15.348319053649902
+    },
+    {
+      "frame": 618,
+      "age": 1.0,
+      "max_tip_z_m": 6.256420135498047,
+      "actual_x_span_m": 7.711042165756226,
+      "ortho_scale_m": 15.362581253051758
+    },
+    {
+      "frame": 630,
+      "age": 1.0,
+      "max_tip_z_m": 6.255385398864746,
+      "actual_x_span_m": 7.702334880828857,
+      "ortho_scale_m": 15.345966339111328
+    },
+    {
+      "frame": 642,
+      "age": 1.0,
+      "max_tip_z_m": 6.257021427154541,
+      "actual_x_span_m": 7.694458246231079,
+      "ortho_scale_m": 15.330936431884766
+    },
+    {
+      "frame": 654,
+      "age": 1.0,
+      "max_tip_z_m": 6.255618095397949,
+      "actual_x_span_m": 7.702813148498535,
+      "ortho_scale_m": 15.346879005432129
+    },
+    {
+      "frame": 666,
+      "age": 1.0,
+      "max_tip_z_m": 6.256072521209717,
+      "actual_x_span_m": 7.711071252822876,
+      "ortho_scale_m": 15.36263656616211
+    },
+    {
+      "frame": 678,
+      "age": 1.0,
+      "max_tip_z_m": 6.256796836853027,
+      "actual_x_span_m": 7.70309042930603,
+      "ortho_scale_m": 15.347408294677734
+    },
+    {
+      "frame": 690,
+      "age": 1.0,
+      "max_tip_z_m": 6.255263328552246,
+      "actual_x_span_m": 7.694473505020142,
+      "ortho_scale_m": 15.330965995788574
+    },
+    {
+      "frame": 702,
+      "age": 1.0,
+      "max_tip_z_m": 6.256825923919678,
+      "actual_x_span_m": 7.702054977416992,
+      "ortho_scale_m": 15.34543228149414
+    },
+    {
+      "frame": 714,
+      "age": 1.0,
+      "max_tip_z_m": 6.256028175354004,
+      "actual_x_span_m": 7.711015701293945,
+      "ortho_scale_m": 15.362530708312988
+    },
+    {
+      "frame": 726,
+      "age": 1.0,
+      "max_tip_z_m": 6.255654811859131,
+      "actual_x_span_m": 7.703846216201782,
+      "ortho_scale_m": 15.34885025024414
+    },
+    {
+      "frame": 738,
+      "age": 1.0,
+      "max_tip_z_m": 6.2570109367370605,
+      "actual_x_span_m": 7.69455361366272,
+      "ortho_scale_m": 15.3311185836792
+    },
+    {
+      "frame": 750,
+      "age": 1.0,
+      "max_tip_z_m": 6.255363464355469,
+      "actual_x_span_m": 7.701305866241455,
+      "ortho_scale_m": 15.344002723693848
+    },
+    {
+      "frame": 762,
+      "age": 1.0,
+      "max_tip_z_m": 6.256462574005127,
+      "actual_x_span_m": 7.710907697677612,
+      "ortho_scale_m": 15.362324714660645
+    },
+    {
+      "frame": 774,
+      "age": 1.0,
+      "max_tip_z_m": 6.256470680236816,
+      "actual_x_span_m": 7.704589128494263,
+      "ortho_scale_m": 15.35026741027832
+    },
+    {
+      "frame": 786,
+      "age": 1.0,
+      "max_tip_z_m": 6.255360126495361,
+      "actual_x_span_m": 7.6947033405303955,
+      "ortho_scale_m": 15.331404685974121
+    },
+    {
+      "frame": 798,
+      "age": 1.0,
+      "max_tip_z_m": 6.257007598876953,
+      "actual_x_span_m": 7.700565814971924,
+      "ortho_scale_m": 15.34259033203125
+    },
+    {
+      "frame": 810,
+      "age": 1.0,
+      "max_tip_z_m": 6.2556610107421875,
+      "actual_x_span_m": 7.71071720123291,
+      "ortho_scale_m": 15.361961364746094
+    },
+    {
+      "frame": 822,
+      "age": 1.0,
+      "max_tip_z_m": 6.256020545959473,
+      "actual_x_span_m": 7.705323219299316,
+      "ortho_scale_m": 15.351668357849121
+    },
+    {
+      "frame": 834,
+      "age": 1.0,
+      "max_tip_z_m": 6.256832599639893,
+      "actual_x_span_m": 7.6949217319488525,
+      "ortho_scale_m": 15.33182144165039
+    },
+    {
+      "frame": 840,
+      "age": 1.0,
+      "max_tip_z_m": 6.255862236022949,
+      "actual_x_span_m": 7.695244789123535,
+      "ortho_scale_m": 15.332437515258789
+    }
+  ],
+  "fixed_ground_plane_m": -0.012000000104308128,
+  "source_companion_leaf_sample_contact_pass": true,
+  "rows": [
+    {
+      "frame": 1.0,
+      "source_root_height_m": 0.05898992761007346,
+      "source_old_active_foliage": []
+    },
+    {
+      "frame": 1.5,
+      "source_root_height_m": 0.060405033656900496,
+      "source_old_active_foliage": [
+        "Leaf 0000 \u2022 000 axis actual station",
+        "Leaf 0001 \u2022 000 axis actual station",
+        "Leaf 0002 \u2022 000 axis actual station",
+        "Leaf 0003 \u2022 000 axis actual station"
+      ],
+      "source_first_pinnate_clock_q": 0.011394418092206553,
+      "source_first_local_skin_shift_m": [
+        0.02564685506651487,
+        -0.04242588884134562,
+        -0.23526132152271842
+      ],
+      "source_replay_world_error_m": 1.0408340855860843e-17,
+      "companion_leaf_contacts": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        }
+      ]
+    },
+    {
+      "frame": 2.0,
+      "source_root_height_m": 0.06183683198350194,
+      "source_old_active_foliage": [
+        "Leaf 0000 \u2022 000 axis actual station",
+        "Leaf 0001 \u2022 000 axis actual station",
+        "Leaf 0002 \u2022 000 axis actual station",
+        "Leaf 0003 \u2022 000 axis actual station"
+      ],
+      "source_first_pinnate_clock_q": 0.022788836184413106,
+      "source_first_local_skin_shift_m": [
+        0.013685580990802589,
+        -0.020086221451453525,
+        -0.1182159562987034
+      ],
+      "source_replay_world_error_m": 1.0408340855860843e-17,
+      "companion_leaf_contacts": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        }
+      ]
+    },
+    {
+      "frame": 2.5,
+      "source_root_height_m": 0.06328532258987779,
+      "source_old_active_foliage": [
+        "Leaf 0000 \u2022 000 axis actual station",
+        "Leaf 0001 \u2022 000 axis actual station",
+        "Leaf 0002 \u2022 000 axis actual station",
+        "Leaf 0003 \u2022 000 axis actual station"
+      ],
+      "source_first_pinnate_clock_q": 0.034183254276619654,
+      "source_first_local_skin_shift_m": [
+        0.009734623689175282,
+        -0.012627682852497497,
+        -0.07916768156622266
+      ],
+      "source_replay_world_error_m": 6.938893903907228e-18,
+      "companion_leaf_contacts": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        }
+      ]
+    },
+    {
+      "frame": 3.0,
+      "source_root_height_m": 0.06475050547602806,
+      "source_old_active_foliage": [
+        "Leaf 0000 \u2022 000 axis actual station",
+        "Leaf 0001 \u2022 000 axis actual station",
+        "Leaf 0002 \u2022 000 axis actual station",
+        "Leaf 0003 \u2022 000 axis actual station"
+      ],
+      "source_first_pinnate_clock_q": 0.04557767236882621,
+      "source_first_local_skin_shift_m": [
+        0.0077891437337099245,
+        -0.008889986627785108,
+        -0.059617370897271454
+      ],
+      "source_replay_world_error_m": 1.0408340855860843e-17,
+      "companion_leaf_contacts": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        }
+      ]
+    },
+    {
+      "frame": 4.0,
+      "source_root_height_m": 0.06773094808765183,
+      "source_old_active_foliage": [
+        "Leaf 0000 \u2022 000 axis actual station",
+        "Leaf 0001 \u2022 000 axis actual station",
+        "Leaf 0002 \u2022 000 axis actual station",
+        "Leaf 0003 \u2022 000 axis actual station"
+      ],
+      "source_first_pinnate_clock_q": 0.06836650855323931,
+      "source_first_local_skin_shift_m": [
+        0.005912552029372992,
+        -0.0051369432719920805,
+        -0.0400107392824122
+      ],
+      "source_replay_world_error_m": 1.0408340855860843e-17,
+      "companion_leaf_contacts": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        }
+      ]
+    },
+    {
+      "frame": 5.0,
+      "source_root_height_m": 0.07077815981837324,
+      "source_old_active_foliage": [
+        "Leaf 0000 \u2022 000 axis actual station",
+        "Leaf 0001 \u2022 000 axis actual station",
+        "Leaf 0002 \u2022 000 axis actual station",
+        "Leaf 0003 \u2022 000 axis actual station"
+      ],
+      "source_first_pinnate_clock_q": 0.09115534473765242,
+      "source_first_local_skin_shift_m": [
+        0.0050557315058427695,
+        -0.0032465443257598974,
+        -0.03014430979962501
+      ],
+      "source_replay_world_error_m": 6.938893903907228e-18,
+      "companion_leaf_contacts": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        }
+      ]
+    },
+    {
+      "frame": 6.0,
+      "source_root_height_m": 0.07389214066819229,
+      "source_old_active_foliage": [
+        "Leaf 0000 \u2022 000 axis actual station",
+        "Leaf 0001 \u2022 000 axis actual station",
+        "Leaf 0002 \u2022 000 axis actual station",
+        "Leaf 0003 \u2022 000 axis actual station"
+      ],
+      "source_first_pinnate_clock_q": 0.11394418092206553,
+      "source_first_local_skin_shift_m": [
+        0.004620235096201392,
+        -0.00210333211445271,
+        -0.02416798580467515
+      ],
+      "source_replay_world_error_m": 1.0408340855860843e-17,
+      "companion_leaf_contacts": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        }
+      ]
+    },
+    {
+      "frame": 8.0,
+      "source_root_height_m": 0.08032040480774015,
+      "source_old_active_foliage": [
+        "Leaf 0000 \u2022 000 axis actual station",
+        "Leaf 0001 \u2022 000 axis actual station",
+        "Leaf 0002 \u2022 000 axis actual station",
+        "Leaf 0003 \u2022 000 axis actual station"
+      ],
+      "source_first_pinnate_clock_q": 0.15952185329089172,
+      "source_first_local_skin_shift_m": [
+        0.00432342092073301,
+        -0.0007837906419598973,
+        -0.01720209761324065
+      ],
+      "source_replay_world_error_m": 1.0408340855860843e-17,
+      "companion_leaf_contacts": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        }
+      ]
+    },
+    {
+      "frame": 10.0,
+      "source_root_height_m": 0.08701575012818803,
+      "source_old_active_foliage": [
+        "Leaf 0000 \u2022 000 axis actual station",
+        "Leaf 0001 \u2022 000 axis actual station",
+        "Leaf 0002 \u2022 000 axis actual station",
+        "Leaf 0003 \u2022 000 axis actual station"
+      ],
+      "source_first_pinnate_clock_q": 0.20509952565971795,
+      "source_first_local_skin_shift_m": [
+        0.004342656131388718,
+        -4.532708337183008e-05,
+        -0.013203739724686823
+      ],
+      "source_replay_world_error_m": 1.0408340855860843e-17,
+      "companion_leaf_contacts": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        }
+      ]
+    },
+    {
+      "frame": 12.0,
+      "source_root_height_m": 0.09397817192502649,
+      "source_old_active_foliage": [
+        "Leaf 0000 \u2022 000 axis actual station",
+        "Leaf 0001 \u2022 000 axis actual station",
+        "Leaf 0002 \u2022 000 axis actual station",
+        "Leaf 0003 \u2022 000 axis actual station"
+      ],
+      "source_first_pinnate_clock_q": 0.25067719802854416,
+      "source_first_local_skin_shift_m": [
+        0.004285029252996922,
+        0.0004279788953651475,
+        -0.010650681955227117
+      ],
+      "source_replay_world_error_m": 1.3877787807814457e-17,
+      "companion_leaf_contacts": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        }
+      ]
+    },
+    {
+      "frame": 15.0,
+      "source_root_height_m": 0.10492257301351648,
+      "source_old_active_foliage": [
+        "Leaf 0000 \u2022 000 axis actual station",
+        "Leaf 0001 \u2022 000 axis actual station",
+        "Leaf 0002 \u2022 000 axis actual station",
+        "Leaf 0003 \u2022 000 axis actual station"
+      ],
+      "source_first_pinnate_clock_q": 0.31904370658178344,
+      "source_first_local_skin_shift_m": [
+        0.0035659199736598817,
+        0.0009110199735090517,
+        -0.008416915440667132
+      ],
+      "source_replay_world_error_m": 1.3877787807814457e-17,
+      "companion_leaf_contacts": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        }
+      ]
+    },
+    {
+      "frame": 22.0,
+      "source_root_height_m": 0.1473556402874463,
+      "source_old_active_foliage": [
+        "Leaf 0000 \u2022 000 axis actual station",
+        "Leaf 0001 \u2022 000 axis actual station",
+        "Leaf 0002 \u2022 000 axis actual station",
+        "Leaf 0003 \u2022 000 axis actual station",
+        "Leaf 0004 \u2022 000 axis actual station"
+      ],
+      "source_first_pinnate_clock_q": 0.6316381110025951,
+      "source_first_local_skin_shift_m": [
+        0.0006679239710531059,
+        0.0013371851983612366,
+        -0.0030212345373158245
+      ],
+      "source_replay_world_error_m": 1.3877787807814457e-17,
+      "companion_leaf_contacts": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0004 \u2022 000 axis actual station",
+          "fan": 0,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        },
+        {
+          "actor": "Leaf 0004 \u2022 000 axis actual station",
+          "fan": 1,
+          "narrow_pairs": 0,
+          "contact_pairs": 0
+        }
+      ]
+    }
+  ]
+}
