@@ -1,0 +1,582 @@
+{
+  "actual_all_other_source_coordinates_exact": 529024,
+  "actual_candidate_key_sha256": "b9c06678c79266de182119521f91cfb738feb783ce64b1cdae55eeb590d2e9d0",
+  "actual_changed_source_vertices": 966,
+  "actual_existing_organ_hosts_exact": true,
+  "actual_lower_stem_radial_rows": [
+    {
+      "actual_max_relief_m": 0.002789847783227384,
+      "new_radius_range_m": [
+        0.027744859568861868,
+        0.03099202602995878
+      ],
+      "old_radius_range_m": [
+        0.02761479898023596,
+        0.028440930744919
+      ],
+      "ring": 0,
+      "source_z_m": -0.015799441552233128
+    },
+    {
+      "actual_max_relief_m": 0.002877101626266629,
+      "new_radius_range_m": [
+        0.027582680337167292,
+        0.030891638964580373
+      ],
+      "old_radius_range_m": [
+        0.027468730806592664,
+        0.028254475506608936
+      ],
+      "ring": 1,
+      "source_z_m": -0.011090586316727456
+    },
+    {
+      "actual_max_relief_m": 0.001450096322011471,
+      "new_radius_range_m": [
+        0.027309951797143,
+        0.029211061146396274
+      ],
+      "old_radius_range_m": [
+        0.027207662800325973,
+        0.027799049777885342
+      ],
+      "ring": 2,
+      "source_z_m": -0.0011117433993301045
+    },
+    {
+      "actual_max_relief_m": 0.00329948061011439,
+      "new_radius_range_m": [
+        0.026942333542086236,
+        0.03058410272534596
+      ],
+      "old_radius_range_m": [
+        0.026870347382999833,
+        0.027523610065294437
+      ],
+      "ring": 3,
+      "source_z_m": 0.013353498408659584
+    },
+    {
+      "actual_max_relief_m": 0.0011295117732394826,
+      "new_radius_range_m": [
+        0.026552256526023988,
+        0.028065003076351673
+      ],
+      "old_radius_range_m": [
+        0.02651411463459935,
+        0.027108018375542137
+      ],
+      "ring": 4,
+      "source_z_m": 0.03190051019191742
+    },
+    {
+      "actual_max_relief_m": 0.0,
+      "new_radius_range_m": [
+        0.026128310820398366,
+        0.02670416537804695
+      ],
+      "old_radius_range_m": [
+        0.026128310820398366,
+        0.02670416537804695
+      ],
+      "ring": 5,
+      "source_z_m": 0.05364895709568546
+    },
+    {
+      "actual_max_relief_m": 0.0,
+      "new_radius_range_m": [
+        0.02573361585407234,
+        0.02629758764230209
+      ],
+      "old_radius_range_m": [
+        0.02573361585407234,
+        0.02629758764230209
+      ],
+      "ring": 6,
+      "source_z_m": 0.07693678992135185
+    },
+    {
+      "actual_max_relief_m": 0.0,
+      "new_radius_range_m": [
+        0.025315390123357095,
+        0.0258670004523124
+      ],
+      "old_radius_range_m": [
+        0.025315390123357095,
+        0.0258670004523124
+      ],
+      "ring": 7,
+      "source_z_m": 0.09942647797011193
+    },
+    {
+      "actual_max_relief_m": 0.0,
+      "new_radius_range_m": [
+        0.024872059751347243,
+        0.02541083156097433
+      ],
+      "old_radius_range_m": [
+        0.024872059751347243,
+        0.02541083156097433
+      ],
+      "ring": 8,
+      "source_z_m": 0.12278048924746968
+    },
+    {
+      "actual_max_relief_m": 0.0,
+      "new_radius_range_m": [
+        0.024408099192005015,
+        0.024934020989071576
+      ],
+      "old_radius_range_m": [
+        0.024408099192005015,
+        0.024934020989071576
+      ],
+      "ring": 9,
+      "source_z_m": 0.14789392479828425
+    },
+    {
+      "actual_max_relief_m": 0.0,
+      "new_radius_range_m": [
+        0.023928161563403327,
+        0.024441515327068657
+      ],
+      "old_radius_range_m": [
+        0.023928161563403327,
+        0.024441515327068657
+      ],
+      "ring": 10,
+      "source_z_m": 0.17468161171390897
+    },
+    {
+      "actual_max_relief_m": 0.0,
+      "new_radius_range_m": [
+        0.023431568006989627,
+        0.023934247479053938
+      ],
+      "old_radius_range_m": [
+        0.023431568006989627,
+        0.023934247479053938
+      ],
+      "ring": 11,
+      "source_z_m": 0.20307087507985888
+    },
+    {
+      "actual_max_relief_m": 0.0,
+      "new_radius_range_m": [
+        0.022918398507972844,
+        0.023412100346733633
+      ],
+      "old_radius_range_m": [
+        0.022918398507972844,
+        0.023412100346733633
+      ],
+      "ring": 12,
+      "source_z_m": 0.23299874223413922
+    }
+  ],
+  "actual_original_root_ring0_and_final_two_rings_exact": true,
+  "actual_prior_source_key_sha256": "4a0e81e01f3f1d07ce92de9946fa4903121340ea625f646786f7ede04659ce96",
+  "actual_root_socket_trace_rows": [
+    {
+      "actual_collar0_max_delta_m": 0.0017834955267734063,
+      "actual_collar1_max_delta_m": 0.0007490699788823683,
+      "actual_new_crest_mm": [
+        9.519560099948357,
+        8.715848021886204,
+        5.718830019853814,
+        4.177815787753158,
+        3.2471069157978247,
+        2.025921057693864,
+        -0.8522742095303362,
+        -4.834964212179768,
+        -8.76614820031813,
+        -12.339223023054835,
+        -15.254894556091422,
+        -17.228358380032276,
+        -17.85478826959779
+      ],
+      "actual_new_visible_stations": 3,
+      "actual_old_crest_mm": [
+        9.519560099948357,
+        10.35585436290504,
+        10.020740822869543,
+        8.547462751825046,
+        6.0970866085717255,
+        2.8833908193634956,
+        -0.8524356636907165,
+        -4.834998346258598,
+        -8.76614820031813,
+        -12.339223023054835,
+        -15.254894556091422,
+        -17.228358380032276,
+        -17.85478826959779
+      ],
+      "actual_old_visible_stations": 5,
+      "actual_parent_socket_material_vertices": [
+        42,
+        43,
+        81,
+        82,
+        83,
+        84,
+        109,
+        110,
+        111,
+        149,
+        150,
+        151
+      ],
+      "actual_root_max_displacement_m": 0.00455881142988801,
+      "actual_trace_angle_rad": -0.1492222950590272,
+      "actual_trace_angular_width_rad": 0.5594151694862892,
+      "actual_trace_height_m": 0.046483511074525835,
+      "axis": 1,
+      "original_root_ring0_and_distal_tips_exact": true,
+      "physical_source_root_radius_m": 0.015829217916037697,
+      "physical_source_root_reach_m": 0.18754088738205069
+    },
+    {
+      "actual_collar0_max_delta_m": 0.001266620783035945,
+      "actual_collar1_max_delta_m": 0.0005319812786295253,
+      "actual_new_crest_mm": [
+        9.430135090355778,
+        8.770479430300382,
+        5.787952294583839,
+        4.204206360496463,
+        3.222303698018005,
+        1.9493028181541707,
+        -1.152023400250631,
+        -5.190461559549846,
+        -9.154043103271118,
+        -12.762228521331934,
+        -15.730150225062516,
+        -17.76958120884208,
+        -18.47157927478499
+      ],
+      "actual_new_visible_stations": 3,
+      "actual_old_crest_mm": [
+        9.430135090355778,
+        10.422931798662798,
+        10.160000139999136,
+        8.616349022982265,
+        6.032427440578335,
+        2.682413429164035,
+        -1.1520276263377862,
+        -5.190466515521554,
+        -9.154043103271118,
+        -12.762228521331934,
+        -15.730150225062516,
+        -17.76958120884208,
+        -18.47157927478499
+      ],
+      "actual_old_visible_stations": 5,
+      "actual_parent_socket_material_vertices": [
+        46,
+        47,
+        48,
+        49,
+        87,
+        88,
+        114,
+        115,
+        116,
+        117
+      ],
+      "actual_root_max_displacement_m": 0.0046043312177062035,
+      "actual_trace_angle_rad": 0.8233963082184695,
+      "actual_trace_angular_width_rad": 0.44013081513860447,
+      "actual_trace_height_m": 0.04644720722388303,
+      "axis": 2,
+      "original_root_ring0_and_distal_tips_exact": true,
+      "physical_source_root_radius_m": 0.01581914634411806,
+      "physical_source_root_reach_m": 0.1139153779929246
+    },
+    {
+      "actual_collar0_max_delta_m": 0.0021119431841351267,
+      "actual_collar1_max_delta_m": 0.0008870173909830038,
+      "actual_new_crest_mm": [
+        9.716127003077805,
+        8.729001511531823,
+        5.706681445264258,
+        4.2059323788603,
+        3.3548127595836,
+        2.2421271048541347,
+        0.04895242312000491,
+        -3.588472050257416,
+        -7.193873186731957,
+        -10.492154317623905,
+        -13.212204170666519,
+        -15.093016546844082,
+        -15.709392554526497
+      ],
+      "actual_new_visible_stations": 3,
+      "actual_old_crest_mm": [
+        9.716127003077805,
+        10.372090834805578,
+        9.996123354190702,
+        8.621224213331583,
+        6.3813708566236125,
+        3.4531680609421813,
+        0.048988474435970895,
+        -3.5884650629987096,
+        -7.193873186731957,
+        -10.492154317623905,
+        -13.212204170666519,
+        -15.093016546844082,
+        -15.709392554526497
+      ],
+      "actual_old_visible_stations": 5,
+      "actual_parent_socket_material_vertices": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        90,
+        91,
+        119,
+        120,
+        121,
+        122,
+        123
+      ],
+      "actual_root_max_displacement_m": 0.004603866022080183,
+      "actual_trace_angle_rad": 1.6459794328789277,
+      "actual_trace_angular_width_rad": 0.5594144665312408,
+      "actual_trace_height_m": 0.04659048616635153,
+      "axis": 3,
+      "original_root_ring0_and_distal_tips_exact": true,
+      "physical_source_root_radius_m": 0.015826887228173627,
+      "physical_source_root_reach_m": 0.23706850817139513
+    },
+    {
+      "actual_collar0_max_delta_m": 0.0010305399808897284,
+      "actual_collar1_max_delta_m": 0.00043282579126140114,
+      "actual_new_crest_mm": [
+        7.746636260416623,
+        7.064655805869275,
+        4.73835343415918,
+        3.5463369575501225,
+        2.826876042695612,
+        1.8900434491334395,
+        -0.31637197614599705,
+        -3.326596215836836,
+        -6.288292988920696,
+        -8.985303187607526,
+        -11.201608936608059,
+        -12.718647904513324,
+        -13.177190717646305
+      ],
+      "actual_new_visible_stations": 2,
+      "actual_old_crest_mm": [
+        7.746636260416623,
+        8.329448971084803,
+        8.040384843838744,
+        6.885332516454274,
+        4.992009963043319,
+        2.526641046656299,
+        -0.3163276455749354,
+        -3.3265898473519444,
+        -6.288292988920696,
+        -8.985303187607526,
+        -11.201608936608059,
+        -12.718647904513324,
+        -13.177190717646305
+      ],
+      "actual_old_visible_stations": 4,
+      "actual_parent_socket_material_vertices": [
+        59,
+        60,
+        61,
+        62,
+        95,
+        96,
+        127,
+        128,
+        129,
+        130
+      ],
+      "actual_root_max_displacement_m": 0.0034947185777127743,
+      "actual_trace_angle_rad": 2.7673337674027736,
+      "actual_trace_angular_width_rad": 0.4395669249213245,
+      "actual_trace_height_m": 0.04023688681467361,
+      "axis": 4,
+      "original_root_ring0_and_distal_tips_exact": true,
+      "physical_source_root_radius_m": 0.012734771502367973,
+      "physical_source_root_reach_m": 0.11923815663089869
+    },
+    {
+      "actual_collar0_max_delta_m": 0.0019386718559949842,
+      "actual_collar1_max_delta_m": 0.0008142427460137816,
+      "actual_new_crest_mm": [
+        9.948123233719404,
+        9.021715992873162,
+        5.9027288471381985,
+        4.338018052176295,
+        3.4424280773573552,
+        2.265575220863814,
+        -0.09304075457470694,
+        -3.9511908767766353,
+        -7.77764595388829,
+        -11.279581215262096,
+        -14.1682231047502,
+        -16.169951766393535,
+        -16.891555631149032
+      ],
+      "actual_new_visible_stations": 3,
+      "actual_old_crest_mm": [
+        9.948123233719404,
+        10.731291184523906,
+        10.391817932165676,
+        8.968363656981579,
+        6.611447410135066,
+        3.5143671999080746,
+        -0.09313869441858204,
+        -3.951213947994225,
+        -7.77764595388829,
+        -11.279581215262096,
+        -14.1682231047502,
+        -16.169951766393535,
+        -16.891555631149032
+      ],
+      "actual_old_visible_stations": 5,
+      "actual_parent_socket_material_vertices": [
+        65,
+        66,
+        67,
+        68,
+        99,
+        100,
+        133,
+        134,
+        135,
+        136
+      ],
+      "actual_root_max_displacement_m": 0.004816929344087839,
+      "actual_trace_angle_rad": -2.618553746340898,
+      "actual_trace_angular_width_rad": 0.4400899579082466,
+      "actual_trace_height_m": 0.046737120626709296,
+      "axis": 5,
+      "original_root_ring0_and_distal_tips_exact": true,
+      "physical_source_root_radius_m": 0.015819097625282753,
+      "physical_source_root_reach_m": 0.20549168962397119
+    },
+    {
+      "actual_collar0_max_delta_m": 0.0014625513845473975,
+      "actual_collar1_max_delta_m": 0.0006142731544596093,
+      "actual_new_crest_mm": [
+        9.778412589006468,
+        8.707814291951275,
+        5.694103101485022,
+        4.214222358556808,
+        3.403063917029328,
+        2.3575413778226926,
+        0.5992671208894534,
+        -2.747221294634302,
+        -6.062520034767798,
+        -9.116682011260435,
+        -11.670187692018127,
+        -13.479470004592104,
+        -14.075978770429105
+      ],
+      "actual_new_visible_stations": 3,
+      "actual_old_crest_mm": [
+        9.778412589006468,
+        10.346000509579948,
+        9.97028822055386,
+        8.642344840206441,
+        6.507695362914492,
+        3.7563002330837962,
+        0.5991611136366032,
+        -2.747245312244515,
+        -6.062520034767798,
+        -9.116682011260435,
+        -11.670187692018127,
+        -13.479470004592104,
+        -14.075978770429105
+      ],
+      "actual_old_visible_stations": 5,
+      "actual_parent_socket_material_vertices": [
+        71,
+        72,
+        73,
+        103,
+        104,
+        139,
+        140,
+        141
+      ],
+      "actual_root_max_displacement_m": 0.00461537204682827,
+      "actual_trace_angle_rad": -1.7956426655024693,
+      "actual_trace_angular_width_rad": 0.32016606860340313,
+      "actual_trace_height_m": 0.046702123462800366,
+      "axis": 6,
+      "original_root_ring0_and_distal_tips_exact": true,
+      "physical_source_root_radius_m": 0.015828040132042046,
+      "physical_source_root_reach_m": 0.12561666120742726
+    },
+    {
+      "actual_collar0_max_delta_m": 0.0008069083833553472,
+      "actual_collar1_max_delta_m": 0.00033890217614945025,
+      "actual_new_crest_mm": [
+        6.09575074882883,
+        5.815080541309828,
+        4.041531413404238,
+        3.0577084044143,
+        2.384373895066785,
+        1.4883948564896456,
+        -1.2242432814276534,
+        -4.107601088775085,
+        -6.9538674242682355,
+        -9.551401571554726,
+        -11.6875576524545,
+        -13.152463633512717,
+        -13.631815872560294
+      ],
+      "actual_new_visible_stations": 2,
+      "actual_old_crest_mm": [
+        6.09575074882883,
+        6.795843185075685,
+        6.632964786484397,
+        5.599286802772167,
+        3.827340560902008,
+        1.4884033602758409,
+        -1.224243501766968,
+        -4.107602432917681,
+        -6.9538674242682355,
+        -9.551401571554726,
+        -11.6875576524545,
+        -13.152463633512717,
+        -13.631815872560294
+      ],
+      "actual_old_visible_stations": 4,
+      "actual_parent_socket_material_vertices": [
+        76,
+        77,
+        78,
+        79,
+        80,
+        107,
+        108,
+        144,
+        145,
+        146,
+        147,
+        148
+      ],
+      "actual_root_max_displacement_m": 0.0027322329115122557,
+      "actual_trace_angle_rad": -0.8976459250976987,
+      "actual_trace_angular_width_rad": 0.5592066943152495,
+      "actual_trace_height_m": 0.03770117635032022,
+      "axis": 7,
+      "original_root_ring0_and_distal_tips_exact": true,
+      "physical_source_root_radius_m": 0.011594349989108075,
+      "physical_source_root_reach_m": 0.10092467243104158
+    }
+  ],
+  "actual_unchanged_upper_grade_source_and_organ_hosts": true,
+  "earlier_mature_only_source_generator_sha256": "e3092fc04c004a42e91b59336248df8f7cfac7fa533da8bd4c05de8f166cf77a",
+  "physical_actual_stem_base_radius_m": 0.027908539703020444,
+  "schema": "anuxeve.ginkgo.dec28.actual_young236_rounded_root_shoulder_source_candidate",
+  "scope": "Actual static .236 Ginkgo young root shoulder rounding and gentle bole trace, from exact recovered V3 not lost V46. No added roots, ring0 and distal tips exact, source grade contact measured. Upper source unchanged. Static local strict contact and native terrain/optic pending; no historical V46 recovery."
+}

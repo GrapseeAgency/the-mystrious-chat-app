@@ -1,0 +1,27 @@
+{
+  "actual_touched_basal_faces": 1214,
+  "actual_touched_basal_vertices": 966,
+  "candidate_sha256": "b9c06678c79266de182119521f91cfb738feb783ce64b1cdae55eeb590d2e9d0",
+  "held_new_crossings": 0,
+  "old_sha256": "4a0e81e01f3f1d07ce92de9946fa4903121340ea625f646786f7ede04659ce96",
+  "rows": [
+    {
+      "actual_local_triangles": 3956,
+      "diag": 0,
+      "new_face_pair_ids": [],
+      "new_strict_face_pairs": 0,
+      "old_strict_face_pairs": 0,
+      "removed_face_pair_ids": []
+    },
+    {
+      "actual_local_triangles": 3956,
+      "diag": 1,
+      "new_face_pair_ids": [],
+      "new_strict_face_pairs": 0,
+      "old_strict_face_pairs": 0,
+      "removed_face_pair_ids": []
+    }
+  ],
+  "schema": "anuxeve.ginkgo.dec28.actual_young236_rounded_root_shoulder_local_source_clearance",
+  "scope": "Actual static local root/basal wood, both source quad diagonals, strict transverse only. No source crown or foliage clearance, native or continuous claim."
+}
