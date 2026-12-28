@@ -1,0 +1,301 @@
+{
+  "actual_original_actor_count": 55,
+  "actual_prior_native_author_receipt_sha256": "360ae912d758409a6a3f11c1000b4b751ec2fdcc7173838fe2a413bc3188ed65",
+  "actual_source_metrics": [
+    {
+      "new": {
+        "actual_dorsal_area_m2": 0.002047700949055452,
+        "actual_upward_projection_m2": 0.0014005203363305773,
+        "upward_fraction": 0.6839476911785379
+      },
+      "old": {
+        "actual_dorsal_area_m2": 0.002061877717548169,
+        "actual_upward_projection_m2": 0.0008308668121342551,
+        "upward_fraction": 0.40296609496428326
+      },
+      "petiole_and_clock_exact": true,
+      "scale": 1.0,
+      "site": 3771,
+      "upward_area_ratio": 1.6856135253892834
+    },
+    {
+      "new": {
+        "actual_dorsal_area_m2": 0.0010416313573418361,
+        "actual_upward_projection_m2": 0.0007772665717843595,
+        "upward_fraction": 0.7462012028592194
+      },
+      "old": {
+        "actual_dorsal_area_m2": 0.0009779999955307705,
+        "actual_upward_projection_m2": 0.0005117865826490042,
+        "upward_fraction": 0.5232991666541393
+      },
+      "petiole_and_clock_exact": true,
+      "scale": 0.9173469387755102,
+      "site": 3772,
+      "upward_area_ratio": 1.518731827163644
+    },
+    {
+      "new": {
+        "actual_dorsal_area_m2": 0.0009571993535406653,
+        "actual_upward_projection_m2": 0.0006749433436212685,
+        "upward_fraction": 0.7051230667098382
+      },
+      "old": {
+        "actual_dorsal_area_m2": 0.0009638262946683655,
+        "actual_upward_projection_m2": 0.0005191373858652968,
+        "upward_fraction": 0.5386213145844109
+      },
+      "petiole_and_clock_exact": true,
+      "scale": 0.6837037037037037,
+      "site": 3773,
+      "upward_area_ratio": 1.300124710718483
+    },
+    {
+      "new": {
+        "actual_dorsal_area_m2": 0.0009847851846250888,
+        "actual_upward_projection_m2": 0.0006987288518860816,
+        "upward_fraction": 0.7095241305362348
+      },
+      "old": {
+        "actual_dorsal_area_m2": 0.0009903591382439676,
+        "actual_upward_projection_m2": 0.0004317011297697493,
+        "upward_fraction": 0.43590361627319374
+      },
+      "petiole_and_clock_exact": true,
+      "scale": 1.0,
+      "site": 3805,
+      "upward_area_ratio": 1.6185476564741752
+    },
+    {
+      "new": {
+        "actual_dorsal_area_m2": 0.0009438337723766171,
+        "actual_upward_projection_m2": 0.0006421708460968577,
+        "upward_fraction": 0.680385534923
+      },
+      "old": {
+        "actual_dorsal_area_m2": 0.0008862904141954956,
+        "actual_upward_projection_m2": 0.0003836651911189469,
+        "upward_fraction": 0.43288879691563387
+      },
+      "petiole_and_clock_exact": true,
+      "scale": 0.9724489795918367,
+      "site": 3806,
+      "upward_area_ratio": 1.6737792767282003
+    }
+  ],
+  "audit_sha256": "8c52dcf381374076113f127a43653837d98549ab3d03ef07b7421e3078919caa",
+  "checks": [
+    {
+      "actual_neighbor_pair_tests": 0,
+      "actual_wood_pair_tests": 1044,
+      "diagonal": 0,
+      "neighbors": {
+        "2160": {
+          "added": 0,
+          "new": 0,
+          "old": 0
+        }
+      },
+      "new_foreign_pairs": 0,
+      "new_wood_pairs": 10,
+      "new_wood_pairs_added": 0,
+      "old_wood_pairs": 10,
+      "pass_local": true,
+      "site": 3771
+    },
+    {
+      "actual_neighbor_pair_tests": 0,
+      "actual_wood_pair_tests": 1070,
+      "diagonal": 0,
+      "neighbors": {
+        "3806": {
+          "added": 0,
+          "new": 0,
+          "old": 0
+        }
+      },
+      "new_foreign_pairs": 0,
+      "new_wood_pairs": 10,
+      "new_wood_pairs_added": 0,
+      "old_wood_pairs": 10,
+      "pass_local": true,
+      "site": 3772
+    },
+    {
+      "actual_neighbor_pair_tests": 0,
+      "actual_wood_pair_tests": 774,
+      "diagonal": 0,
+      "neighbors": {
+        "3807": {
+          "added": 0,
+          "new": 0,
+          "old": 0
+        }
+      },
+      "new_foreign_pairs": 0,
+      "new_wood_pairs": 16,
+      "new_wood_pairs_added": 0,
+      "old_wood_pairs": 16,
+      "pass_local": true,
+      "site": 3773
+    },
+    {
+      "actual_neighbor_pair_tests": 0,
+      "actual_wood_pair_tests": 374,
+      "diagonal": 0,
+      "neighbors": {
+        "2160": {
+          "added": 0,
+          "new": 0,
+          "old": 0
+        },
+        "2161": {
+          "added": 0,
+          "new": 0,
+          "old": 0
+        },
+        "3743": {
+          "added": 0,
+          "new": 0,
+          "old": 0
+        }
+      },
+      "new_foreign_pairs": 0,
+      "new_wood_pairs": 10,
+      "new_wood_pairs_added": 0,
+      "old_wood_pairs": 10,
+      "pass_local": true,
+      "site": 3805
+    },
+    {
+      "actual_neighbor_pair_tests": 0,
+      "actual_wood_pair_tests": 848,
+      "diagonal": 0,
+      "neighbors": {
+        "3772": {
+          "added": 0,
+          "new": 0,
+          "old": 0
+        }
+      },
+      "new_foreign_pairs": 0,
+      "new_wood_pairs": 10,
+      "new_wood_pairs_added": 0,
+      "old_wood_pairs": 10,
+      "pass_local": true,
+      "site": 3806
+    },
+    {
+      "actual_neighbor_pair_tests": 0,
+      "actual_wood_pair_tests": 928,
+      "diagonal": 1,
+      "neighbors": {
+        "2160": {
+          "added": 0,
+          "new": 0,
+          "old": 0
+        }
+      },
+      "new_foreign_pairs": 0,
+      "new_wood_pairs": 10,
+      "new_wood_pairs_added": 0,
+      "old_wood_pairs": 10,
+      "pass_local": true,
+      "site": 3771
+    },
+    {
+      "actual_neighbor_pair_tests": 0,
+      "actual_wood_pair_tests": 1070,
+      "diagonal": 1,
+      "neighbors": {
+        "3806": {
+          "added": 0,
+          "new": 0,
+          "old": 0
+        }
+      },
+      "new_foreign_pairs": 0,
+      "new_wood_pairs": 10,
+      "new_wood_pairs_added": 0,
+      "old_wood_pairs": 10,
+      "pass_local": true,
+      "site": 3772
+    },
+    {
+      "actual_neighbor_pair_tests": 0,
+      "actual_wood_pair_tests": 774,
+      "diagonal": 1,
+      "neighbors": {
+        "3807": {
+          "added": 0,
+          "new": 0,
+          "old": 0
+        }
+      },
+      "new_foreign_pairs": 0,
+      "new_wood_pairs": 16,
+      "new_wood_pairs_added": 0,
+      "old_wood_pairs": 16,
+      "pass_local": true,
+      "site": 3773
+    },
+    {
+      "actual_neighbor_pair_tests": 0,
+      "actual_wood_pair_tests": 368,
+      "diagonal": 1,
+      "neighbors": {
+        "2160": {
+          "added": 0,
+          "new": 0,
+          "old": 0
+        },
+        "2161": {
+          "added": 0,
+          "new": 0,
+          "old": 0
+        },
+        "3743": {
+          "added": 0,
+          "new": 0,
+          "old": 0
+        }
+      },
+      "new_foreign_pairs": 0,
+      "new_wood_pairs": 10,
+      "new_wood_pairs_added": 0,
+      "old_wood_pairs": 10,
+      "pass_local": true,
+      "site": 3805
+    },
+    {
+      "actual_neighbor_pair_tests": 0,
+      "actual_wood_pair_tests": 844,
+      "diagonal": 1,
+      "neighbors": {
+        "3772": {
+          "added": 0,
+          "new": 0,
+          "old": 0
+        }
+      },
+      "new_foreign_pairs": 0,
+      "new_wood_pairs": 10,
+      "new_wood_pairs_added": 0,
+      "old_wood_pairs": 10,
+      "pass_local": true,
+      "site": 3806
+    }
+  ],
+  "measurement_sha256": "fa0a636ef9c1e8d2e83ca7d0909642339ca9c5423baf5a15c5972f1feb2fed29",
+  "native_acceptance": false,
+  "pass_all_local": true,
+  "qualified_existing_site_ids": [
+    3771,
+    3772,
+    3773,
+    3805,
+    3806
+  ],
+  "scope": "actual Camellia f115 existing alternate left branch leaf rest shape local source only; previous root crest held untouched, no native/full lifecycle",
+  "source_sha256": "9a99cdde2bfa757552477442e73d8690c34685a06385e5a0e61a8150bb1eae23"
+}

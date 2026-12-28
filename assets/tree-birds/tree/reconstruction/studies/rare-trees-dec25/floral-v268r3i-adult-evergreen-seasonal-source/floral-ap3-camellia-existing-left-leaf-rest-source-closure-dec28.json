@@ -1,0 +1,30 @@
+{
+  "members": [
+    {
+      "path": "audit_floral_ap3_camellia_existing_crown_rest_measure_dec28.py",
+      "sha256": "1b8f6fd0bb3d05945d57f5042a6a88ea50d06a556a2f511510208fff93504515",
+      "size_bytes": 5096
+    },
+    {
+      "path": "floral-ap3-camellia-existing-crown-rest-measure-dec28.json",
+      "sha256": "fa0a636ef9c1e8d2e83ca7d0909642339ca9c5423baf5a15c5972f1feb2fed29",
+      "size_bytes": 28858
+    },
+    {
+      "path": "floral_ap3_camellia_existing_left_leaf_rest_dec28.py",
+      "sha256": "9a99cdde2bfa757552477442e73d8690c34685a06385e5a0e61a8150bb1eae23",
+      "size_bytes": 832
+    },
+    {
+      "path": "audit_floral_ap3_camellia_existing_left_leaf_rest_dec28.py",
+      "sha256": "8c52dcf381374076113f127a43653837d98549ab3d03ef07b7421e3078919caa",
+      "size_bytes": 5376
+    },
+    {
+      "path": "floral-ap3-camellia-existing-left-leaf-rest-dec28-proof.json",
+      "sha256": "b0ed77d2b75696a6aef525bf83507e48a5358d6ea25f8557be75d35cd85877c2",
+      "size_bytes": 7681
+    }
+  ],
+  "scope": "actual Camellia left branch source existing five alternate oval leaf rest correction qualified, earlier root crest hold preserved and untouched; no native/full life acceptance"
+}

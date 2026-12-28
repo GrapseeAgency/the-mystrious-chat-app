@@ -1,0 +1,760 @@
+{
+  "scope": "Distinct source candidate five-leaflet odd-pinnate provisional Jac first true leaf, exact original source carrier clock. Physical scale proxy from actual f1/f15 old source tip and exact f15 height factor; no old seat, actual root host, cotyledon, native or visual acceptance.",
+  "source_inputs": {
+    "DEC28-JAC-FIRST-LEAF-ORIGINAL-CLOCK-SOURCE-v1.json": "d87681f05baf55533872eb4321985108312e93db2b51d1e0437c93fab680700c",
+    "actual-jac-early-apical-bud-local-delta-source-v1/actual-jac-early-apical-bud-local-delta-source-v1.json": "9024037ee7625d062ffd20c78df608b8d45f3ea8c009a4d195cf90d8c9f7e251",
+    "ACTUAL-JAC-YOUNG-HEIGHT-FIELD-FULL-SOURCE-SEAL-v1.json": "1835b500b4b2bee9a14fd4549aa778d854929839b8a168284c02daafa3cf5028",
+    "DEC28-JAC-PROVISIONAL-SEEDLING-REFERENCE-AND-CLOCK-CONSTRAINT-v1.json": "2e23f9bf0e1838c99f4aeb8e6d559f5c87dc789b2b31b0c3446d197d51539bea"
+  },
+  "actual_original_actor": {
+    "axis": 0,
+    "station": 0.07,
+    "first": 1,
+    "name": "Leaf 0000 \u2022 000 axis actual station"
+  },
+  "art_provisional_reference_reach_fraction_of_shoot": 0.21,
+  "actual_f15_shoot_height_proxy_m": 0.0948918499381494,
+  "actual_local_nominal_reach_m": 0.05420397449063303,
+  "actual_local_nominal_petiole_radius_m": 0.0007207567095024958,
+  "actual_f15_known_height_factor": 0.1599999964237213,
+  "actual_selected_local_donor_pass": true,
+  "rows": [
+    {
+      "frame": 1.5,
+      "source_q": 0.014589724567803749,
+      "source_scale_xyz": [
+        0.007787983332361493,
+        0.013129828231675284,
+        0.010125039943626948
+      ],
+      "source_rotation_xyz_rad": [
+        0.6726767080170768,
+        0.28896647904600414,
+        -0.012606449258912886
+      ],
+      "actual_local_donor_vertex_sha256": "f90b3904798e9d30c371ef82abb3480b2dc6f0723f251c22dd408ea0adbe66c5",
+      "source_selected_carrier_transformed_extent_m": [
+        0.00013568281132110178,
+        0.00030578985171861306,
+        0.0004289929455999499
+      ],
+      "actual_min_face_area_m2": 3.599738536720403e-18,
+      "actual_lamina_pair_candidates": 0,
+      "actual_distal_lamina_pair_contacts": [],
+      "actual_closed_component_count": 12,
+      "own_component_support": [
+        {
+          "actor": "pair0_-1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 34,
+          "actual_lamina_petiolule_narrow": 786,
+          "actual_lamina_petiolule_contacts": 304,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair0_+1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 31,
+          "actual_lamina_petiolule_narrow": 652,
+          "actual_lamina_petiolule_contacts": 299,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair1_-1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 33,
+          "actual_lamina_petiolule_narrow": 858,
+          "actual_lamina_petiolule_contacts": 370,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair1_+1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 31,
+          "actual_lamina_petiolule_narrow": 880,
+          "actual_lamina_petiolule_contacts": 363,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "terminal_lamina",
+          "actual_parent_petiolule_narrow": 226,
+          "actual_parent_petiolule_contacts": 122,
+          "actual_lamina_petiolule_narrow": 1092,
+          "actual_lamina_petiolule_contacts": 396,
+          "other_nonlamina_contacts": []
+        }
+      ],
+      "held": false
+    },
+    {
+      "frame": 2.0,
+      "source_q": 0.029179449135607497,
+      "source_scale_xyz": [
+        0.015575966664722987,
+        0.02625965646335057,
+        0.020250079887253896
+      ],
+      "source_rotation_xyz_rad": [
+        0.6664983545030866,
+        0.2859879178660257,
+        -0.011642362589814834
+      ],
+      "actual_local_donor_vertex_sha256": "801d482d5deec3e28d0521828bdfb5148484fc9da44135c0a4201d9037daad3e",
+      "source_selected_carrier_transformed_extent_m": [
+        0.00026739841362558725,
+        0.0006240781612705201,
+        0.0008554323735858049
+      ],
+      "actual_min_face_area_m2": 1.581881974778122e-17,
+      "actual_lamina_pair_candidates": 0,
+      "actual_distal_lamina_pair_contacts": [],
+      "actual_closed_component_count": 12,
+      "own_component_support": [
+        {
+          "actor": "pair0_-1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 30,
+          "actual_lamina_petiolule_narrow": 786,
+          "actual_lamina_petiolule_contacts": 193,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair0_+1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 26,
+          "actual_lamina_petiolule_narrow": 652,
+          "actual_lamina_petiolule_contacts": 203,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair1_-1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 28,
+          "actual_lamina_petiolule_narrow": 818,
+          "actual_lamina_petiolule_contacts": 241,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair1_+1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 25,
+          "actual_lamina_petiolule_narrow": 652,
+          "actual_lamina_petiolule_contacts": 244,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "terminal_lamina",
+          "actual_parent_petiolule_narrow": 204,
+          "actual_parent_petiolule_contacts": 112,
+          "actual_lamina_petiolule_narrow": 793,
+          "actual_lamina_petiolule_contacts": 282,
+          "other_nonlamina_contacts": []
+        }
+      ],
+      "held": false
+    },
+    {
+      "frame": 2.5,
+      "source_q": 0.04376917370341125,
+      "source_scale_xyz": [
+        0.02336394999708448,
+        0.03938948469502585,
+        0.030375119830880842
+      ],
+      "source_rotation_xyz_rad": [
+        0.6603200009890965,
+        0.28300935668604715,
+        -0.01067827592071678
+      ],
+      "actual_local_donor_vertex_sha256": "b8eed884d4e6dca275b23646392b266344c6597121e0dd0807eb4c8c2fc8a6b6",
+      "source_selected_carrier_transformed_extent_m": [
+        0.00039515690355130666,
+        0.0009608358779689004,
+        0.0012791936304445174
+      ],
+      "actual_min_face_area_m2": 4.104716905039362e-17,
+      "actual_lamina_pair_candidates": 0,
+      "actual_distal_lamina_pair_contacts": [],
+      "actual_closed_component_count": 12,
+      "own_component_support": [
+        {
+          "actor": "pair0_-1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 26,
+          "actual_lamina_petiolule_narrow": 634,
+          "actual_lamina_petiolule_contacts": 151,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair0_+1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 24,
+          "actual_lamina_petiolule_narrow": 644,
+          "actual_lamina_petiolule_contacts": 152,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair1_-1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 27,
+          "actual_lamina_petiolule_narrow": 777,
+          "actual_lamina_petiolule_contacts": 181,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair1_+1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 24,
+          "actual_lamina_petiolule_narrow": 652,
+          "actual_lamina_petiolule_contacts": 189,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "terminal_lamina",
+          "actual_parent_petiolule_narrow": 198,
+          "actual_parent_petiolule_contacts": 107,
+          "actual_lamina_petiolule_narrow": 626,
+          "actual_lamina_petiolule_contacts": 211,
+          "other_nonlamina_contacts": []
+        }
+      ],
+      "held": false
+    },
+    {
+      "frame": 3.0,
+      "source_q": 0.058358898271214994,
+      "source_scale_xyz": [
+        0.031151933329445974,
+        0.05251931292670114,
+        0.04050015977450779
+      ],
+      "source_rotation_xyz_rad": [
+        0.6541416474751064,
+        0.28003079550606863,
+        -0.009714189251618726
+      ],
+      "actual_local_donor_vertex_sha256": "78b3822a1e0896e84a7331d9ea60cca35198ee8c5793ae4b48bbd7978f1c63a4",
+      "source_selected_carrier_transformed_extent_m": [
+        0.0005193750808119908,
+        0.001321209789324065,
+        0.0016998301209257597
+      ],
+      "actual_min_face_area_m2": 8.714686782365064e-17,
+      "actual_lamina_pair_candidates": 0,
+      "actual_distal_lamina_pair_contacts": [],
+      "actual_closed_component_count": 12,
+      "own_component_support": [
+        {
+          "actor": "pair0_-1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 25,
+          "actual_lamina_petiolule_narrow": 697,
+          "actual_lamina_petiolule_contacts": 111,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair0_+1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 24,
+          "actual_lamina_petiolule_narrow": 644,
+          "actual_lamina_petiolule_contacts": 115,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair1_-1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 24,
+          "actual_lamina_petiolule_narrow": 752,
+          "actual_lamina_petiolule_contacts": 138,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair1_+1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 24,
+          "actual_lamina_petiolule_narrow": 652,
+          "actual_lamina_petiolule_contacts": 147,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "terminal_lamina",
+          "actual_parent_petiolule_narrow": 198,
+          "actual_parent_petiolule_contacts": 107,
+          "actual_lamina_petiolule_narrow": 626,
+          "actual_lamina_petiolule_contacts": 179,
+          "other_nonlamina_contacts": []
+        }
+      ],
+      "held": false
+    },
+    {
+      "frame": 4.0,
+      "source_q": 0.0875383474068225,
+      "source_scale_xyz": [
+        0.04672789999416896,
+        0.0787789693900517,
+        0.060750239661761685
+      ],
+      "source_rotation_xyz_rad": [
+        0.6417849404471261,
+        0.27407367314611164,
+        -0.007786015913422619
+      ],
+      "actual_local_donor_vertex_sha256": "07a73f7b3b5f2717f586bd305acfae76d1f24e7d7d660e8b47deb84c5c78f949",
+      "source_selected_carrier_transformed_extent_m": [
+        0.0007785207744698365,
+        0.002129218001877286,
+        0.002528214924597266
+      ],
+      "actual_min_face_area_m2": 2.9581158784194175e-16,
+      "actual_lamina_pair_candidates": 0,
+      "actual_distal_lamina_pair_contacts": [],
+      "actual_closed_component_count": 12,
+      "own_component_support": [
+        {
+          "actor": "pair0_-1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 25,
+          "actual_lamina_petiolule_narrow": 438,
+          "actual_lamina_petiolule_contacts": 95,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair0_+1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 24,
+          "actual_lamina_petiolule_narrow": 636,
+          "actual_lamina_petiolule_contacts": 94,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair1_-1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 23,
+          "actual_lamina_petiolule_narrow": 595,
+          "actual_lamina_petiolule_contacts": 103,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair1_+1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 23,
+          "actual_lamina_petiolule_narrow": 644,
+          "actual_lamina_petiolule_contacts": 104,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "terminal_lamina",
+          "actual_parent_petiolule_narrow": 192,
+          "actual_parent_petiolule_contacts": 107,
+          "actual_lamina_petiolule_narrow": 638,
+          "actual_lamina_petiolule_contacts": 111,
+          "other_nonlamina_contacts": []
+        }
+      ],
+      "held": false
+    },
+    {
+      "frame": 5.0,
+      "source_q": 0.11671779654242999,
+      "source_scale_xyz": [
+        0.06230386665889195,
+        0.10503862585340228,
+        0.08100031954901558
+      ],
+      "source_rotation_xyz_rad": [
+        0.6294282334191459,
+        0.2681165507861546,
+        -0.005857842575226512
+      ],
+      "actual_local_donor_vertex_sha256": "a2f0d9057527585fca3c538b7731cc5d775a9c8d497f3f17fa4e1f10733348d6",
+      "source_selected_carrier_transformed_extent_m": [
+        0.0010461238091861549,
+        0.003072395413554193,
+        0.0033306144482130617
+      ],
+      "actual_min_face_area_m2": 8.07508281604075e-16,
+      "actual_lamina_pair_candidates": 0,
+      "actual_distal_lamina_pair_contacts": [],
+      "actual_closed_component_count": 12,
+      "own_component_support": [
+        {
+          "actor": "pair0_-1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 24,
+          "actual_lamina_petiolule_narrow": 434,
+          "actual_lamina_petiolule_contacts": 86,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair0_+1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 24,
+          "actual_lamina_petiolule_narrow": 636,
+          "actual_lamina_petiolule_contacts": 84,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair1_-1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 22,
+          "actual_lamina_petiolule_narrow": 452,
+          "actual_lamina_petiolule_contacts": 89,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair1_+1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 23,
+          "actual_lamina_petiolule_narrow": 644,
+          "actual_lamina_petiolule_contacts": 89,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "terminal_lamina",
+          "actual_parent_petiolule_narrow": 192,
+          "actual_parent_petiolule_contacts": 107,
+          "actual_lamina_petiolule_narrow": 582,
+          "actual_lamina_petiolule_contacts": 95,
+          "other_nonlamina_contacts": []
+        }
+      ],
+      "held": false
+    },
+    {
+      "frame": 6.0,
+      "source_q": 0.14589724567803747,
+      "source_scale_xyz": [
+        0.07787983332361494,
+        0.13129828231675283,
+        0.10125039943626948
+      ],
+      "source_rotation_xyz_rad": [
+        0.6170715263911656,
+        0.2621594284261976,
+        -0.003929669237030404
+      ],
+      "actual_local_donor_vertex_sha256": "7d626ab03045071f2bd3e4b09228413a084eb9abcdfbafbd946a5de0215a1048",
+      "source_selected_carrier_transformed_extent_m": [
+        0.001326954730749223,
+        0.004161200742511513,
+        0.00409433271204498
+      ],
+      "actual_min_face_area_m2": 1.8977881478591435e-15,
+      "actual_lamina_pair_candidates": 0,
+      "actual_distal_lamina_pair_contacts": [],
+      "actual_closed_component_count": 12,
+      "own_component_support": [
+        {
+          "actor": "pair0_-1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 28,
+          "actual_lamina_petiolule_narrow": 430,
+          "actual_lamina_petiolule_contacts": 81,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair0_+1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 24,
+          "actual_lamina_petiolule_narrow": 646,
+          "actual_lamina_petiolule_contacts": 81,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair1_-1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 27,
+          "actual_lamina_petiolule_narrow": 452,
+          "actual_lamina_petiolule_contacts": 83,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair1_+1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 22,
+          "actual_lamina_petiolule_narrow": 670,
+          "actual_lamina_petiolule_contacts": 81,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "terminal_lamina",
+          "actual_parent_petiolule_narrow": 192,
+          "actual_parent_petiolule_contacts": 107,
+          "actual_lamina_petiolule_narrow": 678,
+          "actual_lamina_petiolule_contacts": 83,
+          "other_nonlamina_contacts": []
+        }
+      ],
+      "held": false
+    },
+    {
+      "frame": 8.0,
+      "source_q": 0.20425614394925248,
+      "source_scale_xyz": [
+        0.10903176665306091,
+        0.18381759524345398,
+        0.14175055921077728
+      ],
+      "source_rotation_xyz_rad": [
+        0.5923581123352051,
+        0.25024518370628357,
+        -7.332256063818932e-05
+      ],
+      "actual_local_donor_vertex_sha256": "676338893763a0006b6e86e3d8a9b25b5673f83069f600d97648f5f0abb7d084",
+      "source_selected_carrier_transformed_extent_m": [
+        0.0019593763028944466,
+        0.006750419114103428,
+        0.0054670128392276356
+      ],
+      "actual_min_face_area_m2": 7.504492362092099e-15,
+      "actual_lamina_pair_candidates": 0,
+      "actual_distal_lamina_pair_contacts": [],
+      "actual_closed_component_count": 12,
+      "own_component_support": [
+        {
+          "actor": "pair0_-1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 26,
+          "actual_lamina_petiolule_narrow": 436,
+          "actual_lamina_petiolule_contacts": 62,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair0_+1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 24,
+          "actual_lamina_petiolule_narrow": 772,
+          "actual_lamina_petiolule_contacts": 62,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair1_-1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 24,
+          "actual_lamina_petiolule_narrow": 442,
+          "actual_lamina_petiolule_contacts": 60,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair1_+1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 24,
+          "actual_lamina_petiolule_narrow": 811,
+          "actual_lamina_petiolule_contacts": 61,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "terminal_lamina",
+          "actual_parent_petiolule_narrow": 190,
+          "actual_parent_petiolule_contacts": 107,
+          "actual_lamina_petiolule_narrow": 724,
+          "actual_lamina_petiolule_contacts": 64,
+          "other_nonlamina_contacts": []
+        }
+      ],
+      "held": false
+    },
+    {
+      "frame": 10.0,
+      "source_q": 0.2626150422204675,
+      "source_scale_xyz": [
+        0.14018369998250688,
+        0.23633690817015512,
+        0.18225071898528505
+      ],
+      "source_rotation_xyz_rad": [
+        0.5676446982792446,
+        0.23833093898636953,
+        0.003783024115754024
+      ],
+      "actual_local_donor_vertex_sha256": "f7ff76be34de632aad858ab1bcdb8e76c46105e61e3c48d32575932e77a0c402",
+      "source_selected_carrier_transformed_extent_m": [
+        0.0031062495736019617,
+        0.009732502991242769,
+        0.006665005845340735
+      ],
+      "actual_min_face_area_m2": 2.1234956719174405e-14,
+      "actual_lamina_pair_candidates": 0,
+      "actual_distal_lamina_pair_contacts": [],
+      "actual_closed_component_count": 12,
+      "own_component_support": [
+        {
+          "actor": "pair0_-1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 26,
+          "actual_lamina_petiolule_narrow": 486,
+          "actual_lamina_petiolule_contacts": 57,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair0_+1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 24,
+          "actual_lamina_petiolule_narrow": 827,
+          "actual_lamina_petiolule_contacts": 57,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair1_-1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 25,
+          "actual_lamina_petiolule_narrow": 497,
+          "actual_lamina_petiolule_contacts": 59,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair1_+1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 24,
+          "actual_lamina_petiolule_narrow": 840,
+          "actual_lamina_petiolule_contacts": 60,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "terminal_lamina",
+          "actual_parent_petiolule_narrow": 188,
+          "actual_parent_petiolule_contacts": 112,
+          "actual_lamina_petiolule_narrow": 788,
+          "actual_lamina_petiolule_contacts": 60,
+          "other_nonlamina_contacts": []
+        }
+      ],
+      "held": false
+    },
+    {
+      "frame": 12.0,
+      "source_q": 0.3209739404916825,
+      "source_scale_xyz": [
+        0.17133563331195287,
+        0.28885622109685627,
+        0.22275087875979285
+      ],
+      "source_rotation_xyz_rad": [
+        0.5429312842232841,
+        0.2264166942664555,
+        0.0076393707921462405
+      ],
+      "actual_local_donor_vertex_sha256": "e83b9e5b16082acfcfc29472eabf4459228e53e0972cc25b31d6fa94fde64253",
+      "source_selected_carrier_transformed_extent_m": [
+        0.004496305049369971,
+        0.012800194574816893,
+        0.007951532608172366
+      ],
+      "actual_min_face_area_m2": 4.6572021205465815e-14,
+      "actual_lamina_pair_candidates": 0,
+      "actual_distal_lamina_pair_contacts": [],
+      "actual_closed_component_count": 12,
+      "own_component_support": [
+        {
+          "actor": "pair0_-1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 26,
+          "actual_lamina_petiolule_narrow": 523,
+          "actual_lamina_petiolule_contacts": 56,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair0_+1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 25,
+          "actual_lamina_petiolule_narrow": 768,
+          "actual_lamina_petiolule_contacts": 56,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair1_-1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 26,
+          "actual_lamina_petiolule_narrow": 538,
+          "actual_lamina_petiolule_contacts": 58,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair1_+1_lamina",
+          "actual_parent_petiolule_narrow": 595,
+          "actual_parent_petiolule_contacts": 25,
+          "actual_lamina_petiolule_narrow": 824,
+          "actual_lamina_petiolule_contacts": 56,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "terminal_lamina",
+          "actual_parent_petiolule_narrow": 188,
+          "actual_parent_petiolule_contacts": 126,
+          "actual_lamina_petiolule_narrow": 795,
+          "actual_lamina_petiolule_contacts": 58,
+          "other_nonlamina_contacts": []
+        }
+      ],
+      "held": false
+    },
+    {
+      "frame": 15.0,
+      "source_q": 0.40851228789850497,
+      "source_scale_xyz": [
+        0.21806353330612183,
+        0.36763519048690796,
+        0.28350111842155457
+      ],
+      "source_rotation_xyz_rad": [
+        0.5058611631393433,
+        0.20854532718658447,
+        0.013423890806734562
+      ],
+      "actual_local_donor_vertex_sha256": "4b8493bb548c7a8b885570ff7f8da5cc973ef6bcabbc0f0ca89a45f6f4fd18f3",
+      "source_selected_carrier_transformed_extent_m": [
+        0.0064376998606637086,
+        0.0172847711108969,
+        0.00997303391256011
+      ],
+      "actual_min_face_area_m2": 1.0213960307252132e-13,
+      "actual_lamina_pair_candidates": 0,
+      "actual_distal_lamina_pair_contacts": [],
+      "actual_closed_component_count": 12,
+      "own_component_support": [
+        {
+          "actor": "pair0_-1_lamina",
+          "actual_parent_petiolule_narrow": 627,
+          "actual_parent_petiolule_contacts": 26,
+          "actual_lamina_petiolule_narrow": 559,
+          "actual_lamina_petiolule_contacts": 56,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair0_+1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 25,
+          "actual_lamina_petiolule_narrow": 742,
+          "actual_lamina_petiolule_contacts": 55,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair1_-1_lamina",
+          "actual_parent_petiolule_narrow": 648,
+          "actual_parent_petiolule_contacts": 26,
+          "actual_lamina_petiolule_narrow": 576,
+          "actual_lamina_petiolule_contacts": 55,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "pair1_+1_lamina",
+          "actual_parent_petiolule_narrow": 486,
+          "actual_parent_petiolule_contacts": 25,
+          "actual_lamina_petiolule_narrow": 794,
+          "actual_lamina_petiolule_contacts": 55,
+          "other_nonlamina_contacts": []
+        },
+        {
+          "actor": "terminal_lamina",
+          "actual_parent_petiolule_narrow": 186,
+          "actual_parent_petiolule_contacts": 126,
+          "actual_lamina_petiolule_narrow": 759,
+          "actual_lamina_petiolule_contacts": 57,
+          "other_nonlamina_contacts": []
+        }
+      ],
+      "held": false
+    }
+  ]
+}

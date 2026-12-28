@@ -1,0 +1,911 @@
+{
+  "actual_native_author_receipt_sha256": "360ae912d758409a6a3f11c1000b4b751ec2fdcc7173838fe2a413bc3188ed65",
+  "actual_rows": [
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.0011621752456477436,
+        "actual_upward_projection_m2": 0.001092469710669124,
+        "upward_fraction": 0.9400214939703273
+      },
+      "actual_petiole_elevation_deg": 1.3605399365513062,
+      "actual_rest_normal_z": 0.9917277923253193,
+      "axis": 0,
+      "birth": 26,
+      "existing_prior_flex": false,
+      "location": [
+        0.04415899475748437,
+        0.018628174386981666,
+        0.16909886285538897
+      ],
+      "native_source_location_error_m": 8.799428717259877e-09,
+      "physical_pitch_candidate_rad": -0.017234746499453186,
+      "scale": 1.0,
+      "site": 3751,
+      "station": 0.036
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.00206187771754817,
+        "actual_upward_projection_m2": 0.001941413831508437,
+        "upward_fraction": 0.9415756400030456
+      },
+      "actual_petiole_elevation_deg": 20.10926239196756,
+      "actual_rest_normal_z": 0.9167174317313336,
+      "axis": 0,
+      "birth": 47,
+      "existing_prior_flex": false,
+      "location": [
+        0.020577478420634995,
+        0.043615829858691904,
+        0.2603148758357026
+      ],
+      "native_source_location_error_m": 6.0468251526748945e-09,
+      "physical_pitch_candidate_rad": -0.25834412368186216,
+      "scale": 1.0,
+      "site": 3752,
+      "station": 0.052
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.001148168359554431,
+        "actual_upward_projection_m2": 0.0010751815670886514,
+        "upward_fraction": 0.9364319771935681
+      },
+      "actual_petiole_elevation_deg": 14.946744971520127,
+      "actual_rest_normal_z": 0.9591056423037813,
+      "axis": 0,
+      "birth": 54,
+      "existing_prior_flex": true,
+      "location": [
+        0.04163629070774053,
+        0.021247447737563756,
+        0.3090113294643229
+      ],
+      "native_source_location_error_m": 1.917337335456048e-08,
+      "physical_pitch_candidate_rad": -0.18914646699222798,
+      "scale": 1.0,
+      "site": 3753,
+      "station": 0.064
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.0023551615786703,
+        "actual_upward_projection_m2": 0.0016049047906909258,
+        "upward_fraction": 0.6814414795255952
+      },
+      "actual_petiole_elevation_deg": 9.523438098302364,
+      "actual_rest_normal_z": 0.9856721653168248,
+      "axis": 0,
+      "birth": 72,
+      "existing_prior_flex": true,
+      "location": [
+        0.06411416508049148,
+        0.06670971806741735,
+        0.40773251904709273
+      ],
+      "native_source_location_error_m": 5.168312302811927e-09,
+      "physical_pitch_candidate_rad": -0.11974011042994698,
+      "scale": 1.0,
+      "site": 3754,
+      "station": 0.086
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.0011621752456477433,
+        "actual_upward_projection_m2": 0.001108370249152856,
+        "upward_fraction": 0.9537031986386021
+      },
+      "actual_petiole_elevation_deg": 15.65566622262801,
+      "actual_rest_normal_z": 0.956248095874525,
+      "axis": 0,
+      "birth": 77,
+      "existing_prior_flex": false,
+      "location": [
+        0.04501945665471347,
+        0.0583191216368909,
+        0.4724694434023327
+      ],
+      "native_source_location_error_m": 5.8123505186220535e-09,
+      "physical_pitch_candidate_rad": -0.19803583754388965,
+      "scale": 1.0,
+      "site": 3755,
+      "station": 0.097
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.002061877717548169,
+        "actual_upward_projection_m2": 0.0019577681398319675,
+        "upward_fraction": 0.949507394725619
+      },
+      "actual_petiole_elevation_deg": 12.79631598326068,
+      "actual_rest_normal_z": 0.9618891275048708,
+      "axis": 0,
+      "birth": 93,
+      "existing_prior_flex": false,
+      "location": [
+        0.08904905995234905,
+        0.06418762452282703,
+        0.5729619933003371
+      ],
+      "native_source_location_error_m": 1.0427662054561749e-08,
+      "physical_pitch_candidate_rad": -0.1629478813962169,
+      "scale": 1.0,
+      "site": 3756,
+      "station": 0.118
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.0013273264524969574,
+        "actual_upward_projection_m2": 0.0007784532545022977,
+        "upward_fraction": 0.5864821371094329
+      },
+      "actual_petiole_elevation_deg": 2.9813498071018434,
+      "actual_rest_normal_z": 0.9942280904875993,
+      "axis": 0,
+      "birth": 96,
+      "existing_prior_flex": true,
+      "location": [
+        0.07968416289962328,
+        0.08778971273342792,
+        0.6241335412727712
+      ],
+      "native_source_location_error_m": 4.5694354068812334e-08,
+      "physical_pitch_candidate_rad": -0.037630940487613555,
+      "scale": 1.0,
+      "site": 3757,
+      "station": 0.129
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.0016167767138667104,
+        "actual_upward_projection_m2": 0.0015260448955843127,
+        "upward_fraction": 0.9438810458462121
+      },
+      "actual_petiole_elevation_deg": 23.034625229003822,
+      "actual_rest_normal_z": 0.9175280234728923,
+      "axis": 0,
+      "birth": 102,
+      "existing_prior_flex": false,
+      "location": [
+        0.09241846402790559,
+        0.08108139326757924,
+        0.7474429709014077
+      ],
+      "native_source_location_error_m": 1.075009239075091e-08,
+      "physical_pitch_candidate_rad": -0.2902356714248482,
+      "scale": 0.8855102040816327,
+      "site": 3758,
+      "station": 0.154
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.000784951312335605,
+        "actual_upward_projection_m2": 0.0007328224658285255,
+        "upward_fraction": 0.9335897071730841
+      },
+      "actual_petiole_elevation_deg": -1.0831419390918333,
+      "actual_rest_normal_z": 0.9978047766447471,
+      "axis": 0,
+      "birth": 104,
+      "existing_prior_flex": false,
+      "location": [
+        0.10237813488957322,
+        0.09060732252571868,
+        0.7773602524913774
+      ],
+      "native_source_location_error_m": 9.395985848769112e-09,
+      "physical_pitch_candidate_rad": 0.013638664310668751,
+      "scale": 0.8218367346938775,
+      "site": 3759,
+      "station": 0.163
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.0011194978502159145,
+        "actual_upward_projection_m2": 0.0010659537837731207,
+        "upward_fraction": 0.952171353940102
+      },
+      "actual_petiole_elevation_deg": 21.30296991032235,
+      "actual_rest_normal_z": 0.9272564778264905,
+      "axis": 0,
+      "birth": 106,
+      "existing_prior_flex": false,
+      "location": [
+        0.09920248711849117,
+        0.09378128258412562,
+        0.8219919902300855
+      ],
+      "native_source_location_error_m": 1.1789239420111657e-08,
+      "physical_pitch_candidate_rad": -0.2688608830392457,
+      "scale": 0.7368518518518519,
+      "site": 3760,
+      "station": 0.172
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.0005432596953906368,
+        "actual_upward_projection_m2": 0.0005166786808656135,
+        "upward_fraction": 0.9510712560667509
+      },
+      "actual_petiole_elevation_deg": 7.7486909489641285,
+      "actual_rest_normal_z": 0.985767429808741,
+      "axis": 0,
+      "birth": 107,
+      "existing_prior_flex": false,
+      "location": [
+        0.10236844516753812,
+        0.09615100478393232,
+        0.8363386823958799
+      ],
+      "native_source_location_error_m": 1.6772665441366965e-08,
+      "physical_pitch_candidate_rad": -0.09787067809044102,
+      "scale": 0.6837037037037037,
+      "site": 3799,
+      "station": 0.175
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.00024157956686145538,
+        "actual_upward_projection_m2": 0.00023310966004941918,
+        "upward_fraction": 0.9649394734742046
+      },
+      "actual_petiole_elevation_deg": 11.574618270833161,
+      "actual_rest_normal_z": 0.9784355023024267,
+      "axis": 0,
+      "birth": 110,
+      "existing_prior_flex": false,
+      "location": [
+        0.11121063796155313,
+        0.09806757076644987,
+        0.9156698175632967
+      ],
+      "native_source_location_error_m": 4.110546669480365e-08,
+      "physical_pitch_candidate_rad": -0.14562866331294827,
+      "scale": 0.45592592592592596,
+      "site": 3761,
+      "station": 0.184
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.00029773514241395615,
+        "actual_upward_projection_m2": 0.0002798491281370033,
+        "upward_fraction": 0.9399264254399469
+      },
+      "actual_petiole_elevation_deg": 23.286790499221784,
+      "actual_rest_normal_z": 0.9133146508681659,
+      "axis": 0,
+      "birth": 111,
+      "existing_prior_flex": false,
+      "location": [
+        0.11169269990524308,
+        0.09840806262942728,
+        0.9186498188087903
+      ],
+      "native_source_location_error_m": 3.375320074976279e-08,
+      "physical_pitch_candidate_rad": -0.2941242516155833,
+      "scale": 0.38,
+      "site": 3800,
+      "station": 0.188
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.002254561645841864,
+        "actual_upward_projection_m2": 0.000503019258381963,
+        "upward_fraction": 0.22311177842916477
+      },
+      "actual_petiole_elevation_deg": 31.509338295025703,
+      "actual_rest_normal_z": 0.21986619694980838,
+      "axis": 2608,
+      "birth": 64,
+      "existing_prior_flex": true,
+      "location": [
+        0.06387716688577715,
+        0.08612597060969873,
+        0.30891472912105156
+      ],
+      "native_source_location_error_m": 2.1762008260921683e-08,
+      "physical_pitch_candidate_rad": -0.34559999999999996,
+      "scale": 1.0,
+      "site": 3802,
+      "station": 0.35
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.0010894892992796498,
+        "actual_upward_projection_m2": 0.00022693973151471534,
+        "upward_fraction": 0.2082991835392635
+      },
+      "actual_petiole_elevation_deg": 47.87206437937632,
+      "actual_rest_normal_z": 0.04457581784576723,
+      "axis": 2608,
+      "birth": 65,
+      "existing_prior_flex": false,
+      "location": [
+        0.0752707826005438,
+        0.1032135834006176,
+        0.3157872476682401
+      ],
+      "native_source_location_error_m": 2.2669024441884268e-08,
+      "physical_pitch_candidate_rad": 0.0,
+      "scale": 1.0,
+      "site": 3768,
+      "station": 0.4
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.0015583578854209902,
+        "actual_upward_projection_m2": 0.0005083179885086493,
+        "upward_fraction": 0.32618822240009854
+      },
+      "actual_petiole_elevation_deg": 16.02309858314988,
+      "actual_rest_normal_z": 0.2948515312242696,
+      "axis": 2608,
+      "birth": 68,
+      "existing_prior_flex": false,
+      "location": [
+        0.12391338073052327,
+        0.15997944264664174,
+        0.3373341178087813
+      ],
+      "native_source_location_error_m": 2.220422040404981e-08,
+      "physical_pitch_candidate_rad": -0.34559999999999996,
+      "scale": 1.0,
+      "site": 3803,
+      "station": 0.58
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.0011094195080364516,
+        "actual_upward_projection_m2": 0.0004066816441796888,
+        "upward_fraction": 0.36657156398797225
+      },
+      "actual_petiole_elevation_deg": 9.003935648091012,
+      "actual_rest_normal_z": 0.355008391669123,
+      "axis": 2608,
+      "birth": 70,
+      "existing_prior_flex": false,
+      "location": [
+        0.14586577733969358,
+        0.18348676447662732,
+        0.3499112900423428
+      ],
+      "native_source_location_error_m": 1.8339328948863465e-08,
+      "physical_pitch_candidate_rad": -0.2989521907523672,
+      "scale": 1.0,
+      "site": 3769,
+      "station": 0.66
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.001089489299279648,
+        "actual_upward_projection_m2": 0.0005248600361770693,
+        "upward_fraction": 0.481748684015619
+      },
+      "actual_petiole_elevation_deg": -7.372594911961736,
+      "actual_rest_normal_z": 0.5685346019843648,
+      "axis": 2608,
+      "birth": 75,
+      "existing_prior_flex": false,
+      "location": [
+        0.21930958116198476,
+        0.24889631293100087,
+        0.39513251042283626
+      ],
+      "native_source_location_error_m": 1.785117112469161e-08,
+      "physical_pitch_candidate_rad": 0.15982965236076288,
+      "scale": 1.0,
+      "site": 3770,
+      "station": 0.91
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.0022815788620736705,
+        "actual_upward_projection_m2": 0.0010786711215696836,
+        "upward_fraction": 0.47277398099196366
+      },
+      "actual_petiole_elevation_deg": -18.04766168782521,
+      "actual_rest_normal_z": 0.5474557651444548,
+      "axis": 2608,
+      "birth": 76,
+      "existing_prior_flex": false,
+      "location": [
+        0.22884269756611098,
+        0.2552713449435183,
+        0.4012777573544704
+      ],
+      "native_source_location_error_m": 1.0335581434468586e-08,
+      "physical_pitch_candidate_rad": 0.34559999999999996,
+      "scale": 1.0,
+      "site": 3804,
+      "station": 0.94
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.0009903591382439676,
+        "actual_upward_projection_m2": 0.0004317011297697493,
+        "upward_fraction": 0.43590361627319374
+      },
+      "actual_petiole_elevation_deg": -45.42816556300005,
+      "actual_rest_normal_z": 0.6266973940937408,
+      "axis": 2609,
+      "birth": 94,
+      "existing_prior_flex": false,
+      "location": [
+        0.005442443717348984,
+        0.029337539775359668,
+        0.5059373881816612
+      ],
+      "native_source_location_error_m": 9.325821163301124e-09,
+      "physical_pitch_candidate_rad": 0.34559999999999996,
+      "scale": 1.0,
+      "site": 3805,
+      "station": 0.31
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.002061877717548169,
+        "actual_upward_projection_m2": 0.0008308668121342551,
+        "upward_fraction": 0.40296609496428326
+      },
+      "actual_petiole_elevation_deg": -47.6312778697154,
+      "actual_rest_normal_z": 0.5700955457189679,
+      "axis": 2609,
+      "birth": 96,
+      "existing_prior_flex": false,
+      "location": [
+        -0.03428021599463432,
+        0.011433917610383499,
+        0.5200726337362872
+      ],
+      "native_source_location_error_m": 5.437655098702304e-08,
+      "physical_pitch_candidate_rad": 0.34559999999999996,
+      "scale": 1.0,
+      "site": 3771,
+      "station": 0.4
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.0008862904141954956,
+        "actual_upward_projection_m2": 0.0003836651911189469,
+        "upward_fraction": 0.43288879691563387
+      },
+      "actual_petiole_elevation_deg": 72.39360762407173,
+      "actual_rest_normal_z": 0.24803948833709777,
+      "axis": 2609,
+      "birth": 99,
+      "existing_prior_flex": false,
+      "location": [
+        -0.11311094912360821,
+        -0.01474019601323186,
+        0.5576143768135845
+      ],
+      "native_source_location_error_m": 1.0338776152346903e-08,
+      "physical_pitch_candidate_rad": -0.34559999999999996,
+      "scale": 0.9724489795918367,
+      "site": 3806,
+      "station": 0.58
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.0009779999955307705,
+        "actual_upward_projection_m2": 0.0005117865826490042,
+        "upward_fraction": 0.5232991666541393
+      },
+      "actual_petiole_elevation_deg": 69.61535940470996,
+      "actual_rest_normal_z": 0.3250624362700473,
+      "axis": 2609,
+      "birth": 101,
+      "existing_prior_flex": false,
+      "location": [
+        -0.149315580171263,
+        -0.0224319957548839,
+        0.5739070345947679
+      ],
+      "native_source_location_error_m": 4.272131361191332e-08,
+      "physical_pitch_candidate_rad": -0.34559999999999996,
+      "scale": 0.9173469387755102,
+      "site": 3772,
+      "station": 0.66
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.0009638262946683655,
+        "actual_upward_projection_m2": 0.0005191373858652968,
+        "upward_fraction": 0.5386213145844109
+      },
+      "actual_petiole_elevation_deg": -25.009325137992924,
+      "actual_rest_normal_z": 0.6765090081129913,
+      "axis": 2609,
+      "birth": 107,
+      "existing_prior_flex": false,
+      "location": [
+        -0.26230536218734124,
+        -0.03394805547551186,
+        0.6295119690409154
+      ],
+      "native_source_location_error_m": 2.118357012302121e-08,
+      "physical_pitch_candidate_rad": 0.34559999999999996,
+      "scale": 0.6837037037037037,
+      "site": 3773,
+      "station": 0.91
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.0004629441263566776,
+        "actual_upward_projection_m2": 0.0002944939487989447,
+        "upward_fraction": 0.6361328117856935
+      },
+      "actual_petiole_elevation_deg": -26.400759522203817,
+      "actual_rest_normal_z": 0.7600388204784333,
+      "axis": 2609,
+      "birth": 107,
+      "existing_prior_flex": false,
+      "location": [
+        -0.27539632204485615,
+        -0.03469256307212315,
+        0.6372055970112499
+      ],
+      "native_source_location_error_m": 2.5277394486672575e-08,
+      "physical_pitch_candidate_rad": 0.34559999999999996,
+      "scale": 0.6837037037037037,
+      "site": 3807,
+      "station": 0.94
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 5.273128208513512e-05,
+        "actual_upward_projection_m2": 2.991092828434941e-05,
+        "upward_fraction": 0.5672330939357392
+      },
+      "actual_petiole_elevation_deg": -16.978884259696006,
+      "actual_rest_normal_z": 0.6619249523040627,
+      "axis": 2610,
+      "birth": 113,
+      "existing_prior_flex": false,
+      "location": [
+        0.12936786780155582,
+        0.053859232777051874,
+        0.703100507457922
+      ],
+      "native_source_location_error_m": 1.0889150156982615e-08,
+      "physical_pitch_candidate_rad": 0.0,
+      "scale": 0.22,
+      "site": 3808,
+      "station": 0.31
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 5.610088387515561e-06,
+        "actual_upward_projection_m2": 3.3291909574486674e-06,
+        "upward_fraction": 0.5934293236550959
+      },
+      "actual_petiole_elevation_deg": -31.623680110746214,
+      "actual_rest_normal_z": 0.7618744244973493,
+      "axis": 2610,
+      "birth": 115,
+      "existing_prior_flex": false,
+      "location": [
+        0.18480547672918318,
+        0.016627454285188633,
+        0.7353019085435206
+      ],
+      "native_source_location_error_m": 6.803891995992501e-09,
+      "physical_pitch_candidate_rad": 0.0,
+      "scale": 0.06,
+      "site": 3774,
+      "station": 0.4
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 2.277863481469576e-05,
+        "actual_upward_projection_m2": 8.61218976804497e-06,
+        "upward_fraction": 0.378081910443938
+      },
+      "actual_petiole_elevation_deg": -53.191314269278024,
+      "actual_rest_normal_z": 0.598818423581262,
+      "axis": 2611,
+      "birth": 114,
+      "existing_prior_flex": false,
+      "location": [
+        0.06991302617325831,
+        0.1296806409182808,
+        0.7793534107859132
+      ],
+      "native_source_location_error_m": 3.165277393721604e-08,
+      "physical_pitch_candidate_rad": 0.0,
+      "scale": 0.14,
+      "site": 3777,
+      "station": 0.37
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 3.565292897678291e-06,
+        "actual_upward_projection_m2": 1.4258759052063147e-06,
+        "upward_fraction": 0.3999323326660879
+      },
+      "actual_petiole_elevation_deg": 46.71951663024395,
+      "actual_rest_normal_z": 0.27980672242330723,
+      "axis": 2611,
+      "birth": 115,
+      "existing_prior_flex": false,
+      "location": [
+        0.04312778139455926,
+        0.18016563727423945,
+        0.8103324633429548
+      ],
+      "native_source_location_error_m": 1.4297419283655229e-08,
+      "physical_pitch_candidate_rad": 0.0,
+      "scale": 0.06,
+      "site": 3778,
+      "station": 0.49
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.001162175245647743,
+        "actual_upward_projection_m2": 0.00038366950374354476,
+        "upward_fraction": 0.33013050758081247
+      },
+      "actual_petiole_elevation_deg": -54.09546092312488,
+      "actual_rest_normal_z": 0.5565867546186695,
+      "axis": 2613,
+      "birth": 81,
+      "existing_prior_flex": false,
+      "location": [
+        0.087374561975346,
+        -0.0029906821834573584,
+        0.40091502741254614
+      ],
+      "native_source_location_error_m": 6.077583465714259e-09,
+      "physical_pitch_candidate_rad": 0.34559999999999996,
+      "scale": 1.0,
+      "site": 3787,
+      "station": 0.43
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.0010894892992796485,
+        "actual_upward_projection_m2": 0.00033555133796857724,
+        "upward_fraction": 0.3079895673967959
+      },
+      "actual_petiole_elevation_deg": 50.9090611671668,
+      "actual_rest_normal_z": 0.14746141906133756,
+      "axis": 2613,
+      "birth": 81,
+      "existing_prior_flex": false,
+      "location": [
+        0.09501208436065918,
+        -0.014499999179489523,
+        0.41125236958798994
+      ],
+      "native_source_location_error_m": 1.9989613269195443e-08,
+      "physical_pitch_candidate_rad": 0.0,
+      "scale": 1.0,
+      "site": 3788,
+      "station": 0.49
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.0009372218440836343,
+        "actual_upward_projection_m2": 0.0004515767527440117,
+        "upward_fraction": 0.48182482684826816
+      },
+      "actual_petiole_elevation_deg": -8.54724548108717,
+      "actual_rest_normal_z": 0.5278994810068789,
+      "axis": 2613,
+      "birth": 83,
+      "existing_prior_flex": false,
+      "location": [
+        0.1059458375164589,
+        -0.04334547405836319,
+        0.424918169676752
+      ],
+      "native_source_location_error_m": 5.8794150199184025e-09,
+      "physical_pitch_candidate_rad": 0.19759413635474551,
+      "scale": 1.0,
+      "site": 3789,
+      "station": 0.61
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.002281578862073671,
+        "actual_upward_projection_m2": 0.0012839592520403524,
+        "upward_fraction": 0.5627503275838528
+      },
+      "actual_petiole_elevation_deg": -20.214023429532773,
+      "actual_rest_normal_z": 0.6536684291353566,
+      "axis": 2613,
+      "birth": 84,
+      "existing_prior_flex": false,
+      "location": [
+        0.11723430911869877,
+        -0.0705669939011409,
+        0.44157840969265383
+      ],
+      "native_source_location_error_m": 1.0474568413349748e-08,
+      "physical_pitch_candidate_rad": 0.34559999999999996,
+      "scale": 1.0,
+      "site": 3790,
+      "station": 0.73
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.002061877717548168,
+        "actual_upward_projection_m2": 0.0009781023692231037,
+        "upward_fraction": 0.4743745765807055
+      },
+      "actual_petiole_elevation_deg": 58.52744223653322,
+      "actual_rest_normal_z": 0.3343010718900068,
+      "axis": 2613,
+      "birth": 86,
+      "existing_prior_flex": false,
+      "location": [
+        0.1236645412785842,
+        -0.10010739729602258,
+        0.46211707161848065
+      ],
+      "native_source_location_error_m": 5.605588173380065e-09,
+      "physical_pitch_candidate_rad": -0.34559999999999996,
+      "scale": 1.0,
+      "site": 3791,
+      "station": 0.86
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.0011094195080364503,
+        "actual_upward_projection_m2": 0.0006141990506439225,
+        "upward_fraction": 0.5536220033943579
+      },
+      "actual_petiole_elevation_deg": -37.78301125343651,
+      "actual_rest_normal_z": 0.7294824251113312,
+      "axis": 2613,
+      "birth": 89,
+      "existing_prior_flex": false,
+      "location": [
+        0.12920528003197676,
+        -0.12862733325229667,
+        0.48191806130945825
+      ],
+      "native_source_location_error_m": 9.029037897112848e-09,
+      "physical_pitch_candidate_rad": 0.34559999999999996,
+      "scale": 1.0,
+      "site": 3792,
+      "station": 0.985
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.0006799502716804287,
+        "actual_upward_projection_m2": 0.00042338658013712377,
+        "upward_fraction": 0.6226728597236477
+      },
+      "actual_petiole_elevation_deg": -35.638656066153665,
+      "actual_rest_normal_z": 0.812663280481339,
+      "axis": 2614,
+      "birth": 105,
+      "existing_prior_flex": false,
+      "location": [
+        0.059324330915499705,
+        0.1198687031210029,
+        0.6022390237247152
+      ],
+      "native_source_location_error_m": 1.3344611082414843e-08,
+      "physical_pitch_candidate_rad": 0.34559999999999996,
+      "scale": 0.79,
+      "site": 3793,
+      "station": 0.37
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.00043810505811156476,
+        "actual_upward_projection_m2": 0.00023296722546300994,
+        "upward_fraction": 0.5317610950834631
+      },
+      "actual_petiole_elevation_deg": 46.369951161068286,
+      "actual_rest_normal_z": 0.4126266364229873,
+      "axis": 2614,
+      "birth": 107,
+      "existing_prior_flex": false,
+      "location": [
+        0.049107044158737345,
+        0.1504392282524938,
+        0.6231109805991258
+      ],
+      "native_source_location_error_m": 3.0921266205449464e-08,
+      "physical_pitch_candidate_rad": -0.34559999999999996,
+      "scale": 0.6837037037037037,
+      "site": 3794,
+      "station": 0.49
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.000842801147829877,
+        "actual_upward_projection_m2": 0.00045620829213184063,
+        "upward_fraction": 0.5413000365584791
+      },
+      "actual_petiole_elevation_deg": 5.145993293743895,
+      "actual_rest_normal_z": 0.5764575227907403,
+      "axis": 2614,
+      "birth": 108,
+      "existing_prior_flex": false,
+      "location": [
+        0.045487418487372776,
+        0.18380767568614229,
+        0.6413559632287266
+      ],
+      "native_source_location_error_m": 3.3109140391116796e-08,
+      "physical_pitch_candidate_rad": -0.11113714547735974,
+      "scale": 0.6077777777777778,
+      "site": 3795,
+      "station": 0.61
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 0.00042859932509485793,
+        "actual_upward_projection_m2": 0.0002708331467370348,
+        "upward_fraction": 0.6319028773017639
+      },
+      "actual_petiole_elevation_deg": -6.223083545283219,
+      "actual_rest_normal_z": 0.668268609963802,
+      "axis": 2614,
+      "birth": 110,
+      "existing_prior_flex": false,
+      "location": [
+        0.0412211595068014,
+        0.21538562805323022,
+        0.6627133456062863
+      ],
+      "native_source_location_error_m": 1.268897527971156e-08,
+      "physical_pitch_candidate_rad": 0.11578275795241383,
+      "scale": 0.45592592592592596,
+      "site": 3796,
+      "station": 0.73
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 9.984775572328038e-05,
+        "actual_upward_projection_m2": 6.068815081726067e-05,
+        "upward_fraction": 0.6078068593294451
+      },
+      "actual_petiole_elevation_deg": 59.62528513631486,
+      "actual_rest_normal_z": 0.44565196433114596,
+      "axis": 2614,
+      "birth": 112,
+      "existing_prior_flex": false,
+      "location": [
+        0.0426360581453556,
+        0.24783500306217723,
+        0.6884184176971999
+      ],
+      "native_source_location_error_m": 3.0336791779166615e-08,
+      "physical_pitch_candidate_rad": -0.34559999999999996,
+      "scale": 0.3,
+      "site": 3797,
+      "station": 0.86
+    },
+    {
+      "actual_area": {
+        "actual_dorsal_area_m2": 3.565292897678298e-06,
+        "actual_upward_projection_m2": 2.6944567661974013e-06,
+        "upward_fraction": 0.7557462580289038
+      },
+      "actual_petiole_elevation_deg": -24.656978672496503,
+      "actual_rest_normal_z": 0.8879696904209805,
+      "axis": 2614,
+      "birth": 115,
+      "existing_prior_flex": false,
+      "location": [
+        0.044779549760374626,
+        0.2787272702053069,
+        0.7134967708124387
+      ],
+      "native_source_location_error_m": 3.472625016189635e-08,
+      "physical_pitch_candidate_rad": 0.0,
+      "scale": 0.06,
+      "site": 3798,
+      "station": 0.985
+    }
+  ],
+  "actual_upper_source_count": 41,
+  "audit_sha256": "1b8f6fd0bb3d05945d57f5042a6a88ea50d06a556a2f511510208fff93504515",
+  "botanical_basis": "https://landscapeplants.oregonstate.edu/plants/camellia-japonica",
+  "scope": "actual Camellia upper source measurements only, not proposed contact or native art acceptance"
+}
