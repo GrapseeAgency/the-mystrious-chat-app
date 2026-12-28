@@ -1,0 +1,10 @@
+{
+  "status": "EXACT_HISTORICAL_NUMERIC_STAGE_REPLAY_PASS",
+  "unchanged_generator": "derive_actual_silk_early_apical_bud_seat_safe_source_v2.py",
+  "archive": "actual-silk-early-apical-bud-seat-safe-arrays-v2.npz",
+  "sha256": "c09686963d964dc45d2adfc61a5eb43cfa4724cf3089db1b60cdde769facce01",
+  "bytes": 2862002,
+  "receipt": "actual-silk-early-apical-bud-seat-safe-source-receipt-v2.json",
+  "receipt_sha256": "f02427fb28b8457ce3ea0e127cf3b28f1ad4b2c2cb8c20c5d14832fa848c003e",
+  "native_and_art_held": true
+}
