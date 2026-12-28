@@ -1,0 +1,45 @@
+{
+  "members": [
+    {
+      "path": "ap3_dec28_rhodo_distal_v2_artist_author.py",
+      "sha256": "93ed44fe1cc413f444f17ba388a58ea85b2728ac7a613ed590e24e99a34473c2",
+      "size_bytes": 18204
+    },
+    {
+      "path": "ap3_dec28_rhodo_distal_v2_artist_reopen.py",
+      "sha256": "6a963fbee2aaa5f7caff8d52ab85e80a3a18a0a0e82a798b17d93a21bfda480f",
+      "size_bytes": 12726
+    },
+    {
+      "path": "ap3-dec28-rhodo-distal-v2-candidate-source-contract.json",
+      "sha256": "e71033314975acc9e97c33a7a154890f853433d9563a599b9dff63b284e57a22",
+      "size_bytes": 5654
+    },
+    {
+      "path": "guard_floral_dec28_rhodo_distal_v2_cold_native.py",
+      "sha256": "7a91701962eae9b825cdb2ab7547a69484136fc2da0e4dae08e7e229b2d28dee",
+      "size_bytes": 12652
+    },
+    {
+      "path": "floral-ap3-rhodo-distal-v2-native-composed-source-dec28-proof.json",
+      "sha256": "07940ade3f06808a48bc9ac7a49c404670a63d68813a86d79f1ecca0f2a86658",
+      "size_bytes": 6428
+    },
+    {
+      "path": "floral_ap3_rhodo_distal_v2_native_f115_source_dec28.py",
+      "sha256": "a08441b48c54a8792242b71b1261030ca7423cbe3124c5609a54878d54334760",
+      "size_bytes": 6772
+    },
+    {
+      "path": "audit_floral_ap3_rhodo_distal_v2_native_compose_dec28.py",
+      "sha256": "0b0d962d5e5d4d2c3762f02d39c31c73f279e95de05c0ebfd5d272abd1f0e7d3",
+      "size_bytes": 1746
+    },
+    {
+      "path": "prepare_floral_ap3_rhodo_distal_v2_native_candidate_dec28.py",
+      "sha256": "09b2d385ea5e8cf96aeb9c615a41a1f7a58fa8e5e262aa436118d1a8324637f9",
+      "size_bytes": 13010
+    }
+  ],
+  "scope": "distinct actual f115 juvenile V2 local qualified source and exact previous matched camera author/reopen; no native invocation or whole-life/optics acceptance"
+}

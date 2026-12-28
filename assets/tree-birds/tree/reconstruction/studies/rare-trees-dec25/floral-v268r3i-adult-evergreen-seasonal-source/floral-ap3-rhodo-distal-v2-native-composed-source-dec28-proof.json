@@ -1,0 +1,163 @@
+{
+  "actual_compound_actor_geometry": [
+    {
+      "face_count": 3490,
+      "faces_sha256": "e82cd232d880526403c9082db8cd56ba1b4c42cfdb225595dd8b040e5501816f",
+      "name": "tip-3448",
+      "raw_f32_hash": "d9f4797c1eedf67b41a006e0fac4abea0be429cf381bd5f69c5b9218d4b5f6ab",
+      "vertex_count": 3773
+    },
+    {
+      "face_count": 3462,
+      "faces_sha256": "55b18364f815c3abec978f8043da32712bf7c885bd2f298a9e443c302eb76f2e",
+      "name": "tip-3449",
+      "raw_f32_hash": "79126bbcbd70f8ef0d1ba00c1b63e3978b810a2583f34da9c01a0488ac99ca7f",
+      "vertex_count": 3741
+    },
+    {
+      "face_count": 23824,
+      "faces_sha256": "91a95684479f6eff24e1e44bf09045ee42588df93681ebe03f85bcf1f22bfb90",
+      "name": "leaf-2290",
+      "raw_f32_hash": "51b752472c22cc1fe24b1ea5a17231ad6a93468556e36eb919dab7c7386fb0f8",
+      "vertex_count": 25729
+    },
+    {
+      "face_count": 1068,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "name": "leaf-4637",
+      "raw_f32_hash": "abc3f1d4c47d3a76ceac1c66850b3c0e9eb554b0535df8aec25225a4df6de235",
+      "vertex_count": 1149
+    },
+    {
+      "face_count": 1124,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "name": "leaf-4638",
+      "raw_f32_hash": "b84d206a8766fc8093d3b34e278e0ab9c52cd20125c1b6de0b6e1a3073bbfc9d",
+      "vertex_count": 1213
+    },
+    {
+      "face_count": 1068,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "name": "leaf-4639",
+      "raw_f32_hash": "51d238c8efcf8c013dd5d646b7fea1531d6bcc9ce0a7a6d9c9fa213d3a8e0f7d",
+      "vertex_count": 1149
+    },
+    {
+      "face_count": 1124,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "name": "leaf-4640",
+      "raw_f32_hash": "f35b71d205b270c53cc2805f687fd6cd35ad07cbbc8a315fdda40e7a37d7ee53",
+      "vertex_count": 1213
+    },
+    {
+      "face_count": 1068,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "name": "leaf-4650",
+      "raw_f32_hash": "da3a15b2e81f280cddcdba128396104a79830b352ab7189a9cb9e07033655d9b",
+      "vertex_count": 1149
+    },
+    {
+      "face_count": 1124,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "name": "leaf-4653",
+      "raw_f32_hash": "98749cc21ea5c275cd87717e16699c1ddc7ea8b6544476b199b21cf31096fa9a",
+      "vertex_count": 1213
+    },
+    {
+      "face_count": 1096,
+      "faces_sha256": "f6e8bd8786c9d1f9cee50f73a3a1f660e0f92305af1a0ce6395e0125bd3361ae",
+      "name": "leaf-4657",
+      "raw_f32_hash": "64dcfe1307ba12234d4b03ed81cf2163fc38fc68e7107ee14097a4176135f639",
+      "vertex_count": 1181
+    },
+    {
+      "face_count": 1096,
+      "faces_sha256": "f6e8bd8786c9d1f9cee50f73a3a1f660e0f92305af1a0ce6395e0125bd3361ae",
+      "name": "leaf-4671",
+      "raw_f32_hash": "2112c4d0ffc87b1e35ce7d1767c3d359ab62d6b9c660b0f3d2ed9730d895a1fa",
+      "vertex_count": 1181
+    },
+    {
+      "face_count": 1124,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "name": "leaf-4678",
+      "raw_f32_hash": "c6a672d8b3dc59111fe08f7ddead3408ea034410292ed49ad42f97b046eec906",
+      "vertex_count": 1213
+    },
+    {
+      "face_count": 1068,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "name": "leaf-4679",
+      "raw_f32_hash": "88bd892c2378a5a879371b0b89d0b9146348a9d6431e457e636b845b0744f2a8",
+      "vertex_count": 1149
+    },
+    {
+      "face_count": 1124,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "name": "leaf-4680",
+      "raw_f32_hash": "5886140c81cbd996fa911863c88887e8ced84b2aa512b7a5a4253e5ec50253af",
+      "vertex_count": 1213
+    },
+    {
+      "face_count": 1180,
+      "faces_sha256": "2ef246201ba386ffafcda64e70898b686fc21012eb4a70975797ef5ecfcee843",
+      "name": "leaf-4683",
+      "raw_f32_hash": "48bbed4b74b45589fe3ee9c9e0cd5e4174f6ab92728bdae9a5e2c801824f5b35",
+      "vertex_count": 1277
+    },
+    {
+      "face_count": 3472,
+      "faces_sha256": "1f2150d9229daa31a5507ba132871e58681d729288291fda3f5ddd5a19a87e85",
+      "name": "seed",
+      "raw_f32_hash": "a8a3b2b562ee126bb5dae2f5247313ae8706bd2106c696e22ac49080286055af",
+      "vertex_count": 3756
+    },
+    {
+      "face_count": 3414,
+      "faces_sha256": "c689d73c8cf3c5882a2d2f0f8cdd516667f6d8f80d0599e5522bad3ab18156d8",
+      "name": "main-meristem",
+      "raw_f32_hash": "3da0cb09a38694635602a6e603f96a64dd1b197d74169a79c1d0f380ee2bdf08",
+      "vertex_count": 3669
+    }
+  ],
+  "audit_sha256": "0b0d962d5e5d4d2c3762f02d39c31c73f279e95de05c0ebfd5d272abd1f0e7d3",
+  "exact_previous_matched_camera": {
+    "actual_input_point_count": 289761,
+    "lens_mm": 43.0,
+    "location": [
+      1.0699567794799805,
+      -3.410613775253296,
+      1.337092399597168
+    ],
+    "max_normalized_horizontal": 0.8378274907607751,
+    "max_normalized_vertical": 0.7285766324955236,
+    "resolution": [
+      384,
+      682
+    ],
+    "sensor_height_mm": 24.0,
+    "target": [
+      0.01563059166073799,
+      0.21626803278923035,
+      0.7044966220855713
+    ]
+  },
+  "native_or_continuous_acceptance": false,
+  "new_root_faces_sha256": "6a22d11a42f32ecfc8b0d0eab00c2a223338dde5523056d495653d96aedf2315",
+  "new_root_raw_sha256": "1cfd9197f0d29f6759a408cd713df9108db7559aebecbf6840eadee14238bd99",
+  "new_root_topology": {
+    "connected": true,
+    "edges": 75798,
+    "euler": 2,
+    "faces": 38118,
+    "vertices": 37682
+  },
+  "pins": {
+    "floral-ap3-rhodo-distal-v2-closed-seed-seat-dec28-proof.json": "c7965c2272099585b1005629503c5f07f017b7f6abe49bb25119cde076ca3f65",
+    "floral-ap3-rhodo-distal-v2-direct-mount-continuity-dec28-proof.json": "03e637e251c289e238853c00b91ee1936a6c97119f90947f981f2dc404e57a0c",
+    "floral-ap3-rhodo-distal-v2-local-wood-meristem-dec28-proof.json": "489d0f83cd29c95e9639c35539f590bd00f4b5db33e5082071480b34655180b7",
+    "floral-ap3-rhodo-distal-v2-moved-leaf-finite-contact-dec28-proof.json": "b537116737ae9acc5a361e05be24420156b1ac2621332d415d15287f96afd0b2"
+  },
+  "scope": "actual distinct f115 juvenile co-growth source composition, exact source world arrays, local gates only; no native or full art",
+  "source_sha256": "a08441b48c54a8792242b71b1261030ca7423cbe3124c5609a54878d54334760"
+}
