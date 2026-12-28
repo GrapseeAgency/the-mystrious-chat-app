@@ -1,0 +1,157 @@
+{
+  "actual_faces_sha256": "ff683aefedf2c45ea2ac4d4a31ed20c9bc48c9307f0079600f154440b870b64d",
+  "actual_neck": {
+    "actual_new_neck_radius_m": 0.001173757904521748,
+    "actual_new_ratio": 0.9,
+    "actual_old_neck_radius_m": 0.004500480000000032,
+    "actual_original_donor_translation_m": [
+      0.0013558642338684646,
+      0.001158169391846875,
+      0.01165218093853393
+    ],
+    "actual_original_four_center_offsets_exact": true,
+    "actual_parent_cap_radius_m": 0.001304175449468609
+  },
+  "actual_new_world_sha256": "8fdd8351ef9621b209a29d39b4b07c9748b0db4cdb8ed3b7cd81450f27177972",
+  "actual_old_world_sha256": "e36f59d9812923c2ee5d1d5fa330541316a1036c687d65d5129a6dea0dc43d78",
+  "audit_sha256": "ed9d2e93a00c88725022c412a01a9e4dc94007c013ad5a682dace126a2b4ed45",
+  "checks": [
+    {
+      "actual_narrow_tests": 1393,
+      "actual_new_forbidden_wood_pairs": [],
+      "actual_new_peer_pairs": [],
+      "actual_new_wood_pairs": 10,
+      "actual_old_wood_pairs": 0,
+      "actual_petiole_supports": [
+        {
+          "candidate": 20,
+          "old": 8,
+          "original_start": 32,
+          "retained": true
+        },
+        {
+          "candidate": 21,
+          "old": 8,
+          "original_start": 1309,
+          "retained": true
+        },
+        {
+          "candidate": 18,
+          "old": 8,
+          "original_start": 2554,
+          "retained": true
+        },
+        {
+          "candidate": 18,
+          "old": 8,
+          "original_start": 3799,
+          "retained": true
+        },
+        {
+          "candidate": 21,
+          "old": 12,
+          "original_start": 5012,
+          "retained": true
+        },
+        {
+          "candidate": 18,
+          "old": 8,
+          "original_start": 6257,
+          "retained": true
+        },
+        {
+          "candidate": 16,
+          "old": 8,
+          "original_start": 7534,
+          "retained": true
+        },
+        {
+          "candidate": 16,
+          "old": 8,
+          "original_start": 8747,
+          "retained": true
+        },
+        {
+          "candidate": 14,
+          "old": 8,
+          "original_start": 9896,
+          "retained": true
+        }
+      ],
+      "actual_true_host_neck_contacts": 10,
+      "diagonal": 0,
+      "pass_local": true
+    },
+    {
+      "actual_narrow_tests": 1393,
+      "actual_new_forbidden_wood_pairs": [],
+      "actual_new_peer_pairs": [],
+      "actual_new_wood_pairs": 10,
+      "actual_old_wood_pairs": 0,
+      "actual_petiole_supports": [
+        {
+          "candidate": 20,
+          "old": 8,
+          "original_start": 32,
+          "retained": true
+        },
+        {
+          "candidate": 21,
+          "old": 8,
+          "original_start": 1309,
+          "retained": true
+        },
+        {
+          "candidate": 18,
+          "old": 8,
+          "original_start": 2554,
+          "retained": true
+        },
+        {
+          "candidate": 18,
+          "old": 8,
+          "original_start": 3799,
+          "retained": true
+        },
+        {
+          "candidate": 21,
+          "old": 12,
+          "original_start": 5012,
+          "retained": true
+        },
+        {
+          "candidate": 18,
+          "old": 8,
+          "original_start": 6257,
+          "retained": true
+        },
+        {
+          "candidate": 16,
+          "old": 8,
+          "original_start": 7534,
+          "retained": true
+        },
+        {
+          "candidate": 16,
+          "old": 8,
+          "original_start": 8747,
+          "retained": true
+        },
+        {
+          "candidate": 14,
+          "old": 8,
+          "original_start": 9896,
+          "retained": true
+        }
+      ],
+      "actual_true_host_neck_contacts": 10,
+      "diagonal": 1,
+      "pass_local": true
+    }
+  ],
+  "native_acceptance": false,
+  "pass_local": true,
+  "prior_sha256": "d115c6211534fb6db21d1ac0d05d297e39979a6882610577da491a958fc8484a",
+  "scope": "Actual original Rhodo terminal cohort4621 true cap and supported living four-neck taper, old donor leaf geometry and clock fixed. Whole visible peer source AABB exact local; no native/full temporal.",
+  "source_sha256": "cc2b85e6d96eece3116e5754cf337f5f783825faa7b75105e06e78daa09b1406"
+}

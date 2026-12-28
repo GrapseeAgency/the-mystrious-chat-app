@@ -1,0 +1,231 @@
+{
+  "actualAnalyticAndStrictSourceRows": [
+    {
+      "actualAnalyticOrientationHolds": [],
+      "actualAnalyticRelativeLinearProjectedMinimumAreaM2": 1.1057009321071388e-10,
+      "actualPoseRows": [
+        {
+          "actualBroadphaseCount": 4174,
+          "actualHeldByKind": {},
+          "actualHeldContactPairs": [],
+          "actualRootSupportContacts": 232,
+          "relativeOpening": 0.5
+        },
+        {
+          "actualBroadphaseCount": 4269,
+          "actualHeldByKind": {},
+          "actualHeldContactPairs": [],
+          "actualRootSupportContacts": 232,
+          "relativeOpening": 1.0
+        }
+      ],
+      "fan": 0
+    },
+    {
+      "actualAnalyticOrientationHolds": [],
+      "actualAnalyticRelativeLinearProjectedMinimumAreaM2": 1.1057009321071388e-10,
+      "actualPoseRows": [
+        {
+          "actualBroadphaseCount": 4176,
+          "actualHeldByKind": {},
+          "actualHeldContactPairs": [],
+          "actualRootSupportContacts": 199,
+          "relativeOpening": 0.5
+        },
+        {
+          "actualBroadphaseCount": 4332,
+          "actualHeldByKind": {},
+          "actualHeldContactPairs": [],
+          "actualRootSupportContacts": 199,
+          "relativeOpening": 1.0
+        }
+      ],
+      "fan": 1
+    }
+  ],
+  "actualContinuousStrictAndWholeHostSeasonOpticsPending": true,
+  "actualOpenedXYZSHA256": "538e329abfdd7fd1b5a23bb747d8b42430af0c876dbeae953069bbbede76694e",
+  "actualOriginalBodyExact": true,
+  "actualOriginalClosedXYZSHA256": "32fa25bc7e7c2afb24f96943b3941a09b72cc9d6249c289b3d24fff8ef8397de",
+  "actualQualifiedClosedSourceSHA256": "564e11b902a7062f23fa5fd64ce5097fc8495288327e618a252a7f08e939bd4b",
+  "actualScaleRootPhysicalRows": [
+    {
+      "actualLayerThicknessMaxErrorM": 1.0977546996415732e-18,
+      "actualMaxPhysicalDisplacementM": 0.0021410907743281667,
+      "actualMeasuredScaleAxialLengthM": 0.004524,
+      "actualMeasuredScaleHalfWidthM": 0.002262,
+      "actualPhysicalOpeningAngleDegrees": 26.56505117707799,
+      "actualRootVertexIDsFixed": [
+        102,
+        121,
+        105,
+        124,
+        111,
+        130,
+        112,
+        131
+      ],
+      "actualScale": 0
+    },
+    {
+      "actualLayerThicknessMaxErrorM": 9.351243737687476e-19,
+      "actualMaxPhysicalDisplacementM": 0.0021095793220950324,
+      "actualMeasuredScaleAxialLengthM": 0.0045239999999999985,
+      "actualMeasuredScaleHalfWidthM": 0.0022619999999999993,
+      "actualPhysicalOpeningAngleDegrees": 26.56505117707799,
+      "actualRootVertexIDsFixed": [
+        137,
+        156,
+        140,
+        159,
+        145,
+        164,
+        146,
+        165
+      ],
+      "actualScale": 1
+    },
+    {
+      "actualLayerThicknessMaxErrorM": 7.860465750519907e-19,
+      "actualMaxPhysicalDisplacementM": 0.0020917567467010224,
+      "actualMeasuredScaleAxialLengthM": 0.004523999999999999,
+      "actualMeasuredScaleHalfWidthM": 0.0022619999999999997,
+      "actualPhysicalOpeningAngleDegrees": 26.56505117707799,
+      "actualRootVertexIDsFixed": [
+        181,
+        200,
+        182,
+        201,
+        183,
+        202
+      ],
+      "actualScale": 2
+    },
+    {
+      "actualLayerThicknessMaxErrorM": 1.2874900798265365e-18,
+      "actualMaxPhysicalDisplacementM": 0.0020868564146188325,
+      "actualMeasuredScaleAxialLengthM": 0.004524,
+      "actualMeasuredScaleHalfWidthM": 0.002262,
+      "actualPhysicalOpeningAngleDegrees": 26.56505117707799,
+      "actualRootVertexIDsFixed": [
+        213,
+        230,
+        217,
+        234,
+        224,
+        241,
+        225,
+        242
+      ],
+      "actualScale": 3
+    },
+    {
+      "actualLayerThicknessMaxErrorM": 7.860465750519907e-19,
+      "actualMaxPhysicalDisplacementM": 0.002080843365710527,
+      "actualMeasuredScaleAxialLengthM": 0.0045239999999999985,
+      "actualMeasuredScaleHalfWidthM": 0.0022619999999999993,
+      "actualPhysicalOpeningAngleDegrees": 26.56505117707799,
+      "actualRootVertexIDsFixed": [
+        253,
+        272,
+        254,
+        273,
+        255,
+        274,
+        258,
+        277
+      ],
+      "actualScale": 4
+    },
+    {
+      "actualLayerThicknessMaxErrorM": 1.328147661294743e-18,
+      "actualMaxPhysicalDisplacementM": 0.0020793968455298335,
+      "actualMeasuredScaleAxialLengthM": 0.004524,
+      "actualMeasuredScaleHalfWidthM": 0.002262,
+      "actualPhysicalOpeningAngleDegrees": 26.56505117707799,
+      "actualRootVertexIDsFixed": [
+        286,
+        302,
+        287,
+        303,
+        288,
+        304,
+        291,
+        307
+      ],
+      "actualScale": 5
+    },
+    {
+      "actualLayerThicknessMaxErrorM": 1.4365678785432934e-18,
+      "actualMaxPhysicalDisplacementM": 0.0020810890888901036,
+      "actualMeasuredScaleAxialLengthM": 0.004524,
+      "actualMeasuredScaleHalfWidthM": 0.002262,
+      "actualPhysicalOpeningAngleDegrees": 26.56505117707799,
+      "actualRootVertexIDsFixed": [
+        317,
+        335,
+        320,
+        338,
+        327,
+        345,
+        328,
+        346
+      ],
+      "actualScale": 6
+    },
+    {
+      "actualLayerThicknessMaxErrorM": 1.1655173354219173e-18,
+      "actualMaxPhysicalDisplacementM": 0.002088635049348332,
+      "actualMeasuredScaleAxialLengthM": 0.004524,
+      "actualMeasuredScaleHalfWidthM": 0.002262,
+      "actualPhysicalOpeningAngleDegrees": 26.56505117707799,
+      "actualRootVertexIDsFixed": [
+        353,
+        372,
+        356,
+        375,
+        361,
+        380,
+        362,
+        381
+      ],
+      "actualScale": 7
+    },
+    {
+      "actualLayerThicknessMaxErrorM": 1.0299920638612292e-18,
+      "actualMaxPhysicalDisplacementM": 0.002111845221160708,
+      "actualMeasuredScaleAxialLengthM": 0.004524000000000004,
+      "actualMeasuredScaleHalfWidthM": 0.0022620000000000023,
+      "actualPhysicalOpeningAngleDegrees": 26.565051177077994,
+      "actualRootVertexIDsFixed": [
+        398,
+        419,
+        399,
+        420
+      ],
+      "actualScale": 8
+    },
+    {
+      "actualLayerThicknessMaxErrorM": 1.6127507315721878e-18,
+      "actualMaxPhysicalDisplacementM": 0.0021637661411215083,
+      "actualMeasuredScaleAxialLengthM": 0.004524,
+      "actualMeasuredScaleHalfWidthM": 0.0022620000000000006,
+      "actualPhysicalOpeningAngleDegrees": 26.565051177077994,
+      "actualRootVertexIDsFixed": [
+        436,
+        456,
+        439,
+        459,
+        444,
+        464,
+        445,
+        465
+      ],
+      "actualScale": 9
+    }
+  ],
+  "held": false,
+  "kind": "Actual original body/qualified protective scale root-fixed material opening source, existing actor chronology separate; no native",
+  "nativeStarted": false,
+  "species": "copper-beech"
+}

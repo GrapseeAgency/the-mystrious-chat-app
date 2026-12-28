@@ -1,0 +1,20 @@
+[
+  {
+    "actual_new_forbidden_wood_pairs": [],
+    "actual_new_peer_pairs": [],
+    "actual_pair_tests": 3767,
+    "actual_true_host_contacts": 12,
+    "diagonal": 0,
+    "pass_local": true,
+    "site": 3802
+  },
+  {
+    "actual_new_forbidden_wood_pairs": [],
+    "actual_new_peer_pairs": [],
+    "actual_pair_tests": 3716,
+    "actual_true_host_contacts": 12,
+    "diagonal": 1,
+    "pass_local": true,
+    "site": 3802
+  }
+]

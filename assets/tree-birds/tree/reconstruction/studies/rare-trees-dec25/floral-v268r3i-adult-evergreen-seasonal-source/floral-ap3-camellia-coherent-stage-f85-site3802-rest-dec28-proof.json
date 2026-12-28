@@ -1,0 +1,654 @@
+{
+  "actual_new_world_sha256": "502748e119def6a612016e06167ae6543555c98ed469d0ff44eae4c0df3a6a94",
+  "actual_selected": {
+    "actual_other_peer_checks": [
+      {
+        "actual_narrow_tests": 3767,
+        "actual_peer_added": [],
+        "actual_true_host_neck_contacts": 12,
+        "diagonal": 0,
+        "new_wood_forbidden": [],
+        "pass_local": true
+      },
+      {
+        "actual_narrow_tests": 3716,
+        "actual_peer_added": [],
+        "actual_true_host_neck_contacts": 12,
+        "diagonal": 1,
+        "new_wood_forbidden": [],
+        "pass_local": true
+      }
+    ],
+    "meta": {
+      "actual_blade_pitch_rad": -0.12,
+      "actual_original_petiole_vertices_exact": 18
+    },
+    "mode": "blade",
+    "target_checks": [
+      {
+        "actual_narrow_tests": 3767,
+        "actual_peer_added": [],
+        "actual_true_host_neck_contacts": 12,
+        "diagonal": 0,
+        "new_wood_forbidden": [],
+        "pass_local": true
+      },
+      {
+        "actual_narrow_tests": 3716,
+        "actual_peer_added": [],
+        "actual_true_host_neck_contacts": 12,
+        "diagonal": 1,
+        "new_wood_forbidden": [],
+        "pass_local": true
+      }
+    ],
+    "value": -0.12
+  },
+  "actual_trials": [
+    {
+      "meta": {
+        "actual_blade_pitch_rad": 0.12,
+        "actual_original_petiole_vertices_exact": 18
+      },
+      "mode": "blade",
+      "target_checks": [
+        {
+          "actual_narrow_tests": 5292,
+          "actual_peer_added": [
+            {
+              "actor": "leaf-2159",
+              "added_pairs": [
+                [
+                  300,
+                  8285
+                ],
+                [
+                  312,
+                  8285
+                ],
+                [
+                  312,
+                  8297
+                ],
+                [
+                  324,
+                  8297
+                ],
+                [
+                  324,
+                  8308
+                ],
+                [
+                  325,
+                  8297
+                ],
+                [
+                  325,
+                  8309
+                ],
+                [
+                  336,
+                  8308
+                ],
+                [
+                  336,
+                  8320
+                ],
+                [
+                  336,
+                  8321
+                ],
+                [
+                  336,
+                  8862
+                ],
+                [
+                  336,
+                  8863
+                ],
+                [
+                  336,
+                  8864
+                ],
+                [
+                  336,
+                  8865
+                ],
+                [
+                  337,
+                  8309
+                ],
+                [
+                  337,
+                  8321
+                ],
+                [
+                  348,
+                  8320
+                ],
+                [
+                  348,
+                  8332
+                ],
+                [
+                  349,
+                  8320
+                ],
+                [
+                  349,
+                  8321
+                ],
+                [
+                  349,
+                  8332
+                ],
+                [
+                  349,
+                  8333
+                ],
+                [
+                  360,
+                  8332
+                ],
+                [
+                  360,
+                  8344
+                ],
+                [
+                  361,
+                  8332
+                ],
+                [
+                  361,
+                  8333
+                ],
+                [
+                  361,
+                  8344
+                ],
+                [
+                  361,
+                  8345
+                ],
+                [
+                  372,
+                  8344
+                ],
+                [
+                  373,
+                  8344
+                ],
+                [
+                  373,
+                  8345
+                ],
+                [
+                  373,
+                  8356
+                ],
+                [
+                  373,
+                  8357
+                ],
+                [
+                  384,
+                  8368
+                ],
+                [
+                  385,
+                  8356
+                ],
+                [
+                  385,
+                  8357
+                ],
+                [
+                  385,
+                  8368
+                ],
+                [
+                  385,
+                  8369
+                ],
+                [
+                  396,
+                  8636
+                ],
+                [
+                  397,
+                  8368
+                ],
+                [
+                  397,
+                  8380
+                ],
+                [
+                  408,
+                  8392
+                ],
+                [
+                  408,
+                  8636
+                ],
+                [
+                  408,
+                  8638
+                ],
+                [
+                  409,
+                  8380
+                ],
+                [
+                  409,
+                  8392
+                ],
+                [
+                  421,
+                  8392
+                ],
+                [
+                  421,
+                  8404
+                ],
+                [
+                  421,
+                  8640
+                ],
+                [
+                  637,
+                  8285
+                ],
+                [
+                  639,
+                  8285
+                ],
+                [
+                  639,
+                  8297
+                ],
+                [
+                  641,
+                  8297
+                ],
+                [
+                  641,
+                  8308
+                ],
+                [
+                  643,
+                  8308
+                ],
+                [
+                  643,
+                  8320
+                ],
+                [
+                  643,
+                  8862
+                ],
+                [
+                  643,
+                  8863
+                ],
+                [
+                  643,
+                  8864
+                ],
+                [
+                  643,
+                  8865
+                ],
+                [
+                  645,
+                  8320
+                ],
+                [
+                  866,
+                  8345
+                ],
+                [
+                  867,
+                  8345
+                ],
+                [
+                  868,
+                  8345
+                ],
+                [
+                  869,
+                  8345
+                ]
+              ]
+            }
+          ],
+          "actual_true_host_neck_contacts": 12,
+          "diagonal": 0,
+          "new_wood_forbidden": [],
+          "pass_local": false
+        },
+        {
+          "actual_narrow_tests": 5231,
+          "actual_peer_added": [
+            {
+              "actor": "leaf-2159",
+              "added_pairs": [
+                [
+                  300,
+                  8285
+                ],
+                [
+                  312,
+                  8285
+                ],
+                [
+                  312,
+                  8297
+                ],
+                [
+                  324,
+                  8297
+                ],
+                [
+                  324,
+                  8308
+                ],
+                [
+                  325,
+                  8297
+                ],
+                [
+                  325,
+                  8309
+                ],
+                [
+                  336,
+                  8308
+                ],
+                [
+                  336,
+                  8320
+                ],
+                [
+                  336,
+                  8321
+                ],
+                [
+                  336,
+                  8862
+                ],
+                [
+                  336,
+                  8863
+                ],
+                [
+                  336,
+                  8864
+                ],
+                [
+                  336,
+                  8865
+                ],
+                [
+                  337,
+                  8309
+                ],
+                [
+                  337,
+                  8321
+                ],
+                [
+                  348,
+                  8320
+                ],
+                [
+                  348,
+                  8332
+                ],
+                [
+                  349,
+                  8320
+                ],
+                [
+                  349,
+                  8321
+                ],
+                [
+                  349,
+                  8332
+                ],
+                [
+                  349,
+                  8333
+                ],
+                [
+                  360,
+                  8332
+                ],
+                [
+                  360,
+                  8344
+                ],
+                [
+                  361,
+                  8332
+                ],
+                [
+                  361,
+                  8333
+                ],
+                [
+                  361,
+                  8344
+                ],
+                [
+                  361,
+                  8345
+                ],
+                [
+                  372,
+                  8344
+                ],
+                [
+                  373,
+                  8344
+                ],
+                [
+                  373,
+                  8345
+                ],
+                [
+                  373,
+                  8356
+                ],
+                [
+                  373,
+                  8357
+                ],
+                [
+                  384,
+                  8368
+                ],
+                [
+                  385,
+                  8356
+                ],
+                [
+                  385,
+                  8357
+                ],
+                [
+                  385,
+                  8368
+                ],
+                [
+                  385,
+                  8369
+                ],
+                [
+                  396,
+                  8636
+                ],
+                [
+                  397,
+                  8368
+                ],
+                [
+                  397,
+                  8380
+                ],
+                [
+                  408,
+                  8392
+                ],
+                [
+                  408,
+                  8636
+                ],
+                [
+                  408,
+                  8638
+                ],
+                [
+                  409,
+                  8380
+                ],
+                [
+                  409,
+                  8392
+                ],
+                [
+                  421,
+                  8392
+                ],
+                [
+                  421,
+                  8404
+                ],
+                [
+                  421,
+                  8640
+                ],
+                [
+                  637,
+                  8285
+                ],
+                [
+                  639,
+                  8285
+                ],
+                [
+                  639,
+                  8297
+                ],
+                [
+                  641,
+                  8297
+                ],
+                [
+                  641,
+                  8308
+                ],
+                [
+                  643,
+                  8308
+                ],
+                [
+                  643,
+                  8320
+                ],
+                [
+                  643,
+                  8862
+                ],
+                [
+                  643,
+                  8863
+                ],
+                [
+                  643,
+                  8864
+                ],
+                [
+                  643,
+                  8865
+                ],
+                [
+                  645,
+                  8320
+                ],
+                [
+                  866,
+                  8345
+                ],
+                [
+                  867,
+                  8345
+                ],
+                [
+                  868,
+                  8345
+                ],
+                [
+                  869,
+                  8345
+                ]
+              ]
+            }
+          ],
+          "actual_true_host_neck_contacts": 12,
+          "diagonal": 1,
+          "new_wood_forbidden": [],
+          "pass_local": false
+        }
+      ],
+      "value": 0.12
+    },
+    {
+      "actual_other_peer_checks": [
+        {
+          "actual_narrow_tests": 3767,
+          "actual_peer_added": [],
+          "actual_true_host_neck_contacts": 12,
+          "diagonal": 0,
+          "new_wood_forbidden": [],
+          "pass_local": true
+        },
+        {
+          "actual_narrow_tests": 3716,
+          "actual_peer_added": [],
+          "actual_true_host_neck_contacts": 12,
+          "diagonal": 1,
+          "new_wood_forbidden": [],
+          "pass_local": true
+        }
+      ],
+      "meta": {
+        "actual_blade_pitch_rad": -0.12,
+        "actual_original_petiole_vertices_exact": 18
+      },
+      "mode": "blade",
+      "target_checks": [
+        {
+          "actual_narrow_tests": 3767,
+          "actual_peer_added": [],
+          "actual_true_host_neck_contacts": 12,
+          "diagonal": 0,
+          "new_wood_forbidden": [],
+          "pass_local": true
+        },
+        {
+          "actual_narrow_tests": 3716,
+          "actual_peer_added": [],
+          "actual_true_host_neck_contacts": 12,
+          "diagonal": 1,
+          "new_wood_forbidden": [],
+          "pass_local": true
+        }
+      ],
+      "value": -0.12
+    }
+  ],
+  "original_stage_world_sha256": "58e6e7fcfa13e8ffea8a8795788e6075e7f0fb7fb1d551f6b4ca34cada89e1b1",
+  "pass_local": true,
+  "site": 3802
+}

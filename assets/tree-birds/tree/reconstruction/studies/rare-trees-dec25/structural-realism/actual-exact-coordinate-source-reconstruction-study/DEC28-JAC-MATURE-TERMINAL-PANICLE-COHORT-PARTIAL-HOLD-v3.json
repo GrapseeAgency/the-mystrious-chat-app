@@ -1,0 +1,95 @@
+{
+  "scope": "HELD original whole coverage. Partial subset diagnostic: provisional species fresh actual mature static PRE-AFFINE terminal material support and one terminal panicle per qualified original shoot, NOT multiplication of 2644 old individual anchor actors; original all actors preserved separately. Previous dry capsules and actual new fertile ovary anchors in distinct spatially separated cohorts. Exact donor adaptive peduncle basal mesh, persistent floret support after senescence, physical dry valve/seed release, full crown collision, wind, native and historical young affine remain held.",
+  "actual_source_pass": false,
+  "actual_physical_subset_only": true,
+  "actual_original_whole_coverage_failed": true,
+  "actual_original_individual_actor_count": 2644,
+  "actual_original_flowering_shoot_count": 706,
+  "actual_qualified_terminal_promotion_count": 276,
+  "actual_original_green_dry_pairs": 160,
+  "actual_distinct_previous_and_new_crop_pairs": 31,
+  "actual_selected_frame_rows": [
+    {
+      "source_frame": 451.0,
+      "actual_panicle_bud": 0,
+      "actual_panicle_anthesis": 0,
+      "actual_panicle_flower_senescence": 0,
+      "actual_old_previous_dry": 31,
+      "actual_new_crop_growing": 0
+    },
+    {
+      "source_frame": 493.0,
+      "actual_panicle_bud": 136,
+      "actual_panicle_anthesis": 140,
+      "actual_panicle_flower_senescence": 0,
+      "actual_old_previous_dry": 31,
+      "actual_new_crop_growing": 0
+    },
+    {
+      "source_frame": 601.0,
+      "actual_panicle_bud": 0,
+      "actual_panicle_anthesis": 0,
+      "actual_panicle_flower_senescence": 0,
+      "actual_old_previous_dry": 31,
+      "actual_new_crop_growing": 31
+    },
+    {
+      "source_frame": 738.0,
+      "actual_panicle_bud": 0,
+      "actual_panicle_anthesis": 0,
+      "actual_panicle_flower_senescence": 0,
+      "actual_old_previous_dry": 31,
+      "actual_new_crop_growing": 31
+    },
+    {
+      "source_frame": 798.0,
+      "actual_panicle_bud": 136,
+      "actual_panicle_anthesis": 140,
+      "actual_panicle_flower_senescence": 0,
+      "actual_old_previous_dry": 31,
+      "actual_new_crop_growing": 31
+    },
+    {
+      "source_frame": 840.0,
+      "actual_panicle_bud": 0,
+      "actual_panicle_anthesis": 0,
+      "actual_panicle_flower_senescence": 276,
+      "actual_old_previous_dry": 0,
+      "actual_new_crop_growing": 31
+    }
+  ],
+  "actual_archive_sha256": "cb0fcf32b577684ef003aaf1d323d783cf75cdd62c4be7e241a2831f721de2c5",
+  "actual_archive_bytes": 17518,
+  "actual_array_hashes": {
+    "source_frames": "59f9f5cb2cfa19471e9515803e9c1cbd193a7f08960a77580423eede78f2b2d5",
+    "panicle_axis": "9d5ad2f0b84e053040aa0910f19bfde56fef73446ad6ce24b6d4aadebdb2401a",
+    "panicle_location": "4c6e4b821c2ac620c569c0a307690dd54eb6b88ef3d22fdc9db03c09fff579ea",
+    "panicle_basis": "fc8e3db6d1c9661ca82c47e205f031d47daf46805f2306fd9a7881e15e68718c",
+    "panicle_radius": "325beb86669520d773ff60b05b341e064f42efa2eb45bb48d951d15578cc0b06",
+    "panicle_donor": "e1c2540b79716e8f2e30b84ddd059d2848bfa6cecabeacff9d7b4bde14c3a192",
+    "panicle_stage": "4f864aebe86275d2fc0ccef9f06e9d810db0c539ad9d0a6ea749b985b4771b09",
+    "old_previous_capsule_gate": "0544acb07d81c342a40d9b7324c43af752478a82223c6b05281c117d894ac17d",
+    "new_crop_growth": "544a05630c76a425bd535e2a13765ec17bc96c339828b8690c248cbc4a601691",
+    "old_previous_capsule_base": "71e557ac1ff2a2ec165ebefb515646b33c9b9dbd9810813c59276148fc3fec6c",
+    "new_fertile_ovary_base": "a00cd6c7711d7360e7a651dc329930a1af1bf9cdbcf5fb2ec9f01201b8680521"
+  },
+  "actual_full_receipt_sha256": "be432bf6496b4c632dd42fe54f41dcbabc6308a947c3382664312775fadff122",
+  "actual_full_receipt_bytes": 416031,
+  "actual_terminal_hold_reasons": {
+    "no actual distal terminal representative": 351,
+    "actual two-fan distal stem support failed": 79
+  },
+  "actual_fruit_hold_reasons": {
+    "prior actual socket or same axis terminal panicle unqualified": 96,
+    "previous/new actual anchor envelope too close": 33
+  },
+  "actual_min_previous_new_crop_base_separation_m": 0.13500904491822358,
+  "negative_v1": "Whole coverage >400 failed; 276 supports only. No archive.",
+  "negative_v2": "Partial receipt write failed from variable shadowing after local NPZ generation. Exact v2 negative remains.",
+  "source_scripts": {
+    "compose_dec28_jac_fresh_mature_terminal_panicle_cohort_v1.py": "f8e7ec39667715a96a0c88944c2b4cd3cf48fa5ae40a2fe35df58879e1dacbfc",
+    "audit_dec28_jac_fresh_mature_terminal_panicle_cohort_failure_v1.py": "97457957c45d45f5d3d936e463cabab75999736a47c570aabaf16b2edfdac6d3",
+    "compose_dec28_jac_fresh_mature_terminal_panicle_cohort_partial_v2.py": "f2b29c512f3c955b53c6ca2a71363937e135c9a8d828eb24535edf4950b7738f",
+    "compose_dec28_jac_fresh_mature_terminal_panicle_cohort_partial_v3.py": "afe7cb4da185a9ceb5494c2b798ec13509b600088e04755fdcfa0c74d28c2ff5"
+  }
+}
