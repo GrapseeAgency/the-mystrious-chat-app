@@ -1,0 +1,442 @@
+{
+  "actualBroadphasePairs": [
+    4198,
+    4197,
+    4195
+  ],
+  "actualFiniteRows": 19990,
+  "actualFiniteTriangles": 23198,
+  "actualGeometrySHA256": "8ad8c1b4de2a33721592b736ad7a414f3375fc3ceee6d24073b5f3ca4072fd3b",
+  "actualMaterialCorrection": {
+    "actualAffectedTransitionRows": 8,
+    "actualCorrections": [
+      {
+        "actualDeltaM": [
+          -0.0001285462331292938,
+          -0.00012833165066116517,
+          2.954799039424862e-06
+        ],
+        "actualDeltaNormM": 0.00018166418868481888,
+        "actualResidualM": [
+          -1.7072879612047833e-07,
+          1.6536991772578714e-07,
+          5.774832052832181e-09
+        ],
+        "fixedFaceIDs": [
+          18174,
+          18175,
+          18177
+        ],
+        "originalVertexID": 94895
+      },
+      {
+        "actualDeltaM": [
+          -9.55838220761676e-05,
+          0.00014232792773783613,
+          1.698351496311931e-05
+        ],
+        "actualDeltaNormM": 0.000172284490994801,
+        "actualResidualM": [
+          2.710505431213761e-20
+        ],
+        "fixedFaceIDs": [
+          31641
+        ],
+        "originalVertexID": 94901
+      },
+      {
+        "actualDeltaM": [
+          -0.00013560131528893358,
+          -7.835619487723145e-05,
+          -3.502787356493952e-05
+        ],
+        "actualDeltaNormM": 0.00016048165599285433,
+        "actualResidualM": [
+          -5.0183911802088365e-05,
+          -5.58314005902903e-05
+        ],
+        "fixedFaceIDs": [
+          18176,
+          18177
+        ],
+        "originalVertexID": 94910
+      },
+      {
+        "actualDeltaM": [
+          -0.0002585803918208708,
+          -0.0002675747119481552,
+          1.3391741256022188e-05
+        ],
+        "actualDeltaNormM": 0.00037234310016736114,
+        "actualResidualM": [
+          9.551101141512704e-08,
+          -3.630531550098768e-08,
+          1.369223857714707e-06,
+          -1.42431199101674e-06
+        ],
+        "fixedFaceIDs": [
+          18174,
+          18175,
+          18176,
+          18177
+        ],
+        "originalVertexID": 94911
+      },
+      {
+        "actualDeltaM": [
+          -0.00023774135536341158,
+          -0.00034669856973907584,
+          8.981684866351282e-05
+        ],
+        "actualDeltaNormM": 0.0004298696507233293,
+        "actualResidualM": [
+          1.306374340887895e-07,
+          -1.2653695344956367e-07,
+          -4.4187580472356165e-09
+        ],
+        "fixedFaceIDs": [
+          18174,
+          18175,
+          18177
+        ],
+        "originalVertexID": 94912
+      },
+      {
+        "actualDeltaM": [
+          -4.120788935325482e-05,
+          6.136010645635352e-05,
+          7.321896009471946e-06
+        ],
+        "actualDeltaNormM": 7.4274914812867e-05,
+        "actualResidualM": [
+          0.0
+        ],
+        "fixedFaceIDs": [
+          31641
+        ],
+        "originalVertexID": 94917
+      },
+      {
+        "actualDeltaM": [
+          0.00011691180487817383,
+          -0.0004092789256399219,
+          0.00022151557414618547
+        ],
+        "actualDeltaNormM": 0.0004798403470761448,
+        "actualResidualM": [
+          2.710505431213761e-19,
+          -2.168404344971009e-19
+        ],
+        "fixedFaceIDs": [
+          18220,
+          31641
+        ],
+        "originalVertexID": 94918
+      },
+      {
+        "actualDeltaM": [
+          6.078308022687072e-05,
+          -0.0003793899993973734,
+          0.00028679731555992247
+        ],
+        "actualDeltaNormM": 0.0004794622557584517,
+        "actualResidualM": [
+          0.0
+        ],
+        "fixedFaceIDs": [
+          18220
+        ],
+        "originalVertexID": 94919
+      }
+    ],
+    "actualMaxDisplacementM": 0.0004798403470761448,
+    "actualOriginalPairWitness": [
+      {
+        "fixedOriginalVertexIDs": [
+          8985,
+          8986,
+          9008
+        ],
+        "fixedTriangleID": 18174,
+        "measurements": [
+          {
+            "actualIntrinsicSignedDistanceM": -0.00011941726211432517,
+            "actualOriginalSignedDistanceM": 2.0505391884998933e-05,
+            "measuredCorrectionM": 0.0001399226539993241,
+            "originalVertexID": 94895
+          },
+          {
+            "actualIntrinsicSignedDistanceM": -1.5573178631142492e-05,
+            "actualOriginalSignedDistanceM": 0.0003757883995331064,
+            "measuredCorrectionM": 0.0003913615781642489,
+            "originalVertexID": 94912
+          },
+          {
+            "actualIntrinsicSignedDistanceM": 0.001428632414391704,
+            "actualOriginalSignedDistanceM": 0.0017212097917065558,
+            "measuredCorrectionM": 0.0002925773773148517,
+            "originalVertexID": 94911
+          }
+        ],
+        "movingOriginalVertexIDs": [
+          94895,
+          94912,
+          94911
+        ],
+        "originalPair": [
+          18174,
+          32013
+        ]
+      },
+      {
+        "fixedOriginalVertexIDs": [
+          8985,
+          9008,
+          9007
+        ],
+        "fixedTriangleID": 18175,
+        "measurements": [
+          {
+            "actualIntrinsicSignedDistanceM": -0.00017253428615807663,
+            "actualOriginalSignedDistanceM": -3.147272163998502e-05,
+            "measuredCorrectionM": 0.0001410615645180916,
+            "originalVertexID": 94895
+          },
+          {
+            "actualIntrinsicSignedDistanceM": 8.724109943330366e-06,
+            "actualOriginalSignedDistanceM": 0.00040258458072358477,
+            "measuredCorrectionM": 0.0003938604707802544,
+            "originalVertexID": 94912
+          },
+          {
+            "actualIntrinsicSignedDistanceM": 0.0014418990708394003,
+            "actualOriginalSignedDistanceM": 0.0017375322257313225,
+            "measuredCorrectionM": 0.0002956331548919222,
+            "originalVertexID": 94911
+          }
+        ],
+        "movingOriginalVertexIDs": [
+          94895,
+          94912,
+          94911
+        ],
+        "originalPair": [
+          18175,
+          32013
+        ]
+      },
+      {
+        "fixedOriginalVertexIDs": [
+          8986,
+          8987,
+          9009
+        ],
+        "fixedTriangleID": 18176,
+        "measurements": [
+          {
+            "actualIntrinsicSignedDistanceM": 0.002749062263919133,
+            "actualOriginalSignedDistanceM": 0.0028211865271925776,
+            "measuredCorrectionM": 7.212426327344451e-05,
+            "originalVertexID": 94910
+          },
+          {
+            "actualIntrinsicSignedDistanceM": 0.0005399938591623132,
+            "actualOriginalSignedDistanceM": 0.0007214669666003592,
+            "measuredCorrectionM": 0.000181473107438046,
+            "originalVertexID": 94911
+          }
+        ],
+        "movingOriginalVertexIDs": [
+          94910,
+          94911,
+          15224
+        ],
+        "originalPair": [
+          18176,
+          32042
+        ]
+      },
+      {
+        "fixedOriginalVertexIDs": [
+          8986,
+          9009,
+          9008
+        ],
+        "fixedTriangleID": 18177,
+        "measurements": [
+          {
+            "actualIntrinsicSignedDistanceM": 0.0006135661348698786,
+            "actualOriginalSignedDistanceM": 0.0007010073043837266,
+            "measuredCorrectionM": 8.7441169513848e-05,
+            "originalVertexID": 94895
+          },
+          {
+            "actualIntrinsicSignedDistanceM": -0.001033046915121294,
+            "actualOriginalSignedDistanceM": -0.0007339435094138244,
+            "measuredCorrectionM": 0.00029910340570746957,
+            "originalVertexID": 94912
+          },
+          {
+            "actualIntrinsicSignedDistanceM": 0.0006106241987545863,
+            "actualOriginalSignedDistanceM": 0.0007999103209324412,
+            "measuredCorrectionM": 0.00018928612217785495,
+            "originalVertexID": 94911
+          }
+        ],
+        "movingOriginalVertexIDs": [
+          94895,
+          94912,
+          94911
+        ],
+        "originalPair": [
+          18177,
+          32013
+        ]
+      },
+      {
+        "fixedOriginalVertexIDs": [
+          8986,
+          9009,
+          9008
+        ],
+        "fixedTriangleID": 18177,
+        "measurements": [
+          {
+            "actualIntrinsicSignedDistanceM": 0.002818533712407291,
+            "actualOriginalSignedDistanceM": 0.002898774540403718,
+            "measuredCorrectionM": 8.024082799642715e-05,
+            "originalVertexID": 94910
+          },
+          {
+            "actualIntrinsicSignedDistanceM": 0.0006106241987545863,
+            "actualOriginalSignedDistanceM": 0.0007999103209324412,
+            "measuredCorrectionM": 0.00018928612217785495,
+            "originalVertexID": 94911
+          }
+        ],
+        "movingOriginalVertexIDs": [
+          94910,
+          94911,
+          15224
+        ],
+        "originalPair": [
+          18177,
+          32042
+        ]
+      },
+      {
+        "fixedOriginalVertexIDs": [
+          9008,
+          9009,
+          9031
+        ],
+        "fixedTriangleID": 18220,
+        "measurements": [
+          {
+            "actualIntrinsicSignedDistanceM": 0.000600212588336705,
+            "actualOriginalSignedDistanceM": 0.0010713918319035214,
+            "measuredCorrectionM": 0.0004711792435668164,
+            "originalVertexID": 94918
+          },
+          {
+            "actualIntrinsicSignedDistanceM": 0.0030927821286661945,
+            "actualOriginalSignedDistanceM": 0.0035722443844246462,
+            "measuredCorrectionM": 0.0004794622557584517,
+            "originalVertexID": 94919
+          }
+        ],
+        "movingOriginalVertexIDs": [
+          94918,
+          94919,
+          15230
+        ],
+        "originalPair": [
+          18220,
+          32056
+        ]
+      },
+      {
+        "fixedOriginalVertexIDs": [
+          15228,
+          15241,
+          15240
+        ],
+        "fixedTriangleID": 31641,
+        "measurements": [
+          {
+            "actualIntrinsicSignedDistanceM": 4.701227114904637e-05,
+            "actualOriginalSignedDistanceM": 0.00021929676214384734,
+            "measuredCorrectionM": 0.00017228449099480098,
+            "originalVertexID": 94901
+          },
+          {
+            "actualIntrinsicSignedDistanceM": 0.01275247916684118,
+            "actualOriginalSignedDistanceM": 0.012371338734165306,
+            "measuredCorrectionM": -0.0003811404326758746,
+            "originalVertexID": 94918
+          },
+          {
+            "actualIntrinsicSignedDistanceM": -0.0005118025142369989,
+            "actualOriginalSignedDistanceM": -0.0004375275994241319,
+            "measuredCorrectionM": 7.4274914812867e-05,
+            "originalVertexID": 94917
+          }
+        ],
+        "movingOriginalVertexIDs": [
+          94901,
+          94918,
+          94917
+        ],
+        "originalPair": [
+          31641,
+          32025
+        ]
+      }
+    ],
+    "actualOutsideRowsExact": 19982,
+    "fixedOriginalApertureAndShaftExact": true
+  },
+  "actualMovedRingTriangles": 92,
+  "actualNewIntroducedPairs": [
+    [
+      18176,
+      32042
+    ],
+    [
+      32007,
+      32056
+    ]
+  ],
+  "actualNewVersusPrior": [
+    [
+      18174,
+      32012
+    ],
+    [
+      18176,
+      32043
+    ],
+    [
+      31640,
+      32022
+    ],
+    [
+      32006,
+      32054
+    ],
+    [
+      32007,
+      32056
+    ]
+  ],
+  "actualPreviousIntroducedPairs": 7,
+  "artAccepted": false,
+  "fullSweptClearance": false,
+  "held": true,
+  "kind": "Actual cached original physical material distance correction on seven remaining V5 contact pairs; no factory replay/no native",
+  "nativeStarted": false,
+  "npzSHA256": "68635032454af694fac752005483a4035159d0df493145fd2aec2cd3cc240a18",
+  "priorReceiptSHA256": "ac1ecdccca9863463bb98d846f5a8449bdfa5bdde747da490aaf30fb9799174e",
+  "sourceSHA256": "7f4cf620bc3a7fffc723f71346b508d6f7a72fe4decdaefdd4a87b111353caa1",
+  "uncomputedAerialScopeHeld": true
+}

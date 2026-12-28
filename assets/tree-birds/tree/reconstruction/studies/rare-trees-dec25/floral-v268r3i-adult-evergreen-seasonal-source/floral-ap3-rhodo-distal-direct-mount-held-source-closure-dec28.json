@@ -1,0 +1,17 @@
+{
+  "members": [
+    {
+      "path": "audit_floral_ap3_rhodo_distal_direct_mount_continuity_dec28.py",
+      "sha256": "c5b1664a6c8b9bfc830f3360240ad9f2f8fdfd2b15cc08c7e475978322f65ecd",
+      "size_bytes": 8319
+    },
+    {
+      "path": "floral-ap3-rhodo-distal-direct-mount-continuity-dec28-proof.json",
+      "sha256": "f45e8c1deae41c25fec13b0d166e17f16b3b70750b787511c5b522d50c2fd6ad",
+      "size_bytes": 31244
+    }
+  ],
+  "original_candidate_source_sha256": "b56bdd98a38da739f29101a981439f53eff201049c85c2bd01ddb08dbe688c73",
+  "required_source_correction": "Rigid translation of first dormant trunk ring and all later dormant rings/descendant supports; preserve microgeometry, no compression after advancing cap",
+  "scope": "distinct held direct local wood/bud/leaf mount source, prior full contact audit unchanged"
+}
