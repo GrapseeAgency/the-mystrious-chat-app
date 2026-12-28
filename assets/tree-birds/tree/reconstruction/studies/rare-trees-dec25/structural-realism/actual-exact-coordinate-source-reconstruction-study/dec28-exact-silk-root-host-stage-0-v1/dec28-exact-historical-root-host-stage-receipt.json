@@ -1,0 +1,10 @@
+{
+  "status": "EXACT_HISTORICAL_NUMERIC_STAGE_REPLAY_PASS",
+  "unchanged_generator": "derive_actual_silk_integrated_root_crown_v3.py",
+  "archive": "actual-silk-integrated-root-crown-mature-f738-v3.npz",
+  "sha256": "3ba1f7f78404bf52449e28254f73d4f65c143bfcdd1b36dfd84e001f6cdf5621",
+  "bytes": 74963,
+  "receipt": "actual-silk-integrated-root-crown-mature-f738-source-v3.json",
+  "receipt_sha256": "57ed35ac179fdced32557725971eba8980819cdf0497768c5f087bb521a50d47",
+  "native_and_art_held": true
+}
