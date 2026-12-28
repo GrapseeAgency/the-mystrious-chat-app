@@ -1,0 +1,64 @@
+{
+  "actual_old_vertices_exact": 35535,
+  "audit_sha256": "0bbd260994d2848662c99886822ef74e2d1e1d89784f984008880c2c3908b536",
+  "checks": [
+    {
+      "candidate": {
+        "outside_face_contact_ids": [],
+        "outside_pair_tests": 181,
+        "self_contacts": 0,
+        "self_pair_tests": 116
+      },
+      "degenerate_triangles": 0,
+      "diagonal": 0,
+      "new_outside_contact_count": 0,
+      "old": {
+        "outside_face_contact_ids": [],
+        "outside_pair_tests": 788,
+        "self_contacts": 16,
+        "self_pair_tests": 409
+      },
+      "pass_local": true
+    },
+    {
+      "candidate": {
+        "outside_face_contact_ids": [],
+        "outside_pair_tests": 160,
+        "self_contacts": 0,
+        "self_pair_tests": 123
+      },
+      "degenerate_triangles": 0,
+      "diagonal": 1,
+      "new_outside_contact_count": 0,
+      "old": {
+        "outside_face_contact_ids": [],
+        "outside_pair_tests": 717,
+        "self_contacts": 24,
+        "self_pair_tests": 426
+      },
+      "pass_local": true
+    }
+  ],
+  "max_new_cross_edge_m": 0.026678144789902363,
+  "native_acceptance": false,
+  "new_bridge_faces": 24,
+  "new_faces_sha256": "b7153c70f11090ff98615be2abd964c14aa4178c94bca142274b5b376773c08e",
+  "new_parent_aperture_height_m": 0.030747363020068242,
+  "new_raw_sha256": "a22f94dcdf78b0ed188ca8d82a64002340d7ec95739e9d02a9ad5e3894efe65c",
+  "old_bridge_faces": 40,
+  "old_parent_aperture_height_m": 0.10601119888853491,
+  "outside_coordinate_faces_exact": 35813,
+  "pass_local": true,
+  "prior_diagnosis_sha256": "ea6341ecff152d831295ea75f769ecd1573e1c35057b6c991171f02cd0b5c015",
+  "restored_original_bole_quads": 28,
+  "restored_real_bole_vertices": 21,
+  "scope": "actual distinct compact Cam root6 parent aperture restored native vascular bole points, f115 only",
+  "source_sha256": "985a03d623fb3e6078166f6f774b0df642594b9960d08069b7482d2e89c94dc3",
+  "topology": {
+    "connected": true,
+    "edges": 71483,
+    "euler": 2,
+    "faces": 35865,
+    "vertices": 35620
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "audit_sha256": "db622123b5ec56477879e5bbea649b641663c9a4321586f0e004b0987d409d29",
+  "dates": [
+    {
+      "actual_old_vertices_exact": 35535,
+      "checks": [
+        {
+          "candidate": {
+            "outside_face_contact_ids": [],
+            "outside_pair_tests": 210,
+            "self_contacts": 0,
+            "self_pair_tests": 118
+          },
+          "degenerate_triangles": 0,
+          "diagonal": 0,
+          "new_outside_contact_count": 0,
+          "old": {
+            "outside_face_contact_ids": [],
+            "outside_pair_tests": 901,
+            "self_contacts": 16,
+            "self_pair_tests": 396
+          },
+          "pass_local": true
+        },
+        {
+          "candidate": {
+            "outside_face_contact_ids": [],
+            "outside_pair_tests": 186,
+            "self_contacts": 0,
+            "self_pair_tests": 121
+          },
+          "degenerate_triangles": 0,
+          "diagonal": 1,
+          "new_outside_contact_count": 0,
+          "old": {
+            "outside_face_contact_ids": [],
+            "outside_pair_tests": 835,
+            "self_contacts": 24,
+            "self_pair_tests": 415
+          },
+          "pass_local": true
+        }
+      ],
+      "frame": 105,
+      "new_aperture_height_m": 0.030548596491266664,
+      "new_faces_sha256": "b7153c70f11090ff98615be2abd964c14aa4178c94bca142274b5b376773c08e",
+      "new_raw_sha256": "ab8d31591d9dd779af67857f2aca6ae634acbc421487eb992bc6c9843bc88c26",
+      "outside_coordinate_faces_exact": 35813
+    },
+    {
+      "actual_old_vertices_exact": 35535,
+      "checks": [
+        {
+          "candidate": {
+            "outside_face_contact_ids": [],
+            "outside_pair_tests": 162,
+            "self_contacts": 0,
+            "self_pair_tests": 114
+          },
+          "degenerate_triangles": 0,
+          "diagonal": 0,
+          "new_outside_contact_count": 0,
+          "old": {
+            "outside_face_contact_ids": [],
+            "outside_pair_tests": 649,
+            "self_contacts": 16,
+            "self_pair_tests": 431
+          },
+          "pass_local": true
+        },
+        {
+          "candidate": {
+            "outside_face_contact_ids": [],
+            "outside_pair_tests": 146,
+            "self_contacts": 0,
+            "self_pair_tests": 117
+          },
+          "degenerate_triangles": 0,
+          "diagonal": 1,
+          "new_outside_contact_count": 0,
+          "old": {
+            "outside_face_contact_ids": [],
+            "outside_pair_tests": 589,
+            "self_contacts": 26,
+            "self_pair_tests": 443
+          },
+          "pass_local": true
+        }
+      ],
+      "frame": 125,
+      "new_aperture_height_m": 0.031071204806879135,
+      "new_faces_sha256": "b7153c70f11090ff98615be2abd964c14aa4178c94bca142274b5b376773c08e",
+      "new_raw_sha256": "80c5dd44c652ba12fe0a4e84b27b5ba1e974b48d57668543750f121f7cb88f19",
+      "outside_coordinate_faces_exact": 35813
+    }
+  ],
+  "native_acceptance": false,
+  "pass_local": true,
+  "prior_local_sha256": "9f3488eae2757d6ed3e57ee1f500352fad814cc7eec8516de4025af22d7f6880",
+  "scope": "actual Cam root6 compact appendix local source at two independent nearby dates, not full-life clearance",
+  "source_sha256": "985a03d623fb3e6078166f6f774b0df642594b9960d08069b7482d2e89c94dc3"
+}

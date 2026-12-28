@@ -1,0 +1,91 @@
+{
+  "actual_changed_vertices": 39,
+  "audit_sha256": "61b679c7800e74151d98859f658e5b5e4c570d1bac3d0db97d48022a1cf83264",
+  "baseline_raw_sha256": "dbca6865f7fbf5aaecd0a77792e4dfae14f8d84bb38d136963eaa4454dcc9f6a",
+  "botanical_basis": [
+    "https://landscapeplants.oregonstate.edu/plants/camellia-japonica",
+    "https://ucanr.edu/blog/real-dirt/article/camellias-brighten-winter-garden"
+  ],
+  "native_acceptance": false,
+  "new_faces_sha256": "6b24a792bf6beb2331dce9a38ded5b5522c1446f7a0704f3d056da7e5605a268",
+  "new_raw_sha256": "2c39345922c9f16a83407440c50cebb8e1299f243eab866ae335d779cfc305a3",
+  "original_parent_hole_and_distal_vertices_unchanged": true,
+  "pass_local": true,
+  "previous_native_author_receipt_sha256": "360ae912d758409a6a3f11c1000b4b751ec2fdcc7173838fe2a413bc3188ed65",
+  "previous_root_source_proof_sha256": "8699fdfbcfd6bef34b121f322581930baf3737b06278e55ec95544a0f5a0b041",
+  "root_rows": [
+    {
+      "actual_changed_faces": 73,
+      "actual_changed_vertices": 39,
+      "axis": 4,
+      "checks": [
+        {
+          "diagonal": 0,
+          "new": {
+            "outside_face_contact_ids": [],
+            "outside_pair_tests": 2085,
+            "self_contacts": 0,
+            "self_pair_tests": 393
+          },
+          "new_collapses": 0,
+          "new_exposed": {
+            "sampled_clipped_area_m2": 0.004902434496795182,
+            "sampled_visible_radius_m": 0.07756465801045932
+          },
+          "new_normal_reversals": 0,
+          "new_outside_face_ids": [],
+          "old": {
+            "outside_face_contact_ids": [],
+            "outside_pair_tests": 1973,
+            "self_contacts": 0,
+            "self_pair_tests": 329
+          },
+          "old_exposed": {
+            "sampled_clipped_area_m2": 0.004773822675901224,
+            "sampled_visible_radius_m": 0.07756465801045932
+          },
+          "pass_local": true
+        },
+        {
+          "diagonal": 1,
+          "new": {
+            "outside_face_contact_ids": [],
+            "outside_pair_tests": 2170,
+            "self_contacts": 0,
+            "self_pair_tests": 416
+          },
+          "new_collapses": 0,
+          "new_exposed": {
+            "sampled_clipped_area_m2": 0.004903936569361935,
+            "sampled_visible_radius_m": 0.07756465801045932
+          },
+          "new_normal_reversals": 0,
+          "new_outside_face_ids": [],
+          "old": {
+            "outside_face_contact_ids": [],
+            "outside_pair_tests": 2068,
+            "self_contacts": 0,
+            "self_pair_tests": 345
+          },
+          "old_exposed": {
+            "sampled_clipped_area_m2": 0.004774738765996713,
+            "sampled_visible_radius_m": 0.07756465801045932
+          },
+          "pass_local": true
+        }
+      ],
+      "new_first_ring_crest_m": 0.008987052708395109,
+      "old_first_ring_crest_m": 0.013941334516474366
+    }
+  ],
+  "scope": "actual Camellia f115 root4 fan-protected V2 shallow crest source correction of prior native-reopened grade source; not visual/full lifecycle acceptance",
+  "source_sha256": "131017387cd5d1e44f1d2622539f501e9cfd2803823041ccd129b9c25800b54a",
+  "topology": {
+    "connected": true,
+    "edges": 71450,
+    "euler": 2,
+    "faces": 35853,
+    "vertices": 35599
+  },
+  "unchanged_organ_source_tracks": true
+}

@@ -1,0 +1,30 @@
+{
+  "members": [
+    {
+      "path": "floral_ap3_camellia_shallow_root_crest_v2_dec28.py",
+      "sha256": "131017387cd5d1e44f1d2622539f501e9cfd2803823041ccd129b9c25800b54a",
+      "size_bytes": 1341
+    },
+    {
+      "path": "audit_floral_ap3_camellia_shallow_root_crest_v2_dec28.py",
+      "sha256": "61b679c7800e74151d98859f658e5b5e4c570d1bac3d0db97d48022a1cf83264",
+      "size_bytes": 5673
+    },
+    {
+      "path": "floral-ap3-camellia-shallow-root-crest-v2-dec28-proof.json",
+      "sha256": "1016aa40b446f0f853db366467a6cef197eee3b3cb933e88ea13b1c728f1fbad",
+      "size_bytes": 3312
+    },
+    {
+      "path": "audit_floral_ap3_camellia_shallow_crest_contact_localization_dec28.py",
+      "sha256": "a05e6713d6d4eca1ad627bdddb6cf572a32f474d8208ae5349ab3eeff1f682a0",
+      "size_bytes": 3580
+    },
+    {
+      "path": "floral-ap3-camellia-shallow-crest-contact-localization-dec28-proof.json",
+      "sha256": "d68c0cfb5b87d63b54b5cb213f0c4366a4f51b423663d94adc723626a5df47d3",
+      "size_bytes": 25860
+    }
+  ],
+  "scope": "actual Cam root4 fan-protected local crest geometry pass; root6 prior held unchanged; no native or full-life acceptance"
+}

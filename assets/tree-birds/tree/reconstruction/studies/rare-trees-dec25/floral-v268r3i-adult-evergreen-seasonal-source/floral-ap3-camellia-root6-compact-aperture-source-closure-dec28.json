@@ -1,0 +1,20 @@
+{
+  "members": [
+    {
+      "path": "floral_ap3_camellia_root6_compact_aperture_dec28.py",
+      "sha256": "985a03d623fb3e6078166f6f774b0df642594b9960d08069b7482d2e89c94dc3",
+      "size_bytes": 2301
+    },
+    {
+      "path": "audit_floral_ap3_camellia_root6_compact_aperture_dec28.py",
+      "sha256": "0bbd260994d2848662c99886822ef74e2d1e1d89784f984008880c2c3908b536",
+      "size_bytes": 4480
+    },
+    {
+      "path": "floral-ap3-camellia-root6-compact-aperture-dec28-proof.json",
+      "sha256": "9f3488eae2757d6ed3e57ee1f500352fad814cc7eec8516de4025af22d7f6880",
+      "size_bytes": 2027
+    }
+  ],
+  "scope": "Actual compact Camellia root6 source local f115 pass; full lifecycle, native, and visual remain unverified"
+}

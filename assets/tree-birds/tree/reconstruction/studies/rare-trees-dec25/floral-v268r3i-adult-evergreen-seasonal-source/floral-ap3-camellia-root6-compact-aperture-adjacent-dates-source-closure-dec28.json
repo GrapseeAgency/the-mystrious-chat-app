@@ -1,0 +1,15 @@
+{
+  "members": [
+    {
+      "path": "audit_floral_ap3_camellia_root6_compact_aperture_adjacent_dates_dec28.py",
+      "sha256": "db622123b5ec56477879e5bbea649b641663c9a4321586f0e004b0987d409d29",
+      "size_bytes": 4055
+    },
+    {
+      "path": "floral-ap3-camellia-root6-compact-aperture-adjacent-dates-dec28-proof.json",
+      "sha256": "bec1c47832b959baebe9f706d75eaccc1a61b9979d1103ff20175af51de1805b",
+      "size_bytes": 3327
+    }
+  ],
+  "scope": "Cam actual compact root6 aperture local source f105/f125 alongside f115 pass; no native/full-life"
+}
