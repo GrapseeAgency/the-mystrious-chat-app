@@ -1,0 +1,25 @@
+{
+  "members": [
+    {
+      "path": "guard_floral_dec28_cam_compact_crown_undenoised_draft.py",
+      "sha256": "fcd21418a280d3ea9dd30c85a6954cf951bdff7b4b5b586a953f5cabb6210da2",
+      "size_bytes": 14027
+    },
+    {
+      "path": "guard_floral_dec28_cam_compact_crown_future_draft_template.py",
+      "sha256": "93bdb966765007dad15388795a6070c310b87068584954b68656b9aeb7d9032c",
+      "size_bytes": 12238
+    },
+    {
+      "path": "floral-dec28-cam-compact-crown-undenoised-draft-source-audit.json",
+      "sha256": "63f5bb02db2999cad2c05ac21fff9772cf9b7a3880c39653ad5ea8b0750c1144",
+      "size_bytes": 1649
+    },
+    {
+      "path": "prepare_floral_dec28_cam_compact_crown_exact_draft_guard.py",
+      "sha256": "505743a3c95c352b5cf6e549234b2bb3ebea5527cabce19067c179d3a7d0166d",
+      "size_bytes": 6141
+    }
+  ],
+  "scope": "distinct exact Cam compact crown actual matched undenoised optical source, no execution"
+}

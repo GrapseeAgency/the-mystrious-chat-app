@@ -1,0 +1,339 @@
+{
+  "actual_geometry_key_sha256": "0e9bfb6030ec4e283d5c54b03c2485c66700fd9365781bed650c19ad7697ac12",
+  "actual_original_existing_leader_rings": [
+    38,
+    42,
+    46,
+    50,
+    54,
+    58,
+    64,
+    68,
+    72,
+    76
+  ],
+  "actual_previous_all28_sha256": "8fddc736a6376d248f6f7356cc39eea7f50f8e7b345e9e8097a0af8ecb7d5aca",
+  "actual_proposed_real_axillary_sites": [
+    {
+      "actual_candidate_matrix": [
+        [
+          -0.11208955450438818,
+          -0.9886535334644855,
+          0.10000061269409838
+        ],
+        [
+          0.816643291689724,
+          -0.14898611722728444,
+          -0.5575812685265796
+        ],
+        [
+          0.5661533943280563,
+          0.01916579353236182,
+          0.8240770634164593
+        ]
+      ],
+      "actual_existing_ref_actor": 0,
+      "actual_host_m": [
+        -0.00911049172282219,
+        0.002667451975867152,
+        0.38423269987106323
+      ],
+      "actual_new_leaf_birth_formula": "original .065 + site.t*.059",
+      "actual_old_branch_start": 0.2671915119951236,
+      "actual_parent_angular_sides": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "actual_parent_aperture_rings": [
+        29,
+        31
+      ],
+      "actual_physical_source_checks": [
+        {
+          "all_prior_peers_checked": 28,
+          "diag": 0,
+          "intentional_2mm_proximal_hits": 5,
+          "peer_contacts": {},
+          "wood_contacts": []
+        },
+        {
+          "all_prior_peers_checked": 28,
+          "diag": 1,
+          "intentional_2mm_proximal_hits": 5,
+          "peer_contacts": {},
+          "wood_contacts": []
+        }
+      ],
+      "actual_radial_dot": 0.9999999999999998,
+      "actual_source_dormant_axis": 12,
+      "actual_source_material_ring": 28,
+      "actual_source_material_side": 22,
+      "actual_source_new_actor": {
+        "age": 0.08565,
+        "branch": 0,
+        "display_weight": 0.782212473016934,
+        "host": 1152,
+        "index": 83128,
+        "kind": "leaf",
+        "phase": 0.08493075537612971,
+        "roll": 0.23898214454053873,
+        "scale": 0.782212473016934,
+        "source_parent_latent_axis": 12,
+        "spin": 0.0,
+        "spur": -1,
+        "tilt": 0.5082706809262049,
+        "variant": 0
+      },
+      "held": false
+    },
+    {
+      "actual_candidate_matrix": [
+        [
+          0.021177665811579063,
+          0.9996804824369858,
+          -0.0137999820771048
+        ],
+        [
+          0.5490394863808971,
+          -9.342917787219046e-05,
+          0.8357964068273981
+        ],
+        [
+          0.8355280658753326,
+          -0.02527695206198839,
+          -0.548866037234116
+        ]
+      ],
+      "actual_existing_ref_actor": 1,
+      "actual_host_m": [
+        0.026668280363082886,
+        0.005707146134227514,
+        0.4358315169811249
+      ],
+      "actual_new_leaf_birth_formula": "original .065 + site.t*.059",
+      "actual_old_branch_start": 0.28697743950891014,
+      "actual_parent_angular_sides": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        39,
+        40,
+        41
+      ],
+      "actual_parent_aperture_rings": [
+        33,
+        34
+      ],
+      "actual_physical_source_checks": [
+        {
+          "all_prior_peers_checked": 29,
+          "diag": 0,
+          "intentional_2mm_proximal_hits": 5,
+          "peer_contacts": {},
+          "wood_contacts": []
+        },
+        {
+          "all_prior_peers_checked": 29,
+          "diag": 1,
+          "intentional_2mm_proximal_hits": 5,
+          "peer_contacts": {},
+          "wood_contacts": []
+        }
+      ],
+      "actual_radial_dot": 1.0,
+      "actual_source_dormant_axis": 13,
+      "actual_source_material_ring": 32,
+      "actual_source_material_side": 0,
+      "actual_source_new_actor": {
+        "age": 0.08801,
+        "branch": 0,
+        "display_weight": 0.8126221932267026,
+        "host": 1292,
+        "index": 83129,
+        "kind": "leaf",
+        "phase": 0.6729970816033018,
+        "roll": -0.33439547929121627,
+        "scale": 0.8126221932267026,
+        "source_parent_latent_axis": 13,
+        "spin": 2.399963229728653,
+        "spur": -1,
+        "tilt": 0.36519061652925666,
+        "variant": 1
+      },
+      "held": false
+    },
+    {
+      "actual_candidate_matrix": [
+        [
+          0.37909243849263957,
+          -0.825558103069841,
+          0.4180224175010593
+        ],
+        [
+          0.6124105933544094,
+          0.5624861793432453,
+          0.5554840800555302
+        ],
+        [
+          -0.693716215916137,
+          0.04542154228517661,
+          0.7188147850951809
+        ]
+      ],
+      "actual_existing_ref_actor": 6,
+      "actual_host_m": [
+        0.0299576036632061,
+        0.004065574612468481,
+        1.0485914945602417
+      ],
+      "actual_new_leaf_birth_formula": "original .065 + site.t*.059",
+      "actual_old_branch_start": 0.5810670211861348,
+      "actual_parent_angular_sides": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "actual_parent_aperture_rings": [
+        80,
+        81
+      ],
+      "actual_physical_source_checks": [
+        {
+          "all_prior_peers_checked": 30,
+          "diag": 0,
+          "intentional_2mm_proximal_hits": 3,
+          "peer_contacts": {},
+          "wood_contacts": []
+        },
+        {
+          "all_prior_peers_checked": 30,
+          "diag": 1,
+          "intentional_2mm_proximal_hits": 3,
+          "peer_contacts": {},
+          "wood_contacts": []
+        }
+      ],
+      "actual_radial_dot": 1.0,
+      "actual_source_dormant_axis": 30,
+      "actual_source_material_ring": 79,
+      "actual_source_material_side": 17,
+      "actual_source_new_actor": {
+        "age": 0.12046,
+        "branch": 0,
+        "display_weight": 0.8783283259428062,
+        "host": 3261,
+        "index": 83130,
+        "kind": "leaf",
+        "phase": 0.11260658854321903,
+        "roll": 0.4566901154443728,
+        "scale": 0.8783283259428062,
+        "source_parent_latent_axis": 30,
+        "spin": 14.399779378371917,
+        "spur": -1,
+        "tilt": 0.4734157081768714,
+        "variant": 2
+      },
+      "held": false
+    },
+    {
+      "actual_candidate_matrix": [
+        [
+          -0.9969910450564858,
+          -0.07589814869185191,
+          -0.01575839783499156
+        ],
+        [
+          0.07663407435207815,
+          -0.9956481656949531,
+          -0.05302781153767474
+        ],
+        [
+          -0.011665107173810724,
+          -0.05407588347336107,
+          0.9984686895948209
+        ]
+      ],
+      "actual_existing_ref_actor": 7,
+      "actual_host_m": [
+        0.03197373449802399,
+        9.873555973172188e-05,
+        1.0745402574539185
+      ],
+      "actual_new_leaf_birth_formula": "original .065 + site.t*.059",
+      "actual_old_branch_start": 0.609776887455543,
+      "actual_parent_angular_sides": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "actual_parent_aperture_rings": [
+        82,
+        83
+      ],
+      "actual_physical_source_checks": [
+        {
+          "all_prior_peers_checked": 31,
+          "diag": 0,
+          "intentional_2mm_proximal_hits": 5,
+          "peer_contacts": {},
+          "wood_contacts": []
+        },
+        {
+          "all_prior_peers_checked": 31,
+          "diag": 1,
+          "intentional_2mm_proximal_hits": 6,
+          "peer_contacts": {},
+          "wood_contacts": []
+        }
+      ],
+      "actual_radial_dot": 0.9999999999999998,
+      "actual_source_dormant_axis": 31,
+      "actual_source_material_ring": 81,
+      "actual_source_material_side": 31,
+      "actual_source_new_actor": {
+        "age": 0.12193499999999999,
+        "branch": 0,
+        "display_weight": 0.9271303338066523,
+        "host": 3359,
+        "index": 83131,
+        "kind": "leaf",
+        "phase": 0.42111371585563706,
+        "roll": -0.05564136704729283,
+        "scale": 0.9271303338066523,
+        "source_parent_latent_axis": 31,
+        "spin": 16.799742608100573,
+        "spur": -1,
+        "tilt": 0.14440851990003312,
+        "variant": 3
+      },
+      "held": false
+    }
+  ],
+  "held_axes": [],
+  "prior_shallow_distal_candidate_sha256": "1ae3e8ed581b0f92ffb2baa2b4a56b8fba417f10ea798da9ca9b3e1d74603148",
+  "qualified_new_actors": 4,
+  "references": [
+    "https://trees.umn.edu/ginkgo-ginkgo-biloba",
+    "https://research.fs.usda.gov/treesearch/32795"
+  ],
+  "schema": "anuxeve.ginkgo.dec28.actual_young236_real_axillary_fan_nodes",
+  "scope": "New candidate fan actors at actual existing dormant source axillary sites; not original row recovery. Established biological main leaf age formula and original template donor phase and shape, previous 28 actual actors unchanged. Both source diagonals only, no optical, native or lifecycle claim.",
+  "source_actor_count": 32
+}

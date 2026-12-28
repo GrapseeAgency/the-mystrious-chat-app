@@ -1,0 +1,42 @@
+{
+  "actual_local_checks": 5670,
+  "actual_original_seed_count": 945,
+  "actual_pair_tests": 1194380,
+  "files": {
+    "audit_floral_ap3_rhodo_remaining_young_seed_dec28.py": {
+      "bytes": 3836,
+      "sha256": "09bc89bc6747eaf4e670fc5880e6be78b840bdbcc666a80fbbb3cf5d698f4251"
+    },
+    "floral-ap3-rhodo-young-seed-variant1-source-dec28-proof.json": {
+      "bytes": 308141,
+      "sha256": "7e9ca88e740c6e1f8bda25403a7f5189eb11a00a4be0f7f661e5182e8f46b4c1"
+    },
+    "floral-ap3-rhodo-young-seed-variant2-source-dec28-proof.json": {
+      "bytes": 307484,
+      "sha256": "a4ab923ef8f691ef5d6073fd25a70ee6d94461474444d084012c7b9d7da3cee9"
+    },
+    "floral-ap3-rhodo-young-seed-variant3-source-dec28-proof.json": {
+      "bytes": 308127,
+      "sha256": "878e71d593cf447dc3cce557fb937386b14860abe385693e11043f1a0a80dee5"
+    },
+    "floral-ap3-rhodo-young-seed-variant4-source-dec28-proof.json": {
+      "bytes": 308265,
+      "sha256": "c8581f200be0709b4c01dead6d41474bd5945f14f7fb8d3419c03cdefe7c5ae6"
+    },
+    "floral-ap3-rhodo-young-seed-variant5-source-dec28-proof.json": {
+      "bytes": 307836,
+      "sha256": "bca0f1b89f5e9128114795b7a1a39b54b3a4eab4c5070f44682ba807ccd0c8dc"
+    },
+    "floral-ap3-rhodo-young-seed-variant6-source-dec28-proof.json": {
+      "bytes": 308027,
+      "sha256": "39bdbb2cfac772e2a3173056d89bb964b4f63788f5aa528c45b182635be49602"
+    },
+    "floral-ap3-rhodo-young-seed-variant7-source-dec28-proof.json": {
+      "bytes": 307979,
+      "sha256": "da658a323b86313a7fc1bc94a7ed53fbe5a9da1d54eeffde7ea96809c2ba709e"
+    }
+  },
+  "native_acceptance": false,
+  "prior_variant0_seed_sha256": "c4fbe61cb2bdc066be9177e0e2aec8b0cfc1b0251376d8aee52809e471d69aee",
+  "scope": "All remaining seven original Rhodo representative seed donors, actual measured young/mature inner bounds and finite source wall/peer tests. No observed seed timing/native/full life."
+}

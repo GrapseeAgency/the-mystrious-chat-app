@@ -1,0 +1,1757 @@
+{
+  "actualAllOwnBladePetioleContact": true,
+  "actualComposedDonorFaces": 2687,
+  "actualComposedDonorFoldSHA256": "7d303aea3d0dd53192c06091f6d279ba00c938c656b536ac1cffbfc8df38695a",
+  "actualComposedDonorOpenSHA256": "d729fc06f5ae959c21d37a07bfd35eb63f1f8f950bed343c90fb387029ab7fee",
+  "actualComposedDonorVertices": 2075,
+  "actualNoNewPetioleWoodContacts": true,
+  "actualOriginalSourceActorCount": 51,
+  "actualPreviousRibTubeStrictHoldMaintained": true,
+  "actualRows": [
+    {
+      "actor": [
+        "juvenile leaf",
+        0
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        823
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        823
+      ],
+      "actualOriginalSourceLocalFold": 0.36165765774607334,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        1
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        1103
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        1103
+      ],
+      "actualOriginalSourceLocalFold": 0.13334229443545564,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        2
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        1320
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        1320
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        3
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        1601,
+        1602
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        1601,
+        1602
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        4
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        1820
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        1820
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        5
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2040
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2040
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        6
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2199
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2199
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        3
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2159
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2159
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        4
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        5
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2281
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2281
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        6
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        7
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2330
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2330
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        8
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2418,
+        2419
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2418,
+        2419
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        9
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2492
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2492
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        10
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2516
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2516
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        11
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2541
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2541
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        12
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2565
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2565
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        13
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2525,
+        2526
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2525,
+        2526
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        14
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2614
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2614
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        15
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2712
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2712
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        16
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2736
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2736
+      ],
+      "actualOriginalSourceLocalFold": 0.009446802417860112,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        17
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2760,
+        2761
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2760,
+        2761
+      ],
+      "actualOriginalSourceLocalFold": 0.18839073944988027,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        18
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2977
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2977
+      ],
+      "actualOriginalSourceLocalFold": 0.21913539582684105,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        19
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        4458,
+        4459
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        4458,
+        4459
+      ],
+      "actualOriginalSourceLocalFold": 0.8784205997607291,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        60
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        11013
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        11013
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        61
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        11021
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        11021
+      ],
+      "actualOriginalSourceLocalFold": 0.11500751212647198,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        62
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        11029
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        11029
+      ],
+      "actualOriginalSourceLocalFold": 0.12066042170626645,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        63
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        11038
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        11038
+      ],
+      "actualOriginalSourceLocalFold": 0.39085455683544656,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        64
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        11046
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        11046
+      ],
+      "actualOriginalSourceLocalFold": 0.7405109158792466,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        65
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        11033
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        11033
+      ],
+      "actualOriginalSourceLocalFold": 0.4623541351536975,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        66
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        11041
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        11041
+      ],
+      "actualOriginalSourceLocalFold": 0.818883250846993,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        67
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        11071
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        11071
+      ],
+      "actualOriginalSourceLocalFold": 0.7185820149964439,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        68
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [],
+      "actualOriginalSourceLocalFold": 0.9725598473320247,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        69
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        11066
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        11066
+      ],
+      "actualOriginalSourceLocalFold": 0.9214907235178249,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        0
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        594
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        594
+      ],
+      "actualOriginalSourceLocalFold": 0.13093911174977066,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        1
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        682
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        682
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        2
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        1091
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        1091
+      ],
+      "actualOriginalSourceLocalFold": 0.08601147014471602,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        3
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        1435
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        1435
+      ],
+      "actualOriginalSourceLocalFold": 0.09848408894439137,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        4
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        1267,
+        1268
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        1267,
+        1268
+      ],
+      "actualOriginalSourceLocalFold": 0.0024515911480603165,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        5
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        1804
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        1804
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        6
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        1700
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        1700
+      ],
+      "actualOriginalSourceLocalFold": 0.00948007471332405,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        7
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2173
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2173
+      ],
+      "actualOriginalSourceLocalFold": 0.2786356038489385,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        8
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2069
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2069
+      ],
+      "actualOriginalSourceLocalFold": 0.07161125982302191,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        9
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2286
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2286
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        10
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2310
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2310
+      ],
+      "actualOriginalSourceLocalFold": 0.1907138695639709,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        11
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2463
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2463
+      ],
+      "actualOriginalSourceLocalFold": 0.08371374276856784,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        12
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2423
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2423
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        13
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2703,
+        2704
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2703,
+        2704
+      ],
+      "actualOriginalSourceLocalFold": 0.007273263454853026,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        14
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        2600
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2600
+      ],
+      "actualOriginalSourceLocalFold": 0.0787566153562313,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        15
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        3904,
+        3905
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        3904,
+        3905
+      ],
+      "actualOriginalSourceLocalFold": 0.4652825816227951,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        16
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 30,
+      "actualCandidatePetioleWoodFaces": [
+        3289
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        3289
+      ],
+      "actualOriginalSourceLocalFold": 0.20885465343377396,
+      "actualRemovedWoodFaces": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        0
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        823
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        823
+      ],
+      "actualOriginalSourceLocalFold": 0.36165765774607334,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        1
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        1103
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        1103
+      ],
+      "actualOriginalSourceLocalFold": 0.13334229443545564,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        2
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        1320
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        1320
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        3
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        1601,
+        1602
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        1601,
+        1602
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        4
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        1820
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        1820
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        5
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2040
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2040
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        6
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2199
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2199
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        3
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2159
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2159
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        4
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        5
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2281
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2281
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        6
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        7
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2330
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2330
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        8
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2418,
+        2419
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2418,
+        2419
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        9
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2492
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2492
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        10
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2516
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2516
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        11
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2541
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2541
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        12
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2565
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2565
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        13
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2525,
+        2526
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2525,
+        2526
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        14
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2614
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2614
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        15
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2712
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2712
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        16
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2736
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2736
+      ],
+      "actualOriginalSourceLocalFold": 0.009446802417860112,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        17
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2760,
+        2761
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2760,
+        2761
+      ],
+      "actualOriginalSourceLocalFold": 0.18839073944988027,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        18
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2977
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2977
+      ],
+      "actualOriginalSourceLocalFold": 0.21913539582684105,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        19
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 31,
+      "actualCandidatePetioleWoodFaces": [
+        4458,
+        4459
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        4458,
+        4459
+      ],
+      "actualOriginalSourceLocalFold": 0.8784205997607291,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        60
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        11013
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        11013
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        61
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        11021
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        11021
+      ],
+      "actualOriginalSourceLocalFold": 0.11500751212647198,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        62
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        11029
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        11029
+      ],
+      "actualOriginalSourceLocalFold": 0.12066042170626645,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        63
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        11038
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        11038
+      ],
+      "actualOriginalSourceLocalFold": 0.39085455683544656,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        64
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        11046
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        11046
+      ],
+      "actualOriginalSourceLocalFold": 0.7405109158792466,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        65
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        11033
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        11033
+      ],
+      "actualOriginalSourceLocalFold": 0.4623541351536975,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        66
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 31,
+      "actualCandidatePetioleWoodFaces": [
+        11041
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        11041
+      ],
+      "actualOriginalSourceLocalFold": 0.818883250846993,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        67
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        11071
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        11071
+      ],
+      "actualOriginalSourceLocalFold": 0.7185820149964439,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        68
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 31,
+      "actualCandidatePetioleWoodFaces": [],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [],
+      "actualOriginalSourceLocalFold": 0.9725598473320247,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        69
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 31,
+      "actualCandidatePetioleWoodFaces": [
+        11066
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        11066
+      ],
+      "actualOriginalSourceLocalFold": 0.9214907235178249,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        0
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        594
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        594
+      ],
+      "actualOriginalSourceLocalFold": 0.13093911174977066,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        1
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        682
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        682
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        2
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        1091
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        1091
+      ],
+      "actualOriginalSourceLocalFold": 0.08601147014471602,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        3
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        1435
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        1435
+      ],
+      "actualOriginalSourceLocalFold": 0.09848408894439137,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        4
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        1267,
+        1268
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        1267,
+        1268
+      ],
+      "actualOriginalSourceLocalFold": 0.0024515911480603165,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        5
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        1804
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        1804
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        6
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        1700
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        1700
+      ],
+      "actualOriginalSourceLocalFold": 0.00948007471332405,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        7
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2173
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2173
+      ],
+      "actualOriginalSourceLocalFold": 0.2786356038489385,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        8
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2069
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2069
+      ],
+      "actualOriginalSourceLocalFold": 0.07161125982302191,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        9
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2286
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2286
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        10
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2310
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2310
+      ],
+      "actualOriginalSourceLocalFold": 0.1907138695639709,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        11
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2463
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2463
+      ],
+      "actualOriginalSourceLocalFold": 0.08371374276856784,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        12
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2423
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2423
+      ],
+      "actualOriginalSourceLocalFold": 0.0,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        13
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2703,
+        2704
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2703,
+        2704
+      ],
+      "actualOriginalSourceLocalFold": 0.007273263454853026,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        14
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        2600
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        2600
+      ],
+      "actualOriginalSourceLocalFold": 0.0787566153562313,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        15
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        3904,
+        3905
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        3904,
+        3905
+      ],
+      "actualOriginalSourceLocalFold": 0.4652825816227951,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        16
+      ],
+      "actualCandidateOwnBladeStrictTriangleContacts": 32,
+      "actualCandidatePetioleWoodFaces": [
+        3289
+      ],
+      "actualIntroducedWoodFaces": [],
+      "actualOriginalPetioleWoodFaces": [
+        3289
+      ],
+      "actualOriginalSourceLocalFold": 0.20885465343377396,
+      "actualRemovedWoodFaces": [],
+      "fan": 1
+    }
+  ],
+  "artAccepted": false,
+  "kind": "Actual 51 existing juvenile Copper source host petiole tube strict contacts, candidate original local-age morphology with exact original anchor and scale; full composed donor source endpoint hashes, no native/whole rib proof",
+  "nativeStarted": false
+}

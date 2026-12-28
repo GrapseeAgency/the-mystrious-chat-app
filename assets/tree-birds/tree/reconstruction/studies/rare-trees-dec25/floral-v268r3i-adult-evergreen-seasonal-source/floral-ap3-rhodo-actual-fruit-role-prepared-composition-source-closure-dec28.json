@@ -1,0 +1,71 @@
+{
+  "actual_original_role_poses": 216,
+  "actual_original_site_count": 175,
+  "files": {
+    "audit_floral_ap3_rhodo_actual_fruit_role_composition_dec28.py": {
+      "bytes": 5161,
+      "sha256": "8b011532c26bdf1b74181f5a92862a4bc06b0b9644c5e8f835319688ece474d6"
+    },
+    "audit_floral_ap3_rhodo_actual_fruit_role_prepared_composition_dec28.py": {
+      "bytes": 5415,
+      "sha256": "1a5c3cbcb7b65091efb42b741fab02fb0c6b7afeec50f7c3be6c2c5df458dbba"
+    },
+    "floral-ap3-rhodo-actual-fruit-role-composition-first-timeout-held-dec28.log": {
+      "bytes": 199,
+      "sha256": "71028cfca38c1d1afb6dca0b6d8b4ae71cdfa214b38d4880d32a088a2d7eee12"
+    },
+    "floral-ap3-rhodo-actual-fruit-role-prepared-composition-dec28-proof.json": {
+      "bytes": 142598,
+      "sha256": "d12aa66f908f6e6ea287c7644045b92362be93a4823b04de5601dd487de3369c"
+    },
+    "floral-ap3-rhodo-actual-fruit-role-prepared-variant0-dec28-proof.json": {
+      "bytes": 16311,
+      "sha256": "b44cea8d328aed09da13a382c2a0dc34bf4b8841fcfcce85cfe5c263a9d9caa8"
+    },
+    "floral-ap3-rhodo-actual-fruit-role-prepared-variant1-dec28-proof.json": {
+      "bytes": 15932,
+      "sha256": "012d22f1094191ee62dd8a85602e6635ed4e45fd757d1a760c1dd0170545cc04"
+    },
+    "floral-ap3-rhodo-actual-fruit-role-prepared-variant2-dec28-proof.json": {
+      "bytes": 16173,
+      "sha256": "cb66b164d2d6bf60d14b9d3bb16a4dba59c27394bf42e0b11c2cbec6755a751a"
+    },
+    "floral-ap3-rhodo-actual-fruit-role-prepared-variant3-dec28-proof.json": {
+      "bytes": 15653,
+      "sha256": "ff7557675e9ed3a0c849b4a805902338de0b70368acda04cd153c35dac3d753c"
+    },
+    "floral-ap3-rhodo-actual-fruit-role-prepared-variant4-dec28-proof.json": {
+      "bytes": 16034,
+      "sha256": "b8468025b25570f31a4c57d3bd911df90f96117a1e0675c8612e69a480718835"
+    },
+    "floral-ap3-rhodo-actual-fruit-role-prepared-variant5-dec28-proof.json": {
+      "bytes": 15824,
+      "sha256": "bd0476d0756ade9d1b33ac2a20c2f9cf754d7afb81e3cbf8b8d822445ba2ec1b"
+    },
+    "floral-ap3-rhodo-actual-fruit-role-prepared-variant6-dec28-proof.json": {
+      "bytes": 16068,
+      "sha256": "daeaa454a017cb1a21e059da14111052b89c6289262c255420fe4fa28a1c36eb"
+    },
+    "floral-ap3-rhodo-actual-fruit-role-prepared-variant7-dec28-proof.json": {
+      "bytes": 15691,
+      "sha256": "6a45f530fcdce08245657f7864521e2be7cdb598bd587d295d41d25371660d53"
+    },
+    "floral_ap3_rhodo_actual_fruit_role_composition_dec28.py": {
+      "bytes": 3013,
+      "sha256": "3041d2e117fb6fdcca7819a999232bf0184a96600de9e2be0809f5f0312c2e71"
+    },
+    "floral_ap3_rhodo_actual_fruit_role_prepared_composition_dec28.py": {
+      "bytes": 3575,
+      "sha256": "8ab5d92f52865be9c7a1546bcf558db791abf3bf6290dd6346519bbe0485d4e9"
+    }
+  },
+  "native_acceptance": false,
+  "prior_pins": {
+    "floral-ap3-rhodo-all-inner-and-first-seed-source-closure-dec28.json": "7208b838b2d257254c9a1602f042dbfc3cfb50135c6f62f3a277a0c8c6433ac5",
+    "floral-ap3-rhodo-all-remaining-style-common-surface-source-closure-dec28.json": "71968485d74eb6de04534474fdcdcc7d7f155f030b175e66f4d8345bbea0a3c6",
+    "floral-ap3-rhodo-all-remaining-style-retained-stigma-source-closure-dec28.json": "032d0c4fd3d7e9b7405a9966b9d52c4e35d4c87244d946dd50d62dffe2972db4",
+    "floral-ap3-rhodo-all-remaining-young-seed-source-closure-dec28.json": "999c10395b5751850760fd32e646e8c4304878e8fc168a57b78341916a3e9aad",
+    "floral-ap3-rhodo-all-young-seed-outer-containment-source-closure-dec28.json": "09459dfd32da2f9f532834c80ee409d89d09aa86ce35e8568b398e304374d92e"
+  },
+  "scope": "Actual all eight Rhodo original fruit donor source composition including exact original source supports, real 9\u00d75 valves, 9\u00d715 representative seeds, shared style endpoint and preserved source clock. No full native/life/visual closure; source component gates previously measured."
+}

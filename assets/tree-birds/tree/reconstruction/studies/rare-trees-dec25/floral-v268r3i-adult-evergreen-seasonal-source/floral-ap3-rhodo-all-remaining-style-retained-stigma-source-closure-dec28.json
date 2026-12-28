@@ -1,0 +1,40 @@
+{
+  "actual_local_checks": 518,
+  "files": {
+    "audit_floral_ap3_rhodo_remaining_style_retained_stigma_dec28.py": {
+      "bytes": 5900,
+      "sha256": "d6acc805ee40eab0e55394619a31957ea294b529990f392d5edeb788e79ca54a"
+    },
+    "floral-ap3-rhodo-style-retained-stigma-variant1-source-dec28-proof.json": {
+      "bytes": 16486,
+      "sha256": "a90c6dd60fd51e10edd5ba7c1e67936147914486b84ea479cad0c9d84e8983e6"
+    },
+    "floral-ap3-rhodo-style-retained-stigma-variant2-source-dec28-proof.json": {
+      "bytes": 16486,
+      "sha256": "7bf71da8e4f951771a4753b886fed6977b9de9b03bc5fe228ee0065145defb83"
+    },
+    "floral-ap3-rhodo-style-retained-stigma-variant3-source-dec28-proof.json": {
+      "bytes": 16486,
+      "sha256": "262e796444b49768feba9f23a54d0360ae1cc5366118c4821cd2e0a094d4aaf7"
+    },
+    "floral-ap3-rhodo-style-retained-stigma-variant4-source-dec28-proof.json": {
+      "bytes": 16468,
+      "sha256": "bd324894e07bd74355fd91d24fa6e5ecba84af0c1609310f2ab095decb1df0d3"
+    },
+    "floral-ap3-rhodo-style-retained-stigma-variant5-source-dec28-proof.json": {
+      "bytes": 16486,
+      "sha256": "354e1d8c81d8d9da7f0011ef911067f79d4dc1fc81f174fe671aaf6b5d1e8131"
+    },
+    "floral-ap3-rhodo-style-retained-stigma-variant6-source-dec28-proof.json": {
+      "bytes": 16486,
+      "sha256": "34b557cd55fe2e4cded8843dec954f91af3086cc11a6342e06fdcf6f5a75d8b8"
+    },
+    "floral-ap3-rhodo-style-retained-stigma-variant7-source-dec28-proof.json": {
+      "bytes": 16486,
+      "sha256": "58af329f091ddbaba5500003e59acd3cefaf227644ef26d917e45994bcc23e33"
+    }
+  },
+  "native_acceptance": false,
+  "prior_variant0_sha256": "cb784a43e798038489869c31cffef02269bbfd6dc4dc1c1bf841ab9ef30ea813",
+  "scope": "All remaining seven original Rhodo stigma donors on genuine original style common surface; original fruit scalar art-calibrated physical drying. No native/full life."
+}

@@ -1,0 +1,28 @@
+{
+  "artist_source_contract_sha256": "c18f93f509c1ab9b4a4358268cbffcf49d297322efe1929be79f46618cf42209",
+  "baseline_native_author_receipt_sha256": "4640f7eebc0e1e71f2a1789efcf7f0a24426363fe19196f15827ccb456915682",
+  "candidate_source_proof_sha256": "8699fdfbcfd6bef34b121f322581930baf3737b06278e55ec95544a0f5a0b041",
+  "guard_proof": {
+    "guard": {
+      "as_bytes": 6442450944,
+      "blocked_syscalls": 21,
+      "cpus": [
+        0,
+        1
+      ],
+      "file_bytes": 100663296,
+      "socket_eperm_proofs": 3
+    },
+    "min_host_kib": 8497884,
+    "peak_rss_kib": 771284,
+    "rc": 0,
+    "seconds": 61.8
+  },
+  "native_receipt_sha256": "402e8a8bf15665506d5a23b1b1d8ae672a1a0a7861023dda435847043e7e1628",
+  "native_reopen_sha256": "1a7ea397439a64ce6f06d4a7d5e8653a8684e66032b2ada5967c40a3d5cb11e7",
+  "native_runtime_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "native_sha256": "e14c1f410e39d66799b7601b637bb06fa19b75dd5726a1a761345cc0959841a9",
+  "scope": "distinct Dec28 Cam compact crown independent reopen; no art acceptance",
+  "source_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "species": "camellia-japonica"
+}

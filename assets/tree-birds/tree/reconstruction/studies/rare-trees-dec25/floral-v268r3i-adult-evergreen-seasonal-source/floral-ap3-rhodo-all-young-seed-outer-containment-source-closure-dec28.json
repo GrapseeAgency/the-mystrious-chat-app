@@ -1,0 +1,49 @@
+{
+  "actual_local_checks": 432,
+  "actual_min_outer_margin_m": 0.0003759762561821502,
+  "actual_seed_vertex_pose_checks": 194400,
+  "files": {
+    "audit_floral_ap3_rhodo_remaining_seed_outer_containment_dec28.py": {
+      "bytes": 3673,
+      "sha256": "f142573c3ef6238431fef404b4497dba17abbc1c344bd0155a53896ddb1d2ba6"
+    },
+    "audit_floral_ap3_rhodo_young_seed_outer_containment_dec28.py": {
+      "bytes": 3443,
+      "sha256": "994345a4c3af8b1e6dbe4fecb8f79d677884f9bf28d1b5d62f6ddc54bc05f8fa"
+    },
+    "floral-ap3-rhodo-young-seed-outer-containment-dec28-proof.json": {
+      "bytes": 14581,
+      "sha256": "6a3025f7aefa18d2bf5b558df276923f6037d69ab4d99bde9259facc2ab75c7b"
+    },
+    "floral-ap3-rhodo-young-seed-outer-containment-variant1-dec28-proof.json": {
+      "bytes": 14597,
+      "sha256": "f8263362d8b3d4d6620876db9c7c9f4f527375b1b8dc12726b3198e69655a987"
+    },
+    "floral-ap3-rhodo-young-seed-outer-containment-variant2-dec28-proof.json": {
+      "bytes": 14605,
+      "sha256": "06f4f50450b7b68fa3ccb5452e94f5c2c28e1043db13a0235432abb00d108a96"
+    },
+    "floral-ap3-rhodo-young-seed-outer-containment-variant3-dec28-proof.json": {
+      "bytes": 14608,
+      "sha256": "c56d10cd7c1d59c41464a5de1016cf61ee75e4386d7c9223ac36f05a3f57d674"
+    },
+    "floral-ap3-rhodo-young-seed-outer-containment-variant4-dec28-proof.json": {
+      "bytes": 14610,
+      "sha256": "7bb5ab9b84316c511fd8a93ca04123cfeff7ff3f36283612a96b797e1758fe32"
+    },
+    "floral-ap3-rhodo-young-seed-outer-containment-variant5-dec28-proof.json": {
+      "bytes": 14593,
+      "sha256": "391826d43ddc8b8a770b6a97f33b5f19a0210f3737fcfef764aa6aa62f3a10b7"
+    },
+    "floral-ap3-rhodo-young-seed-outer-containment-variant6-dec28-proof.json": {
+      "bytes": 14600,
+      "sha256": "304d1b3394b6882271749e0f6fc9f9e2f5198e74dc10f2811cfaa99f85c72a33"
+    },
+    "floral-ap3-rhodo-young-seed-outer-containment-variant7-dec28-proof.json": {
+      "bytes": 14601,
+      "sha256": "89eeebe8917f32cc1e3c5fa08b070452f8f2db297f088297c3d62344b4114496"
+    }
+  },
+  "native_acceptance": false,
+  "scope": "All eight true Rhodo original representative seed donor vertices inside actual convex capsule outer surfaces over three source dates. Inner cavity and native/full life not claimed."
+}

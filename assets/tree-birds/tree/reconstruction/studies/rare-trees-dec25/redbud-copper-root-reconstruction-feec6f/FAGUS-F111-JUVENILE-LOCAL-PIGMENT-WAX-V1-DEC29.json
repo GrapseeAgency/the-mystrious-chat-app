@@ -1,0 +1,1279 @@
+{
+  "actualActorReceiptSHA256": "769bc91eb8981158d4ab68a587bdb4181589b3cea37ca0bc6f075d628bf3ccac",
+  "actualRows": [
+    {
+      "actor": [
+        "juvenile leaf",
+        0
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.36165765774607334,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.5774299099435078,
+        0.08094097296342408,
+        0.017405189187332464,
+        0.17266846845078535
+      ],
+      "originalBirthOpenCurlDrop": [
+        41.0,
+        61.54000752424824,
+        103.45999247575176,
+        122.0
+      ],
+      "originalScaleF111": 0.6461316076159173,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        1
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.13334229443545564,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.4906700718854732,
+        0.10559903220097079,
+        0.022199811816855434,
+        0.21833154111290887
+      ],
+      "originalBirthOpenCurlDrop": [
+        48.0,
+        72.0502928381321,
+        105.9497071618679,
+        128.0
+      ],
+      "originalScaleF111": 0.8337226491189942,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        2
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        55.0,
+        72.7126383323176,
+        118.2873616676824,
+        134.0
+      ],
+      "originalScaleF111": 0.8460471079740615,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        3
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        62.0,
+        86.72905155648706,
+        117.27094844351294,
+        140.0
+      ],
+      "originalScaleF111": 0.8037531131751573,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        4
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        69.0,
+        88.10916998465854,
+        128.89083001534146,
+        146.0
+      ],
+      "originalScaleF111": 0.7911628298153681,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        5
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        76.0,
+        97.93688937544329,
+        132.0631106245567,
+        152.0
+      ],
+      "originalScaleF111": 0.7255321673681432,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        6
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        83.0,
+        102.27179997462372,
+        140.72820002537628,
+        158.0
+      ],
+      "originalScaleF111": 0.7746341093425584,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        3
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        61.0,
+        70.46106583685854,
+        117.0490087315301,
+        126.87534102760327
+      ],
+      "originalScaleF111": 0.5669111832888603,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        4
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        66.0,
+        74.51679363435977,
+        115.7404837138949,
+        124.38647575684462
+      ],
+      "originalScaleF111": 0.5810661959413994,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        5
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        74.0,
+        83.10038533061163,
+        134.2943428965504,
+        143.66982455981494
+      ],
+      "originalScaleF111": 0.5958022870808297,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        6
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        75.0,
+        85.62824922936224,
+        118.35392249266513,
+        129.63923402936794
+      ],
+      "originalScaleF111": 0.5565699503101283,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        7
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        77.0,
+        85.15611312811286,
+        129.56500855701128,
+        137.76014996715236
+      ],
+      "originalScaleF111": 0.6131673632722014,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        8
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        79.0,
+        88.68397702686349,
+        136.06519764139586,
+        146.1701689249752
+      ],
+      "originalScaleF111": 0.5686284382281437,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        9
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        85.0,
+        95.26756872311533,
+        131.42311383022175,
+        142.2575747341159
+      ],
+      "originalScaleF111": 0.6250667133059665,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        10
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        86.0,
+        97.79543262186596,
+        131.60998317102496,
+        144.35427394835742
+      ],
+      "originalScaleF111": 0.5870901103301225,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        11
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        89.0,
+        98.32329652061657,
+        150.1243497350706,
+        159.77847038584133
+      ],
+      "originalScaleF111": 0.5860755288702704,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        12
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        90.0,
+        100.85116041936719,
+        135.341270791979,
+        146.905221316188
+      ],
+      "originalScaleF111": 0.5903008878151139,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        13
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        92.0,
+        100.3790243181178,
+        152.96721173844892,
+        161.44099213609618
+      ],
+      "originalScaleF111": 0.5916952738509279,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        14
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        93.0,
+        102.90688821686842,
+        134.37064806939614,
+        144.75425834048167
+      ],
+      "originalScaleF111": 0.6563321666001769,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        15
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        100.0,
+        108.01834381187089,
+        153.92928660003608,
+        161.9522163648747
+      ],
+      "originalScaleF111": 0.6744878643061731,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        16
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.009446802417860112,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        102.0,
+        111.5462077106215,
+        154.45269583544277,
+        164.38545547371965
+      ],
+      "originalScaleF111": 0.6677416992079216,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        17
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.18839073944988027,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        103.0,
+        114.07407160937213,
+        157.60642167312128,
+        169.44901118483642
+      ],
+      "originalScaleF111": 0.5427501197686867,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        18
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.21913539582684105,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        105.0,
+        113.60193550812274,
+        152.27553053662442,
+        161.02794992177783
+      ],
+      "originalScaleF111": 0.5229708083231378,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        19
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.8784205997607291,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        109.0,
+        118.1855272043746,
+        154.58915201216226,
+        164.0710610176305
+      ],
+      "originalScaleF111": 0.08257668136334585,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        60
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        101.0,
+        110.88234314174488,
+        158.92481011688,
+        169.2777390440611
+      ],
+      "originalScaleF111": 0.6079049857501402,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        61
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.11500751212647198,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        102.0,
+        113.4102070404955,
+        157.2321724136339,
+        169.49493121425326
+      ],
+      "originalScaleF111": 0.5915253291118029,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        62
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.12066042170626645,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        104.0,
+        112.93807093924612,
+        153.85564255054837,
+        163.028231224606
+      ],
+      "originalScaleF111": 0.5981853815382858,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        63
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.39085455683544656,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        105.0,
+        115.46593483799673,
+        158.08538287407097,
+        169.16780142156688
+      ],
+      "originalScaleF111": 0.38583462838701005,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        64
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.7405109158792466,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        107.0,
+        118.99379873674735,
+        160.2077911611966,
+        173.20003958213078
+      ],
+      "originalScaleF111": 0.17532955039445627,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        65
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.4623541351536975,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        106.0,
+        115.52166263549796,
+        162.75093812432848,
+        172.65301641870093
+      ],
+      "originalScaleF111": 0.3611355513831001,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        66
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.818883250846993,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        108.0,
+        119.04952653424859,
+        149.46114103226222,
+        161.27304920007293
+      ],
+      "originalScaleF111": 0.12515671704283227,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        67
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.7185820149964439,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        108.0,
+        116.5773904329992,
+        161.57816150684693,
+        170.2998995480959
+      ],
+      "originalScaleF111": 0.19777628106746598,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        68
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.9725598473320247,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        110.0,
+        120.10525433174982,
+        162.73780252475424,
+        173.36937043944152
+      ],
+      "originalScaleF111": 0.01900951305340342,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        69
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.9214907235178249,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        109.0,
+        120.63311823050043,
+        159.0417985109602,
+        171.58319629908576
+      ],
+      "originalScaleF111": 0.05541244388469887,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        70
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 1.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        111.0,
+        120.16098212925105,
+        171.27066929213456,
+        180.72189695369838
+      ],
+      "originalScaleF111": 0.0,
+      "sampleCount": 103
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        71
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 1.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        111.0,
+        121.68884602800168,
+        161.44511961229495,
+        172.80617714729703
+      ],
+      "originalScaleF111": 0.0,
+      "sampleCount": 103
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        0
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.13093911174977066,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.48975686246491285,
+        0.10585857593102475,
+        0.022250278653254817,
+        0.21881217765004587
+      ],
+      "originalBirthOpenCurlDrop": [
+        9.0,
+        19.63931949375309,
+        108.36068050624691,
+        120.0
+      ],
+      "originalScaleF111": 0.3329563971165588,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        1
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        18.0,
+        26.16718339250371,
+        113.22991199182556,
+        122.39709538432926
+      ],
+      "originalScaleF111": 0.4046051096484682,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        2
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.08601147014471602,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.47268435865499214,
+        0.11071076122437068,
+        0.023193759126960967,
+        0.22779770597105678
+      ],
+      "originalBirthOpenCurlDrop": [
+        28.0,
+        37.695047291254326,
+        109.0691560837574,
+        119.76420337501173
+      ],
+      "originalScaleF111": 0.4987407617972002,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        3
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.09848408894439137,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.4774239537988687,
+        0.10936371839400573,
+        0.022931834132167782,
+        0.2253031822111217
+      ],
+      "originalBirthOpenCurlDrop": [
+        38.0,
+        45.22291119000494,
+        109.40318818408858,
+        117.62609937409351
+      ],
+      "originalScaleF111": 0.5112941176470588,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        4
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0024515911480603165,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44093160463626296,
+        0.1197352281560095,
+        0.02494851658589074,
+        0.24450968177038795
+      ],
+      "originalBirthOpenCurlDrop": [
+        38.0,
+        46.75077508875556,
+        110.71853654748574,
+        120.4693116362413
+      ],
+      "originalScaleF111": 0.5112941176470588,
+      "sampleCount": 105
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        5
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        48.0,
+        58.27863898750618,
+        111.04909655852202,
+        122.32773554602821
+      ],
+      "originalScaleF111": 0.5195294117647059,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        6
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.00948007471332405,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.4436024283910632,
+        0.118976151930961,
+        0.024800918431020197,
+        0.2431039850573352
+      ],
+      "originalBirthOpenCurlDrop": [
+        48.0,
+        55.806502886256794,
+        110.49521161638363,
+        119.30171450264042
+      ],
+      "originalScaleF111": 0.5195294117647059,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        7
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.2786356038489385,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.5458815294625966,
+        0.08990735478431465,
+        0.019148652319172295,
+        0.1892728792302123
+      ],
+      "originalBirthOpenCurlDrop": [
+        58.0,
+        67.33436678500742,
+        107.40658636805914,
+        117.74095315306656
+      ],
+      "originalScaleF111": 0.5277647058823529,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        8
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.07161125982302191,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.46721227873274834,
+        0.11226598393911363,
+        0.02349616354371654,
+        0.23067774803539565
+      ],
+      "originalBirthOpenCurlDrop": [
+        58.0,
+        68.86223068375803,
+        109.05827192923223,
+        120.92050261299026
+      ],
+      "originalScaleF111": 0.5277647058823529,
+      "sampleCount": 105
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        9
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        70.0,
+        78.39009458250865,
+        112.77840459124711,
+        122.16849917375576
+      ],
+      "originalScaleF111": 0.5376470588235294,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        10
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.1907138695639709,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.5124712704343088,
+        0.09940290208709113,
+        0.02099500873915661,
+        0.2068572260872058
+      ],
+      "originalBirthOpenCurlDrop": [
+        70.0,
+        79.91795848125926,
+        107.9482287513844,
+        118.86618723264367
+      ],
+      "originalScaleF111": 0.5376470588235294,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        11
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.08371374276856784,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.4718112222520558,
+        0.11095891578099468,
+        0.02324201140186008,
+        0.22825725144628642
+      ],
+      "originalBirthOpenCurlDrop": [
+        82.0,
+        89.44582238000989,
+        109.49720893670168,
+        117.94303131671157
+      ],
+      "originalScaleF111": 0.5475294117647058,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        12
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        82.0,
+        90.9736862787605,
+        111.36246565139959,
+        121.33615193016009
+      ],
+      "originalScaleF111": 0.5475294117647058,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        13
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.007273263454853026,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.44276384011284414,
+        0.11921448754687586,
+        0.024847261467448086,
+        0.2435453473090294
+      ],
+      "originalBirthOpenCurlDrop": [
+        96.0,
+        106.50155017751112,
+        110.42398438861076,
+        121.92553456612188
+      ],
+      "originalScaleF111": 0.5590588235294117,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        14
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0787566153562313,
+      "f111OpeningTintWeight": 0.0,
+      "f111SurfaceSocketValues": [
+        0.46992751383536785,
+        0.11149428554152702,
+        0.023346111077519143,
+        0.22924867692875373
+      ],
+      "originalBirthOpenCurlDrop": [
+        96.0,
+        104.02941407626173,
+        109.44502369519874,
+        118.47443777146047
+      ],
+      "originalScaleF111": 0.5590588235294117,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        15
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.4652825816227951,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        106.0,
+        115.55727797501235,
+        115.55727797501235,
+        122.0
+      ],
+      "originalScaleF111": 0.30334204604880965,
+      "sampleCount": 103
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        16
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 0.20885465343377396,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        106.0,
+        113.08514187376296,
+        113.91485812623702,
+        122.0
+      ],
+      "originalScaleF111": 0.44881210131086335,
+      "sampleCount": 104
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        17
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 1.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        111.0,
+        119.61300577251359,
+        119.61300577251359,
+        127.0
+      ],
+      "originalScaleF111": 0.0,
+      "sampleCount": 102
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        18
+      ],
+      "actualStationClockGeometryNotChanged": true,
+      "f111DryTintWeight": 0.0,
+      "f111OpeningTintWeight": 1.0,
+      "f111SurfaceSocketValues": [
+        0.44,
+        0.12,
+        0.025,
+        0.245
+      ],
+      "originalBirthOpenCurlDrop": [
+        111.0,
+        121.1408696712642,
+        121.1408696712642,
+        127.0
+      ],
+      "originalScaleF111": 0.0,
+      "sampleCount": 102
+    }
+  ],
+  "fullOpenExactOldPhasePassThrough": true,
+  "kind": "Actual f111 Fagus nursery actor local pigment/wax source study, preserving original color phase between individual opening and drying; no native",
+  "nativeInstanceBridgePending": true,
+  "originalMaterialSHA256": "94585e800745fd2baf2a07361d44dc8b1a7d68a6e8eef0475aad3045642c032f",
+  "originalNativeEvaluatedPhaseNotResampled": true,
+  "positiveSourceScaleDryingRows": 13,
+  "positiveSourceScaleOpeningRows": 15,
+  "positiveSourceScaleRows": 51,
+  "sourceSocketTargetsAreArtistValues": true
+}

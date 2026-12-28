@@ -1,0 +1,90 @@
+"""Root-only distinct current installed Ginkgo static specimen native execution.
+Same established system identity and kernel no-network syscall deny list.
+Actual source input pins, fresh output only, no native render or old master.
+"""
+import ctypes,ctypes.util,hashlib,json,errno,os,resource,sys
+from pathlib import Path
+D=Path(__file__).resolve().parent;R=D.parent
+M=R/'structural-realism/actual-exact-coordinate-source-reconstruction-study/DEC28-SYSTEM-BLENDER-COLD-MATHUTILS-PROBE-RUNTIME-IDENTITY-v1.json'
+A=D/'author_ginkgo_dec28_actual_young236_native_static_specimen_v4.py'
+def sha(p):
+ with p.open('rb')as f:return hashlib.file_digest(f,'sha256').hexdigest()
+assert len(sys.argv)==5 and sys.argv[1]in ('author','reopen')
+mode=sys.argv[1];w=Path(sys.argv[2]);state=Path(sys.argv[3]);permit=sys.argv[4]
+assert permit=='ROOT_COORDINATED_GINKGO_DEC28_YOUNG236_STATIC_NATIVE_V4_ONLY'
+assert w.is_dir() and not w.is_symlink()
+assert state==w/f'ginkgo-dec28-young236-native-v4-{mode}' and state.is_dir() and not state.is_symlink()
+cache=w/'ginkgo-dec28-v3-cache-cold';key=w/'Ginkgo-Dec28-Actual-Young236-Established-Leader-Dormant29-Corrected.f32le';bark=w/'ginkgo-dec28-young236-bark-fields-final-wider-leader-v2';projector=w/'ginkgo-dec28-young236-final-wider-leader-grain-projector-fields';custody=w/'Ginkgo-Dec28-Actual-Young236-Initial-Native-Custody.json';master=w/'ginkgo-dec28-young236-native-v4-author'/'actual-autumn-gold-young236-v4.blend';receipt=state/'receipt.json'
+assert not receipt.exists() and sha(A)=='2eac8167a1a809fdcc6a08bea2bff71795eee6277654fc07d476bd79d325a1ea'
+for p,h in (
+ (cache/'Reconstructed-Cambial-Source-Cache.json','def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a'),(key,'0e9bfb6030ec4e283d5c54b03c2485c66700fd9365781bed650c19ad7697ac12'),(bark/'Ginkgo-Dec28-Actual-Young236-Bark-Silhouette-Source-Manifest.json','0f1614e9f707feff2dc90cb3e933fc3a09d8566ec4df6a91e13eeaf1cb844d0d'),
+ (D/'Ginkgo-Dec28-Actual-Young236-Rounded-Root-Shoulder-Source-Candidate.json','ee3069a3fa070f136980c5de9ce1e952a9ea5ce605ddf080b02ecfcfb78c3370'),(D/'Ginkgo-Dec28-Actual-Young236-Rounded-Root-Shoulder-Local-Clearance.json','8f996edfd190ca4344583b3df9678bbf79a34baa83e2796210f3827f53a9e539'),(R/'ginkgo-tagged-shoot-anatomy-v1/Ginkgo-Dec28-Actual-Young236-All-Fan-Crown-Physical-Source-Screen.json','f1ba79c2de1e84b759e169e273d0d5c0a23ad99abdcd3c53c940c30c87dafdf3'),(R/'ginkgo-tagged-shoot-anatomy-v1/Ginkgo-Dec28-Actual-Young236-Targeted-Fan-Radial-Rest-Source-Candidate.json','39a688a6353b2ad2b45c09949ef6a283e4d36ac712bd8ab8bba7ed33febb0a72'),(D/'Ginkgo-Dec28-Actual-Young236-Original-Near-Meadow-Source.json','f21a3d1718446e7d577ee363ffa5a800ae0f069d5e64843393398df9b86ed497'),(D/'Ginkgo-Dec28-Actual-Young236-Original-Near-Meadow-Compact-Receipt.json','61aa16ac136ccea839b638ec50f44d7e8df183f21eb5c8d2fb68d55c08653f3b')):
+ assert p.is_file() and not p.is_symlink() and sha(p)==h
+for p,h in (
+ (custody,'417252e3a3175e06ed8a8e5980297f19b8d55a693e831e557fac707a37b4fae3'),
+ (w/'ginkgo-dec28-young236-native-author'/'actual-autumn-gold-young236.blend','4f0ea6fe7ebd0357cfb81cfca529b698630a3d6b410f14a815261c96f0656068'),
+ (D/'ginkgo_dec28_young236_initial_native_custody.py','b718d81e71b3c306181d38fefa5ea052d29595b71960a8c6f97d9bb5cfcc692d'),
+ (D/'ginkgo_dec28_actual_primary_grain_projector_native_nodes.py','4606c8cb7938a790dea652b9f0b38ed95faf90871e322608b12fd42b56ad079e'),
+ (projector/'Ginkgo-Dec28-Actual-Final-Wider-Leader-Grain-Projector-Field-Manifest.json','893bc6f16361a2950f91fe9b13dc1a66b68ff1ec8b6a402a33a0b17207834fec'),
+ (D/'Ginkgo-Dec28-Actual-Young236-Primary-Subordinate-Taper-Source-Candidate.json','bca20ac3b003837eaf2fd92fe6ed6a86acbd72fa34a405cfe493a9968d3864cd'),
+ (D/'Ginkgo-Dec28-Actual-Young236-Primary-Subordinate-Taper-Local-Clearance.json','8d6cf6dc44d1568209c3e73e6a7a5660ac9f4c52dfad264bd3033f47f267a501'),
+ (D/'Ginkgo-Dec28-Actual-Young236-Primary-Taper-All27-Leaf-Clearance.json','635dbf8e22ed2e13966ecb97336c99311a812ded278700a7464adca7c7639533')):
+ assert p.is_file() and not p.is_symlink() and sha(p)==h
+for p,h in (
+ (w/'ginkgo-dec28-young236-native-initial-draft-whole'/'draft.png','944f6c20c5c326e56f67b913e83de1c55142271c4c7cc640271ee0e58e92cbec'),
+ (D/'author_ginkgo_dec28_actual_young236_native_static_specimen_v2.py','d9c417003c934e5c7535cf92263924bd78f14e9c398b9d99546735a3a50729fb'),
+ (D/'no_network_ginkgo_dec28_young236_native_static_v2_exec.py','2d0dd3bcceb82a3ddee833a6262c24cb2f17820fd0c9731c054ed90a20b36636'),
+ (D/'run_ginkgo_dec28_actual_young236_native_static_v2_guarded.py','82c1ea443c689d752ea448eb98155f0288be062807cb9cf3aec1f027b0ce9d2b'),
+ (D/'Ginkgo-Dec28-Actual-Young236-Primary-Shoot-Extension-Fan-Development-Source-Candidate.json','d91bc31b191f9d6bcc70b747eec6c9b747f6e387ab1f668d2323306108938a2a'),
+ (D/'Ginkgo-Dec28-Actual-Young236-Wider-Primary-Targeted-Four-Fan-Rest-Source-Candidate.json','c9dcd23a7769af7895b0e47ab238d87f69cf2757378f36cc0470f697791dc82d'),
+ (D/'Ginkgo-Dec28-Actual-Young236-Established-Leader-Growth-Scale-Source-Candidate.json','b749f6e05d62d27a8d044f73f61bade22e53d053aa42c3736f7772d010de5a94'),
+ (D/'Ginkgo-Dec28-Actual-Leader-Scale-Dormant29-Collar-Repair-Source.json','bbcf019fc6a6844cb6d1d28e5710ebfb5e3ab0333dc82b1314d94d013ac4a35b'),
+ (D/'Ginkgo-Dec28-Actual-Young236-Final-Leader-Dormant29-Fan9-Source-Clearance.json','8fddc736a6376d248f6f7356cc39eea7f50f8e7b345e9e8097a0af8ecb7d5aca')):
+ assert p.is_file() and not p.is_symlink() and sha(p)==h
+for rel,h in {'ginkgo-dec28-young236-native-v3-author/actual-autumn-gold-young236-v3.blend': 'ffd4c0a6978f4b1b839b0d5c3a0d6ec43a952ef32c9eb4335de542df1ee513f3', 'ginkgo-dec28-young236-native-v3-author/receipt.json': '3f4a95b99282fda39dfd5aa38c1e390d275e11d5b0fd453ece476dbe98a5cac5', 'ginkgo-dec28-young236-native-v3-author/guard.json': 'f8a046df67c0a2c905bb3f1c484a4130544d2a74d4abed95d11c9b1685d7cbd9', 'ginkgo-dec28-young236-native-v3-reopen/receipt.json': '000b0906f1e7c21586bbea675a7d82b9716501a14b2332b67148e3ce7a0e85a6', 'ginkgo-dec28-young236-native-v3-reopen/guard.json': 'ab11bedd4f29e61e1fdf3475dc38366e97dd5998bb2526609c57216bb073f7e2', 'ginkgo-dec28-young236-native-v3-draft-whole/draft.png': '717a0687127201a2b7011a129cf5e54e028cb6352403053833ea0a1f1188d78f'}.items():
+ p=w/rel;assert p.is_file() and not p.is_symlink() and sha(p)==h
+assert sha(D/'Ginkgo-Dec28-Actual-Young236-Real-Axillary-Fan-Nodes-Source-v2.json')=='d1c1560a003b7134978929575fb54bb4cbf6a90aa028e8461ee76205b5f149d2'
+assert sha(M)=='5cc5835903ea288f2565828fad8811528decc6626c23ae7f537bbe8d6d297da1'
+program=Path('/usr/bin/blender');assert program.is_file() and not program.is_symlink() and sha(program)=='0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4'
+for r in json.loads(M.read_bytes())['current_system_runtime']:
+ p=Path(r['path']);resolved=p.resolve(strict=True)
+ assert str(resolved)==r['resolved'] and resolved.is_file() and resolved.stat().st_size==r['bytes'] and sha(resolved)==r['sha256']
+tail=[]
+if mode=='author':assert not master.exists()
+else:
+ p=master.with_name('receipt.json');j=json.loads(p.read_bytes())
+ assert j['schema']=='anuxeve.ginkgo.dec28.actual_young236.native_static_specimen_v4' and j['mode']=='author' and j['master_sha256']==sha(master)
+ tail=['--master-sha',j['master_sha256']]
+libname=ctypes.util.find_library('seccomp')
+if not libname:raise SystemExit('libseccomp missing: refuse current mathutils probe')
+libc=ctypes.CDLL(None,use_errno=True)
+if libc.prctl(38,1,0,0,0):raise SystemExit(f'PR_SET_NO_NEW_PRIVS failed: {ctypes.get_errno()}')
+sec=ctypes.CDLL(libname,use_errno=True)
+sec.seccomp_init.argtypes=(ctypes.c_uint32,)
+sec.seccomp_init.restype=ctypes.c_void_p
+sec.seccomp_syscall_resolve_name.argtypes=(ctypes.c_char_p,)
+sec.seccomp_syscall_resolve_name.restype=ctypes.c_int
+sec.seccomp_rule_add.argtypes=(ctypes.c_void_p,ctypes.c_uint32,ctypes.c_int,ctypes.c_uint)
+sec.seccomp_load.argtypes=(ctypes.c_void_p,)
+sec.seccomp_release.argtypes=(ctypes.c_void_p,)
+ctx=sec.seccomp_init(0x7fff0000)
+if not ctx:raise SystemExit('Could not allocate seccomp filter')
+for name in ('socket','socketpair','socketcall','connect','bind','listen','accept','accept4','recvfrom','recvmsg','recvmmsg','sendto','sendmsg','sendmmsg','io_uring_setup','io_uring_enter','io_uring_register','ptrace','bpf'):
+ n=sec.seccomp_syscall_resolve_name(name.encode('ascii'))
+ if n>=0 and sec.seccomp_rule_add(ctx,0x00050000|errno.EPERM,n,0):raise SystemExit(f'Failed to block {name}; refusing system probe')
+if sec.seccomp_load(ctx):raise SystemExit('Failed to load seccomp: refuse system probe')
+sec.seccomp_release(ctx)
+# Preserve root-coordinated tighter native author/reopen caps.
+limit=5*1024**3 if mode=='author' else 6*1024**3
+filelim=80_000_000 if mode=='author' else 1_000_000
+cpu=210 if mode=='author' else 135
+resource.setrlimit(resource.RLIMIT_AS,(limit,limit))
+resource.setrlimit(resource.RLIMIT_CPU,(cpu,cpu))
+resource.setrlimit(resource.RLIMIT_FSIZE,(filelim,filelim))
+resource.setrlimit(resource.RLIMIT_NOFILE,(512,512))
+resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+os.closerange(3,512)
+args=[str(program),'--background','--factory-startup','--disable-autoexec','--threads','2','--python-exit-code','17','--python',str(A),'--','--mode',mode,'--cache',str(cache),'--bark',str(bark),'--projector',str(projector),'--prior-custody',str(custody),'--prior-custody-sha','417252e3a3175e06ed8a8e5980297f19b8d55a693e831e557fac707a37b4fae3','--key',str(key),'--master',str(master),'--receipt',str(receipt),*tail]
+env={k:v for k,v in os.environ.items() if k in {'PATH','HOME','TMPDIR','LANG','LC_ALL','OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','SDL_AUDIODRIVER','BLENDER_USER_CONFIG','XDG_CACHE_HOME'}}
+env['PYTHONDONTWRITEBYTECODE']='1'
+os.execve(str(program),args,env)

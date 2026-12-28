@@ -1,0 +1,32 @@
+{
+  "actual_author_sha256": "c951cbb8a70a6d4ab91c0670bef904776a06192081b25701c3d80aed536495bb",
+  "actual_independent_stock_sha256": "eb39b5706bf2148f312018c33f13106ff7053bb81dabe48e3e03f49543d21ffa",
+  "actual_native_camera_name": "Whole juvenile",
+  "age": 0.236,
+  "camera": "whole",
+  "camera_lens_mm": 52.0,
+  "camera_location_m": [
+    3.0,
+    -4.0,
+    1.7000000476837158
+  ],
+  "camera_rotation_euler": [
+    1.4219064712524414,
+    5.0190497091762154e-08,
+    0.6435011029243469
+  ],
+  "denoising": false,
+  "dimensions": [
+    360,
+    540
+  ],
+  "image_bytes": 253937,
+  "image_sha256": "388d5714aadc50eb1914f3e7e4f2a574442ef3f67e0d80410bb9a03d4cb702ec",
+  "master_sha256": "758d979146c5b1d279756d2fe7e214ac7fcd8ed4807be5ceb912c265b1abdaec",
+  "render_engine": "CYCLES CPU",
+  "samples": 16,
+  "schema": "anuxeve.sweetgum.dec28.independent-stock-matched-native-static-v6-draft-camera",
+  "scope": "Actual corrected V6 newly authored static scene draft image; comparable prior V1 camera positions and lens retained, prior V1/V2/V3/V4 rejected images untouched; complete established source crown, refined original donor blades and geometry-bound grain. No full lifecycle, native previous master recovery, photoreal acceptance, or app claim.",
+  "season": 0.5,
+  "source_master_untouched": true
+}

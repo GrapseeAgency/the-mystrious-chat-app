@@ -1,0 +1,102 @@
+[
+  {
+    "bytes": 5535,
+    "path": "CERCIS-ACTUAL-F82-TARGET-PETIOLE-EXTENSION-V1-DEC28.json",
+    "sha256": "731ccfc79ed5cc375603fa01c6b077a12eb646bf9285f345f81ff78ce0c040ec"
+  },
+  {
+    "bytes": 31467,
+    "path": "CERCIS-F82-COMPLETE-YOUNG-LAMINA-COMPOSITION-TARGET-ONLY-V3-DEC28.json",
+    "sha256": "023a577a3913d961cca3587c318469bf6fd6eae46630eff7765f0c920fbcdd84"
+  },
+  {
+    "bytes": 3037,
+    "path": "CERCIS-F82-TARGET-PALMATE-RIB-WOOD-CONTACTS-V1-DEC28.json",
+    "sha256": "3e60fb372b0f5eec3a0fee3954a502642ee3acac89b7f3f5d6ff5339e10bab43"
+  },
+  {
+    "bytes": 4099,
+    "path": "CERCIS-F82-TARGET-PETIOLE-COMPOSED-V1-DEC28.json",
+    "sha256": "963cff7e25814f6be5df21438330ae0df3e9fa0b335999368af6ffa84f239962"
+  },
+  {
+    "bytes": 2251,
+    "path": "CERCIS-F82-YOUNG-COMPOSITION-NATIVE-SCENE-SOURCE-V1-1-DEC28.json",
+    "sha256": "3c9289b61824c6c1c779b16f5c72741a4b4c67941c21e46a633b4057be2ac953"
+  },
+  {
+    "bytes": 77148,
+    "path": "REDBUD-F82-ACTUAL-JUVENILE-LEAF-HOSTS-V1-DEC28.json",
+    "sha256": "fd2d27d6aca8e5c0d51403771798c68b8deb564fe772c542ef9411a4990c7020"
+  },
+  {
+    "bytes": 1799,
+    "path": "REDBUD-F82-YOUNG-SPECIMEN-MATERIAL-SOURCE-V1-DEC29.json",
+    "sha256": "155312f4572c790fb8ebec7bf4f88b1e895b998f06c67d2faeee87ea5dd7e8d4"
+  },
+  {
+    "bytes": 7234,
+    "path": "audit_copper_f111_actual_juvenile_leaf_actor_lamina_contacts_dec28_v1.py",
+    "sha256": "7b1c0430cffae21dc36126c77feecd096a5c1f5334392db5c3ea151b11ad2431"
+  },
+  {
+    "bytes": 5013,
+    "path": "audit_fagus_juvenile_lamina_explicit_center_fan_ribs_dec28_v3.py",
+    "sha256": "5cd0a6aaeffea553824b5bdc849e18508d39fd11f9f53e8175a9c5e932545da4"
+  },
+  {
+    "bytes": 6358,
+    "path": "audit_fagus_juvenile_lamina_vein_aligned_surface_dec28_v1.py",
+    "sha256": "6c82a77d14ffda468c8e30069dda1a3bf66e86d1c92ac0d9567ebe21d9d219ab"
+  },
+  {
+    "bytes": 3623,
+    "path": "cercis_f82_young_composition_native_scene_source_dec28_v1.py",
+    "sha256": "94c9beb97e1f6b695c2876ebb34ae8ef56816ee4e53b2c3bf219a82bb1c37f19"
+  },
+  {
+    "bytes": 2355,
+    "path": "cercis_juvenile_actual_leaf_material_petiole_extension_dec28_v1.py",
+    "sha256": "cae78b8b9ea73a1d7e3bdb2f4600037cbbe507d1594f9f2b07833ed7b3302e95"
+  },
+  {
+    "bytes": 2866,
+    "path": "cercis_juvenile_leaf_actor_composed_source_dec28_v1.py",
+    "sha256": "69d0c134bbdb0b4a78f9155f986e511b3dbf77f65399093452e1df96df144dc1"
+  },
+  {
+    "bytes": 1986,
+    "path": "cercis_juvenile_true_cordate_lamina_dec28_v1.py",
+    "sha256": "4dcee1a0311dcab8836a68838a1f9e594d0695b11e22ce4b33d63f6062d56cac"
+  },
+  {
+    "bytes": 1501,
+    "path": "cercis_juvenile_true_cordate_palmate_rib_surface_dec28_v1.py",
+    "sha256": "1aa7a9f3a6a1ac18bc4516015543ae0f277f6b1320b30070e76ed10fe897ce82"
+  },
+  {
+    "bytes": 3304,
+    "path": "fagus_juvenile_lamina_explicit_center_fan_ribs_dec28_v3.py",
+    "sha256": "871aad3fb3dfe9b21ba76590a94f40a386d5d047777c7e28b62889ccaf5e6e64"
+  },
+  {
+    "bytes": 3007,
+    "path": "fagus_juvenile_lamina_vein_aligned_surface_dec28_v1.py",
+    "sha256": "8d704d50ac5875d6591f30103b4d3d3f9d732a2fe3a917e66255c54d5ac4514d"
+  },
+  {
+    "bytes": 3504,
+    "path": "fagus_juvenile_lamina_vein_aligned_surface_dec28_v1_1.py",
+    "sha256": "503c0c50dcf22439c6e8a8a453e23da00533b3727a21250537f8d68c7ddeaa77"
+  },
+  {
+    "bytes": 13344,
+    "path": "native_redbud_f82_young_composition_specimen_dec29_v1.py",
+    "sha256": "cd6d4a001770ccb66c8ce6c74e905dd49d07efc7e7f919b904dfc6f88c96e556"
+  },
+  {
+    "bytes": 5979,
+    "path": "readback_redbud_f82_compact_station_v4_1_dec28.py",
+    "sha256": "4ff4fdd0f2dc41d1b0e17de187a83044b3fc32972c52086ed97c74b4d767c108"
+  }
+]

@@ -1,0 +1,610 @@
+{
+  "actual_adult_carryover_source_rows": [
+    {
+      "absolute_cohort_site_identity_distinct": true,
+      "actual_current_cohort_year": 2,
+      "actual_current_new_leaf_count": 0,
+      "actual_current_new_leaf_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_current_new_leaf_scale_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_prior_cohort_year": 1,
+      "actual_prior_leaf_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_prior_leaf_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_prior_litter_actor_count": 78566,
+      "actual_prior_opacity": 1.0,
+      "held_missing_release_history": false,
+      "relative_annual_clock": 0.05
+    },
+    {
+      "absolute_cohort_site_identity_distinct": true,
+      "actual_current_cohort_year": 2,
+      "actual_current_new_leaf_count": 0,
+      "actual_current_new_leaf_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_current_new_leaf_scale_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_prior_cohort_year": 1,
+      "actual_prior_leaf_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_prior_leaf_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_prior_litter_actor_count": 78566,
+      "actual_prior_opacity": 1.0,
+      "held_missing_release_history": false,
+      "relative_annual_clock": 0.133
+    },
+    {
+      "absolute_cohort_site_identity_distinct": true,
+      "actual_current_cohort_year": 2,
+      "actual_current_new_leaf_count": 23721,
+      "actual_current_new_leaf_ids_sha256": "0c3da8c4ef81e697115623de0eaeaeb4b2252737457791d83fe5fc992033b7e3",
+      "actual_current_new_leaf_scale_sha256": "c78aa8c1486263c3fa49b44535ff71299d503d34f1f2d8b88040bef096ffbd6b",
+      "actual_prior_cohort_year": 1,
+      "actual_prior_leaf_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_prior_leaf_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_prior_litter_actor_count": 78566,
+      "actual_prior_opacity": 0.552615955619608,
+      "held_missing_release_history": false,
+      "relative_annual_clock": 0.221
+    },
+    {
+      "absolute_cohort_site_identity_distinct": true,
+      "actual_current_cohort_year": 2,
+      "actual_current_new_leaf_count": 78566,
+      "actual_current_new_leaf_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_current_new_leaf_scale_sha256": "821f94d9f9c2cf1ef52845e9699d302900fc6662452e5782323adc222dc9f33b",
+      "actual_prior_cohort_year": 1,
+      "actual_prior_leaf_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_prior_leaf_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_prior_litter_actor_count": 78566,
+      "actual_prior_opacity": 0.0703610842398279,
+      "held_missing_release_history": false,
+      "relative_annual_clock": 0.29
+    },
+    {
+      "absolute_cohort_site_identity_distinct": true,
+      "actual_current_cohort_year": 2,
+      "actual_current_new_leaf_count": 78566,
+      "actual_current_new_leaf_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_current_new_leaf_scale_sha256": "9beaeeafae6b5166da3ffd5c8bbb4d929ff6315c0b7073f31d277805f02c97f3",
+      "actual_prior_cohort_year": 1,
+      "actual_prior_leaf_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_prior_leaf_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_prior_litter_actor_count": 0,
+      "actual_prior_opacity": 0.0,
+      "held_missing_release_history": false,
+      "relative_annual_clock": 0.32
+    },
+    {
+      "absolute_cohort_site_identity_distinct": true,
+      "actual_current_cohort_year": 2,
+      "actual_current_new_leaf_count": 78566,
+      "actual_current_new_leaf_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_current_new_leaf_scale_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_prior_cohort_year": 1,
+      "actual_prior_leaf_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_prior_leaf_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_prior_litter_actor_count": 0,
+      "actual_prior_opacity": 0.0,
+      "held_missing_release_history": false,
+      "relative_annual_clock": 0.333
+    },
+    {
+      "absolute_cohort_site_identity_distinct": true,
+      "actual_current_cohort_year": 2,
+      "actual_current_new_leaf_count": 78566,
+      "actual_current_new_leaf_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_current_new_leaf_scale_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_prior_cohort_year": 1,
+      "actual_prior_leaf_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_prior_leaf_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_prior_litter_actor_count": 0,
+      "actual_prior_opacity": 0.0,
+      "held_missing_release_history": false,
+      "relative_annual_clock": 0.5
+    },
+    {
+      "absolute_cohort_site_identity_distinct": true,
+      "actual_current_cohort_year": 3,
+      "actual_current_new_leaf_count": 0,
+      "actual_current_new_leaf_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_current_new_leaf_scale_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_prior_cohort_year": 2,
+      "actual_prior_leaf_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_prior_leaf_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_prior_litter_actor_count": 78566,
+      "actual_prior_opacity": 1.0,
+      "held_missing_release_history": false,
+      "relative_annual_clock": 0.05
+    },
+    {
+      "absolute_cohort_site_identity_distinct": true,
+      "actual_current_cohort_year": 3,
+      "actual_current_new_leaf_count": 0,
+      "actual_current_new_leaf_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_current_new_leaf_scale_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_prior_cohort_year": 2,
+      "actual_prior_leaf_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_prior_leaf_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_prior_litter_actor_count": 78566,
+      "actual_prior_opacity": 1.0,
+      "held_missing_release_history": false,
+      "relative_annual_clock": 0.133
+    },
+    {
+      "absolute_cohort_site_identity_distinct": true,
+      "actual_current_cohort_year": 3,
+      "actual_current_new_leaf_count": 23721,
+      "actual_current_new_leaf_ids_sha256": "0c3da8c4ef81e697115623de0eaeaeb4b2252737457791d83fe5fc992033b7e3",
+      "actual_current_new_leaf_scale_sha256": "c78aa8c1486263c3fa49b44535ff71299d503d34f1f2d8b88040bef096ffbd6b",
+      "actual_prior_cohort_year": 2,
+      "actual_prior_leaf_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_prior_leaf_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_prior_litter_actor_count": 78566,
+      "actual_prior_opacity": 0.552615955619608,
+      "held_missing_release_history": false,
+      "relative_annual_clock": 0.221
+    },
+    {
+      "absolute_cohort_site_identity_distinct": true,
+      "actual_current_cohort_year": 3,
+      "actual_current_new_leaf_count": 78566,
+      "actual_current_new_leaf_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_current_new_leaf_scale_sha256": "821f94d9f9c2cf1ef52845e9699d302900fc6662452e5782323adc222dc9f33b",
+      "actual_prior_cohort_year": 2,
+      "actual_prior_leaf_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_prior_leaf_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_prior_litter_actor_count": 78566,
+      "actual_prior_opacity": 0.0703610842398279,
+      "held_missing_release_history": false,
+      "relative_annual_clock": 0.29
+    },
+    {
+      "absolute_cohort_site_identity_distinct": true,
+      "actual_current_cohort_year": 3,
+      "actual_current_new_leaf_count": 78566,
+      "actual_current_new_leaf_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_current_new_leaf_scale_sha256": "9beaeeafae6b5166da3ffd5c8bbb4d929ff6315c0b7073f31d277805f02c97f3",
+      "actual_prior_cohort_year": 2,
+      "actual_prior_leaf_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_prior_leaf_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_prior_litter_actor_count": 0,
+      "actual_prior_opacity": 0.0,
+      "held_missing_release_history": false,
+      "relative_annual_clock": 0.32
+    },
+    {
+      "absolute_cohort_site_identity_distinct": true,
+      "actual_current_cohort_year": 3,
+      "actual_current_new_leaf_count": 78566,
+      "actual_current_new_leaf_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_current_new_leaf_scale_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_prior_cohort_year": 2,
+      "actual_prior_leaf_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_prior_leaf_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_prior_litter_actor_count": 0,
+      "actual_prior_opacity": 0.0,
+      "held_missing_release_history": false,
+      "relative_annual_clock": 0.333
+    },
+    {
+      "absolute_cohort_site_identity_distinct": true,
+      "actual_current_cohort_year": 3,
+      "actual_current_new_leaf_count": 78566,
+      "actual_current_new_leaf_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_current_new_leaf_scale_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_prior_cohort_year": 2,
+      "actual_prior_leaf_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_prior_leaf_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_prior_litter_actor_count": 0,
+      "actual_prior_opacity": 0.0,
+      "held_missing_release_history": false,
+      "relative_annual_clock": 0.5
+    }
+  ],
+  "actual_annual_release_bracket_bounds": {
+    "year0_earliest": [
+      [
+        145,
+        175
+      ],
+      [
+        0.36,
+        0.68
+      ]
+    ],
+    "year0_latest": [
+      [
+        145,
+        175
+      ],
+      [
+        0.36,
+        0.68
+      ]
+    ],
+    "year1_earliest": [
+      [
+        352,
+        390
+      ],
+      [
+        1.0,
+        1.0
+      ]
+    ],
+    "year1_latest": [
+      [
+        352,
+        390
+      ],
+      [
+        1.0,
+        1.0
+      ]
+    ],
+    "year2_earliest": [
+      [
+        544,
+        585
+      ],
+      [
+        1.0,
+        1.0
+      ]
+    ],
+    "year2_latest": [
+      [
+        585,
+        614
+      ],
+      [
+        1.0,
+        1.0
+      ]
+    ]
+  },
+  "actual_audit": {
+    "actual_adult_actor_count": 78566,
+    "actual_adult_cohort1_id_pair_sha256": "5a59d56d8be16c1d7cdcd05553c77cbcae6eb062dcf96378a04b1d7c11a7813c",
+    "actual_adult_cohort2_id_pair_sha256": "82e8ddb9e39a2238dda16955766efc1d7a9dca15c9e6c7ce38b770ad3fda46c2",
+    "actual_distinct_annual_release_cohorts": 2,
+    "actual_equal_adult_leaf_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+    "actual_older_current_weight_not_used_for_prior_litter": true,
+    "actual_older_missing_release_history_holds": true,
+    "actual_source_age_phase_geometry_keys_verified": 4,
+    "actual_source_roster_size": 82374,
+    "actual_year_wrap_cohort_snapshot_checks": 14
+  },
+  "actual_older_source_rows": [
+    {
+      "actual_anatomical_visible_actor_counts_by_order": {
+        "0": 10,
+        "1": 20,
+        "2": 56,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "actual_early_nursery_visible_source_count": 10,
+      "actual_extension_single_fan_count": 20,
+      "actual_late_extension_deeper_variant3_count": 4,
+      "actual_old_visible_threshold_source_count": 86,
+      "actual_older_birth_and_geometry_preserved": true,
+      "actual_original_actor_count": 82374,
+      "actual_original_source_birth_by_age": 101,
+      "actual_positive_source_scale_count": 101,
+      "actual_preformed_spur_cluster_fan_count": 56,
+      "actual_primary_born_axis_ids_without_direct_source_leaf_rows": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        18
+      ],
+      "actual_source_actor_host_ids_sha256": "7b4c98ac5b265530d3ad7b7c4bfdf1ce7fa69ffc1e44983a9f781be1ec65e6a6",
+      "actual_source_actor_ids_sha256": "1ab9fc2cb1c4176db72e08084314e8a78f05318de77c3ffe3edda82d3b46dcb8",
+      "actual_source_per_actor_release_clock_sha256": "e88f5b933d877ca3f660768d1955dd46686ff2f9040ddc9171436508e3e4512b",
+      "actual_source_scale_sha256": "0474ffee9da25ef755e2e6e01baadcb9fc40e1be4e6fdc9623f5251548da7f94",
+      "actual_source_variant_counts": {
+        "0": 43,
+        "1": 28,
+        "2": 24,
+        "3": 6
+      },
+      "actual_wood_key_sha256": "3d91f625d9cbf884e82c2f3d4ac37828b45192b07f2c2d62a7adb8b848d4ef44",
+      "age": 0.345,
+      "conditional_prior_year0_ghost_actor_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "conditional_prior_year0_litter_never_born_at_release_count": 0,
+      "conditional_prior_year0_old_visible_ghost_count": 0
+    },
+    {
+      "actual_anatomical_visible_actor_counts_by_order": {
+        "0": 10,
+        "1": 20,
+        "2": 351,
+        "3": 193,
+        "4": 103,
+        "5": 0,
+        "6": 36
+      },
+      "actual_early_nursery_visible_source_count": 10,
+      "actual_extension_single_fan_count": 59,
+      "actual_late_extension_deeper_variant3_count": 43,
+      "actual_old_visible_threshold_source_count": 713,
+      "actual_older_birth_and_geometry_preserved": true,
+      "actual_original_actor_count": 82374,
+      "actual_original_source_birth_by_age": 785,
+      "actual_positive_source_scale_count": 785,
+      "actual_preformed_spur_cluster_fan_count": 644,
+      "actual_primary_born_axis_ids_without_direct_source_leaf_rows": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "actual_source_actor_host_ids_sha256": "3b004eb706e41195213e6ca0a26fc74405ef81e6e0aa0e873e185b983775b62a",
+      "actual_source_actor_ids_sha256": "0432f594b69c4dcba3fdefc0241c9bdf6e77b53428e3fad23ed03033b2a83bab",
+      "actual_source_per_actor_release_clock_sha256": "a0b7463aa83588bbeee350e855a8e2d6ab69bd72b9ff2c20a6398df61866ac43",
+      "actual_source_scale_sha256": "5bfd70351284448dd54c29899b8e06af33dc890eaf89c3dfe6a4859ac8970275",
+      "actual_source_variant_counts": {
+        "0": 259,
+        "1": 246,
+        "2": 227,
+        "3": 53
+      },
+      "actual_wood_key_sha256": "3abe89e78a4ced3b0bc9db415f3386ffcafdc0ce3ba45bbb3ebd461471ea2535",
+      "age": 0.46,
+      "conditional_prior_year0_ghost_actor_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "conditional_prior_year0_litter_never_born_at_release_count": 0,
+      "conditional_prior_year0_old_visible_ghost_count": 0
+    },
+    {
+      "actual_anatomical_visible_actor_counts_by_order": {
+        "0": 0,
+        "1": 20,
+        "2": 1174,
+        "3": 2820,
+        "4": 777,
+        "5": 8010,
+        "6": 3084
+      },
+      "actual_early_nursery_visible_source_count": 0,
+      "actual_extension_single_fan_count": 3173,
+      "actual_late_extension_deeper_variant3_count": 3157,
+      "actual_old_visible_threshold_source_count": 15885,
+      "actual_older_birth_and_geometry_preserved": true,
+      "actual_original_actor_count": 82374,
+      "actual_original_source_birth_by_age": 16934,
+      "actual_positive_source_scale_count": 16924,
+      "actual_preformed_spur_cluster_fan_count": 12712,
+      "actual_primary_born_axis_ids_without_direct_source_leaf_rows": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "actual_source_actor_host_ids_sha256": "40b9af9ad515f9377ce8749353d782c29fdec09aab355302538bff9a0650c5d9",
+      "actual_source_actor_ids_sha256": "16e93fb1e6dcc0742e506d8d9ec70f3ba9cf1c0c8e6a3fc05ebab05b30c05f66",
+      "actual_source_per_actor_release_clock_sha256": "6443165894e88e46424cf9b291be80cf23422f57854404130689cf1ea0e5097b",
+      "actual_source_scale_sha256": "22dfec305bfefc63ae6e0130a3f42a825904e9f19aeccb0822995a3302c03b5d",
+      "actual_source_variant_counts": {
+        "0": 4584,
+        "1": 4503,
+        "2": 4558,
+        "3": 3279
+      },
+      "actual_wood_key_sha256": "03c239df3c61d49611a64a44f4612cfd36e337e416935e73132bba5c545beb04",
+      "age": 0.691,
+      "conditional_prior_year0_ghost_actor_ids_sha256": "3a9cf9d05b80e102a9b81384c895357add1cc0821a9cddfeff02982d3495692a",
+      "conditional_prior_year0_litter_never_born_at_release_count": 1992,
+      "conditional_prior_year0_old_visible_ghost_count": 953
+    },
+    {
+      "actual_anatomical_visible_actor_counts_by_order": {
+        "0": 0,
+        "1": 20,
+        "2": 2076,
+        "3": 8275,
+        "4": 1965,
+        "5": 54187,
+        "6": 11789
+      },
+      "actual_early_nursery_visible_source_count": 0,
+      "actual_extension_single_fan_count": 12006,
+      "actual_late_extension_deeper_variant3_count": 11990,
+      "actual_old_visible_threshold_source_count": 78312,
+      "actual_older_birth_and_geometry_preserved": true,
+      "actual_original_actor_count": 82374,
+      "actual_original_source_birth_by_age": 82374,
+      "actual_positive_source_scale_count": 78566,
+      "actual_preformed_spur_cluster_fan_count": 66306,
+      "actual_primary_born_axis_ids_without_direct_source_leaf_rows": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "actual_source_actor_host_ids_sha256": "cecac2a699d3490e5d1414fde21fc36cfc621c238a19fd4d3cb04222ce6efabf",
+      "actual_source_actor_ids_sha256": "7fe2c7c865d2592bf6e50996706048bab23f3bfe7ba66bf07462e6d2972b11d7",
+      "actual_source_per_actor_release_clock_sha256": "42ac5e4967c2e2c6a35785a521a47b48187a793233ff9829377f470f9dad4f62",
+      "actual_source_scale_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_source_variant_counts": {
+        "0": 22087,
+        "1": 22072,
+        "2": 22416,
+        "3": 11991
+      },
+      "actual_wood_key_sha256": "4698eb615c6c597a41cba432072952c6f9c8b24edcef8786591442e7c54453b6",
+      "age": 1.0,
+      "conditional_prior_year0_ghost_actor_ids_sha256": "4daa6d1f1ff98ae5bc5919cbb76e216748f67cf1ebc2b505d934bdd11814a959",
+      "conditional_prior_year0_litter_never_born_at_release_count": 63634,
+      "conditional_prior_year0_old_visible_ghost_count": 63380
+    }
+  ],
+  "actual_original_author_age_keys": [
+    [
+      1,
+      0.0
+    ],
+    [
+      42,
+      0.088
+    ],
+    [
+      82,
+      0.221
+    ],
+    [
+      129,
+      0.36
+    ],
+    [
+      170,
+      0.52
+    ],
+    [
+      210,
+      0.68
+    ],
+    [
+      250,
+      0.86
+    ],
+    [
+      296,
+      1.0
+    ],
+    [
+      640,
+      1.0
+    ]
+  ],
+  "actual_original_author_year_keys": [
+    [
+      1,
+      0.284
+    ],
+    [
+      32,
+      0.335
+    ],
+    [
+      82,
+      0.438
+    ],
+    [
+      111,
+      0.57
+    ],
+    [
+      145,
+      0.73
+    ],
+    [
+      175,
+      0.982
+    ],
+    [
+      196,
+      1.133
+    ],
+    [
+      226,
+      1.33
+    ],
+    [
+      264,
+      1.514
+    ],
+    [
+      304,
+      1.657
+    ],
+    [
+      352,
+      1.81
+    ],
+    [
+      390,
+      1.94
+    ],
+    [
+      414,
+      2.05
+    ],
+    [
+      438,
+      2.171
+    ],
+    [
+      467,
+      2.313
+    ],
+    [
+      504,
+      2.52
+    ],
+    [
+      544,
+      2.685
+    ],
+    [
+      585,
+      2.831
+    ],
+    [
+      614,
+      2.963
+    ],
+    [
+      626,
+      3.11
+    ],
+    [
+      640,
+      3.32
+    ]
+  ],
+  "actual_original_cache_manifest_sha256": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a",
+  "actual_original_source_organ_rows_sha256": "795c6fe59b8281e3408d30096a88e3ddd65f0bb5ebdb9323a725bbdc7c6f44b8",
+  "actual_original_species_clocks_sha256": "5e93cdef93fb6f8a27ba070d703ded6cf38a36e5465bd84d9999993d8fef4d74",
+  "actual_prior_distinct_juvenile_axillary_source_sha256": "d1c1560a003b7134978929575fb54bb4cbf6a90aa028e8461ee76205b5f149d2",
+  "schema": "anuxeve.ginkgo.dec28.actual_older_source_age_annual_cohort_phenology",
+  "scope": "Actual exact original older cold mother age snapshots and original leaf source actors; juvenile V4 added actors are intentionally not propagated into older native geometry without continuous source clearance. True original short-shoot and late-extension counts distinguished, original older age weights preserved. Adult years1/2 on intended constant age1 authored key interval preserve captured release scale and separate annual site identities; growing prior release age/geometry remains explicitly held until actual native timeline evaluation or approved authored source trajectory. Conditional ghost counts not actual native observations. No native, flight/wood contact, full color/optical/lifecycle acceptance."
+}
