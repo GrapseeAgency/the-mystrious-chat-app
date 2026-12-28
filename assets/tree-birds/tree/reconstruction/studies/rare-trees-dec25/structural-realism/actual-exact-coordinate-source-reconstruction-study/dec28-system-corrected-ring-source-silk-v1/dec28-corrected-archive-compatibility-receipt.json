@@ -1,0 +1,12 @@
+{
+  "scope": "Actual exact reconstructed corrected numeric archive, independent current full raw source gate. Not native master, owner curves or optical.",
+  "species": "silk",
+  "actual_current_raw_compatibility_sha256": "e311d8d8656e766cea6699a600824257a88b8bd669dba2f41f92c463819dd901",
+  "actual_new_corrected_receipt_sha256": "0ae871d5a7ade6180686ba973624e32422cc30d3fc669c9952a273788d97ea2f",
+  "actual_all_corrected_archive_bytes_exact": true,
+  "actual_corrected_archive_sha256": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a",
+  "actual_corrected_archive_bytes": 19016638,
+  "actual_independent_axes": 576,
+  "actual_independent_keys": 22731,
+  "actual_owner_and_native_held": true
+}
