@@ -1,0 +1,397 @@
+{
+  "actualStableWeights": {
+    "root/00": [
+      0.25925925925925924,
+      0.7407407407407407
+    ],
+    "root/01": [
+      0.3,
+      0.7
+    ],
+    "root/04": [
+      0.25925925925925924,
+      0.7407407407407407
+    ],
+    "root/05": [
+      0.25925925925925924,
+      0.7407407407407407
+    ]
+  },
+  "dates": [
+    {
+      "allOldCapGradeExactV1": true,
+      "allV1OtherGeometryExact": true,
+      "candidateSHA256": "70d43bae97d0e8d9676a59f91d63fc2042b15796a81624e40fa3313583b3c684",
+      "changedRowsVsV1": 44,
+      "frame": 1,
+      "oldSHA256": "9467a32e6a4ec39654e59c0318c370bb698fafa65c170b9b19aa5e8f1df818f9",
+      "v1SHA256": "827cdae1c90e2c48fc2997dd375f372561969bfcf9ee41f166f68bd7e2c6ae3c"
+    },
+    {
+      "allOldCapGradeExactV1": true,
+      "allV1OtherGeometryExact": true,
+      "candidateSHA256": "6ae81fac610c2ced3447d6fdc5c7dbb1c90e7f862f73791f86cfbc409be76c95",
+      "changedRowsVsV1": 44,
+      "frame": 9,
+      "oldSHA256": "c452e064b3b1fe8a773bd88d944b492c83e13b9b79e4d4f64dcfb784152c1b39",
+      "v1SHA256": "3cc902c783522152f465f784a2ad297793469b1186088671834d6a635ff7bc1a"
+    },
+    {
+      "allOldCapGradeExactV1": true,
+      "allV1OtherGeometryExact": true,
+      "candidateSHA256": "d67ea70995bd0a5af787d667d8a66b58bd4d0e4eac37e8b5be599cf0946c97c0",
+      "changedRowsVsV1": 44,
+      "frame": 48,
+      "oldSHA256": "20915edec67225894d82352b4f1d54aa831ba7fd37fd3ad2d56ce1e262c72fa2",
+      "v1SHA256": "76a6eeadefbe5895c6b2aaabb6f570ddd356644f4fff8a72f1422f51fee86e35"
+    }
+  ],
+  "fullContinuousSweptClearance": false,
+  "heldRoots": [],
+  "kind": "Actual exact C2.9 factory three-date bridge weight screening; no native",
+  "nativeStarted": false,
+  "reports": [
+    {
+      "actualArcLengthsM": [
+        [
+          0.0007275739526186569,
+          0.00046913345594964403,
+          0.002683094853700193
+        ],
+        [
+          0.0001324959118040662,
+          0.0005020296964173066,
+          0.0030446470489334312
+        ]
+      ],
+      "actualMeasuredTargets": [
+        [
+          0.09231131554546695,
+          0.22672567076769753
+        ],
+        [
+          0.0037972746180679738,
+          0.07897219404483141
+        ]
+      ],
+      "axis": "root/00",
+      "eligibleCandidateCount": 68,
+      "fixedWeights": [
+        0.25925925925925924,
+        0.7407407407407407
+      ],
+      "localProof": [
+        {
+          "diagonal": 0,
+          "frame": 1,
+          "minAreaRatio": 0.9174676600474211,
+          "minNormalDot": 0.37547366426762324,
+          "reversedFaces": 0,
+          "triangles": 134
+        },
+        {
+          "diagonal": 1,
+          "frame": 1,
+          "minAreaRatio": 0.8629253876726518,
+          "minNormalDot": 0.980364437737977,
+          "reversedFaces": 0,
+          "triangles": 134
+        },
+        {
+          "diagonal": 0,
+          "frame": 9,
+          "minAreaRatio": 0.7119696058769052,
+          "minNormalDot": 0.8742879406532552,
+          "reversedFaces": 0,
+          "triangles": 134
+        },
+        {
+          "diagonal": 1,
+          "frame": 9,
+          "minAreaRatio": 0.7482473171005286,
+          "minNormalDot": 0.9421966140721885,
+          "reversedFaces": 0,
+          "triangles": 134
+        }
+      ],
+      "negativeCandidates": 0,
+      "physicalScore": 0.3976407715312441
+    },
+    {
+      "actualArcLengthsM": [
+        [
+          0.0006969620809567084,
+          0.000418198165951141,
+          0.0027150582686697746
+        ],
+        [
+          8.298484559122084e-05,
+          0.0005832135237473511,
+          0.003100256874005705
+        ],
+        [
+          0.0026210545516437696,
+          0.005607123611808277,
+          0.006426223914787612
+        ]
+      ],
+      "actualMeasuredTargets": [
+        [
+          0.08728275565631155,
+          0.2049418277210964
+        ],
+        [
+          0.001434917080842125,
+          0.08278884133315029
+        ],
+        [
+          0.08452700172688168,
+          0.5917577052784381
+        ]
+      ],
+      "axis": "root/01",
+      "eligibleCandidateCount": 1,
+      "fixedWeights": [
+        0.3,
+        0.7
+      ],
+      "localProof": [
+        {
+          "diagonal": 0,
+          "frame": 1,
+          "minAreaRatio": 0.37478625952241335,
+          "minNormalDot": 0.32081872844874426,
+          "reversedFaces": 0,
+          "triangles": 134
+        },
+        {
+          "diagonal": 1,
+          "frame": 1,
+          "minAreaRatio": 0.27893095335623524,
+          "minNormalDot": 0.07519712678050072,
+          "reversedFaces": 0,
+          "triangles": 134
+        },
+        {
+          "diagonal": 0,
+          "frame": 9,
+          "minAreaRatio": 0.3755518294260929,
+          "minNormalDot": 0.10545165125326209,
+          "reversedFaces": 0,
+          "triangles": 134
+        },
+        {
+          "diagonal": 1,
+          "frame": 9,
+          "minAreaRatio": 0.39587862172547233,
+          "minNormalDot": 0.23257373297691605,
+          "reversedFaces": 0,
+          "triangles": 134
+        },
+        {
+          "diagonal": 0,
+          "frame": 48,
+          "minAreaRatio": 0.5263043727074334,
+          "minNormalDot": 0.12398361983811632,
+          "reversedFaces": 0,
+          "triangles": 134
+        },
+        {
+          "diagonal": 1,
+          "frame": 48,
+          "minAreaRatio": 0.7958236919675824,
+          "minNormalDot": 0.15656585839278894,
+          "reversedFaces": 0,
+          "triangles": 134
+        }
+      ],
+      "negativeCandidates": 68,
+      "physicalScore": 0.2728556501513654
+    },
+    {
+      "actualArcLengthsM": [
+        [
+          0.0007520567416413369,
+          0.00047661533897656356,
+          0.0026831942038259664
+        ],
+        [
+          0.00013939956884790545,
+          0.000506996269054839,
+          0.003057197661346317
+        ],
+        [
+          0.0027148226002536497,
+          0.005942760443712316,
+          0.006879112051612933
+        ]
+      ],
+      "actualMeasuredTargets": [
+        [
+          0.09666915028356034,
+          0.23398405636047265
+        ],
+        [
+          0.004143437818377535,
+          0.0807513323540546
+        ],
+        [
+          0.0809278432984479,
+          0.5854768234398657
+        ]
+      ],
+      "axis": "root/04",
+      "eligibleCandidateCount": 65,
+      "fixedWeights": [
+        0.25925925925925924,
+        0.7407407407407407
+      ],
+      "localProof": [
+        {
+          "diagonal": 0,
+          "frame": 1,
+          "minAreaRatio": 0.6376205726521521,
+          "minNormalDot": 0.3598420947392446,
+          "reversedFaces": 0,
+          "triangles": 134
+        },
+        {
+          "diagonal": 1,
+          "frame": 1,
+          "minAreaRatio": 0.5579609801420642,
+          "minNormalDot": 0.778552540361906,
+          "reversedFaces": 0,
+          "triangles": 134
+        },
+        {
+          "diagonal": 0,
+          "frame": 9,
+          "minAreaRatio": 0.5368876638496768,
+          "minNormalDot": 0.5682206353384616,
+          "reversedFaces": 0,
+          "triangles": 134
+        },
+        {
+          "diagonal": 1,
+          "frame": 9,
+          "minAreaRatio": 0.6162556022664119,
+          "minNormalDot": 0.8394615409673303,
+          "reversedFaces": 0,
+          "triangles": 134
+        },
+        {
+          "diagonal": 0,
+          "frame": 48,
+          "minAreaRatio": 0.9515295408021495,
+          "minNormalDot": 0.9968363769947715,
+          "reversedFaces": 0,
+          "triangles": 134
+        },
+        {
+          "diagonal": 1,
+          "frame": 48,
+          "minAreaRatio": 0.9571308318867371,
+          "minNormalDot": 0.9970083445623784,
+          "reversedFaces": 0,
+          "triangles": 134
+        }
+      ],
+      "negativeCandidates": 4,
+      "physicalScore": 0.27993898672235895
+    },
+    {
+      "actualArcLengthsM": [
+        [
+          0.0007348643294609329,
+          0.00046096486372375025,
+          0.002691995535016731
+        ],
+        [
+          0.00013461980411263392,
+          0.0005040964772444567,
+          0.0030544058326611627
+        ],
+        [
+          0.002672041758018335,
+          0.005765767145412864,
+          0.006621567516325193
+        ]
+      ],
+      "actualMeasuredTargets": [
+        [
+          0.09367594625825208,
+          0.22562284160322246
+        ],
+        [
+          0.003889266386606244,
+          0.07938651439408348
+        ],
+        [
+          0.08327601462446511,
+          0.5900154428237454
+        ]
+      ],
+      "axis": "root/05",
+      "eligibleCandidateCount": 43,
+      "fixedWeights": [
+        0.25925925925925924,
+        0.7407407407407407
+      ],
+      "localProof": [
+        {
+          "diagonal": 0,
+          "frame": 1,
+          "minAreaRatio": 0.5845122968676828,
+          "minNormalDot": 0.7493678078598414,
+          "reversedFaces": 0,
+          "triangles": 134
+        },
+        {
+          "diagonal": 1,
+          "frame": 1,
+          "minAreaRatio": 0.5138213205700131,
+          "minNormalDot": 0.5039805319869245,
+          "reversedFaces": 0,
+          "triangles": 134
+        },
+        {
+          "diagonal": 0,
+          "frame": 9,
+          "minAreaRatio": 0.38310400720917204,
+          "minNormalDot": 0.2520674972518681,
+          "reversedFaces": 0,
+          "triangles": 134
+        },
+        {
+          "diagonal": 1,
+          "frame": 9,
+          "minAreaRatio": 0.4377854686429515,
+          "minNormalDot": 0.6439767408869002,
+          "reversedFaces": 0,
+          "triangles": 134
+        },
+        {
+          "diagonal": 0,
+          "frame": 48,
+          "minAreaRatio": 0.7589717698853088,
+          "minNormalDot": 0.7602224889271846,
+          "reversedFaces": 0,
+          "triangles": 134
+        },
+        {
+          "diagonal": 1,
+          "frame": 48,
+          "minAreaRatio": 0.7891252374706132,
+          "minNormalDot": 0.7677128200560475,
+          "reversedFaces": 0,
+          "triangles": 134
+        }
+      ],
+      "negativeCandidates": 26,
+      "physicalScore": 0.283018582448987
+    }
+  ],
+  "sourceV1ReceiptSHA256": "410e6e5841e0d4fc843449359378c35efc805d36daeac47106e869f1efdaf471",
+  "sourceV2SHA256": "4ed31f0482bab7e1eb4dfb83b2c99884048c0669b3350396477b0f04ffb2d0b3",
+  "visualAcceptance": false
+}
