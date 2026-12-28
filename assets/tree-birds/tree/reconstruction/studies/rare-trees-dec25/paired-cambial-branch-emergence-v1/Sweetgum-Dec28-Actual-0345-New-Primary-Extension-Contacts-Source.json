@@ -1,0 +1,50 @@
+{
+  "actual_fullsize_main_source_proof_sha256": "3537953bd2bd08b508a2ba7b78213f0491978c89c30060dc449a1100cb043c82",
+  "actual_later_geometry_sha256": "97146e8b2d8eb19a1b89e6a7d2bbedd933a0c46073de69162fd4eb57bdfa41a2",
+  "actual_new_extension_targets_held": false,
+  "actual_new_source_actor_ids": [
+    50135,
+    50136,
+    50137,
+    50138,
+    50140,
+    50141,
+    50145,
+    50146,
+    50147,
+    50148,
+    50149
+  ],
+  "actual_prior_temporal_source_sha256": "53d1bfcb75b997ea4ae26b81337dade3218c06a738bb5b5d195847c83d92e6b1",
+  "actual_retirement_source_sha256": "99391635fe7d1b726caec68b1e824703ca14de73215b19b5c3959a85c3821504",
+  "actual_source_checks": [
+    {
+      "actual_modes": [
+        {
+          "actual_nonseparated_peer_narrow_checks": 3,
+          "actual_peer_held": {},
+          "actual_target_peer_comparisons": 836,
+          "actual_wood_held": {},
+          "mode": "actual_qualified_top_leaf_fullsize_and_new_extension_target"
+        }
+      ],
+      "diag": 0
+    },
+    {
+      "actual_modes": [
+        {
+          "actual_nonseparated_peer_narrow_checks": 3,
+          "actual_peer_held": {},
+          "actual_target_peer_comparisons": 836,
+          "actual_wood_held": {},
+          "mode": "actual_qualified_top_leaf_fullsize_and_new_extension_target"
+        }
+      ],
+      "diag": 1
+    }
+  ],
+  "actual_target_actor_count": 11,
+  "actual_visible_actor_count": 82,
+  "schema": "anuxeve.sweetgum.dec28.actual_0345_new_extension_source_target_contacts",
+  "scope": "Actual .345 exact source 11 new real extension target actors against all active mixed explicit V6 wood and all82 source-visible peer actors, including 12 previously qualified full-size main leaves, both triangulations. Non-target legacy peers remain unqualified, later ages, physical flight/native/optical acceptance not claimed."
+}

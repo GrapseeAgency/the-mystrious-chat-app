@@ -1,0 +1,456 @@
+{
+  "scope": "Distinct fresh Albizia biological phase sequence, source f1/f15 standing sizes only\u2014not historical stage or actual day count. Exact previous all13 root and five original leaf actors/actions retained outside these fresh stages, root host clipped only above true soil, old belowgrade source intact. Opposite epigeal cotyledons, alternate first once-pinnate true organ and progressively bipinnate true leaves. First stage uses smaller actual first-leaf donor f15; later stage uses actual first leaf donor f22 and f15 source second/third. New phases have no assigned original historic chronology. Source relative proportion from actual photo Gmihail 2017 https://commons.wikimedia.org/wiki/File:Albizia_julibrissin,_seedling.jpg (botanical silhouette only; photograph not embedded/traced); USDA Forest Service https://www.fs.usda.gov/nsl/Wpsm/Albizia.pdf epigeal germination; https://www.agri-kanagawa.jp/tebiki/mishou-zukan2011.pdf#page=34 exact species later juvenile; https://w3.biosci.utexas.edu/prc/K12/pages/Albizia%20julibrissin.html leaves alternate. No winter terminal bud assigned, active seedling plumule only. Actual source checks static; emergence interpolation, native optics and full lifecycle remain.",
+  "source_hashes": {
+    "dec28-silk-joint-all13-native-input-v1/joint-all13-native-source-input.npz": "aedfb6702b7539fee6c2d83dc662d2946224ca56c1f2f09ac92b70cffcf46be8",
+    "dec28-silk-joint-all13-native-input-v1/joint-all13-native-source-receipt.json": "b3dc66bfb9798fde600c6065e246530882241e625cbed7d84081c862f15eaf31",
+    "dec28-silk-early-green-one-pair-source-input-v1/early-specimen-green-one-pair-source-receipt.json": "2c447e68adb3578e376321e159211ba9798160d8a235972202f8261ce413672d"
+  },
+  "actual_new_fresh_source_pass": true,
+  "actual_held": [],
+  "actual_fresh_stage_rows": [
+    {
+      "stage": "open_cotyledon_first_true",
+      "standing_size_source_frame": 1.0,
+      "actual_fresh_static_stage_only": true,
+      "actual_both_fans": [
+        {
+          "actual_exact_old_clipped_root_triangles": 8459,
+          "actual_material_seam_vertex_count": 275,
+          "actual_regular_shaft_ring_vertices": 22,
+          "actual_new_thin_hypocotyl_radius_m": 0.0007310000000000001,
+          "actual_source_basal_seam_radius_m": 0.0023979209603160723,
+          "actual_new_plumule_length_m": 0.0013304200000000001,
+          "actual_root_cut_plane_m": -0.010000000104308128,
+          "actual_new_standing_height_m": 0.05898992903530598,
+          "fan": 0,
+          "actual_new_stem_self_narrow_pairs": 36051,
+          "actual_new_stem_self_pairs": 0,
+          "actual_new_stem_self_example": [],
+          "actual_live_host_sha256": "5167bdb902420cbe63749e93586e3eabc2a14572166f3f11cdc12be0994bb3dd",
+          "actual_live_host_triangles_sha256": "cf33b143c44b15f8881734e405c88195d48199767b9edb78556e993c85801dff",
+          "actual_fresh_organ_contacts": [
+            {
+              "role": "fresh biological epigeal cotyledon, exact prior cotyledon donor geometry at seed-scale .5, not old actor clock",
+              "node_height_fraction": 0.75,
+              "actual_source_radius_m": 0.0003400000000000001,
+              "new_radial_direction": [
+                -0.9879445095673022,
+                0.15423472335841848,
+                -0.013315259155379247
+              ],
+              "fresh_node_m": [
+                0.00014393801211768763,
+                0.007438784064042454,
+                0.032242446672171354
+              ],
+              "actual_source_host_exits_m": [
+                [
+                  0.0006601020807335164
+                ],
+                [
+                  0.0006602177096154437
+                ]
+              ],
+              "actual_fan_contacts": [
+                {
+                  "fan": 0,
+                  "actual_narrow_pairs": 172,
+                  "actual_finite_petiole": 34,
+                  "actual_distal": 0
+                },
+                {
+                  "fan": 1,
+                  "actual_narrow_pairs": 172,
+                  "actual_finite_petiole": 34,
+                  "actual_distal": 0
+                }
+              ],
+              "actual_world_sha256": "2bfc4bab0bf626ff05937c4488daefd47cdeff1d0c254b76d270c24127afb35d",
+              "actual_source_triangles_sha256": "ca9a4ad5d797ea532e437ab1f798b81b36aeb550e6af15a2d134b0deb8304909"
+            },
+            {
+              "role": "fresh biological epigeal cotyledon, exact prior cotyledon donor geometry at seed-scale .5, not old actor clock",
+              "node_height_fraction": 0.75,
+              "actual_source_radius_m": 0.0003400000000000001,
+              "new_radial_direction": [
+                0.9879445095673022,
+                -0.15423472335841848,
+                0.013315259155379247
+              ],
+              "fresh_node_m": [
+                0.00014393801211768763,
+                0.007438784064042454,
+                0.032242446672171354
+              ],
+              "actual_source_host_exits_m": [
+                [
+                  0.0006602748580644319
+                ],
+                [
+                  0.0006602177252127122
+                ]
+              ],
+              "actual_fan_contacts": [
+                {
+                  "fan": 0,
+                  "actual_narrow_pairs": 178,
+                  "actual_finite_petiole": 35,
+                  "actual_distal": 0
+                },
+                {
+                  "fan": 1,
+                  "actual_narrow_pairs": 178,
+                  "actual_finite_petiole": 34,
+                  "actual_distal": 0
+                }
+              ],
+              "actual_world_sha256": "1d66b582d1224a753b230c5ef8b9a73982af9527a7ff6416110c063fbb45dcdd",
+              "actual_source_triangles_sha256": "ca9a4ad5d797ea532e437ab1f798b81b36aeb550e6af15a2d134b0deb8304909"
+            },
+            {
+              "role": "fresh alternate first pinnate or later compound source donor, existing actual snapshot morphology rigid translation, no historical clock",
+              "donor_tag": "first",
+              "donor_original_source_frame": 15.0,
+              "prior_source_world_sha256": "dc4f5f8c92daf4f851ebf31464ed00e9d4a6b27a2f22d369a4b5bdf5f11041a9",
+              "node_height_fraction": 0.96,
+              "actual_source_radius_m": 0.00014891252471793519,
+              "new_radial_direction": [
+                0.1547820261683594,
+                0.9826586805843187,
+                -0.10210015596218845
+              ],
+              "fresh_node_m": [
+                0.0001771898290223695,
+                0.008720870938021237,
+                0.044630331769585606
+              ],
+              "actual_source_host_exits_m": [
+                [
+                  0.0006425377696783753
+                ],
+                [
+                  0.0006427752514472821
+                ]
+              ],
+              "actual_fan_contacts": [
+                {
+                  "fan": 0,
+                  "actual_narrow_pairs": 87,
+                  "actual_finite_petiole": 23,
+                  "actual_distal": 0
+                },
+                {
+                  "fan": 1,
+                  "actual_narrow_pairs": 87,
+                  "actual_finite_petiole": 23,
+                  "actual_distal": 0
+                }
+              ],
+              "actual_world_sha256": "4198941a4ed7e1593d8cba37f7e73139c670851913c9dc093fb0e19921b40dd8",
+              "actual_source_triangles_sha256": "9cf38f05d44068bdba05e1939a13a39e4f89ed5dce1b5ced120862799f6a2bae"
+            }
+          ]
+        },
+        {
+          "actual_exact_old_clipped_root_triangles": 8459,
+          "actual_material_seam_vertex_count": 275,
+          "actual_regular_shaft_ring_vertices": 22,
+          "actual_new_thin_hypocotyl_radius_m": 0.0007310000000000001,
+          "actual_source_basal_seam_radius_m": 0.0023984305385853547,
+          "actual_new_plumule_length_m": 0.0013304200000000001,
+          "actual_root_cut_plane_m": -0.010000000104308128,
+          "actual_new_standing_height_m": 0.05898992903530598,
+          "fan": 1,
+          "actual_new_stem_self_narrow_pairs": 36006,
+          "actual_new_stem_self_pairs": 0,
+          "actual_new_stem_self_example": [],
+          "actual_live_host_sha256": "2430f58cd92589dee33a58a08a9cce3fc2c95284f01bfd401aa3b506f3094727",
+          "actual_live_host_triangles_sha256": "1aa792811e678ff04a435e157fd3706f5a89b6f40701f8536b4d9ac81995f8e6"
+        }
+      ]
+    },
+    {
+      "stage": "established_cotyledon_alternate_juvenile",
+      "standing_size_source_frame": 15.0,
+      "actual_fresh_static_stage_only": true,
+      "actual_both_fans": [
+        {
+          "actual_exact_old_clipped_root_triangles": 8459,
+          "actual_material_seam_vertex_count": 275,
+          "actual_regular_shaft_ring_vertices": 22,
+          "actual_new_thin_hypocotyl_radius_m": 0.0009738465905515728,
+          "actual_source_basal_seam_radius_m": 0.0033832635967649986,
+          "actual_new_plumule_length_m": 0.0017724007948038624,
+          "actual_root_cut_plane_m": -0.010000000104308128,
+          "actual_new_standing_height_m": 0.10492257587611675,
+          "fan": 0,
+          "actual_new_stem_self_narrow_pairs": 36832,
+          "actual_new_stem_self_pairs": 0,
+          "actual_new_stem_self_example": [],
+          "actual_live_host_sha256": "d58c11768c62c2208431134da34d0d32e71017e3c9a81c5b2e94582eed4838d3",
+          "actual_live_host_triangles_sha256": "d7529f8b77863859607237f26d9d3dc5f436f77ea2529267e92b2f554f9e7d62",
+          "actual_fresh_organ_contacts": [
+            {
+              "role": "fresh biological epigeal cotyledon, exact prior cotyledon donor geometry at seed-scale .5, not old actor clock",
+              "node_height_fraction": 0.7,
+              "actual_source_radius_m": 0.0003400000000000001,
+              "new_radial_direction": [
+                -0.9989586720884747,
+                0.04460359338856282,
+                -0.009596401203524866
+              ],
+              "fresh_node_m": [
+                -0.0005348884465893382,
+                0.009688583193666275,
+                0.06144580300897359
+              ],
+              "actual_source_host_exits_m": [
+                [
+                  0.0008847073231167792
+                ],
+                [
+                  0.0008848167747103986
+                ]
+              ],
+              "actual_fan_contacts": [
+                {
+                  "fan": 0,
+                  "actual_narrow_pairs": 180,
+                  "actual_finite_petiole": 32,
+                  "actual_distal": 0
+                },
+                {
+                  "fan": 1,
+                  "actual_narrow_pairs": 180,
+                  "actual_finite_petiole": 32,
+                  "actual_distal": 0
+                }
+              ],
+              "actual_world_sha256": "795f9154a94af4f6ea31660c729c0617e0b51977d6ebcc8c2d5cc41cb13d8f93",
+              "actual_source_triangles_sha256": "ca9a4ad5d797ea532e437ab1f798b81b36aeb550e6af15a2d134b0deb8304909"
+            },
+            {
+              "role": "fresh biological epigeal cotyledon, exact prior cotyledon donor geometry at seed-scale .5, not old actor clock",
+              "node_height_fraction": 0.7,
+              "actual_source_radius_m": 0.0003400000000000001,
+              "new_radial_direction": [
+                0.9989586720884747,
+                -0.04460359338856282,
+                0.009596401203524866
+              ],
+              "fresh_node_m": [
+                -0.0005348884465893382,
+                0.009688583193666275,
+                0.06144580300897359
+              ],
+              "actual_source_host_exits_m": [
+                [
+                  0.000884998040222892
+                ],
+                [
+                  0.000884816760885797
+                ]
+              ],
+              "actual_fan_contacts": [
+                {
+                  "fan": 0,
+                  "actual_narrow_pairs": 213,
+                  "actual_finite_petiole": 32,
+                  "actual_distal": 0
+                },
+                {
+                  "fan": 1,
+                  "actual_narrow_pairs": 213,
+                  "actual_finite_petiole": 32,
+                  "actual_distal": 0
+                }
+              ],
+              "actual_world_sha256": "f8412f2674b08bf224d78fe23216ec176159eb34dded9465344356be1390f1bf",
+              "actual_source_triangles_sha256": "ca9a4ad5d797ea532e437ab1f798b81b36aeb550e6af15a2d134b0deb8304909"
+            },
+            {
+              "role": "fresh alternate first pinnate or later compound source donor, existing actual snapshot morphology rigid translation, no historical clock",
+              "donor_tag": "first",
+              "donor_original_source_frame": 22.0,
+              "prior_source_world_sha256": "ae4beaceeabd42a2c192c6ccacd28754f0e7a8168ed8b75af7bc8ea21b503f32",
+              "node_height_fraction": 0.78,
+              "actual_source_radius_m": 0.0004529519025821269,
+              "new_radial_direction": [
+                0.04534554869132285,
+                0.9938561398432498,
+                -0.10096412486501105
+              ],
+              "fresh_node_m": [
+                -0.0005773602206898223,
+                0.010543245726122133,
+                0.06983960907906295
+              ],
+              "actual_source_host_exits_m": [
+                [
+                  0.0008775399976516642
+                ],
+                [
+                  0.0008778509391991618
+                ]
+              ],
+              "actual_fan_contacts": [
+                {
+                  "fan": 0,
+                  "actual_narrow_pairs": 239,
+                  "actual_finite_petiole": 38,
+                  "actual_distal": 0
+                },
+                {
+                  "fan": 1,
+                  "actual_narrow_pairs": 239,
+                  "actual_finite_petiole": 39,
+                  "actual_distal": 0
+                }
+              ],
+              "actual_world_sha256": "8366689dc8412946401d90aecfb949a14b0bc97f83746869b842fbbb11278b46",
+              "actual_source_triangles_sha256": "9cf38f05d44068bdba05e1939a13a39e4f89ed5dce1b5ced120862799f6a2bae"
+            },
+            {
+              "role": "fresh alternate first pinnate or later compound source donor, existing actual snapshot morphology rigid translation, no historical clock",
+              "donor_tag": "second",
+              "donor_original_source_frame": 15.0,
+              "prior_source_world_sha256": "8350e67d18d991013a0805ebb334f58366f14a5faaedb7bbd3491e4024a2f3fa",
+              "node_height_fraction": 0.88,
+              "actual_source_radius_m": 0.0002587198924699738,
+              "new_radial_direction": [
+                -0.6569300298905226,
+                -0.750401354550278,
+                0.07308038667895138
+              ],
+              "fresh_node_m": [
+                -0.000630448764292315,
+                0.011611550266741322,
+                0.08033186666667462
+              ],
+              "actual_source_host_exits_m": [
+                [
+                  0.0008663986857858589
+                ],
+                [
+                  0.0008662557174658425
+                ]
+              ],
+              "actual_fan_contacts": [
+                {
+                  "fan": 0,
+                  "actual_narrow_pairs": 159,
+                  "actual_finite_petiole": 28,
+                  "actual_distal": 0
+                },
+                {
+                  "fan": 1,
+                  "actual_narrow_pairs": 159,
+                  "actual_finite_petiole": 28,
+                  "actual_distal": 0
+                }
+              ],
+              "actual_world_sha256": "532434f862fc19b5a59a9e18b3de73b67eba84b21c505375a095430ec663a9d2",
+              "actual_source_triangles_sha256": "60021327f1838fd09ddf545f57bce387844868dd0a8a7cfdf233c01ff069027f"
+            },
+            {
+              "role": "fresh alternate first pinnate or later compound source donor, existing actual snapshot morphology rigid translation, no historical clock",
+              "donor_tag": "third",
+              "donor_original_source_frame": 15.0,
+              "prior_source_world_sha256": "ff0dd0498d8c3b4bc0c5219b60469291d47236175f9919a888748e2f5cbcb261",
+              "node_height_fraction": 0.96,
+              "actual_source_radius_m": 0.00016081278175486714,
+              "new_radial_direction": [
+                0.9565116202927796,
+                0.29064208158424015,
+                -0.02475279089842935
+              ],
+              "fresh_node_m": [
+                -0.0006729193468102965,
+                0.012466188820897691,
+                0.08872567273676395
+              ],
+              "actual_source_host_exits_m": [
+                [
+                  0.000858063650826613
+                ],
+                [
+                  0.0008579166372336732
+                ]
+              ],
+              "actual_fan_contacts": [
+                {
+                  "fan": 0,
+                  "actual_narrow_pairs": 141,
+                  "actual_finite_petiole": 22,
+                  "actual_distal": 0
+                },
+                {
+                  "fan": 1,
+                  "actual_narrow_pairs": 141,
+                  "actual_finite_petiole": 22,
+                  "actual_distal": 0
+                }
+              ],
+              "actual_world_sha256": "af95781ee026a3f9f23c6745d830f526569b489128d6f7048ea5a87862d2d10f",
+              "actual_source_triangles_sha256": "120d57a3a46c4b3de884351ab82342330e284a9ff2fff40c02d747c096a06a55"
+            }
+          ]
+        },
+        {
+          "actual_exact_old_clipped_root_triangles": 8459,
+          "actual_material_seam_vertex_count": 275,
+          "actual_regular_shaft_ring_vertices": 22,
+          "actual_new_thin_hypocotyl_radius_m": 0.0009738465905515728,
+          "actual_source_basal_seam_radius_m": 0.0033839470401355485,
+          "actual_new_plumule_length_m": 0.0017724007948038624,
+          "actual_root_cut_plane_m": -0.010000000104308128,
+          "actual_new_standing_height_m": 0.10492257587611675,
+          "fan": 1,
+          "actual_new_stem_self_narrow_pairs": 36867,
+          "actual_new_stem_self_pairs": 0,
+          "actual_new_stem_self_example": [],
+          "actual_live_host_sha256": "7ac37f43de4364781095cf3d9ff4884bd66e146de4bf5103d44650e087f28fd1",
+          "actual_live_host_triangles_sha256": "1bdf876d757f9109fd975f3555db83d4326744ff8f102de856f1170591b7e6ae"
+        }
+      ]
+    }
+  ],
+  "actual_source_archive_sha256": "8991407245d200dbfaf6826a395228d5269ca3d60c3e11dfa18799d5ffbe7f83",
+  "actual_source_archive_bytes": 549679,
+  "actual_source_array_hashes": {
+    "open_cotyledon_first_true_organ_0_world": "2bfc4bab0bf626ff05937c4488daefd47cdeff1d0c254b76d270c24127afb35d",
+    "open_cotyledon_first_true_organ_0_triangles": "ca9a4ad5d797ea532e437ab1f798b81b36aeb550e6af15a2d134b0deb8304909",
+    "open_cotyledon_first_true_organ_0_materials": "10f08402853b7b5f298311ab830f0419d88280ac44ab05eaca865ed1993f5011",
+    "open_cotyledon_first_true_organ_1_world": "1d66b582d1224a753b230c5ef8b9a73982af9527a7ff6416110c063fbb45dcdd",
+    "open_cotyledon_first_true_organ_1_triangles": "ca9a4ad5d797ea532e437ab1f798b81b36aeb550e6af15a2d134b0deb8304909",
+    "open_cotyledon_first_true_organ_1_materials": "10f08402853b7b5f298311ab830f0419d88280ac44ab05eaca865ed1993f5011",
+    "open_cotyledon_first_true_organ_2_world": "4198941a4ed7e1593d8cba37f7e73139c670851913c9dc093fb0e19921b40dd8",
+    "open_cotyledon_first_true_organ_2_triangles": "9cf38f05d44068bdba05e1939a13a39e4f89ed5dce1b5ced120862799f6a2bae",
+    "open_cotyledon_first_true_organ_2_materials": "ddfcea6e285c0dd6d71ee6fb05a12cccdcde8f3f4870602a557b903d0daaa763",
+    "open_cotyledon_first_true_host_world": "5167bdb902420cbe63749e93586e3eabc2a14572166f3f11cdc12be0994bb3dd",
+    "open_cotyledon_first_true_host_triangles": "cf33b143c44b15f8881734e405c88195d48199767b9edb78556e993c85801dff",
+    "open_cotyledon_first_true_ground_pressure_sample": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "established_cotyledon_alternate_juvenile_organ_0_world": "795f9154a94af4f6ea31660c729c0617e0b51977d6ebcc8c2d5cc41cb13d8f93",
+    "established_cotyledon_alternate_juvenile_organ_0_triangles": "ca9a4ad5d797ea532e437ab1f798b81b36aeb550e6af15a2d134b0deb8304909",
+    "established_cotyledon_alternate_juvenile_organ_0_materials": "10f08402853b7b5f298311ab830f0419d88280ac44ab05eaca865ed1993f5011",
+    "established_cotyledon_alternate_juvenile_organ_1_world": "f8412f2674b08bf224d78fe23216ec176159eb34dded9465344356be1390f1bf",
+    "established_cotyledon_alternate_juvenile_organ_1_triangles": "ca9a4ad5d797ea532e437ab1f798b81b36aeb550e6af15a2d134b0deb8304909",
+    "established_cotyledon_alternate_juvenile_organ_1_materials": "10f08402853b7b5f298311ab830f0419d88280ac44ab05eaca865ed1993f5011",
+    "established_cotyledon_alternate_juvenile_organ_2_world": "8366689dc8412946401d90aecfb949a14b0bc97f83746869b842fbbb11278b46",
+    "established_cotyledon_alternate_juvenile_organ_2_triangles": "9cf38f05d44068bdba05e1939a13a39e4f89ed5dce1b5ced120862799f6a2bae",
+    "established_cotyledon_alternate_juvenile_organ_2_materials": "ddfcea6e285c0dd6d71ee6fb05a12cccdcde8f3f4870602a557b903d0daaa763",
+    "established_cotyledon_alternate_juvenile_organ_3_world": "532434f862fc19b5a59a9e18b3de73b67eba84b21c505375a095430ec663a9d2",
+    "established_cotyledon_alternate_juvenile_organ_3_triangles": "60021327f1838fd09ddf545f57bce387844868dd0a8a7cfdf233c01ff069027f",
+    "established_cotyledon_alternate_juvenile_organ_3_materials": "dde7b08212963149c1372889983d566669a5d64054bb730cafc754e19c6dbc93",
+    "established_cotyledon_alternate_juvenile_organ_4_world": "af95781ee026a3f9f23c6745d830f526569b489128d6f7048ea5a87862d2d10f",
+    "established_cotyledon_alternate_juvenile_organ_4_triangles": "120d57a3a46c4b3de884351ab82342330e284a9ff2fff40c02d747c096a06a55",
+    "established_cotyledon_alternate_juvenile_organ_4_materials": "3c52e71937f3b75d31d4fbcfee0871fffee1e86ccb2e32e7985207ba6958b26f",
+    "established_cotyledon_alternate_juvenile_host_world": "d58c11768c62c2208431134da34d0d32e71017e3c9a81c5b2e94582eed4838d3",
+    "established_cotyledon_alternate_juvenile_host_triangles": "d7529f8b77863859607237f26d9d3dc5f436f77ea2529267e92b2f554f9e7d62",
+    "established_cotyledon_alternate_juvenile_ground_pressure_sample": "d31190d5a40cf1676d6e7456b43008e32b502d0353c6f0bc11f8143b6821dba4",
+    "ground_basis": "4ff49f43424f395fadb17106f3936a550aaba219cd6acb8f110b66617adb41b7",
+    "ground_pressure": "747d510cbfa7af06e7ec84f872e01e3479ab8f2b6143cdcdd4f3e28a4fb0baa0",
+    "ground_faces_flat": "85f8b3a2b622ef99b23fd6b9e01b65a684b1c76220586e1cb84ea9130fb265e6",
+    "ground_face_offsets": "c4bad8c171119baeab00f3c5c56862ebf471afff61d8dac8d76d7501d901f345"
+  }
+}

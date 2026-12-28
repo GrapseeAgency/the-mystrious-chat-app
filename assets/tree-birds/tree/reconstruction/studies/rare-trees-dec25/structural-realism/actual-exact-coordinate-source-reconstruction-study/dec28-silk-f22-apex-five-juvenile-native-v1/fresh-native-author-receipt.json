@@ -1,0 +1,810 @@
+{
+  "scope": "Fresh actual static f22 apex and five juvenile; no historical or full lifecycle/visual claim.",
+  "actual_fresh_native_author_pass": true,
+  "actual_master_sha256": "bea5bae6c31aecf913bb10a39cd15517eeb4f814cbc3c9713145c3defcd7235e",
+  "actual_master_bytes": 1395922,
+  "actual_source_input_sha256": "e03460dfc73cb02cad58c1626b194eb8070cc14e8c40f2b0612c809fec88934e",
+  "actual_source_receipt_sha256": "1ef3219d3e72602682e858f6be53f498bf12cd61d27e3a36f0c9f479ad356fdc",
+  "actual_original_source_camera_witness": [
+    {
+      "frame": 1,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 15,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 30,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 48,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 70,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 90,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 108,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 132,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 154,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 175,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 198,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 220,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 245,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 270,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 290,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 315,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 338,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 362,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 380,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 401,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 425,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 451,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 462,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 474,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 486,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 498,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 510,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 522,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 534,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 546,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 558,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 570,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 582,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 594,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 606,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 618,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 630,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 642,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 654,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 666,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 678,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 690,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 702,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 714,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 726,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 738,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 750,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 762,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 774,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 786,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 798,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 810,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 822,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 834,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 840,
+      "source_camera_stat_max_error_m": 0.0
+    }
+  ],
+  "actual_stock_observations": {
+    "actual_root_source_world_error_m": 0.0,
+    "actual_ground_source_world_error_m": 4.6474578872801597e-10,
+    "actual_green_source": {
+      "actual_source_green_fields_sha256": "97e84347030c7f2d72f96778f2cd6d030b58af4b1cc3bc9adb952398ed978f4f",
+      "actual_early_bump_distance_m": 4.2132338421652094e-05
+    },
+    "actual_fifth_parent_motion_sha256": "7d1baef7b78291005e08f2044622903768cd2eb1cf3076eab1adeb0bb4f9fa7c",
+    "actual_five_leaf_world_witnesses": [
+      {
+        "actor": "Leaf 0000 \u2022 000 axis actual station",
+        "actual_world_error_m": 5.1329368394581465e-09,
+        "actual_world_bounds_m": [
+          [
+            -0.0027008664280971373,
+            0.01652583296299236,
+            0.047017058321222036
+          ],
+          [
+            0.014929383844242895,
+            0.04127176692258208,
+            0.05274820700354172
+          ]
+        ],
+        "source_clock_sha256": "ae41b49e4fa5c2024c14c7bec248bbb771ecb779164bf449b725a62d4d092a3f"
+      },
+      {
+        "actor": "Leaf 0001 \u2022 000 axis actual station",
+        "actual_world_error_m": 6.342461320030246e-09,
+        "actual_world_bounds_m": [
+          [
+            -0.02990267179982213,
+            -0.018492492907166508,
+            0.06706400526411996
+          ],
+          [
+            0.007844446241065575,
+            0.02054880404740663,
+            0.06961543991610959
+          ]
+        ],
+        "source_clock_sha256": "2e7ebac8f7a9508a0150f1034db47f0aa7149e4af4844f58b566fc062f0b78ce"
+      },
+      {
+        "actor": "Leaf 0002 \u2022 000 axis actual station",
+        "actual_world_error_m": 6.4968091184614e-09,
+        "actual_world_bounds_m": [
+          [
+            0.014407001428978978,
+            0.014805432468905512,
+            0.08561990820055268
+          ],
+          [
+            0.04530710550230001,
+            0.04877940483952243,
+            0.09136768398568926
+          ]
+        ],
+        "source_clock_sha256": "46525ba3633072b099bcd9a41319b7b4e2086c2dba89084a896568f1b94d49b1"
+      },
+      {
+        "actor": "Leaf 0003 \u2022 000 axis actual station",
+        "actual_world_error_m": 5.787430729098375e-09,
+        "actual_world_bounds_m": [
+          [
+            0.0029748607132650054,
+            0.037764012191406654,
+            0.11075914178628965
+          ],
+          [
+            0.02035877513433985,
+            0.05578254340331995,
+            0.11387498093215874
+          ]
+        ],
+        "source_clock_sha256": "c29f59fda36ab2e19d04594f4ea69f2b970f5909bc3249818a11893bfbcebc03"
+      },
+      {
+        "actor": "Leaf 0004 \u2022 000 axis actual station",
+        "actual_world_error_m": 9.977751486145436e-09,
+        "actual_world_bounds_m": [
+          [
+            0.024945830184646203,
+            0.04514077287920744,
+            0.1267934098503979
+          ],
+          [
+            0.02517866132298139,
+            0.04623814847143425,
+            0.1270374725681196
+          ]
+        ],
+        "source_clock_sha256": "4745b3011a3d6c869c6b941a37eb7c5021e03a2ad916308e674b58d0e5ea4089"
+      }
+    ],
+    "actual_portrait_matrix": [
+      [
+        0.9975589513778687,
+        0.011006086133420467,
+        -0.06895633041858673,
+        -1.3670239448547363
+      ],
+      [
+        -0.06982915103435516,
+        0.15722975134849548,
+        -0.9850901961326599,
+        -19.701805114746094
+      ],
+      [
+        -4.737978898106121e-10,
+        0.9875007271766663,
+        0.15761449933052063,
+        3.461674451828003
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "actual_portrait_ortho_scale": 1.1714614629745483,
+    "actual_portrait_signature": [
+      {
+        "owner": "object",
+        "path": "location",
+        "index": 0,
+        "co": "1f81536989e706a34c8cb845c39e830c2e3fe6fae5b4ed825ae91e0d624d276f",
+        "left": "49d8b777cb38c1e7132cce4cf4eff9b019306517da0ca47b0bd2e2f28d9a49cb",
+        "right": "6e8e63713bbc8d79858e79200d0fb8aac2e17268075e8d1b97b488d08f40249b",
+        "interpolation": [
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER"
+        ]
+      },
+      {
+        "owner": "object",
+        "path": "location",
+        "index": 1,
+        "co": "2c1994ae9e16425acd4031c9e8e2a3b787f0d9b80252d217b552b559ccf64a9a",
+        "left": "c3f2dc12de58bdabc00877365bde748fd991df951c5616a06247c27a0f26074d",
+        "right": "725171d5c743bedb4a264e9fc8341becbf058a05447a5417260a2d1efea99d80",
+        "interpolation": [
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER"
+        ]
+      },
+      {
+        "owner": "object",
+        "path": "location",
+        "index": 2,
+        "co": "26cbf8e9f843b0153573a8c85ce788b39854f0e325cc95a4d523b3e00292fa95",
+        "left": "5af6842305f51d59ca1f737a8b8ef49e70f1343ed64b00f31d8c9fa246b8645c",
+        "right": "6613e9cba401c6af0849a86745f155af3c6c3325f968c2944a3cf6a63f6e44d2",
+        "interpolation": [
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER"
+        ]
+      },
+      {
+        "owner": "object",
+        "path": "rotation_euler",
+        "index": 0,
+        "co": "13ae38f51941172f97db2f98140d0089e7b939125187d6990e786ec2f3209f7f",
+        "left": "639c84fa578010fa55db3951c1d1449ffe0a376aeebcf9617ae44722de2d1c6c",
+        "right": "485616f63d6f5d0e641283181f26efd75ef98de95b86936e417fba203bc80a5b",
+        "interpolation": [
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER"
+        ]
+      },
+      {
+        "owner": "object",
+        "path": "rotation_euler",
+        "index": 1,
+        "co": "56bc685249e65c6bb6f61a34e75fa1b96273d5407bca664407af320467d8d3d3",
+        "left": "27b195e1642f769443257c53137ec9827c5fa82b67e4569fe8eb69395af96688",
+        "right": "8fe53baac52129552f47ea6e473f13320352d52f177250733a683da7fb1a1b54",
+        "interpolation": [
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER"
+        ]
+      },
+      {
+        "owner": "object",
+        "path": "rotation_euler",
+        "index": 2,
+        "co": "5bc9cc322087f9c6dc4c2eeb632998dfbc84a2f11dfc93cfcc32347558ee86a5",
+        "left": "6cf34c5a5be3bbca395831d2805233db7a758eae03b79b42e8ed1d74c8814ef6",
+        "right": "216b8d8ab426270562b442cee90e72ecb17537e34e0a71480a1dc002160ed49b",
+        "interpolation": [
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER"
+        ]
+      },
+      {
+        "owner": "data",
+        "path": "ortho_scale",
+        "index": 0,
+        "co": "64be2c7957b847319740cf3807b4a34e1e9388aff87ef4a3bf7935899f7661e3",
+        "left": "ec487681c3b82719eb62be001871b7ee4679170d561f8a0e440f7f49a1642331",
+        "right": "7a89712dfff79687f4739a69129511967ec4e4f841b611335f8a4ce1672b1eb6",
+        "interpolation": [
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER"
+        ]
+      }
+    ]
+  }
+}

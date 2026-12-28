@@ -1,0 +1,50 @@
+{
+  "actual_fullsize_target_held": false,
+  "actual_later_geometry_sha256": "97146e8b2d8eb19a1b89e6a7d2bbedd933a0c46073de69162fd4eb57bdfa41a2",
+  "actual_prior_temporal_source_sha256": "53d1bfcb75b997ea4ae26b81337dade3218c06a738bb5b5d195847c83d92e6b1",
+  "actual_retirement_source_sha256": "99391635fe7d1b726caec68b1e824703ca14de73215b19b5c3959a85c3821504",
+  "actual_source_checks": [
+    {
+      "actual_modes": [
+        {
+          "actual_nonseparated_peer_narrow_checks": 0,
+          "actual_peer_held": {},
+          "actual_target_peer_comparisons": 906,
+          "actual_wood_held": {},
+          "mode": "previous_shrinking_source"
+        },
+        {
+          "actual_nonseparated_peer_narrow_checks": 0,
+          "actual_peer_held": {},
+          "actual_target_peer_comparisons": 906,
+          "actual_wood_held": {},
+          "mode": "fullsize_source_retirement"
+        }
+      ],
+      "diag": 0
+    },
+    {
+      "actual_modes": [
+        {
+          "actual_nonseparated_peer_narrow_checks": 0,
+          "actual_peer_held": {},
+          "actual_target_peer_comparisons": 906,
+          "actual_wood_held": {},
+          "mode": "previous_shrinking_source"
+        },
+        {
+          "actual_nonseparated_peer_narrow_checks": 0,
+          "actual_peer_held": {},
+          "actual_target_peer_comparisons": 906,
+          "actual_wood_held": {},
+          "mode": "fullsize_source_retirement"
+        }
+      ],
+      "diag": 1
+    }
+  ],
+  "actual_target_actor_count": 12,
+  "actual_visible_actor_count": 82,
+  "schema": "anuxeve.sweetgum.dec28.actual_0345_fullsize_retirement_source_target_contacts",
+  "scope": "Actual .345 exact source 12 same-organ full-size senescing target actors against all active mixed explicit V6 wood and all82 source-visible peer actors, both triangulations. Compare prior shrink and candidate physical size. Non-target legacy peers remain unqualified, later ages, physical flight/native/optical acceptance not claimed."
+}

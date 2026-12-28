@@ -1,0 +1,28 @@
+{
+  "artist_source_contract_sha256": "7b98ba93c80d50bd602cb1f95f4baa5aa0b13071e8517b614b88fa86e0fe25ff",
+  "baseline_native_author_receipt_sha256": "4640f7eebc0e1e71f2a1789efcf7f0a24426363fe19196f15827ccb456915682",
+  "candidate_source_proof_sha256": "8699fdfbcfd6bef34b121f322581930baf3737b06278e55ec95544a0f5a0b041",
+  "guard_proof": {
+    "guard": {
+      "as_bytes": 6442450944,
+      "blocked_syscalls": 21,
+      "cpus": [
+        0,
+        1
+      ],
+      "file_bytes": 100663296,
+      "socket_eperm_proofs": 3
+    },
+    "min_host_kib": 8571324,
+    "peak_rss_kib": 777868,
+    "rc": 0,
+    "seconds": 61.307
+  },
+  "native_receipt_sha256": "fcbc25872fe908bfbb2526f9ce110bfb46e7be0cdfc8f4fe2e32f1a3e2e707db",
+  "native_reopen_sha256": "f7a09094966cfbfdc4e53defd000ee220e866b7296b50b2a7e6ea8faca4536f2",
+  "native_runtime_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "native_sha256": "eb994d42c36ebe3d5dc2a3e75e8feb52fdcadef18ff3da165f6afb26f5db24ff",
+  "scope": "distinct Dec28 Cam peer-limited crown independent reopen; no art acceptance",
+  "source_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "species": "camellia-japonica"
+}

@@ -1,0 +1,18 @@
+{
+  "files": {
+    "audit_floral_ap3_camellia_live_free_point_table_dec28.py": {
+      "bytes": 2076,
+      "sha256": "383cd8ebfc0b0f0d1381e9695d05b59a0f4bf1dc45c7fc703c638a608bbc797f"
+    },
+    "floral-ap3-camellia-live-free-point-table-dec28-proof.json": {
+      "bytes": 10222,
+      "sha256": "239a6baa80a5753df5363504a71cee3abf2db3a95b62554862acbb1c1b114455"
+    },
+    "floral_ap3_camellia_live_free_point_table_dec28.py": {
+      "bytes": 4175,
+      "sha256": "2765992e502d340de8af75cbc9665a568846126a0f684d1623836403b4d86487"
+    }
+  },
+  "native_acceptance": false,
+  "scope": "Actual original Cam temporal source free vertex point-table relative to current real welded collar ring0, exact independently proved original half-date source table hash, compact native data plan. No native execution or moving/contact acceptance."
+}

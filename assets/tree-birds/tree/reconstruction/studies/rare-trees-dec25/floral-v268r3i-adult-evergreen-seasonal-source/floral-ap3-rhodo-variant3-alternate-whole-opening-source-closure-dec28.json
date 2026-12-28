@@ -1,0 +1,18 @@
+{
+  "files": {
+    "audit_floral_ap3_rhodo_variant3_alternate_whole_opening_dec28.py": {
+      "bytes": 5821,
+      "sha256": "3527e1a5bf54afc124f560a4b0e0f8ca8395d031e1a06faea14cf4229ea8ed57"
+    },
+    "floral-ap3-rhodo-true-fruit-opening-actual-alternate-variant3-dec28-proof.json": {
+      "bytes": 23303,
+      "sha256": "2269ba3b3a6fd8d63cb2b3162062debc2117cf03f2d4cdea8c77317b371c6c92"
+    },
+    "floral_ap3_rhodo_variant3_alternate_prepared_composition_dec28.py": {
+      "bytes": 3598,
+      "sha256": "aea874c12bcd2d21395bae3aafd0ac963c0c0a4c34f29cc0d0849f2612f3cdba"
+    }
+  },
+  "native_acceptance": false,
+  "scope": "actual original Rhodo corrected neighbor-limited capsule opening via exact original native delay fields and clock; true support/peer/triangle collapse check (not whole self), no native"
+}

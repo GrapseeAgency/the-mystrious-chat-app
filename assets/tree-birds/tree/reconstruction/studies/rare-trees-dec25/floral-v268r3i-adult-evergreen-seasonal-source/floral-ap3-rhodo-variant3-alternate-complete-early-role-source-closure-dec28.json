@@ -1,0 +1,70 @@
+{
+  "files": {
+    "audit_floral_ap3_rhodo_variant3_alternate_containment_dec28.py": {
+      "bytes": 3708,
+      "sha256": "0642cbd9cc3d2c1ab5594007fadcbda4b78b50afdb1ec549d13eaa24dff908b2"
+    },
+    "audit_floral_ap3_rhodo_variant3_alternate_inner_dec28.py": {
+      "bytes": 6035,
+      "sha256": "71eb3eda5588e4f504506e9038d06d1525f1ebac1a94be1f84b2bb24274ea1d4"
+    },
+    "audit_floral_ap3_rhodo_variant3_alternate_ovary_capsule_dec28.py": {
+      "bytes": 9099,
+      "sha256": "a6449332e3fc726ab1468f80621a379638d2b1f1647a0488f1cd86e1c0fc7161"
+    },
+    "audit_floral_ap3_rhodo_variant3_alternate_seed_dec28.py": {
+      "bytes": 3871,
+      "sha256": "771325741103316a3ff0d1acf7fc2259e84f4487f069d85025634858b7509d27"
+    },
+    "audit_floral_ap3_rhodo_variant3_alternate_stigma_dec28.py": {
+      "bytes": 5935,
+      "sha256": "c33aeef813e4558d0e91f738c2936767b64af61c5a946858117e0e1624d6541c"
+    },
+    "audit_floral_ap3_rhodo_variant3_alternate_style_dec28.py": {
+      "bytes": 5661,
+      "sha256": "bfcf9e8759237b85d8f87f74d86a964deacc48816aafa865155f1c37b2060f0f"
+    },
+    "audit_floral_ap3_rhodo_variant3_real_flower_role_alternative_dec28.py": {
+      "bytes": 4272,
+      "sha256": "285a8fa4d0b5b4dab48d0e7dc9ddb103cf9042e9324c6fcf27daec8a3608d46a"
+    },
+    "floral-ap3-rhodo-ovary-capsule-actual-alternate-variant3-dec28-proof.json": {
+      "bytes": 50279,
+      "sha256": "99cee29b96ac6b4b7e240af4b18e7e0fc248613af300dbf2bb245bcb9924abe8"
+    },
+    "floral-ap3-rhodo-ovary-inner-valve-actual-alternate-variant3-source-dec28-proof.json": {
+      "bytes": 129079,
+      "sha256": "5ef2647d372139f3f292b3f390b90af28240db8bf2a3bf99b9fe12d6b176e209"
+    },
+    "floral-ap3-rhodo-style-common-surface-actual-alternate-variant3-source-dec28-proof.json": {
+      "bytes": 32275,
+      "sha256": "4214f772428e1e5756e53514ad8cb693e9ad9445dc42a3288a42395580a9e1b3"
+    },
+    "floral-ap3-rhodo-style-retained-stigma-actual-alternate-variant3-source-dec28-proof.json": {
+      "bytes": 16486,
+      "sha256": "2286c1225eaccf4f1af7b15fe3217c017fa2967e353f6d5f91970af4028b8e15"
+    },
+    "floral-ap3-rhodo-variant3-real-flower-role-alternative-dec28-proof.json": {
+      "bytes": 221329,
+      "sha256": "ab4508b067836d4557407a48281c4558d260c3d04cb9789c3cee7ff70c46c031"
+    },
+    "floral-ap3-rhodo-young-seed-actual-alternate-variant3-source-dec28-proof.json": {
+      "bytes": 308235,
+      "sha256": "493279c4c2111ab61c3736055738c3ef5b90d77f0ba551b331c0e1ba80b50acc"
+    },
+    "floral-ap3-rhodo-young-seed-outer-containment-actual-alternate-variant3-dec28-proof.json": {
+      "bytes": 14610,
+      "sha256": "baf7d8df146edb6123e1cacadf6e2e5f612d5348969527118d1a37db35c5a8b9"
+    },
+    "floral_ap3_rhodo_real_flower_role_alternative_dec28.py": {
+      "bytes": 1563,
+      "sha256": "91550cf63f193046b6b4e24a3c32049855b20604daf4e43c04b08bcd37fbb6c1"
+    },
+    "floral_ap3_rhodo_variant3_actual_alternate_closed_dec28.py": {
+      "bytes": 580,
+      "sha256": "f71c7025023f94afcae962b60a2ea70ee9c9013f884e07eb734cc3fe99087d79"
+    }
+  },
+  "native_acceptance": false,
+  "scope": "Actual variant3 distinct alternate real unused original flower0 for original fruit role3; early exterior/receptacle/mature/inner/style/stigma/seed/containment all previous source scopes independently requalified. Original site clocks and historical previous assignments preserved. Whole opening and native separate."
+}

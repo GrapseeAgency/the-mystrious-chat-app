@@ -1,0 +1,14 @@
+{
+  "files": {
+    "audit_floral_ap3_rhodo_seed_concurrent_exit_dec28.py": {
+      "bytes": 4592,
+      "sha256": "b4b616bf5970c19fdd68d3c97d0c631da971bb7c3daedd98b2e9760a2ec8070b"
+    },
+    "floral-ap3-rhodo-variant0-seed-concurrent-exit-dec28-proof.json": {
+      "bytes": 51204,
+      "sha256": "dac38cafcf1add91032b3cfe6d3b23807890cbc0eec468c6dcb40d9ae65cfa73"
+    }
+  },
+  "native_acceptance": false,
+  "scope": "Actual all135 original seed concurrent normalized exit relative continuous hull plus conservative actual valve swept triangle envelope from original release to fully open. Source only; timed wind/air/ground/world contact/native separate."
+}
