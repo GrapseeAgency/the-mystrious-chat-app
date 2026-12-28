@@ -1,0 +1,85 @@
+{
+  "actual_AP3_engine_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "actual_camellia_historical_native_author_receipt_sha256": "4640f7eebc0e1e71f2a1789efcf7f0a24426363fe19196f15827ccb456915682",
+  "camellia_three_date_both_diagonal_local_source_pass": true,
+  "continuous_lifecycle_validation_pending": true,
+  "immutable_parent_git_head": "9c34115ae2722fca7a66640d63c0547e462189b1",
+  "kind": "Dec28 fresh preservation checkpoint; genuine AP3 cold source root transition, not lost AP4/AP5 or Rhodo composition recovery",
+  "members": [
+    {
+      "bytes": 3552,
+      "path": "floral_ap3_juvenile_root_transition_dec28.py",
+      "sha256": "1f80612079c87501af56d2eade47ace3d864e857bf56a5b678f17458d61680cb"
+    },
+    {
+      "bytes": 6824,
+      "path": "audit_floral_ap3_juvenile_root_transition_dec28.py",
+      "sha256": "28ddba0803fc8eec27664d7d8c4f8fd72c440661aebd19c7ba08df785ce1a8b6"
+    },
+    {
+      "bytes": 1526,
+      "path": "floral_ap3_root_transition_native_attribute_adapter_dec28.py",
+      "sha256": "a0f0e16cae1872dbb60b7ae83becf8dd4e0a16632999e406290259246c47b499"
+    },
+    {
+      "bytes": 1184,
+      "path": "floral-ap3-dec28-grade-transition-source-draft-manifest.json",
+      "sha256": "589cdbc940f9d6118282e2c62cef4a657b45c1367fc69a479648b0213eff4e18"
+    },
+    {
+      "bytes": 16637,
+      "path": "floral-ap3-camellia-root-transition-dec28-source-proof.json",
+      "sha256": "8699fdfbcfd6bef34b121f322581930baf3737b06278e55ec95544a0f5a0b041"
+    },
+    {
+      "bytes": 4664,
+      "path": "prepare_floral_ap3_root_transition_author_dec28.py",
+      "sha256": "973a40ab655455dacd5a3b2fc8f5a6a750d2d047266b215a9576af8463841787"
+    },
+    {
+      "bytes": 15694,
+      "path": "ap3_dec28_camellia_root_transition_artist_author.py",
+      "sha256": "77da61907483af444eefa955934ef0aa9d294e889cd65e2ee1c50f7c4f39e76c"
+    },
+    {
+      "bytes": 3496,
+      "path": "prepare_floral_ap3_root_transition_reopen_dec28.py",
+      "sha256": "ce9c0ac235e64e5138b56f216f01bdea62a092d3ffa4b37cd7203dbd65d963fc"
+    },
+    {
+      "bytes": 9827,
+      "path": "ap3_dec28_camellia_root_transition_artist_reopen.py",
+      "sha256": "4285d78b5942c57892930daa211eb5518618814fa21ee0e597fea757f7afa384"
+    },
+    {
+      "bytes": 1709,
+      "path": "ap3-dec28-camellia-root-transition-candidate-source-contract.json",
+      "sha256": "6f437c3e5f23482c2ceb2620fb77048aac96d02a8cb42b24eb94b4d367cb99d1"
+    },
+    {
+      "bytes": 3048,
+      "path": "floral_ap3_rhodo_living_tip_primordia_dec28.py",
+      "sha256": "da45dd7123b5c46ad99d5f37c89c78d5670dd41a7ab27d54b537fe1d47e22658"
+    },
+    {
+      "bytes": 1887,
+      "path": "audit_floral_ap3_rhodo_root_and_tip_dec28.py",
+      "sha256": "dddca2fbd1c108d706630c1a1c8f4b81366589934cfb875c453005bd43e113fc"
+    },
+    {
+      "bytes": 20159,
+      "path": "floral-ap3-rhodo-root-transition-dec28-source-proof.json",
+      "sha256": "0554a628815576f75e6f8a684110d640745f926a11c27e6cf05249ee6d9476b6"
+    },
+    {
+      "bytes": 2371,
+      "path": "floral-ap3-rhodo-living-tip-dec28-pose-proof.json",
+      "sha256": "95d1abb9feb44d4090980ae44bb46969da07241c9f789ffe435597bfd1e14a42"
+    }
+  ],
+  "native_author_and_reopen_source_prepared_camellia_only": true,
+  "native_execute_or_art_acceptance": false,
+  "rhodo_three_date_both_diagonal_local_source_pass": true,
+  "rhodo_tip_donor_contacts_pending": true,
+  "rhodo_tip_pose_source_witness_only": true
+}
