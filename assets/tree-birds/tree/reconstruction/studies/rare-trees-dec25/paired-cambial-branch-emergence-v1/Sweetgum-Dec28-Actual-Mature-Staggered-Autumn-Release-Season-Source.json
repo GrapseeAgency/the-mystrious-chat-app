@@ -1,0 +1,657 @@
+{
+  "actual_adult_source_actors": 49153,
+  "actual_distinct_annual_cohort_id_pair_hashes": [
+    "d2f95dc6174686adfff4a98333b8fd28f974186b11090a238da591d15633e446",
+    "c1db9980504c1d41ad5fe68df652d20932389362b70ec7703c0254c79c87e195"
+  ],
+  "actual_distinct_original_autumn_palettes": [
+    [
+      236,
+      93,
+      32
+    ],
+    [
+      177,
+      41,
+      38
+    ],
+    [
+      222,
+      141,
+      38
+    ],
+    [
+      118,
+      49,
+      66
+    ]
+  ],
+  "actual_drop_and_landing_size_continuity": true,
+  "actual_exact_mature_release_size_sha256": "3e78fc78753359d2209711e3e362266c10cee6e851073df1ed2a38571f30d5d1",
+  "actual_leaf_clock_ranges": {
+    "buds": [
+      0.22100019839634216,
+      0.2969989757326839
+    ],
+    "drop": [
+      0.7730003445831206,
+      0.9049982210093984
+    ],
+    "land": [
+      0.8216403846800655,
+      0.968998013999583
+    ]
+  },
+  "actual_leaf_pigment_frozen_at_release_then_dry_to_original_litter": true,
+  "actual_mature_season_samples": [
+    {
+      "actual_current_attached": 0,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "4d28efc6afcd8a18cc3a99ba0e15627444b2dec9c2b3f9d7286d9f6123751dce",
+      "actual_current_source_state_sha256": "1ef0f1724c41b22991a1b3d49c4628e3adc8e7a2b7b796154df0d00462822e38",
+      "actual_current_travel_progress_sha256": "4d28efc6afcd8a18cc3a99ba0e15627444b2dec9c2b3f9d7286d9f6123751dce",
+      "actual_current_visible_count": 0,
+      "actual_dried_same_cohort_count": 0,
+      "actual_fully_autumn_palette_clock_count": 0,
+      "actual_prior_distinct_year_litter_count": 49153,
+      "actual_prior_distinct_year_litter_opacity": 1.0,
+      "actual_role0_linear_mean": [
+        0.33245153634596486,
+        0.47932018310135077,
+        0.07036009569663466
+      ],
+      "actual_role0_linear_pigment_sha256": "dfbd72d759c993f670086f8c93f93699fc434d47a6e885903766539d530f4179",
+      "season": 0.05
+    },
+    {
+      "actual_current_attached": 0,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "4d28efc6afcd8a18cc3a99ba0e15627444b2dec9c2b3f9d7286d9f6123751dce",
+      "actual_current_source_state_sha256": "1ef0f1724c41b22991a1b3d49c4628e3adc8e7a2b7b796154df0d00462822e38",
+      "actual_current_travel_progress_sha256": "4d28efc6afcd8a18cc3a99ba0e15627444b2dec9c2b3f9d7286d9f6123751dce",
+      "actual_current_visible_count": 0,
+      "actual_dried_same_cohort_count": 0,
+      "actual_fully_autumn_palette_clock_count": 0,
+      "actual_prior_distinct_year_litter_count": 49153,
+      "actual_prior_distinct_year_litter_opacity": 1.0,
+      "actual_role0_linear_mean": [
+        0.33245153634596486,
+        0.47932018310135077,
+        0.07036009569663466
+      ],
+      "actual_role0_linear_pigment_sha256": "dfbd72d759c993f670086f8c93f93699fc434d47a6e885903766539d530f4179",
+      "season": 0.133
+    },
+    {
+      "actual_current_attached": 0,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "4d28efc6afcd8a18cc3a99ba0e15627444b2dec9c2b3f9d7286d9f6123751dce",
+      "actual_current_source_state_sha256": "1ef0f1724c41b22991a1b3d49c4628e3adc8e7a2b7b796154df0d00462822e38",
+      "actual_current_travel_progress_sha256": "4d28efc6afcd8a18cc3a99ba0e15627444b2dec9c2b3f9d7286d9f6123751dce",
+      "actual_current_visible_count": 0,
+      "actual_dried_same_cohort_count": 0,
+      "actual_fully_autumn_palette_clock_count": 0,
+      "actual_prior_distinct_year_litter_count": 49153,
+      "actual_prior_distinct_year_litter_opacity": 0.6788344224428959,
+      "actual_role0_linear_mean": [
+        0.33245153634596486,
+        0.47932018310135077,
+        0.07036009569663466
+      ],
+      "actual_role0_linear_pigment_sha256": "dfbd72d759c993f670086f8c93f93699fc434d47a6e885903766539d530f4179",
+      "season": 0.205
+    },
+    {
+      "actual_current_attached": 5822,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "376e092f2c7f3ca6f7c27b8d903dcc4ebd54bdd99d65232ebe33200d8cd03cb5",
+      "actual_current_source_state_sha256": "1ef0f1724c41b22991a1b3d49c4628e3adc8e7a2b7b796154df0d00462822e38",
+      "actual_current_travel_progress_sha256": "4d28efc6afcd8a18cc3a99ba0e15627444b2dec9c2b3f9d7286d9f6123751dce",
+      "actual_current_visible_count": 5822,
+      "actual_dried_same_cohort_count": 0,
+      "actual_fully_autumn_palette_clock_count": 0,
+      "actual_prior_distinct_year_litter_count": 49153,
+      "actual_prior_distinct_year_litter_opacity": 0.4797346652715536,
+      "actual_role0_linear_mean": [
+        0.3323052219473549,
+        0.47913704244533467,
+        0.0703335663936793
+      ],
+      "actual_role0_linear_pigment_sha256": "e0e6a976fe313613cb23af2630a52752bf433724b76b172256d95f6d04bc60d4",
+      "season": 0.23
+    },
+    {
+      "actual_current_attached": 23786,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "8b5140e000b2a0143e19887ac3034c8e9835c7e734e3c3a640df7aa451c43fdd",
+      "actual_current_source_state_sha256": "1ef0f1724c41b22991a1b3d49c4628e3adc8e7a2b7b796154df0d00462822e38",
+      "actual_current_travel_progress_sha256": "4d28efc6afcd8a18cc3a99ba0e15627444b2dec9c2b3f9d7286d9f6123751dce",
+      "actual_current_visible_count": 23786,
+      "actual_dried_same_cohort_count": 0,
+      "actual_fully_autumn_palette_clock_count": 0,
+      "actual_prior_distinct_year_litter_count": 49153,
+      "actual_prior_distinct_year_litter_opacity": 0.2616648964523326,
+      "actual_role0_linear_mean": [
+        0.3241055747422145,
+        0.4688736044082227,
+        0.06884683011374965
+      ],
+      "actual_role0_linear_pigment_sha256": "fde3b4d37cfb27428fe466f8faba74f615fe994ba472aa88e5372b8cb74d355e",
+      "season": 0.258
+    },
+    {
+      "actual_current_attached": 49153,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "0927fe2a4accff8390ffca3f9b9a1d3a4174328e840911e64b6379c8ff812544",
+      "actual_current_source_state_sha256": "1ef0f1724c41b22991a1b3d49c4628e3adc8e7a2b7b796154df0d00462822e38",
+      "actual_current_travel_progress_sha256": "4d28efc6afcd8a18cc3a99ba0e15627444b2dec9c2b3f9d7286d9f6123751dce",
+      "actual_current_visible_count": 49153,
+      "actual_dried_same_cohort_count": 0,
+      "actual_fully_autumn_palette_clock_count": 0,
+      "actual_prior_distinct_year_litter_count": 49153,
+      "actual_prior_distinct_year_litter_opacity": 0.032535091702367125,
+      "actual_role0_linear_mean": [
+        0.2742595410032462,
+        0.40648169096822734,
+        0.05980889166200049
+      ],
+      "actual_role0_linear_pigment_sha256": "fa9eee25f9a97a5c6be2cbab6296310305daaec2a4f8bf03ef25da7c0cdfd7ae",
+      "season": 0.3
+    },
+    {
+      "actual_current_attached": 49153,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "3e78fc78753359d2209711e3e362266c10cee6e851073df1ed2a38571f30d5d1",
+      "actual_current_source_state_sha256": "1ef0f1724c41b22991a1b3d49c4628e3adc8e7a2b7b796154df0d00462822e38",
+      "actual_current_travel_progress_sha256": "4d28efc6afcd8a18cc3a99ba0e15627444b2dec9c2b3f9d7286d9f6123751dce",
+      "actual_current_visible_count": 49153,
+      "actual_dried_same_cohort_count": 0,
+      "actual_fully_autumn_palette_clock_count": 0,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.07657721418942824,
+        0.15904417793094805,
+        0.023965704777747943
+      ],
+      "actual_role0_linear_pigment_sha256": "c0e04567ee18338f905a74f1f4b012d33da5ef4e7343866f3b0bcbc1c088a5e4",
+      "season": 0.45
+    },
+    {
+      "actual_current_attached": 49153,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "3e78fc78753359d2209711e3e362266c10cee6e851073df1ed2a38571f30d5d1",
+      "actual_current_source_state_sha256": "1ef0f1724c41b22991a1b3d49c4628e3adc8e7a2b7b796154df0d00462822e38",
+      "actual_current_travel_progress_sha256": "4d28efc6afcd8a18cc3a99ba0e15627444b2dec9c2b3f9d7286d9f6123751dce",
+      "actual_current_visible_count": 49153,
+      "actual_dried_same_cohort_count": 0,
+      "actual_fully_autumn_palette_clock_count": 0,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.07657721418942824,
+        0.15904417793094805,
+        0.023965704777747943
+      ],
+      "actual_role0_linear_pigment_sha256": "c0e04567ee18338f905a74f1f4b012d33da5ef4e7343866f3b0bcbc1c088a5e4",
+      "season": 0.5
+    },
+    {
+      "actual_current_attached": 49153,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "3e78fc78753359d2209711e3e362266c10cee6e851073df1ed2a38571f30d5d1",
+      "actual_current_source_state_sha256": "1ef0f1724c41b22991a1b3d49c4628e3adc8e7a2b7b796154df0d00462822e38",
+      "actual_current_travel_progress_sha256": "4d28efc6afcd8a18cc3a99ba0e15627444b2dec9c2b3f9d7286d9f6123751dce",
+      "actual_current_visible_count": 49153,
+      "actual_dried_same_cohort_count": 0,
+      "actual_fully_autumn_palette_clock_count": 0,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.08260120304952687,
+        0.15897955227984192,
+        0.023928274734870268
+      ],
+      "actual_role0_linear_pigment_sha256": "579e3ba489ab5035385f212dba5132bbe635a17f6be6879bc8bbfd1af8df70e4",
+      "season": 0.625
+    },
+    {
+      "actual_current_attached": 49153,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "3e78fc78753359d2209711e3e362266c10cee6e851073df1ed2a38571f30d5d1",
+      "actual_current_source_state_sha256": "1ef0f1724c41b22991a1b3d49c4628e3adc8e7a2b7b796154df0d00462822e38",
+      "actual_current_travel_progress_sha256": "4d28efc6afcd8a18cc3a99ba0e15627444b2dec9c2b3f9d7286d9f6123751dce",
+      "actual_current_visible_count": 49153,
+      "actual_dried_same_cohort_count": 0,
+      "actual_fully_autumn_palette_clock_count": 0,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.2192777496244775,
+        0.14987255332002644,
+        0.0227842596632465
+      ],
+      "actual_role0_linear_pigment_sha256": "b7c2901b714167e047864f759dd909d8ca53828db057e187a46a2cb7be925f55",
+      "season": 0.66
+    },
+    {
+      "actual_current_attached": 49153,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "3e78fc78753359d2209711e3e362266c10cee6e851073df1ed2a38571f30d5d1",
+      "actual_current_source_state_sha256": "1ef0f1724c41b22991a1b3d49c4628e3adc8e7a2b7b796154df0d00462822e38",
+      "actual_current_travel_progress_sha256": "4d28efc6afcd8a18cc3a99ba0e15627444b2dec9c2b3f9d7286d9f6123751dce",
+      "actual_current_visible_count": 49153,
+      "actual_dried_same_cohort_count": 0,
+      "actual_fully_autumn_palette_clock_count": 0,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.4992860391964802,
+        0.12327641782987407,
+        0.022909237126685498
+      ],
+      "actual_role0_linear_pigment_sha256": "edaab8d5818e4ce9aa2e25323d7c460c5c44957874fc80a409aff84e6ab0704d",
+      "season": 0.7
+    },
+    {
+      "actual_current_attached": 49153,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "3e78fc78753359d2209711e3e362266c10cee6e851073df1ed2a38571f30d5d1",
+      "actual_current_source_state_sha256": "1ef0f1724c41b22991a1b3d49c4628e3adc8e7a2b7b796154df0d00462822e38",
+      "actual_current_travel_progress_sha256": "4d28efc6afcd8a18cc3a99ba0e15627444b2dec9c2b3f9d7286d9f6123751dce",
+      "actual_current_visible_count": 49153,
+      "actual_dried_same_cohort_count": 0,
+      "actual_fully_autumn_palette_clock_count": 38738,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.5660677413228978,
+        0.11139074242449218,
+        0.025429034236043483
+      ],
+      "actual_role0_linear_pigment_sha256": "8c399813167b9b96d9b8940d59f51517606fea1908f3abe8a8726be436d80411",
+      "season": 0.74
+    },
+    {
+      "actual_current_attached": 46531,
+      "actual_current_flying": 2622,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "3e78fc78753359d2209711e3e362266c10cee6e851073df1ed2a38571f30d5d1",
+      "actual_current_source_state_sha256": "d3856f9c265eeacaaccc68cd075cde11982e017c9d9937a7b6e8b7ee7dd757de",
+      "actual_current_travel_progress_sha256": "0a306d81ac110a84209f1850291680dde134cd3747b41b9d49ac680aa0db53bf",
+      "actual_current_visible_count": 49153,
+      "actual_dried_same_cohort_count": 0,
+      "actual_fully_autumn_palette_clock_count": 49153,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.5662885924249577,
+        0.11106667277872463,
+        0.02551942666369425
+      ],
+      "actual_role0_linear_pigment_sha256": "0247f0b0d99407498b1254c0b5ffb394699eeb94ce1d9985174301f711dd6097",
+      "season": 0.78
+    },
+    {
+      "actual_current_attached": 35454,
+      "actual_current_flying": 13699,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "3e78fc78753359d2209711e3e362266c10cee6e851073df1ed2a38571f30d5d1",
+      "actual_current_source_state_sha256": "5dd7930273dd6f63a66caa765a971b90ffc6d9abf904ea27f7405b62363919ee",
+      "actual_current_travel_progress_sha256": "33d724a060a7054d48f5332ebe698f744e3e56c6539c1a471251906eafa968a1",
+      "actual_current_visible_count": 49153,
+      "actual_dried_same_cohort_count": 0,
+      "actual_fully_autumn_palette_clock_count": 49153,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.5662885924249577,
+        0.11106667277872463,
+        0.02551942666369425
+      ],
+      "actual_role0_linear_pigment_sha256": "0247f0b0d99407498b1254c0b5ffb394699eeb94ce1d9985174301f711dd6097",
+      "season": 0.81
+    },
+    {
+      "actual_current_attached": 20522,
+      "actual_current_flying": 19249,
+      "actual_current_landed": 9382,
+      "actual_current_source_size_sha256": "3e78fc78753359d2209711e3e362266c10cee6e851073df1ed2a38571f30d5d1",
+      "actual_current_source_state_sha256": "c44785bb409e35617f32d9f9750b9167e16be7b167f01280c1c4b23fbf7e11a4",
+      "actual_current_travel_progress_sha256": "88fc62471cb081674613fca36d4ca38a51d189e2ec6ca6782b74e8e68527a371",
+      "actual_current_visible_count": 49153,
+      "actual_dried_same_cohort_count": 0,
+      "actual_fully_autumn_palette_clock_count": 49153,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.5633027130978616,
+        0.11090269496890404,
+        0.025472216228816354
+      ],
+      "actual_role0_linear_pigment_sha256": "c7d9db8d8cc22150f6ff7e37b7db82eb15a51cc2d46dd671d8836c25bb60b216",
+      "season": 0.85
+    },
+    {
+      "actual_current_attached": 5657,
+      "actual_current_flying": 20829,
+      "actual_current_landed": 22667,
+      "actual_current_source_size_sha256": "3e78fc78753359d2209711e3e362266c10cee6e851073df1ed2a38571f30d5d1",
+      "actual_current_source_state_sha256": "a12b225cd211714bd10f848a52e5cdf010b423fb10b716ed396e9d0fec2986a2",
+      "actual_current_travel_progress_sha256": "4ddc79d3057ee4497f274e5d13e6c31cba64d0d2d16444a87a8971b21c6fbcb1",
+      "actual_current_visible_count": 49153,
+      "actual_dried_same_cohort_count": 4155,
+      "actual_fully_autumn_palette_clock_count": 49153,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.5404438126244335,
+        0.10959906793836903,
+        0.025095057774818266
+      ],
+      "actual_role0_linear_pigment_sha256": "7beb87ff3b7cfc56a2ae8223ca25a735fc39a813e7855d5362d1ad9536519dac",
+      "season": 0.89
+    },
+    {
+      "actual_current_attached": 0,
+      "actual_current_flying": 16524,
+      "actual_current_landed": 32629,
+      "actual_current_source_size_sha256": "3e78fc78753359d2209711e3e362266c10cee6e851073df1ed2a38571f30d5d1",
+      "actual_current_source_state_sha256": "5740e65815520f8d942d68fd2ae29bdb3a8f65bc527869da213d76e0be3b41fc",
+      "actual_current_travel_progress_sha256": "d4b53a26752296b2f78c69bf553113443e15bb305cfc86b18738de2dc3b7c135",
+      "actual_current_visible_count": 49153,
+      "actual_dried_same_cohort_count": 14059,
+      "actual_fully_autumn_palette_clock_count": 49153,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.521496323176622,
+        0.10854637233137707,
+        0.02477331651509509
+      ],
+      "actual_role0_linear_pigment_sha256": "c4ee5f0d42e6275bac7f64f9718bd6c1be0d76220a8c15cae939cb2634bed481",
+      "season": 0.92
+    },
+    {
+      "actual_current_attached": 0,
+      "actual_current_flying": 6430,
+      "actual_current_landed": 42723,
+      "actual_current_source_size_sha256": "3e78fc78753359d2209711e3e362266c10cee6e851073df1ed2a38571f30d5d1",
+      "actual_current_source_state_sha256": "5086c7da9769bacbd84e4141b51a94f03350b13d23b43dcc35e046a6f2058fc2",
+      "actual_current_travel_progress_sha256": "7797044bffbe047506752dd2acb59b4fd24d69e3ce1a43381228a2dc4c1a9083",
+      "actual_current_visible_count": 49153,
+      "actual_dried_same_cohort_count": 24013,
+      "actual_fully_autumn_palette_clock_count": 49153,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.5022892795150862,
+        0.10746835199899411,
+        0.02446634412431287
+      ],
+      "actual_role0_linear_pigment_sha256": "3be525832f5b7143c6d8a1bf59b448e966d33cf2bfe533335eefd09d0f8eba49",
+      "season": 0.95
+    },
+    {
+      "actual_current_attached": 0,
+      "actual_current_flying": 0,
+      "actual_current_landed": 49153,
+      "actual_current_source_size_sha256": "3e78fc78753359d2209711e3e362266c10cee6e851073df1ed2a38571f30d5d1",
+      "actual_current_source_state_sha256": "34567cd2accfebee96c02ff8b864433d0bcf2d61d9809a090b96b9a3838ff5c2",
+      "actual_current_travel_progress_sha256": "89f5c2fb2529c1611d99ca3137a12dc7102a41dc2b9d396f4f395b38fa6b5415",
+      "actual_current_visible_count": 49153,
+      "actual_dried_same_cohort_count": 33974,
+      "actual_fully_autumn_palette_clock_count": 49153,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.48307449906110705,
+        0.1063525414778252,
+        0.02415506714369686
+      ],
+      "actual_role0_linear_pigment_sha256": "6a2dd307e277c292e819db56d6a078069d955bb4d2185f47f06de8f8653dda5d",
+      "season": 0.98
+    },
+    {
+      "actual_current_attached": 0,
+      "actual_current_flying": 0,
+      "actual_current_landed": 49153,
+      "actual_current_source_size_sha256": "3e78fc78753359d2209711e3e362266c10cee6e851073df1ed2a38571f30d5d1",
+      "actual_current_source_state_sha256": "34567cd2accfebee96c02ff8b864433d0bcf2d61d9809a090b96b9a3838ff5c2",
+      "actual_current_travel_progress_sha256": "89f5c2fb2529c1611d99ca3137a12dc7102a41dc2b9d396f4f395b38fa6b5415",
+      "actual_current_visible_count": 49153,
+      "actual_dried_same_cohort_count": 37282,
+      "actual_fully_autumn_palette_clock_count": 49153,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.4775997726213079,
+        0.10602251500888987,
+        0.024059416646029598
+      ],
+      "actual_role0_linear_pigment_sha256": "02a8c34bd9ecb419333d871e3e453ae6e636e5bb0e3f4a5036faf70d1f135963",
+      "season": 0.99
+    }
+  ],
+  "actual_mature_source_geometry_sha256": "5f4306a942f022cd91f67c5e7aa4dcea11cf9b5f33a70d5d97c1d3c02c084b16",
+  "actual_missing_growing_release_history_held": true,
+  "actual_original_palette_source_sha256": "72597e34212ed83c461657e3b42ed9ffe150d524f39ccbf6e679ef504d78144c",
+  "actual_original_palette_variant_offset": 0.013,
+  "actual_prior_annual_cohort_source_sha256": "25cd9039c1548caa497c053e24f7e8c4afbf6a98be8fbcfadb3a355f1646c8f3",
+  "actual_raceme_and_persistent_capsule_samples": [
+    {
+      "actual_current_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_current_source_count": 0,
+      "actual_prior_distinct_year_count": 183,
+      "actual_prior_size_sha256": "e8185f128ce31db3fab1d0721b121b7c45d7f73ab766dd23a4cc3e17c4f19128",
+      "actual_source_actor_ids_sha256": "9aa37116cff9b4cdc12a6eb3260409425573de6157ae38832b13c61c246b0260",
+      "kind": "capsule",
+      "season": 0.1
+    },
+    {
+      "actual_current_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_current_source_count": 0,
+      "actual_prior_distinct_year_count": 183,
+      "actual_prior_size_sha256": "731dc1765cf62bd43d274f8b4d26c095345250c1175d806ed922abac6cc9c679",
+      "actual_source_actor_ids_sha256": "9aa37116cff9b4cdc12a6eb3260409425573de6157ae38832b13c61c246b0260",
+      "kind": "capsule",
+      "season": 0.147
+    },
+    {
+      "actual_current_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_current_source_count": 0,
+      "actual_prior_distinct_year_count": 183,
+      "actual_prior_size_sha256": "9459ee0be678c2a457dd283926df3ca2d25e38fc9ac5dac24dcfcf478b5d3e43",
+      "actual_source_actor_ids_sha256": "9aa37116cff9b4cdc12a6eb3260409425573de6157ae38832b13c61c246b0260",
+      "kind": "capsule",
+      "season": 0.18
+    },
+    {
+      "actual_current_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_current_source_count": 0,
+      "actual_prior_distinct_year_count": 183,
+      "actual_prior_size_sha256": "e4f961d6afa61a66b3bde1a08aa8c4ef5cc207522743ce2befd4e519d096a083",
+      "actual_source_actor_ids_sha256": "9aa37116cff9b4cdc12a6eb3260409425573de6157ae38832b13c61c246b0260",
+      "kind": "capsule",
+      "season": 0.213
+    },
+    {
+      "actual_current_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_current_source_count": 0,
+      "actual_prior_distinct_year_count": 0,
+      "actual_prior_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_source_actor_ids_sha256": "9aa37116cff9b4cdc12a6eb3260409425573de6157ae38832b13c61c246b0260",
+      "kind": "capsule",
+      "season": 0.25
+    },
+    {
+      "actual_current_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_current_source_count": 0,
+      "actual_prior_distinct_year_count": 0,
+      "actual_prior_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_source_actor_ids_sha256": "9aa37116cff9b4cdc12a6eb3260409425573de6157ae38832b13c61c246b0260",
+      "kind": "capsule",
+      "season": 0.296
+    },
+    {
+      "actual_current_size_sha256": "580a6b81755a2b7727f91efa7a5dd53a4e03e56d3056123ec427f805d5ae70d7",
+      "actual_current_source_count": 183,
+      "actual_prior_distinct_year_count": 0,
+      "actual_prior_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_source_actor_ids_sha256": "9aa37116cff9b4cdc12a6eb3260409425573de6157ae38832b13c61c246b0260",
+      "kind": "capsule",
+      "season": 0.33
+    },
+    {
+      "actual_current_size_sha256": "a30533a22ab68ceafeb159eeef62efa4906904bcf044b26b0e90d0c136298856",
+      "actual_current_source_count": 183,
+      "actual_prior_distinct_year_count": 0,
+      "actual_prior_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_source_actor_ids_sha256": "9aa37116cff9b4cdc12a6eb3260409425573de6157ae38832b13c61c246b0260",
+      "kind": "capsule",
+      "season": 0.5
+    },
+    {
+      "actual_current_size_sha256": "e8185f128ce31db3fab1d0721b121b7c45d7f73ab766dd23a4cc3e17c4f19128",
+      "actual_current_source_count": 183,
+      "actual_prior_distinct_year_count": 0,
+      "actual_prior_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_source_actor_ids_sha256": "9aa37116cff9b4cdc12a6eb3260409425573de6157ae38832b13c61c246b0260",
+      "kind": "capsule",
+      "season": 0.61
+    },
+    {
+      "actual_current_size_sha256": "e8185f128ce31db3fab1d0721b121b7c45d7f73ab766dd23a4cc3e17c4f19128",
+      "actual_current_source_count": 183,
+      "actual_prior_distinct_year_count": 0,
+      "actual_prior_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_source_actor_ids_sha256": "9aa37116cff9b4cdc12a6eb3260409425573de6157ae38832b13c61c246b0260",
+      "kind": "capsule",
+      "season": 0.85
+    },
+    {
+      "actual_current_size_sha256": "e8185f128ce31db3fab1d0721b121b7c45d7f73ab766dd23a4cc3e17c4f19128",
+      "actual_current_source_count": 183,
+      "actual_prior_distinct_year_count": 0,
+      "actual_prior_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_source_actor_ids_sha256": "9aa37116cff9b4cdc12a6eb3260409425573de6157ae38832b13c61c246b0260",
+      "kind": "capsule",
+      "season": 0.99
+    },
+    {
+      "actual_current_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_current_source_count": 0,
+      "actual_prior_distinct_year_count": 0,
+      "actual_prior_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_source_actor_ids_sha256": "7c22a9217651146bb277b4f418f8b8cd9f8d6b4ac2b039fd986b0c8a9c47a0db",
+      "kind": "raceme",
+      "season": 0.1
+    },
+    {
+      "actual_current_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_current_source_count": 0,
+      "actual_prior_distinct_year_count": 0,
+      "actual_prior_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_source_actor_ids_sha256": "7c22a9217651146bb277b4f418f8b8cd9f8d6b4ac2b039fd986b0c8a9c47a0db",
+      "kind": "raceme",
+      "season": 0.147
+    },
+    {
+      "actual_current_size_sha256": "e1ca7237b2a5823b3a6c6f8d6c0e72ddbcb73a92cbf830415b18a22b78bbecef",
+      "actual_current_source_count": 180,
+      "actual_prior_distinct_year_count": 0,
+      "actual_prior_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_source_actor_ids_sha256": "7c22a9217651146bb277b4f418f8b8cd9f8d6b4ac2b039fd986b0c8a9c47a0db",
+      "kind": "raceme",
+      "season": 0.18
+    },
+    {
+      "actual_current_size_sha256": "799fdc17c275565f03a6b356f53c2f2f236b672111f96ef06db6f29e862e4af2",
+      "actual_current_source_count": 180,
+      "actual_prior_distinct_year_count": 0,
+      "actual_prior_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_source_actor_ids_sha256": "7c22a9217651146bb277b4f418f8b8cd9f8d6b4ac2b039fd986b0c8a9c47a0db",
+      "kind": "raceme",
+      "season": 0.213
+    },
+    {
+      "actual_current_size_sha256": "799fdc17c275565f03a6b356f53c2f2f236b672111f96ef06db6f29e862e4af2",
+      "actual_current_source_count": 180,
+      "actual_prior_distinct_year_count": 0,
+      "actual_prior_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_source_actor_ids_sha256": "7c22a9217651146bb277b4f418f8b8cd9f8d6b4ac2b039fd986b0c8a9c47a0db",
+      "kind": "raceme",
+      "season": 0.25
+    },
+    {
+      "actual_current_size_sha256": "799fdc17c275565f03a6b356f53c2f2f236b672111f96ef06db6f29e862e4af2",
+      "actual_current_source_count": 180,
+      "actual_prior_distinct_year_count": 0,
+      "actual_prior_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_source_actor_ids_sha256": "7c22a9217651146bb277b4f418f8b8cd9f8d6b4ac2b039fd986b0c8a9c47a0db",
+      "kind": "raceme",
+      "season": 0.296
+    },
+    {
+      "actual_current_size_sha256": "53ab451cc55dedfab18ae3edcbc134fbe2c9bc5c9ed8723604501e064a66f57b",
+      "actual_current_source_count": 180,
+      "actual_prior_distinct_year_count": 0,
+      "actual_prior_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_source_actor_ids_sha256": "7c22a9217651146bb277b4f418f8b8cd9f8d6b4ac2b039fd986b0c8a9c47a0db",
+      "kind": "raceme",
+      "season": 0.33
+    },
+    {
+      "actual_current_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_current_source_count": 0,
+      "actual_prior_distinct_year_count": 0,
+      "actual_prior_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_source_actor_ids_sha256": "7c22a9217651146bb277b4f418f8b8cd9f8d6b4ac2b039fd986b0c8a9c47a0db",
+      "kind": "raceme",
+      "season": 0.5
+    },
+    {
+      "actual_current_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_current_source_count": 0,
+      "actual_prior_distinct_year_count": 0,
+      "actual_prior_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_source_actor_ids_sha256": "7c22a9217651146bb277b4f418f8b8cd9f8d6b4ac2b039fd986b0c8a9c47a0db",
+      "kind": "raceme",
+      "season": 0.61
+    },
+    {
+      "actual_current_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_current_source_count": 0,
+      "actual_prior_distinct_year_count": 0,
+      "actual_prior_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_source_actor_ids_sha256": "7c22a9217651146bb277b4f418f8b8cd9f8d6b4ac2b039fd986b0c8a9c47a0db",
+      "kind": "raceme",
+      "season": 0.85
+    },
+    {
+      "actual_current_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_current_source_count": 0,
+      "actual_prior_distinct_year_count": 0,
+      "actual_prior_size_sha256": "c87499548f9efbd98c824a95a664af38f414efb1c9eede544e55e019473d6b24",
+      "actual_source_actor_ids_sha256": "7c22a9217651146bb277b4f418f8b8cd9f8d6b4ac2b039fd986b0c8a9c47a0db",
+      "kind": "raceme",
+      "season": 0.99
+    }
+  ],
+  "actual_same_cohort_duplicate_state_count": 0,
+  "actual_source_actor_roster_sha256": "410a7ab35615a6dfd130dbb322410de3bea178e27e6ed52b9fdf937d2f8301e7",
+  "schema": "anuxeve.sweetgum.dec28.actual_mature_staggered_autumn_release_season_source",
+  "scope": "Actual author Sweetgum role0 material palette (mixed autumn species) and actual mature source cohort IDs, source drop/bud/landing clocks, one stable current organ descriptor through release and distinct previous-year litter. Source size and progress continuity only; no actual physical positions or flight rendering, no growing missing release history inference. Actual raceme and previous/new annual capsule source progression."
+}

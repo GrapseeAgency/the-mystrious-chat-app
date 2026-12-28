@@ -1,0 +1,1270 @@
+{
+  "actual_exact_v27_mother_source_sha256": "543789327a3d8931307a96ef13b206953a0173de6939171c2518d17349710bb0",
+  "actual_new_root_tip_or_floating_ring_holds": [],
+  "actual_original_and_corrected_sample_rows": [
+    {
+      "actual_corrected_geometry_sha256": "f1b083e445dbf60ec65c7b9a740658471c257583311165ee2c9174e11942c54d",
+      "actual_original_geometry_sha256": "15e45ac16d7ef6dec3f2ba6c01007cf49aaa5f9e8f9fab9b4a9a0ed7427119d3",
+      "actual_root_rows": [
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.12168635427951813,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.020432304260387637,
+              "old_exposed_radius_m": 0.1219356507062912,
+              "old_exposed_rows_above_2mm": 48,
+              "old_tip_max_grade_m": -0.020432304260387637
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.12168635427951813,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.020432468760703166,
+              "old_exposed_radius_m": 0.1219356507062912,
+              "old_exposed_rows_above_2mm": 48,
+              "old_tip_max_grade_m": -0.020432468760703166
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 1,
+          "source_birth": 0.040479241415788576
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.14671479165554047,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.017312345079167377,
+              "old_exposed_radius_m": 0.14676077663898468,
+              "old_exposed_rows_above_2mm": 47,
+              "old_tip_max_grade_m": -0.017312345079167377
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.14671479165554047,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.01731265280059333,
+              "old_exposed_radius_m": 0.14676077663898468,
+              "old_exposed_rows_above_2mm": 47,
+              "old_tip_max_grade_m": -0.01731265280059333
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 2,
+          "source_birth": 0.04568709098789309
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.12042848765850067,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.013213793638745435,
+              "old_exposed_radius_m": 0.12045851349830627,
+              "old_exposed_rows_above_2mm": 46,
+              "old_tip_max_grade_m": -0.013213793638745435
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.12042848765850067,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.013214136674876352,
+              "old_exposed_radius_m": 0.12045851349830627,
+              "old_exposed_rows_above_2mm": 46,
+              "old_tip_max_grade_m": -0.013214136674876352
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 3,
+          "source_birth": 0.08786143300818158
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.10430844873189926,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.014496606832138225,
+              "old_exposed_radius_m": 0.11399603635072708,
+              "old_exposed_rows_above_2mm": 48,
+              "old_tip_max_grade_m": -0.014496606832138225
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.10430844873189926,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.014496922186192597,
+              "old_exposed_radius_m": 0.11399603635072708,
+              "old_exposed_rows_above_2mm": 48,
+              "old_tip_max_grade_m": -0.014496922186192597
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 4,
+          "source_birth": 0.061251820221330855
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.16620148718357086,
+              "new_exposed_rows_above_2mm": 36,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.018503541761512046,
+              "old_exposed_radius_m": 0.1664072424173355,
+              "old_exposed_rows_above_2mm": 48,
+              "old_tip_max_grade_m": -0.018503541761512046
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.16620148718357086,
+              "new_exposed_rows_above_2mm": 36,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.01850379117608754,
+              "old_exposed_radius_m": 0.1664072424173355,
+              "old_exposed_rows_above_2mm": 48,
+              "old_tip_max_grade_m": -0.01850379117608754
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 5,
+          "source_birth": 0.055557841462795514
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.17622458934783936,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.01826875655353921,
+              "old_exposed_radius_m": 0.17627792060375214,
+              "old_exposed_rows_above_2mm": 46,
+              "old_tip_max_grade_m": -0.01826875655353921
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.17622458934783936,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.018269089416990004,
+              "old_exposed_radius_m": 0.17627792060375214,
+              "old_exposed_rows_above_2mm": 46,
+              "old_tip_max_grade_m": -0.018269089416990004
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 6,
+          "source_birth": 0.041537687351090403
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.0890667736530304,
+              "new_exposed_rows_above_2mm": 25,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.01273012713816118,
+              "old_exposed_radius_m": 0.09797915816307068,
+              "old_exposed_rows_above_2mm": 33,
+              "old_tip_max_grade_m": -0.01273012713816118
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.0890667736530304,
+              "new_exposed_rows_above_2mm": 25,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.012730367476596801,
+              "old_exposed_radius_m": 0.09797915816307068,
+              "old_exposed_rows_above_2mm": 33,
+              "old_tip_max_grade_m": -0.012730367476596801
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 7,
+          "source_birth": 0.08448209215028883
+        }
+      ],
+      "age": 0.236
+    },
+    {
+      "actual_corrected_geometry_sha256": "7129ac6159489dcb88d4f14ba930d698e62fc58f98c59f442c63198185a671f4",
+      "actual_original_geometry_sha256": "f8003ad6b67bb257d5a78515703c7c430b30c6c3a61a10ca5219515b4875d52b",
+      "actual_root_rows": [
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.17949867248535156,
+              "new_exposed_rows_above_2mm": 42,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.03171979758273944,
+              "old_exposed_radius_m": 0.17949867248535156,
+              "old_exposed_rows_above_2mm": 47,
+              "old_tip_max_grade_m": -0.03171979758273944
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.17949867248535156,
+              "new_exposed_rows_above_2mm": 42,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.031720009582225796,
+              "old_exposed_radius_m": 0.17949867248535156,
+              "old_exposed_rows_above_2mm": 47,
+              "old_tip_max_grade_m": -0.031720009582225796
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 1,
+          "source_birth": 0.040479241415788576
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.2161218822002411,
+              "new_exposed_rows_above_2mm": 42,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.027284926438111572,
+              "old_exposed_radius_m": 0.21615979075431824,
+              "old_exposed_rows_above_2mm": 48,
+              "old_tip_max_grade_m": -0.027284926438111572
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.2161218822002411,
+              "new_exposed_rows_above_2mm": 42,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.027284950689761167,
+              "old_exposed_radius_m": 0.21615979075431824,
+              "old_exposed_rows_above_2mm": 48,
+              "old_tip_max_grade_m": -0.027284950689761167
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 2,
+          "source_birth": 0.04568709098789309
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.18866974115371704,
+              "new_exposed_rows_above_2mm": 41,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.02306654735818421,
+              "old_exposed_radius_m": 0.18866974115371704,
+              "old_exposed_rows_above_2mm": 47,
+              "old_tip_max_grade_m": -0.02306654735818421
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.18866974115371704,
+              "new_exposed_rows_above_2mm": 41,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.02306664940618507,
+              "old_exposed_radius_m": 0.18866974115371704,
+              "old_exposed_rows_above_2mm": 47,
+              "old_tip_max_grade_m": -0.02306664940618507
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 3,
+          "source_birth": 0.08786143300818158
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.15628395974636078,
+              "new_exposed_rows_above_2mm": 39,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.023705128200849804,
+              "old_exposed_radius_m": 0.15662287175655365,
+              "old_exposed_rows_above_2mm": 47,
+              "old_tip_max_grade_m": -0.023705128200849804
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.15628395974636078,
+              "new_exposed_rows_above_2mm": 39,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.02370514352906792,
+              "old_exposed_radius_m": 0.15662287175655365,
+              "old_exposed_rows_above_2mm": 47,
+              "old_tip_max_grade_m": -0.02370514352906792
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 4,
+          "source_birth": 0.061251820221330855
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.2468934804201126,
+              "new_exposed_rows_above_2mm": 42,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.029613947512006033,
+              "old_exposed_radius_m": 0.2471642792224884,
+              "old_exposed_rows_above_2mm": 48,
+              "old_tip_max_grade_m": -0.029613947512006033
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.2468934804201126,
+              "new_exposed_rows_above_2mm": 42,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.029614049188654182,
+              "old_exposed_radius_m": 0.2471642792224884,
+              "old_exposed_rows_above_2mm": 48,
+              "old_tip_max_grade_m": -0.029614049188654182
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 5,
+          "source_birth": 0.055557841462795514
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.257838636636734,
+              "new_exposed_rows_above_2mm": 41,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.028534031333617003,
+              "old_exposed_radius_m": 0.25788265466690063,
+              "old_exposed_rows_above_2mm": 47,
+              "old_tip_max_grade_m": -0.028534031333617003
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.257838636636734,
+              "new_exposed_rows_above_2mm": 41,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.028534046810724367,
+              "old_exposed_radius_m": 0.25788265466690063,
+              "old_exposed_rows_above_2mm": 47,
+              "old_tip_max_grade_m": -0.028534046810724367
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 6,
+          "source_birth": 0.041537687351090403
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.15349894762039185,
+              "new_exposed_rows_above_2mm": 31,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.022062190277022897,
+              "old_exposed_radius_m": 0.15349894762039185,
+              "old_exposed_rows_above_2mm": 34,
+              "old_tip_max_grade_m": -0.022062190277022897
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.15349894762039185,
+              "new_exposed_rows_above_2mm": 31,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.02206232157395525,
+              "old_exposed_radius_m": 0.15349894762039185,
+              "old_exposed_rows_above_2mm": 34,
+              "old_tip_max_grade_m": -0.02206232157395525
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 7,
+          "source_birth": 0.08448209215028883
+        }
+      ],
+      "age": 0.29
+    },
+    {
+      "actual_corrected_geometry_sha256": "97146e8b2d8eb19a1b89e6a7d2bbedd933a0c46073de69162fd4eb57bdfa41a2",
+      "actual_original_geometry_sha256": "2de244ab3c0e08a5bcf75918636de315620c40abdb119f562372dc3caf266791",
+      "actual_root_rows": [
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.24851655960083008,
+              "new_exposed_rows_above_2mm": 41,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.046375555882348936,
+              "old_exposed_radius_m": 0.24900276958942413,
+              "old_exposed_rows_above_2mm": 44,
+              "old_tip_max_grade_m": -0.046375555882348936
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.24851655960083008,
+              "new_exposed_rows_above_2mm": 41,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.046375675521320214,
+              "old_exposed_radius_m": 0.24900276958942413,
+              "old_exposed_rows_above_2mm": 44,
+              "old_tip_max_grade_m": -0.046375675521320214
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 1,
+          "source_birth": 0.040479241415788576
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.29812365770339966,
+              "new_exposed_rows_above_2mm": 42,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.040377986837363926,
+              "old_exposed_radius_m": 0.2981368601322174,
+              "old_exposed_rows_above_2mm": 46,
+              "old_tip_max_grade_m": -0.040377986837363926
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.29812365770339966,
+              "new_exposed_rows_above_2mm": 42,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.04037805913181497,
+              "old_exposed_radius_m": 0.2981368601322174,
+              "old_exposed_rows_above_2mm": 46,
+              "old_tip_max_grade_m": -0.04037805913181497
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 2,
+          "source_birth": 0.04568709098789309
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.26812997460365295,
+              "new_exposed_rows_above_2mm": 42,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.036361455616438984,
+              "old_exposed_radius_m": 0.26812997460365295,
+              "old_exposed_rows_above_2mm": 44,
+              "old_tip_max_grade_m": -0.036361455616438984
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.26812997460365295,
+              "new_exposed_rows_above_2mm": 42,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.036361735327653834,
+              "old_exposed_radius_m": 0.26812997460365295,
+              "old_exposed_rows_above_2mm": 44,
+              "old_tip_max_grade_m": -0.036361735327653834
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 3,
+          "source_birth": 0.08786143300818158
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.21530863642692566,
+              "new_exposed_rows_above_2mm": 40,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.03601762106270129,
+              "old_exposed_radius_m": 0.2162408083677292,
+              "old_exposed_rows_above_2mm": 45,
+              "old_tip_max_grade_m": -0.03601762106270129
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.21530863642692566,
+              "new_exposed_rows_above_2mm": 40,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.036017889291054817,
+              "old_exposed_radius_m": 0.2162408083677292,
+              "old_exposed_rows_above_2mm": 45,
+              "old_tip_max_grade_m": -0.036017889291054817
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 4,
+          "source_birth": 0.061251820221330855
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.3409954607486725,
+              "new_exposed_rows_above_2mm": 42,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.04414985710385316,
+              "old_exposed_radius_m": 0.3409954607486725,
+              "old_exposed_rows_above_2mm": 44,
+              "old_tip_max_grade_m": -0.04414985710385316
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.3409954607486725,
+              "new_exposed_rows_above_2mm": 42,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.04414994542432102,
+              "old_exposed_radius_m": 0.3409954607486725,
+              "old_exposed_rows_above_2mm": 44,
+              "old_tip_max_grade_m": -0.04414994542432102
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 5,
+          "source_birth": 0.055557841462795514
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.3533356189727783,
+              "new_exposed_rows_above_2mm": 42,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.041963494305392535,
+              "old_exposed_radius_m": 0.3533356189727783,
+              "old_exposed_rows_above_2mm": 45,
+              "old_tip_max_grade_m": -0.041963494305392535
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.3533356189727783,
+              "new_exposed_rows_above_2mm": 42,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.04196372210276784,
+              "old_exposed_radius_m": 0.3533356189727783,
+              "old_exposed_rows_above_2mm": 45,
+              "old_tip_max_grade_m": -0.04196372210276784
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 6,
+          "source_birth": 0.041537687351090403
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.2006993293762207,
+              "new_exposed_rows_above_2mm": 32,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.03461802955362082,
+              "old_exposed_radius_m": 0.2201782613992691,
+              "old_exposed_rows_above_2mm": 38,
+              "old_tip_max_grade_m": -0.03461802955362082
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.2006993293762207,
+              "new_exposed_rows_above_2mm": 32,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.034618468226745795,
+              "old_exposed_radius_m": 0.2201782613992691,
+              "old_exposed_rows_above_2mm": 38,
+              "old_tip_max_grade_m": -0.034618468226745795
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 7,
+          "source_birth": 0.08448209215028883
+        }
+      ],
+      "age": 0.345
+    },
+    {
+      "actual_corrected_geometry_sha256": "d493e5b365a96f9da605b500c0d0cc99578150e8c551384f73d55a96ed71f504",
+      "actual_original_geometry_sha256": "3ad2a361237224f4d19f077db24ee78abc78ebf160bd4945053226ef5990e6d5",
+      "actual_root_rows": [
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.30284541845321655,
+              "new_exposed_rows_above_2mm": 40,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.06565240714804348,
+              "old_exposed_radius_m": 0.3345649838447571,
+              "old_exposed_rows_above_2mm": 44,
+              "old_tip_max_grade_m": -0.06565240714804348
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.30284541845321655,
+              "new_exposed_rows_above_2mm": 40,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.0656524702711362,
+              "old_exposed_radius_m": 0.3345649838447571,
+              "old_exposed_rows_above_2mm": 44,
+              "old_tip_max_grade_m": -0.0656524702711362
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 1,
+          "source_birth": 0.040479241415788576
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.34305253624916077,
+              "new_exposed_rows_above_2mm": 40,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.05799721304568656,
+              "old_exposed_radius_m": 0.38846561312675476,
+              "old_exposed_rows_above_2mm": 44,
+              "old_tip_max_grade_m": -0.05799721304568656
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.34305253624916077,
+              "new_exposed_rows_above_2mm": 40,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.05799728862051767,
+              "old_exposed_radius_m": 0.38846561312675476,
+              "old_exposed_rows_above_2mm": 44,
+              "old_tip_max_grade_m": -0.05799728862051767
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 2,
+          "source_birth": 0.04568709098789309
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.3209100067615509,
+              "new_exposed_rows_above_2mm": 40,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.05442965001283653,
+              "old_exposed_radius_m": 0.3209100067615509,
+              "old_exposed_rows_above_2mm": 44,
+              "old_tip_max_grade_m": -0.05442965001283653
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.3209100067615509,
+              "new_exposed_rows_above_2mm": 40,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.05442989883587268,
+              "old_exposed_radius_m": 0.3209100067615509,
+              "old_exposed_rows_above_2mm": 44,
+              "old_tip_max_grade_m": -0.05442989883587268
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 3,
+          "source_birth": 0.08786143300818158
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.2618201971054077,
+              "new_exposed_rows_above_2mm": 39,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.052676195949330894,
+              "old_exposed_radius_m": 0.2864916920661926,
+              "old_exposed_rows_above_2mm": 44,
+              "old_tip_max_grade_m": -0.052676195949330894
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.2618201971054077,
+              "new_exposed_rows_above_2mm": 39,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.05267632941866828,
+              "old_exposed_radius_m": 0.2864916920661926,
+              "old_exposed_rows_above_2mm": 44,
+              "old_tip_max_grade_m": -0.05267632941866828
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 4,
+          "source_birth": 0.061251820221330855
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.45257577300071716,
+              "new_exposed_rows_above_2mm": 41,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.06339180450846876,
+              "old_exposed_radius_m": 0.45257577300071716,
+              "old_exposed_rows_above_2mm": 44,
+              "old_tip_max_grade_m": -0.06339180450846876
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.45257577300071716,
+              "new_exposed_rows_above_2mm": 41,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.0633918333405491,
+              "old_exposed_radius_m": 0.45257577300071716,
+              "old_exposed_rows_above_2mm": 44,
+              "old_tip_max_grade_m": -0.0633918333405491
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 5,
+          "source_birth": 0.055557841462795514
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.40267470479011536,
+              "new_exposed_rows_above_2mm": 41,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.05991879073900395,
+              "old_exposed_radius_m": 0.46137648820877075,
+              "old_exposed_rows_above_2mm": 45,
+              "old_tip_max_grade_m": -0.05991879073900395
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.40267470479011536,
+              "new_exposed_rows_above_2mm": 41,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.0599189221459103,
+              "old_exposed_radius_m": 0.46137648820877075,
+              "old_exposed_rows_above_2mm": 45,
+              "old_tip_max_grade_m": -0.0599189221459103
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 6,
+          "source_birth": 0.041537687351090403
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.2746308445930481,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.051679718123258125,
+              "old_exposed_radius_m": 0.2754601240158081,
+              "old_exposed_rows_above_2mm": 36,
+              "old_tip_max_grade_m": -0.051679718123258125
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.2746308445930481,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.051679858251931755,
+              "old_exposed_radius_m": 0.2754601240158081,
+              "old_exposed_rows_above_2mm": 36,
+              "old_tip_max_grade_m": -0.051679858251931755
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 7,
+          "source_birth": 0.08448209215028883
+        }
+      ],
+      "age": 0.404
+    },
+    {
+      "actual_corrected_geometry_sha256": "b517b0390bc2f99a96884b8c9f8212b7e0971a337277533fef20abb579de6dab",
+      "actual_original_geometry_sha256": "0741cf8329f3506c3fdaab4266da136917ed39bd8c57061f9a87a2b6f52b8894",
+      "actual_root_rows": [
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.38732680678367615,
+              "new_exposed_rows_above_2mm": 41,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.08682790139518302,
+              "old_exposed_radius_m": 0.42397215962409973,
+              "old_exposed_rows_above_2mm": 44,
+              "old_tip_max_grade_m": -0.08682790139518302
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.38732680678367615,
+              "new_exposed_rows_above_2mm": 41,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.08682814031715183,
+              "old_exposed_radius_m": 0.42397215962409973,
+              "old_exposed_rows_above_2mm": 44,
+              "old_tip_max_grade_m": -0.08682814031715183
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 1,
+          "source_birth": 0.040479241415788576
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.42306777834892273,
+              "new_exposed_rows_above_2mm": 40,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.07772260562356748,
+              "old_exposed_radius_m": 0.42306777834892273,
+              "old_exposed_rows_above_2mm": 44,
+              "old_tip_max_grade_m": -0.07772260562356748
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.42306777834892273,
+              "new_exposed_rows_above_2mm": 40,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.07772273135138824,
+              "old_exposed_radius_m": 0.42306777834892273,
+              "old_exposed_rows_above_2mm": 44,
+              "old_tip_max_grade_m": -0.07772273135138824
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 2,
+          "source_birth": 0.04568709098789309
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.4060481786727905,
+              "new_exposed_rows_above_2mm": 42,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.07488094161255471,
+              "old_exposed_radius_m": 0.4060481786727905,
+              "old_exposed_rows_above_2mm": 46,
+              "old_tip_max_grade_m": -0.07488094161255471
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.4060481786727905,
+              "new_exposed_rows_above_2mm": 42,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.07488104071165444,
+              "old_exposed_radius_m": 0.4060481786727905,
+              "old_exposed_rows_above_2mm": 46,
+              "old_tip_max_grade_m": -0.07488104071165444
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 3,
+          "source_birth": 0.08786143300818158
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.32950568199157715,
+              "new_exposed_rows_above_2mm": 42,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.07152932229348583,
+              "old_exposed_radius_m": 0.32950568199157715,
+              "old_exposed_rows_above_2mm": 43,
+              "old_tip_max_grade_m": -0.07152932229348583
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.32950568199157715,
+              "new_exposed_rows_above_2mm": 42,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.07152973124343473,
+              "old_exposed_radius_m": 0.32950568199157715,
+              "old_exposed_rows_above_2mm": 43,
+              "old_tip_max_grade_m": -0.07152973124343473
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 4,
+          "source_birth": 0.061251820221330855
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.4858718514442444,
+              "new_exposed_rows_above_2mm": 40,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.08486494605017889,
+              "old_exposed_radius_m": 0.48636868596076965,
+              "old_exposed_rows_above_2mm": 44,
+              "old_tip_max_grade_m": -0.08486494605017889
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.4858718514442444,
+              "new_exposed_rows_above_2mm": 40,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.08486499717235535,
+              "old_exposed_radius_m": 0.48636868596076965,
+              "old_exposed_rows_above_2mm": 44,
+              "old_tip_max_grade_m": -0.08486499717235535
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 5,
+          "source_birth": 0.055557841462795514
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.4957870543003082,
+              "new_exposed_rows_above_2mm": 42,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.07998707697290358,
+              "old_exposed_radius_m": 0.4957870543003082,
+              "old_exposed_rows_above_2mm": 46,
+              "old_tip_max_grade_m": -0.07998707697290358
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.4957870543003082,
+              "new_exposed_rows_above_2mm": 42,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.07998719313480236,
+              "old_exposed_radius_m": 0.4957870543003082,
+              "old_exposed_rows_above_2mm": 46,
+              "old_tip_max_grade_m": -0.07998719313480236
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 6,
+          "source_birth": 0.041537687351090403
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.35116544365882874,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.0710832827692288,
+              "old_exposed_radius_m": 0.35116544365882874,
+              "old_exposed_rows_above_2mm": 34,
+              "old_tip_max_grade_m": -0.0710832827692288
+            },
+            {
+              "actual_corrected_floating_ring_ids": [],
+              "actual_new_floating_ring_ids": [],
+              "actual_original_floating_ring_ids": [],
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.35116544365882874,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.07108349728796083,
+              "old_exposed_radius_m": 0.35116544365882874,
+              "old_exposed_rows_above_2mm": 34,
+              "old_tip_max_grade_m": -0.07108349728796083
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 7,
+          "source_birth": 0.08448209215028883
+        }
+      ],
+      "age": 0.46
+    }
+  ],
+  "actual_original_meadow_native_grid_sha256": "fe47237b530e2d392b2cbc5fef46cbbbcda4ff8aee50ae0f9d024716dc2c3544",
+  "actual_transport_source_sha256": "136adb7b77d83fbfcad125218ef9e537f88640b94090697f307da878a5c62b31",
+  "schema": "anuxeve.sweetgum.dec28.actual_five_age_root_grade_source",
+  "scope": "All seven true source root axes and both triangulations of exact old native terrain grid, exact V27 mother geometry .236/.290/.345/.404/.460. No new tip emergence claim if held; existing exposures separate. Grade and radial exposure only, not native raycast/whole soil/optical/artistic acceptance."
+}

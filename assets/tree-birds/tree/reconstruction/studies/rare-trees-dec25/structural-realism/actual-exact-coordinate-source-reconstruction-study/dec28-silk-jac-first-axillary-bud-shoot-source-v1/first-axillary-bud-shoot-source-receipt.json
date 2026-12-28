@@ -1,0 +1,689 @@
+{
+  "scope": "Actual original first branch owner onset and material station .09 preserved. Distinct source physical rounded emerging axillary bud and supported growing lateral on exact original centerline, no new branch/clock. Albizia mature twig bud small rounded ~1mm wide upper bound https://plantdatabase.kpu.ca/Plant/alju and https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=166. Jac physical affine later field missing; source pre-affine only. Existing neighbor actual juvenile leaf clock/host contact, physical root/terrain and full continuous growth held, no native visual claims. This branch source is separate from fresh earlier reference-driven cotyledon stage and original archived actor source.",
+  "source_witness_sha256": "cf93d99a21f5e7de033d0c33a22c73b657eefb69601cbe2bce92c1d6d5e9c15c",
+  "silk_height_field_sha256": "0292e27ec3a0583055c4a11907e1b8beba7ede6e9cbbfaa7342840f8c05588a2",
+  "actual_sampled_branch_source_pass": true,
+  "actual_held": [],
+  "rows": {
+    "silk": [
+      {
+        "frame": 31.0,
+        "actual_original_source_owner_zero": true
+      },
+      {
+        "frame": 31.5,
+        "actual_original_owner_scale": 0.009837962687015533,
+        "actual_original_active_tip_source_m": [
+          0.015667660864393185,
+          0.02214620636449222,
+          0.08441074002088302
+        ],
+        "actual_no_exterior_source_centerline": true,
+        "actual_original_active_source_length_m": 3.545260461017964e-05,
+        "actual_original_interior_source_retained_no_new_geometry": true
+      },
+      {
+        "frame": 32.0,
+        "actual_original_owner_scale": 0.019675925374031067,
+        "actual_original_active_tip_source_m": [
+          0.016002757450766698,
+          0.022252693571984564,
+          0.08530084390273995
+        ],
+        "actual_no_exterior_source_centerline": true,
+        "actual_original_active_source_length_m": 9.467417656530538e-05,
+        "actual_original_interior_source_retained_no_new_geometry": true
+      },
+      {
+        "frame": 33.0,
+        "actual_original_owner_scale": 0.07407407462596893,
+        "actual_original_active_tip_source_m": [
+          0.016950414298675352,
+          0.022548926098252042,
+          0.08720819776372545
+        ],
+        "actual_no_exterior_source_centerline": true,
+        "actual_original_active_source_length_m": 0.0005361224005542689,
+        "actual_original_interior_source_retained_no_new_geometry": true
+      },
+      {
+        "frame": 34.0,
+        "actual_original_owner_scale": 0.15625,
+        "actual_original_active_tip_source_m": [
+          0.018363628204561524,
+          0.02298503538953479,
+          0.08933227021049267
+        ],
+        "actual_no_exterior_source_centerline": true,
+        "actual_original_active_source_length_m": 0.0015120481957365968,
+        "actual_original_interior_source_retained_no_new_geometry": true
+      },
+      {
+        "frame": 35.0,
+        "actual_original_owner_scale": 0.25925925374031067,
+        "actual_original_active_tip_source_m": [
+          0.020345338005996506,
+          0.02359194315208575,
+          0.09173133320412828
+        ],
+        "actual_no_exterior_source_centerline": true,
+        "actual_original_active_source_length_m": 0.003144899795943955,
+        "actual_original_interior_source_retained_no_new_geometry": true
+      },
+      {
+        "actual_physical_or_preaffine_source_centerline_length_m": 0.005490992160805048,
+        "actual_old_source_parent_exit_arc_m": 0.0033063994820041382,
+        "actual_exposed_source_length_m": 0.00218459267880091,
+        "actual_actual_old_base_radius_m": 2.2481697975169883e-05,
+        "actual_new_young_cambial_radius_bound_m": 0.0005,
+        "actual_new_actual_base_radius_m": 0.0005,
+        "actual_anatomical_stage": "elongating living green lateral",
+        "actual_original_source_active_tip_exact": true,
+        "actual_new_source_ring_count": 28,
+        "actual_source_active_ring_count": 3,
+        "frame": 36.0,
+        "actual_exact_original_owner_scale": 0.37615740299224854,
+        "actual_young_height_field_scale": 0.3333333432674408,
+        "actual_old_source_parent_ray_exits_m": [
+          0.0032958420527342807,
+          0.0033063994820041382
+        ],
+        "actual_new_strict_self_narrow_pairs": 3354,
+        "actual_new_strict_self_contacts": 0,
+        "actual_both_source_parent_contact_checks": [
+          {
+            "fan": 0,
+            "actual_parent_contact_narrow_pairs": 3354,
+            "actual_parent_contact_count": 28,
+            "actual_parent_contact_max_source_arc_m": 0.0034728903394554878,
+            "actual_finite_proximal_support_limit_m": 0.004295842052734281
+          },
+          {
+            "fan": 1,
+            "actual_parent_contact_narrow_pairs": 3354,
+            "actual_parent_contact_count": 28,
+            "actual_parent_contact_max_source_arc_m": 0.0034835237556085186,
+            "actual_finite_proximal_support_limit_m": 0.004306399482004139
+          }
+        ],
+        "actual_candidate_world_sha256": "1c7dec7dcec83817e63181e3f13c4a86bb74dbef0b0b158eff087a05e5c9ff96",
+        "actual_candidate_triangles_sha256": "f6aaff8a8c0b70eeb7f96052a62791532c34d9958d1db3e20aa7b7e77a457b78"
+      },
+      {
+        "actual_physical_or_preaffine_source_centerline_length_m": 0.01221194095709199,
+        "actual_old_source_parent_exit_arc_m": 0.0034682454604156544,
+        "actual_exposed_source_length_m": 0.008743695496676335,
+        "actual_actual_old_base_radius_m": 4.9777210884898826e-05,
+        "actual_new_young_cambial_radius_bound_m": 0.0005,
+        "actual_new_actual_base_radius_m": 0.0005,
+        "actual_anatomical_stage": "elongating living green lateral",
+        "actual_original_source_active_tip_exact": true,
+        "actual_new_source_ring_count": 28,
+        "actual_source_active_ring_count": 3,
+        "frame": 38.0,
+        "actual_exact_original_owner_scale": 0.6238425970077515,
+        "actual_young_height_field_scale": 0.3444444537162781,
+        "actual_old_source_parent_ray_exits_m": [
+          0.003457558094095964,
+          0.0034682454604156544
+        ],
+        "actual_new_strict_self_narrow_pairs": 1864,
+        "actual_new_strict_self_contacts": 0,
+        "actual_both_source_parent_contact_checks": [
+          {
+            "fan": 0,
+            "actual_parent_contact_narrow_pairs": 1864,
+            "actual_parent_contact_count": 26,
+            "actual_parent_contact_max_source_arc_m": 0.0035987851084418316,
+            "actual_finite_proximal_support_limit_m": 0.004457558094095964
+          },
+          {
+            "fan": 1,
+            "actual_parent_contact_narrow_pairs": 1864,
+            "actual_parent_contact_count": 26,
+            "actual_parent_contact_max_source_arc_m": 0.003609931146303433,
+            "actual_finite_proximal_support_limit_m": 0.004468245460415654
+          }
+        ],
+        "actual_candidate_world_sha256": "0a4194e38e3a23cdbdee3d36680f3ba02d2b90c55ea31502ba6abeba4dd4f75f",
+        "actual_candidate_triangles_sha256": "f6aaff8a8c0b70eeb7f96052a62791532c34d9958d1db3e20aa7b7e77a457b78"
+      },
+      {
+        "actual_physical_or_preaffine_source_centerline_length_m": 0.02076686286655266,
+        "actual_old_source_parent_exit_arc_m": 0.003653572063940655,
+        "actual_exposed_source_length_m": 0.017113290802612004,
+        "actual_actual_old_base_radius_m": 8.42599734143021e-05,
+        "actual_new_young_cambial_radius_bound_m": 0.0005,
+        "actual_new_actual_base_radius_m": 0.0005,
+        "actual_anatomical_stage": "elongating living green lateral",
+        "actual_original_source_active_tip_exact": true,
+        "actual_new_source_ring_count": 28,
+        "actual_source_active_ring_count": 3,
+        "frame": 40.0,
+        "actual_exact_original_owner_scale": 0.84375,
+        "actual_young_height_field_scale": 0.35555556416511536,
+        "actual_old_source_parent_ray_exits_m": [
+          0.0036420201479911932,
+          0.003653572063940655
+        ],
+        "actual_new_strict_self_narrow_pairs": 1384,
+        "actual_new_strict_self_contacts": 0,
+        "actual_both_source_parent_contact_checks": [
+          {
+            "fan": 0,
+            "actual_parent_contact_narrow_pairs": 1384,
+            "actual_parent_contact_count": 24,
+            "actual_parent_contact_max_source_arc_m": 0.003778102079257736,
+            "actual_finite_proximal_support_limit_m": 0.004642020147991193
+          },
+          {
+            "fan": 1,
+            "actual_parent_contact_narrow_pairs": 1384,
+            "actual_parent_contact_count": 24,
+            "actual_parent_contact_max_source_arc_m": 0.0037902065421026366,
+            "actual_finite_proximal_support_limit_m": 0.004653572063940655
+          }
+        ],
+        "actual_candidate_world_sha256": "ccc69bb34fe1610955f4943f4536844c08de7c6c92ca0cb7e0ebaf09766cd533",
+        "actual_candidate_triangles_sha256": "f6aaff8a8c0b70eeb7f96052a62791532c34d9958d1db3e20aa7b7e77a457b78"
+      },
+      {
+        "actual_physical_or_preaffine_source_centerline_length_m": 0.03357714021838176,
+        "actual_old_source_parent_exit_arc_m": 0.003971018668041794,
+        "actual_exposed_source_length_m": 0.029606121550339967,
+        "actual_actual_old_base_radius_m": 0.0001351114205047077,
+        "actual_new_young_cambial_radius_bound_m": 0.0005,
+        "actual_new_actual_base_radius_m": 0.0005,
+        "actual_anatomical_stage": "elongating living green lateral",
+        "actual_original_source_active_tip_exact": true,
+        "actual_new_source_ring_count": 28,
+        "actual_source_active_ring_count": 3,
+        "frame": 43.5,
+        "actual_exact_original_owner_scale": 1.0,
+        "actual_young_height_field_scale": 0.3750000074505806,
+        "actual_old_source_parent_ray_exits_m": [
+          0.003957968795277809,
+          0.003971018668041794
+        ],
+        "actual_new_strict_self_narrow_pairs": 1141,
+        "actual_new_strict_self_contacts": 0,
+        "actual_both_source_parent_contact_checks": [
+          {
+            "fan": 0,
+            "actual_parent_contact_narrow_pairs": 1141,
+            "actual_parent_contact_count": 24,
+            "actual_parent_contact_max_source_arc_m": 0.004075013340093686,
+            "actual_finite_proximal_support_limit_m": 0.004957968795277809
+          },
+          {
+            "fan": 1,
+            "actual_parent_contact_narrow_pairs": 1141,
+            "actual_parent_contact_count": 24,
+            "actual_parent_contact_max_source_arc_m": 0.004088680386293971,
+            "actual_finite_proximal_support_limit_m": 0.004971018668041794
+          }
+        ],
+        "actual_candidate_world_sha256": "45c56fc4e634b5ec3f1ee18db4184e8f35ca376edda06ef6b95b646252c54a63",
+        "actual_candidate_triangles_sha256": "f6aaff8a8c0b70eeb7f96052a62791532c34d9958d1db3e20aa7b7e77a457b78"
+      },
+      {
+        "actual_physical_or_preaffine_source_centerline_length_m": 0.045397681787011944,
+        "actual_old_source_parent_exit_arc_m": 0.00436783049910924,
+        "actual_exposed_source_length_m": 0.04102985128790271,
+        "actual_actual_old_base_radius_m": 0.0001806713776421094,
+        "actual_new_young_cambial_radius_bound_m": 0.0005,
+        "actual_new_actual_base_radius_m": 0.0005,
+        "actual_anatomical_stage": "elongating living green lateral",
+        "actual_original_source_active_tip_exact": true,
+        "actual_new_source_ring_count": 28,
+        "actual_source_active_ring_count": 3,
+        "frame": 48.0,
+        "actual_exact_original_owner_scale": 1.0,
+        "actual_young_height_field_scale": 0.4000000059604645,
+        "actual_old_source_parent_ray_exits_m": [
+          0.004352878999313901,
+          0.00436783049910924
+        ],
+        "actual_new_strict_self_narrow_pairs": 1145,
+        "actual_new_strict_self_contacts": 0,
+        "actual_both_source_parent_contact_checks": [
+          {
+            "fan": 0,
+            "actual_parent_contact_narrow_pairs": 1145,
+            "actual_parent_contact_count": 24,
+            "actual_parent_contact_max_source_arc_m": 0.004446524189633792,
+            "actual_finite_proximal_support_limit_m": 0.005352878999313901
+          },
+          {
+            "fan": 1,
+            "actual_parent_contact_narrow_pairs": 1145,
+            "actual_parent_contact_count": 24,
+            "actual_parent_contact_max_source_arc_m": 0.00446213250998026,
+            "actual_finite_proximal_support_limit_m": 0.00536783049910924
+          }
+        ],
+        "actual_candidate_world_sha256": "ae2facc1467a8129a9ccbc946c246367f57cd8f6d74b96e379b6d95713a83f8d",
+        "actual_candidate_triangles_sha256": "f6aaff8a8c0b70eeb7f96052a62791532c34d9958d1db3e20aa7b7e77a457b78"
+      },
+      {
+        "actual_physical_or_preaffine_source_centerline_length_m": 0.09158006460113881,
+        "actual_old_source_parent_exit_arc_m": 0.005200180395161102,
+        "actual_exposed_source_length_m": 0.08637988420597771,
+        "actual_actual_old_base_radius_m": 0.0003771964889636034,
+        "actual_new_young_cambial_radius_bound_m": 0.0005,
+        "actual_new_actual_base_radius_m": 0.0005,
+        "actual_anatomical_stage": "elongating living green lateral",
+        "actual_original_source_active_tip_exact": true,
+        "actual_new_source_ring_count": 30,
+        "actual_source_active_ring_count": 5,
+        "frame": 56.0,
+        "actual_exact_original_owner_scale": 1.0,
+        "actual_young_height_field_scale": 0.45454546267336066,
+        "actual_old_source_parent_ray_exits_m": [
+          0.0051803749990149755,
+          0.005200180395161102
+        ],
+        "actual_new_strict_self_narrow_pairs": 876,
+        "actual_new_strict_self_contacts": 0,
+        "actual_both_source_parent_contact_checks": [
+          {
+            "fan": 0,
+            "actual_parent_contact_narrow_pairs": 876,
+            "actual_parent_contact_count": 24,
+            "actual_parent_contact_max_source_arc_m": 0.005281549436812154,
+            "actual_finite_proximal_support_limit_m": 0.0061803749990149755
+          },
+          {
+            "fan": 1,
+            "actual_parent_contact_narrow_pairs": 876,
+            "actual_parent_contact_count": 24,
+            "actual_parent_contact_max_source_arc_m": 0.005302077773442681,
+            "actual_finite_proximal_support_limit_m": 0.006200180395161102
+          }
+        ],
+        "actual_candidate_world_sha256": "5703e4d6d361dfa6991ef695f664b561a2bd3a40835ea1f8f4237862aced77c1",
+        "actual_candidate_triangles_sha256": "75dd86ee107cfe2a361447be495a7bf9d592fc5159932a9f7886d3fa2dc2dedc"
+      },
+      {
+        "actual_physical_or_preaffine_source_centerline_length_m": 0.179851073574599,
+        "actual_old_source_parent_exit_arc_m": 0.006701888304918192,
+        "actual_exposed_source_length_m": 0.17314918526968082,
+        "actual_actual_old_base_radius_m": 0.0007309566242979335,
+        "actual_new_young_cambial_radius_bound_m": 0.0005,
+        "actual_new_actual_base_radius_m": 0.0007309566242979335,
+        "actual_anatomical_stage": "elongating living green lateral",
+        "actual_original_source_active_tip_exact": true,
+        "actual_new_source_ring_count": 30,
+        "actual_source_active_ring_count": 5,
+        "frame": 70.0,
+        "actual_exact_original_owner_scale": 1.0,
+        "actual_young_height_field_scale": 0.550000011920929,
+        "actual_old_source_parent_ray_exits_m": [
+          0.006673208650288332,
+          0.006701888304918192
+        ],
+        "actual_new_strict_self_narrow_pairs": 345,
+        "actual_new_strict_self_contacts": 0,
+        "actual_both_source_parent_contact_checks": [
+          {
+            "fan": 0,
+            "actual_parent_contact_narrow_pairs": 376,
+            "actual_parent_contact_count": 24,
+            "actual_parent_contact_max_source_arc_m": 0.006846373095805044,
+            "actual_finite_proximal_support_limit_m": 0.007673208650288332
+          },
+          {
+            "fan": 1,
+            "actual_parent_contact_narrow_pairs": 345,
+            "actual_parent_contact_count": 24,
+            "actual_parent_contact_max_source_arc_m": 0.006876316279128958,
+            "actual_finite_proximal_support_limit_m": 0.007701888304918192
+          }
+        ],
+        "actual_candidate_world_sha256": "f003adf9e219af021fbdb8671c3ea3066f44273003e40015688e22b0316d3417",
+        "actual_candidate_triangles_sha256": "75dd86ee107cfe2a361447be495a7bf9d592fc5159932a9f7886d3fa2dc2dedc"
+      }
+    ],
+    "jac": [
+      {
+        "frame": 31.0,
+        "actual_original_source_owner_zero": true
+      },
+      {
+        "frame": 31.5,
+        "actual_original_owner_scale": 0.007288629654794931,
+        "actual_original_active_tip_source_m": [
+          0.005921048185069539,
+          0.013787806800429264,
+          0.3250868009458758
+        ],
+        "actual_no_exterior_source_centerline": true,
+        "actual_original_active_source_length_m": 3.8278938528510945e-05,
+        "actual_original_interior_source_retained_no_new_geometry": true
+      },
+      {
+        "frame": 32.0,
+        "actual_original_owner_scale": 0.014577259309589863,
+        "actual_original_active_tip_source_m": [
+          0.006236996718709181,
+          0.013843053534466647,
+          0.32513325065750426
+        ],
+        "actual_no_exterior_source_centerline": true,
+        "actual_original_active_source_length_m": 0.00010205025515429929,
+        "actual_original_interior_source_retained_no_new_geometry": true
+      },
+      {
+        "frame": 33.0,
+        "actual_original_owner_scale": 0.05539358779788017,
+        "actual_original_active_tip_source_m": [
+          0.007079316304596252,
+          0.014011895679153608,
+          0.3254982280934449
+        ],
+        "actual_no_exterior_source_centerline": true,
+        "actual_original_active_source_length_m": 0.0005815330930851146,
+        "actual_original_interior_source_retained_no_new_geometry": true
+      },
+      {
+        "frame": 34.0,
+        "actual_original_owner_scale": 0.11807580292224884,
+        "actual_original_active_tip_source_m": [
+          0.008282118673557748,
+          0.014279899347878162,
+          0.3263203749478109
+        ],
+        "actual_no_exterior_source_centerline": true,
+        "actual_original_active_source_length_m": 0.001652560283091313,
+        "actual_original_interior_source_retained_no_new_geometry": true
+      },
+      {
+        "frame": 35.0,
+        "actual_original_owner_scale": 0.19825072586536407,
+        "actual_original_active_tip_source_m": [
+          0.009938625155641574,
+          0.014672700530720707,
+          0.3277178547741766
+        ],
+        "actual_no_exterior_source_centerline": true,
+        "actual_original_active_source_length_m": 0.003468061878797207,
+        "actual_original_interior_source_retained_no_new_geometry": true
+      },
+      {
+        "actual_physical_or_preaffine_source_centerline_length_m": 0.006119786295724149,
+        "actual_old_source_parent_exit_arc_m": 0.004893234368004807,
+        "actual_exposed_source_length_m": 0.0012265519277193417,
+        "actual_actual_old_base_radius_m": 1.929317048979483e-05,
+        "actual_new_young_cambial_radius_bound_m": 0.0007731251475523292,
+        "actual_new_actual_base_radius_m": 0.0006876418801654363,
+        "actual_anatomical_stage": "rounded emerging axillary bud",
+        "actual_original_source_active_tip_exact": true,
+        "actual_new_source_ring_count": 28,
+        "actual_source_active_ring_count": 3,
+        "frame": 36.0,
+        "actual_exact_original_owner_scale": 0.29154518246650696,
+        "actual_young_height_field_scale": null,
+        "actual_old_source_parent_ray_exits_m": [
+          0.00487940955587372,
+          0.004893234368004807
+        ],
+        "actual_new_strict_self_narrow_pairs": 13304,
+        "actual_new_strict_self_contacts": 0,
+        "actual_both_source_parent_contact_checks": [
+          {
+            "fan": 0,
+            "actual_parent_contact_narrow_pairs": 13304,
+            "actual_parent_contact_count": 48,
+            "actual_parent_contact_max_source_arc_m": 0.005687395948347404,
+            "actual_finite_proximal_support_limit_m": 0.006425659850978378
+          },
+          {
+            "fan": 1,
+            "actual_parent_contact_narrow_pairs": 13304,
+            "actual_parent_contact_count": 46,
+            "actual_parent_contact_max_source_arc_m": 0.0056919364405978445,
+            "actual_finite_proximal_support_limit_m": 0.0064394846631094654
+          }
+        ],
+        "actual_candidate_world_sha256": "06916618e4dfadac48b4140cc97eaa02dce02c5eae3c32e54e12ff143ea2930c",
+        "actual_candidate_triangles_sha256": "f6aaff8a8c0b70eeb7f96052a62791532c34d9958d1db3e20aa7b7e77a457b78"
+      },
+      {
+        "actual_physical_or_preaffine_source_centerline_length_m": 0.013992988896457486,
+        "actual_old_source_parent_exit_arc_m": 0.005312803573459471,
+        "actual_exposed_source_length_m": 0.008680185322998014,
+        "actual_actual_old_base_radius_m": 4.4123525745895554e-05,
+        "actual_new_young_cambial_radius_bound_m": 0.0008058324313614153,
+        "actual_new_actual_base_radius_m": 0.0008058324313614153,
+        "actual_anatomical_stage": "elongating living green lateral",
+        "actual_original_source_active_tip_exact": true,
+        "actual_new_source_ring_count": 28,
+        "actual_source_active_ring_count": 3,
+        "frame": 38.0,
+        "actual_exact_original_owner_scale": 0.5,
+        "actual_young_height_field_scale": null,
+        "actual_old_source_parent_ray_exits_m": [
+          0.005296043017057415,
+          0.005312803573459471
+        ],
+        "actual_new_strict_self_narrow_pairs": 13204,
+        "actual_new_strict_self_contacts": 0,
+        "actual_both_source_parent_contact_checks": [
+          {
+            "fan": 0,
+            "actual_parent_contact_narrow_pairs": 13204,
+            "actual_parent_contact_count": 32,
+            "actual_parent_contact_max_source_arc_m": 0.006285474618595646,
+            "actual_finite_proximal_support_limit_m": 0.006907707879780245
+          },
+          {
+            "fan": 1,
+            "actual_parent_contact_narrow_pairs": 13204,
+            "actual_parent_contact_count": 32,
+            "actual_parent_contact_max_source_arc_m": 0.006302009643730617,
+            "actual_finite_proximal_support_limit_m": 0.006924468436182302
+          }
+        ],
+        "actual_candidate_world_sha256": "3149367933877ef610c4b6a37cec289ab4bdccbc65b4837510db1f3bf2ea5a5d",
+        "actual_candidate_triangles_sha256": "f6aaff8a8c0b70eeb7f96052a62791532c34d9958d1db3e20aa7b7e77a457b78"
+      },
+      {
+        "actual_physical_or_preaffine_source_centerline_length_m": 0.024782519365189194,
+        "actual_old_source_parent_exit_arc_m": 0.0055583379599311415,
+        "actual_exposed_source_length_m": 0.019224181405258053,
+        "actual_actual_old_base_radius_m": 7.815569760903877e-05,
+        "actual_new_young_cambial_radius_bound_m": 0.0008385479682587896,
+        "actual_new_actual_base_radius_m": 0.0008385479682587896,
+        "actual_anatomical_stage": "elongating living green lateral",
+        "actual_original_source_active_tip_exact": true,
+        "actual_new_source_ring_count": 28,
+        "actual_source_active_ring_count": 3,
+        "frame": 40.0,
+        "actual_exact_original_owner_scale": 0.7084547877311707,
+        "actual_young_height_field_scale": null,
+        "actual_old_source_parent_ray_exits_m": [
+          0.005540368955999283,
+          0.0055583379599311415
+        ],
+        "actual_new_strict_self_narrow_pairs": 13197,
+        "actual_new_strict_self_contacts": 0,
+        "actual_both_source_parent_contact_checks": [
+          {
+            "fan": 0,
+            "actual_parent_contact_narrow_pairs": 13197,
+            "actual_parent_contact_count": 32,
+            "actual_parent_contact_max_source_arc_m": 0.006673973325778502,
+            "actual_finite_proximal_support_limit_m": 0.007217464892516862
+          },
+          {
+            "fan": 1,
+            "actual_parent_contact_narrow_pairs": 13197,
+            "actual_parent_contact_count": 30,
+            "actual_parent_contact_max_source_arc_m": 0.006692268362102631,
+            "actual_finite_proximal_support_limit_m": 0.00723543389644872
+          }
+        ],
+        "actual_candidate_world_sha256": "95fc18bbbad950dde2dc18c47cb8bf1b9d595bc857c944b426fe273eef6fdeb2",
+        "actual_candidate_triangles_sha256": "f6aaff8a8c0b70eeb7f96052a62791532c34d9958d1db3e20aa7b7e77a457b78"
+      },
+      {
+        "actual_physical_or_preaffine_source_centerline_length_m": 0.045570431029672204,
+        "actual_old_source_parent_exit_arc_m": 0.005976605133744388,
+        "actual_exposed_source_length_m": 0.03959382589592782,
+        "actual_actual_old_base_radius_m": 0.00014373280108130796,
+        "actual_new_young_cambial_radius_bound_m": 0.0008958172955873486,
+        "actual_new_actual_base_radius_m": 0.0008958172955873486,
+        "actual_anatomical_stage": "elongating living green lateral",
+        "actual_original_source_active_tip_exact": true,
+        "actual_new_source_ring_count": 28,
+        "actual_source_active_ring_count": 3,
+        "frame": 43.5,
+        "actual_exact_original_owner_scale": 0.9650145769119263,
+        "actual_young_height_field_scale": null,
+        "actual_old_source_parent_ray_exits_m": [
+          0.005956576126243173,
+          0.005976605133744388
+        ],
+        "actual_new_strict_self_narrow_pairs": 6611,
+        "actual_new_strict_self_contacts": 0,
+        "actual_both_source_parent_contact_checks": [
+          {
+            "fan": 0,
+            "actual_parent_contact_narrow_pairs": 6611,
+            "actual_parent_contact_count": 30,
+            "actual_parent_contact_max_source_arc_m": 0.00718438769432647,
+            "actual_finite_proximal_support_limit_m": 0.00774821071741787
+          },
+          {
+            "fan": 1,
+            "actual_parent_contact_narrow_pairs": 6611,
+            "actual_parent_contact_count": 30,
+            "actual_parent_contact_max_source_arc_m": 0.0072051434793118,
+            "actual_finite_proximal_support_limit_m": 0.007768239724919085
+          }
+        ],
+        "actual_candidate_world_sha256": "ab4ab44bf6c5a4d512db5e6d4abee4c2b5d0e0f5415a797c56b6d38d2fb11c8e",
+        "actual_candidate_triangles_sha256": "f6aaff8a8c0b70eeb7f96052a62791532c34d9958d1db3e20aa7b7e77a457b78"
+      },
+      {
+        "actual_physical_or_preaffine_source_centerline_length_m": 0.0629615296225886,
+        "actual_old_source_parent_exit_arc_m": 0.00645462127044236,
+        "actual_exposed_source_length_m": 0.05650690835214624,
+        "actual_actual_old_base_radius_m": 0.0001986045359630214,
+        "actual_new_young_cambial_radius_bound_m": 0.0009694759247229719,
+        "actual_new_actual_base_radius_m": 0.0009694759247229719,
+        "actual_anatomical_stage": "elongating living green lateral",
+        "actual_original_source_active_tip_exact": true,
+        "actual_new_source_ring_count": 28,
+        "actual_source_active_ring_count": 3,
+        "frame": 48.0,
+        "actual_exact_original_owner_scale": 1.0,
+        "actual_young_height_field_scale": null,
+        "actual_old_source_parent_ray_exits_m": [
+          0.006432060653430115,
+          0.00645462127044236
+        ],
+        "actual_new_strict_self_narrow_pairs": 2288,
+        "actual_new_strict_self_contacts": 0,
+        "actual_both_source_parent_contact_checks": [
+          {
+            "fan": 0,
+            "actual_parent_contact_narrow_pairs": 2288,
+            "actual_parent_contact_count": 30,
+            "actual_parent_contact_max_source_arc_m": 0.007699848677722665,
+            "actual_finite_proximal_support_limit_m": 0.008371012502876059
+          },
+          {
+            "fan": 1,
+            "actual_parent_contact_narrow_pairs": 2288,
+            "actual_parent_contact_count": 30,
+            "actual_parent_contact_max_source_arc_m": 0.00772337580896574,
+            "actual_finite_proximal_support_limit_m": 0.008393573119888304
+          }
+        ],
+        "actual_candidate_world_sha256": "7cba9676f9d4aa7b1d45f17ee2434d652eef5b817f20dae12ee0f8a948ef88aa",
+        "actual_candidate_triangles_sha256": "f6aaff8a8c0b70eeb7f96052a62791532c34d9958d1db3e20aa7b7e77a457b78"
+      },
+      {
+        "actual_physical_or_preaffine_source_centerline_length_m": 0.12231518019618574,
+        "actual_old_source_parent_exit_arc_m": 0.00726388146241673,
+        "actual_exposed_source_length_m": 0.11505129873376901,
+        "actual_actual_old_base_radius_m": 0.00042050485091698286,
+        "actual_new_young_cambial_radius_bound_m": 0.0011438069831988464,
+        "actual_new_actual_base_radius_m": 0.0011438069831988464,
+        "actual_anatomical_stage": "elongating living green lateral",
+        "actual_original_source_active_tip_exact": true,
+        "actual_new_source_ring_count": 30,
+        "actual_source_active_ring_count": 5,
+        "frame": 56.0,
+        "actual_exact_original_owner_scale": 1.0,
+        "actual_young_height_field_scale": null,
+        "actual_old_source_parent_ray_exits_m": [
+          0.007235412179196732,
+          0.00726388146241673
+        ],
+        "actual_new_strict_self_narrow_pairs": 660,
+        "actual_new_strict_self_contacts": 0,
+        "actual_both_source_parent_contact_checks": [
+          {
+            "fan": 0,
+            "actual_parent_contact_narrow_pairs": 660,
+            "actual_parent_contact_count": 30,
+            "actual_parent_contact_max_source_arc_m": 0.008623953815652757,
+            "actual_finite_proximal_support_limit_m": 0.009523026145594426
+          },
+          {
+            "fan": 1,
+            "actual_parent_contact_narrow_pairs": 660,
+            "actual_parent_contact_count": 30,
+            "actual_parent_contact_max_source_arc_m": 0.008653975001162361,
+            "actual_finite_proximal_support_limit_m": 0.009551495428814422
+          }
+        ],
+        "actual_candidate_world_sha256": "442ed032e2692889d1892fe6173f6a348557f46bfa4d09369d028e49a41797dc",
+        "actual_candidate_triangles_sha256": "75dd86ee107cfe2a361447be495a7bf9d592fc5159932a9f7886d3fa2dc2dedc"
+      },
+      {
+        "actual_physical_or_preaffine_source_centerline_length_m": 0.22626411795182758,
+        "actual_old_source_parent_exit_arc_m": 0.008471811684346403,
+        "actual_exposed_source_length_m": 0.21779230626748117,
+        "actual_actual_old_base_radius_m": 0.0008088649840577632,
+        "actual_new_young_cambial_radius_bound_m": 0.0014494309943711124,
+        "actual_new_actual_base_radius_m": 0.0014494309943711124,
+        "actual_anatomical_stage": "elongating living green lateral",
+        "actual_original_source_active_tip_exact": true,
+        "actual_new_source_ring_count": 30,
+        "actual_source_active_ring_count": 5,
+        "frame": 70.0,
+        "actual_exact_original_owner_scale": 1.0,
+        "actual_young_height_field_scale": null,
+        "actual_old_source_parent_ray_exits_m": [
+          0.008434474171587573,
+          0.008471811684346403
+        ],
+        "actual_new_strict_self_narrow_pairs": 535,
+        "actual_new_strict_self_contacts": 0,
+        "actual_both_source_parent_contact_checks": [
+          {
+            "fan": 0,
+            "actual_parent_contact_narrow_pairs": 621,
+            "actual_parent_contact_count": 32,
+            "actual_parent_contact_max_source_arc_m": 0.00991770143097707,
+            "actual_finite_proximal_support_limit_m": 0.011333336160329797
+          },
+          {
+            "fan": 1,
+            "actual_parent_contact_narrow_pairs": 535,
+            "actual_parent_contact_count": 30,
+            "actual_parent_contact_max_source_arc_m": 0.00995745702945666,
+            "actual_finite_proximal_support_limit_m": 0.011370673673088628
+          }
+        ],
+        "actual_candidate_world_sha256": "4f0b9e3a77f8ded2ea219e5d81ff699bcaa4b1de22be75acb5f1632247121ee7",
+        "actual_candidate_triangles_sha256": "75dd86ee107cfe2a361447be495a7bf9d592fc5159932a9f7886d3fa2dc2dedc"
+      }
+    ]
+  },
+  "actual_source_array_sha256": "f1a3280b74458892dc692f5f8635d1f1b8e13e29ce5394addd42aa3746917754",
+  "actual_source_array_bytes": 81674
+}

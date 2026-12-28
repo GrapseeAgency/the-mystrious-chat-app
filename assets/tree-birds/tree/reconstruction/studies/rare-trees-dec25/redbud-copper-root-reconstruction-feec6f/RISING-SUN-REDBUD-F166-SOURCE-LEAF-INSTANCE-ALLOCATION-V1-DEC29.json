@@ -1,0 +1,13 @@
+{
+  "actualActorsChecked": 711,
+  "actualAllOriginalSourcePoseAndDonorAndColorExact": true,
+  "actualNativeShaderBridgePending": true,
+  "actualSharedFullyOpenActors": 480,
+  "actualSourcePayloadSHA256": "fb0f5e2d8f84ff4cbc11008f07e8d76c041d08279b3be8c87b72e63c506de891",
+  "actualUniqueMeshesChecked": 232,
+  "artAccepted": false,
+  "inheritedSourceContactHoldsPreserved": true,
+  "kind": "Exact source-only native-ready allocator recorder, not actual Blender",
+  "nativeStarted": false,
+  "species": "rising-sun-redbud"
+}

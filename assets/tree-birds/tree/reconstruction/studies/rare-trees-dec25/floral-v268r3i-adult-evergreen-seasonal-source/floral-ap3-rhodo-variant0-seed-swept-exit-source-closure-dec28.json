@@ -1,0 +1,59 @@
+{
+  "actual_exits": 135,
+  "actual_max_exit_length_m": 0.019116162905928758,
+  "actual_min_exit_length_m": 0.008470895061541129,
+  "actual_original_release_frame": 608,
+  "actual_original_release_progress": 0.9325925925925926,
+  "files": {
+    "audit_floral_ap3_rhodo_seed_swept_exit_dec28.py": {
+      "bytes": 5835,
+      "sha256": "c525cc11802dbbdbecb1299fdf449cd983d7c8d253e52be85a4ac013d1ad1450"
+    },
+    "floral-ap3-rhodo-variant0-seed-swept-exit-dec28-proof.json": {
+      "bytes": 231281,
+      "sha256": "778b8b04cf04a677adcd79c84ca9cfd5fe32b217ff27d1f67f0c73d1a8a3b5b1"
+    },
+    "floral-ap3-rhodo-variant0-seed-swept-exit-role0-dec28-proof.json": {
+      "bytes": 24868,
+      "sha256": "8b722037a69cfc049078a48d0a883acb235c26a24177a963b66a095c4411ad85"
+    },
+    "floral-ap3-rhodo-variant0-seed-swept-exit-role1-dec28-proof.json": {
+      "bytes": 25756,
+      "sha256": "52a39fa622ca20f5bb915e8b1a9d303937dfa8cfb7889ca284c08c31adcb7ea7"
+    },
+    "floral-ap3-rhodo-variant0-seed-swept-exit-role2-dec28-proof.json": {
+      "bytes": 26576,
+      "sha256": "f124dcca183bf6903c7960f50786a991fca248c7c740b4e238dc66085619c84e"
+    },
+    "floral-ap3-rhodo-variant0-seed-swept-exit-role3-dec28-proof.json": {
+      "bytes": 25407,
+      "sha256": "2d6fdb1614e9cf51fad8929ad87190519d8edd58b35e684aa6ceef5717dbca14"
+    },
+    "floral-ap3-rhodo-variant0-seed-swept-exit-role4-dec28-proof.json": {
+      "bytes": 25449,
+      "sha256": "04231c7ffdd386f38b0824d6df5f511a87ffeb2887a21aac3b865761e0cbbf5e"
+    },
+    "floral-ap3-rhodo-variant0-seed-swept-exit-role5-dec28-proof.json": {
+      "bytes": 25436,
+      "sha256": "74321b2545ea52feb40f5777a8b0a0eeb972a67fe384c4cef106fd3f84a7411c"
+    },
+    "floral-ap3-rhodo-variant0-seed-swept-exit-role6-dec28-proof.json": {
+      "bytes": 26100,
+      "sha256": "f7053ebd645458de8fc902c7bf43e47b53e27732da38f3760ad15c2432e6c589"
+    },
+    "floral-ap3-rhodo-variant0-seed-swept-exit-role7-dec28-proof.json": {
+      "bytes": 26115,
+      "sha256": "ceafd3796e909f53eea286233084150e0a922c93f1f282c45154acdfeb63caf5"
+    },
+    "floral-ap3-rhodo-variant0-seed-swept-exit-role8-dec28-proof.json": {
+      "bytes": 25395,
+      "sha256": "5f2ad318f64e8b0f7951080d14936ab0208fc9f108bb5829c1095f78cee6b5a7"
+    },
+    "floral_ap3_rhodo_seed_swept_exit_dec28.py": {
+      "bytes": 1196,
+      "sha256": "078ff1b865dfe97a21ae046b91e28e32f261b8f0812ee47937473a2bb04ce7ad"
+    }
+  },
+  "native_acceptance": false,
+  "scope": "Actual variant0 original 135 seed rigid swept-volume straight exit feasibility at exact original release frame. True corrected open capsule/actual support/styles and stationary old seeds. No timed flight or across moving peers/full scene/native."
+}

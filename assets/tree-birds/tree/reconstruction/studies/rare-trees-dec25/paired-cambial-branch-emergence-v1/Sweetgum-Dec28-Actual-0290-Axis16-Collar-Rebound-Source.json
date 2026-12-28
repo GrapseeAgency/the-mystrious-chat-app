@@ -1,0 +1,158 @@
+{
+  "actual_axis": 16,
+  "actual_candidate_checks": [
+    {
+      "actual_candidate_crossings": [
+        [
+          9656,
+          10242
+        ],
+        [
+          9656,
+          10243
+        ],
+        [
+          9657,
+          10242
+        ],
+        [
+          9657,
+          10243
+        ],
+        [
+          9658,
+          10243
+        ],
+        [
+          9659,
+          10243
+        ]
+      ],
+      "actual_narrow_pairs": 413,
+      "actual_new_vs_original": [],
+      "actual_new_vs_previous_transport": [
+        [
+          9656,
+          10242
+        ],
+        [
+          9656,
+          10243
+        ]
+      ],
+      "actual_original_crossings": [
+        [
+          9656,
+          10242
+        ],
+        [
+          9656,
+          10243
+        ],
+        [
+          9657,
+          10242
+        ],
+        [
+          9657,
+          10243
+        ],
+        [
+          9658,
+          10243
+        ],
+        [
+          9659,
+          10243
+        ]
+      ],
+      "actual_prior_transport_crossings": [
+        [
+          9657,
+          10242
+        ],
+        [
+          9657,
+          10243
+        ],
+        [
+          9658,
+          10242
+        ],
+        [
+          9658,
+          10243
+        ],
+        [
+          9659,
+          10243
+        ]
+      ],
+      "diag": 0
+    },
+    {
+      "actual_candidate_crossings": [
+        [
+          9657,
+          10243
+        ]
+      ],
+      "actual_narrow_pairs": 258,
+      "actual_new_vs_original": [],
+      "actual_new_vs_previous_transport": [
+        [
+          9657,
+          10243
+        ]
+      ],
+      "actual_original_crossings": [
+        [
+          9657,
+          10243
+        ]
+      ],
+      "actual_prior_transport_crossings": [],
+      "diag": 1
+    }
+  ],
+  "actual_candidate_key_sha256": "8b5e6c0a183f9beffd5dcff6c1b4ae67231c32b3ee6d30d174cd691e7c77072b",
+  "actual_changed_source_vertices": 20,
+  "actual_held": false,
+  "actual_input_key_sha256": "7129ac6159489dcb88d4f14ba930d698e62fc58f98c59f442c63198185a671f4",
+  "actual_local_possible_face_count": 390,
+  "actual_max_source_delta_m": 0.0016293525695800781,
+  "actual_original_collar1_source_vertex_ids": [
+    256131,
+    256132,
+    256133,
+    256134,
+    256135,
+    256136,
+    256137,
+    256138,
+    256139,
+    256140,
+    256141,
+    256142,
+    256143,
+    256144,
+    256145,
+    256146,
+    256147,
+    256148,
+    256149,
+    256150
+  ],
+  "actual_prior_hold_sha256": "3fa08ed52f78d6cdd9d664b98a0c1b44c73aa644922418a23d686de6cd9c6292",
+  "actual_selected_fraction_of_original_shaft_rebind": 1.0,
+  "actual_shaft_source_displacement_m": [
+    0.0,
+    0.0,
+    -0.3292561173439026
+  ],
+  "actual_source_birth": 0.28492974196997184,
+  "actual_v27_original_mother_sha256": "f8003ad6b67bb257d5a78515703c7c430b30c6c3a61a10ca5219515b4875d52b",
+  "actual_v6_explicit_source_sha256": "80961d4a7ffb0452cf0a384cf2cf02bee771b9ef0af5692deee11d83ea3eab38",
+  "schema": "anuxeve.sweetgum.dec28.actual_0290_axis16_collar1_material_rebind",
+  "scope": "Actual branch16 collar1 existing ring rebind toward its own same-age original shaft material displacement; all other source vertices exact. Compare strict changed collar faces with all possible local peers, both diagonals. If held, no acceptance. Physical leaf/continuous age, full wood scope and native not claimed."
+}

@@ -1,0 +1,13 @@
+{
+  "actualActorsChecked": 623,
+  "actualAllOriginalSourcePoseAndDonorAndColorExact": true,
+  "actualNativeShaderBridgePending": true,
+  "actualSharedFullyOpenActors": 488,
+  "actualSourcePayloadSHA256": "8dc65aa12382370f460bcf25cf281c55c7339a14a3dd6b919fc41c19c6f8fb65",
+  "actualUniqueMeshesChecked": 131,
+  "artAccepted": false,
+  "inheritedSourceContactHoldsPreserved": true,
+  "kind": "Exact source-only native-ready allocator recorder, not actual Blender",
+  "nativeStarted": false,
+  "species": "copper-beech"
+}

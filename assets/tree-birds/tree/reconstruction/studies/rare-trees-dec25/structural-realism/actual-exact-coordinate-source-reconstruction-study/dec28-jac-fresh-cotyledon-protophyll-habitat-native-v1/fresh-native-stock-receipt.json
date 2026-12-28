@@ -1,0 +1,151 @@
+{
+  "scope": "Independent fresh Jac biological static native stock, no save/render.",
+  "actual_fresh_native_stock_pass": true,
+  "actual_master_sha256": "5536e67993dd94b181506a1de7bbeb681a53ed17c8d9b7df96a17a6726e3319a",
+  "actual_author_receipt_sha256": "028a51588426c118619fbfd0eb6c76737b3a3b552214133cc63b1f534ec078d9",
+  "actual_source_input_sha256": "30b4f3a58446601c9157ec7563a132562b15b6b1699be3b2ebd540d945b46aad",
+  "actual_source_receipt_sha256": "289e1a45df69b8e07e65a57d38c9a4339ba35b6b79558465f64b9c94cd08a462",
+  "actual_stock_observations": {
+    "actual_original_clock_custody_sha256": "d87681f05baf55533872eb4321985108312e93db2b51d1e0437c93fab680700c",
+    "actual_root_source_world_error_m": 0.0,
+    "actual_six_root_world_errors_m": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "actual_ground_source_world_error_m": 0.0,
+    "actual_fresh_four_organ_witnesses": [
+      {
+        "actor": "Fresh opposed true protophyll 1",
+        "actual_world_source_error_m": 0.0,
+        "actual_world_bounds_m": [
+          [
+            -0.00129140994977206,
+            0.00465041771531105,
+            0.07954179495573044
+          ],
+          [
+            0.005146290175616741,
+            0.02193519100546837,
+            0.08113748580217361
+          ]
+        ],
+        "actual_vertices": 2230,
+        "actual_triangles": 4412
+      },
+      {
+        "actor": "Fresh opposed true protophyll 2",
+        "actual_world_source_error_m": 0.0,
+        "actual_world_bounds_m": [
+          [
+            -0.005707469303160906,
+            -0.021454516798257828,
+            0.07876918464899063
+          ],
+          [
+            0.00451061362400651,
+            0.0037527254316955805,
+            0.07964198291301727
+          ]
+        ],
+        "actual_vertices": 2230,
+        "actual_triangles": 4412
+      },
+      {
+        "actor": "Fresh bilobed cotyledon 1",
+        "actual_world_source_error_m": 0.0,
+        "actual_world_bounds_m": [
+          [
+            -0.017711052671074867,
+            -0.001243125763721764,
+            0.04006978124380112
+          ],
+          [
+            -0.0005671838880516589,
+            0.010286162607371807,
+            0.042932212352752686
+          ]
+        ],
+        "actual_vertices": 662,
+        "actual_triangles": 1316
+      },
+      {
+        "actor": "Fresh bilobed cotyledon 2",
+        "actual_world_source_error_m": 0.0,
+        "actual_world_bounds_m": [
+          [
+            0.0006854093517176807,
+            -0.0033267526887357235,
+            0.040048789232969284
+          ],
+          [
+            0.01789279654622078,
+            0.007423394825309515,
+            0.04236971214413643
+          ]
+        ],
+        "actual_vertices": 662,
+        "actual_triangles": 1316
+      }
+    ],
+    "actual_habitat_source_world_error_m": 0.0,
+    "actual_habitat_color_sha256": "1ea7ba53993c27c1666a97e868b95ccbb2ef2a9ac2cccd40a68c3f7c9f954714",
+    "actual_original_camera_matrix": [
+      [
+        0.9975589513778687,
+        0.011006086133420467,
+        -0.06895633041858673,
+        -1.36117422580719
+      ],
+      [
+        -0.06982915103435516,
+        0.15722975134849548,
+        -0.9850901961326599,
+        -19.701805114746094
+      ],
+      [
+        -4.737978898106121e-10,
+        0.9875007271766663,
+        0.15761449933052063,
+        3.448637008666992
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "actual_original_camera_ortho_m": 1.1699999570846558,
+    "actual_diagnostic_camera_matrix": [
+      [
+        0.5000000596046448,
+        -0.6123724579811096,
+        0.6123723387718201,
+        0.24483339488506317
+      ],
+      [
+        0.8660253882408142,
+        0.35355350375175476,
+        -0.3535533845424652,
+        -0.14083218574523926
+      ],
+      [
+        -3.1779308073964785e-08,
+        0.7071067094802856,
+        0.7071068286895752,
+        0.32023435831069946
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "actual_diagnostic_camera_ortho_m": 0.08591330796480179
+  }
+}

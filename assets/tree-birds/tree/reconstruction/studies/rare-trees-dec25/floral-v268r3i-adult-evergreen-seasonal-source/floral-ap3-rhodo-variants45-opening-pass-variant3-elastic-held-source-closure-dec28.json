@@ -1,0 +1,28 @@
+{
+  "actual_local_checks": 144,
+  "files": {
+    "audit_floral_ap3_rhodo_true_fruit_opening_corrected_variants45_dec28.py": {
+      "bytes": 5636,
+      "sha256": "60f25378bd2ba92f44df63f5a0e6da0c4a876b7b39b09d20b32a5cc1aeffd54c"
+    },
+    "audit_floral_ap3_rhodo_variant3_distal_elastic_clearance_dec28.py": {
+      "bytes": 3705,
+      "sha256": "3622b41c78ed7dd85bf1462771c29fd754b4496bc9424e774016eaa10f25564a"
+    },
+    "floral-ap3-rhodo-true-fruit-opening-corrected-variant4-dec28-proof.json": {
+      "bytes": 23307,
+      "sha256": "025aef8c668854d665f76c029a90f5a161cc291d4c92dc2418674c1d8ef65740"
+    },
+    "floral-ap3-rhodo-true-fruit-opening-corrected-variant5-dec28-proof.json": {
+      "bytes": 23302,
+      "sha256": "5399edccd0cc41b72d151a67fd9bc9d1ba688b243a48c09dc5a9dd0c020cfbc1"
+    },
+    "floral-ap3-rhodo-variant3-distal-elastic-clearance-dec28-proof.json": {
+      "bytes": 36537,
+      "sha256": "b99302316f11fa18728550aa5917c4c4f353286d2c6b5bd957089f7ac24eabc7"
+    }
+  },
+  "native_acceptance": false,
+  "scope": "Actual corrected whole-role opening variants4/5 local passes; variant3 still held despite measured paired distal elastic deflection up to1.6mm. No native, full scene or seed exit.",
+  "variant3_actual_trial_count": 21
+}
