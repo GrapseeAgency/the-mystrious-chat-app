@@ -1,0 +1,38 @@
+{
+  "actual_completed_stages": [],
+  "actual_expected_generated_count": 60,
+  "actual_named_stage_count": 33,
+  "actual_native_execution": false,
+  "actual_runtime": {
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "scipy": "1.17.0"
+  },
+  "contract_sha256": "d2b0bf2c060dc4113b2693cca2479a7bb389be8dd2f875461f6a46521b00a759",
+  "full_source_reconstruction_completed": false,
+  "historical_exact_gate_passed": false,
+  "historical_required_inputs": 144,
+  "missing_historical_provenance": [
+    {
+      "bytes": 5328,
+      "path": "fresh-replay-native-root-lane-v1/cold_replay_euc_v49_pure_source_draft.py",
+      "sha256": "180b84ac31cfd84993f031a4d0d2ebbf269b0d98fec8f0dde947c09a7dd78f66"
+    },
+    {
+      "bytes": 18067,
+      "path": "fresh-replay-native-root-lane-v1/euc_v49_pure_cold_source_contract_draft.json",
+      "sha256": "b6e731565040be29cc1bbbe0ff73193b8828c944075b86d3a730073d684e232f"
+    }
+  ],
+  "native_eligible": false,
+  "original_contract_sha256": "6838882becded1ef0c408a0233766ce3a55b0f8de1dcea8a6c86ff24df2975da",
+  "read_only_audit_sha256": "951b2b40db55e4df70b185f9ad1b3384aa52b76dc4bac4c02c49612b13d99dd1",
+  "required_runtime": {
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "scipy": "1.17.0"
+  },
+  "runtime_exact": true,
+  "scope": "Fresh Dec28 reconstruction audit; no historical exact gate claim.",
+  "surviving_exact_inputs": 142
+}
