@@ -1,0 +1,537 @@
+{
+  "actor": 50102,
+  "actual_final_all28_source_static_clearance_qualified": true,
+  "actual_previous14_full_all28_hold_sha256": "44b72917714509027f0d87bea425b109d86295c2593b0664ad3c281b3e1b337c",
+  "actual_previous9_source_sha256": "85ab5df83aa144f3a4add505dceb036b0a4ff847887e0d9ef9bb8f2ac64f81f9",
+  "actual_selected": {
+    "actual_display_weight": 0.8967947411678412,
+    "matrix": [
+      [
+        -0.7082198427745349,
+        0.6627230309781343,
+        -0.243357429538464
+      ],
+      [
+        -0.701357379585589,
+        -0.6210178542759379,
+        0.3499066315052441
+      ],
+      [
+        0.08076187467641978,
+        0.4184913486341928,
+        0.9046228555133269
+      ]
+    ],
+    "roll_degrees": 12.0,
+    "rows": [
+      {
+        "actual_peer_contact_pairs": {},
+        "actual_peers_checked": 27,
+        "actual_wood_contact_pairs": [],
+        "diag": 0,
+        "intentional_2mm_petiole_hits": 3
+      },
+      {
+        "actual_peer_contact_pairs": {},
+        "actual_peers_checked": 27,
+        "actual_wood_contact_pairs": [],
+        "diag": 1,
+        "intentional_2mm_petiole_hits": 3
+      }
+    ],
+    "source_birth_age": 0.19266919999999998,
+    "source_phase": 0.4512707485130094,
+    "source_scale": 0.8967947411678412,
+    "source_seat": 5365,
+    "unchanged_petiole_radial_dot": 1.0000000000000002,
+    "xyz_euler": [
+      0.4332942135056619,
+      -0.08084992799288115,
+      -2.3610629066672706
+    ]
+  },
+  "actual_source_wood_key_sha256": "921cfbb5fa28242bc8245bc6b0dc55b011ad1441aecd9f09d4ed264e450dab5d",
+  "actual_tested": [
+    {
+      "roll_degrees": 0.0,
+      "rows": [
+        {
+          "actual_peer_contact_pairs": {
+            "50100": [
+              [
+                257,
+                289
+              ],
+              [
+                258,
+                289
+              ],
+              [
+                259,
+                289
+              ],
+              [
+                260,
+                289
+              ],
+              [
+                261,
+                289
+              ],
+              [
+                377,
+                288
+              ]
+            ]
+          },
+          "actual_peers_checked": 27,
+          "actual_wood_contact_pairs": [],
+          "diag": 0,
+          "intentional_2mm_petiole_hits": 3
+        },
+        {
+          "actual_peer_contact_pairs": {
+            "50100": [
+              [
+                257,
+                289
+              ],
+              [
+                258,
+                289
+              ],
+              [
+                259,
+                289
+              ],
+              [
+                260,
+                289
+              ],
+              [
+                261,
+                289
+              ],
+              [
+                377,
+                288
+              ]
+            ]
+          },
+          "actual_peers_checked": 27,
+          "actual_wood_contact_pairs": [],
+          "diag": 1,
+          "intentional_2mm_petiole_hits": 3
+        }
+      ]
+    },
+    {
+      "roll_degrees": -12.0,
+      "rows": [
+        {
+          "actual_peer_contact_pairs": {
+            "50100": [
+              [
+                139,
+                289
+              ],
+              [
+                140,
+                289
+              ],
+              [
+                140,
+                290
+              ],
+              [
+                141,
+                290
+              ],
+              [
+                141,
+                291
+              ],
+              [
+                249,
+                286
+              ],
+              [
+                250,
+                286
+              ],
+              [
+                250,
+                287
+              ],
+              [
+                251,
+                287
+              ],
+              [
+                251,
+                288
+              ],
+              [
+                252,
+                288
+              ],
+              [
+                252,
+                289
+              ],
+              [
+                253,
+                289
+              ],
+              [
+                253,
+                290
+              ],
+              [
+                253,
+                291
+              ],
+              [
+                254,
+                291
+              ],
+              [
+                254,
+                292
+              ],
+              [
+                255,
+                291
+              ],
+              [
+                255,
+                292
+              ],
+              [
+                256,
+                291
+              ],
+              [
+                257,
+                290
+              ],
+              [
+                257,
+                291
+              ],
+              [
+                258,
+                289
+              ],
+              [
+                258,
+                290
+              ],
+              [
+                259,
+                289
+              ],
+              [
+                261,
+                291
+              ],
+              [
+                262,
+                291
+              ],
+              [
+                262,
+                292
+              ],
+              [
+                262,
+                293
+              ],
+              [
+                263,
+                293
+              ],
+              [
+                263,
+                294
+              ],
+              [
+                263,
+                295
+              ],
+              [
+                264,
+                295
+              ],
+              [
+                264,
+                296
+              ],
+              [
+                264,
+                425
+              ],
+              [
+                265,
+                296
+              ],
+              [
+                265,
+                297
+              ],
+              [
+                266,
+                297
+              ],
+              [
+                266,
+                298
+              ],
+              [
+                266,
+                299
+              ],
+              [
+                266,
+                428
+              ],
+              [
+                267,
+                299
+              ],
+              [
+                376,
+                289
+              ],
+              [
+                382,
+                290
+              ],
+              [
+                389,
+                293
+              ]
+            ]
+          },
+          "actual_peers_checked": 27,
+          "actual_wood_contact_pairs": [],
+          "diag": 0,
+          "intentional_2mm_petiole_hits": 3
+        },
+        {
+          "actual_peer_contact_pairs": {
+            "50100": [
+              [
+                139,
+                289
+              ],
+              [
+                140,
+                289
+              ],
+              [
+                140,
+                290
+              ],
+              [
+                141,
+                290
+              ],
+              [
+                141,
+                291
+              ],
+              [
+                249,
+                286
+              ],
+              [
+                250,
+                286
+              ],
+              [
+                250,
+                287
+              ],
+              [
+                251,
+                287
+              ],
+              [
+                251,
+                288
+              ],
+              [
+                252,
+                288
+              ],
+              [
+                252,
+                289
+              ],
+              [
+                253,
+                289
+              ],
+              [
+                253,
+                290
+              ],
+              [
+                253,
+                291
+              ],
+              [
+                254,
+                291
+              ],
+              [
+                254,
+                292
+              ],
+              [
+                255,
+                291
+              ],
+              [
+                255,
+                292
+              ],
+              [
+                256,
+                291
+              ],
+              [
+                257,
+                290
+              ],
+              [
+                257,
+                291
+              ],
+              [
+                258,
+                289
+              ],
+              [
+                258,
+                290
+              ],
+              [
+                259,
+                289
+              ],
+              [
+                261,
+                291
+              ],
+              [
+                262,
+                291
+              ],
+              [
+                262,
+                292
+              ],
+              [
+                262,
+                293
+              ],
+              [
+                263,
+                293
+              ],
+              [
+                263,
+                294
+              ],
+              [
+                263,
+                295
+              ],
+              [
+                264,
+                295
+              ],
+              [
+                264,
+                296
+              ],
+              [
+                264,
+                425
+              ],
+              [
+                265,
+                296
+              ],
+              [
+                265,
+                297
+              ],
+              [
+                266,
+                297
+              ],
+              [
+                266,
+                298
+              ],
+              [
+                266,
+                299
+              ],
+              [
+                266,
+                428
+              ],
+              [
+                267,
+                299
+              ],
+              [
+                376,
+                289
+              ],
+              [
+                382,
+                290
+              ],
+              [
+                389,
+                293
+              ]
+            ]
+          },
+          "actual_peers_checked": 27,
+          "actual_wood_contact_pairs": [],
+          "diag": 1,
+          "intentional_2mm_petiole_hits": 3
+        }
+      ]
+    },
+    {
+      "roll_degrees": 12.0,
+      "rows": [
+        {
+          "actual_peer_contact_pairs": {},
+          "actual_peers_checked": 27,
+          "actual_wood_contact_pairs": [],
+          "diag": 0,
+          "intentional_2mm_petiole_hits": 3
+        },
+        {
+          "actual_peer_contact_pairs": {},
+          "actual_peers_checked": 27,
+          "actual_wood_contact_pairs": [],
+          "diag": 1,
+          "intentional_2mm_petiole_hits": 3
+        }
+      ]
+    }
+  ],
+  "fixed_neighbor": 50100,
+  "held": false,
+  "schema": "anuxeve.sweetgum.dec28.actual_single_residual_petiole_roll_source",
+  "scope": "Prior actual all28 checked wood/peers; only actor50102 changes, all 27 actual neighbors checked both diagonals and exact same source wood. Rigid donor roll around already verified radial petiole, insertion/clock/phase/scale unchanged. No native/wind/continuous/optical claim."
+}

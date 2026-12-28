@@ -1,0 +1,78 @@
+"""Distinct root-coordinated installed Blender static specimen launcher.
+No old portable guard bypass: exact current runtime identity, same no-network
+syscalls, unchanged tighter original Sweetgum resource limits, one fixed script.
+"""
+import ctypes,ctypes.util,hashlib,json,errno,os,resource,sys
+from pathlib import Path
+D=Path(__file__).resolve().parent
+M=D.parent/'structural-realism/actual-exact-coordinate-source-reconstruction-study/DEC28-SYSTEM-BLENDER-COLD-MATHUTILS-PROBE-RUNTIME-IDENTITY-v1.json'
+A=D/'author_sweetgum_dec28_actual_age0236_static_specimen_v2.py'
+def sha(p):
+ with p.open('rb')as f:return hashlib.file_digest(f,'sha256').hexdigest()
+assert len(sys.argv)==5 and sys.argv[1] in ('author','reopen')
+mode=sys.argv[1];base=Path(sys.argv[2]);key=Path(sys.argv[3]);state=Path(sys.argv[4]);w=base.parent
+assert base.name=='sweetgum-dec28-cold-source' and base.is_dir() and not base.is_symlink()
+assert key==w/'Sweetgum-Dec28-Actual-Established-Shoot-And-Root-Grade-Age0236.f32le'
+assert sha(key)=='921cfbb5fa28242bc8245bc6b0dc55b011ad1441aecd9f09d4ed264e450dab5d'
+assert state==w/f'sweetgum-dec28-native-static-0236-v2-{mode}' and state.is_dir() and not state.is_symlink()
+master=w/'sweetgum-dec28-native-static-0236-v2-author'/'actual-sweetgum-juvenile-v2.blend'
+receipt=state/'receipt.json';assert not receipt.exists()
+assert sha(A)=='cc6bbef102fd0cfafadb05ef3106c1abef5503c08d98b84f61ede7ef32af5a9d'
+assert sha(M)=='5cc5835903ea288f2565828fad8811528decc6626c23ae7f537bbe8d6d297da1'
+program=Path('/usr/bin/blender')
+assert program.is_file() and not program.is_symlink()
+assert sha(program)=='0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4'
+for r in json.loads(M.read_bytes())['current_system_runtime']:
+ p=Path(r['path']);resolved=p.resolve(strict=True)
+ assert str(resolved)==r['resolved'] and resolved.is_file() and resolved.stat().st_size==r['bytes'] and sha(resolved)==r['sha256']
+for name,h in (
+ ('Sweetgum-Dec28-Actual-Established-Shoot-And-Root-Grade-Source-Candidate.json','58321a4671f88b72bc05323754aa605960455180e8b9fc64ef9229505f2200b0'),
+ ('Sweetgum-Dec28-Actual-Root-Recession-Local-Source-Clearance.json','47e08f73b99b7809b6991fbb5a77c0d87010a35d20334799de020e425b8bc153'),
+ ('Sweetgum-Dec28-Actual-Established-Crown-Physical-Source-Clearance.json','6a848dcb606e6fb88baf3b703297f6069144a9a727982e0f93537e8d7d34207f'),
+ ('Sweetgum-Dec28-Targeted-Actual-Radial-Rest-Source-Candidate.json','85ab5df83aa144f3a4add505dceb036b0a4ff847887e0d9ef9bb8f2ac64f81f9'),
+ ('Sweetgum-Dec28-Remaining14-Actual-Radial-Rest-All28-Physical-Source-Candidate.json','44b72917714509027f0d87bea425b109d86295c2593b0664ad3c281b3e1b337c'),
+ ('Sweetgum-Dec28-Residual50102-Actual-Petiole-Roll-Source-Candidate.json','6d4af0cc6a6e3d442d45f336c5c3ec1c9382dfa136d71f22328062ba7fd1611e'),
+ ('Sweetgum-Dec28-Actual-Original-Yard-Near-Grass-Source-Restore.json','fe47237b530e2d392b2cbc5fef46cbbbcda4ff8aee50ae0f9d024716dc2c3544'),
+ ('Sweetgum-Dec28-Actual-Original-Yard-Near-Grass-Compact-Receipt.json','a8f2e4280bd26a2e92833ae132936dad5ff1ad585a756445f75ffcd3317b175f')):
+ p=D/name;assert p.is_file() and not p.is_symlink() and sha(p)==h
+old=w/'sweetgum-dec28-native-static-0236-author'/'actual-sweetgum-juvenile.blend'
+assert old.is_file() and not old.is_symlink() and sha(old)=='021b71f9af0a59c79d6e8bf662d3a7b55dd8af01c446396fd2cf1a666ad19ab3'
+tail=[]
+if mode=='author':assert not master.exists()
+else:
+ prev=master.with_name('receipt.json');j=json.loads(prev.read_bytes())
+ assert j['schema']=='anuxeve.sweetgum.dec28.actual_age0236.native_static_specimen_v2' and j['mode']=='author' and j['master_sha256']==sha(master)
+ tail=['--master-sha',j['master_sha256']]
+libname=ctypes.util.find_library('seccomp')
+if not libname:raise SystemExit('libseccomp missing: refuse current mathutils probe')
+libc=ctypes.CDLL(None,use_errno=True)
+if libc.prctl(38,1,0,0,0):raise SystemExit(f'PR_SET_NO_NEW_PRIVS failed: {ctypes.get_errno()}')
+sec=ctypes.CDLL(libname,use_errno=True)
+sec.seccomp_init.argtypes=(ctypes.c_uint32,)
+sec.seccomp_init.restype=ctypes.c_void_p
+sec.seccomp_syscall_resolve_name.argtypes=(ctypes.c_char_p,)
+sec.seccomp_syscall_resolve_name.restype=ctypes.c_int
+sec.seccomp_rule_add.argtypes=(ctypes.c_void_p,ctypes.c_uint32,ctypes.c_int,ctypes.c_uint)
+sec.seccomp_load.argtypes=(ctypes.c_void_p,)
+sec.seccomp_release.argtypes=(ctypes.c_void_p,)
+ctx=sec.seccomp_init(0x7fff0000)
+if not ctx:raise SystemExit('Could not allocate seccomp filter')
+for name in ('socket','socketpair','socketcall','connect','bind','listen','accept','accept4','recvfrom','recvmsg','recvmmsg','sendto','sendmsg','sendmmsg','io_uring_setup','io_uring_enter','io_uring_register','ptrace','bpf'):
+ n=sec.seccomp_syscall_resolve_name(name.encode('ascii'))
+ if n>=0 and sec.seccomp_rule_add(ctx,0x00050000|errno.EPERM,n,0):raise SystemExit(f'Failed to block {name}; refusing system probe')
+if sec.seccomp_load(ctx):raise SystemExit('Failed to load seccomp: refuse system probe')
+sec.seccomp_release(ctx)
+# Preserve the original Sweetgum tighter native author/reopen caps.
+limit=5*1024**3 if mode=='author' else 6*1024**3
+filelim=80_000_000 if mode=='author' else 1_000_000
+cpu=210 if mode=='author' else 135
+resource.setrlimit(resource.RLIMIT_AS,(limit,limit))
+resource.setrlimit(resource.RLIMIT_CPU,(cpu,cpu))
+resource.setrlimit(resource.RLIMIT_FSIZE,(filelim,filelim))
+resource.setrlimit(resource.RLIMIT_NOFILE,(512,512))
+resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+os.closerange(3,512)
+args=[str(program),'--background','--factory-startup','--disable-autoexec','--threads','2','--python-exit-code','17','--python',str(A),'--','--mode',mode,'--base',str(base),'--key',str(key),'--master',str(master),'--receipt',str(receipt),*tail]
+env={k:v for k,v in os.environ.items() if k in {'PATH','HOME','TMPDIR','LANG','LC_ALL','OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','SDL_AUDIODRIVER','BLENDER_USER_CONFIG','XDG_CACHE_HOME'}}
+env['PYTHONDONTWRITEBYTECODE']='1'
+os.execve(str(program),args,env)

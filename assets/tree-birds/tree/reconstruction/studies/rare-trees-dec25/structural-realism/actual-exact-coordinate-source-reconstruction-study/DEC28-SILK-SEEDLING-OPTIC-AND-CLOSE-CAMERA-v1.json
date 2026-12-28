@@ -1,0 +1,947 @@
+{
+  "scope": "Actual source f15/f22 source world dimensions and orthographic projection tied to independently reopened native specimen and actual matched f15 PNG. Source triangles/adapter are not a rendered pixel visibility certificate; secondary f22 camera planning only.",
+  "source_hashes": {
+    "dec28-silk-early-specimen-source-input-v1/early-specimen-native-source-input.npz": "8ee623ef47b38602e76794d40366772aee10fb93acf4a77f8dbdfe8199ce64d4",
+    "dec28-silk-early-specimen-source-input-v1/early-specimen-source-composition-receipt.json": "15ac5c40482aeb2c34614cac9d7569d6f89cac73618141dda3946e70cc4200d0",
+    "dec28-silk-early-specimen-native-v2/early-source-specimen-stock-receipt.json": "4e308c7020a38346006be1d657ec5234ca0cff39eaee816c141dffe07879af6a",
+    "dec28-silk-early-specimen-f15-undenoised-draft-v2/early-f15-undenoised-draft-receipt.json": "0eeed11fb2d73e7c021639791a0746cd8f722cb0003497447576bff1af4a8f53",
+    "dec28-silk-early-specimen-f15-undenoised-draft-v2/Persian-Silk-Early-f15-Undenoised-Draft.png": "b2047c42d05a181ad5845b1e7257b6b1d8cb804a78aada647a6a755964765916"
+  },
+  "authentic_species_references": [
+    {
+      "url": "https://mapleresearch.org/wp-content/uploads/wo_ah727.pdf#page=242",
+      "use": "USDA Woody Plant Seed Manual Albizia Figure3; species exact epigeal stages, no frame/day equivalence"
+    },
+    {
+      "url": "https://www.agri-kanagawa.jp/tebiki/mishou-zukan2011.pdf#page=34",
+      "use": "Kanagawa photographed seedling atlas printed p31 exact species, directly inspected. Broad oval bright green early leaflets, compact juvenile compound form, dark uneven organic ground, elevated close view; no scale/age given."
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/albizia-julibrissin/",
+      "use": "University extension description young stems bright green before aging light brown, leaf pinnae increase with development"
+    }
+  ],
+  "biological_hold": "Original first donor q opening is progressive but f15 tiny and nearly along original camera depth. No geometry enlargement solely for readability. Old adjacent 4\u20136-pinna-pair 14\u201316-leaflet-pair per pinna source donors are mature-like for this early specimen; species photo suggests fewer, broader juvenile divisions, so future distinct shape correction should target actual original leaf carrier morphology with real host/neighbor proof, not retime or add fake cotyledons. Original brown bark material throughout early shoot and empty uniform ground also visually reject against photographed seedling.",
+  "actual_optic_rejected": true,
+  "actual_source_measurements": [
+    {
+      "frame": 15.0,
+      "source_root_height_m": 0.10492257587611675,
+      "source_first_leaf_world_extent_m": [
+        0.002985198050737381,
+        0.007258509285748005,
+        0.002559058368206024
+      ],
+      "source_first_petiole_length_m": 0.0014404937762327044,
+      "source_first_rachis_length_m": 0.004561562617378243,
+      "first_pinnate_rachis_world_direction": [
+        0.0006281803653109819,
+        0.004173245280981064,
+        0.0017312616109848022
+      ],
+      "first_pinnate_rachis_angle_to_camera_view_deg": 31.689482327737643,
+      "first_leaflet_projection_span_px": [
+        1.6583617213923958,
+        2.119664340211159
+      ],
+      "first_lamina_triangle_projection_area_sum_px2": 3.1171816419590854,
+      "source_first_lamina_centroid_original_view_occlusion": [
+        {
+          "root": true,
+          "terrain": false,
+          "other_leaves": false
+        },
+        {
+          "root": true,
+          "terrain": false,
+          "other_leaves": false
+        },
+        {
+          "root": true,
+          "terrain": false,
+          "other_leaves": false
+        },
+        {
+          "root": true,
+          "terrain": false,
+          "other_leaves": false
+        },
+        {
+          "root": true,
+          "terrain": false,
+          "other_leaves": false
+        },
+        {
+          "root": true,
+          "terrain": false,
+          "other_leaves": false
+        }
+      ],
+      "original_portrait_abovegrade_root_span_px": [
+        20.862589049573046,
+        65.98275940785624
+      ],
+      "actors": [
+        {
+          "actor": "Leaf 0000 \u2022 000 axis actual station",
+          "actual_world_extent_m": [
+            0.002985198050737381,
+            0.007258509285748005,
+            0.002559058368206024
+          ],
+          "original_ortho_projection_bbox_px": [
+            [
+              183.72402898835173,
+              475.91350778421355
+            ],
+            [
+              185.38239070974413,
+              478.0331721244247
+            ]
+          ],
+          "original_ortho_projection_span_px": [
+            1.6583617213923958,
+            2.119664340211159
+          ],
+          "original_ortho_projected_triangle_area_sum_px2": 3.4947282607418506,
+          "actual_matched_png_box_green_exceeds_red_by5_count": 0,
+          "actual_png_box_mean_RGB": [
+            114.25,
+            99.6,
+            85.25
+          ]
+        },
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "actual_world_extent_m": [
+            0.0734217042592171,
+            0.07733483128320306,
+            0.001590612989015923
+          ],
+          "original_ortho_projection_bbox_px": [
+            [
+              145.79780747962855,
+              468.52662686996655
+            ],
+            [
+              186.14744965623657,
+              476.39593180177644
+            ]
+          ],
+          "original_ortho_projection_span_px": [
+            40.34964217660803,
+            7.869304931809893
+          ],
+          "original_ortho_projected_triangle_area_sum_px2": 31.66602317100416,
+          "actual_matched_png_box_green_exceeds_red_by5_count": 4,
+          "actual_png_box_mean_RGB": [
+            136.02093023255813,
+            123.6093023255814,
+            108.3953488372093
+          ]
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "actual_world_extent_m": [
+            0.06405554904080989,
+            0.026621092413244566,
+            0.006306562138279764
+          ],
+          "original_ortho_projection_bbox_px": [
+            [
+              190.05334456598268,
+              454.0129582545278
+            ],
+            [
+              227.25186919597402,
+              459.2377288868964
+            ]
+          ],
+          "original_ortho_projection_span_px": [
+            37.19852462999134,
+            5.224770632368575
+          ],
+          "original_ortho_projected_triangle_area_sum_px2": 12.66182767532474,
+          "actual_matched_png_box_green_exceeds_red_by5_count": 0,
+          "actual_png_box_mean_RGB": [
+            133.54578754578753,
+            119.94871794871794,
+            106.0915750915751
+          ]
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "actual_world_extent_m": [
+            0.011462749268760506,
+            0.007054206053838337,
+            0.0001913375983846749
+          ],
+          "original_ortho_projection_bbox_px": [
+            [
+              188.62045052567194,
+              446.6980513625802
+            ],
+            [
+              195.51510174751638,
+              447.23181586263195
+            ]
+          ],
+          "original_ortho_projection_span_px": [
+            6.894651221844441,
+            0.5337645000517455
+          ],
+          "original_ortho_projected_triangle_area_sum_px2": 0.4857947570437173,
+          "actual_matched_png_box_green_exceeds_red_by5_count": 0,
+          "actual_png_box_mean_RGB": [
+            137.22222222222223,
+            122.70370370370371,
+            108.0
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 22.0,
+      "source_root_height_m": 0.14735563658177853,
+      "source_first_leaf_world_extent_m": [
+        0.017630249727517366,
+        0.02474593184888363,
+        0.005731150507926941
+      ],
+      "source_first_petiole_length_m": 0.005361724174486253,
+      "source_first_rachis_length_m": 0.01697879894420518,
+      "first_pinnate_rachis_world_direction": [
+        0.0007016947492957115,
+        0.01653309352695942,
+        0.003800533711910248
+      ],
+      "first_pinnate_rachis_angle_to_camera_view_deg": 22.058595019955646,
+      "first_leaflet_projection_span_px": [
+        10.174910905785651,
+        5.3516719692479455
+      ],
+      "first_lamina_triangle_projection_area_sum_px2": 29.91534535714483,
+      "source_first_lamina_centroid_original_view_occlusion": [
+        {
+          "root": false,
+          "terrain": false,
+          "other_leaves": false
+        },
+        {
+          "root": false,
+          "terrain": false,
+          "other_leaves": false
+        },
+        {
+          "root": false,
+          "terrain": false,
+          "other_leaves": false
+        },
+        {
+          "root": false,
+          "terrain": false,
+          "other_leaves": false
+        },
+        {
+          "root": false,
+          "terrain": false,
+          "other_leaves": false
+        },
+        {
+          "root": true,
+          "terrain": false,
+          "other_leaves": false
+        }
+      ],
+      "original_portrait_abovegrade_root_span_px": [
+        22.861795739496245,
+        90.94904229283168
+      ],
+      "actors": [
+        {
+          "actor": "Leaf 0000 \u2022 000 axis actual station",
+          "actual_world_extent_m": [
+            0.017630249727517366,
+            0.02474593184888363,
+            0.005731150507926941
+          ],
+          "original_ortho_projection_bbox_px": [
+            [
+              182.04637628550057,
+              485.30411952396
+            ],
+            [
+              192.22128719128622,
+              490.65579149320797
+            ]
+          ],
+          "original_ortho_projection_span_px": [
+            10.174910905785651,
+            5.3516719692479455
+          ],
+          "original_ortho_projected_triangle_area_sum_px2": 33.117944717531714
+        },
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "actual_world_extent_m": [
+            0.10771071009168125,
+            0.10973556284478045,
+            0.002561520864575853
+          ],
+          "original_ortho_projection_bbox_px": [
+            [
+              129.77285837599908,
+              478.5126236032114
+            ],
+            [
+              189.29300246137126,
+              489.4868380461505
+            ]
+          ],
+          "original_ortho_projection_span_px": [
+            59.52014408537218,
+            10.974214442939115
+          ],
+          "original_ortho_projected_triangle_area_sum_px2": 79.22995951499288
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "actual_world_extent_m": [
+            0.12807737189754304,
+            0.07816943099228849,
+            0.012675248190748292
+          ],
+          "original_ortho_projection_bbox_px": [
+            [
+              191.5882505332433,
+              456.84873544784756
+            ],
+            [
+              266.56413713483016,
+              466.84953854456967
+            ]
+          ],
+          "original_ortho_projection_span_px": [
+            74.97588660158686,
+            10.000803096722109
+          ],
+          "original_ortho_projected_triangle_area_sum_px2": 71.01630853600601
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "actual_world_extent_m": [
+            0.06433268667447645,
+            0.04787176936980324,
+            0.00240489264551684
+          ],
+          "original_ortho_projection_bbox_px": [
+            [
+              156.89018548767422,
+              446.9642925511228
+            ],
+            [
+              195.40446192942548,
+              451.5443498477892
+            ]
+          ],
+          "original_ortho_projection_span_px": [
+            38.514276441751264,
+            4.580057296666382
+          ],
+          "original_ortho_projected_triangle_area_sum_px2": 28.976725786180552
+        },
+        {
+          "actor": "Leaf 0004 \u2022 000 axis actual station",
+          "actual_world_extent_m": [
+            0.0011414232119479617,
+            0.0036376185828676175,
+            0.0006681086073583586
+          ],
+          "original_ortho_projection_bbox_px": [
+            [
+              197.3814191323443,
+              441.6035433829662
+            ],
+            [
+              198.0376067552921,
+              441.66278431986007
+            ]
+          ],
+          "original_ortho_projection_span_px": [
+            0.6561876229478116,
+            0.059240936893843354
+          ],
+          "original_ortho_projected_triangle_area_sum_px2": 0.026109557790636503
+        }
+      ]
+    }
+  ],
+  "secondary_camera_plan": {
+    "frame": 22.0,
+    "camera_name": "Diagnostic | actual early Silk leaf and root close-up",
+    "method": "Orthographic physical bounds from all aboveground root vertices and all actual source-active organ vertices, 18% margin, elevated actual first-rachis side view maximizing nonoccluded first-lamina area. Temporary distinct camera only, do not replace stored master or original portrait.",
+    "selected": {
+      "side_sign": 1,
+      "elevation_deg": 55.0,
+      "camera_eye_m": [
+        -0.8184890073485869,
+        0.031735195529412466,
+        1.284207060054236
+      ],
+      "camera_target_m": [
+        0.0247363184788863,
+        -0.004052830628032246,
+        0.07887236606357854
+      ],
+      "camera_matrix_world": [
+        [
+          -0.04240365640913466,
+          0.8184152665558623,
+          -0.5730605390283239,
+          -0.8184890073485869
+        ],
+        [
+          -0.9991005604658302,
+          -0.03473504183287067,
+          0.024321738131405663,
+          0.031735195529412466
+        ],
+        [
+          0.0,
+          0.5735764363510463,
+          0.8191520442889918,
+          1.284207060054236
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "ortho_scale_m": 0.36786049134409005,
+      "first_leaf_projected_span_px": [
+        46.419542734440526,
+        26.037923145741786
+      ],
+      "first_lamina_projected_triangle_area_sum_px2": 788.3433251578634,
+      "first_lamina_centroid_occlusion": [
+        {
+          "root": false,
+          "terrain": false,
+          "other_leaves": false
+        },
+        {
+          "root": false,
+          "terrain": false,
+          "other_leaves": false
+        },
+        {
+          "root": false,
+          "terrain": false,
+          "other_leaves": false
+        },
+        {
+          "root": false,
+          "terrain": false,
+          "other_leaves": false
+        },
+        {
+          "root": false,
+          "terrain": false,
+          "other_leaves": false
+        },
+        {
+          "root": false,
+          "terrain": false,
+          "other_leaves": false
+        }
+      ],
+      "visible_centroid_count": 6,
+      "score": 788.3433251578634
+    },
+    "all_pose_candidates": [
+      {
+        "side_sign": -1,
+        "elevation_deg": 35.0,
+        "camera_eye_m": [
+          1.228986886793862,
+          -0.055163428850021554,
+          0.9228568048615304
+        ],
+        "camera_target_m": [
+          0.0247363184788863,
+          -0.0040528306280322455,
+          0.07887236606357852
+        ],
+        "camera_matrix_world": [
+          [
+            0.04240365640913466,
+            -0.5730605390283237,
+            0.8184152665558624,
+            1.228986886793862
+          ],
+          [
+            0.9991005604658302,
+            0.024321738131405653,
+            -0.03473504183287067,
+            -0.055163428850021554
+          ],
+          [
+            -0.0,
+            0.8191520442889919,
+            0.573576436351046,
+            0.9228568048615304
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "ortho_scale_m": 0.36786049134409005,
+        "first_leaf_projected_span_px": [
+          46.41954273444051,
+          20.459139865402506
+        ],
+        "first_lamina_projected_triangle_area_sum_px2": 621.3110628937291,
+        "first_lamina_centroid_occlusion": [
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          }
+        ],
+        "visible_centroid_count": 6,
+        "score": 621.3110628937291
+      },
+      {
+        "side_sign": -1,
+        "elevation_deg": 45.0,
+        "camera_eye_m": [
+          1.0615495461300508,
+          -0.048057081656845,
+          1.1232234831420067
+        ],
+        "camera_target_m": [
+          0.02201879107664923,
+          -0.003937493791274651,
+          0.08275689130192132
+        ],
+        "camera_matrix_world": [
+          [
+            0.04240365640913466,
+            -0.7064707813926687,
+            0.706470781392669,
+            1.0615495461300508
+          ],
+          [
+            0.9991005604658302,
+            0.029983912994003523,
+            -0.029983912994003534,
+            -0.048057081656845
+          ],
+          [
+            -0.0,
+            0.7071067811865477,
+            0.7071067811865475,
+            1.1232234831420067
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "ortho_scale_m": 0.36786049134409005,
+        "first_leaf_projected_span_px": [
+          46.41954273444051,
+          24.25621624857041
+        ],
+        "first_lamina_projected_triangle_area_sum_px2": 747.8568871791913,
+        "first_lamina_centroid_occlusion": [
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": true
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": true
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          }
+        ],
+        "visible_centroid_count": 4,
+        "score": 535.9641024784204
+      },
+      {
+        "side_sign": -1,
+        "elevation_deg": 55.0,
+        "camera_eye_m": [
+          0.860187669195283,
+          -0.039510915053295806,
+          1.2808637285559077
+        ],
+        "camera_target_m": [
+          0.016962343367809815,
+          -0.0037228888958510983,
+          0.07552903456525029
+        ],
+        "camera_matrix_world": [
+          [
+            0.04240365640913466,
+            -0.8184152665558623,
+            0.5730605390283239,
+            0.860187669195283
+          ],
+          [
+            0.9991005604658302,
+            0.03473504183287067,
+            -0.024321738131405663,
+            -0.039510915053295806
+          ],
+          [
+            -0.0,
+            0.5735764363510463,
+            0.8191520442889918,
+            1.2808637285559077
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "ortho_scale_m": 0.36786049134409005,
+        "first_leaf_projected_span_px": [
+          46.41954273444051,
+          27.377491671194605
+        ],
+        "first_lamina_projected_triangle_area_sum_px2": 852.0372272773849,
+        "first_lamina_centroid_occlusion": [
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": true
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          }
+        ],
+        "visible_centroid_count": 5,
+        "score": 731.3319534130887
+      },
+      {
+        "side_sign": 1,
+        "elevation_deg": 35.0,
+        "camera_eye_m": [
+          -1.187288224947166,
+          0.047387709326138214,
+          0.9195134733632022
+        ],
+        "camera_target_m": [
+          0.01696234336780981,
+          -0.003722888895851098,
+          0.07552903456525027
+        ],
+        "camera_matrix_world": [
+          [
+            -0.04240365640913466,
+            0.5730605390283237,
+            -0.8184152665558624,
+            -1.187288224947166
+          ],
+          [
+            -0.9991005604658302,
+            -0.024321738131405653,
+            0.03473504183287067,
+            0.047387709326138214
+          ],
+          [
+            0.0,
+            0.8191520442889919,
+            0.573576436351046,
+            0.9195134733632022
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "ortho_scale_m": 0.36786049134409005,
+        "first_leaf_projected_span_px": [
+          46.419542734440526,
+          18.698638300065056
+        ],
+        "first_lamina_projected_triangle_area_sum_px2": 529.5601453092494,
+        "first_lamina_centroid_occlusion": [
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          }
+        ],
+        "visible_centroid_count": 6,
+        "score": 529.5601453092494
+      },
+      {
+        "side_sign": 1,
+        "elevation_deg": 45.0,
+        "camera_eye_m": [
+          -1.0175119639767525,
+          0.040182094074295696,
+          1.1232234831420065
+        ],
+        "camera_target_m": [
+          0.022018791076649235,
+          -0.003937493791274652,
+          0.08275689130192129
+        ],
+        "camera_matrix_world": [
+          [
+            -0.04240365640913466,
+            0.7064707813926687,
+            -0.706470781392669,
+            -1.0175119639767525
+          ],
+          [
+            -0.9991005604658302,
+            -0.029983912994003523,
+            0.029983912994003534,
+            0.040182094074295696
+          ],
+          [
+            0.0,
+            0.7071067811865477,
+            0.7071067811865475,
+            1.1232234831420065
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "ortho_scale_m": 0.36786049134409005,
+        "first_leaf_projected_span_px": [
+          46.41954273444054,
+          22.66424877143527
+        ],
+        "first_lamina_projected_triangle_area_sum_px2": 669.0758541642597,
+        "first_lamina_centroid_occlusion": [
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          }
+        ],
+        "visible_centroid_count": 6,
+        "score": 669.0758541642597
+      },
+      {
+        "side_sign": 1,
+        "elevation_deg": 55.0,
+        "camera_eye_m": [
+          -0.8184890073485869,
+          0.031735195529412466,
+          1.284207060054236
+        ],
+        "camera_target_m": [
+          0.0247363184788863,
+          -0.004052830628032246,
+          0.07887236606357854
+        ],
+        "camera_matrix_world": [
+          [
+            -0.04240365640913466,
+            0.8184152665558623,
+            -0.5730605390283239,
+            -0.8184890073485869
+          ],
+          [
+            -0.9991005604658302,
+            -0.03473504183287067,
+            0.024321738131405663,
+            0.031735195529412466
+          ],
+          [
+            0.0,
+            0.5735764363510463,
+            0.8191520442889918,
+            1.284207060054236
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "ortho_scale_m": 0.36786049134409005,
+        "first_leaf_projected_span_px": [
+          46.419542734440526,
+          26.037923145741786
+        ],
+        "first_lamina_projected_triangle_area_sum_px2": 788.3433251578634,
+        "first_lamina_centroid_occlusion": [
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          },
+          {
+            "root": false,
+            "terrain": false,
+            "other_leaves": false
+          }
+        ],
+        "visible_centroid_count": 6,
+        "score": 788.3433251578634
+      }
+    ]
+  },
+  "native_render_performed": false
+}
