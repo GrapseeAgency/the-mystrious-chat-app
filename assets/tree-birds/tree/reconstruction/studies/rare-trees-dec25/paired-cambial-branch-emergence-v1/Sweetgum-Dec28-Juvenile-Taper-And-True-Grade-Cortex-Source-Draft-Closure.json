@@ -1,0 +1,59 @@
+{
+  "actual_17_exact_cold_input_files_restored": true,
+  "actual_native_bark_and_terrain_attachment_executed": false,
+  "actual_taper_candidate_geometry_executed": false,
+  "exact_original_cache_manifest_expected": "6fd14674c54216f47101f4df4838010f16abbfa81db5b733e71275784d241ceb",
+  "exact_surviving_repo_ref": "9c34115ae2722fca7a66640d63c0547e462189b1",
+  "files": [
+    {
+      "bytes": 22389,
+      "path": "paired-native-source-reconstruction-basal-roots-v1/reconstructed_cambial_geometry.py",
+      "sha256": "f1cbf956abc7b5de86c64159af77c5259f5b1e0487bf658109695de205ee4cd8"
+    },
+    {
+      "bytes": 9542,
+      "path": "paired-native-source-reconstruction-basal-roots-v1/reproduce_sweetgum_main872_source.py",
+      "sha256": "3ebf7755e4f94f0707eb9e4112d88cedec10f8233ffe8aa286c460f6bea62013"
+    },
+    {
+      "bytes": 50412,
+      "path": "paired-cambial-branch-emergence-v1/Sweetgum-Actual-Developmental-Upper-Collar-Path-V27-Source-Proof.json",
+      "sha256": "4f63838bf1c2e75afae6c6dedbb808ec6e89a0ddc8a85da2a3540c95ef3d9aad"
+    },
+    {
+      "bytes": 128698,
+      "path": "paired-cambial-branch-emergence-v1/Sweetgum-V27-Actual-Cold-Replay-All28-Branch-Source-Proof.json",
+      "sha256": "d6216fb7903840a3e7c6c532a3b62c3955530e5eb11124f1f4455aa1cbe0f6f5"
+    },
+    {
+      "bytes": 4037,
+      "path": "paired-cambial-branch-emergence-v1/replay_sweetgum_developmental_branch_v27_all28.py",
+      "sha256": "b25f98c3200f456c28451640cfb659a7720dedf674646978a68f04fdfa639e9b"
+    },
+    {
+      "bytes": 2070,
+      "path": "sweetgum-f506-visible-bark-material-v2/Sweetgum-V38-Local-Tissue-Red-Brown-Fine-Twig-Material-Guarded-Native-Source-Draft-Readable-Closure.json",
+      "sha256": "94c814d78b65702c1d9a46d921195fbfc6bedbc80fe08eacbceec35865119718"
+    },
+    {
+      "bytes": 7084,
+      "path": "sweetgum-f506-visible-bark-material-v2/sweetgum_v38_local_tissue_red_brown_lenticelled_twig_material.py",
+      "sha256": "2bd2e65e31979ee990c778c0d417c490e50757a21b0a2a446046b11bf86018b4"
+    },
+    {
+      "bytes": 9741,
+      "path": "paired-cambial-branch-emergence-v1/derive_sweetgum_dec28_actual_juvenile_subordinate_lateral_taper.py",
+      "sha256": "6b4a9265da594fc1b5c62d582688bf382ef1672283806242efa824fe24d8aea8"
+    },
+    {
+      "bytes": 12337,
+      "path": "sweetgum-f506-visible-bark-material-v2/sweetgum_dec28_juvenile_bole_root_contact_material_source.py",
+      "sha256": "67c55927c8d4ff07a081ff8bbf802eba9d855e3f1c4c75056d71aa88991aaf3e"
+    }
+  ],
+  "known_missing_unpushed_prior_v40_source": true,
+  "new_distinct_source_not_historical_recovery": true,
+  "new_sweetgum_cache_run": false,
+  "schema": "anuxeve.sweetgum.dec28-juvenile-cambial-taper-soil-and-bark-source-draft-ordinary-closure",
+  "scope": "Future cache-derived true first four primary laterals measured against their exact original parent aperture material, smooth juvenile taper restricted to protected-free source vertices, and true locally young cortex/soil grade material. Exact existing V27 parent lineage and V38 twig source preserved. Source AST parsed; no candidate native/physical/visual acceptance."
+}

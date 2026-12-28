@@ -1,0 +1,41 @@
+{
+  "scope": "Static source security-parity proof for new installed-Blender mathutils probe only. No native execution, no network activity, no coordinates or new numeric result.",
+  "old_portable_runtime_guard_sha256": "63a47b3e4177b3790ebed15aed50dd4e16261a8cab73e306babc71fe57c5affd",
+  "current_distinct_runtime_guard_sha256": "47f8114d9314f1d91ff8df983b89d4637abde2425433ee87e1749d5a117cd6c9",
+  "old_probe_shell_sha256": "02f1dc7a0ef331f4db10a79f4a4b4e934cbc62cc6fd50e8dbd9b0d311c359e00",
+  "new_probe_shell_sha256": "9650e238c9a9900ebf1f47e5e51946dbdaebb0b7e978511060630ccf496812f7",
+  "same_deny_syscalls": [
+    "socket",
+    "socketpair",
+    "socketcall",
+    "connect",
+    "bind",
+    "listen",
+    "accept",
+    "accept4",
+    "recvfrom",
+    "recvmsg",
+    "recvmmsg",
+    "sendto",
+    "sendmsg",
+    "sendmmsg",
+    "io_uring_setup",
+    "io_uring_enter",
+    "io_uring_register",
+    "ptrace",
+    "bpf"
+  ],
+  "actual_same_AST_security_resource_calls": {
+    "resource.setrlimit": true,
+    "os.closerange": true,
+    "libc.prctl": true,
+    "sec.seccomp_init": true,
+    "sec.seccomp_rule_add": true,
+    "sec.seccomp_load": true,
+    "sec.seccomp_release": true
+  },
+  "unchanged_wall_timeout_s": 90,
+  "unchanged_single_shared_nonblocking_native_lock": true,
+  "additional_min_host_available_kib": 6815744,
+  "actual_native_probe_performed": false
+}

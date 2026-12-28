@@ -1,0 +1,214 @@
+{
+  "scope": "Static candidate donor own lamina-vs-other-lamina geometry only at ten local representative expansion poses; no contact/host/source lifecycle/native acceptance outside these exact poses.",
+  "source_sha256": "2e3a0cfecf526f849223ee1a054288911dbcd68629aa154f5b3c4e15665bf895",
+  "actual_source_all_sampled_lamina_pair_clear": false,
+  "rows": [
+    {
+      "kind": "first_pinnate",
+      "development": 0.1,
+      "actual_candidate_narrow_triangle_pairs": 4459,
+      "held_pair_count": 3,
+      "held_pairs": [
+        {
+          "leaflet_a": "leaflet_0_-1_lamina",
+          "leaflet_b": "leaflet_0_+1_lamina",
+          "contact_count": 132,
+          "first_contact_triangles": [
+            52,
+            2
+          ]
+        },
+        {
+          "leaflet_a": "leaflet_1_-1_lamina",
+          "leaflet_b": "leaflet_1_+1_lamina",
+          "contact_count": 88,
+          "first_contact_triangles": [
+            85,
+            34
+          ]
+        },
+        {
+          "leaflet_a": "leaflet_2_-1_lamina",
+          "leaflet_b": "leaflet_2_+1_lamina",
+          "contact_count": 96,
+          "first_contact_triangles": [
+            52,
+            460
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "first_pinnate",
+      "development": 0.3,
+      "actual_candidate_narrow_triangle_pairs": 53,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "first_pinnate",
+      "development": 0.55,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "first_pinnate",
+      "development": 0.8,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "first_pinnate",
+      "development": 1.0,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "later_bipinnate",
+      "development": 0.1,
+      "actual_candidate_narrow_triangle_pairs": 17802,
+      "held_pair_count": 12,
+      "held_pairs": [
+        {
+          "leaflet_a": "pinna_0_-1_leaflet_0_-1_lamina",
+          "leaflet_b": "pinna_0_-1_leaflet_0_+1_lamina",
+          "contact_count": 116,
+          "first_contact_triangles": [
+            58,
+            41
+          ]
+        },
+        {
+          "leaflet_a": "pinna_0_-1_leaflet_1_-1_lamina",
+          "leaflet_b": "pinna_0_-1_leaflet_1_+1_lamina",
+          "contact_count": 110,
+          "first_contact_triangles": [
+            60,
+            45
+          ]
+        },
+        {
+          "leaflet_a": "pinna_0_-1_leaflet_2_-1_lamina",
+          "leaflet_b": "pinna_0_-1_leaflet_2_+1_lamina",
+          "contact_count": 102,
+          "first_contact_triangles": [
+            60,
+            44
+          ]
+        },
+        {
+          "leaflet_a": "pinna_0_+1_leaflet_0_-1_lamina",
+          "leaflet_b": "pinna_0_+1_leaflet_0_+1_lamina",
+          "contact_count": 116,
+          "first_contact_triangles": [
+            58,
+            41
+          ]
+        },
+        {
+          "leaflet_a": "pinna_0_+1_leaflet_1_-1_lamina",
+          "leaflet_b": "pinna_0_+1_leaflet_1_+1_lamina",
+          "contact_count": 110,
+          "first_contact_triangles": [
+            60,
+            45
+          ]
+        },
+        {
+          "leaflet_a": "pinna_0_+1_leaflet_2_-1_lamina",
+          "leaflet_b": "pinna_0_+1_leaflet_2_+1_lamina",
+          "contact_count": 102,
+          "first_contact_triangles": [
+            60,
+            44
+          ]
+        },
+        {
+          "leaflet_a": "pinna_1_-1_leaflet_0_-1_lamina",
+          "leaflet_b": "pinna_1_-1_leaflet_0_+1_lamina",
+          "contact_count": 120,
+          "first_contact_triangles": [
+            58,
+            41
+          ]
+        },
+        {
+          "leaflet_a": "pinna_1_-1_leaflet_1_-1_lamina",
+          "leaflet_b": "pinna_1_-1_leaflet_1_+1_lamina",
+          "contact_count": 118,
+          "first_contact_triangles": [
+            58,
+            41
+          ]
+        },
+        {
+          "leaflet_a": "pinna_1_-1_leaflet_2_-1_lamina",
+          "leaflet_b": "pinna_1_-1_leaflet_2_+1_lamina",
+          "contact_count": 102,
+          "first_contact_triangles": [
+            60,
+            44
+          ]
+        },
+        {
+          "leaflet_a": "pinna_1_+1_leaflet_0_-1_lamina",
+          "leaflet_b": "pinna_1_+1_leaflet_0_+1_lamina",
+          "contact_count": 120,
+          "first_contact_triangles": [
+            58,
+            41
+          ]
+        },
+        {
+          "leaflet_a": "pinna_1_+1_leaflet_1_-1_lamina",
+          "leaflet_b": "pinna_1_+1_leaflet_1_+1_lamina",
+          "contact_count": 118,
+          "first_contact_triangles": [
+            58,
+            41
+          ]
+        },
+        {
+          "leaflet_a": "pinna_1_+1_leaflet_2_-1_lamina",
+          "leaflet_b": "pinna_1_+1_leaflet_2_+1_lamina",
+          "contact_count": 102,
+          "first_contact_triangles": [
+            60,
+            44
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "later_bipinnate",
+      "development": 0.3,
+      "actual_candidate_narrow_triangle_pairs": 973,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "later_bipinnate",
+      "development": 0.55,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "later_bipinnate",
+      "development": 0.8,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "later_bipinnate",
+      "development": 1.0,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    }
+  ]
+}

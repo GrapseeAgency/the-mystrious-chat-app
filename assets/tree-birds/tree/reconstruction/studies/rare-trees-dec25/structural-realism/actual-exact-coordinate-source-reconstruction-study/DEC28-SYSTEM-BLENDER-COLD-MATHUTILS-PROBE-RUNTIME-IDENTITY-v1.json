@@ -1,0 +1,61 @@
+{
+  "scope": "Distinct current installed system Blender runtime identity for cold pure mathematical 18-axis probe only. Not portable historical runtime, not renderer equivalence. Pins executable, dynamic loader, Python, core numerical/parallel/runtime libraries. Embedded NumPy module/version and actual exact coordinate comparison captured at probe runtime. No native execution.",
+  "historical_official_runtime_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "current_system_runtime": [
+    {
+      "path": "/usr/bin/blender",
+      "resolved": "/usr/bin/blender",
+      "sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+      "bytes": 94967000
+    },
+    {
+      "path": "/lib64/ld-linux-x86-64.so.2",
+      "resolved": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+      "sha256": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "bytes": 225672
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libpython3.13.so.1.0",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libpython3.13.so.1.0",
+      "sha256": "362412239e5c87cbcd67c720f368ebf414632bfad3e0f30d1e3e95db9cc60b55",
+      "bytes": 7512760
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libm.so.6",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+      "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3",
+      "bytes": 977112
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libc.so.6",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "sha256": "c66a84daaeb6dc9e981282f22685037ba36914860f749c45dff6ab4273f4ffde",
+      "bytes": 1995216
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+      "sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00",
+      "bytes": 2497768
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "sha256": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af",
+      "bytes": 182856
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libtbb.so.12",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libtbb.so.12.15",
+      "sha256": "134b73cd640bf9ae6b8b7e266332a421bd19f892ce428032b4c173eefeecde0c",
+      "bytes": 268800
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libgomp.so.1",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+      "sha256": "6456b504ac347bd50c419667440b691f6966ad8aff5309d2f06c977fe2f9debe",
+      "bytes": 348056
+    }
+  ],
+  "actual_native_probe_performed": false
+}
