@@ -1,0 +1,231 @@
+{
+  "scope": "Static candidate donor own lamina-vs-other-lamina geometry only at 32 local representative expansion poses; no contact/host/source lifecycle/native acceptance outside these exact poses.",
+  "source_sha256": "1f7305ca56ea77192c8102b7220188982aad8825bc24580db60374c2b692f51f",
+  "actual_source_all_sampled_lamina_pair_clear": true,
+  "rows": [
+    {
+      "kind": "first_pinnate",
+      "development": 0.025,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "first_pinnate",
+      "development": 0.05,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "first_pinnate",
+      "development": 0.1,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "first_pinnate",
+      "development": 0.15,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "first_pinnate",
+      "development": 0.2,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "first_pinnate",
+      "development": 0.25,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "first_pinnate",
+      "development": 0.275,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "first_pinnate",
+      "development": 0.3,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "first_pinnate",
+      "development": 0.325,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "first_pinnate",
+      "development": 0.35,
+      "actual_candidate_narrow_triangle_pairs": 60,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "first_pinnate",
+      "development": 0.375,
+      "actual_candidate_narrow_triangle_pairs": 64,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "first_pinnate",
+      "development": 0.4,
+      "actual_candidate_narrow_triangle_pairs": 55,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "first_pinnate",
+      "development": 0.42,
+      "actual_candidate_narrow_triangle_pairs": 30,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "first_pinnate",
+      "development": 0.55,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "first_pinnate",
+      "development": 0.8,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "first_pinnate",
+      "development": 1.0,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "later_bipinnate",
+      "development": 0.025,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "later_bipinnate",
+      "development": 0.05,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "later_bipinnate",
+      "development": 0.1,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "later_bipinnate",
+      "development": 0.15,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "later_bipinnate",
+      "development": 0.2,
+      "actual_candidate_narrow_triangle_pairs": 523,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "later_bipinnate",
+      "development": 0.25,
+      "actual_candidate_narrow_triangle_pairs": 2596,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "later_bipinnate",
+      "development": 0.275,
+      "actual_candidate_narrow_triangle_pairs": 2321,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "later_bipinnate",
+      "development": 0.3,
+      "actual_candidate_narrow_triangle_pairs": 973,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "later_bipinnate",
+      "development": 0.325,
+      "actual_candidate_narrow_triangle_pairs": 230,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "later_bipinnate",
+      "development": 0.35,
+      "actual_candidate_narrow_triangle_pairs": 12,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "later_bipinnate",
+      "development": 0.375,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "later_bipinnate",
+      "development": 0.4,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "later_bipinnate",
+      "development": 0.42,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "later_bipinnate",
+      "development": 0.55,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "later_bipinnate",
+      "development": 0.8,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    },
+    {
+      "kind": "later_bipinnate",
+      "development": 1.0,
+      "actual_candidate_narrow_triangle_pairs": 0,
+      "held_pair_count": 0,
+      "held_pairs": []
+    }
+  ]
+}
