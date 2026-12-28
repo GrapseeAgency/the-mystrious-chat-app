@@ -1,0 +1,48 @@
+{
+  "master_bytes": 8215504,
+  "master_sha256": "021b71f9af0a59c79d6e8bf662d3a7b55dd8af01c446396fd2cf1a666ad19ab3",
+  "mode": "reopen",
+  "proof": {
+    "actual_leaf_source_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      50098,
+      50099,
+      50100,
+      50101,
+      50102,
+      50103,
+      50104,
+      50105,
+      50106,
+      50107,
+      50108,
+      50109,
+      50110,
+      50111,
+      50112,
+      50113,
+      50114
+    ],
+    "actual_native_root_grade_rays": 1621,
+    "actual_source_leaf_count": 27,
+    "face_indices_sha256": "52a857f832e61b7ca743dc9cf180641d27e631448d1bcda19ac41c96cf8cfd5b",
+    "face_offsets_sha256": "c15ea6be6fa342990cc995ec2a6cd62651adfcf4edee3b71185744c1ff6bd6ed",
+    "grade_range_m": [
+      -0.02178976684808731,
+      0.01751415990293026
+    ],
+    "material_roles_sha256": "1054b80eb0478ee0a22bd56df9f1b98c360b3ce6241d4891944607cdb228b903",
+    "wood_key_sha256": "8c9d2a0bf638e9a118428509cf1aa3ba7d41170c4458652642148d4c04536235"
+  },
+  "schema": "anuxeve.sweetgum.dec28.actual_age0236.native_static_specimen",
+  "scope": "New static source specimen; close-up cameras without render. No animation, old native master recovery, wind, full-season or artistic acceptance."
+}

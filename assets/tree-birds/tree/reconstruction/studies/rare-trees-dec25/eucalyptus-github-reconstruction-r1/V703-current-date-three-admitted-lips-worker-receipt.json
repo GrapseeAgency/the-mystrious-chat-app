@@ -1,0 +1,91 @@
+{
+  "admitted": [
+    {
+      "amp": 0.55,
+      "id": 1001875,
+      "min_outward": 0.9597,
+      "new_self_narrow_pairs": [
+        4893,
+        4884
+      ],
+      "new_signed_mm": [
+        1.225987,
+        1.243479
+      ],
+      "old_self_narrow_pairs": [
+        4958,
+        4954
+      ],
+      "old_signed_mm": [
+        1.188207,
+        1.212301
+      ]
+    },
+    {
+      "amp": 0.7,
+      "id": 1002483,
+      "min_outward": 0.99777,
+      "new_self_narrow_pairs": [
+        5035,
+        5050
+      ],
+      "new_signed_mm": [
+        1.131614,
+        1.126272
+      ],
+      "old_self_narrow_pairs": [
+        5126,
+        5072
+      ],
+      "old_signed_mm": [
+        1.097561,
+        1.092222
+      ]
+    },
+    {
+      "amp": 0.55,
+      "id": 1001761,
+      "min_outward": 0.979338,
+      "new_self_narrow_pairs": [
+        6088,
+        6119
+      ],
+      "new_signed_mm": [
+        1.017067,
+        0.964005
+      ],
+      "old_self_narrow_pairs": [
+        6277,
+        6329
+      ],
+      "old_signed_mm": [
+        0.969102,
+        0.916714
+      ]
+    }
+  ],
+  "age": 27.5,
+  "all_five_candidate_f8_sha256": "b81a6c8eaa9e29f20d9ef56954820d4b4b7fc19c09ac5ef0bfef60ac4744a1d9",
+  "all_five_moved_vertices": 2240,
+  "art_accepted": false,
+  "base_f8_sha256": "61817507e27578fd66520c7f3733a898510e94d8b52549a08abcfe2a23d8a386",
+  "composition_source_sha256": "ad086b7a2abcaf36a3a81b0257bd7c6e32af334307da92aa3f33fb8fc55f0d7d",
+  "continuous": false,
+  "day": 203,
+  "frame": 423,
+  "full_vertices": 67362,
+  "held_local_orientation_only": [
+    1004161,
+    1000884
+  ],
+  "native": false,
+  "negative_signed_points": 0,
+  "nonincident_self_contacts": 0,
+  "other_42_rows_exact": true,
+  "scope": "Worker-reported actual f423 source composition and local signed/self screen. Root preserved exact source wrappers, no independent rerun/native install/continuous acceptance.",
+  "signed_self_source_sha256": "816648ddce537890da5a34e7e5468576794b3a449857ee9bf1cb847b42412d87",
+  "source_rows": 45,
+  "three_admitted_delta_f8_sha256": "f213bd6b7f36f0cf8386c9c69cf5be88974a450966bb8595c872c3e5972ed79f",
+  "three_admitted_f8_sha256": "dc40defff2b85a7c21c58a0828de7b64d74b72dbe89e3464f43b0282da0e4c32",
+  "three_admitted_moved_vertices": 1342
+}
