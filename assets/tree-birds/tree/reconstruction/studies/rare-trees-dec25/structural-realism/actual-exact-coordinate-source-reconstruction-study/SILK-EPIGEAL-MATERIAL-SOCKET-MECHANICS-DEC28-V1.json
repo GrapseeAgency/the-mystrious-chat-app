@@ -1,0 +1,346 @@
+{
+  "scope": "Synthetic local mechanics only; not actual source, not native; exact actual old ring supplied and triangle clearance are mandatory later.",
+  "actual_model_scene_host_recovered": false,
+  "synthetic_ring_resolution_samples": 37,
+  "synthetic_size_cardinality_held": [
+    "wrong_ring_cardinality",
+    "oversize_host_socket"
+  ],
+  "source_sha256": "ef8c5ef76947c9caaf1b4752f8bcac8fc9ae080ac32de7b49bd729b6296405db",
+  "candidate_source_sha256": "1f7305ca56ea77192c8102b7220188982aad8825bc24580db60374c2b692f51f",
+  "rows": [
+    {
+      "angle": 0.0,
+      "edge": [
+        0,
+        1
+      ],
+      "interpolated_radius_m": 0.0021324534882661682,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 0.17,
+      "edge": [
+        0,
+        1
+      ],
+      "interpolated_radius_m": 0.002084349567312325,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 0.34,
+      "edge": [
+        0,
+        1
+      ],
+      "interpolated_radius_m": 0.0020975060686025926,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 0.51,
+      "edge": [
+        1,
+        2
+      ],
+      "interpolated_radius_m": 0.0021484018706214424,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 0.68,
+      "edge": [
+        1,
+        2
+      ],
+      "interpolated_radius_m": 0.002019211044138621,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 0.8500000000000001,
+      "edge": [
+        1,
+        2
+      ],
+      "interpolated_radius_m": 0.0019579222272131883,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 1.02,
+      "edge": [
+        1,
+        2
+      ],
+      "interpolated_radius_m": 0.001954946042229183,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 1.1900000000000002,
+      "edge": [
+        2,
+        3
+      ],
+      "interpolated_radius_m": 0.0018902762152877583,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 1.36,
+      "edge": [
+        2,
+        3
+      ],
+      "interpolated_radius_m": 0.0018316207426317464,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 1.53,
+      "edge": [
+        2,
+        3
+      ],
+      "interpolated_radius_m": 0.0018276006781243145,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 1.7000000000000002,
+      "edge": [
+        2,
+        3
+      ],
+      "interpolated_radius_m": 0.0018776121034421815,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 1.87,
+      "edge": [
+        3,
+        4
+      ],
+      "interpolated_radius_m": 0.0019049770055195353,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 2.04,
+      "edge": [
+        3,
+        4
+      ],
+      "interpolated_radius_m": 0.0019089980200979473,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 2.21,
+      "edge": [
+        3,
+        4
+      ],
+      "interpolated_radius_m": 0.001969950780298294,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 2.3800000000000003,
+      "edge": [
+        3,
+        4
+      ],
+      "interpolated_radius_m": 0.002097387311927232,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 2.5500000000000003,
+      "edge": [
+        4,
+        5
+      ],
+      "interpolated_radius_m": 0.002068364029102826,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 2.72,
+      "edge": [
+        4,
+        5
+      ],
+      "interpolated_radius_m": 0.0020804413315561755,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 2.89,
+      "edge": [
+        4,
+        5
+      ],
+      "interpolated_radius_m": 0.002155159697946652,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 3.06,
+      "edge": [
+        5,
+        6
+      ],
+      "interpolated_radius_m": 0.002059519149678989,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 3.2300000000000004,
+      "edge": [
+        5,
+        6
+      ],
+      "interpolated_radius_m": 0.0020271884097702326,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 3.4000000000000004,
+      "edge": [
+        5,
+        6
+      ],
+      "interpolated_radius_m": 0.0020541642450123358,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 3.5700000000000003,
+      "edge": [
+        6,
+        7
+      ],
+      "interpolated_radius_m": 0.0019699661438540624,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 3.74,
+      "edge": [
+        6,
+        7
+      ],
+      "interpolated_radius_m": 0.0019415488986543933,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 3.91,
+      "edge": [
+        6,
+        7
+      ],
+      "interpolated_radius_m": 0.0019699261191782965,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 4.08,
+      "edge": [
+        7,
+        8
+      ],
+      "interpolated_radius_m": 0.0019120241894145097,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 4.25,
+      "edge": [
+        7,
+        8
+      ],
+      "interpolated_radius_m": 0.0018694643510979937,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 4.42,
+      "edge": [
+        7,
+        8
+      ],
+      "interpolated_radius_m": 0.0018818306471203297,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 4.590000000000001,
+      "edge": [
+        8,
+        9
+      ],
+      "interpolated_radius_m": 0.0018779248862821117,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 4.760000000000001,
+      "edge": [
+        8,
+        9
+      ],
+      "interpolated_radius_m": 0.0018266512525130735,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 4.930000000000001,
+      "edge": [
+        8,
+        9
+      ],
+      "interpolated_radius_m": 0.0018294450341292377,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 5.1000000000000005,
+      "edge": [
+        8,
+        9
+      ],
+      "interpolated_radius_m": 0.0018867258840061757,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 5.2700000000000005,
+      "edge": [
+        9,
+        10
+      ],
+      "interpolated_radius_m": 0.001917932598282672,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 5.44,
+      "edge": [
+        9,
+        10
+      ],
+      "interpolated_radius_m": 0.0019377772356819773,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 5.61,
+      "edge": [
+        9,
+        10
+      ],
+      "interpolated_radius_m": 0.002016789724839958,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 5.78,
+      "edge": [
+        9,
+        10
+      ],
+      "interpolated_radius_m": 0.0021676710568510533,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 5.95,
+      "edge": [
+        10,
+        0
+      ],
+      "interpolated_radius_m": 0.0021100909368147345,
+      "inset_m": 0.0003096
+    },
+    {
+      "angle": 6.12,
+      "edge": [
+        10,
+        0
+      ],
+      "interpolated_radius_m": 0.0020920817532962964,
+      "inset_m": 0.0003096
+    }
+  ]
+}
