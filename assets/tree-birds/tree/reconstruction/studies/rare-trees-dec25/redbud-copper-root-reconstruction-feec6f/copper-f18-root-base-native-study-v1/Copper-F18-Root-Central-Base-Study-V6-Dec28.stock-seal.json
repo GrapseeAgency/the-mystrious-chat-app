@@ -1,0 +1,65 @@
+{
+  "actualIndependentReopen": true,
+  "actualNativeAuthor": false,
+  "artAccepted": false,
+  "guardLogSHA256": "ef5d0cdc3af898cee5c24eb34af6d72b5aff43c5e2db77f386a61b757c121b15",
+  "installedRuntimeSHA256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "kind": "Distinct Copper f18 root base study stock",
+  "nativeReportSHA256": "ed8811720d32113a9d0a013fba2c3bc7e30c98d98b1111cc30c1b9322a044606",
+  "nativeSceneSHA256": "6066584193c7ef0ceeb16bf64fcb1b6618f40a4b07ed5ad5b5ac1165792dcdac",
+  "nativeSourceScriptSHA256": "eb4d1c8fafcdbec51703f67f69e79312671c0030667b6babf6ea6956ef4f14e6",
+  "offlineChildProof": {
+    "capabilityRSSKiB": 9472,
+    "childFilters": 2,
+    "deniedNativeSyscalls": [
+      "socket",
+      "socketpair",
+      "connect",
+      "bind",
+      "listen",
+      "accept",
+      "accept4",
+      "sendto",
+      "sendmsg",
+      "sendmmsg",
+      "recvfrom",
+      "recvmsg",
+      "recvmmsg",
+      "shutdown",
+      "getsockname",
+      "getpeername",
+      "setsockopt",
+      "getsockopt",
+      "io_uring_setup",
+      "io_uring_enter",
+      "io_uring_register",
+      "pidfd_getfd",
+      "ptrace",
+      "bpf",
+      "setns",
+      "unshare"
+    ],
+    "environmentKeyCount": 21,
+    "nativeStarted": false,
+    "noNewPrivileges": 1,
+    "ordinarySocketProbesErrno": {
+      "AF_UNIX": 1,
+      "IPv4": 1,
+      "IPv6": 1,
+      "socketpair": 1
+    },
+    "outerFilters": 1,
+    "rawAddressLimitBytes": [
+      2684354560,
+      2684354560
+    ],
+    "seccompMode": 2,
+    "twoCPUIds": [
+      0,
+      1
+    ]
+  },
+  "rendered": false,
+  "sourceBundleSHA256": "06bc16d7b594ce3dcd46b0fe5c251f4f9bda23f121edc2e9d6a062e9fefd7e02",
+  "wholeMaster": false
+}
