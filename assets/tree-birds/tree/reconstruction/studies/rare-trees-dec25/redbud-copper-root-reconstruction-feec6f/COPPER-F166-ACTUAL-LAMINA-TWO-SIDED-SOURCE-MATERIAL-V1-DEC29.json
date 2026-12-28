@@ -1,0 +1,46 @@
+{
+  "actualAllPreviousGeometryAndAgeClocksPreserved": true,
+  "actualBodyTintMultiplierRangeLowerLiving": [
+    0.7464117103815078,
+    0.9939651942253112
+  ],
+  "actualBodyTintMultiplierRangeUpper": [
+    0.4928234207630157,
+    0.9879303884506225
+  ],
+  "actualFixedLeafOverrideSHA256": null,
+  "actualFoliageActorCount": 623,
+  "actualFullFoldOrientation": [
+    {
+      "actualFullLinearFoldNoOrientationReversal": true,
+      "actualMinimumPositiveProjectedDoubleAreaM2": 1.3054762216220492e-07,
+      "allActualBladeFaceCount": 1400,
+      "fan": 0
+    },
+    {
+      "actualFullLinearFoldNoOrientationReversal": true,
+      "actualMinimumPositiveProjectedDoubleAreaM2": 1.3054762216220492e-07,
+      "allActualBladeFaceCount": 1400,
+      "fan": 1
+    }
+  ],
+  "actualLaminaPolygons": 1400,
+  "actualOriginalShaderSHA256": "94585e800745fd2baf2a07361d44dc8b1a7d68a6e8eef0475aad3045642c032f",
+  "actualOtherTissuePolygonsUnchanged": 1287,
+  "actualSeparateLaminaMaterialIndexSHA256": "15988c7df867e24b9db8c4c3a4423f2e443190ebaaef8d6c25e5331d1f9e26b2",
+  "actualSourceActorLowerMixFactorRange": [
+    0.34,
+    0.34
+  ],
+  "actualSourceBundleSHA256": "8dc65aa12382370f460bcf25cf281c55c7339a14a3dd6b919fc41c19c6f8fb65",
+  "actualSourceOriginalUpperAndDryMaterialExact": true,
+  "artistRelativeTintNotMeasuredSpectrophotometry": true,
+  "botanicalSourceReferences": [
+    "https://tidcf.nrcan.gc.ca/en/trees/factsheet/415",
+    "https://plants.ces.ncsu.edu/plants/fagus-sylvatica/",
+    "https://plants.ces.ncsu.edu/plants/fagus-sylvatica-atropurpurea-group-purpurea/"
+  ],
+  "kind": "Actual material-only two-sided lamina source; original upper material and original full-dry material exact, lower living tissue artist tint variation, anatomical face sets and full relative fold orientation proof. No new foliage or whole/native acceptance.",
+  "nativeStarted": false,
+  "species": "copper-beech"
+}

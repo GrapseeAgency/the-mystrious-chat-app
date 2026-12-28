@@ -1,0 +1,46 @@
+{
+  "actualAllPreviousGeometryAndAgeClocksPreserved": true,
+  "actualBodyTintMultiplierRangeLowerLiving": [
+    0.7505609053373337,
+    0.9939651942253112
+  ],
+  "actualBodyTintMultiplierRangeUpper": [
+    0.5011218106746673,
+    0.9879303884506225
+  ],
+  "actualFixedLeafOverrideSHA256": "8cbae86ae52dccf0eb53308ab1bad877eb6bfbfb25eae1d83c678e4d0d5ded05",
+  "actualFoliageActorCount": 711,
+  "actualFullFoldOrientation": [
+    {
+      "actualFullLinearFoldNoOrientationReversal": true,
+      "actualMinimumPositiveProjectedDoubleAreaM2": 4.0615984481934264e-08,
+      "allActualBladeFaceCount": 1240,
+      "fan": 0
+    },
+    {
+      "actualFullLinearFoldNoOrientationReversal": true,
+      "actualMinimumPositiveProjectedDoubleAreaM2": 4.0615984481934264e-08,
+      "allActualBladeFaceCount": 1240,
+      "fan": 1
+    }
+  ],
+  "actualLaminaPolygons": 1240,
+  "actualOriginalShaderSHA256": "a09ff08034c62ccfa022ec45d1b985fe483f9eb2aa96afecfd78054c418f2334",
+  "actualOtherTissuePolygonsUnchanged": 1367,
+  "actualSeparateLaminaMaterialIndexSHA256": "d02d334c37f1b609e90693a28aa4c57e10861d2659b3a2f57f86cde5dd7a9c54",
+  "actualSourceActorLowerMixFactorRange": [
+    0.34,
+    0.34
+  ],
+  "actualSourceBundleSHA256": "eb559887cf083f82b5b9131b0ef7202791711df398cfc73e6e2138fb5913fe32",
+  "actualSourceOriginalUpperAndDryMaterialExact": true,
+  "artistRelativeTintNotMeasuredSpectrophotometry": true,
+  "botanicalSourceReferences": [
+    "https://tidcf.nrcan.gc.ca/en/trees/factsheet/415",
+    "https://plants.ces.ncsu.edu/plants/fagus-sylvatica/",
+    "https://plants.ces.ncsu.edu/plants/fagus-sylvatica-atropurpurea-group-purpurea/"
+  ],
+  "kind": "Actual material-only two-sided lamina source; original upper material and original full-dry material exact, lower living tissue artist tint variation, anatomical face sets and full relative fold orientation proof. No new foliage or whole/native acceptance.",
+  "nativeStarted": false,
+  "species": "rising-sun-redbud"
+}

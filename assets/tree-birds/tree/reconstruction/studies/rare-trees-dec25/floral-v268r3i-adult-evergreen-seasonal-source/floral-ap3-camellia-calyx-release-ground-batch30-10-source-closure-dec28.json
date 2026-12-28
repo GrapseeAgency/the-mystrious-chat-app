@@ -1,0 +1,60 @@
+{
+  "scope": "Actual next 50 original local calyx flight paths qualified; all 215/850 cumulative prior and current; no native or whole canopy.",
+  "files": [
+    {
+      "path": "floral-ap3-camellia-calyx-release-ground-batch30-10-dec28-proof.json",
+      "bytes": 50388,
+      "sha256": "a446f2af6cf2b9ece0ea216a2cbff5b985357803c4825c73c533707685c8ec16"
+    },
+    {
+      "path": "floral-ap3-camellia-calyx-release-ground-site728-dec28-proof.json",
+      "bytes": 5013,
+      "sha256": "9d9ab21b1dd5d10be2844424ccd9e00612e6209d8cfc736cb36fe842d8a378b8"
+    },
+    {
+      "path": "floral-ap3-camellia-calyx-release-ground-site836-dec28-proof.json",
+      "bytes": 5027,
+      "sha256": "a307459c4b62dce10fb0ce0b5a4b99b70aef3b926fec47eafa720157405e59f9"
+    },
+    {
+      "path": "floral-ap3-camellia-calyx-release-ground-site859-dec28-proof.json",
+      "bytes": 5034,
+      "sha256": "9e118c3df17793f14e541cc50b2cd4ab0a2edac8370705370473b8a8f1cd1a06"
+    },
+    {
+      "path": "floral-ap3-camellia-calyx-release-ground-site880-dec28-proof.json",
+      "bytes": 5025,
+      "sha256": "2e0b43d60326c37e8d593d5e222421449cf36ca1e5e205fd9bfa4490af928a40"
+    },
+    {
+      "path": "floral-ap3-camellia-calyx-release-ground-site920-dec28-proof.json",
+      "bytes": 5023,
+      "sha256": "9779e3d1439c008cf9b1caed64fda8565e12fd21e3bc0a31e8117e938afae7e1"
+    },
+    {
+      "path": "floral-ap3-camellia-calyx-release-ground-site1156-dec28-proof.json",
+      "bytes": 5033,
+      "sha256": "733ab0b73c9fca5972deea87defcb56f7afc2604abed54d92ee11c16e41f07c2"
+    },
+    {
+      "path": "floral-ap3-camellia-calyx-release-ground-site1720-dec28-proof.json",
+      "bytes": 5042,
+      "sha256": "ef42b92ad9b58efc8215b543f772be42a0940e37e896343df4e1e13c8d5e08b0"
+    },
+    {
+      "path": "floral-ap3-camellia-calyx-release-ground-site1726-dec28-proof.json",
+      "bytes": 5035,
+      "sha256": "153204904752cf6227c3094b858722fd253d91129005aac9da266edbc0b27936"
+    },
+    {
+      "path": "floral-ap3-camellia-calyx-release-ground-site1756-dec28-proof.json",
+      "bytes": 5035,
+      "sha256": "547064e2ab931c8754c966ce03646f237bf0efc9c8d95923bd4be0b7bdf57586"
+    },
+    {
+      "path": "floral-ap3-camellia-calyx-release-ground-site1823-dec28-proof.json",
+      "bytes": 5038,
+      "sha256": "e391e7074811dbe490919a35aa1945645ca7a7e963ebcdafdbfc4ae627070f4c"
+    }
+  ]
+}
