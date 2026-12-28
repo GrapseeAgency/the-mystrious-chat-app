@@ -1,0 +1,10 @@
+{
+  "species": "silk",
+  "kind": "corrected native source coordinate array archive",
+  "mode": "exact local byte-copy",
+  "exact_local_path": "structural-realism/persian-jacaranda-reviewed-v4-v3/persian-v4-offline-precompute-attempt1/corrected-native-ring-arrays.npz",
+  "sha256": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a",
+  "bytes": 19016638,
+  "actual_reconstruction_receipt_sha256": "0ae871d5a7ade6180686ba973624e32422cc30d3fc669c9952a273788d97ea2f",
+  "original_native_scene_not_recovered": true
+}

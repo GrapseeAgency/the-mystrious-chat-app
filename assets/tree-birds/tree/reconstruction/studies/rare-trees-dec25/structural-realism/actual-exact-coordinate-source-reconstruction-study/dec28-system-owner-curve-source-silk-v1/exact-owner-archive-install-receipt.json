@@ -1,0 +1,10 @@
+{
+  "species": "silk",
+  "kind": "exact historical numeric owner transform curve archive",
+  "mode": "exact local byte-copy",
+  "exact_local_path": "structural-realism/persian-v41-supported-emergence/persian-v41-offline-emergence-attempt1/persian-v41-actual-emergence-transform-curves.npz",
+  "sha256": "8cfdbb5879cce2fa9d2d55a3e165937af240affd9842c1b57f25b83494267486",
+  "bytes": 1482394,
+  "actual_reconstruction_receipt_sha256": "4b998e74e4665123b0a5f0f3ea0f92855ec3c0e5bcac49bdcae9ec20f5e084be",
+  "original_native_scene_not_recovered": true
+}

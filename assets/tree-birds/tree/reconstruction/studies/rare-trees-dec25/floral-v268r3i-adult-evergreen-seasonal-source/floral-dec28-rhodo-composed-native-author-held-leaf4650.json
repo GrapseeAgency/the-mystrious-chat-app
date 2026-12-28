@@ -1,0 +1,14 @@
+{
+  "actual_author_exit": 1,
+  "actual_failed_actor": "leaf-4650",
+  "actual_juvenile_sites": 54,
+  "actual_log_sha256": "3ca2585640752f69e4bc734f1fb99faf39cec3444f89193b0af4f72329b470cd",
+  "actual_wood_faces": 38118,
+  "actual_wood_vertices": 37682,
+  "actual_world_coordinate_error_m": 0.001052934394975242,
+  "kind": "Actual Dec28 Rhododendron compact native author held, independent source/native mismatch before save",
+  "native_master_accepted": false,
+  "no_repeat_or_limit_change": true,
+  "previous_cam_author_and_reopen_passed": true,
+  "unchanged_limit_m": 1e-06
+}
