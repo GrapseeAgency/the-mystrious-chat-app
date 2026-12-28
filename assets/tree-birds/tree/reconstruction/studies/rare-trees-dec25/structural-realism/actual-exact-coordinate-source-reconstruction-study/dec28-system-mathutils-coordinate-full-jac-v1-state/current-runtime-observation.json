@@ -1,0 +1,27 @@
+{
+  "actual_system_blender_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "historical_official_runtime_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "actual_python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "actual_numpy_version": "2.2.4",
+  "actual_mathutils_module": {
+    "name": "mathutils",
+    "file": null,
+    "sha256": null
+  },
+  "actual_numpy_module": {
+    "name": "numpy",
+    "file": "/usr/lib/python3/dist-packages/numpy/__init__.py",
+    "sha256": "6ae17b070c0f70a8e3cad89a510a256942e5a1f37ea5feb120cec167ed2a6236"
+  },
+  "actual_numpy_array_extension": {
+    "name": "numpy._core._multiarray_umath",
+    "file": "/usr/lib/python3/dist-packages/numpy/_core/_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+    "sha256": "58db7bfae037f398785f0c90e1fdc24c5c8f2c107e8c896b822a99bb400d9a52"
+  },
+  "exact_original_source_sha256": "0bc1d5b3a13d8c5d160ed79b48a1edb6f841e25937f9e39c21791dc163c82635",
+  "species": "jac",
+  "original_native_master_recovered": false,
+  "scope": "Distinct current installed mathutils full original raw coordinate reconstruction; historical master not recovered.",
+  "actual_current_probe_compatibility_sha256": "a4829e617eb9e12f58e04ea2ce89e61d7fa64d4c9433a3e4ce286656b30d1313",
+  "actual_expected_raw_archive_sha256": "3a90241427b189fde12f43c9c9b321691753b0c858cbb6ee2772ac549108ab0f"
+}

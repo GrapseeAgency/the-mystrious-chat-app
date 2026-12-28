@@ -1,0 +1,1113 @@
+{
+  "actual_all_other_source_coordinates_exact": 251685,
+  "actual_born_source_leaf_host_displacements": [
+    {
+      "actor": 50098,
+      "actual_source_host_displacement_m": [
+        0.056012436747550964,
+        0.005132710561156273,
+        0.02584901452064514
+      ],
+      "birth": 0.16529319999999997,
+      "host": 5133,
+      "phase": 0.9998440759975443,
+      "scale": 0.8829797475934261
+    },
+    {
+      "actor": 50099,
+      "actual_source_host_displacement_m": [
+        0.06526625156402588,
+        0.007747039198875427,
+        0.030040323734283447
+      ],
+      "birth": 0.1721372,
+      "host": 5161,
+      "phase": 0.044768911850604276,
+      "scale": 0.9221927241588065
+    },
+    {
+      "actor": 50100,
+      "actual_source_host_displacement_m": [
+        0.08240441977977753,
+        0.015325561165809631,
+        0.038448601961135864
+      ],
+      "birth": 0.17898119999999998,
+      "host": 5249,
+      "phase": 0.1324887465172424,
+      "scale": 0.8126421423852471
+    },
+    {
+      "actor": 50101,
+      "actual_source_host_displacement_m": [
+        0.08992010354995728,
+        0.020741932094097137,
+        0.04271584749221802
+      ],
+      "birth": 0.18582519999999997,
+      "host": 5277,
+      "phase": 0.9295640820512269,
+      "scale": 0.8656391030120858
+    },
+    {
+      "actor": 50102,
+      "actual_source_host_displacement_m": [
+        0.10206404328346252,
+        0.035328805446624756,
+        0.05150449275970459
+      ],
+      "birth": 0.19266919999999998,
+      "host": 5365,
+      "phase": 0.4512707485130094,
+      "scale": 0.8967947411678412
+    },
+    {
+      "actor": 50103,
+      "actual_source_host_displacement_m": [
+        -0.040889255702495575,
+        0.03164549916982651,
+        0.03610330820083618
+      ],
+      "birth": 0.18329319999999996,
+      "host": 5703,
+      "phase": 0.037512866622812835,
+      "scale": 0.8420114213765443
+    },
+    {
+      "actor": 50104,
+      "actual_source_host_displacement_m": [
+        -0.046551547944545746,
+        0.03841308504343033,
+        0.04202538728713989
+      ],
+      "birth": 0.19013719999999998,
+      "host": 5749,
+      "phase": 0.9044913037813374,
+      "scale": 0.9604655241820164
+    },
+    {
+      "actor": 50105,
+      "actual_source_host_displacement_m": [
+        -0.05557231605052948,
+        0.05361299216747284,
+        0.05388885736465454
+      ],
+      "birth": 0.19698119999999997,
+      "host": 5817,
+      "phase": 0.3049244738013015,
+      "scale": 0.8411984509156536
+    },
+    {
+      "actor": 50106,
+      "actual_source_host_displacement_m": [
+        -0.058935850858688354,
+        0.06181882321834564,
+        0.05987679958343506
+      ],
+      "birth": 0.20382519999999998,
+      "host": 5865,
+      "phase": 0.10182941736641804,
+      "scale": 0.7961505854449079
+    },
+    {
+      "actor": 50107,
+      "actual_source_host_displacement_m": [
+        -0.0642775297164917,
+        0.07840098440647125,
+        0.0720834732055664
+      ],
+      "birth": 0.21066919999999997,
+      "host": 5953,
+      "phase": 0.5550265761270335,
+      "scale": 0.9152403882884782
+    },
+    {
+      "actor": 50108,
+      "actual_source_host_displacement_m": [
+        0.027646292001008987,
+        -0.07304087281227112,
+        0.02873373031616211
+      ],
+      "birth": 0.20129319999999998,
+      "host": 6291,
+      "phase": 0.6563542210840674,
+      "scale": 0.9250547567510401
+    },
+    {
+      "actor": 50109,
+      "actual_source_host_displacement_m": [
+        0.03213421255350113,
+        -0.08525729179382324,
+        0.03333801031112671
+      ],
+      "birth": 0.2081372,
+      "host": 6317,
+      "phase": 0.13712710330132094,
+      "scale": 0.9793494951930724
+    },
+    {
+      "actor": 50110,
+      "actual_source_host_displacement_m": [
+        0.0410284548997879,
+        -0.10956402122974396,
+        0.04258948564529419
+      ],
+      "birth": 0.21498119999999998,
+      "host": 6405,
+      "phase": 0.34668701079524855,
+      "scale": 0.8680402544802849
+    },
+    {
+      "actor": 50111,
+      "actual_source_host_displacement_m": [
+        0.04599456489086151,
+        -0.12139888107776642,
+        0.047305941581726074
+      ],
+      "birth": 0.2218252,
+      "host": 6453,
+      "phase": 0.8676053356135305,
+      "scale": 0.9281243298880767
+    },
+    {
+      "actor": 50112,
+      "actual_source_host_displacement_m": [
+        0.05820286273956299,
+        -0.14372599124908447,
+        0.05709582567214966
+      ],
+      "birth": 0.2286692,
+      "host": 6521,
+      "phase": 0.42023921640126205,
+      "scale": 0.836823975939511
+    },
+    {
+      "actor": 50113,
+      "actual_source_host_displacement_m": [
+        0.040541499853134155,
+        0.06795595586299896,
+        0.03229320049285889
+      ],
+      "birth": 0.21929319999999997,
+      "host": 6857,
+      "phase": 0.41725460967197425,
+      "scale": 0.9694236526090988
+    },
+    {
+      "actor": 50114,
+      "actual_source_host_displacement_m": [
+        0.04748524725437164,
+        0.07919065654277802,
+        0.03749954700469971
+      ],
+      "birth": 0.22613719999999998,
+      "host": 6905,
+      "phase": 0.1670222867179656,
+      "scale": 0.8854883788572747
+    },
+    {
+      "actor": 50115,
+      "actual_source_host_displacement_m": [
+        0.0603906586766243,
+        0.10187394917011261,
+        0.04795205593109131
+      ],
+      "birth": 0.23298119999999997,
+      "host": 6993,
+      "phase": 0.5580873178966653,
+      "scale": 0.8451750294884259
+    }
+  ],
+  "actual_changed_source_vertices": 38776,
+  "actual_direct_descendant_aperture_rows": [
+    {
+      "actual_attachment_source_ids": [
+        4995,
+        4996,
+        4997,
+        4998,
+        5015,
+        5016,
+        5017,
+        5018
+      ],
+      "actual_birth": 0.26341831254924364,
+      "actual_parent": 8,
+      "actual_subtree_shift_m": [
+        0.01689128763973713,
+        0.0002676732838153839,
+        0.00801841914653778
+      ],
+      "axis": 36
+    },
+    {
+      "actual_attachment_source_ids": [
+        5045,
+        5046,
+        5047,
+        5065,
+        5066,
+        5067
+      ],
+      "actual_birth": 0.2876813424077754,
+      "actual_parent": 8,
+      "actual_subtree_shift_m": [
+        0.031297266483306885,
+        0.0014246094409221162,
+        0.014668822288513184
+      ],
+      "axis": 37
+    },
+    {
+      "actual_attachment_source_ids": [
+        5076,
+        5077,
+        5078,
+        5079,
+        5080,
+        5096,
+        5097,
+        5098,
+        5099,
+        5100
+      ],
+      "actual_birth": 0.2835026402907626,
+      "actual_parent": 8,
+      "actual_subtree_shift_m": [
+        0.0466802716255188,
+        0.0033833030611276627,
+        0.021655648946762085
+      ],
+      "axis": 38
+    },
+    {
+      "actual_attachment_source_ids": [
+        5161,
+        5162,
+        5163,
+        5164,
+        5165,
+        5166,
+        5167,
+        5181,
+        5182,
+        5183,
+        5184,
+        5185,
+        5186,
+        5187
+      ],
+      "actual_birth": 0.3359731043425196,
+      "actual_parent": 8,
+      "actual_subtree_shift_m": [
+        0.06751096567937306,
+        0.008525711351207324,
+        0.03108745813369751
+      ],
+      "axis": 39
+    },
+    {
+      "actual_attachment_source_ids": [
+        5195,
+        5196,
+        5197,
+        5198,
+        5199,
+        5214,
+        5215,
+        5216,
+        5217,
+        5218,
+        5219,
+        5234
+      ],
+      "actual_birth": 0.35762803922541686,
+      "actual_parent": 8,
+      "actual_subtree_shift_m": [
+        0.07623616357644399,
+        0.012064858805388212,
+        0.03528376420338949
+      ],
+      "axis": 40
+    },
+    {
+      "actual_attachment_source_ids": [
+        5262,
+        5263,
+        5264,
+        5265,
+        5266,
+        5267,
+        5268,
+        5282,
+        5283,
+        5284,
+        5285,
+        5286,
+        5287,
+        5288
+      ],
+      "actual_birth": 0.3250845303182598,
+      "actual_parent": 8,
+      "actual_subtree_shift_m": [
+        0.08809462508984975,
+        0.01931025699845382,
+        0.041645092623574395
+      ],
+      "axis": 41
+    },
+    {
+      "actual_attachment_source_ids": [
+        5301,
+        5302,
+        5303,
+        5304,
+        5305,
+        5306,
+        5307,
+        5321,
+        5322,
+        5323,
+        5324,
+        5325,
+        5326,
+        5327
+      ],
+      "actual_birth": 0.33494147024515747,
+      "actual_parent": 8,
+      "actual_subtree_shift_m": [
+        0.09492173790931702,
+        0.02567774642791067,
+        0.045967887554849894
+      ],
+      "axis": 42
+    },
+    {
+      "actual_attachment_source_ids": [
+        5383,
+        5384,
+        5385,
+        5386,
+        5387,
+        5388,
+        5403,
+        5404,
+        5405,
+        5406,
+        5407,
+        5408
+      ],
+      "actual_birth": 0.3965557192281831,
+      "actual_parent": 8,
+      "actual_subtree_shift_m": [
+        0.10553859174251556,
+        0.041917443896333374,
+        0.05492493510246277
+      ],
+      "axis": 43
+    },
+    {
+      "actual_attachment_source_ids": [
+        5555,
+        5556,
+        5573,
+        5574,
+        5575,
+        5576,
+        5593,
+        5594
+      ],
+      "actual_birth": 0.23597736881377668,
+      "actual_parent": 9,
+      "actual_subtree_shift_m": [
+        -0.00857199402526021,
+        0.005803018808364868,
+        0.007379055023193359
+      ],
+      "axis": 44
+    },
+    {
+      "actual_attachment_source_ids": [
+        5623,
+        5624,
+        5625,
+        5626,
+        5643,
+        5644,
+        5645,
+        5646
+      ],
+      "actual_birth": 0.2615599351286082,
+      "actual_parent": 9,
+      "actual_subtree_shift_m": [
+        -0.023575417697429657,
+        0.01679522916674614,
+        0.020417898893356323
+      ],
+      "axis": 45
+    },
+    {
+      "actual_attachment_source_ids": [
+        5675,
+        5676,
+        5692,
+        5693,
+        5694,
+        5695,
+        5696,
+        5712,
+        5713,
+        5714
+      ],
+      "actual_birth": 0.34623702162162795,
+      "actual_parent": 9,
+      "actual_subtree_shift_m": [
+        -0.03898376598954201,
+        0.029780004173517227,
+        0.03429326415061951
+      ],
+      "axis": 46
+    },
+    {
+      "actual_attachment_source_ids": [
+        5725,
+        5726,
+        5727,
+        5728,
+        5729,
+        5745,
+        5746,
+        5747,
+        5748,
+        5749
+      ],
+      "actual_birth": 0.2926484044553141,
+      "actual_parent": 9,
+      "actual_subtree_shift_m": [
+        -0.04517879411578178,
+        0.0366847962141037,
+        0.040545642375946045
+      ],
+      "axis": 47
+    },
+    {
+      "actual_attachment_source_ids": [
+        5775,
+        5776,
+        5777,
+        5791,
+        5792,
+        5793,
+        5794,
+        5795,
+        5796,
+        5797,
+        5811,
+        5812,
+        5813,
+        5814
+      ],
+      "actual_birth": 0.3489064795145566,
+      "actual_parent": 9,
+      "actual_subtree_shift_m": [
+        -0.05254258215427399,
+        0.047694201448134015,
+        0.04942983388900757
+      ],
+      "axis": 48
+    },
+    {
+      "actual_attachment_source_ids": [
+        5825,
+        5826,
+        5827,
+        5828,
+        5829,
+        5830,
+        5831,
+        5845,
+        5846,
+        5847,
+        5848,
+        5849,
+        5850,
+        5851
+      ],
+      "actual_birth": 0.3522929865200778,
+      "actual_parent": 9,
+      "actual_subtree_shift_m": [
+        -0.056454986333847046,
+        0.05564887076616287,
+        0.05538225173950195
+      ],
+      "axis": 49
+    },
+    {
+      "actual_attachment_source_ids": [
+        5875,
+        5876,
+        5877,
+        5878,
+        5892,
+        5893,
+        5894,
+        5895,
+        5896,
+        5897,
+        5898,
+        5912,
+        5913,
+        5914
+      ],
+      "actual_birth": 0.38540575715411396,
+      "actual_parent": 9,
+      "actual_subtree_shift_m": [
+        -0.061070919036865234,
+        0.06807199120521545,
+        0.06441447138786316
+      ],
+      "axis": 50
+    },
+    {
+      "actual_attachment_source_ids": [
+        5944,
+        5945,
+        5946,
+        5947,
+        5948,
+        5949,
+        5964,
+        5965,
+        5966,
+        5967,
+        5968,
+        5969
+      ],
+      "actual_birth": 0.3657622055769012,
+      "actual_parent": 9,
+      "actual_subtree_shift_m": [
+        -0.06490110605955124,
+        0.08041354144612949,
+        0.07364192605018616
+      ],
+      "axis": 51
+    },
+    {
+      "actual_attachment_source_ids": [
+        6155,
+        6156,
+        6157,
+        6158,
+        6175,
+        6176,
+        6177,
+        6178
+      ],
+      "actual_birth": 0.28006141870723233,
+      "actual_parent": 10,
+      "actual_subtree_shift_m": [
+        0.008162140846252441,
+        -0.022510867565870285,
+        0.008973866701126099
+      ],
+      "axis": 52
+    },
+    {
+      "actual_attachment_source_ids": [
+        6204,
+        6205,
+        6206,
+        6207,
+        6224,
+        6225,
+        6226,
+        6227
+      ],
+      "actual_birth": 0.3270606039903541,
+      "actual_parent": 10,
+      "actual_subtree_shift_m": [
+        0.015348254237324,
+        -0.04119796957820654,
+        0.01636984944343567
+      ],
+      "axis": 53
+    },
+    {
+      "actual_attachment_source_ids": [
+        6255,
+        6256,
+        6257,
+        6258,
+        6275,
+        6276,
+        6277,
+        6278
+      ],
+      "actual_birth": 0.29197370123862526,
+      "actual_parent": 10,
+      "actual_subtree_shift_m": [
+        0.0262350644916296,
+        -0.06933793053030968,
+        0.027318179607391357
+      ],
+      "axis": 54
+    },
+    {
+      "actual_attachment_source_ids": [
+        6322,
+        6323,
+        6324,
+        6325,
+        6326,
+        6327,
+        6342,
+        6343,
+        6344,
+        6345,
+        6346,
+        6347
+      ],
+      "actual_birth": 0.32455949320023164,
+      "actual_parent": 10,
+      "actual_subtree_shift_m": [
+        0.03322944821168979,
+        -0.08831349015235901,
+        0.03448858857154846
+      ],
+      "axis": 55
+    },
+    {
+      "actual_attachment_source_ids": [
+        6355,
+        6356,
+        6357,
+        6358,
+        6359,
+        6373,
+        6374,
+        6375,
+        6376,
+        6377,
+        6378,
+        6379,
+        6393,
+        6394
+      ],
+      "actual_birth": 0.35437423496859843,
+      "actual_parent": 10,
+      "actual_subtree_shift_m": [
+        0.03762383759021759,
+        -0.1005042450768607,
+        0.03910288214683533
+      ],
+      "axis": 56
+    },
+    {
+      "actual_attachment_source_ids": [
+        6401,
+        6402,
+        6403,
+        6404,
+        6405,
+        6406,
+        6407,
+        6421,
+        6422,
+        6423,
+        6424,
+        6425,
+        6426,
+        6427
+      ],
+      "actual_birth": 0.35120252506180194,
+      "actual_parent": 10,
+      "actual_subtree_shift_m": [
+        0.04223209619522095,
+        -0.11254376279456275,
+        0.04376298189163208
+      ],
+      "axis": 57
+    },
+    {
+      "actual_attachment_source_ids": [
+        6455,
+        6456,
+        6457,
+        6458,
+        6459,
+        6473,
+        6474,
+        6475,
+        6476,
+        6477,
+        6478,
+        6479,
+        6493,
+        6494
+      ],
+      "actual_birth": 0.3853704589623881,
+      "actual_parent": 10,
+      "actual_subtree_shift_m": [
+        0.0502094929771764,
+        -0.12999831565788814,
+        0.05091595649719238
+      ],
+      "axis": 58
+    },
+    {
+      "actual_attachment_source_ids": [
+        6542,
+        6543,
+        6544,
+        6545,
+        6546,
+        6547,
+        6548,
+        6562,
+        6563,
+        6564,
+        6565,
+        6566,
+        6567,
+        6568
+      ],
+      "actual_birth": 0.45407748034987244,
+      "actual_parent": 10,
+      "actual_subtree_shift_m": [
+        0.06358626218778747,
+        -0.15151558709996088,
+        0.06094112992286682
+      ],
+      "axis": 59
+    },
+    {
+      "actual_attachment_source_ids": [
+        6735,
+        6736,
+        6754,
+        6755,
+        6756,
+        6774
+      ],
+      "actual_birth": 0.32091443746458054,
+      "actual_parent": 11,
+      "actual_subtree_shift_m": [
+        0.012339012076457342,
+        0.020799413323402405,
+        0.010049641132354736
+      ],
+      "axis": 60
+    },
+    {
+      "actual_attachment_source_ids": [
+        6783,
+        6784,
+        6785,
+        6786,
+        6803,
+        6804,
+        6805,
+        6806
+      ],
+      "actual_birth": 0.3511137299063833,
+      "actual_parent": 11,
+      "actual_subtree_shift_m": [
+        0.02266889065504074,
+        0.03826513700187206,
+        0.018360108137130737
+      ],
+      "axis": 61
+    },
+    {
+      "actual_attachment_source_ids": [
+        6835,
+        6836,
+        6837,
+        6838,
+        6854,
+        6855,
+        6856,
+        6857,
+        6858,
+        6874
+      ],
+      "actual_birth": 0.3344707318236769,
+      "actual_parent": 11,
+      "actual_subtree_shift_m": [
+        0.03844009265303612,
+        0.06452199369668961,
+        0.03069475293159485
+      ],
+      "axis": 62
+    },
+    {
+      "actual_attachment_source_ids": [
+        6882,
+        6883,
+        6884,
+        6885,
+        6902,
+        6903,
+        6904,
+        6905
+      ],
+      "actual_birth": 0.3808813505490062,
+      "actual_parent": 11,
+      "actual_subtree_shift_m": [
+        0.04575369227677584,
+        0.07638467103242874,
+        0.03619891405105591
+      ],
+      "axis": 63
+    },
+    {
+      "actual_attachment_source_ids": [
+        6935,
+        6936,
+        6937,
+        6938,
+        6939,
+        6954,
+        6955,
+        6956,
+        6957,
+        6958,
+        6959,
+        6974
+      ],
+      "actual_birth": 0.3581244940225509,
+      "actual_parent": 11,
+      "actual_subtree_shift_m": [
+        0.05580792513986429,
+        0.09328260024388631,
+        0.044015318155288696
+      ],
+      "axis": 64
+    },
+    {
+      "actual_attachment_source_ids": [
+        6982,
+        6983,
+        6984,
+        6985,
+        6986,
+        6987,
+        7002,
+        7003,
+        7004,
+        7005,
+        7006,
+        7007
+      ],
+      "actual_birth": 0.3981221681922262,
+      "actual_parent": 11,
+      "actual_subtree_shift_m": [
+        0.06176727513472239,
+        0.10479738190770149,
+        0.04927554726600647
+      ],
+      "axis": 65
+    },
+    {
+      "actual_attachment_source_ids": [
+        7035,
+        7036,
+        7037,
+        7038,
+        7039,
+        7054,
+        7055,
+        7056,
+        7057,
+        7058,
+        7059,
+        7074
+      ],
+      "actual_birth": 0.41604413730598166,
+      "actual_parent": 11,
+      "actual_subtree_shift_m": [
+        0.06864903805156548,
+        0.12292783583203952,
+        0.0573289692401886
+      ],
+      "axis": 66
+    },
+    {
+      "actual_attachment_source_ids": [
+        7102,
+        7103,
+        7104,
+        7105,
+        7106,
+        7107,
+        7108,
+        7122,
+        7123,
+        7124,
+        7125,
+        7126,
+        7127,
+        7128
+      ],
+      "actual_birth": 0.4032266194374151,
+      "actual_parent": 11,
+      "actual_subtree_shift_m": [
+        0.07237140089273453,
+        0.14242046965020044,
+        0.06568551063537598
+      ],
+      "axis": 67
+    }
+  ],
+  "actual_earlier_established_main_node_reference_sha256": "38c3db3ec24f6a8551186ee119a55c85a738c8fce259d4dd3d61a8d222610688",
+  "actual_established_main_median_node_spacing_m": 0.05848971606683047,
+  "actual_four_primary_rows": [
+    {
+      "actual_new_shaft_reach_m": 0.46870619007020997,
+      "actual_old_shaft_reach_m": 0.322389435991832,
+      "actual_original_primary_collar_exact": true,
+      "actual_primary_birth": 0.12,
+      "actual_primary_full": 0.68,
+      "actual_source_leaf_ids": [
+        50098,
+        50099,
+        50100,
+        50101,
+        50102
+      ],
+      "actual_source_leaf_rings": [
+        12,
+        14,
+        18,
+        20,
+        24
+      ],
+      "axis": 8,
+      "extension_factor": 1.454419897330415,
+      "new_source_axial_node_gaps_m": [
+        0.03357776028190276,
+        0.06585474442681935,
+        0.032667244576930876,
+        0.06717811723010653
+      ],
+      "old_source_axial_node_gaps_m": [
+        0.02308670968832141,
+        0.04527904733695032,
+        0.022460669573682035,
+        0.046188936136791925
+      ]
+    },
+    {
+      "actual_new_shaft_reach_m": 0.4596219483627793,
+      "actual_old_shaft_reach_m": 0.3118532129079615,
+      "actual_original_primary_collar_exact": true,
+      "actual_primary_birth": 0.13799999999999998,
+      "actual_primary_full": 0.6980000000000001,
+      "actual_source_leaf_ids": [
+        50103,
+        50104,
+        50105,
+        50106,
+        50107
+      ],
+      "actual_source_leaf_rings": [
+        12,
+        14,
+        18,
+        20,
+        24
+      ],
+      "axis": 9,
+      "extension_factor": 1.4740478690967258,
+      "new_source_axial_node_gaps_m": [
+        0.033051880831873465,
+        0.06627589175555448,
+        0.03327830354754019,
+        0.06615420724503818
+      ],
+      "old_source_axial_node_gaps_m": [
+        0.02242251351087146,
+        0.04496183654968816,
+        0.022576130942929207,
+        0.04487928851678111
+      ]
+    },
+    {
+      "actual_new_shaft_reach_m": 0.43347491100522956,
+      "actual_old_shaft_reach_m": 0.24083256063120348,
+      "actual_original_primary_collar_exact": true,
+      "actual_primary_birth": 0.156,
+      "actual_primary_full": 0.7160000000000001,
+      "actual_source_leaf_ids": [
+        50108,
+        50109,
+        50110,
+        50111,
+        50112
+      ],
+      "actual_source_leaf_rings": [
+        12,
+        14,
+        18,
+        20,
+        24
+      ],
+      "axis": 10,
+      "extension_factor": 1.8,
+      "new_source_axial_node_gaps_m": [
+        0.031061735605550755,
+        0.061846779444785116,
+        0.030768436038099145,
+        0.06139710766659784
+      ],
+      "old_source_axial_node_gaps_m": [
+        0.017256519140279217,
+        0.03435931887187696,
+        0.017093583591897638,
+        0.034109498859360654
+      ]
+    },
+    {
+      "actual_new_shaft_reach_m": 0.4701269219787233,
+      "actual_old_shaft_reach_m": 0.2700488554351614,
+      "actual_original_primary_collar_exact": true,
+      "actual_primary_birth": 0.174,
+      "actual_primary_full": 0.734,
+      "actual_source_leaf_ids": [
+        50113,
+        50114,
+        50115,
+        50116,
+        50117
+      ],
+      "actual_source_leaf_rings": [
+        12,
+        14,
+        18,
+        20,
+        24
+      ],
+      "axis": 11,
+      "extension_factor": 1.7409057514538,
+      "new_source_axial_node_gaps_m": [
+        0.03335748821484258,
+        0.06607503118152747,
+        0.03282827829579904,
+        0.06681977005716505
+      ],
+      "old_source_axial_node_gaps_m": [
+        0.01916100070238913,
+        0.03795439295437686,
+        0.018857017885037047,
+        0.03838219303840881
+      ]
+    }
+  ],
+  "actual_new_source_key_sha256": "b83000f478513076fe8dab42ecc8b40d9eeadff106cd5b7028583bff0ecca4f4",
+  "actual_previous_source_key_sha256": "b73f9eb09d3421bd87ed56ba8b375ce5a9cd1bcac8e9b6f77d9accebaba3ffe7",
+  "actual_previous_v3_rejected_native_sha256": "a8f11002bb9153684fe28527f6d9cee75e6c9f79acf6adf534eb12ae21f02e86",
+  "actual_target_lateral_node_spacing_m": 0.0497162586568059,
+  "actual_translated_descendant_axis_count": 799,
+  "schema": "anuxeve.sweetgum.dec28.actual_juvenile_primary_shoot_extension_source_candidate",
+  "scope": "Actual static .236 source four primary juvenile shoot extension with original branches/leaf seats/clocks, root/leader unchanged. Physical source parent/wood/leaf contact and native optics still required; no arbitrary new anatomy."
+}
