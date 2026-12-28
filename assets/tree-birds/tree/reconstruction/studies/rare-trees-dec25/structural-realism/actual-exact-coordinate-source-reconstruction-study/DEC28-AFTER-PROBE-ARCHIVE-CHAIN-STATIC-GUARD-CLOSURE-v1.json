@@ -1,0 +1,72 @@
+{
+  "scope": "Distinct full raw and pure numeric correction/owner guard static source parity. Original historical source and guard untouched. Full stages held on actual current exact probe/full/corrected predecessor receipts.",
+  "same_exact_network_resource_call_AST": {
+    "no_network_dec28_system_mathutils_full_exec_v1.py": true,
+    "no_network_dec28_pure_numeric_archive_chain_exec_v1.py": true
+  },
+  "same_wall_cap_s": 150,
+  "original_internal_correction_cap_s": 125,
+  "actual_current_numeric_archive_runtime_pinned": true,
+  "old_full_historical_receipt_inputs": [
+    {
+      "species": "jac",
+      "path": "actual-stock-mathutils-recipe-coordinate-full-jac-v1/coordinate-reconstruction-receipt.json",
+      "sha256": "75b5f9574f55d7fa5f57ffbe764ba177f526c109db635d3620b9c76441b6298e",
+      "actual_historical_raw_archive_sha": "3a90241427b189fde12f43c9c9b321691753b0c858cbb6ee2772ac549108ab0f",
+      "bytes_expected": 25881062,
+      "current_raw_archive_not_yet_reconstructed": true
+    },
+    {
+      "species": "silk",
+      "path": "actual-stock-mathutils-recipe-coordinate-full-silk-v1/coordinate-reconstruction-receipt.json",
+      "sha256": "efcaf7792ead96e8f89d174111d38aa34e2e4ee97f78b06827e914ea62aa3f25",
+      "actual_historical_raw_archive_sha": "f3e25d88fd66e76d753cca04336eff43d95bcac31f1ca0cfdda62ac93cd531f5",
+      "bytes_expected": 19016638,
+      "current_raw_archive_not_yet_reconstructed": true
+    }
+  ],
+  "ordinary_new_files": [
+    {
+      "path": "preflight_dec28_system_mathutils_full_after_probe_v1.py",
+      "sha256": "cd1fbf741a4886ce1a432d1831fb00a8a2452fed06716f39ab73486f45ad7ca2",
+      "bytes": 4130
+    },
+    {
+      "path": "dec28_cold_mathutils_full_driver_v1.py",
+      "sha256": "1d9aebf10ef852acc5b786b0e2c3baa13419c16012a082225a3fd700ed6ff4a4",
+      "bytes": 2476
+    },
+    {
+      "path": "no_network_dec28_system_mathutils_full_exec_v1.py",
+      "sha256": "0c55859eb9ef42620f277b202b9d33ebb7025661380abae277b0bcc98f948fd1",
+      "bytes": 4306
+    },
+    {
+      "path": "verify_dec28_system_mathutils_full_compatibility_v1.py",
+      "sha256": "743068051e9dca80d81d3ffc227d2f3e7f5fe87d7e8b2cfb519df190b422922c",
+      "bytes": 3772
+    },
+    {
+      "path": "run_dec28_system_mathutils_full_after_probe_guarded_v1.sh",
+      "sha256": "2fb9e78d03f8481e8d0e9497ed4905b765aa62e0ac3b6d01b9e4af7585077637",
+      "bytes": 3090
+    },
+    {
+      "path": "verify_dec28_numeric_archive_chain_v1.py",
+      "sha256": "ffc3f989ec60b640f614c63dcff5ebc26635c22846af0806d4359eb381ae773d",
+      "bytes": 7115
+    },
+    {
+      "path": "no_network_dec28_pure_numeric_archive_chain_exec_v1.py",
+      "sha256": "f39fc24d257ea21eee25ed3846315e8d49d9931dabec2b381858fca331928bff",
+      "bytes": 4367
+    },
+    {
+      "path": "run_dec28_pure_numeric_archive_chain_guarded_v1.sh",
+      "sha256": "b8a961a94d7281d5a07c5c402dad725565a9745ae256ff5595ea29f6c0d61222",
+      "bytes": 3350
+    }
+  ],
+  "actual_native_job_run": false,
+  "actual_numeric_full_run": false
+}

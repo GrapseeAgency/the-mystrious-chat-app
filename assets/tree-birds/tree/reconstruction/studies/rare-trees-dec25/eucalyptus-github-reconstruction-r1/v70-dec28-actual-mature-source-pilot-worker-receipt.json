@@ -1,0 +1,65 @@
+{
+  "accepted_local_transform": [
+    {
+      "alpha": 1,
+      "baseline_sha256": "004f92d69711dcd57f3fbe0ab8894b7b54bf98913d9dbba2536a16f4285e758c",
+      "candidate_sha256": "b8e670bbfbc8f9aaa4909dfe7a9ed7b11c57b038b918dd0559d8e986a4ef00f9",
+      "changed_pairs": 193,
+      "edge_ratio_max": 1.111603852580967,
+      "edge_ratio_min": 0.8995254619206471,
+      "id": 1000690,
+      "lift": 0.18462072481202843,
+      "max_displacement_m": 0.001426337507237206,
+      "orientation_failures": 0,
+      "pair_dot_min": 0.9303447105225084,
+      "roll_deg": 20.311665156543338,
+      "thickness_error_m": 6.407634839389331e-17
+    }
+  ],
+  "age": 27.5,
+  "alpha_count": 8,
+  "continuous_clearance_pending": true,
+  "day": 203,
+  "held_local_transform": [
+    {
+      "edge_violations": 2,
+      "id": 1001875,
+      "roll": 87.92744366511965
+    },
+    {
+      "edge_violations": 14,
+      "id": 1004161,
+      "roll": 79.7400991380856
+    },
+    {
+      "edge_violations": 4,
+      "id": 1002483,
+      "roll": 94.43365625375668
+    },
+    {
+      "edge_violations": 4,
+      "id": 1001761,
+      "roll": 101.64708696404612
+    },
+    {
+      "edge_violations": 13,
+      "id": 1000884,
+      "roll": 65.29596143181112
+    }
+  ],
+  "historical_v69_recovered": false,
+  "host_clearance_pending": true,
+  "inactive": [
+    1003011
+  ],
+  "insufficient": [
+    1001424
+  ],
+  "kind": "Dec28 V70 mature current-date source pilot worker receipt; not an independently reproduced native result",
+  "lift_count": 7,
+  "native_eligible": false,
+  "reconstructed_exact_input_manifest_receipt_sha256": "e292b0b9c12c1678d3f4d9f6c5b4f3c975b776b9006acf9fbb53c07394ce16c7",
+  "root_independent_pilot_execution": false,
+  "source_sha256": "691cd9205871e09473128953f5c7e98ea6052b1c30382a805c676fad6a20ba0a",
+  "worker_reported_exit_code": 0
+}
