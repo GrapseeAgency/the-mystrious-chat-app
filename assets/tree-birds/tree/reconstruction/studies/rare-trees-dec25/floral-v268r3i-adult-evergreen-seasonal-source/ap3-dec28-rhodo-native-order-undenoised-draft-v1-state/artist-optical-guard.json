@@ -1,0 +1,50 @@
+{
+  "artist_source_contract_sha256": "d76e6c6bbad638ba4ff4b5380acf2a2e4a20869aa3f76d554a11121c0110d447",
+  "camera_fit": {
+    "actual_input_point_count": 289761,
+    "lens_mm": 43.0,
+    "location": [
+      1.0699567794799805,
+      -3.410613775253296,
+      1.337092399597168
+    ],
+    "max_normalized_horizontal": 0.8378274907607751,
+    "max_normalized_vertical": 0.7285766324955236,
+    "resolution": [
+      384,
+      682
+    ],
+    "sensor_height_mm": 24.0,
+    "target": [
+      0.01563059166073799,
+      0.21626803278923035,
+      0.7044966220855713
+    ]
+  },
+  "candidate_source_proof_sha256": "f5b854bc5fde177bd1b5a822609fb634d0aeea80d59df45ee371b6a98b4c9368",
+  "guard_proof": {
+    "guard": {
+      "as_bytes": 6442450944,
+      "blocked_syscalls": 21,
+      "cpus": [
+        0,
+        1
+      ],
+      "file_bytes": 100663296,
+      "socket_eperm_proofs": 3
+    },
+    "min_host_kib": 8194124,
+    "peak_rss_kib": 1285952,
+    "rc": 0,
+    "seconds": 107.769
+  },
+  "native_author_receipt_sha256": "afd11675d8158069d078b2e8867ca717bcd59c76244527b4dbe8e866382a4f4f",
+  "native_source_sha256": "8915131e0ec6733633ab89a8a286838dc44174295ce448266e10259f31c9cbc8",
+  "native_stock_receipt_sha256": "d79208eb1fb9ba1a74738686d70063efd5a458e0b9cc92c73a388e8252abc74e",
+  "optic_receipt_sha256": "0182bf018c0510a9f9c0d3dddc1f67777ef15371b38ce7a4412ccbb3b9409502",
+  "pixel_bytes": 521704,
+  "pixel_sha256": "f81a0beebfd88d0c0ba2041e36883645a2c8ef4430610688cfd2650833a7b52b",
+  "runtime_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "scope": "actual corrected Rhodo same-camera 24-sample un-denoised native geometry draft; not historic optical equivalence, no full lifecycle or art acceptance",
+  "species": "rhododendron-arboreum"
+}

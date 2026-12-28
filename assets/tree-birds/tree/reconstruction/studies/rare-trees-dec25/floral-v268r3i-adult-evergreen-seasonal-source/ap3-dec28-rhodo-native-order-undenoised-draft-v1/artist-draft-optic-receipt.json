@@ -1,0 +1,39 @@
+{
+  "artist_source_contract_sha256": "d76e6c6bbad638ba4ff4b5380acf2a2e4a20869aa3f76d554a11121c0110d447",
+  "dimensions": [
+    384,
+    682
+  ],
+  "draft_undenoised": true,
+  "identical_denoised_optic_claim": false,
+  "native_receipt_sha256": "afd11675d8158069d078b2e8867ca717bcd59c76244527b4dbe8e866382a4f4f",
+  "native_source_sha256": "8915131e0ec6733633ab89a8a286838dc44174295ce448266e10259f31c9cbc8",
+  "not_full_lifecycle_master": true,
+  "optical_review_pending": true,
+  "pixel_bytes": 521704,
+  "pixel_sha256": "f81a0beebfd88d0c0ba2041e36883645a2c8ef4430610688cfd2650833a7b52b",
+  "samples": 24,
+  "source_camera_fit": {
+    "actual_input_point_count": 289761,
+    "lens_mm": 43.0,
+    "location": [
+      1.0699567794799805,
+      -3.410613775253296,
+      1.337092399597168
+    ],
+    "max_normalized_horizontal": 0.8378274907607751,
+    "max_normalized_vertical": 0.7285766324955236,
+    "resolution": [
+      384,
+      682
+    ],
+    "sensor_height_mm": 24.0,
+    "target": [
+      0.01563059166073799,
+      0.21626803278923035,
+      0.7044966220855713
+    ]
+  },
+  "source_frame": 115,
+  "species": "rhododendron-arboreum"
+}
