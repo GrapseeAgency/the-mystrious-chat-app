@@ -1,0 +1,330 @@
+{
+  "actual_ginkgo_v3_cache_reconstruction": {
+    "actual_exact_cache_manifest_sha256": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a",
+    "actual_generated_cache_members": 34,
+    "actual_generated_cache_payload_bytes": 187906460,
+    "actual_generator_wall_seconds": 211.366,
+    "actual_manifest_byte_identical_to_repository": true,
+    "actual_original_generator_completed_full_member_readback": true,
+    "actual_process_exit_code": 0,
+    "historical_blender_binary_recovered": false,
+    "native_execution_performed": false
+  },
+  "ginkgo_previous_source_replay_roster_local_status": [
+    {
+      "bytes": 29444,
+      "local_status": "exact",
+      "path": "autumn-gold-ginkgo-v51-cambial-crown/author_rare_tree.py",
+      "sha256": "a1919ab9d2f48249529746ce8b5f12adf7529f24d86956ee02a7913756dbc23e"
+    },
+    {
+      "bytes": 23491,
+      "local_status": "exact",
+      "path": "autumn-gold-ginkgo-v51-cambial-crown/botanical_geometry.py",
+      "sha256": "28a00283b473f557006f3e994c641035f9fd81fb9d8f79e711765611333d0dc4"
+    },
+    {
+      "bytes": 8002,
+      "local_status": "exact",
+      "path": "autumn-gold-ginkgo-v51-cambial-crown/botanical_nodes.py",
+      "sha256": "c96dc43a3639a5c87a79cb49212adb1eec776b8288ca36c549ee0d2e80e9d937"
+    },
+    {
+      "bytes": 5832,
+      "local_status": "exact",
+      "path": "autumn-gold-ginkgo-v51-cambial-crown/botanical_presets.py",
+      "sha256": "5e93cdef93fb6f8a27ba070d703ded6cf38a36e5465bd84d9999993d8fef4d74"
+    },
+    {
+      "bytes": 17913,
+      "local_status": "exact",
+      "path": "autumn-gold-ginkgo-v51-cambial-crown/cambial_geometry.py",
+      "sha256": "c60c94e35358a8b8d5da2cf6ee58672907bb214e302c9bd2efac711069f3ec67"
+    },
+    {
+      "bytes": 8127,
+      "local_status": "exact",
+      "path": "paired-native-source-reconstruction-basal-roots-v1/audit_exact_local_root_lifecycle.py",
+      "sha256": "3ee970df3049b6af5c55322d8c736005c55a71b07af53be3abf81a5e31e5a7b8"
+    },
+    {
+      "bytes": 8875,
+      "local_status": "exact",
+      "path": "paired-native-source-reconstruction-basal-roots-v1/audit_reconstructed_basal_roots.py",
+      "sha256": "2d01b0f93301d70e444dcbe33fcb176c88393ebf1c55e701290dcc2b7aafeed1"
+    },
+    {
+      "bytes": 22389,
+      "local_status": "exact",
+      "path": "paired-native-source-reconstruction-basal-roots-v1/reconstructed_cambial_geometry.py",
+      "sha256": "f1cbf956abc7b5de86c64159af77c5259f5b1e0487bf658109695de205ee4cd8"
+    },
+    {
+      "bytes": 10766,
+      "local_status": "exact",
+      "path": "paired-native-source-reconstruction-basal-roots-v1/reconstructed_source_cache.py",
+      "sha256": "0ea00ed0ec3066d2689a3162b82da05c5bf5456df2ba4f25549ed2b73c310ca6"
+    },
+    {
+      "bytes": 1508,
+      "local_status": "exact",
+      "path": "paired-native-source-reconstruction-basal-roots-v2-ginkgo/derive_ginkgo_v2_source.py",
+      "sha256": "3c05d14dcfdf5c791790d9622191fec7886008db91c1be4f56bd41c6b580b926"
+    },
+    {
+      "bytes": 22641,
+      "local_status": "exact",
+      "path": "paired-native-source-reconstruction-basal-roots-v2-ginkgo/reconstructed_cambial_geometry.py",
+      "sha256": "da1d9cd76dab85053fa06b97471511786b0c6ab7771cecf6d4c9f2a4b2d960bd"
+    },
+    {
+      "bytes": 1716,
+      "local_status": "exact",
+      "path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/derive_ginkgo_v3_source.py",
+      "sha256": "9364df9eb370524a71c98233c3993d94b636729a0d34e516a340eb534167957e"
+    },
+    {
+      "bytes": 1260,
+      "local_status": "exact",
+      "path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/derive_ginkgo_v3_cache.py",
+      "sha256": "00e63f1822e5809de0ae06cecae7f37a8d42b1ba8e585b4e6f62281d98d2607e"
+    },
+    {
+      "bytes": 23056,
+      "local_status": "exact",
+      "path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/reconstructed_cambial_geometry.py",
+      "sha256": "6584e881c827799b022c0c0979e124aa83c1a7f3e9eff954f19aaf89eaa6e1ce"
+    },
+    {
+      "bytes": 10779,
+      "local_status": "exact",
+      "path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/reconstructed_source_cache.py",
+      "sha256": "f6de99b6d07babd8d8180b538ce6b180e4a60f5a756f0fa520face74d7e7d014"
+    },
+    {
+      "bytes": 5014,
+      "local_status": "exact",
+      "path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/ginkgo-Reconstructed-Cambial-Source-Cache-Manifest.json",
+      "sha256": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a"
+    },
+    {
+      "bytes": 29406,
+      "local_status": "exact",
+      "path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/ginkgo-reconstructed-basal-roots-v3-source-audit.json",
+      "sha256": "856e2edfc74fcde780650de17bcbbe2f2ffb9724a73d0465fa2450dd5ba5e443"
+    },
+    {
+      "bytes": 167829,
+      "local_status": "exact",
+      "path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/ginkgo-exact-local-root-lifecycle-v3.json",
+      "sha256": "e5b16c7e8995ecba83bd2da6f15a284a2e74a819e3f40e5e082384e8079f2009"
+    },
+    {
+      "bytes": 10057,
+      "local_status": "exact",
+      "path": "ginkgo-visible-root-taper-v4/ginkgo_root_taper_v41_monotone.py",
+      "sha256": "025a02e2cb3581e5d18bc0f8d571a4525cf4613c3fbf2a58589145b012a5f276"
+    },
+    {
+      "bytes": 172355,
+      "local_status": "exact",
+      "path": "ginkgo-visible-root-taper-v4/Ginkgo-Root-Taper-v41-Monotone-Source-Audit.json",
+      "sha256": "0de9202069b7f86899fbea67449ff683c17341a73495bf0ca8dc5ae7718ba1c1"
+    },
+    {
+      "bytes": 8317,
+      "local_status": "exact",
+      "path": "ginkgo-visible-root-taper-v4/ginkgo_v46_rounded_root_shoulder_source.py",
+      "sha256": "e3092fc04c004a42e91b59336248df8f7cfac7fa533da8bd4c05de8f166cf77a"
+    },
+    {
+      "bytes": 333338,
+      "local_status": "missing",
+      "path": "ginkgo-visible-root-taper-v4/Ginkgo-V46-Rounded-Root-Shoulder-Basal-Cambial-Source-Proof.json",
+      "sha256": "e8dd21f1cff029a1ed1023a7219b99bf352f85e5d00151819597f5986c625416"
+    },
+    {
+      "bytes": 5869,
+      "local_status": "exact",
+      "path": "ginkgo-visible-root-taper-v4/ginkgo_v47_gradual_root_grade_recession_source.py",
+      "sha256": "0c1151f428d4ac57ac23bc32fc8fca1a4ced77e4a341ea8888d7298bccc41152"
+    },
+    {
+      "bytes": 651257,
+      "local_status": "missing",
+      "path": "ginkgo-visible-root-taper-v4/Ginkgo-V47-Gradual-Root-Grade-Recession-Source-Proof.json",
+      "sha256": "2dd6f05ac4e61fd26e6ffd3fcc4d89e7913cc16d88c358c42f94ab7e82df073f"
+    },
+    {
+      "bytes": 9897,
+      "local_status": "exact",
+      "path": "ginkgo-physical-cortex-v5/ginkgo_physical_cortex_v51_prebirth.py",
+      "sha256": "a0f0d1d7f32ced9790738f2f4476681bfc50f5ab73c59d2ee0690bbe2684be49"
+    },
+    {
+      "bytes": 9984,
+      "local_status": "exact",
+      "path": "ginkgo-physical-cortex-v5/ginkgo_v57_connected_longitudinal_physical_cortex_ribbons_source.py",
+      "sha256": "9453da2fd356ccc4c5a2e5832f6478e09876590c8e1822f95a65af1b988499b1"
+    },
+    {
+      "bytes": 965,
+      "local_status": "exact",
+      "path": "ginkgo-physical-cortex-v5/Ginkgo-V57-Connected-Longitudinal-Physical-Cortex-Ribbons-Source-Proof.json",
+      "sha256": "8b17f0aaec8e5e3edb31b3c789ff94bdeb8a747e3aca517e8434648add659e1c"
+    },
+    {
+      "bytes": 7986,
+      "local_status": "exact",
+      "path": "ginkgo-physical-cortex-v5/audit_pair_connected_physical_cortex_ribbon_interiors_source.py",
+      "sha256": "d3c2f1a3c27ae689eff1fbde3d0ca91335b9923ca796f3e630be64cd812a98db"
+    },
+    {
+      "bytes": 3368,
+      "local_status": "exact",
+      "path": "ginkgo-physical-cortex-v5/Ginkgo-V57-Actual-Strict-Source-Partial-Negative-And-Safety-Hold-Receipt.json",
+      "sha256": "4813ffb8209890f3474b44cf8624c94c0c365e3f98ad52941af5e2663ade49d9"
+    },
+    {
+      "bytes": 6987,
+      "local_status": "exact",
+      "path": "ginkgo-physical-cortex-v5/diagnose_ginkgo_v57_actual_partial_held_dates_only_wood_faces_source.py",
+      "sha256": "a15d7a8df058730b59d702c0de64703edce94a4cbb26587d2ba2d762e40cdce5"
+    },
+    {
+      "bytes": 13214,
+      "local_status": "exact",
+      "path": "ginkgo-physical-cortex-v5/Ginkgo-V57-Actual-Partial-Held-Dates-Wood-Face-Forensics-Source-Receipt.json",
+      "sha256": "e9440090a7a629f77268570e5bff24fd8a2e6603fa49f581df2c5776533f47e5"
+    },
+    {
+      "bytes": 7257,
+      "local_status": "exact",
+      "path": "ginkgo-physical-cortex-v5/ginkgo_v571_connected_cortex_true_triangle_halfspace_support_source.py",
+      "sha256": "34b0d690918a356a82a37852e09c3b38f13ea1e49c7f73048c096455915d0669"
+    },
+    {
+      "bytes": 8733,
+      "local_status": "exact",
+      "path": "ginkgo-physical-cortex-v5/audit_ginkgo_v571_connected_true_halfspace_ribbon_interiors_source.py",
+      "sha256": "4f9b7695e4430a5610581b54ccae7fd744c3c089afb14597f6753b97f96cd738"
+    }
+  ],
+  "ginkgo_root_proof_missing_remote_confirmed": [
+    "ginkgo-visible-root-taper-v4/Ginkgo-V46-Rounded-Root-Shoulder-Basal-Cambial-Source-Proof.json",
+    "ginkgo-visible-root-taper-v4/Ginkgo-V47-Gradual-Root-Grade-Recession-Source-Proof.json"
+  ],
+  "previous_local_preflight_receipt_sha256": "476a23b54453383fa19672fa3694a28f2f0b1966c3ed6313e1618b24c345be4b",
+  "previous_lost_unpublished_latest_source_404": [
+    "paired-cambial-branch-emergence-v1/Sweetgum-V40-Actual-Young-Short-Lateral-Taper-And-Root-Grade-Material-Readable-Source-Closure.json",
+    "ginkgo-tagged-shoot-anatomy-v1/Ginkgo-V60-Actual-Juvenile-Subordinate-Lateral-And-Long-Shoot-Leaf-Display-Source-Proof-Exact-Pin.json",
+    "ginkgo-physical-cortex-v5/Ginkgo-V572-Actual-Point-Geometry-Exact-Deterministic-Cold-Reconstruction-Manifest.json"
+  ],
+  "schema": "anuxeve.dec28-rare-tree-source-cold-resume-input-status",
+  "scope": "Actual Ginkgo V3 base source reconstruction completed from surviving exact ordinary source; Sweetgum all 17 input files rehydrated and ready for distinct cold replay. Root V46 and V47 proofs absent at remote, need exact source rederivation before V572 plan; no full strict/native/visual acceptance. Preserve prior memory holds.",
+  "source_ref": "9c34115ae2722fca7a66640d63c0547e462189b1",
+  "sweetgum_17_exact_inputs": [
+    {
+      "bytes": 22389,
+      "local_status": "exact",
+      "path": "paired-native-source-reconstruction-basal-roots-v1/reconstructed_cambial_geometry.py",
+      "sha256": "f1cbf956abc7b5de86c64159af77c5259f5b1e0487bf658109695de205ee4cd8"
+    },
+    {
+      "bytes": 10766,
+      "local_status": "exact",
+      "path": "paired-native-source-reconstruction-basal-roots-v1/reconstructed_source_cache.py",
+      "sha256": "0ea00ed0ec3066d2689a3162b82da05c5bf5456df2ba4f25549ed2b73c310ca6"
+    },
+    {
+      "bytes": 5894,
+      "local_status": "exact",
+      "path": "paired-native-source-reconstruction-basal-roots-v1/reconstructed_bark_assembly.py",
+      "sha256": "310fec6aabfa97c5f3961ed61ff407bb7d1b40f20ce7a449734347901fadfff2"
+    },
+    {
+      "bytes": 6242,
+      "local_status": "exact",
+      "path": "paired-native-source-reconstruction-basal-roots-v1/prepare_native_sweetgum_stage.py",
+      "sha256": "4247aeaf379519eac2e86d937024f316fdb6d8c6ddc0a542d8bcee309ea447c6"
+    },
+    {
+      "bytes": 29401,
+      "local_status": "exact",
+      "path": "paired-native-source-reconstruction-basal-roots-v1/sweetgum-reconstructed-basal-roots-v1-source-audit.json",
+      "sha256": "04c88419ed25c3d063aa9b8fa1b01dd0deba52bad0af1ad5c97a920a0bfcbeb9"
+    },
+    {
+      "bytes": 161211,
+      "local_status": "exact",
+      "path": "paired-native-source-reconstruction-basal-roots-v1/sweetgum-exact-local-root-lifecycle-v1.json",
+      "sha256": "b54e63198f4b21943db837cfee8efa762e951448f68c3281a08d4295f3073d72"
+    },
+    {
+      "bytes": 19121,
+      "local_status": "exact",
+      "path": "american-sweetgum-v4-cambial-crown/botanical_geometry.py",
+      "sha256": "f8a2cccd8f3057bb600c48934014ccfccf306254149ea4a5575ce2bb68e58dcf"
+    },
+    {
+      "bytes": 8002,
+      "local_status": "exact",
+      "path": "american-sweetgum-v4-cambial-crown/botanical_nodes.py",
+      "sha256": "c96dc43a3639a5c87a79cb49212adb1eec776b8288ca36c549ee0d2e80e9d937"
+    },
+    {
+      "bytes": 5283,
+      "local_status": "exact",
+      "path": "american-sweetgum-v4-cambial-crown/botanical_presets.py",
+      "sha256": "857d9d0ba8be609e428f0e7b53b145c8c76be55ffea6fd9bd1e078d9d45e2748"
+    },
+    {
+      "bytes": 17913,
+      "local_status": "exact",
+      "path": "american-sweetgum-v4-cambial-crown/cambial_geometry.py",
+      "sha256": "c60c94e35358a8b8d5da2cf6ee58672907bb214e302c9bd2efac711069f3ec67"
+    },
+    {
+      "bytes": 27955,
+      "local_status": "exact",
+      "path": "american-sweetgum-v4-cambial-crown/author_rare_tree.py",
+      "sha256": "59ad1e8897685c020f8b39c54d7f86feae2d74509f81fd1c18c6961aa36a25d5"
+    },
+    {
+      "bytes": 9867,
+      "local_status": "exact",
+      "path": "grounded-cambial-pair-v52-v41-source/grounded_bark.py",
+      "sha256": "3165cb306535a35afc29c6e187a5b6a5f30b97caf7527ca63d391de99efdf3bc"
+    },
+    {
+      "bytes": 13291,
+      "local_status": "exact",
+      "path": "paired-r4-curvilinear-root-source-study/paired_root_r4_curvilinear_grain.py",
+      "sha256": "de4b8c7cfd11d447a7f191e2b49c8fab4eb7e90be580963c23e906e12b2e6191"
+    },
+    {
+      "bytes": 14258,
+      "local_status": "exact",
+      "path": "paired-native-r7-living-stratified-bark-source-study/r7_native_bark_stratified_atlas_v2.py",
+      "sha256": "2ba468821ccd4c138297e653c7eb8951b6c7800241ae7b0b44f8cd9f166e5227"
+    },
+    {
+      "bytes": 3128,
+      "local_status": "exact",
+      "path": "paired-native-source-reconstruction-basal-roots-v1/sweetgum-native-source-stage-manifest.json",
+      "sha256": "90be7489da8dcb5c5b2dd5763491ea86b28f24059553744da936e503ddde91bb"
+    },
+    {
+      "bytes": 5008,
+      "local_status": "exact",
+      "path": "paired-native-source-reconstruction-basal-roots-v1/sweetgum-Reconstructed-Cambial-Source-Cache-Manifest.json",
+      "sha256": "6fd14674c54216f47101f4df4838010f16abbfa81db5b733e71275784d241ceb"
+    },
+    {
+      "bytes": 16503,
+      "local_status": "exact",
+      "path": "paired-native-source-reconstruction-basal-roots-v1/sweetgum-Reconstructed-Living-Bark-Source-Manifest.json",
+      "sha256": "608278db77b4e19b77473f2577f994232822e31ecf044a4c2229ae3256fa7240"
+    }
+  ]
+}
