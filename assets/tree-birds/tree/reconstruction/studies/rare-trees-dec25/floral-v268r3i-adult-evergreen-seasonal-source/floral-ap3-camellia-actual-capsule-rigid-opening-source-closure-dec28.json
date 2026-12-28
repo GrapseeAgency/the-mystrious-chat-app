@@ -1,0 +1,73 @@
+{
+  "scope": "All eight actual original Cam closed-to-open valve donor variants; true rigid geometry, original endpoint/delay/seed release clocks. Prior chord diagnosis kept; zero added nonbasal or seed contacts across actual opening samples. Local source, no native/world seed/whole lifecycle.",
+  "actual_variants": 8,
+  "maximum_old_chord_shrink_m": 0.0031724384028584164,
+  "maximum_new_rigid_radius_error_m": 2.0816681711721685e-17,
+  "files": [
+    {
+      "path": "floral_ap3_camellia_actual_capsule_opening_geometry_dec28.py",
+      "bytes": 1448,
+      "sha256": "2be904aeb0ecc27efa26be9fe3542f04539a6fddae5887f35e05a8a2e9f08ad9"
+    },
+    {
+      "path": "audit_floral_ap3_camellia_actual_capsule_opening_geometry_dec28.py",
+      "bytes": 3041,
+      "sha256": "8426b2f1facafed94d599ee521f97c286e9043e656f79f5d2ca59bca027e7dce"
+    },
+    {
+      "path": "floral-ap3-camellia-actual-capsule-opening-variant0-dec28-proof.json",
+      "bytes": 55573,
+      "sha256": "449e6082d438be5c124ac46bbbbce19fc0678f4239c82754e99609513e39d693"
+    },
+    {
+      "path": "floral_ap3_camellia_actual_capsule_rigid_opening_dec28.py",
+      "bytes": 923,
+      "sha256": "01f04c6b416f66ad46deed5b6ee25595bd24adb3446731c829d6a77e483c36db"
+    },
+    {
+      "path": "audit_floral_ap3_camellia_actual_capsule_rigid_opening_dec28.py",
+      "bytes": 4301,
+      "sha256": "2a58bf08acd5b7032d641a2084489bb6dbd1262cc223f9f7fd9f7a393f7fce90"
+    },
+    {
+      "path": "floral-ap3-camellia-actual-capsule-rigid-opening-variant0-dec28-proof.json",
+      "bytes": 62741,
+      "sha256": "26407d49f51c32869e56888df0d7eb5787e1fe8b9c70a636f1e0236e05df7601"
+    },
+    {
+      "path": "floral-ap3-camellia-actual-capsule-rigid-opening-variant1-dec28-proof.json",
+      "bytes": 62741,
+      "sha256": "e2f23daf8a0a0569fecf727a819559cd726e2d4c17750c9027004988fc821cf6"
+    },
+    {
+      "path": "floral-ap3-camellia-actual-capsule-rigid-opening-variant2-dec28-proof.json",
+      "bytes": 62042,
+      "sha256": "ac99c0c07c900d64b25fa2321feab9bdcbd4cbe6cdd155f37656a834db28b413"
+    },
+    {
+      "path": "floral-ap3-camellia-actual-capsule-rigid-opening-variant3-dec28-proof.json",
+      "bytes": 62043,
+      "sha256": "e291994632270e836ed3b65ab8e9277ff31d7ff277cfe4c8d7c8a5de631c94c6"
+    },
+    {
+      "path": "floral-ap3-camellia-actual-capsule-rigid-opening-variant4-dec28-proof.json",
+      "bytes": 61345,
+      "sha256": "e41da870001a9d56811a33359b9de2fdf352081d197c22d6eb6c1d53a24a477a"
+    },
+    {
+      "path": "floral-ap3-camellia-actual-capsule-rigid-opening-variant5-dec28-proof.json",
+      "bytes": 62043,
+      "sha256": "8707217a3c90625c647ef23a313dea9a3abd30c8252dfc1c720ec10bde8d6ba0"
+    },
+    {
+      "path": "floral-ap3-camellia-actual-capsule-rigid-opening-variant6-dec28-proof.json",
+      "bytes": 62741,
+      "sha256": "9c073f82a0c7e99ed1572250a32363495d8f222f8596fbde0e53891a399e7379"
+    },
+    {
+      "path": "floral-ap3-camellia-actual-capsule-rigid-opening-variant7-dec28-proof.json",
+      "bytes": 62739,
+      "sha256": "849d50b71f418c4f2c498986d0001c79038b305897250ea723e0f0eee2977c0f"
+    }
+  ]
+}

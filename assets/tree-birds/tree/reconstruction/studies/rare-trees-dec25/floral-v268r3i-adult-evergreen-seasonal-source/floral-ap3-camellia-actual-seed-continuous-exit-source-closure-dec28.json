@@ -1,0 +1,64 @@
+{
+  "scope": "All eight original Cam fruit donor variants, 24 real representative seed local exit paths, conservative complete continuous rigid valve/stalk envelope and exact relative moving peer swept volume. Original original release 170 site clocks unchanged. Local exit only, external flight/ground/native/art held. Old harness index failure preserved.",
+  "actual_original_site_clocks": 170,
+  "actual_seed_exits": 24,
+  "actual_moving_peer_checks": 24,
+  "actual_continuous_valve_triangle_envelopes": 22976,
+  "files": [
+    {
+      "path": "floral_ap3_camellia_actual_seed_continuous_exit_dec28.py",
+      "bytes": 1424,
+      "sha256": "95af58d0773b00a9ec3aae34777c0ab7eddba556b669b99cd88dbaec43287f53"
+    },
+    {
+      "path": "audit_floral_ap3_camellia_actual_seed_continuous_exit_dec28.py",
+      "bytes": 5541,
+      "sha256": "622fe27bd524ab524e242cfd16dd85796e242707ae0e0b9fe1dfde19b6a32c12"
+    },
+    {
+      "path": "audit_floral_ap3_camellia_actual_seed_continuous_exit_v2_dec28.py",
+      "bytes": 5434,
+      "sha256": "1cc44c846ac683cfe9d6578ae76439e9ca4e047f085e7672875a8aa2dc586cab"
+    },
+    {
+      "path": "floral-ap3-camellia-actual-seed-continuous-exit-variant0-v2-dec28-proof.json",
+      "bytes": 5016,
+      "sha256": "6240b8b0b6515e86a81e339dfa2fc2ac54581df8eb4279ac12ffff0abd6b1c83"
+    },
+    {
+      "path": "floral-ap3-camellia-actual-seed-continuous-exit-variant1-v2-dec28-proof.json",
+      "bytes": 5022,
+      "sha256": "3c50d275920439a46cf24634907f02568485ab7e54528ed40a8b5aaa19398358"
+    },
+    {
+      "path": "floral-ap3-camellia-actual-seed-continuous-exit-variant2-v2-dec28-proof.json",
+      "bytes": 5386,
+      "sha256": "2fe7928d1cd0fa569c43532a926775d89ecf6de9b9984b47b6c71c5e210ae9ba"
+    },
+    {
+      "path": "floral-ap3-camellia-actual-seed-continuous-exit-variant3-v2-dec28-proof.json",
+      "bytes": 4709,
+      "sha256": "18da324997e131c009fd07b89e42ac971f4b9f209fc8fd9a47238eb644a86066"
+    },
+    {
+      "path": "floral-ap3-camellia-actual-seed-continuous-exit-variant4-v2-dec28-proof.json",
+      "bytes": 5008,
+      "sha256": "d4a2c1914ce55beac90b3201e81366f59be57cf25c540ceb742f973c8750a16a"
+    },
+    {
+      "path": "floral-ap3-camellia-actual-seed-continuous-exit-variant5-v2-dec28-proof.json",
+      "bytes": 4770,
+      "sha256": "b35c8246703b8fb504ced089c81d29fdce8a3e050bf1afca81e4276bbd1ac99c"
+    },
+    {
+      "path": "floral-ap3-camellia-actual-seed-continuous-exit-variant6-v2-dec28-proof.json",
+      "bytes": 4837,
+      "sha256": "86f31091e48d0a9b8e903ba8a961662a9c702bc5520331923ab66f0a7dbce6ec"
+    },
+    {
+      "path": "floral-ap3-camellia-actual-seed-continuous-exit-variant7-v2-dec28-proof.json",
+      "bytes": 5993,
+      "sha256": "cfb2bb9a371e62e084fb4396483ef0fe9a0e93a198e4a51a17f70d95d8d25dac"
+    }
+  ]
+}

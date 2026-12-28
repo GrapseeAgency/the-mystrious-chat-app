@@ -1,0 +1,2698 @@
+{
+  "actual_added_nonseam_pairs": 52,
+  "actual_allowed_true_basal_contacts": [
+    {
+      "actual_pairs": [
+        [
+          240,
+          1
+        ],
+        [
+          242,
+          0
+        ]
+      ],
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.58208
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          1
+        ],
+        [
+          242,
+          0
+        ]
+      ],
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.58208
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          1
+        ],
+        [
+          242,
+          0
+        ]
+      ],
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.69632
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          3
+        ],
+        [
+          242,
+          2
+        ]
+      ],
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.69632
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          5
+        ],
+        [
+          242,
+          4
+        ]
+      ],
+      "diagonal": 0,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.69632
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          1
+        ],
+        [
+          242,
+          0
+        ]
+      ],
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.69632
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          3
+        ],
+        [
+          242,
+          2
+        ]
+      ],
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.69632
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          5
+        ],
+        [
+          242,
+          4
+        ]
+      ],
+      "diagonal": 1,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.69632
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          1
+        ],
+        [
+          242,
+          0
+        ]
+      ],
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.74
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          3
+        ],
+        [
+          242,
+          2
+        ]
+      ],
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.74
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          5
+        ],
+        [
+          242,
+          4
+        ]
+      ],
+      "diagonal": 0,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.74
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          1
+        ],
+        [
+          242,
+          0
+        ]
+      ],
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.74
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          3
+        ],
+        [
+          242,
+          2
+        ]
+      ],
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.74
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          5
+        ],
+        [
+          242,
+          4
+        ]
+      ],
+      "diagonal": 1,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.74
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          1
+        ],
+        [
+          242,
+          0
+        ]
+      ],
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.8362962962962963
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          3
+        ],
+        [
+          242,
+          2
+        ]
+      ],
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.8362962962962963
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          5
+        ],
+        [
+          242,
+          4
+        ]
+      ],
+      "diagonal": 0,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.8362962962962963
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          1
+        ],
+        [
+          242,
+          0
+        ]
+      ],
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.8362962962962963
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          3
+        ],
+        [
+          242,
+          2
+        ]
+      ],
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.8362962962962963
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          5
+        ],
+        [
+          242,
+          4
+        ]
+      ],
+      "diagonal": 1,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.8362962962962963
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          1
+        ],
+        [
+          242,
+          0
+        ]
+      ],
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 1.0
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          3
+        ],
+        [
+          242,
+          2
+        ]
+      ],
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 1.0
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          5
+        ],
+        [
+          242,
+          4
+        ]
+      ],
+      "diagonal": 0,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 1.0
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          1
+        ],
+        [
+          242,
+          0
+        ]
+      ],
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 1.0
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          3
+        ],
+        [
+          242,
+          2
+        ]
+      ],
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 1.0
+    },
+    {
+      "actual_pairs": [
+        [
+          240,
+          5
+        ],
+        [
+          242,
+          4
+        ]
+      ],
+      "diagonal": 1,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 1.0
+    }
+  ],
+  "actual_contact_rows": [
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 1698,
+      "actual_pairs": 958,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.0
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 1636,
+      "actual_pairs": 958,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.0
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 50,
+      "actual_pairs": 8,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.0
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 1698,
+      "actual_pairs": 958,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.0
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 52,
+      "actual_pairs": 8,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.0
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 50,
+      "actual_pairs": 8,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.0
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 1698,
+      "actual_pairs": 958,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.0
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 1636,
+      "actual_pairs": 958,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.0
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 50,
+      "actual_pairs": 8,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.0
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 1698,
+      "actual_pairs": 958,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.0
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 52,
+      "actual_pairs": 8,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.0
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 50,
+      "actual_pairs": 8,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.0
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 712,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.031720116618075805
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 270,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.031720116618075805
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 45,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.031720116618075805
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 1698,
+      "actual_pairs": 958,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.031720116618075805
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 52,
+      "actual_pairs": 8,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.031720116618075805
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 50,
+      "actual_pairs": 8,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.031720116618075805
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 704,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.031720116618075805
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 268,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.031720116618075805
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 45,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.031720116618075805
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 1698,
+      "actual_pairs": 958,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.031720116618075805
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 52,
+      "actual_pairs": 8,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.031720116618075805
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 50,
+      "actual_pairs": 8,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.031720116618075805
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 560,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.06344023323615161
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 258,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.06344023323615161
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 45,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.06344023323615161
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 964,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.06344023323615161
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 52,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.06344023323615161
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 50,
+      "actual_pairs": 8,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.06344023323615161
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 582,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.06344023323615161
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 256,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.06344023323615161
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 45,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.06344023323615161
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 953,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.06344023323615161
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 52,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.06344023323615161
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 50,
+      "actual_pairs": 8,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.06344023323615161
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 409,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.1287463556851312
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 225,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.1287463556851312
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 45,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.1287463556851312
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 536,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.1287463556851312
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 52,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.1287463556851312
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.1287463556851312
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 412,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.1287463556851312
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 225,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.1287463556851312
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 45,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.1287463556851312
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 518,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.1287463556851312
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 52,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.1287463556851312
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.1287463556851312
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 352,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.19405247813411078
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 225,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.19405247813411078
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 45,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.19405247813411078
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 381,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.19405247813411078
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 52,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.19405247813411078
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.19405247813411078
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 355,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.19405247813411078
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 225,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.19405247813411078
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 45,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.19405247813411078
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 400,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.19405247813411078
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 52,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.19405247813411078
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.19405247813411078
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 327,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.24816326530612243
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 225,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.24816326530612243
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 45,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.24816326530612243
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 338,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.24816326530612243
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 50,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.24816326530612243
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.24816326530612243
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 329,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.24816326530612243
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 225,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.24816326530612243
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 44,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.24816326530612243
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 362,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.24816326530612243
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 50,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.24816326530612243
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.24816326530612243
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 315,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.3022740524781341
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 225,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.3022740524781341
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 45,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.3022740524781341
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 292,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.3022740524781341
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 47,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.3022740524781341
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.3022740524781341
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 298,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.3022740524781341
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 225,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.3022740524781341
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 44,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.3022740524781341
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 328,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.3022740524781341
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 47,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.3022740524781341
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.3022740524781341
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 311,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.32
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 225,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.32
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 49,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.32
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 292,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.32
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 47,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.32
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 45,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.32
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 285,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.32
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 225,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.32
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 43,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.32
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 321,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.32
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 47,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.32
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.32
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 303,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.39392000000000005
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 225,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.39392000000000005
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 51,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.39392000000000005
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 281,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.39392000000000005
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 47,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.39392000000000005
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 45,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.39392000000000005
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 274,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.39392000000000005
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 225,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.39392000000000005
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 47,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.39392000000000005
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 312,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.39392000000000005
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 47,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.39392000000000005
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.39392000000000005
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 290,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.46784000000000003
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 225,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.46784000000000003
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.46784000000000003
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 278,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.46784000000000003
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 44,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.46784000000000003
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 48,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.46784000000000003
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 263,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.46784000000000003
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 225,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.46784000000000003
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.46784000000000003
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 304,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.46784000000000003
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 44,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.46784000000000003
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 52,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.46784000000000003
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 285,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.58208
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 225,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.58208
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          1
+        ],
+        [
+          242,
+          0
+        ]
+      ],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.58208
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 270,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.58208
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 39,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.58208
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.58208
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 263,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.58208
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 225,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.58208
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          1
+        ],
+        [
+          242,
+          0
+        ]
+      ],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.58208
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 290,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.58208
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 39,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.58208
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.58208
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 257,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.69632
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 225,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.69632
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          1
+        ],
+        [
+          242,
+          0
+        ]
+      ],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.69632
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 240,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.69632
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          3
+        ],
+        [
+          242,
+          2
+        ]
+      ],
+      "actual_narrow_pair_tests": 39,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.69632
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          5
+        ],
+        [
+          242,
+          4
+        ]
+      ],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.69632
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 241,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.69632
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 225,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.69632
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          1
+        ],
+        [
+          242,
+          0
+        ]
+      ],
+      "actual_narrow_pair_tests": 43,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.69632
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 261,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.69632
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          3
+        ],
+        [
+          242,
+          2
+        ]
+      ],
+      "actual_narrow_pair_tests": 39,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.69632
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          5
+        ],
+        [
+          242,
+          4
+        ]
+      ],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.69632
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 254,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.74
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 225,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.74
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          1
+        ],
+        [
+          242,
+          0
+        ]
+      ],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.74
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 240,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.74
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          3
+        ],
+        [
+          242,
+          2
+        ]
+      ],
+      "actual_narrow_pair_tests": 39,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.74
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          5
+        ],
+        [
+          242,
+          4
+        ]
+      ],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.74
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 239,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.74
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 225,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.74
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          1
+        ],
+        [
+          242,
+          0
+        ]
+      ],
+      "actual_narrow_pair_tests": 43,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.74
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 261,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.74
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          3
+        ],
+        [
+          242,
+          2
+        ]
+      ],
+      "actual_narrow_pair_tests": 39,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.74
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          5
+        ],
+        [
+          242,
+          4
+        ]
+      ],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.74
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 253,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.8362962962962963
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 248,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.8362962962962963
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          1
+        ],
+        [
+          242,
+          0
+        ]
+      ],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.8362962962962963
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 237,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.8362962962962963
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          3
+        ],
+        [
+          242,
+          2
+        ]
+      ],
+      "actual_narrow_pair_tests": 39,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.8362962962962963
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          5
+        ],
+        [
+          242,
+          4
+        ]
+      ],
+      "actual_narrow_pair_tests": 43,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.8362962962962963
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 245,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 0.8362962962962963
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 254,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 0.8362962962962963
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          1
+        ],
+        [
+          242,
+          0
+        ]
+      ],
+      "actual_narrow_pair_tests": 45,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 0.8362962962962963
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 250,
+      "actual_pairs": 196,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 0.8362962962962963
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          3
+        ],
+        [
+          242,
+          2
+        ]
+      ],
+      "actual_narrow_pair_tests": 39,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 0.8362962962962963
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          5
+        ],
+        [
+          242,
+          4
+        ]
+      ],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 0.8362962962962963
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 263,
+      "actual_pairs": 201,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 1.0
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 253,
+      "actual_pairs": 201,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 1.0
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          1
+        ],
+        [
+          242,
+          0
+        ]
+      ],
+      "actual_narrow_pair_tests": 42,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 1.0
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 257,
+      "actual_pairs": 201,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 1.0
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          3
+        ],
+        [
+          242,
+          2
+        ]
+      ],
+      "actual_narrow_pair_tests": 39,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 1.0
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          5
+        ],
+        [
+          242,
+          4
+        ]
+      ],
+      "actual_narrow_pair_tests": 45,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 0,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 1.0
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 255,
+      "actual_pairs": 201,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-1",
+      "progress": 1.0
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 250,
+      "actual_pairs": 201,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "valve-2",
+      "progress": 1.0
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          1
+        ],
+        [
+          242,
+          0
+        ]
+      ],
+      "actual_narrow_pair_tests": 37,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-0",
+      "part_b": "actual-stalk",
+      "progress": 1.0
+    },
+    {
+      "actual_added_pairs": 0,
+      "actual_first_pairs": [],
+      "actual_narrow_pair_tests": 270,
+      "actual_pairs": 201,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "valve-2",
+      "progress": 1.0
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          3
+        ],
+        [
+          242,
+          2
+        ]
+      ],
+      "actual_narrow_pair_tests": 39,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-1",
+      "part_b": "actual-stalk",
+      "progress": 1.0
+    },
+    {
+      "actual_added_pairs": 2,
+      "actual_first_pairs": [
+        [
+          240,
+          5
+        ],
+        [
+          242,
+          4
+        ]
+      ],
+      "actual_narrow_pair_tests": 46,
+      "actual_pairs": 6,
+      "actual_seed_or_wall": false,
+      "diagonal": 1,
+      "part_a": "valve-2",
+      "part_b": "actual-stalk",
+      "progress": 1.0
+    }
+  ],
+  "actual_forbidden_contacts": [],
+  "actual_previous_chord_radial_shrink_m": 0.0027128090932847376,
+  "actual_rigid_distance_error_m": 1.0408340855860843e-17,
+  "actual_role_source": [
+    {
+      "faces": 260,
+      "name": "valve-0",
+      "vertices": 238
+    },
+    {
+      "faces": 260,
+      "name": "valve-1",
+      "vertices": 238
+    },
+    {
+      "faces": 260,
+      "name": "valve-2",
+      "vertices": 238
+    },
+    {
+      "faces": 35,
+      "name": "seed-0",
+      "vertices": 30
+    },
+    {
+      "faces": 35,
+      "name": "seed-1",
+      "vertices": 30
+    },
+    {
+      "faces": 35,
+      "name": "seed-2",
+      "vertices": 30
+    },
+    {
+      "faces": 8,
+      "name": "actual-stalk",
+      "vertices": 12
+    }
+  ],
+  "actual_unique_original_progress": [
+    0.0,
+    0.031720116618075805,
+    0.06344023323615161,
+    0.1287463556851312,
+    0.19405247813411078,
+    0.24816326530612243,
+    0.3022740524781341,
+    0.32,
+    0.39392000000000005,
+    0.46784000000000003,
+    0.58208,
+    0.69632,
+    0.74,
+    0.8362962962962963,
+    1.0
+  ],
+  "native_acceptance": false,
+  "pass_local": true,
+  "scope": "Actual original Cam local valve/seed/source stalk geometry, original opening clock sample diagnosis, only original geometry; no added correction or native accept",
+  "variant": 3
+}

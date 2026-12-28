@@ -1,0 +1,167 @@
+{
+  "actualAllRowsReconstructibleByPinnedSourceAudit": true,
+  "actualAllRowsSHA256": "108c3949cb93ecc3c27edab395770fc9d97f1eb942fb12f97f66a545598709fe",
+  "actualAxisMonotoneSourceSamples": 7524,
+  "actualAxisUnitPowerErrorMax": 1.532107773982716e-14,
+  "actualFirstAndLastSourceRows": [
+    {
+      "actualAxisLocalCandidateHeldForHostClearance": true,
+      "actualCupuleActorSHA256": "c29173ff4c78b6b291a35193174f72c437b6d60f88b54920b485e6408eb3558b",
+      "actualCupuleIndex": 0,
+      "actualFemaleActorSHA256": "1b4c4fc8c64a8531d6a23b998d845901533280e194b072c585c37510036703b8",
+      "actualFemaleCupuleOldOverlapFrames": 3.804417140027965,
+      "actualFemaleIndex": 0,
+      "actualOriginalFemaleAndCupuleAxisAngleDegrees": 146.01887098488422,
+      "actualOriginalFemaleAxis": [
+        -0.07298378515317544,
+        0.08695086533127779,
+        -0.993535562585888
+      ],
+      "actualOriginalFemaleEnd": 406.0,
+      "actualOriginalFruitBirthFullEnd": [
+        402.19558285997203,
+        546.1296649025074,
+        647.0
+      ],
+      "actualOriginalGreenPigmentArtistKeysMapped": [
+        [
+          402.19558285997203,
+          0.8
+        ],
+        [
+          459.34588014156697,
+          0.68
+        ],
+        [
+          498.50441716784496,
+          0.46
+        ],
+        [
+          546.1296649025074,
+          0.0
+        ]
+      ],
+      "actualOriginalMatureCupuleAxis": [
+        -0.2964915510552519,
+        0.35323184284783854,
+        0.8873105574437684
+      ],
+      "actualOriginalNormal": [
+        -0.40176844039205684,
+        0.47865582035199905,
+        0.7806860610694218
+      ],
+      "actualOriginalOwner": "arm/01/06",
+      "actualOriginalSeat": 0.71,
+      "actualOriginalValveShapeArtistKeysMapped": [
+        [
+          546.1296649025074,
+          0.0
+        ],
+        [
+          568.3158690962554,
+          0.2
+        ],
+        [
+          586.0648324512538,
+          0.96
+        ],
+        [
+          626.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "actualAxisLocalCandidateHeldForHostClearance": true,
+      "actualCupuleActorSHA256": "8cf673b472e7c270611eb2dfd1173903973004a731205aacdacf5ca110d20de9",
+      "actualCupuleIndex": 227,
+      "actualFemaleActorSHA256": "5f78fd371a7a73d2bb69e76ac053d71273321565e17704c610a1373f0a35622e",
+      "actualFemaleCupuleOldOverlapFrames": 1.6035853738380297,
+      "actualFemaleIndex": 227,
+      "actualOriginalFemaleAndCupuleAxisAngleDegrees": 56.337062172642604,
+      "actualOriginalFemaleAxis": [
+        -0.06971096468322997,
+        0.0660682114306819,
+        -0.9953770003577962
+      ],
+      "actualOriginalFemaleEnd": 406.0,
+      "actualOriginalFruitBirthFullEnd": [
+        404.39641462616197,
+        547.3227669055799,
+        647.0
+      ],
+      "actualOriginalGreenPigmentArtistKeysMapped": [
+        [
+          404.39641462616197,
+          0.8
+        ],
+        [
+          461.1465839135779,
+          0.68
+        ],
+        [
+          500.0309591660666,
+          0.46
+        ],
+        [
+          547.3227669055799,
+          0.0
+        ]
+      ],
+      "actualOriginalMatureCupuleAxis": [
+        -0.7853710487229926,
+        0.39625752798130986,
+        -0.4755757430167022
+      ],
+      "actualOriginalNormal": [
+        -0.5682862583921989,
+        0.29610293477778443,
+        -0.7677068324162407
+      ],
+      "actualOriginalOwner": "arm/12/04/04/01/00",
+      "actualOriginalSeat": 0.71,
+      "actualOriginalValveShapeArtistKeysMapped": [
+        [
+          547.3227669055799,
+          0.0
+        ],
+        [
+          569.1775538762522,
+          0.2
+        ],
+        [
+          586.66138345279,
+          0.96
+        ],
+        [
+          626.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "actualFruitLateMaturityPastOldValveStartCount": 209,
+  "actualFullReceiptBytes": 396992,
+  "actualFullReceiptSHA256": "7fa9dc9be960ffeed7e05b27bb2a74bc0c3b4d657701817bbc08ace20cc54d67",
+  "actualOriginalAxisAngleDegreesMinMedianMax": [
+    18.54538009588487,
+    103.63649221880284,
+    169.74942314548824
+  ],
+  "actualOriginalAxisAnglesOver90Count": 130,
+  "actualOriginalCupuleGeometryAndActorClockPreserved": true,
+  "actualOriginalCupuleRosterSHA256": "8288685605f07a8a4c66d0e82f563dfbbb61c13158c66c4e673bc6a33bc3c66b",
+  "actualOriginalFemaleRosterSHA256": "5e9d21167e65e8437a9d305a61e9aa98d70179b5fa3ea5cb8ce7b5436401aebb",
+  "actualOriginalGuardReceiptSHA256": "734c0b726a5b0dd935074cd1ac84f99b94a3a2499fc216b7481d796f12202e66",
+  "actualOriginalHeldFemaleAndCupuleGeometryCandidatesNotApplied": true,
+  "actualOriginalMaterialShaderSHA256": "94585e800745fd2baf2a07361d44dc8b1a7d68a6e8eef0475aad3045642c032f",
+  "actualOriginalOverlapFrameRange": [
+    0.003934698003263293,
+    4.978664049512076
+  ],
+  "actualSameSitePairCount": 228,
+  "allActualAxisHostAndPeerClearancePending": true,
+  "kind": "Actual 228 same-site Fagus female-to-cupule original fruit growth/maturation source key mapping. Preserve original mature shape, artist key values, actor clocks/host. Distinct source axis interpolation physically unverified/held; no native or reproductive geometry promotion.",
+  "nativeStarted": false
+}

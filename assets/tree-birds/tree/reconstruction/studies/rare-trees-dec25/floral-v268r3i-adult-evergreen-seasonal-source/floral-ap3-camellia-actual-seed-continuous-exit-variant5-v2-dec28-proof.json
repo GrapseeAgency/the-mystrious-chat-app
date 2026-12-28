@@ -1,0 +1,291 @@
+{
+  "actual_continuous_valve_triangle_envelope_count": 2872,
+  "actual_moving_peer_checks": [
+    {
+      "narrow_tests": 0,
+      "original_seed_pair": [
+        0,
+        1
+      ],
+      "pass_relative_continuous": true
+    },
+    {
+      "narrow_tests": 0,
+      "original_seed_pair": [
+        0,
+        2
+      ],
+      "pass_relative_continuous": true
+    },
+    {
+      "narrow_tests": 0,
+      "original_seed_pair": [
+        1,
+        2
+      ],
+      "pass_relative_continuous": true
+    }
+  ],
+  "actual_original_release_clocks": [
+    [
+      215,
+      604,
+      0.9325925925925926
+    ],
+    [
+      243,
+      595,
+      0.9325925925925926
+    ],
+    [
+      327,
+      601,
+      0.9325925925925926
+    ],
+    [
+      401,
+      595,
+      0.9325925925925926
+    ],
+    [
+      406,
+      595,
+      0.9325925925925926
+    ],
+    [
+      438,
+      600,
+      0.9325925925925926
+    ],
+    [
+      718,
+      602,
+      0.9325925925925926
+    ],
+    [
+      786,
+      601,
+      0.9325925925925926
+    ],
+    [
+      880,
+      596,
+      0.9325925925925926
+    ],
+    [
+      1502,
+      606,
+      0.9325925925925926
+    ],
+    [
+      1563,
+      594,
+      0.9325925925925926
+    ],
+    [
+      1720,
+      596,
+      0.9325925925925926
+    ],
+    [
+      1726,
+      596,
+      0.9325925925925926
+    ],
+    [
+      1817,
+      593,
+      0.9325925925925926
+    ],
+    [
+      2050,
+      602,
+      0.9325925925925926
+    ],
+    [
+      2085,
+      600,
+      0.9325925925925926
+    ]
+  ],
+  "actual_original_release_progress": 0.9325925925925926,
+  "actual_seed_rows": [
+    {
+      "attempts": [
+        {
+          "delta": [
+            0.0,
+            0.0,
+            0.01711491096628348
+          ],
+          "held": null,
+          "narrow_tests": 0
+        }
+      ],
+      "original_center_m": [
+        0.0021,
+        0.0036373066958946417,
+        0.013999999999999997
+      ],
+      "original_seed_ids": [
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279
+      ],
+      "pass_local": true,
+      "seed": 0,
+      "selected_delta_m": [
+        0.0,
+        0.0,
+        0.01711491096628348
+      ]
+    },
+    {
+      "attempts": [
+        {
+          "delta": [
+            0.0,
+            0.0,
+            0.01711491096628348
+          ],
+          "held": null,
+          "narrow_tests": 0
+        }
+      ],
+      "original_center_m": [
+        -0.0042,
+        5.592461414308152e-19,
+        0.013999999999999997
+      ],
+      "original_seed_ids": [
+        518,
+        519,
+        520,
+        521,
+        522,
+        523,
+        524,
+        525,
+        526,
+        527,
+        528,
+        529,
+        530,
+        531,
+        532,
+        533,
+        534,
+        535,
+        536,
+        537,
+        538,
+        539,
+        540,
+        541,
+        542,
+        543,
+        544,
+        545,
+        546,
+        547
+      ],
+      "pass_local": true,
+      "seed": 1,
+      "selected_delta_m": [
+        0.0,
+        0.0,
+        0.01711491096628348
+      ]
+    },
+    {
+      "attempts": [
+        {
+          "delta": [
+            0.0,
+            0.0,
+            0.01711491096628348
+          ],
+          "held": null,
+          "narrow_tests": 0
+        }
+      ],
+      "original_center_m": [
+        0.002099999999999997,
+        -0.003637306695894643,
+        0.013999999999999997
+      ],
+      "original_seed_ids": [
+        786,
+        787,
+        788,
+        789,
+        790,
+        791,
+        792,
+        793,
+        794,
+        795,
+        796,
+        797,
+        798,
+        799,
+        800,
+        801,
+        802,
+        803,
+        804,
+        805,
+        806,
+        807,
+        808,
+        809,
+        810,
+        811,
+        812,
+        813,
+        814,
+        815
+      ],
+      "pass_local": true,
+      "seed": 2,
+      "selected_delta_m": [
+        0.0,
+        0.0,
+        0.01711491096628348
+      ]
+    }
+  ],
+  "native_acceptance": false,
+  "opening_receipt_sha256": "8707217a3c90625c647ef23a313dea9a3abd30c8252dfc1c720ec10bde8d6ba0",
+  "pass_local": true,
+  "prior_harness_indexerror_preserved": true,
+  "scope": "Actual three original local Cam seed exits versus complete conservative continuous remaining rigid valve and stalk envelopes; exact relative moving peer swept volumes. Original release first integer >.9 unchanged. Local exit only, no native/world flight/ground.",
+  "variant": 5
+}

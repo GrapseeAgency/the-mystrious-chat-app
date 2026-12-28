@@ -1,0 +1,466 @@
+{
+  "scope": "Actual qualified fresh grown dry terminal shoot and original fresh species donor connected as one oriented closed structural tissue shell by exact real 7-to-7 ring extension. Old parent/donor exterior vertex geometry unchanged, only internal caps removed and exact original erroneous distal primary cap winding corrected. Source selected bud/anthesis discrete geometry, actual wood strict both fans and conservative known dry foliage bounds. Panicle internal flower contacts, continuous bud expansion, later wet seat readaptations, full coverage, old pre-affine, native/art held.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-dry-reproductive-terminal-growth-v1/fresh-jac-dry-reproductive-terminal-growth.npz": "9c4e6c621a3f0fa0b5abea5f0964addd73cf61a4c50f818e88bffcd3a9f6d6af",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-dry-reproductive-terminal-growth-v1/fresh-jac-dry-reproductive-terminal-growth-receipt.json": "ab54a0ca2bf7fab0a8489402563429dbf4bc5ee3e0c0f181d78c6fd4182c811d",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-reproductive-donors-v1/fresh-jac-mature-reproductive-donors.npz": "beb11b21952c64b5e161b7943131f1a72c28454eb67cbc29350cf208e09aac8c",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-reproductive-donors-v1/fresh-jac-mature-reproductive-donors-receipt.json": "cfb96cab4c0a9d261abe1333d1b60fd565e78955e2909f843666db3d03f638ad",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-static-canopy-seasonal-v3/fresh-jac-mature-static-canopy-seasonal-source.npz": "5a66fdd6077f9d450cd1822ebb696dd606e4640fb386d7162f9f9ef002d96c5c",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-actual-terminal-extension-seats-v1/fresh-jac-actual-terminal-extension-seats-receipt.json": "92fff587c08e55b052187449c6a67c881984b2b384e8497c71615f421f958bae",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-sessile-winged-bipinnate-donors-v3/fresh-jac-mature-sessile-winged-bipinnate-donors.npz": "cb5ddb030302984ad5bae06034839703f42d4ab8ecb433dd040e694cdd969cbc",
+    "structural-realism/native-upper-cambium-source-study/native_changed_triangle_collision_kernel.py": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8"
+  },
+  "actual_source_subset_pass": true,
+  "actual_original_whole_coverage_hold_preserved": true,
+  "actual_new_dry_growth_candidates": 10,
+  "actual_qualified_structural_join_count": 3,
+  "actual_rows": [
+    {
+      "axis": 255,
+      "variant": 3,
+      "actual_old_exterior_source_wood_unchanged_from_qualified_growth": true,
+      "actual_internal_caps_only_removed": [
+        5,
+        7
+      ],
+      "actual_original_primary_tip_cap_face_winding_corrected": 7,
+      "actual_bridge_faces": 14,
+      "actual_stages": [
+        {
+          "stage": "bud",
+          "actual_source_donor_pose": [
+            [
+              0.37366236139670084,
+              -0.49348040201561333,
+              0.7854002356935184
+            ],
+            [
+              0.22396548973413652,
+              0.8696804153929564,
+              0.43988116210732353
+            ],
+            [
+              -0.9001199359438663,
+              0.01153551581149857,
+              0.43548941752823667
+            ]
+          ],
+          "actual_donor_translation": [
+            -0.17152409697005744,
+            2.31576187086257,
+            5.582197518884784
+          ],
+          "actual_checks": [
+            [
+              0,
+              56,
+              0,
+              0
+            ],
+            [
+              1,
+              56,
+              0,
+              0
+            ]
+          ],
+          "actual_min_triangle_area_m2": 2.938560834236192e-09,
+          "actual_flower_bounds": [
+            [
+              -0.17424611747264862,
+              2.3094845581290597,
+              5.5679433565826635
+            ],
+            [
+              -0.029449407447924084,
+              2.4189203414199816,
+              5.67525054513472
+            ]
+          ]
+        },
+        {
+          "stage": "anthesis",
+          "actual_source_donor_pose": [
+            [
+              0.37366236139670084,
+              -0.49348040201561333,
+              0.7854002356935184
+            ],
+            [
+              0.22396548973413652,
+              0.8696804153929564,
+              0.43988116210732353
+            ],
+            [
+              -0.9001199359438663,
+              0.01153551581149857,
+              0.43548941752823667
+            ]
+          ],
+          "actual_donor_translation": [
+            -0.17152409697005744,
+            2.31576187086257,
+            5.582197518884784
+          ],
+          "actual_checks": [
+            [
+              0,
+              56,
+              0,
+              0
+            ],
+            [
+              1,
+              56,
+              0,
+              0
+            ]
+          ],
+          "actual_min_triangle_area_m2": 4.75484758634045e-09,
+          "actual_flower_bounds": [
+            [
+              -0.17424611747264862,
+              2.3003192993596393,
+              5.555775960900267
+            ],
+            [
+              0.002401444855538546,
+              2.4494970735901576,
+              5.70672040020412
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "axis": 291,
+      "variant": 4,
+      "actual_old_exterior_source_wood_unchanged_from_qualified_growth": true,
+      "actual_internal_caps_only_removed": [
+        5,
+        7
+      ],
+      "actual_original_primary_tip_cap_face_winding_corrected": 7,
+      "actual_bridge_faces": 14,
+      "actual_stages": [
+        {
+          "stage": "bud",
+          "actual_source_donor_pose": [
+            [
+              -0.24551641141132743,
+              -0.7862269310693725,
+              -0.567070458549753
+            ],
+            [
+              0.2803699443555139,
+              -0.6175662258156188,
+              0.7348500872020243
+            ],
+            [
+              -0.9279624917149347,
+              0.02142824356705977,
+              0.3720570444838657
+            ]
+          ],
+          "actual_donor_translation": [
+            -2.036522473271033,
+            2.9717345649640183,
+            6.3786500803100195
+          ],
+          "actual_checks": [
+            [
+              0,
+              58,
+              0,
+              0
+            ],
+            [
+              1,
+              58,
+              0,
+              0
+            ]
+          ],
+          "actual_min_triangle_area_m2": 2.9385553756097446e-09,
+          "actual_flower_bounds": [
+            [
+              -2.165616757183904,
+              2.969081401824951,
+              6.362189093084514
+            ],
+            [
+              -2.033855676651001,
+              3.1135739424127027,
+              6.469296945602492
+            ]
+          ]
+        },
+        {
+          "stage": "anthesis",
+          "actual_source_donor_pose": [
+            [
+              -0.24551641141132743,
+              -0.7862269310693725,
+              -0.567070458549753
+            ],
+            [
+              0.2803699443555139,
+              -0.6175662258156188,
+              0.7348500872020243
+            ],
+            [
+              -0.9279624917149347,
+              0.02142824356705977,
+              0.3720570444838657
+            ]
+          ],
+          "actual_donor_translation": [
+            -2.036522473271033,
+            2.9717345649640183,
+            6.3786500803100195
+          ],
+          "actual_checks": [
+            [
+              0,
+              58,
+              0,
+              0
+            ],
+            [
+              1,
+              58,
+              0,
+              0
+            ]
+          ],
+          "actual_min_triangle_area_m2": 4.754819409201861e-09,
+          "actual_flower_bounds": [
+            [
+              -2.200572741577766,
+              2.969081401824951,
+              6.348093593260263
+            ],
+            [
+              -2.0320986376934242,
+              3.143713923560251,
+              6.50166061220653
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "axis": 410,
+      "variant": 3,
+      "actual_old_exterior_source_wood_unchanged_from_qualified_growth": true,
+      "actual_internal_caps_only_removed": [
+        5,
+        7
+      ],
+      "actual_original_primary_tip_cap_face_winding_corrected": 7,
+      "actual_bridge_faces": 14,
+      "actual_stages": [
+        {
+          "stage": "bud",
+          "actual_source_donor_pose": [
+            [
+              -0.45257179347946935,
+              -0.309477606535676,
+              -0.8363028064840455
+            ],
+            [
+              0.13976779120408672,
+              -0.9508719814745576,
+              0.2762380098411012
+            ],
+            [
+              -0.8807063848347573,
+              0.008129336762078452,
+              0.47359283944052954
+            ]
+          ],
+          "actual_donor_translation": [
+            -1.8068363662970974,
+            -0.7114791449348943,
+            6.3756131281110076
+          ],
+          "actual_checks": [
+            [
+              0,
+              58,
+              0,
+              0
+            ],
+            [
+              1,
+              58,
+              0,
+              0
+            ]
+          ],
+          "actual_min_triangle_area_m2": 2.9385608342428927e-09,
+          "actual_flower_bounds": [
+            [
+              -1.9564245737256396,
+              -0.7355727745581496,
+              6.3647821122306425
+            ],
+            [
+              -1.8042749166488647,
+              -0.6374723908524069,
+              6.474187560842201
+            ]
+          ]
+        },
+        {
+          "stage": "anthesis",
+          "actual_source_donor_pose": [
+            [
+              -0.45257179347946935,
+              -0.309477606535676,
+              -0.8363028064840455
+            ],
+            [
+              0.13976779120408672,
+              -0.9508719814745576,
+              0.2762380098411012
+            ],
+            [
+              -0.8807063848347573,
+              0.008129336762078452,
+              0.47359283944052954
+            ]
+          ],
+          "actual_donor_translation": [
+            -1.8068363662970974,
+            -0.7114791449348943,
+            6.3756131281110076
+          ],
+          "actual_checks": [
+            [
+              0,
+              58,
+              0,
+              0
+            ],
+            [
+              1,
+              58,
+              0,
+              0
+            ]
+          ],
+          "actual_min_triangle_area_m2": 4.7548475863564206e-09,
+          "actual_flower_bounds": [
+            [
+              -1.987112114702474,
+              -0.7559489444884135,
+              6.353922745012441
+            ],
+            [
+              -1.8042749166488647,
+              -0.6087227114263163,
+              6.5062091408231675
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "actual_holds": [
+    [
+      189,
+      "bud",
+      "actual dry opposite compound-leaf bounding envelope intersects",
+      [
+        3508
+      ]
+    ],
+    [
+      212,
+      "bud",
+      "actual dry opposite compound-leaf bounding envelope intersects",
+      [
+        3542
+      ]
+    ],
+    [
+      261,
+      "bud",
+      "actual dry opposite compound-leaf bounding envelope intersects",
+      [
+        1269,
+        1340,
+        1405
+      ]
+    ],
+    [
+      351,
+      "anthesis",
+      "strict panicle/seam-to-wood contact",
+      [
+        [
+          0,
+          7169,
+          0,
+          150
+        ],
+        [
+          1,
+          7176,
+          0,
+          146
+        ]
+      ]
+    ],
+    [
+      354,
+      "bud",
+      "actual dry opposite compound-leaf bounding envelope intersects",
+      [
+        1527,
+        1545,
+        5593
+      ]
+    ],
+    [
+      437,
+      "bud",
+      "actual dry opposite compound-leaf bounding envelope intersects",
+      [
+        5814,
+        5819
+      ]
+    ],
+    [
+      561,
+      "bud",
+      "actual dry opposite compound-leaf bounding envelope intersects",
+      [
+        2163
+      ]
+    ]
+  ],
+  "actual_archive_sha256": "7d8747b2dce4e98221601c6277408838b8a9d9521a7519c2f2d6bba9fe7d6772",
+  "actual_archive_bytes": 676379,
+  "actual_array_hashes": {
+    "axis_0255_bud_vertices": "6c35d01e5342caf9bab7b76bee7700ea72e15aba078da8bd6e732892f1b53cb2",
+    "axis_0255_bud_triangles": "03f42b7b9b8d28b178aca67b8f1e0100a006548d8a1e40d67ec4c50fdeacad79",
+    "axis_0255_bud_material_indices": "b16157f6c664d3cc76c56f36ba51c733c4538e8af16e3ce4e05bc36da285224d",
+    "axis_0255_anthesis_vertices": "c80618f1441b1365c2c687f1584d7ff7d13734ee06379f39933ba9edf4413df8",
+    "axis_0255_anthesis_triangles": "6529f84f82fec51f570f1ed1732d8d807fc79c9b9a43ae8c1c3782cd3d7f6a03",
+    "axis_0255_anthesis_material_indices": "740dbb071da2a5cd0c97e8ebe092f8d5f95f762c377c3d5e26f2039be8e31fe1",
+    "axis_0291_bud_vertices": "93938f4cb2a1cc57c5429a02de5acf7e64b7c16e71fbe771f602726339b6ef93",
+    "axis_0291_bud_triangles": "0a144177ed74d242c13d6b13127120ee112643229095d67112d8ede632128e9d",
+    "axis_0291_bud_material_indices": "c6edb1ab39141d75ef490b9721ec30ed68b5239f5e188197333f051de48c54ca",
+    "axis_0291_anthesis_vertices": "e63441aadf2ebc2e3ae5debf37804ad15b084250d17e111780070a3e2cbfcacd",
+    "axis_0291_anthesis_triangles": "298ef1e5de59d34bcb843e42ff22bf6dc5bae41b37a2e1bd4d2504969ff71bd8",
+    "axis_0291_anthesis_material_indices": "71e96f16f54aca22ba12a5710e8dcb42d2bcb246ea5e5cf6851d7e08e39d4b2f",
+    "axis_0410_bud_vertices": "85198a3e3606a387e91fa275d3d6f451a32f5bd01dbed25dce9c82ac5095edf1",
+    "axis_0410_bud_triangles": "03f42b7b9b8d28b178aca67b8f1e0100a006548d8a1e40d67ec4c50fdeacad79",
+    "axis_0410_bud_material_indices": "b16157f6c664d3cc76c56f36ba51c733c4538e8af16e3ce4e05bc36da285224d",
+    "axis_0410_anthesis_vertices": "f59433c3348b77ac4243f3eed922754fce72f258490f85f73647f0822153d1b2",
+    "axis_0410_anthesis_triangles": "6529f84f82fec51f570f1ed1732d8d807fc79c9b9a43ae8c1c3782cd3d7f6a03",
+    "axis_0410_anthesis_material_indices": "740dbb071da2a5cd0c97e8ebe092f8d5f95f762c377c3d5e26f2039be8e31fe1"
+  }
+}
