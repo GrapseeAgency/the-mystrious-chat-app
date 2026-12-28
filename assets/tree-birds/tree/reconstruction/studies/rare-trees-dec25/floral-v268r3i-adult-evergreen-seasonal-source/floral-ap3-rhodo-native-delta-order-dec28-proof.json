@@ -1,0 +1,27 @@
+{
+  "actual_previous_failure_log_sha256": "3ca2585640752f69e4bc734f1fb99faf39cec3444f89193b0af4f72329b470cd",
+  "diagnostics": [
+    {
+      "actual_failed_native_readback_m": 0.001052934394975242,
+      "old_wrong_order_vs_native_semantic_order_peak_m": 0.0010529607936790443,
+      "site": 4650
+    },
+    {
+      "actual_failed_native_readback_m": null,
+      "old_wrong_order_vs_native_semantic_order_peak_m": 0.002031958945077715,
+      "site": 4671
+    },
+    {
+      "actual_failed_native_readback_m": null,
+      "old_wrong_order_vs_native_semantic_order_peak_m": 0.0010042394353135954,
+      "site": 4683
+    }
+  ],
+  "native_acceptance": false,
+  "native_blender_source": "https://github.com/blender/blender/blob/main/source/blender/editors/transform/transform_generics.cc",
+  "native_order": "wind@host@roll",
+  "native_rule": "delta matrix multiplied on left of base matrix",
+  "old_order": "host@wind@roll",
+  "one_micrometre_original_gate_unchanged": true,
+  "scope": "ordinary double source diagnostic only; failed actual native untouched"
+}

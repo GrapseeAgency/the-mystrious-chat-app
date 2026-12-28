@@ -1,0 +1,65 @@
+{
+  "members": [
+    {
+      "path": "floral_ap3_rhodo_native_order_double_readback_dec28.py",
+      "sha256": "4e4c009c72f6fcfc8e66f7b140b4bd36bd98cca56e4ddfa06a319aa6ec050480",
+      "size_bytes": 4546
+    },
+    {
+      "path": "ap3_dec28_rhodo_native_order_artist_author.py",
+      "sha256": "b9edf0cf11281761ad03976c8ca785ffb20bed13f313d3c99a85dd5c118ef3c8",
+      "size_bytes": 17387
+    },
+    {
+      "path": "ap3_dec28_rhodo_native_order_artist_reopen.py",
+      "sha256": "b8d2dc22d7ef37f31cba7667be44dff7345c82829eb7b21227127d4213e12a96",
+      "size_bytes": 12072
+    },
+    {
+      "path": "ap3-dec28-rhodo-native-order-candidate-source-contract.json",
+      "sha256": "d76e6c6bbad638ba4ff4b5380acf2a2e4a20869aa3f76d554a11121c0110d447",
+      "size_bytes": 3897
+    },
+    {
+      "path": "guard_floral_dec28_rhodo_native_order_cold_native.py",
+      "sha256": "aeb974bec40b8716126735e369f3e76de3319c501590f7706ae0de661f7b68af",
+      "size_bytes": 11667
+    },
+    {
+      "path": "audit_floral_ap3_rhodo_native_delta_order_dec28.py",
+      "sha256": "6e09e422181cc1de43b8b5c1918c75e1ad0867e28226e0a12a5acb96c9ad9a2b",
+      "size_bytes": 2313
+    },
+    {
+      "path": "floral-ap3-rhodo-native-delta-order-dec28-proof.json",
+      "sha256": "93f128e9a6398127901cebbf082410eb5353ed11293b6e2c7534730447291f55",
+      "size_bytes": 1057
+    },
+    {
+      "path": "audit_floral_ap3_rhodo_native_order_actual_tip_leaf_dec28.py",
+      "sha256": "7d598d95166df711c189f16d811b79c0593ed5ed0acc33be4bd064b7d422d863",
+      "size_bytes": 5570
+    },
+    {
+      "path": "floral-ap3-rhodo-native-order-v2-tip-leaf-source-proof.json",
+      "sha256": "862167e9f33de45b66d468b841edb0579f75079a28c3ed4841c8345d535036ca",
+      "size_bytes": 27528
+    },
+    {
+      "path": "audit_floral_ap3_rhodo_native_order_composed_source_dec28.py",
+      "sha256": "ec85110e83e9bf63f6d46d13dca72cc5fb8382887a9f2bab4f7bec3fb3f01833",
+      "size_bytes": 4632
+    },
+    {
+      "path": "floral-ap3-rhodo-native-order-composed-source-proof.json",
+      "sha256": "f5b854bc5fde177bd1b5a822609fb634d0aeea80d59df45ee371b6a98b4c9368",
+      "size_bytes": 6930
+    },
+    {
+      "path": "prepare_floral_ap3_rhodo_native_order_candidate_dec28.py",
+      "sha256": "d91c4b3b848742b1b6b00411c1968a363df160fd64f60e50f105db8739d37afd",
+      "size_bytes": 5780
+    }
+  ],
+  "scope": "corrected independent native source qualification, no native execution; previously failed path unchanged"
+}

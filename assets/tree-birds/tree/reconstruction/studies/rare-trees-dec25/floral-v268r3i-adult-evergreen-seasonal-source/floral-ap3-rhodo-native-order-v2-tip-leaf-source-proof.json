@@ -1,0 +1,1024 @@
+{
+  "actual_qualified_site_ids": [
+    4650,
+    4671,
+    4683
+  ],
+  "actual_upper_leaf_count": 41,
+  "actual_v2_internal_contact_receipt_sha256": "3cdc31e450a639c694c9c0ed06a268bca36d100961eea67b42aeab9460b272b5",
+  "actual_v2_tip_rows": [
+    {
+      "actual_core_length_m": 0.007275928564527828,
+      "actual_max_core_radius_m": 0.001288445683301803,
+      "actual_primordial_scale": 0.4330909859837993,
+      "axis": 3448,
+      "checks": [
+        {
+          "actual_finite_leaf_petiole_inside_core": [
+            [
+              [
+                true,
+                0.0032084302298848824
+              ],
+              [
+                true,
+                0.003500021613000609
+              ],
+              [
+                true,
+                0.003507431714860316
+              ],
+              [
+                true,
+                0.003236707460042273
+              ],
+              [
+                true,
+                0.002954082412077449
+              ],
+              [
+                true,
+                0.0029503641777300195
+              ]
+            ],
+            [
+              [
+                true,
+                0.002714197922230888
+              ],
+              [
+                true,
+                0.0029616224687696586
+              ],
+              [
+                true,
+                0.002931260538806149
+              ],
+              [
+                true,
+                0.0026555263420421516
+              ],
+              [
+                true,
+                0.0022938739293615327
+              ],
+              [
+                true,
+                0.0023573506364504065
+              ]
+            ],
+            [
+              [
+                true,
+                0.002027368985621345
+              ],
+              [
+                true,
+                0.0023221393308311055
+              ],
+              [
+                true,
+                0.0023207614999102007
+              ],
+              [
+                true,
+                0.0020233915592618944
+              ],
+              [
+                true,
+                0.0016450244670426295
+              ],
+              [
+                true,
+                0.0016401236765818037
+              ]
+            ]
+          ],
+          "actual_neck_inside_old_wood": [
+            [
+              true,
+              3.671750458281165e-05
+            ],
+            [
+              true,
+              3.6267864449001845e-05
+            ],
+            [
+              true,
+              3.570821754988719e-05
+            ],
+            [
+              true,
+              3.527773890880256e-05
+            ],
+            [
+              true,
+              3.5066172984209706e-05
+            ],
+            [
+              true,
+              3.528918555340733e-05
+            ],
+            [
+              true,
+              3.575914612200993e-05
+            ],
+            [
+              true,
+              3.631341303565074e-05
+            ],
+            [
+              true,
+              3.676568410155906e-05
+            ],
+            [
+              true,
+              3.6868523393641334e-05
+            ]
+          ],
+          "allowed_own_terminal_contact_pairs": 20,
+          "diagonal": 0,
+          "held_wood_face_pairs": [],
+          "leaf_pair_tests": 0,
+          "near_original_leaf_sites": {},
+          "pass_local_support_clearance": true,
+          "wood_pair_tests": 1017
+        },
+        {
+          "actual_finite_leaf_petiole_inside_core": [
+            [
+              [
+                true,
+                0.0032094312973777795
+              ],
+              [
+                true,
+                0.0034999020646194656
+              ],
+              [
+                true,
+                0.0035079159214120737
+              ],
+              [
+                true,
+                0.003239235742353636
+              ],
+              [
+                true,
+                0.002963601023110746
+              ],
+              [
+                true,
+                0.00295245750974331
+              ]
+            ],
+            [
+              [
+                true,
+                0.0027131219597832227
+              ],
+              [
+                true,
+                0.0029618017370356027
+              ],
+              [
+                true,
+                0.002931416256838487
+              ],
+              [
+                true,
+                0.002659616882103958
+              ],
+              [
+                true,
+                0.0023146095192865495
+              ],
+              [
+                true,
+                0.002363453734526562
+              ]
+            ],
+            [
+              [
+                true,
+                0.0020225456871888112
+              ],
+              [
+                true,
+                0.002321907223628907
+              ],
+              [
+                true,
+                0.0023205317089036595
+              ],
+              [
+                true,
+                0.0020179614860996674
+              ],
+              [
+                true,
+                0.0016267483958002122
+              ],
+              [
+                true,
+                0.001629040496344599
+              ]
+            ]
+          ],
+          "actual_neck_inside_old_wood": [
+            [
+              true,
+              3.671750458281165e-05
+            ],
+            [
+              true,
+              3.6267864449001845e-05
+            ],
+            [
+              true,
+              3.570821754988719e-05
+            ],
+            [
+              true,
+              3.527773890880256e-05
+            ],
+            [
+              true,
+              3.5066172984209706e-05
+            ],
+            [
+              true,
+              3.528918555340733e-05
+            ],
+            [
+              true,
+              3.575914612200993e-05
+            ],
+            [
+              true,
+              3.631341303565074e-05
+            ],
+            [
+              true,
+              3.676568410155906e-05
+            ],
+            [
+              true,
+              3.6868523393641334e-05
+            ]
+          ],
+          "allowed_own_terminal_contact_pairs": 20,
+          "diagonal": 1,
+          "held_wood_face_pairs": [],
+          "leaf_pair_tests": 0,
+          "near_original_leaf_sites": {},
+          "pass_local_support_clearance": true,
+          "wood_pair_tests": 999
+        }
+      ],
+      "new_faces": 3490,
+      "new_vertices": 3773,
+      "source_cap_radius_m": 7.002651881629804e-05,
+      "source_live_radius_m": 0.0015158184509432976
+    },
+    {
+      "actual_core_length_m": 0.0010779929681837734,
+      "actual_max_core_radius_m": 0.00019089458811587655,
+      "actual_primordial_scale": 0.07018183386613108,
+      "axis": 3449,
+      "checks": [
+        {
+          "actual_finite_leaf_petiole_inside_core": [
+            [
+              [
+                true,
+                0.00048333074752276436
+              ],
+              [
+                true,
+                0.0005237071318202764
+              ],
+              [
+                true,
+                0.0005276958318266154
+              ],
+              [
+                true,
+                0.0004895098124572135
+              ],
+              [
+                true,
+                0.0004494170683836562
+              ],
+              [
+                true,
+                0.00044457422747742816
+              ]
+            ],
+            [
+              [
+                true,
+                0.00039184354022813014
+              ],
+              [
+                true,
+                0.0004328578938204788
+              ],
+              [
+                true,
+                0.0004284255720330064
+              ],
+              [
+                true,
+                0.0003836920060669239
+              ],
+              [
+                true,
+                0.0003314654677696913
+              ],
+              [
+                true,
+                0.00034065108302777555
+              ]
+            ],
+            [
+              [
+                true,
+                0.00030472055075031484
+              ],
+              [
+                true,
+                0.0003467316158175589
+              ],
+              [
+                true,
+                0.00034652567966413246
+              ],
+              [
+                true,
+                0.0003040543782445955
+              ],
+              [
+                true,
+                0.00024754278502177
+              ],
+              [
+                true,
+                0.00024702131913316775
+              ]
+            ]
+          ],
+          "actual_neck_inside_old_wood": [
+            [
+              true,
+              3.589935708001612e-05
+            ],
+            [
+              true,
+              3.5961837412371756e-05
+            ],
+            [
+              true,
+              3.6040840285517315e-05
+            ],
+            [
+              true,
+              3.6102285825866794e-05
+            ],
+            [
+              true,
+              3.61333641140672e-05
+            ],
+            [
+              true,
+              3.610323208392768e-05
+            ],
+            [
+              true,
+              3.603772064331657e-05
+            ],
+            [
+              true,
+              3.595974692832238e-05
+            ],
+            [
+              true,
+              3.5895190786921554e-05
+            ],
+            [
+              true,
+              3.587937065933066e-05
+            ]
+          ],
+          "allowed_own_terminal_contact_pairs": 20,
+          "diagonal": 0,
+          "held_wood_face_pairs": [],
+          "leaf_pair_tests": 0,
+          "near_original_leaf_sites": {},
+          "pass_local_support_clearance": true,
+          "wood_pair_tests": 1207
+        },
+        {
+          "actual_finite_leaf_petiole_inside_core": [
+            [
+              [
+                true,
+                0.00048335813618269883
+              ],
+              [
+                true,
+                0.0005236864177029834
+              ],
+              [
+                true,
+                0.0005277859364272543
+              ],
+              [
+                true,
+                0.0004895191297592221
+              ],
+              [
+                true,
+                0.0004506278567239249
+              ],
+              [
+                true,
+                0.0004449437512495983
+              ]
+            ],
+            [
+              [
+                true,
+                0.0003912655026795871
+              ],
+              [
+                true,
+                0.0004328790941146744
+              ],
+              [
+                true,
+                0.0004284433849346395
+              ],
+              [
+                true,
+                0.00038481761392162293
+              ],
+              [
+                true,
+                0.00033442100507234413
+              ],
+              [
+                true,
+                0.0003414882313667525
+              ]
+            ],
+            [
+              [
+                true,
+                0.00030407482543396786
+              ],
+              [
+                true,
+                0.00034669178853172233
+              ],
+              [
+                true,
+                0.00034648620160994403
+              ],
+              [
+                true,
+                0.00030338562461417596
+              ],
+              [
+                true,
+                0.0002449152016486181
+              ],
+              [
+                true,
+                0.0002452598020587158
+              ]
+            ]
+          ],
+          "actual_neck_inside_old_wood": [
+            [
+              true,
+              3.589935708001612e-05
+            ],
+            [
+              true,
+              3.5961837412371756e-05
+            ],
+            [
+              true,
+              3.6040840285517315e-05
+            ],
+            [
+              true,
+              3.6102285825866794e-05
+            ],
+            [
+              true,
+              3.61333641140672e-05
+            ],
+            [
+              true,
+              3.610323208392768e-05
+            ],
+            [
+              true,
+              3.603772064331657e-05
+            ],
+            [
+              true,
+              3.595974692832238e-05
+            ],
+            [
+              true,
+              3.5895190786921554e-05
+            ],
+            [
+              true,
+              3.587937065933066e-05
+            ]
+          ],
+          "allowed_own_terminal_contact_pairs": 20,
+          "diagonal": 1,
+          "held_wood_face_pairs": [],
+          "leaf_pair_tests": 0,
+          "near_original_leaf_sites": {},
+          "pass_local_support_clearance": true,
+          "wood_pair_tests": 1168
+        }
+      ],
+      "new_faces": 3462,
+      "new_vertices": 3741,
+      "source_cap_radius_m": 4.1531092496729744e-05,
+      "source_live_radius_m": 0.00022458186837161947
+    }
+  ],
+  "actual_v2_tip_source_sha256": "b464d4b3dfb751ce2789b34aa842373e66289b48a2b8e0ad9317387dd1e60bd2",
+  "all_actual_source_diagnostics": [
+    {
+      "actual_leaf_normal_vertical": 0.27704574295345336,
+      "actual_petiole_axis_vertical": -0.8919837219336959,
+      "scale": 1.0,
+      "site": 4650,
+      "upward_fraction": 0.10008824728629014,
+      "variant": 4
+    },
+    {
+      "actual_leaf_normal_vertical": 0.4247672825277115,
+      "actual_petiole_axis_vertical": -0.8577011667223848,
+      "scale": 1.0,
+      "site": 4671,
+      "upward_fraction": 0.17722045090823133,
+      "variant": 7
+    },
+    {
+      "actual_leaf_normal_vertical": 0.41033210326887065,
+      "actual_petiole_axis_vertical": -0.8480393018095471,
+      "scale": 1.0,
+      "site": 4683,
+      "upward_fraction": 0.18318660054605423,
+      "variant": 1
+    },
+    {
+      "actual_leaf_normal_vertical": 0.49592598728661025,
+      "actual_petiole_axis_vertical": -0.8568596350125617,
+      "scale": 1.0,
+      "site": 4684,
+      "upward_fraction": 0.23954229160750543,
+      "variant": 2
+    },
+    {
+      "actual_leaf_normal_vertical": 0.7013280505245275,
+      "actual_petiole_axis_vertical": -0.6894125895091677,
+      "scale": 1.0,
+      "site": 4666,
+      "upward_fraction": 0.24709208451629636,
+      "variant": 0
+    },
+    {
+      "actual_leaf_normal_vertical": 0.5343251219564077,
+      "actual_petiole_axis_vertical": -0.6552509665580952,
+      "scale": 0.5318518518518518,
+      "site": 4652,
+      "upward_fraction": 0.3414411741157371,
+      "variant": 4
+    },
+    {
+      "actual_leaf_normal_vertical": 0.5121887090497682,
+      "actual_petiole_axis_vertical": -0.4523288606031807,
+      "scale": 0.14,
+      "site": 4653,
+      "upward_fraction": 0.3500510428169899,
+      "variant": 5
+    },
+    {
+      "actual_leaf_normal_vertical": 0.3754372086580408,
+      "actual_petiole_axis_vertical": -0.04973881724490078,
+      "scale": 1.0,
+      "site": 4681,
+      "upward_fraction": 0.36038205911067966,
+      "variant": 1
+    },
+    {
+      "actual_leaf_normal_vertical": 0.5542994608488319,
+      "actual_petiole_axis_vertical": -0.5426860713831275,
+      "scale": 1.0,
+      "site": 4669,
+      "upward_fraction": 0.37636605888745595,
+      "variant": 1
+    },
+    {
+      "actual_leaf_normal_vertical": 0.6520551921913975,
+      "actual_petiole_axis_vertical": -0.6716327082466994,
+      "scale": 1.0,
+      "site": 4649,
+      "upward_fraction": 0.4103847755917419,
+      "variant": 3
+    },
+    {
+      "actual_leaf_normal_vertical": 0.39419476366689404,
+      "actual_petiole_axis_vertical": 0.09905311500068699,
+      "scale": 1.0,
+      "site": 4647,
+      "upward_fraction": 0.41188480454823617,
+      "variant": 3
+    },
+    {
+      "actual_leaf_normal_vertical": 0.47195516862927395,
+      "actual_petiole_axis_vertical": 0.027719862036187034,
+      "scale": 1.0,
+      "site": 4648,
+      "upward_fraction": 0.4192032860321264,
+      "variant": 7
+    },
+    {
+      "actual_leaf_normal_vertical": 0.6948692710424713,
+      "actual_petiole_axis_vertical": -0.7191267195437671,
+      "scale": 0.6837037037037037,
+      "site": 4672,
+      "upward_fraction": 0.4260360730884473,
+      "variant": 3
+    },
+    {
+      "actual_leaf_normal_vertical": 0.5982049334228029,
+      "actual_petiole_axis_vertical": -0.41284061728134985,
+      "scale": 0.3,
+      "site": 4675,
+      "upward_fraction": 0.4324403479709175,
+      "variant": 4
+    },
+    {
+      "actual_leaf_normal_vertical": 0.6269956369496026,
+      "actual_petiole_axis_vertical": -0.29826026306865905,
+      "scale": 0.22,
+      "site": 4687,
+      "upward_fraction": 0.4606304812270568,
+      "variant": 3
+    },
+    {
+      "actual_leaf_normal_vertical": 0.49997914046830066,
+      "actual_petiole_axis_vertical": 0.20128953988181114,
+      "scale": 1.0,
+      "site": 4682,
+      "upward_fraction": 0.4865685213143743,
+      "variant": 5
+    },
+    {
+      "actual_leaf_normal_vertical": 0.6268462975251102,
+      "actual_petiole_axis_vertical": -0.1393431888495228,
+      "scale": 0.45592592592592596,
+      "site": 4674,
+      "upward_fraction": 0.5117481224763246,
+      "variant": 1
+    },
+    {
+      "actual_leaf_normal_vertical": 0.41244207544695344,
+      "actual_petiole_axis_vertical": 0.7490234841466399,
+      "scale": 0.6077777777777778,
+      "site": 4673,
+      "upward_fraction": 0.5445073957561731,
+      "variant": 6
+    },
+    {
+      "actual_leaf_normal_vertical": 0.6046445683140504,
+      "actual_petiole_axis_vertical": -0.0669740654213175,
+      "scale": 1.0,
+      "site": 4668,
+      "upward_fraction": 0.5498881531719785,
+      "variant": 6
+    },
+    {
+      "actual_leaf_normal_vertical": 0.39319057278179287,
+      "actual_petiole_axis_vertical": 0.8387352895065405,
+      "scale": 0.8536734693877551,
+      "site": 4651,
+      "upward_fraction": 0.5529429583012604,
+      "variant": 0
+    },
+    {
+      "actual_leaf_normal_vertical": 0.4075063800076915,
+      "actual_petiole_axis_vertical": 0.7003967241030682,
+      "scale": 1.0,
+      "site": 4667,
+      "upward_fraction": 0.56944670096458,
+      "variant": 3
+    },
+    {
+      "actual_leaf_normal_vertical": 0.6849230621542802,
+      "actual_petiole_axis_vertical": -0.24990449535812895,
+      "scale": 0.38,
+      "site": 4686,
+      "upward_fraction": 0.5787601089452002,
+      "variant": 2
+    },
+    {
+      "actual_leaf_normal_vertical": 0.8540692656378011,
+      "actual_petiole_axis_vertical": -0.5193493142072297,
+      "scale": 0.3,
+      "site": 4656,
+      "upward_fraction": 0.646410310844899,
+      "variant": 0
+    },
+    {
+      "actual_leaf_normal_vertical": 0.3099837779166303,
+      "actual_petiole_axis_vertical": 0.8943386193463793,
+      "scale": 0.9173469387755102,
+      "site": 4685,
+      "upward_fraction": 0.6543921542263664,
+      "variant": 6
+    },
+    {
+      "actual_leaf_normal_vertical": 0.6927338217998025,
+      "actual_petiole_axis_vertical": 0.5252139094383579,
+      "scale": 0.14,
+      "site": 4657,
+      "upward_fraction": 0.7471046619480537,
+      "variant": 2
+    },
+    {
+      "actual_leaf_normal_vertical": 0.9406480891440601,
+      "actual_petiole_axis_vertical": -0.33927678918359194,
+      "scale": 1.0,
+      "site": 4633,
+      "upward_fraction": 0.7762045691882821,
+      "variant": 4
+    },
+    {
+      "actual_leaf_normal_vertical": 0.9550500280664515,
+      "actual_petiole_axis_vertical": -0.20783965495448897,
+      "scale": 1.0,
+      "site": 4631,
+      "upward_fraction": 0.817052138490466,
+      "variant": 4
+    },
+    {
+      "actual_leaf_normal_vertical": 0.9586126548333127,
+      "actual_petiole_axis_vertical": -0.22471231067306927,
+      "scale": 1.0,
+      "site": 4635,
+      "upward_fraction": 0.8236296520803441,
+      "variant": 4
+    },
+    {
+      "actual_leaf_normal_vertical": 0.7622524228193119,
+      "actual_petiole_axis_vertical": 0.5260911620223268,
+      "scale": 1.0,
+      "site": 4670,
+      "upward_fraction": 0.8307147083993417,
+      "variant": 4
+    },
+    {
+      "actual_leaf_normal_vertical": 0.9803663364688578,
+      "actual_petiole_axis_vertical": -0.16468362813434878,
+      "scale": 0.7368518518518519,
+      "site": 4639,
+      "upward_fraction": 0.8526199232345787,
+      "variant": 4
+    },
+    {
+      "actual_leaf_normal_vertical": 0.984152172669821,
+      "actual_petiole_axis_vertical": -0.1290829749126355,
+      "scale": 0.3,
+      "site": 4679,
+      "upward_fraction": 0.8691463476779445,
+      "variant": 4
+    },
+    {
+      "actual_leaf_normal_vertical": 0.9953615190731218,
+      "actual_petiole_axis_vertical": -0.08893118136522316,
+      "scale": 0.8855102040816327,
+      "site": 4637,
+      "upward_fraction": 0.8874989141336354,
+      "variant": 4
+    },
+    {
+      "actual_leaf_normal_vertical": 0.8504418517680337,
+      "actual_petiole_axis_vertical": 0.4750687890974946,
+      "scale": 0.14,
+      "site": 4676,
+      "upward_fraction": 0.889625128386626,
+      "variant": 7
+    },
+    {
+      "actual_leaf_normal_vertical": 0.9969494166697517,
+      "actual_petiole_axis_vertical": 0.07657033270900307,
+      "scale": 0.8218367346938775,
+      "site": 4638,
+      "upward_fraction": 0.92485798555768,
+      "variant": 0
+    },
+    {
+      "actual_leaf_normal_vertical": 0.9911403914993627,
+      "actual_petiole_axis_vertical": 0.09858564328631736,
+      "scale": 1.0,
+      "site": 4630,
+      "upward_fraction": 0.9272850325660934,
+      "variant": 0
+    },
+    {
+      "actual_leaf_normal_vertical": 0.9152421416842805,
+      "actual_petiole_axis_vertical": 0.39757727706339435,
+      "scale": 1.0,
+      "site": 4634,
+      "upward_fraction": 0.9275499208652871,
+      "variant": 0
+    },
+    {
+      "actual_leaf_normal_vertical": 0.9753137267139732,
+      "actual_petiole_axis_vertical": 0.18955840733265603,
+      "scale": 1.0,
+      "site": 4636,
+      "upward_fraction": 0.9292131852382988,
+      "variant": 0
+    },
+    {
+      "actual_leaf_normal_vertical": 0.9923384940191077,
+      "actual_petiole_axis_vertical": 0.1234695436244614,
+      "scale": 0.06,
+      "site": 4680,
+      "upward_fraction": 0.9316667799403816,
+      "variant": 0
+    },
+    {
+      "actual_leaf_normal_vertical": 0.9696536715278049,
+      "actual_petiole_axis_vertical": 0.22407035086945765,
+      "scale": 0.6077777777777778,
+      "site": 4678,
+      "upward_fraction": 0.933078337030272,
+      "variant": 0
+    },
+    {
+      "actual_leaf_normal_vertical": 0.9354570366513225,
+      "actual_petiole_axis_vertical": 0.320073480132622,
+      "scale": 1.0,
+      "site": 4632,
+      "upward_fraction": 0.9333329487172309,
+      "variant": 0
+    },
+    {
+      "actual_leaf_normal_vertical": 0.9692687914881962,
+      "actual_petiole_axis_vertical": 0.2306172358948804,
+      "scale": 0.45592592592592596,
+      "site": 4640,
+      "upward_fraction": 0.9399594410941517,
+      "variant": 0
+    }
+  ],
+  "audit_source_sha256": "7d598d95166df711c189f16d811b79c0593ed5ed0acc33be4bd064b7d422d863",
+  "eligible_by_physical_criterion": 23,
+  "exact_input_predicate_script_sha256": "788cae8cc7fb9f2ad5558f30df645189d0e4108126ebf2507bf322424d2da2e7",
+  "kind": "actual original Rhodo AP3 native delta-before-base source physical upward orientation of only poor sky display, bounded source double equations, no native or art approval",
+  "native_or_continuous_acceptance": false,
+  "prior_failure_preserved": true,
+  "source_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "source_organ_sha256": "44847b84c143e6d3a0ef01118e4a80dd732290ce6b9ed07475a9a7cd802cf847",
+  "tests": [
+    {
+      "actual_physical_pitch_rad": 0.26239999999999997,
+      "after": {
+        "actual_top_area_m2": 0.002346659373729559,
+        "upward_fraction": 0.2924394371526946,
+        "upward_projected_area_m2": 0.0006862557464425671
+      },
+      "before": {
+        "actual_top_area_m2": 0.0023715126947203625,
+        "upward_fraction": 0.10008824728629014,
+        "upward_projected_area_m2": 0.00023736054903174793
+      },
+      "checks": [
+        {
+          "actual_pair_tests": 1288,
+          "diagonal": 0,
+          "new_other_leaf_sites": {},
+          "new_wood_contact_pairs": 8,
+          "new_wood_face_ids": [],
+          "old_other_leaf_sites": {},
+          "pass_contacts": true,
+          "previous_wood_contact_pairs": 8
+        },
+        {
+          "actual_pair_tests": 1288,
+          "diagonal": 1,
+          "new_other_leaf_sites": {},
+          "new_wood_contact_pairs": 8,
+          "new_wood_face_ids": [],
+          "old_other_leaf_sites": {},
+          "pass_contacts": true,
+          "previous_wood_contact_pairs": 8
+        }
+      ],
+      "original_scale": 1.0,
+      "pass_source": true,
+      "site": 4650,
+      "unchanged_original_actor_and_clock": true,
+      "unchanged_petiole18": true,
+      "variant": 4
+    },
+    {
+      "actual_physical_pitch_rad": 0.26239999999999997,
+      "after": {
+        "actual_top_area_m2": 0.0038990031649869055,
+        "upward_fraction": 0.41918299992487484,
+        "upward_projected_area_m2": 0.0016343958434157928
+      },
+      "before": {
+        "actual_top_area_m2": 0.003938128093239289,
+        "upward_fraction": 0.17722045090823133,
+        "upward_projected_area_m2": 0.0006979168364182399
+      },
+      "checks": [
+        {
+          "actual_pair_tests": 1164,
+          "diagonal": 0,
+          "new_other_leaf_sites": {},
+          "new_wood_contact_pairs": 28,
+          "new_wood_face_ids": [],
+          "old_other_leaf_sites": {},
+          "pass_contacts": true,
+          "previous_wood_contact_pairs": 28
+        },
+        {
+          "actual_pair_tests": 1164,
+          "diagonal": 1,
+          "new_other_leaf_sites": {},
+          "new_wood_contact_pairs": 28,
+          "new_wood_face_ids": [],
+          "old_other_leaf_sites": {},
+          "pass_contacts": true,
+          "previous_wood_contact_pairs": 28
+        }
+      ],
+      "original_scale": 1.0,
+      "pass_source": true,
+      "site": 4671,
+      "unchanged_original_actor_and_clock": true,
+      "unchanged_petiole18": true,
+      "variant": 7
+    },
+    {
+      "actual_physical_pitch_rad": 0.26239999999999997,
+      "after": {
+        "actual_top_area_m2": 0.0031171053812497117,
+        "upward_fraction": 0.413295314895727,
+        "upward_projected_area_m2": 0.0012882850501067648
+      },
+      "before": {
+        "actual_top_area_m2": 0.0031541306382967104,
+        "upward_fraction": 0.18318660054605423,
+        "upward_projected_area_m2": 0.0005777944693077306
+      },
+      "checks": [
+        {
+          "actual_pair_tests": 1806,
+          "diagonal": 0,
+          "new_other_leaf_sites": {},
+          "new_wood_contact_pairs": 22,
+          "new_wood_face_ids": [],
+          "old_other_leaf_sites": {},
+          "pass_contacts": true,
+          "previous_wood_contact_pairs": 22
+        },
+        {
+          "actual_pair_tests": 1806,
+          "diagonal": 1,
+          "new_other_leaf_sites": {},
+          "new_wood_contact_pairs": 22,
+          "new_wood_face_ids": [],
+          "old_other_leaf_sites": {},
+          "pass_contacts": true,
+          "previous_wood_contact_pairs": 22
+        }
+      ],
+      "original_scale": 1.0,
+      "pass_source": true,
+      "site": 4683,
+      "unchanged_original_actor_and_clock": true,
+      "unchanged_petiole18": true,
+      "variant": 1
+    }
+  ],
+  "verified_transform_order": "wind@host@roll"
+}

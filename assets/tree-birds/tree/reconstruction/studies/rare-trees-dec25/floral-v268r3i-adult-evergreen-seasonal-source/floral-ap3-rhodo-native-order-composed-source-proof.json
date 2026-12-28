@@ -1,0 +1,278 @@
+{
+  "actual_compound_actor_geometry": [
+    {
+      "face_count": 3490,
+      "faces_sha256": "e82cd232d880526403c9082db8cd56ba1b4c42cfdb225595dd8b040e5501816f",
+      "name": "tip-3448",
+      "raw_f32_hash": "9eecb7bb7be2b57e6ea1c93ac94089b9a26034dceda56f2c1562f8875b3b7a61",
+      "vertex_count": 3773
+    },
+    {
+      "face_count": 3462,
+      "faces_sha256": "55b18364f815c3abec978f8043da32712bf7c885bd2f298a9e443c302eb76f2e",
+      "name": "tip-3449",
+      "raw_f32_hash": "896523b8c3694695a82ee41d36648074cccb99468b55293579b6336fd21b0a67",
+      "vertex_count": 3741
+    },
+    {
+      "face_count": 1068,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "name": "leaf-4650",
+      "raw_f32_hash": "da3a15b2e81f280cddcdba128396104a79830b352ab7189a9cb9e07033655d9b",
+      "vertex_count": 1149
+    },
+    {
+      "face_count": 1096,
+      "faces_sha256": "f6e8bd8786c9d1f9cee50f73a3a1f660e0f92305af1a0ce6395e0125bd3361ae",
+      "name": "leaf-4671",
+      "raw_f32_hash": "2112c4d0ffc87b1e35ce7d1767c3d359ab62d6b9c660b0f3d2ed9730d895a1fa",
+      "vertex_count": 1181
+    },
+    {
+      "face_count": 1180,
+      "faces_sha256": "2ef246201ba386ffafcda64e70898b686fc21012eb4a70975797ef5ecfcee843",
+      "name": "leaf-4683",
+      "raw_f32_hash": "48bbed4b74b45589fe3ee9c9e0cd5e4174f6ab92728bdae9a5e2c801824f5b35",
+      "vertex_count": 1277
+    },
+    {
+      "face_count": 96,
+      "faces_sha256": "60c2cd0a7d1b6577667f66f1b4807b7020e4a8dca70dd52b1f26f79534056f60",
+      "name": "grade-patch",
+      "raw_f32_hash": "716faa250747e7f420c8841ed0704d04b197270064f287de9321e559146bbb3a",
+      "vertex_count": 37682
+    }
+  ],
+  "audit_source_sha256": "ec85110e83e9bf63f6d46d13dca72cc5fb8382887a9f2bab4f7bec3fb3f01833",
+  "candidate_source_sha256": "b7756a9b7e99d8af6441af920bde9e02d6bc1b0ce426fa0d74021d33a7102205",
+  "checks": [
+    {
+      "a": "tip-3449",
+      "actual_pair_tests": 0,
+      "b": "tip-3448",
+      "contact_pairs": 0,
+      "diagonal": 0
+    },
+    {
+      "a": "leaf-4650",
+      "actual_pair_tests": 0,
+      "b": "tip-3448",
+      "contact_pairs": 0,
+      "diagonal": 0
+    },
+    {
+      "a": "leaf-4650",
+      "actual_pair_tests": 0,
+      "b": "tip-3449",
+      "contact_pairs": 0,
+      "diagonal": 0
+    },
+    {
+      "a": "leaf-4671",
+      "actual_pair_tests": 0,
+      "b": "tip-3448",
+      "contact_pairs": 0,
+      "diagonal": 0
+    },
+    {
+      "a": "leaf-4671",
+      "actual_pair_tests": 0,
+      "b": "tip-3449",
+      "contact_pairs": 0,
+      "diagonal": 0
+    },
+    {
+      "a": "leaf-4671",
+      "actual_pair_tests": 0,
+      "b": "leaf-4650",
+      "contact_pairs": 0,
+      "diagonal": 0
+    },
+    {
+      "a": "leaf-4683",
+      "actual_pair_tests": 0,
+      "b": "tip-3448",
+      "contact_pairs": 0,
+      "diagonal": 0
+    },
+    {
+      "a": "leaf-4683",
+      "actual_pair_tests": 0,
+      "b": "tip-3449",
+      "contact_pairs": 0,
+      "diagonal": 0
+    },
+    {
+      "a": "leaf-4683",
+      "actual_pair_tests": 0,
+      "b": "leaf-4650",
+      "contact_pairs": 0,
+      "diagonal": 0
+    },
+    {
+      "a": "leaf-4683",
+      "actual_pair_tests": 0,
+      "b": "leaf-4671",
+      "contact_pairs": 0,
+      "diagonal": 0
+    },
+    {
+      "a": "grade-patch",
+      "actual_pair_tests": 0,
+      "b": "tip-3448",
+      "contact_pairs": 0,
+      "diagonal": 0
+    },
+    {
+      "a": "grade-patch",
+      "actual_pair_tests": 0,
+      "b": "tip-3449",
+      "contact_pairs": 0,
+      "diagonal": 0
+    },
+    {
+      "a": "grade-patch",
+      "actual_pair_tests": 0,
+      "b": "leaf-4650",
+      "contact_pairs": 0,
+      "diagonal": 0
+    },
+    {
+      "a": "grade-patch",
+      "actual_pair_tests": 0,
+      "b": "leaf-4671",
+      "contact_pairs": 0,
+      "diagonal": 0
+    },
+    {
+      "a": "grade-patch",
+      "actual_pair_tests": 0,
+      "b": "leaf-4683",
+      "contact_pairs": 0,
+      "diagonal": 0
+    },
+    {
+      "a": "tip-3449",
+      "actual_pair_tests": 0,
+      "b": "tip-3448",
+      "contact_pairs": 0,
+      "diagonal": 1
+    },
+    {
+      "a": "leaf-4650",
+      "actual_pair_tests": 0,
+      "b": "tip-3448",
+      "contact_pairs": 0,
+      "diagonal": 1
+    },
+    {
+      "a": "leaf-4650",
+      "actual_pair_tests": 0,
+      "b": "tip-3449",
+      "contact_pairs": 0,
+      "diagonal": 1
+    },
+    {
+      "a": "leaf-4671",
+      "actual_pair_tests": 0,
+      "b": "tip-3448",
+      "contact_pairs": 0,
+      "diagonal": 1
+    },
+    {
+      "a": "leaf-4671",
+      "actual_pair_tests": 0,
+      "b": "tip-3449",
+      "contact_pairs": 0,
+      "diagonal": 1
+    },
+    {
+      "a": "leaf-4671",
+      "actual_pair_tests": 0,
+      "b": "leaf-4650",
+      "contact_pairs": 0,
+      "diagonal": 1
+    },
+    {
+      "a": "leaf-4683",
+      "actual_pair_tests": 0,
+      "b": "tip-3448",
+      "contact_pairs": 0,
+      "diagonal": 1
+    },
+    {
+      "a": "leaf-4683",
+      "actual_pair_tests": 0,
+      "b": "tip-3449",
+      "contact_pairs": 0,
+      "diagonal": 1
+    },
+    {
+      "a": "leaf-4683",
+      "actual_pair_tests": 0,
+      "b": "leaf-4650",
+      "contact_pairs": 0,
+      "diagonal": 1
+    },
+    {
+      "a": "leaf-4683",
+      "actual_pair_tests": 0,
+      "b": "leaf-4671",
+      "contact_pairs": 0,
+      "diagonal": 1
+    },
+    {
+      "a": "grade-patch",
+      "actual_pair_tests": 0,
+      "b": "tip-3448",
+      "contact_pairs": 0,
+      "diagonal": 1
+    },
+    {
+      "a": "grade-patch",
+      "actual_pair_tests": 0,
+      "b": "tip-3449",
+      "contact_pairs": 0,
+      "diagonal": 1
+    },
+    {
+      "a": "grade-patch",
+      "actual_pair_tests": 0,
+      "b": "leaf-4650",
+      "contact_pairs": 0,
+      "diagonal": 1
+    },
+    {
+      "a": "grade-patch",
+      "actual_pair_tests": 0,
+      "b": "leaf-4671",
+      "contact_pairs": 0,
+      "diagonal": 1
+    },
+    {
+      "a": "grade-patch",
+      "actual_pair_tests": 0,
+      "b": "leaf-4683",
+      "contact_pairs": 0,
+      "diagonal": 1
+    }
+  ],
+  "kind": "actual AP3 Rhodo composed f115 source interaction only; all previous local proofs pinned",
+  "native_or_continuous_acceptance": false,
+  "new_root_faces_sha256": "6a22d11a42f32ecfc8b0d0eab00c2a223338dde5523056d495653d96aedf2315",
+  "new_root_raw_sha256": "716faa250747e7f420c8841ed0704d04b197270064f287de9321e559146bbb3a",
+  "new_root_topology": {
+    "connected": true,
+    "edges": 75798,
+    "euler": 2,
+    "faces": 38118,
+    "vertices": 37682
+  },
+  "old_original_raw_prefix_exact": true,
+  "pass_composed": true,
+  "prior_native_failure_preserved": true,
+  "root_source_proof_sha256": "0554a628815576f75e6f8a684110d640745f926a11c27e6cf05249ee6d9476b6",
+  "source_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "tip_and_existing_leaf_source_proof_sha256": "862167e9f33de45b66d468b841edb0579f75079a28c3ed4841c8345d535036ca",
+  "verified_transform_order": "wind@host@roll"
+}
