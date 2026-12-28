@@ -1,0 +1,40 @@
+{
+  "members": [
+    {
+      "path": "ap3_dec28_camellia_dual_root_left_apex_artist_author.py",
+      "sha256": "23e9b24cf24ed78321440069f6516003fd4f13bcc26f547722925489ea773378",
+      "size_bytes": 17308
+    },
+    {
+      "path": "ap3_dec28_camellia_dual_root_left_apex_artist_reopen.py",
+      "sha256": "1fee72fc083d73e2761336e514daa0b957068b4215d4311fcffe48cff1a60018",
+      "size_bytes": 12538
+    },
+    {
+      "path": "ap3-dec28-camellia-dual-root-left-apex-candidate-source-contract.json",
+      "sha256": "e9b8318fc1b6943e4638eb0f16d4c7e06f5c1695d2c8662505d757ce92d35f64",
+      "size_bytes": 5457
+    },
+    {
+      "path": "guard_floral_dec28_cam_dual_root_left_apex_cold_native.py",
+      "sha256": "1e14ade72164d9150554c0ef8f7fcafdff3f141adf1dc11748bd00c9e73b5064",
+      "size_bytes": 12278
+    },
+    {
+      "path": "prepare_floral_ap3_camellia_dual_root_left_apex_native_candidate_dec28.py",
+      "sha256": "3b17595e756d359a8ef04e296b0b4947542576109ff878e88609d9cf6a2730ea",
+      "size_bytes": 10915
+    },
+    {
+      "path": "audit_floral_ap3_camellia_dual_root_attribute_source_dec28.py",
+      "sha256": "b0346a645f58dc42ecc071a531fa01e905f305472cdd8ae9b27fb605abf8ed6e",
+      "size_bytes": 2124
+    },
+    {
+      "path": "floral-ap3-camellia-dual-root-attribute-source-dec28-proof.json",
+      "sha256": "9967c5e50c11c08fc392755337f3eda804bcf08bba498be068d0a08e09f634e7",
+      "size_bytes": 2842
+    }
+  ],
+  "scope": "Distinct actual Cam dual root plus qualified original leaf/apex native author/reopen source; no execution, original prior recipes immutable."
+}

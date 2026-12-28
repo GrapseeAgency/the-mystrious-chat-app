@@ -1,0 +1,20 @@
+{
+  "members": [
+    {
+      "path": "floral_ap3_camellia_dual_root_compact_composed_dec28.py",
+      "sha256": "455a3cd7adbabb2ac9efd03a782ef67ae2ea84f3312c4fce29c43197e4ef0943",
+      "size_bytes": 721
+    },
+    {
+      "path": "audit_floral_ap3_camellia_dual_root_left_apex_composed_dec28.py",
+      "sha256": "b4a5c2c2b4695ebc87d64a62c4d16aa6ffffe5bc6c465c63f186d1b5bdd90e50",
+      "size_bytes": 5515
+    },
+    {
+      "path": "floral-ap3-camellia-dual-root-left-apex-composed-dec28-proof.json",
+      "sha256": "ecdef93a8bfed73495093628912c788b96f4d8bf06c926bc1c9dd9b49fc8c868",
+      "size_bytes": 1883
+    }
+  ],
+  "scope": "Actual Cam f115 independent root4, root6 and five left blades plus pointed existing apex composed source; no native/full-life"
+}

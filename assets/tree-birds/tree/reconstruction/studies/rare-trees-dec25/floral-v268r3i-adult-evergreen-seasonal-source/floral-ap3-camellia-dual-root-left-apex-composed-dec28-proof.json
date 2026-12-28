@@ -1,0 +1,50 @@
+{
+  "actual_all_foliage_actors": 55,
+  "actual_faces_sha256": "b7153c70f11090ff98615be2abd964c14aa4178c94bca142274b5b376773c08e",
+  "actual_minimum_actor_gap_id": "3751",
+  "actual_raw_sha256": "3948a7ffe7636692231848875950c498be9bc5712ea32e7f77f14caeca6ce316",
+  "audit_sha256": "b4a5c2c2b4695ebc87d64a62c4d16aa6ffffe5bc6c465c63f186d1b5bdd90e50",
+  "cross_checks": [
+    {
+      "actual_cross_pair_tests": 0,
+      "diagonal": 0,
+      "outside_face_contact_ids": []
+    },
+    {
+      "actual_cross_pair_tests": 0,
+      "diagonal": 1,
+      "outside_face_contact_ids": []
+    }
+  ],
+  "minimum_basal_actor_box_gap_m": 0.01620686568256635,
+  "native_acceptance": false,
+  "original_actor_source_owner_and_clock_exact": true,
+  "pass_compose": true,
+  "prior_actor_world_hashes_exact": [
+    "leaf-3771",
+    "leaf-3772",
+    "leaf-3773",
+    "leaf-3805",
+    "leaf-3806",
+    "main-meristem"
+  ],
+  "prior_pins": {
+    "floral-ap3-camellia-left-rest-pointed-apex-composed-dec28-proof.json": "500c1ab8ae389fc570abd5d2db553591dc320cb50187a864cca456942af771fb",
+    "floral-ap3-camellia-root6-compact-aperture-dec28-proof.json": "9f3488eae2757d6ed3e57ee1f500352fad814cc7eec8516de4025af22d7f6880",
+    "floral-ap3-camellia-shallow-root-crest-v2-dec28-proof.json": "1016aa40b446f0f853db366467a6cef197eee3b3cb933e88ea13b1c728f1fbad"
+  },
+  "root4_added_faces": 73,
+  "root4_removed_faces": 73,
+  "root6_added_faces": 51,
+  "root6_removed_faces": 39,
+  "scope": "actual f115 Cam source union of qualified root4+root6 and five left leaves+existing pointed apex; root changes spatially disjoint all actors, no native or full-life",
+  "source_sha256": "455a3cd7adbabb2ac9efd03a782ef67ae2ea84f3312c4fce29c43197e4ef0943",
+  "topology": {
+    "connected": true,
+    "edges": 71483,
+    "euler": 2,
+    "faces": 35865,
+    "vertices": 35620
+  },
+  "unchanged_original_coordinate_faces": 35741
+}
