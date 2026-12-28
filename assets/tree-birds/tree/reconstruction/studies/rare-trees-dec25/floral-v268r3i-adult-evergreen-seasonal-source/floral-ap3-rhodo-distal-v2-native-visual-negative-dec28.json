@@ -1,0 +1,83 @@
+{
+  "actual_current_leader_terminal_existing_sources": [
+    {
+      "location": [
+        0.13194407522678375,
+        0.1166779100894928,
+        1.1391950845718384
+      ],
+      "native_scale": 0.8855102040816327,
+      "site": 4637
+    },
+    {
+      "location": [
+        0.16154766082763672,
+        0.14353688061237335,
+        1.1683498620986938
+      ],
+      "native_scale": 0.8218367346938775,
+      "site": 4638
+    },
+    {
+      "location": [
+        0.14140969514846802,
+        0.14445044100284576,
+        1.204930067062378
+      ],
+      "native_scale": 0.7368518518518519,
+      "site": 4639
+    },
+    {
+      "location": [
+        0.15028321743011475,
+        0.14732149243354797,
+        1.226843237876892
+      ],
+      "native_scale": 0.6077777777777778,
+      "site": 4678
+    },
+    {
+      "location": [
+        0.15839706361293793,
+        0.13600584864616394,
+        1.2413862943649292
+      ],
+      "native_scale": 0.45592592592592596,
+      "site": 4640
+    },
+    {
+      "location": [
+        0.15594229102134705,
+        0.13769814372062683,
+        1.2552326917648315
+      ],
+      "native_scale": 0.3,
+      "site": 4679
+    },
+    {
+      "location": [
+        0.1598871797323227,
+        0.1441061794757843,
+        1.263633370399475
+      ],
+      "native_scale": 0.06,
+      "site": 4680
+    }
+  ],
+  "actual_current_leader_terminal_upper_leaf_count": 7,
+  "actual_leader_cap_height_m": 1.29264,
+  "actual_native_acceptance": false,
+  "actual_native_author_receipt_sha256": "4559620365e6b65461c83493da4dbc270543068c172ec8892c6e680cc0d546a1",
+  "actual_native_draft_png_sha256": "53456d5937619866af1a6ad2e5a83a3cc29ff8dbaa5ff7d60fbf86c14a21ed05",
+  "actual_owner_center_internodes_m": [
+    0.04947502026898455,
+    0.04176701628638984,
+    0.023815318371726492,
+    0.020134020617246708,
+    0.01416377393393087,
+    0.011278141278770911
+  ],
+  "actual_scene_observation": "Shorter than prior spear but still visibly bare smooth taper, overly thin/long young lateral twigs, sparse tiny upper leaves, isolated heavy middle/lower flat clusters and sparse repeated floor debris. Original camera unchanged. No photorealistic/full development acceptance.",
+  "native_source_sha256": "b2e46008224fa07f04d21eb6ade5b2bbcaf427b57941805f2df83aa32103e260",
+  "scope": "actual independently verified V2 native matched un-denoised draft artist negative, not user acceptance"
+}

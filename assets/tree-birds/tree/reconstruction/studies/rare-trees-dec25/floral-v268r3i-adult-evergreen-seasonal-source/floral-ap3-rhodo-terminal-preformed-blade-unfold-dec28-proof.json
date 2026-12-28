@@ -1,0 +1,750 @@
+{
+  "actual_changed_sites": [
+    4637,
+    4638,
+    4639,
+    4640,
+    4653,
+    4656,
+    4657,
+    4675,
+    4676,
+    4678,
+    4679
+  ],
+  "actual_checked_old_neighbor_roster": 56,
+  "actual_previous_compose_proof_sha256": "07940ade3f06808a48bc9ac7a49c404670a63d68813a86d79f1ecca0f2a86658",
+  "actual_target_metrics": [
+    {
+      "actual_length_factor": 1.087446199943309,
+      "actual_site_location_m": [
+        0.13194406434731323,
+        0.1166779121874362,
+        1.1391949411679831
+      ],
+      "actual_width_factor": 1.039748272701504,
+      "age": 13,
+      "axis": 0,
+      "birth": 102,
+      "fade_start": 413,
+      "new_blade": {
+        "actual_axial_length_m": 0.08733616564815103,
+        "actual_transverse_width_m": 0.0334087608311363
+      },
+      "new_world_upward": {
+        "actual_top_area_m2": 0.002082643693168154,
+        "upward_fraction": 0.8980607568373773,
+        "upward_projected_area_m2": 0.0018703405713091828
+      },
+      "old_blade": {
+        "actual_axial_length_m": 0.08031309103172558,
+        "actual_transverse_width_m": 0.03213158579656276
+      },
+      "old_world_upward": {
+        "actual_top_area_m2": 0.0018595702688045566,
+        "upward_fraction": 0.8874989141336355,
+        "upward_projected_area_m2": 0.0016503665943192365
+      },
+      "opening_scale": 0.8855102040816327,
+      "site": 4637,
+      "station": 0.154,
+      "unchanged_petioles_and_original_clock": true
+    },
+    {
+      "actual_length_factor": 1.1421305388081182,
+      "actual_site_location_m": [
+        0.16154764678329575,
+        0.1435368861831242,
+        1.1683499986579795
+      ],
+      "actual_width_factor": 1.0646047903673266,
+      "age": 11,
+      "axis": 0,
+      "birth": 104,
+      "fade_start": 430,
+      "new_blade": {
+        "actual_axial_length_m": 0.07253318123297822,
+        "actual_transverse_width_m": 0.0269762825003505
+      },
+      "new_world_upward": {
+        "actual_top_area_m2": 0.001370944343940032,
+        "upward_fraction": 0.9372445159547939,
+        "upward_projected_area_m2": 0.0012849100680370378
+      },
+      "old_blade": {
+        "actual_axial_length_m": 0.06350690990950207,
+        "actual_transverse_width_m": 0.02533924583510724
+      },
+      "old_world_upward": {
+        "actual_top_area_m2": 0.0011449277536022537,
+        "upward_fraction": 0.92485798555768,
+        "upward_projected_area_m2": 0.0010588955758056601
+      },
+      "opening_scale": 0.8218367346938775,
+      "site": 4638,
+      "station": 0.163,
+      "unchanged_petioles_and_original_clock": true
+    },
+    {
+      "actual_length_factor": 1.2196570415802808,
+      "actual_site_location_m": [
+        0.14140969477325926,
+        0.14445045628502354,
+        1.2049301174239515
+      ],
+      "actual_width_factor": 1.0998441098092184,
+      "age": 9,
+      "axis": 0,
+      "birth": 106,
+      "fade_start": 447,
+      "new_blade": {
+        "actual_axial_length_m": 0.08150995957492167,
+        "actual_transverse_width_m": 0.02940694453502678
+      },
+      "new_world_upward": {
+        "actual_top_area_m2": 0.0016912701829471636,
+        "upward_fraction": 0.8790460431217328,
+        "upward_projected_area_m2": 0.0014867043621694734
+      },
+      "old_blade": {
+        "actual_axial_length_m": 0.0668302291513942,
+        "actual_transverse_width_m": 0.026737375117758984
+      },
+      "old_world_upward": {
+        "actual_top_area_m2": 0.0012876143628227424,
+        "upward_fraction": 0.8526199232345791,
+        "upward_projected_area_m2": 0.0010978456591856681
+      },
+      "opening_scale": 0.7368518518518519,
+      "site": 4639,
+      "station": 0.172,
+      "unchanged_petioles_and_original_clock": true
+    },
+    {
+      "actual_length_factor": 1.4779163478238357,
+      "actual_site_location_m": [
+        0.15839705872223303,
+        0.13600585801819123,
+        1.2413862492238708
+      ],
+      "actual_width_factor": 1.217234703556289,
+      "age": 5,
+      "axis": 0,
+      "birth": 110,
+      "fade_start": 464,
+      "new_blade": {
+        "actual_axial_length_m": 0.05206904038034908,
+        "actual_transverse_width_m": 0.017111053525208444
+      },
+      "new_world_upward": {
+        "actual_top_area_m2": 0.0006097296397631318,
+        "upward_fraction": 0.9586452207805684,
+        "upward_projected_area_m2": 0.0005845144051271839
+      },
+      "old_blade": {
+        "actual_axial_length_m": 0.03523138536021904,
+        "actual_transverse_width_m": 0.01405731653494315
+      },
+      "old_world_upward": {
+        "actual_top_area_m2": 0.0003523672697353682,
+        "upward_fraction": 0.9399594410941523,
+        "upward_projected_area_m2": 0.0003312109419203291
+      },
+      "opening_scale": 0.45592592592592596,
+      "site": 4640,
+      "station": 0.184,
+      "unchanged_petioles_and_original_clock": true
+    },
+    {
+      "actual_length_factor": 1.2010764068784288,
+      "actual_site_location_m": [
+        0.28349464472350033,
+        0.09017806564016471,
+        1.1054390747695464
+      ],
+      "actual_width_factor": 1.0913983667629221,
+      "age": 1,
+      "axis": 3448,
+      "birth": 114,
+      "fade_start": 481,
+      "new_blade": {
+        "actual_axial_length_m": 0.018729734452039383,
+        "actual_transverse_width_m": 0.006328592002405932
+      },
+      "new_world_upward": {
+        "actual_top_area_m2": 8.325529425210474e-05,
+        "upward_fraction": 0.3722449219623322,
+        "upward_projected_area_m2": 3.099136051182574e-05
+      },
+      "old_blade": {
+        "actual_axial_length_m": 0.015594124024730078,
+        "actual_transverse_width_m": 0.005798608642943529
+      },
+      "old_world_upward": {
+        "actual_top_area_m2": 6.479220019898591e-05,
+        "upward_fraction": 0.3500510428169891,
+        "upward_projected_area_m2": 2.268057724606215e-05
+      },
+      "opening_scale": 0.14,
+      "site": 4653,
+      "station": 0.4,
+      "unchanged_petioles_and_original_clock": true
+    },
+    {
+      "actual_length_factor": 1.5932791292082948,
+      "actual_site_location_m": [
+        0.08712530339003487,
+        0.12549873145198698,
+        1.152224148231139
+      ],
+      "actual_width_factor": 1.2696723314583158,
+      "age": 3,
+      "axis": 3449,
+      "birth": 112,
+      "fade_start": 479,
+      "new_blade": {
+        "actual_axial_length_m": 0.03693588878952123,
+        "actual_transverse_width_m": 0.011744135293066392
+      },
+      "new_world_upward": {
+        "actual_top_area_m2": 0.0002952074577313795,
+        "upward_fraction": 0.7271125494718212,
+        "upward_projected_area_m2": 0.00021464904721415828
+      },
+      "old_blade": {
+        "actual_axial_length_m": 0.023182308807292787,
+        "actual_transverse_width_m": 0.009249737118849676
+      },
+      "old_world_upward": {
+        "actual_top_area_m2": 0.00015256309597077864,
+        "upward_fraction": 0.646410310844899,
+        "upward_projected_area_m2": 9.861835828993118e-05
+      },
+      "opening_scale": 0.3,
+      "site": 4656,
+      "station": 0.37,
+      "unchanged_petioles_and_original_clock": true
+    },
+    {
+      "actual_length_factor": 1.2010764068784288,
+      "actual_site_location_m": [
+        0.04222328657655214,
+        0.12292040984210661,
+        1.1977659002645307
+      ],
+      "actual_width_factor": 1.0913983667629221,
+      "age": 1,
+      "axis": 3449,
+      "birth": 114,
+      "fade_start": 498,
+      "new_blade": {
+        "actual_axial_length_m": 0.013040170755030951,
+        "actual_transverse_width_m": 0.004410530322244129
+      },
+      "new_world_upward": {
+        "actual_top_area_m2": 4.094809267997408e-05,
+        "upward_fraction": 0.7416533227175724,
+        "upward_projected_area_m2": 3.0369288995049883e-05
+      },
+      "old_blade": {
+        "actual_axial_length_m": 0.010857070108405567,
+        "actual_transverse_width_m": 0.004041173650759367
+      },
+      "old_world_upward": {
+        "actual_top_area_m2": 3.187848347357906e-05,
+        "upward_fraction": 0.7471046619480539,
+        "upward_projected_area_m2": 2.3816563618944905e-05
+      },
+      "opening_scale": 0.14,
+      "site": 4657,
+      "station": 0.49,
+      "unchanged_petioles_and_original_clock": true
+    },
+    {
+      "actual_length_factor": 1.5932791292082948,
+      "actual_site_location_m": [
+        0.03922353644944777,
+        0.2771180317500197,
+        1.023895882270025
+      ],
+      "actual_width_factor": 1.2696723314583158,
+      "age": 3,
+      "axis": 3452,
+      "birth": 112,
+      "fade_start": 485,
+      "new_blade": {
+        "actual_axial_length_m": 0.04335167606874618,
+        "actual_transverse_width_m": 0.013821382948630759
+      },
+      "new_world_upward": {
+        "actual_top_area_m2": 0.0004138662605122377,
+        "upward_fraction": 0.49393939199396536,
+        "upward_projected_area_m2": 0.00020442484908423075
+      },
+      "old_blade": {
+        "actual_axial_length_m": 0.027209090531605577,
+        "actual_transverse_width_m": 0.010885787306049147
+      },
+      "old_world_upward": {
+        "actual_top_area_m2": 0.00021343614252483285,
+        "upward_fraction": 0.4324403479709175,
+        "upward_projected_area_m2": 9.229839974300906e-05
+      },
+      "opening_scale": 0.3,
+      "site": 4675,
+      "station": 0.73,
+      "unchanged_petioles_and_original_clock": true
+    },
+    {
+      "actual_length_factor": 1.2010764068784288,
+      "actual_site_location_m": [
+        0.03295791611036263,
+        0.31627046646648466,
+        1.0610869754020795
+      ],
+      "actual_width_factor": 1.0913983667629221,
+      "age": 1,
+      "axis": 3452,
+      "birth": 114,
+      "fade_start": 502,
+      "new_blade": {
+        "actual_axial_length_m": 0.01982133889061227,
+        "actual_transverse_width_m": 0.007053210174038397
+      },
+      "new_world_upward": {
+        "actual_top_area_m2": 9.910756631034774e-05,
+        "upward_fraction": 0.8883091718506321,
+        "upward_projected_area_m2": 8.80381601532766e-05
+      },
+      "old_blade": {
+        "actual_axial_length_m": 0.016502979141957752,
+        "actual_transverse_width_m": 0.006462544189944277
+      },
+      "old_world_upward": {
+        "actual_top_area_m2": 7.718731062749014e-05,
+        "upward_fraction": 0.889625128386626,
+        "upward_projected_area_m2": 6.86677711267993e-05
+      },
+      "opening_scale": 0.14,
+      "site": 4676,
+      "station": 0.86,
+      "unchanged_petioles_and_original_clock": true
+    },
+    {
+      "actual_length_factor": 1.3414224611949268,
+      "actual_site_location_m": [
+        0.15028322665831761,
+        0.14732149909028477,
+        1.2268431772821509
+      ],
+      "actual_width_factor": 1.1551920278158758,
+      "age": 7,
+      "axis": 0,
+      "birth": 108,
+      "fade_start": 487,
+      "new_blade": {
+        "actual_axial_length_m": 0.06300076498460502,
+        "actual_transverse_width_m": 0.02164746944726293
+      },
+      "new_world_upward": {
+        "actual_top_area_m2": 0.0009408177039660202,
+        "upward_fraction": 0.9491094391291552,
+        "upward_projected_area_m2": 0.000892938963333969
+      },
+      "old_blade": {
+        "actual_axial_length_m": 0.046965640435515384,
+        "actual_transverse_width_m": 0.018739282237076937
+      },
+      "old_world_upward": {
+        "actual_top_area_m2": 0.0006261762878233294,
+        "upward_fraction": 0.9330783370302711,
+        "upward_projected_area_m2": 0.0005842715293299806
+      },
+      "opening_scale": 0.6077777777777778,
+      "site": 4678,
+      "station": 0.178,
+      "unchanged_petioles_and_original_clock": true
+    },
+    {
+      "actual_length_factor": 1.5932791292082948,
+      "actual_site_location_m": [
+        0.15594228151417316,
+        0.13769813948223864,
+        1.2552326576774564
+      ],
+      "actual_width_factor": 1.2696723314583158,
+      "age": 3,
+      "axis": 0,
+      "birth": 112,
+      "fade_start": 506,
+      "new_blade": {
+        "actual_axial_length_m": 0.04335167606874618,
+        "actual_transverse_width_m": 0.013821382948630759
+      },
+      "new_world_upward": {
+        "actual_top_area_m2": 0.00041386626051223796,
+        "upward_fraction": 0.9196634531595222,
+        "upward_projected_area_m2": 0.0003806176742889032
+      },
+      "old_blade": {
+        "actual_axial_length_m": 0.027209090531605577,
+        "actual_transverse_width_m": 0.010885787306049147
+      },
+      "old_world_upward": {
+        "actual_top_area_m2": 0.00021343614252483295,
+        "upward_fraction": 0.8691463476779445,
+        "upward_projected_area_m2": 0.00018550724373792777
+      },
+      "opening_scale": 0.3,
+      "site": 4679,
+      "station": 0.19,
+      "unchanged_petioles_and_original_clock": true
+    },
+    {
+      "actual_length_factor": 1.0,
+      "actual_site_location_m": [
+        0.1598871812640581,
+        0.14410617362956488,
+        1.263633281953426
+      ],
+      "actual_width_factor": 1.0,
+      "age": 0,
+      "axis": 0,
+      "birth": 115,
+      "fade_start": 446,
+      "new_blade": {
+        "actual_axial_length_m": 0.004636461761458557,
+        "actual_transverse_width_m": 0.0018499474237699352
+      },
+      "new_world_upward": {
+        "actual_top_area_m2": 6.102523838831055e-06,
+        "upward_fraction": 0.9316667799403819,
+        "upward_projected_area_m2": 5.685518734433148e-06
+      },
+      "old_blade": {
+        "actual_axial_length_m": 0.004636461761458557,
+        "actual_transverse_width_m": 0.0018499474237699352
+      },
+      "old_world_upward": {
+        "actual_top_area_m2": 6.102523838831055e-06,
+        "upward_fraction": 0.9316667799403819,
+        "upward_projected_area_m2": 5.685518734433148e-06
+      },
+      "opening_scale": 0.06,
+      "site": 4680,
+      "station": 0.194,
+      "unchanged_petioles_and_original_clock": true
+    }
+  ],
+  "audit_sha256": "7c06adb79019a8310054b77d396957d82e6e51787b9edcb3c92ab5565aae07cc",
+  "checks": [
+    {
+      "actual_neighbor_tests": 0,
+      "actual_wood_pair_tests": 102,
+      "added_foreign_pairs": 0,
+      "diagonal": 0,
+      "neighbor_results": {
+        "2289": {
+          "added": 0,
+          "new": 0,
+          "old": 0
+        }
+      },
+      "new_own_pairs": 8,
+      "new_wood_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4637
+    },
+    {
+      "actual_neighbor_tests": 0,
+      "actual_wood_pair_tests": 188,
+      "added_foreign_pairs": 0,
+      "diagonal": 0,
+      "neighbor_results": {},
+      "new_own_pairs": 8,
+      "new_wood_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4638
+    },
+    {
+      "actual_neighbor_tests": 0,
+      "actual_wood_pair_tests": 500,
+      "added_foreign_pairs": 0,
+      "diagonal": 0,
+      "neighbor_results": {},
+      "new_own_pairs": 8,
+      "new_wood_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4639
+    },
+    {
+      "actual_neighbor_tests": 0,
+      "actual_wood_pair_tests": 996,
+      "added_foreign_pairs": 0,
+      "diagonal": 0,
+      "neighbor_results": {
+        "4679": {
+          "added": 0,
+          "new": 0,
+          "old": 0
+        }
+      },
+      "new_own_pairs": 10,
+      "new_wood_pairs": 0,
+      "old_own_pairs": 10,
+      "pass_finite": true,
+      "site": 4640
+    },
+    {
+      "actual_neighbor_tests": 0,
+      "actual_wood_pair_tests": 1762,
+      "added_foreign_pairs": 0,
+      "diagonal": 0,
+      "neighbor_results": {},
+      "new_own_pairs": 6,
+      "new_wood_pairs": 0,
+      "old_own_pairs": 6,
+      "pass_finite": true,
+      "site": 4653
+    },
+    {
+      "actual_neighbor_tests": 0,
+      "actual_wood_pair_tests": 180,
+      "added_foreign_pairs": 0,
+      "diagonal": 0,
+      "neighbor_results": {},
+      "new_own_pairs": 8,
+      "new_wood_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4656
+    },
+    {
+      "actual_neighbor_tests": 0,
+      "actual_wood_pair_tests": 2757,
+      "added_foreign_pairs": 0,
+      "diagonal": 0,
+      "neighbor_results": {},
+      "new_own_pairs": 6,
+      "new_wood_pairs": 0,
+      "old_own_pairs": 6,
+      "pass_finite": true,
+      "site": 4657
+    },
+    {
+      "actual_neighbor_tests": 0,
+      "actual_wood_pair_tests": 716,
+      "added_foreign_pairs": 0,
+      "diagonal": 0,
+      "neighbor_results": {},
+      "new_own_pairs": 8,
+      "new_wood_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4675
+    },
+    {
+      "actual_neighbor_tests": 0,
+      "actual_wood_pair_tests": 13834,
+      "added_foreign_pairs": 0,
+      "diagonal": 0,
+      "neighbor_results": {},
+      "new_own_pairs": 8,
+      "new_wood_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4676
+    },
+    {
+      "actual_neighbor_tests": 0,
+      "actual_wood_pair_tests": 636,
+      "added_foreign_pairs": 0,
+      "diagonal": 0,
+      "neighbor_results": {},
+      "new_own_pairs": 8,
+      "new_wood_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4678
+    },
+    {
+      "actual_neighbor_tests": 0,
+      "actual_wood_pair_tests": 2494,
+      "added_foreign_pairs": 0,
+      "diagonal": 0,
+      "neighbor_results": {
+        "4640": {
+          "added": 0,
+          "new": 0,
+          "old": 0
+        }
+      },
+      "new_own_pairs": 8,
+      "new_wood_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4679
+    },
+    {
+      "actual_neighbor_tests": 0,
+      "actual_wood_pair_tests": 102,
+      "added_foreign_pairs": 0,
+      "diagonal": 1,
+      "neighbor_results": {
+        "2289": {
+          "added": 0,
+          "new": 0,
+          "old": 0
+        }
+      },
+      "new_own_pairs": 8,
+      "new_wood_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4637
+    },
+    {
+      "actual_neighbor_tests": 0,
+      "actual_wood_pair_tests": 124,
+      "added_foreign_pairs": 0,
+      "diagonal": 1,
+      "neighbor_results": {},
+      "new_own_pairs": 8,
+      "new_wood_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4638
+    },
+    {
+      "actual_neighbor_tests": 0,
+      "actual_wood_pair_tests": 476,
+      "added_foreign_pairs": 0,
+      "diagonal": 1,
+      "neighbor_results": {},
+      "new_own_pairs": 8,
+      "new_wood_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4639
+    },
+    {
+      "actual_neighbor_tests": 0,
+      "actual_wood_pair_tests": 996,
+      "added_foreign_pairs": 0,
+      "diagonal": 1,
+      "neighbor_results": {
+        "4679": {
+          "added": 0,
+          "new": 0,
+          "old": 0
+        }
+      },
+      "new_own_pairs": 10,
+      "new_wood_pairs": 0,
+      "old_own_pairs": 10,
+      "pass_finite": true,
+      "site": 4640
+    },
+    {
+      "actual_neighbor_tests": 0,
+      "actual_wood_pair_tests": 1762,
+      "added_foreign_pairs": 0,
+      "diagonal": 1,
+      "neighbor_results": {},
+      "new_own_pairs": 6,
+      "new_wood_pairs": 0,
+      "old_own_pairs": 6,
+      "pass_finite": true,
+      "site": 4653
+    },
+    {
+      "actual_neighbor_tests": 0,
+      "actual_wood_pair_tests": 130,
+      "added_foreign_pairs": 0,
+      "diagonal": 1,
+      "neighbor_results": {},
+      "new_own_pairs": 8,
+      "new_wood_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4656
+    },
+    {
+      "actual_neighbor_tests": 0,
+      "actual_wood_pair_tests": 2757,
+      "added_foreign_pairs": 0,
+      "diagonal": 1,
+      "neighbor_results": {},
+      "new_own_pairs": 6,
+      "new_wood_pairs": 0,
+      "old_own_pairs": 6,
+      "pass_finite": true,
+      "site": 4657
+    },
+    {
+      "actual_neighbor_tests": 0,
+      "actual_wood_pair_tests": 716,
+      "added_foreign_pairs": 0,
+      "diagonal": 1,
+      "neighbor_results": {},
+      "new_own_pairs": 8,
+      "new_wood_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4675
+    },
+    {
+      "actual_neighbor_tests": 0,
+      "actual_wood_pair_tests": 13838,
+      "added_foreign_pairs": 0,
+      "diagonal": 1,
+      "neighbor_results": {},
+      "new_own_pairs": 8,
+      "new_wood_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4676
+    },
+    {
+      "actual_neighbor_tests": 0,
+      "actual_wood_pair_tests": 668,
+      "added_foreign_pairs": 0,
+      "diagonal": 1,
+      "neighbor_results": {},
+      "new_own_pairs": 8,
+      "new_wood_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4678
+    },
+    {
+      "actual_neighbor_tests": 0,
+      "actual_wood_pair_tests": 2494,
+      "added_foreign_pairs": 0,
+      "diagonal": 1,
+      "neighbor_results": {
+        "4640": {
+          "added": 0,
+          "new": 0,
+          "old": 0
+        }
+      },
+      "new_own_pairs": 8,
+      "new_wood_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4679
+    }
+  ],
+  "native_acceptance": false,
+  "pass_all_local": true,
+  "primary_botanical_basis": [
+    "https://scholar.lib.vt.edu/ejournals/JARS/v22n2/v22n2-ticknor1.html",
+    "https://www.worldfloraonline.org/taxon/wfo-0001229495"
+  ],
+  "scope": "actual V2 source f115 preformed existing terminal lamina longitudinal/breadth allocation; no new actors/clocks, no native or full lifecycle acceptance",
+  "source_sha256": "149981fa8a2e48c813b08f6dea41352b9e9797a74ab7dfd36bef38a6c95c3cb0"
+}

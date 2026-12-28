@@ -1,0 +1,25 @@
+{
+  "members": [
+    {
+      "path": "floral_ap3_rhodo_terminal_preformed_blade_unfold_dec28.py",
+      "sha256": "149981fa8a2e48c813b08f6dea41352b9e9797a74ab7dfd36bef38a6c95c3cb0",
+      "size_bytes": 1923
+    },
+    {
+      "path": "audit_floral_ap3_rhodo_terminal_preformed_blade_unfold_dec28.py",
+      "sha256": "7c06adb79019a8310054b77d396957d82e6e51787b9edcb3c92ab5565aae07cc",
+      "size_bytes": 6078
+    },
+    {
+      "path": "floral-ap3-rhodo-terminal-preformed-blade-unfold-dec28-proof.json",
+      "sha256": "2d844ad6837317e805f3ab779de599d7374929db5eb169046188e11d2ba52945",
+      "size_bytes": 21375
+    },
+    {
+      "path": "floral-ap3-rhodo-distal-v2-native-visual-negative-dec28.json",
+      "sha256": "9e398dacf04a3ef06ded0be31b613c3283316fb42a614eb26336230c9a2627ec",
+      "size_bytes": 2408
+    }
+  ],
+  "scope": "11 actual existing terminal leaf source allocation passes both local finite diagonals; actual old V2 visual negative retained; no native or whole-life acceptance"
+}
