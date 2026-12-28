@@ -1,0 +1,39 @@
+{
+  "scope": "New diagnostic heterogeneous rooted near-grade mineral/soil aggregates only. Existing actual terrain and original fresh tree/organ source not altered; no measured Cerrado plot or final habitat/native/optics claim. General mineral particle size context USDA NRCS SSIR45: sand .05\u20132mm; clods are larger irregular soil aggregates, not classified individual sand grains. Some rare clusters reach2.7mm radius. All contact and topology actual.",
+  "source_hashes": {
+    "dec28-jac-f15-curved-cylindrical-hypocotyl-source-v3/fresh-jac-f15-curved-cylindrical-hypocotyl-source.npz": "24752e599b9559228ef17a5fafa29cde90e23ae523bd5896a0c9f5c051c17709",
+    "dec28-jac-f15-curved-cylindrical-hypocotyl-source-v3/fresh-jac-f15-curved-cylindrical-hypocotyl-source-receipt.json": "2060be803e28f7538885c8d1b57079ffc778ce888966af435d9ba43ae361e073",
+    "dec28-jac-f15-four-juvenile-fresh-rooted-source-v2/fresh-jac-four-juvenile-rooted-f15-source-receipt.json": "1128245ca83e8b026d61c65195291aad0ff7f41c41f35cf1db13d65fe1b3249e"
+  },
+  "actual_original_ground_fan_triangle_counts": [
+    7776,
+    7776
+  ],
+  "actual_exact_local_ground_fan_triangle_counts": [
+    96,
+    96
+  ],
+  "actual_source_aggregate_count": 180,
+  "actual_source_total_vertices": 6408,
+  "actual_source_total_triangles": 12096,
+  "actual_source_no_overlap_AABB": true,
+  "actual_source_all_tree_root_organ_no_new_contacts": true,
+  "actual_source_all_terrain_contacts_qualified": true,
+  "actual_source_array_sha256": "b9c2a2a2c50e4fcbe73e95a16a310a5542e67620ce0b0889eeaf467c6d0085e8",
+  "actual_source_array_bytes": 112105,
+  "actual_source_array_hashes": {
+    "soil_aggregate_source_world": "2598278e8d18aadb9412fec21cf2dbd6368a936a77496cf95bf330e7c6c9146b",
+    "soil_aggregate_triangles": "7811d9f20f7959a620c8082dca8098cb3dd7dcbd0acd39463c4770bbbf08c9fb",
+    "soil_aggregate_source_color_weights": "1ea7ba53993c27c1666a97e868b95ccbb2ef2a9ac2cccd40a68c3f7c9f954714",
+    "soil_aggregate_vertex_offsets": "f28f9bdef172a8affdfc32f9c92fe6ce572b805db9d1411ca100855fe1f6e7ac"
+  },
+  "actual_full_receipt_sha256": "abff7d8d1177942a52502213f632c40039d065156af18668193d8524f69b7675",
+  "actual_full_receipt_bytes": 177308,
+  "actual_min_true_base_burial_m": 4.038045831326019e-05,
+  "actual_max_visible_relief_m": 0.0013960636480836747,
+  "actual_source_radius_range_m": [
+    0.00032,
+    0.0027
+  ],
+  "actual_total_true_soil_contact_pairs": 6768
+}

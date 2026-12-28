@@ -1,0 +1,169 @@
+{
+  "actual_held": false,
+  "actual_physical_source_ratio": 0.14812798028336105,
+  "actual_prior_transported_fan_hold_sha256": "a95677a981a1bdd94ecb6a585e9db1f008bc4ce0fc88e4c08c42b507ca583322",
+  "actual_qualified_ratio_source_sha256": "169d089338308c1aa4bf6e242a36802779bd98da5c5379e38de1befd6b281776",
+  "actual_three_mother_rows": [
+    {
+      "actual_corrected_world_foot_radius_m": 0.00015836556162569394,
+      "actual_foot_local_rows": [
+        [
+          0.00046846825664766643,
+          0.0,
+          0.0
+        ],
+        [
+          0.00014476465262933339,
+          0.0,
+          0.00044553978816219355
+        ],
+        [
+          -0.0003789987809531666,
+          0.0,
+          0.00027535873242466374
+        ],
+        [
+          -0.00037899878095316663,
+          0.0,
+          -0.00027535873242466363
+        ],
+        [
+          0.00014476465262933328,
+          0.0,
+          -0.00044553978816219355
+        ]
+      ],
+      "actual_host_radius_m": 0.0010691130826380602,
+      "actual_local_foot_scale": 0.7121743032041145,
+      "actual_original_world_foot_radius_m": 0.00022236910390222993,
+      "actual_source_checks": [
+        {
+          "actual_prior_peer_count": 31,
+          "diag": 0,
+          "intentional_own_proximal_hits": 8,
+          "target_peer_held": {},
+          "target_wood_held": []
+        },
+        {
+          "actual_prior_peer_count": 31,
+          "diag": 1,
+          "intentional_own_proximal_hits": 8,
+          "target_peer_held": {},
+          "target_wood_held": []
+        }
+      ],
+      "actual_source_display_weight": 0.33804971709065057,
+      "actual_source_key_sha256": "0e9bfb6030ec4e283d5c54b03c2485c66700fd9365781bed650c19ad7697ac12",
+      "actual_source_pose_unchanged": true,
+      "age": 0.236
+    },
+    {
+      "actual_corrected_world_foot_radius_m": 0.0002334345489954978,
+      "actual_foot_local_rows": [
+        [
+          0.0002716622106724808,
+          0.0,
+          0.0
+        ],
+        [
+          8.394823982726379e-05,
+          0.0,
+          0.00025836611569120965
+        ],
+        [
+          -0.00021977934516350417,
+          0.0,
+          0.00015967904103845513
+        ],
+        [
+          -0.00021977934516350422,
+          0.0,
+          -0.0001596790410384551
+        ],
+        [
+          8.394823982726374e-05,
+          0.0,
+          -0.00025836611569120965
+        ]
+      ],
+      "actual_host_radius_m": 0.0015758977375439115,
+      "actual_local_foot_scale": 0.41298603021052116,
+      "actual_original_world_foot_radius_m": 0.0005652359448490393,
+      "actual_source_checks": [
+        {
+          "actual_prior_peer_count": 41,
+          "diag": 0,
+          "intentional_own_proximal_hits": 8,
+          "target_peer_held": {},
+          "target_wood_held": []
+        },
+        {
+          "actual_prior_peer_count": 41,
+          "diag": 1,
+          "intentional_own_proximal_hits": 8,
+          "target_peer_held": {},
+          "target_wood_held": []
+        }
+      ],
+      "actual_source_display_weight": 0.8592823728322276,
+      "actual_source_key_sha256": "6972cc7f452729389f8916e01a9422dffd06f94ec58fabb7e9f0aa01dc60c5bf",
+      "actual_source_pose_unchanged": true,
+      "age": 0.29
+    },
+    {
+      "actual_corrected_world_foot_radius_m": 0.0003306188940566152,
+      "actual_foot_local_rows": [
+        [
+          0.00038476163890908494,
+          0.0,
+          0.0
+        ],
+        [
+          0.00011889788520646425,
+          0.0,
+          0.0003659300639048881
+        ],
+        [
+          -0.0003112787046610067,
+          0.0,
+          0.00022615721699864195
+        ],
+        [
+          -0.00031127870466100675,
+          0.0,
+          -0.0002261572169986419
+        ],
+        [
+          0.00011889788520646417,
+          0.0,
+          -0.0003659300639048881
+        ]
+      ],
+      "actual_host_radius_m": 0.0022319813813984277,
+      "actual_local_foot_scale": 0.5849219198982745,
+      "actual_original_world_foot_radius_m": 0.0005652359448490393,
+      "actual_source_checks": [
+        {
+          "actual_prior_peer_count": 98,
+          "diag": 0,
+          "intentional_own_proximal_hits": 8,
+          "target_peer_held": {},
+          "target_wood_held": []
+        },
+        {
+          "actual_prior_peer_count": 98,
+          "diag": 1,
+          "intentional_own_proximal_hits": 8,
+          "target_peer_held": {},
+          "target_wood_held": []
+        }
+      ],
+      "actual_source_display_weight": 0.8592823728322276,
+      "actual_source_key_sha256": "58c1d8868db59ccfeff251c584fcb611bdadb09a85e582a2b77afb1e914fabb5",
+      "actual_source_pose_unchanged": true,
+      "age": 0.345
+    }
+  ],
+  "schema": "anuxeve.ginkgo.dec28.actual_fan59662_growth_bound_foot_source",
+  "scope": "Actual current source host material radius caps only world petiole foot radius using nearest qualified real same branch leaf ratio. Original rest, whole donor blade and vein/other petiole unchanged. Exact .236/.290/.345 source contact tests for single target with all other actors. Prior V4 stock stays immutable; actual between-key physical contact pending direct evaluator."
+}

@@ -1,0 +1,28 @@
+{
+  "actual_variant1_local_checks": 72,
+  "actual_variant2_remaining_pairs": 1,
+  "files": {
+    "audit_floral_ap3_rhodo_remaining_fruit_hinge_clearance_dec28.py": {
+      "bytes": 3761,
+      "sha256": "ae60795d747687b45ad1fce6118104a3b5b8a3ce54f6a2cf443f23e86f205f15"
+    },
+    "audit_floral_ap3_rhodo_true_fruit_opening_corrected_variant1_dec28.py": {
+      "bytes": 5480,
+      "sha256": "adb16889e473480e36ce02d5f166d7c406b92fe40ad428c9a3454d2170704854"
+    },
+    "floral-ap3-rhodo-true-fruit-hinge-clearance-variant1-dec28-proof.json": {
+      "bytes": 4639,
+      "sha256": "b82057b2a3cd8cee8cfdec79c974f4e1bc5042330f58219b8f4da2530678a7a8"
+    },
+    "floral-ap3-rhodo-true-fruit-hinge-clearance-variant2-dec28-proof.json": {
+      "bytes": 3968,
+      "sha256": "a7fd5e3e5d27b10e169954a81fb5ddc7c4f48c6a9290afd1782fb0c1e5088363"
+    },
+    "floral-ap3-rhodo-true-fruit-opening-corrected-variant1-dec28-proof.json": {
+      "bytes": 23309,
+      "sha256": "f2ad5e180c2072fe670f9165a57e060c243716c424379608161750deb13ffae3"
+    }
+  },
+  "native_acceptance": false,
+  "scope": "Actual variant1 corrected original opening local pass and variant2 remaining exact hinge pair hold. Native/full life separate."
+}

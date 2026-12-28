@@ -1,0 +1,33 @@
+{
+  "files": {
+    "audit_floral_ap3_rhodo_targeted_remaining_fruit_hinge_clearance_dec28.py": {
+      "bytes": 4062,
+      "sha256": "fbcfc09f2307b038eb36d1f5d0c5e2b6b6a52bdbdf765764fef1a39b7bdd0493"
+    },
+    "floral-ap3-rhodo-true-fruit-hinge-clearance-variant3-dec28-proof.json": {
+      "bytes": 6596,
+      "sha256": "ea348bc5f37c48d1903747d39fab5d9754c8e0bdecd42648eb9ea5da74f96f70"
+    },
+    "floral-ap3-rhodo-true-fruit-hinge-clearance-variant4-dec28-proof.json": {
+      "bytes": 4814,
+      "sha256": "52fb04426ead6d6a3521e6d129258f4d13915fad623b6e35e0706f5f54616e30"
+    },
+    "floral-ap3-rhodo-true-fruit-hinge-clearance-variant5-dec28-proof.json": {
+      "bytes": 3983,
+      "sha256": "f76b01ba1cafaf4a05b9d5407afa983ecc4899f8e3018c506ac4fe6c99fab43c"
+    },
+    "floral-ap3-rhodo-variant3-first-hinge-source-timeout-held-dec28.log": {
+      "bytes": 65,
+      "sha256": "929398ea6df8ba82169dfafa2d8c39bb4026ca4fced56913cbf5850048275f0d"
+    },
+    "floral-ap3-rhodo-variant6-targeted-hinge-timeout-held-dec28.log": {
+      "bytes": 62,
+      "sha256": "3f996ca839cf73ff57b5765aacca8cbdab4f0174e4f7c19debf98067ee6e0fb5"
+    }
+  },
+  "native_acceptance": false,
+  "scope": "Targeted real valve pair corrections variants4/5 pass, variant3 two pairs held and variant6 bounded timeout retained. Whole-role native not qualified.",
+  "variant3_remaining_pairs": 2,
+  "variant4_corrected_count": 9,
+  "variant5_corrected_count": 6
+}

@@ -1,0 +1,249 @@
+{
+  "scope": "Fresh f15 actual source stem curvature with real cylindrical taper and source material-station preserving translation re-seat. Source old root/tip and all four local donor shapes preserved. Figure4G of exact provisional species supports nearly straight cylindrical hypocotyl and actual early compound leaves. No invented old cotyledon or old native, no full lifecycle.",
+  "actual_source_hashes": {
+    "dec28-jac-f15-four-juvenile-fresh-rooted-source-v2/fresh-jac-four-juvenile-rooted-f15-source.npz": "f17be1ac18a3af19eb3b663999b3897597ec5738955c068522e739e8797c5d23",
+    "dec28-jac-f15-four-juvenile-apex-source-v1/fresh-jac-f15-four-juvenile-apex-source-receipt.json": "cba3b28d0177be0a2ef864e0ed4050ee8809ecb3160f1b0cb915afc32adff13b",
+    "dec28-jac-f15-four-juvenile-fresh-rooted-source-v2/fresh-jac-four-juvenile-rooted-f15-source-receipt.json": "1128245ca83e8b026d61c65195291aad0ff7f41c41f35cf1db13d65fe1b3249e"
+  },
+  "actual_hypocotyl_geometry": {
+    "actual_source_base_mean_radius_m": 0.003186287681930321,
+    "actual_source_juvenile_mid_radius_m": 0.0014679016791116861,
+    "actual_original_centerline_elbow_angle_deg": 48.61726929782642,
+    "actual_true_grade_material_fraction": 0.0434803674642383,
+    "actual_basal_flare_material_transition": 0.11884489711090203,
+    "actual_source_basal_segment_length_m": 0.0536209422430142
+  },
+  "actual_source_all_pass": false,
+  "actual_held": [
+    [
+      0,
+      5,
+      "new root contact above grade",
+      9.294009337804804e-06
+    ],
+    [
+      0,
+      6,
+      "new root contact above grade",
+      7.027546905871013e-06
+    ],
+    [
+      1,
+      6,
+      "new root contact above grade",
+      9.294009337804804e-06
+    ]
+  ],
+  "actual_source_checks": [
+    {
+      "fan": 0,
+      "actual_changed_host_narrow_pairs": 100420,
+      "actual_changed_host_nonadjacent_self_pairs": 0,
+      "actual_root_checks": [
+        [
+          1,
+          308,
+          19
+        ],
+        [
+          2,
+          281,
+          17
+        ],
+        [
+          3,
+          288,
+          24
+        ],
+        [
+          4,
+          277,
+          22
+        ],
+        [
+          5,
+          264,
+          21
+        ],
+        [
+          6,
+          279,
+          16
+        ]
+      ],
+      "actual_vertices": 1376,
+      "actual_triangles": 2748,
+      "actual_compact_host_sha256": "8961411fc590fa23cc7c9873a14d6f1c66e2304959f9c0a323dd803379f7b764",
+      "actual_compact_triangles_sha256": "39dc4b054aea4da3061f4e7adf3637163f821b9fab128ec86b4667517948acc4",
+      "actual_self_witnesses": [],
+      "actual_source_leaf_reseat": [
+        {
+          "actor": 0,
+          "actual_original_material_station": 0.07,
+          "actual_old_exit_m": [
+            0.0016596702416434503
+          ],
+          "actual_new_exit_m": [
+            0.0014708913122903219
+          ],
+          "actual_source_translation_xyz_m": [
+            -0.002627524446864409,
+            -0.0018995620841804023,
+            0.0004214848661701455
+          ],
+          "actual_original_local_leaf_geometry_sha256": "c836d4a86a088ae4f94db61b5904d1f9a8d5f95bdc73944f2fc8ccf813363b54",
+          "actual_candidate_world_sha256": "4ee727df4a410b6439719007bcc0cc60dd4db5c0e2d12f1e372a0d4f29637651",
+          "fan_checks": [
+            {
+              "fan": 0,
+              "actual_narrow_pairs": 134,
+              "actual_finite_petiole_contacts": 22,
+              "actual_distal_contacts": 0
+            },
+            {
+              "fan": 1,
+              "actual_narrow_pairs": 122,
+              "actual_finite_petiole_contacts": 20,
+              "actual_distal_contacts": 0
+            }
+          ]
+        },
+        {
+          "actor": 1,
+          "actual_original_material_station": 0.09400000000000001,
+          "actual_old_exit_m": [
+            0.0008293310263892107
+          ],
+          "actual_new_exit_m": [
+            0.0009100788484697932
+          ],
+          "actual_source_translation_xyz_m": [
+            -0.0021371039981830354,
+            -0.0014350629281227093,
+            0.0004176737150754464
+          ],
+          "actual_original_local_leaf_geometry_sha256": "f57f077ed6aecb74283ab056af65f30d689deb65f62a8e115f12df2fba521e63",
+          "actual_candidate_world_sha256": "f6459f7d0d753e7f9c47213648ba9d853facea953bd459d5adb891a894d8bfd8",
+          "fan_checks": [
+            {
+              "fan": 0,
+              "actual_narrow_pairs": 449,
+              "actual_finite_petiole_contacts": 28,
+              "actual_distal_contacts": 0
+            },
+            {
+              "fan": 1,
+              "actual_narrow_pairs": 441,
+              "actual_finite_petiole_contacts": 28,
+              "actual_distal_contacts": 0
+            }
+          ]
+        },
+        {
+          "actor": 2,
+          "actual_original_material_station": 0.119,
+          "actual_old_exit_m": [
+            0.0009438063354778251
+          ],
+          "actual_new_exit_m": [
+            0.000990666489278235
+          ],
+          "actual_source_translation_xyz_m": [
+            -0.0022732366641669676,
+            -0.0015237897016813955,
+            0.0003934368588304556
+          ],
+          "actual_original_local_leaf_geometry_sha256": "3a3c2bc1d1e11ea596e1f89b4385a35d98006cd6bd2f08c7356609df3829ea6f",
+          "actual_candidate_world_sha256": "a4232bc94322a33c08fd91bb94b3aa5242050ac386edb1705371aae535c2a73f",
+          "fan_checks": [
+            {
+              "fan": 0,
+              "actual_narrow_pairs": 888,
+              "actual_finite_petiole_contacts": 20,
+              "actual_distal_contacts": 0
+            },
+            {
+              "fan": 1,
+              "actual_narrow_pairs": 878,
+              "actual_finite_petiole_contacts": 24,
+              "actual_distal_contacts": 0
+            }
+          ]
+        },
+        {
+          "actor": 3,
+          "actual_original_material_station": 0.151,
+          "actual_old_exit_m": [
+            0.0003051672079099455
+          ],
+          "actual_new_exit_m": [
+            0.00031210053679524616
+          ],
+          "actual_source_translation_xyz_m": [
+            -1.3682164170252864e-05,
+            -8.469519383199612e-07,
+            1.376709859658964e-06
+          ],
+          "actual_original_local_leaf_geometry_sha256": "6741990d2d6f9b80842e5d3534b3ada9bff48bc9790f0c2eaae2ff504e202d44",
+          "actual_candidate_world_sha256": "2e4283ef087865fc4522c0ad5ead2de25ae539224a965ae74384db7347a98f50",
+          "fan_checks": [
+            {
+              "fan": 0,
+              "actual_narrow_pairs": 2456,
+              "actual_finite_petiole_contacts": 26,
+              "actual_distal_contacts": 0
+            },
+            {
+              "fan": 1,
+              "actual_narrow_pairs": 2452,
+              "actual_finite_petiole_contacts": 26,
+              "actual_distal_contacts": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fan": 1,
+      "actual_changed_host_narrow_pairs": 100763,
+      "actual_changed_host_nonadjacent_self_pairs": 0,
+      "actual_root_checks": [
+        [
+          1,
+          301,
+          17
+        ],
+        [
+          2,
+          281,
+          19
+        ],
+        [
+          3,
+          295,
+          24
+        ],
+        [
+          4,
+          279,
+          19
+        ],
+        [
+          5,
+          275,
+          20
+        ],
+        [
+          6,
+          276,
+          16
+        ]
+      ],
+      "actual_vertices": 1376,
+      "actual_triangles": 2748,
+      "actual_compact_host_sha256": "f7a6870a2e864ffc3044c310f43bf596b6bc4aca20bb534634d53c771119b42c",
+      "actual_compact_triangles_sha256": "844b04c44155b5352011a15446708a68f855b90974a6e8ff01ead2881edb3c8c",
+      "actual_self_witnesses": []
+    }
+  ]
+}

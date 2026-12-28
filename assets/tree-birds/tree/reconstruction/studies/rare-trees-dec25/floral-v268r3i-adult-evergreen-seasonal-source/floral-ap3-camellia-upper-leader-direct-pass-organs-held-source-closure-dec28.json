@@ -1,0 +1,42 @@
+{
+  "actual_held_actors": [
+    "leaf-2161",
+    "leaf-3747",
+    "leaf-3754",
+    "main-meristem"
+  ],
+  "actual_moved_actor_checks": 70,
+  "actual_moved_actors": 35,
+  "files": {
+    "audit_floral_ap3_camellia_upper_leader_compact_direct_dec28.py": {
+      "bytes": 4992,
+      "sha256": "4db2cfa7a96662ae4c076495c4dc73ba52b07f44d25de22a20829fc6c7482123"
+    },
+    "audit_floral_ap3_camellia_upper_leader_internode_direct_dec28.py": {
+      "bytes": 3834,
+      "sha256": "c2a858e1ac3db4ce95047fa49705779c43e0e20568f015c84f85a4dc047e5552"
+    },
+    "audit_floral_ap3_camellia_upper_leader_moved_organs_dec28.py": {
+      "bytes": 4199,
+      "sha256": "9677e1f52b073ad80bd4aa4114dfdef915bd3d59eb1f6261ffcf7635fc07c29f"
+    },
+    "floral-ap3-camellia-upper-leader-compact-direct-dec28-proof.json": {
+      "bytes": 10963,
+      "sha256": "85565d0106c8b01d0e5a4c92bcf51407c3707d964dd625d532b3c9fda244cdad"
+    },
+    "floral-ap3-camellia-upper-leader-global-source-timeout-held-dec28.log": {
+      "bytes": 71,
+      "sha256": "20aac817f30a4e4f63fee87bcf16d2aa7a74288b8e912ece44be7e3ad3cda236"
+    },
+    "floral-ap3-camellia-upper-leader-moved-organs-dec28-proof.json": {
+      "bytes": 36012,
+      "sha256": "1b54205b03b9511c90583a48d5ff8b127619bd17d7d5cd00f565e5ab4839d75a"
+    },
+    "floral_ap3_camellia_upper_leader_internode_dec28.py": {
+      "bytes": 3107,
+      "sha256": "afd65c707bd14d591b3b8fa33254c7be1f4bddb31a72d1c0248dfaa14df533fd"
+    }
+  },
+  "native_acceptance": false,
+  "scope": "Actual Cam original upper leader free internode direct alive wood pass. Moved organs remain held, no native. Broad source timeout preserved."
+}

@@ -1,0 +1,470 @@
+{
+  "actualActorCount": 40,
+  "actualActorRows": [
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 1.3135586064374217e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile leaf",
+        0
+      ]
+    },
+    {
+      "actualAlternateSHA256": "6b5bff4248ad19f821f54393c176bc30166dcde6b8e4e57b3c1a29789a6f7088",
+      "actualBasisSHA256": "8d44efa19b6f49ed3a607fe6b252dedbf8bade9dbc903d42f7a78e3796dab392",
+      "actualEvaluatedWorldMaxErrorM": 1.4519703640789745e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 1",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile leaf",
+        1
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 1.102964851486127e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile leaf",
+        2
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 2.9271304613242525e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile leaf",
+        3
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 1.4035485728700486e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile leaf",
+        4
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 5.6835893808254054e-09,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile leaf",
+        5
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 2.3066497851417308e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "young heart",
+        0
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 6.63437149979154e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "young heart",
+        2
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 4.465001147249914e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "young heart",
+        4
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 2.6048970306276255e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "young heart",
+        12
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 7.831214184840026e-09,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        6
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 1.9861588427445115e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        7
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 9.17778451544177e-09,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        8
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 2.542091369782331e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        9
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 1.502492264104515e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        10
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 1.818214099874315e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        11
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 3.6585503253107213e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        12
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 3.602264850700062e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        13
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 3.8830548278528746e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        14
+      ]
+    },
+    {
+      "actualAlternateSHA256": "0409a59f07d7ca6f1b2f4917ec9a7200eac1bab24bfdad8db25b9a4b051e5d09",
+      "actualBasisSHA256": "edb7445df69bc268891fbb94647a5a7db92d216f545f62e536c88fcf4dc96e0b",
+      "actualEvaluatedWorldMaxErrorM": 3.9517756236533916e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile node leaf 15",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        15
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 5.1916617726380265e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        16
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 2.9627943278625847e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        17
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 6.163071020730999e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        18
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 3.3522754284850374e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        19
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 3.754588683818562e-09,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        25
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 9.91621023983397e-09,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        26
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 1.4191783315096848e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        27
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 1.8149649894431767e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        28
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 3.737253314357992e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        29
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 2.9892856428315864e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        30
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 3.7259049948877484e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        31
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 3.584146364308021e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        32
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 1.4434239872831057e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        33
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 1.1743762212542824e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        34
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 2.030751920207086e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "juvenile node leaf",
+        72
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 2.988027191908481e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile node leaf 73",
+      "actualSourceRelativeFold": 0.9214251996794212,
+      "identity": [
+        "juvenile node leaf",
+        73
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 5.988221746540016e-09,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "leader juvenile leaf",
+        0
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 1.1837626228390349e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "leader juvenile leaf",
+        1
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 1.2402760682677829e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "leader juvenile leaf",
+        2
+      ]
+    },
+    {
+      "actualAlternateSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualBasisSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualEvaluatedWorldMaxErrorM": 1.620506007093138e-08,
+      "actualMeshDataName": "Cercis actual f82 juvenile leaf 0",
+      "actualSourceRelativeFold": 0.0,
+      "identity": [
+        "leader juvenile leaf",
+        3
+      ]
+    }
+  ],
+  "actualIndependentReopen": true,
+  "actualMaxNativeWorldVertexErrorM": 6.63437149979154e-08,
+  "actualNativeAuthor": false,
+  "actualSourceFrame": 82,
+  "artAccepted": false,
+  "blenderVersion": "4.3.2",
+  "executedBeautyFrames": 0,
+  "kind": "Distinct actual raw f82 young Redbud source specimen stock",
+  "nativeSceneBytes": 1460431,
+  "nativeSceneSHA256": "7cf964033f356212db9a09570fc56005e3d29a4467b28af92ec62666db29c9d7",
+  "sourceBundleSHA256": "75db38ab9f87cea53e12948ab8f8614519d8ff1b5b470e3fafe71393b5048c26",
+  "sourceReceiptSHA256": "155312f4572c790fb8ebec7bf4f88b1e895b998f06c67d2faeee87ea5dd7e8d4",
+  "terrain": {
+    "actualSourceGeometryExact": true,
+    "polygons": 14742,
+    "vertices": 14743,
+    "xyzSHA256": "543f0799fe2ef141b49f39a1a0871ebe2848c7b387d5f40b8c224189a7d9849b"
+  },
+  "wholeMaster": false,
+  "wood": {
+    "actualSourceGeometryExact": true,
+    "polygons": 11591,
+    "vertices": 19990,
+    "xyzSHA256": "3ff4827a5f6cb7bf61c71c9889e441059c4c772441423bcf36d1c3729b1e2111"
+  }
+}

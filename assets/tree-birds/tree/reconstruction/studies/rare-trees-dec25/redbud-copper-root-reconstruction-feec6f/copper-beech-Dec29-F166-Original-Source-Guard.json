@@ -1,0 +1,37 @@
+{
+  "actualSourceBundleBytes": 640053,
+  "actualSourceBundleSHA256": "9b1ee6bd2d42896464cb6146ae6c604d9f60301fb02f35014fe39d06ed4147bc",
+  "actualSourceReceiptSHA256": "7696402d17c21102c7935773d510ec01b0aafd604646c07583b97891c855a943",
+  "exit": 0,
+  "heldReason": null,
+  "kind": "Guarded f166 actual source-only extraction",
+  "nativeStarted": false,
+  "offlineChildSHA256": "de948cf044df5b97ab1bddb7be8bd277075f6026310ddfec7cb018723cae2219",
+  "offlineProof": {
+    "ASBytes": 4294967296,
+    "CPUSeconds": 240,
+    "childFilters": 2,
+    "cpuIDs": [
+      0
+    ],
+    "fileBytes": 83886080,
+    "nativeStarted": false,
+    "noNewPrivileges": 1,
+    "outerFilters": 1,
+    "probes": {
+      "AF_UNIX": 1,
+      "IPv4": 1,
+      "IPv6": 1,
+      "execve": 1,
+      "socketpair": 1
+    },
+    "seccompMode": 2
+  },
+  "result": "success",
+  "sampledPeakRSSKiB": 211768,
+  "sourceExtractorSHA256": "9ef7f2c341f0226dbf750c21de8c5ed1352f4dc5b39de07ea87c05748480c847",
+  "sourceLogSHA256": "c0023dbd9edd2691f2f0e19e91dc5caf59a8d87f43f66f69a9ad3fe89a5d6c14",
+  "sourcePinManifestSHA256": "321909c717dd03abbf311a62db152951a7bddf95416a202edca99a0deb160ff3",
+  "species": "copper-beech",
+  "wallSeconds": 204.682
+}

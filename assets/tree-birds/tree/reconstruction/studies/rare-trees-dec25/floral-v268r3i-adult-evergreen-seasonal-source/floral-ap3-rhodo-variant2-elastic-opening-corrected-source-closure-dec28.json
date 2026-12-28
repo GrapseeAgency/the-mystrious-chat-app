@@ -1,0 +1,35 @@
+{
+  "actual_local_checks": 72,
+  "files": {
+    "audit_floral_ap3_rhodo_true_fruit_opening_corrected_variant2_dec28.py": {
+      "bytes": 6354,
+      "sha256": "2797e0b1a00e9b7d6dd36e98842c8139a463a9f329917299632780b753391349"
+    },
+    "audit_floral_ap3_rhodo_true_fruit_opening_corrected_variant2_harness_v1_dec28.py": {
+      "bytes": 6344,
+      "sha256": "89700f285654c76d24e802619ca187245ba28e90c0c9b607f131caa7e6d89f25"
+    },
+    "audit_floral_ap3_rhodo_variant2_distal_elastic_clearance_dec28.py": {
+      "bytes": 3940,
+      "sha256": "14c0e21e33301ae1de44f8da22aa945add6a1310563af137c1fc69baf876efcb"
+    },
+    "floral-ap3-rhodo-true-fruit-opening-corrected-variant2-dec28-proof.json": {
+      "bytes": 23392,
+      "sha256": "a28b884ee8026168dd95bbc8a57c4a144d804a77399b56734bd0924ec6c5c313"
+    },
+    "floral-ap3-rhodo-variant2-distal-elastic-clearance-dec28-proof.json": {
+      "bytes": 3505,
+      "sha256": "cf7d4d05d36b5c16822b3a700fae939def911a361266c11624d32c41045403a2"
+    },
+    "floral-ap3-rhodo-variant2-opening-harness-v1-held-dec28.log": {
+      "bytes": 641,
+      "sha256": "52333fce20d88133bf9816887ae80e9cea424b8533592a305a0fa70567697aa5"
+    },
+    "floral_ap3_rhodo_valve_distal_elastic_clearance_dec28.py": {
+      "bytes": 980,
+      "sha256": "c36f8927fc1316630c90c793922b0685bd5324fce25e0ff8a049bbf9e7408ab7"
+    }
+  },
+  "native_acceptance": false,
+  "scope": "Actual original Rhodo variant2 final pair corrected by 100\u00b5m paired wall distal flex; exact target/source clock and whole-role local pass; previous harness failure retained. No native/whole scene."
+}

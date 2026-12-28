@@ -1,0 +1,1060 @@
+{
+  "actual_direct_midpoint_source_sha256": "4f4ad6e500484656005eb6d1469e23811809d998aad60114fa848430e92aa454",
+  "actual_new_root_tip_exposure_holds": [],
+  "actual_original_and_corrected_sample_rows": [
+    {
+      "actual_corrected_geometry_sha256": "0e9bfb6030ec4e283d5c54b03c2485c66700fd9365781bed650c19ad7697ac12",
+      "actual_original_geometry_sha256": "4a0e81e01f3f1d07ce92de9946fa4903121340ea625f646786f7ede04659ce96",
+      "actual_root_rows": [
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.13264940679073334,
+              "new_exposed_rows_above_2mm": 31,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.017854004175953685,
+              "old_exposed_radius_m": 0.1332939863204956,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.017854004175953685
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.13264940679073334,
+              "new_exposed_rows_above_2mm": 31,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.01785414598345119,
+              "old_exposed_radius_m": 0.1332939863204956,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.01785414598345119
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 1,
+          "source_birth": 0.055266647498376634
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.08901342004537582,
+              "new_exposed_rows_above_2mm": 31,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.01847049032546842,
+              "old_exposed_radius_m": 0.09912606328725815,
+              "old_exposed_rows_above_2mm": 43,
+              "old_tip_max_grade_m": -0.01847049032546842
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.08901342004537582,
+              "new_exposed_rows_above_2mm": 31,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.018470792414227437,
+              "old_exposed_radius_m": 0.09912606328725815,
+              "old_exposed_rows_above_2mm": 43,
+              "old_tip_max_grade_m": -0.018470792414227437
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 2,
+          "source_birth": 0.07132296862649062
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.1478262096643448,
+              "new_exposed_rows_above_2mm": 33,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.015708533971961487,
+              "old_exposed_radius_m": 0.14790359139442444,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.015708533971961487
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.1478262096643448,
+              "new_exposed_rows_above_2mm": 33,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.015708688986196977,
+              "old_exposed_radius_m": 0.14790359139442444,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.015708688986196977
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 3,
+          "source_birth": 0.06347206445998536
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.08689016848802567,
+              "new_exposed_rows_above_2mm": 29,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.013176724632459004,
+              "old_exposed_radius_m": 0.09786803275346756,
+              "old_exposed_rows_above_2mm": 41,
+              "old_tip_max_grade_m": -0.013176724632459004
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.08689016848802567,
+              "new_exposed_rows_above_2mm": 29,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.01317677034032419,
+              "old_exposed_radius_m": 0.09786803275346756,
+              "old_exposed_rows_above_2mm": 41,
+              "old_tip_max_grade_m": -0.01317677034032419
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 4,
+          "source_birth": 0.0840103597629801
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.14054425060749054,
+              "new_exposed_rows_above_2mm": 37,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.016890508528331297,
+              "old_exposed_radius_m": 0.1406172513961792,
+              "old_exposed_rows_above_2mm": 43,
+              "old_tip_max_grade_m": -0.016890508528331297
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.14054425060749054,
+              "new_exposed_rows_above_2mm": 37,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.016890786704422664,
+              "old_exposed_radius_m": 0.1406172513961792,
+              "old_exposed_rows_above_2mm": 43,
+              "old_tip_max_grade_m": -0.016890786704422664
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 5,
+          "source_birth": 0.06725948205849253
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.10119152814149857,
+              "new_exposed_rows_above_2mm": 32,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.014074819006280364,
+              "old_exposed_radius_m": 0.10123923420906067,
+              "old_exposed_rows_above_2mm": 43,
+              "old_tip_max_grade_m": -0.014074819006280364
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.10119152814149857,
+              "new_exposed_rows_above_2mm": 32,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.014075191029039813,
+              "old_exposed_radius_m": 0.10123923420906067,
+              "old_exposed_rows_above_2mm": 43,
+              "old_tip_max_grade_m": -0.014075191029039813
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 6,
+          "source_birth": 0.07760624395768581
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.08438090234994888,
+              "new_exposed_rows_above_2mm": 28,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.013631118755230378,
+              "old_exposed_radius_m": 0.08460826426744461,
+              "old_exposed_rows_above_2mm": 32,
+              "old_tip_max_grade_m": -0.013631118755230378
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.08438090234994888,
+              "new_exposed_rows_above_2mm": 28,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.013631267607577739,
+              "old_exposed_radius_m": 0.08460826426744461,
+              "old_exposed_rows_above_2mm": 32,
+              "old_tip_max_grade_m": -0.013631267607577739
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 7,
+          "source_birth": 0.08074719841188902
+        }
+      ],
+      "age": 0.236
+    },
+    {
+      "actual_corrected_geometry_sha256": "a602a5f6942afa7ec40a6189b7014d6a02eafc3eaeba6d9484c95ae2512823dd",
+      "actual_original_geometry_sha256": "8122a0f0a4803a40a27c813ad6a2776bdb36a0d015f0b17f8e24d36bf8829404",
+      "actual_root_rows": [
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.14283441007137299,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.02286604016899612,
+              "old_exposed_radius_m": 0.16412922739982605,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.02286604016899612
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.14283441007137299,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.022866290761439687,
+              "old_exposed_radius_m": 0.16412922739982605,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.022866290761439687
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 1,
+          "source_birth": 0.055266647498376634
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.11040535569190979,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.024094015323396143,
+              "old_exposed_radius_m": 0.12299205362796783,
+              "old_exposed_rows_above_2mm": 43,
+              "old_tip_max_grade_m": -0.024094015323396143
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.11040535569190979,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.024094037957694048,
+              "old_exposed_radius_m": 0.12299205362796783,
+              "old_exposed_rows_above_2mm": 43,
+              "old_tip_max_grade_m": -0.024094037957694048
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 2,
+          "source_birth": 0.07132296862649062
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.18335729837417603,
+              "new_exposed_rows_above_2mm": 36,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.0203566761864493,
+              "old_exposed_radius_m": 0.1834346503019333,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.0203566761864493
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.18335729837417603,
+              "new_exposed_rows_above_2mm": 36,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.020356979270193976,
+              "old_exposed_radius_m": 0.1834346503019333,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.020356979270193976
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 3,
+          "source_birth": 0.06347206445998536
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.10940655320882797,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.017605086303060655,
+              "old_exposed_radius_m": 0.12345074862241745,
+              "old_exposed_rows_above_2mm": 43,
+              "old_tip_max_grade_m": -0.017605086303060655
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.10940655320882797,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.01760518917006419,
+              "old_exposed_radius_m": 0.12345074862241745,
+              "old_exposed_rows_above_2mm": 43,
+              "old_tip_max_grade_m": -0.01760518917006419
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 4,
+          "source_birth": 0.0840103597629801
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.17471931874752045,
+              "new_exposed_rows_above_2mm": 37,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.021960746575625884,
+              "old_exposed_radius_m": 0.1747923642396927,
+              "old_exposed_rows_above_2mm": 43,
+              "old_tip_max_grade_m": -0.021960746575625884
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.17471931874752045,
+              "new_exposed_rows_above_2mm": 37,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.02196083718445624,
+              "old_exposed_radius_m": 0.1747923642396927,
+              "old_exposed_rows_above_2mm": 43,
+              "old_tip_max_grade_m": -0.02196083718445624
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 5,
+          "source_birth": 0.06725948205849253
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.12646622955799103,
+              "new_exposed_rows_above_2mm": 36,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.018619161433474054,
+              "old_exposed_radius_m": 0.12651370465755463,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.018619161433474054
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.12646622955799103,
+              "new_exposed_rows_above_2mm": 36,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.018619408804864637,
+              "old_exposed_radius_m": 0.12651370465755463,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.018619408804864637
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 6,
+          "source_birth": 0.07760624395768581
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.10568813234567642,
+              "new_exposed_rows_above_2mm": 30,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.0180705768814079,
+              "old_exposed_radius_m": 0.10597705096006393,
+              "old_exposed_rows_above_2mm": 36,
+              "old_tip_max_grade_m": -0.0180705768814079
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.10568813234567642,
+              "new_exposed_rows_above_2mm": 30,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.018070896221459066,
+              "old_exposed_radius_m": 0.10597705096006393,
+              "old_exposed_rows_above_2mm": 36,
+              "old_tip_max_grade_m": -0.018070896221459066
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 7,
+          "source_birth": 0.08074719841188902
+        }
+      ],
+      "age": 0.263
+    },
+    {
+      "actual_corrected_geometry_sha256": "6972cc7f452729389f8916e01a9422dffd06f94ec58fabb7e9f0aa01dc60c5bf",
+      "actual_original_geometry_sha256": "84b738787c5a026b4c467445cbc9a13af72d526cd8f6f3f7ffb488a8a54cce6e",
+      "actual_root_rows": [
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.17232674360275269,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.0286093410617077,
+              "old_exposed_radius_m": 0.19774313271045685,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.0286093410617077
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.17232674360275269,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.028609458625881237,
+              "old_exposed_radius_m": 0.19774313271045685,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.028609458625881237
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 1,
+          "source_birth": 0.055266647498376634
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.13413028419017792,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.030539260248442127,
+              "old_exposed_radius_m": 0.13481676578521729,
+              "old_exposed_rows_above_2mm": 40,
+              "old_tip_max_grade_m": -0.030539260248442127
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.13413028419017792,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.03053964518271234,
+              "old_exposed_radius_m": 0.13481676578521729,
+              "old_exposed_rows_above_2mm": 40,
+              "old_tip_max_grade_m": -0.03053964518271234
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 2,
+          "source_birth": 0.07132296862649062
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.22111374139785767,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.025708460881243952,
+              "old_exposed_radius_m": 0.22206583619117737,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.025708460881243952
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.22111374139785767,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.02570864103020357,
+              "old_exposed_radius_m": 0.22206583619117737,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.02570864103020357
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 3,
+          "source_birth": 0.06347206445998536
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.1338403970003128,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.02275957347120086,
+              "old_exposed_radius_m": 0.1508607715368271,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.02275957347120086
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.1338403970003128,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.022759590518180908,
+              "old_exposed_radius_m": 0.1508607715368271,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.022759590518180908
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 4,
+          "source_birth": 0.0840103597629801
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.18371763825416565,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.02778762313194684,
+              "old_exposed_radius_m": 0.21199758350849152,
+              "old_exposed_rows_above_2mm": 43,
+              "old_tip_max_grade_m": -0.02778762313194684
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.18371763825416565,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.027787691446251532,
+              "old_exposed_radius_m": 0.21199758350849152,
+              "old_exposed_rows_above_2mm": 43,
+              "old_tip_max_grade_m": -0.027787691446251532
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 5,
+          "source_birth": 0.06725948205849253
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.15437930822372437,
+              "new_exposed_rows_above_2mm": 37,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.02387953904900802,
+              "old_exposed_radius_m": 0.15442682802677155,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.02387953904900802
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.15437930822372437,
+              "new_exposed_rows_above_2mm": 37,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.023879623219785217,
+              "old_exposed_radius_m": 0.15442682802677155,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.023879623219785217
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 6,
+          "source_birth": 0.07760624395768581
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.14356504380702972,
+              "new_exposed_rows_above_2mm": 38,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.023202443260861003,
+              "old_exposed_radius_m": 0.14360183477401733,
+              "old_exposed_rows_above_2mm": 40,
+              "old_tip_max_grade_m": -0.023202443260861003
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.14356504380702972,
+              "new_exposed_rows_above_2mm": 38,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.02320244821591999,
+              "old_exposed_radius_m": 0.14360183477401733,
+              "old_exposed_rows_above_2mm": 40,
+              "old_tip_max_grade_m": -0.02320244821591999
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 7,
+          "source_birth": 0.08074719841188902
+        }
+      ],
+      "age": 0.29
+    },
+    {
+      "actual_corrected_geometry_sha256": "2082ea9a9c3ea2a698b68b81a92769d04efb94015c91031007d19015232731b0",
+      "actual_original_geometry_sha256": "4f4a5c87bfc55e37621ddc48640c1b412b3e960694ce6dd124114853b39d91d3",
+      "actual_root_rows": [
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.20492804050445557,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.03525255727320521,
+              "old_exposed_radius_m": 0.20585213601589203,
+              "old_exposed_rows_above_2mm": 38,
+              "old_tip_max_grade_m": -0.03525255727320521
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.20492804050445557,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.03525256768017874,
+              "old_exposed_radius_m": 0.20585213601589203,
+              "old_exposed_rows_above_2mm": 38,
+              "old_tip_max_grade_m": -0.03525256768017874
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 1,
+          "source_birth": 0.055266647498376634
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.1605883687734604,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.03799040010640586,
+              "old_exposed_radius_m": 0.1613372266292572,
+              "old_exposed_rows_above_2mm": 39,
+              "old_tip_max_grade_m": -0.03799040010640586
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.1605883687734604,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.037990513575935934,
+              "old_exposed_radius_m": 0.1613372266292572,
+              "old_exposed_rows_above_2mm": 39,
+              "old_tip_max_grade_m": -0.037990513575935934
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 2,
+          "source_birth": 0.07132296862649062
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.22933432459831238,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.03192691261329139,
+              "old_exposed_radius_m": 0.26435473561286926,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.03192691261329139
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.22933432459831238,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.031926970080393566,
+              "old_exposed_radius_m": 0.26435473561286926,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.031926970080393566
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 3,
+          "source_birth": 0.06347206445998536
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.1605057716369629,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.028801389935264966,
+              "old_exposed_radius_m": 0.1607486456632614,
+              "old_exposed_rows_above_2mm": 39,
+              "old_tip_max_grade_m": -0.028801389935264966
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.1605057716369629,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.028801740859097362,
+              "old_exposed_radius_m": 0.1607486456632614,
+              "old_exposed_rows_above_2mm": 39,
+              "old_tip_max_grade_m": -0.028801740859097362
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 4,
+          "source_birth": 0.0840103597629801
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.2193891555070877,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.03454378795371274,
+              "old_exposed_radius_m": 0.25276824831962585,
+              "old_exposed_rows_above_2mm": 43,
+              "old_tip_max_grade_m": -0.03454378795371274
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.2193891555070877,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.0345439081103847,
+              "old_exposed_radius_m": 0.25276824831962585,
+              "old_exposed_rows_above_2mm": 43,
+              "old_tip_max_grade_m": -0.0345439081103847
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 5,
+          "source_birth": 0.06725948205849253
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.18484507501125336,
+              "new_exposed_rows_above_2mm": 36,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.030017900172299928,
+              "old_exposed_radius_m": 0.1854163408279419,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.030017900172299928
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.18484507501125336,
+              "new_exposed_rows_above_2mm": 36,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.030017956385844903,
+              "old_exposed_radius_m": 0.1854163408279419,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.030017956385844903
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 6,
+          "source_birth": 0.07760624395768581
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.1732151210308075,
+              "new_exposed_rows_above_2mm": 38,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.02919991114477341,
+              "old_exposed_radius_m": 0.1732526272535324,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.02919991114477341
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.1732151210308075,
+              "new_exposed_rows_above_2mm": 38,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.029200090881076318,
+              "old_exposed_radius_m": 0.1732526272535324,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.029200090881076318
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 7,
+          "source_birth": 0.08074719841188902
+        }
+      ],
+      "age": 0.3175
+    },
+    {
+      "actual_corrected_geometry_sha256": "58c1d8868db59ccfeff251c584fcb611bdadb09a85e582a2b77afb1e914fabb5",
+      "actual_original_geometry_sha256": "3d91f625d9cbf884e82c2f3d4ac37828b45192b07f2c2d62a7adb8b848d4ef44",
+      "actual_root_rows": [
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.2399796098470688,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.04271825876818941,
+              "old_exposed_radius_m": 0.24101859331130981,
+              "old_exposed_rows_above_2mm": 38,
+              "old_tip_max_grade_m": -0.04271825876818941
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.2399796098470688,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.04271831245750138,
+              "old_exposed_radius_m": 0.24101859331130981,
+              "old_exposed_rows_above_2mm": 38,
+              "old_tip_max_grade_m": -0.04271831245750138
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 1,
+          "source_birth": 0.055266647498376634
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.18924422562122345,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.04634775701304928,
+              "old_exposed_radius_m": 0.18932607769966125,
+              "old_exposed_rows_above_2mm": 38,
+              "old_tip_max_grade_m": -0.04634775701304928
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.18924422562122345,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.04634785929112515,
+              "old_exposed_radius_m": 0.18932607769966125,
+              "old_exposed_rows_above_2mm": 38,
+              "old_tip_max_grade_m": -0.04634785929112515
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 2,
+          "source_birth": 0.07132296862649062
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.2688896954059601,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.03894658296823851,
+              "old_exposed_radius_m": 0.3079063892364502,
+              "old_exposed_rows_above_2mm": 39,
+              "old_tip_max_grade_m": -0.03894658296823851
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.2688896954059601,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.03894664208909281,
+              "old_exposed_radius_m": 0.3079063892364502,
+              "old_exposed_rows_above_2mm": 39,
+              "old_tip_max_grade_m": -0.03894664208909281
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 3,
+          "source_birth": 0.06347206445998536
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.1887795776128769,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.03567595095757569,
+              "old_exposed_radius_m": 0.18899953365325928,
+              "old_exposed_rows_above_2mm": 39,
+              "old_tip_max_grade_m": -0.03567595095757569
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.1887795776128769,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.03567607785757468,
+              "old_exposed_radius_m": 0.18899953365325928,
+              "old_exposed_rows_above_2mm": 39,
+              "old_tip_max_grade_m": -0.03567607785757468
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 4,
+          "source_birth": 0.0840103597629801
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.2576236426830292,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.04215101533910208,
+              "old_exposed_radius_m": 0.2585124373435974,
+              "old_exposed_rows_above_2mm": 40,
+              "old_tip_max_grade_m": -0.04215101533910208
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.2576236426830292,
+              "new_exposed_rows_above_2mm": 35,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.04215126195731528,
+              "old_exposed_radius_m": 0.2585124373435974,
+              "old_exposed_rows_above_2mm": 40,
+              "old_tip_max_grade_m": -0.04215126195731528
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 5,
+          "source_birth": 0.06725948205849253
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.19595785439014435,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.03698166934568637,
+              "old_exposed_radius_m": 0.21840177476406097,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.03698166934568637
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.19595785439014435,
+              "new_exposed_rows_above_2mm": 34,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.03698189770287419,
+              "old_exposed_radius_m": 0.21840177476406097,
+              "old_exposed_rows_above_2mm": 42,
+              "old_tip_max_grade_m": -0.03698189770287419
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 6,
+          "source_birth": 0.07760624395768581
+        },
+        {
+          "actual_checks": [
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 0,
+              "new_exposed_radius_m": 0.2052862048149109,
+              "new_exposed_rows_above_2mm": 40,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.0360381846348647,
+              "old_exposed_radius_m": 0.20532406866550446,
+              "old_exposed_rows_above_2mm": 40,
+              "old_tip_max_grade_m": -0.0360381846348647
+            },
+            {
+              "actual_root_tip_max_position_delta_m": 0.0,
+              "diag": 1,
+              "new_exposed_radius_m": 0.2052862048149109,
+              "new_exposed_rows_above_2mm": 40,
+              "new_tip_exposure_vs_original": false,
+              "new_tip_max_grade_m": -0.03603850022481928,
+              "old_exposed_radius_m": 0.20532406866550446,
+              "old_exposed_rows_above_2mm": 40,
+              "old_tip_max_grade_m": -0.03603850022481928
+            }
+          ],
+          "actual_material_count": 210,
+          "actual_root_axis": 7,
+          "source_birth": 0.08074719841188902
+        }
+      ],
+      "age": 0.345
+    }
+  ],
+  "actual_original_meadow_native_grid_sha256": "f21a3d1718446e7d577ee363ffa5a800ae0f069d5e64843393398df9b86ed497",
+  "actual_transport_source_sha256": "a574b1cc42ba7009e581083eb62273d433969e933e7fe284d942ed39416c6385",
+  "schema": "anuxeve.ginkgo.dec28.actual_five_age_root_grade_source",
+  "scope": "All seven true source root axes and both triangulations of exact old native terrain grid, direct .263/.3175 and exact mother geometry .236/.290/.345. No new tip emergence claim if held; existing exposures separate. Grade and radial exposure only, not native raycast/whole soil/optical/artistic acceptance."
+}

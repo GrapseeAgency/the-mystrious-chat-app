@@ -1,0 +1,66 @@
+{
+  "actualIndependentReopen": false,
+  "actualNativeAuthor": true,
+  "artAccepted": false,
+  "guardLogSHA256": "9a379557b39f6f7ee6c8184043c90c4ca1d54b7d56097cce9e58efa3a968b827",
+  "installedRuntimeSHA256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "kind": "Distinct raw f82 Redbud young composition specimen author",
+  "nativeReportSHA256": "ad2e0cc1b694a5d6ed9145a6ab14df7c533ed9ae79f13bd3a2629a0987fe6aae",
+  "nativeSceneSHA256": "7cf964033f356212db9a09570fc56005e3d29a4467b28af92ec62666db29c9d7",
+  "nativeSourceScriptSHA256": "cd6d4a001770ccb66c8ce6c74e905dd49d07efc7e7f919b904dfc6f88c96e556",
+  "offlineChildProof": {
+    "capabilityRSSKiB": 9472,
+    "childFilters": 2,
+    "deniedNativeSyscalls": [
+      "socket",
+      "socketpair",
+      "connect",
+      "bind",
+      "listen",
+      "accept",
+      "accept4",
+      "sendto",
+      "sendmsg",
+      "sendmmsg",
+      "recvfrom",
+      "recvmsg",
+      "recvmmsg",
+      "shutdown",
+      "getsockname",
+      "getpeername",
+      "setsockopt",
+      "getsockopt",
+      "io_uring_setup",
+      "io_uring_enter",
+      "io_uring_register",
+      "pidfd_getfd",
+      "ptrace",
+      "bpf",
+      "setns",
+      "unshare"
+    ],
+    "environmentKeyCount": 21,
+    "nativeStarted": false,
+    "noNewPrivileges": 1,
+    "ordinarySocketProbesErrno": {
+      "AF_UNIX": 1,
+      "IPv4": 1,
+      "IPv6": 1,
+      "socketpair": 1
+    },
+    "outerFilters": 1,
+    "rawAddressLimitBytes": [
+      2684354560,
+      2684354560
+    ],
+    "seccompMode": 2,
+    "twoCPUIds": [
+      0,
+      1
+    ]
+  },
+  "rendered": false,
+  "sourceBundleSHA256": "75db38ab9f87cea53e12948ab8f8614519d8ff1b5b470e3fafe71393b5048c26",
+  "sourceManifestSHA256": "e9d297bada7e9b6fc74ff4382d40f341a3bc5bdfe7811a2ca0ebbbcbb778fd34",
+  "wholeMaster": false
+}

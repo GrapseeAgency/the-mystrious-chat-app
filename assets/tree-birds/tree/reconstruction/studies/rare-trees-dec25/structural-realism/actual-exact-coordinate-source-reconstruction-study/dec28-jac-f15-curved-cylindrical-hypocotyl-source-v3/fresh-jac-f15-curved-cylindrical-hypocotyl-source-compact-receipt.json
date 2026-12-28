@@ -1,0 +1,520 @@
+{
+  "scope": "Fresh f15 actual source stem curvature with real cylindrical taper and source material-station preserving translation re-seat. Source old root/tip and all four local donor shapes preserved. Figure4G of exact provisional species supports nearly straight cylindrical hypocotyl and actual early compound leaves. No invented old cotyledon or old native, no full lifecycle.",
+  "actual_source_hashes": {
+    "dec28-jac-f15-four-juvenile-fresh-rooted-source-v2/fresh-jac-four-juvenile-rooted-f15-source.npz": "f17be1ac18a3af19eb3b663999b3897597ec5738955c068522e739e8797c5d23",
+    "dec28-jac-f15-four-juvenile-apex-source-v1/fresh-jac-f15-four-juvenile-apex-source-receipt.json": "cba3b28d0177be0a2ef864e0ed4050ee8809ecb3160f1b0cb915afc32adff13b",
+    "dec28-jac-f15-four-juvenile-fresh-rooted-source-v2/fresh-jac-four-juvenile-rooted-f15-source-receipt.json": "1128245ca83e8b026d61c65195291aad0ff7f41c41f35cf1db13d65fe1b3249e",
+    "dec28-jac-f15-curved-cylindrical-hypocotyl-source-v2/fresh-jac-f15-curved-cylindrical-hypocotyl-source-receipt.json": "431868525656d0e6a2c1b7b8bda45ef0a1a69b6149d77c05b9921788d03e3795"
+  },
+  "actual_hypocotyl_geometry": {
+    "actual_source_base_mean_radius_m": 0.003186287681930321,
+    "actual_source_juvenile_mid_radius_m": 0.0014679016791116861,
+    "actual_original_centerline_elbow_angle_deg": 48.61726929782642,
+    "actual_true_grade_material_fraction": 0.0434803674642383,
+    "actual_basal_flare_material_transition": 0.11884489711090203,
+    "actual_source_basal_segment_length_m": 0.0536209422430142
+  },
+  "actual_source_all_pass": true,
+  "actual_held": [],
+  "actual_source_archive_sha256": "24752e599b9559228ef17a5fafa29cde90e23ae523bd5896a0c9f5c051c17709",
+  "actual_source_archive_bytes": 327738,
+  "actual_source_array_members": {
+    "root_host_world": {
+      "shape": [
+        165,
+        3
+      ],
+      "sha256": "b83c3d04bb1edd99234ff79de413fb693087386fc3ac7b802974920283b83883"
+    },
+    "root_host_faces_flat": {
+      "shape": [
+        638
+      ],
+      "sha256": "21d008eef57b81f39be17c46a7d757fa4e4e72529534cdaeb68ad099dec73300"
+    },
+    "root_host_face_offsets": {
+      "shape": [
+        157
+      ],
+      "sha256": "192e0632fcd05be40de0d2b0e43dd301ac20823ebf6fd2c08c2b85b5481c44bd"
+    },
+    "six_active_roots_world": {
+      "shape": [
+        6,
+        33,
+        3
+      ],
+      "sha256": "e9878e70f9b7eac96f96005293b38a9519fb0f9af59d49f65530c60f4007ae63"
+    },
+    "ground_basis": {
+      "shape": [
+        3937,
+        3
+      ],
+      "sha256": "4ff49f43424f395fadb17106f3936a550aaba219cd6acb8f110b66617adb41b7"
+    },
+    "ground_pressure": {
+      "shape": [
+        3937,
+        3
+      ],
+      "sha256": "812a60fbb9e1d6cbfd99c8395fc649464b2793728eb3a53a43609782f4351b1f"
+    },
+    "ground_corners": {
+      "shape": [
+        15648
+      ],
+      "sha256": "85f8b3a2b622ef99b23fd6b9e01b65a684b1c76220586e1cb84ea9130fb265e6"
+    },
+    "ground_offsets": {
+      "shape": [
+        3937
+      ],
+      "sha256": "c4bad8c171119baeab00f3c5c56862ebf471afff61d8dac8d76d7501d901f345"
+    },
+    "leaf_0_local": {
+      "shape": [
+        2230,
+        3
+      ],
+      "sha256": "c836d4a86a088ae4f94db61b5904d1f9a8d5f95bdc73944f2fc8ccf813363b54"
+    },
+    "leaf_0_world": {
+      "shape": [
+        2230,
+        3
+      ],
+      "sha256": "4ee727df4a410b6439719007bcc0cc60dd4db5c0e2d12f1e372a0d4f29637651"
+    },
+    "leaf_0_triangles": {
+      "shape": [
+        4412,
+        3
+      ],
+      "sha256": "8e5c0951864d43a1eda4eadbe6eb5dbfa8cbf8de268a846e94b192149f9dc051"
+    },
+    "leaf_0_material_indices": {
+      "shape": [
+        4412
+      ],
+      "sha256": "9f51a257aaf92da32d39f8daf48c8f7e455d17fa9f315f253e09399aae8a8dcb"
+    },
+    "leaf_0_original_rotation_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "302b2f950ccd352eec015a97d36cbee33c5f3268d7ea06ea66bcf2d9069bbdf6"
+    },
+    "leaf_0_original_scale_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "3a5cce65d975b52f362fe9e62b2d7dd4b43d0746dea61b4cd520cbe496371890"
+    },
+    "leaf_0_fresh_carrier_location_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "4cab7939bfb9e13612198c983d42aae1a479b605451982b5b2fd10b3a6d30ef5"
+    },
+    "leaf_1_local": {
+      "shape": [
+        2230,
+        3
+      ],
+      "sha256": "f57f077ed6aecb74283ab056af65f30d689deb65f62a8e115f12df2fba521e63"
+    },
+    "leaf_1_world": {
+      "shape": [
+        2230,
+        3
+      ],
+      "sha256": "f6459f7d0d753e7f9c47213648ba9d853facea953bd459d5adb891a894d8bfd8"
+    },
+    "leaf_1_triangles": {
+      "shape": [
+        4412,
+        3
+      ],
+      "sha256": "8e5c0951864d43a1eda4eadbe6eb5dbfa8cbf8de268a846e94b192149f9dc051"
+    },
+    "leaf_1_material_indices": {
+      "shape": [
+        4412
+      ],
+      "sha256": "9f51a257aaf92da32d39f8daf48c8f7e455d17fa9f315f253e09399aae8a8dcb"
+    },
+    "leaf_1_original_rotation_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "485047d1493702f37c28796319bd18c56b1253019420afb8a0224add59bb6ff5"
+    },
+    "leaf_1_original_scale_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "d4ca31de599c389f6a789a0191d1b0fd0db61600871ff0980083481344e94762"
+    },
+    "leaf_1_fresh_carrier_location_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "69809ea264db94cfa3b18c1d52780d36fa3ba810bc46842dcc32c1b3e8aa8518"
+    },
+    "leaf_2_local": {
+      "shape": [
+        2230,
+        3
+      ],
+      "sha256": "3a3c2bc1d1e11ea596e1f89b4385a35d98006cd6bd2f08c7356609df3829ea6f"
+    },
+    "leaf_2_world": {
+      "shape": [
+        2230,
+        3
+      ],
+      "sha256": "a4232bc94322a33c08fd91bb94b3aa5242050ac386edb1705371aae535c2a73f"
+    },
+    "leaf_2_triangles": {
+      "shape": [
+        4412,
+        3
+      ],
+      "sha256": "8e5c0951864d43a1eda4eadbe6eb5dbfa8cbf8de268a846e94b192149f9dc051"
+    },
+    "leaf_2_material_indices": {
+      "shape": [
+        4412
+      ],
+      "sha256": "9f51a257aaf92da32d39f8daf48c8f7e455d17fa9f315f253e09399aae8a8dcb"
+    },
+    "leaf_2_original_rotation_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "4ebccebd13908f1c3cacf808a84a86eec365b07daffc62f373dc590cd41f87aa"
+    },
+    "leaf_2_original_scale_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "37305f1c7108a77a1c63112145f5152d414771eaf54c55be9eb9328508c5cbcb"
+    },
+    "leaf_2_fresh_carrier_location_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "9d1a8d8e719c8479b3cca840026d001326eb80f23517dc05ccf028a3b05390ba"
+    },
+    "leaf_3_local": {
+      "shape": [
+        2230,
+        3
+      ],
+      "sha256": "6741990d2d6f9b80842e5d3534b3ada9bff48bc9790f0c2eaae2ff504e202d44"
+    },
+    "leaf_3_world": {
+      "shape": [
+        2230,
+        3
+      ],
+      "sha256": "2e4283ef087865fc4522c0ad5ead2de25ae539224a965ae74384db7347a98f50"
+    },
+    "leaf_3_triangles": {
+      "shape": [
+        4412,
+        3
+      ],
+      "sha256": "8e5c0951864d43a1eda4eadbe6eb5dbfa8cbf8de268a846e94b192149f9dc051"
+    },
+    "leaf_3_material_indices": {
+      "shape": [
+        4412
+      ],
+      "sha256": "9f51a257aaf92da32d39f8daf48c8f7e455d17fa9f315f253e09399aae8a8dcb"
+    },
+    "leaf_3_original_rotation_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "f75766d05901845c0ad95576462ec6551f2be00c0b25e426ee2c808d0bb619e8"
+    },
+    "leaf_3_original_scale_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "f4d8cfb63c0b0dc18c993f16d1813148850423bfb50b6034073c10f0f26b2d8b"
+    },
+    "leaf_3_fresh_carrier_location_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "b36344bf44db4655199198e449c5125ad81fab604e27c42380a71c2f26a26a16"
+    },
+    "apex_corrected_compact_host_world": {
+      "shape": [
+        1376,
+        3
+      ],
+      "sha256": "8961411fc590fa23cc7c9873a14d6f1c66e2304959f9c0a323dd803379f7b764"
+    },
+    "apex_corrected_compact_host_triangles": {
+      "shape": [
+        2748,
+        3
+      ],
+      "sha256": "39dc4b054aea4da3061f4e7adf3637163f821b9fab128ec86b4667517948acc4"
+    }
+  },
+  "actual_complete_receipt_sha256": "2060be803e28f7538885c8d1b57079ffc778ce888966af435d9ba43ae361e073",
+  "actual_complete_receipt_bytes": 78823,
+  "actual_source_checks": [
+    {
+      "fan": 0,
+      "actual_changed_host_narrow_pairs": 100420,
+      "actual_changed_host_nonadjacent_self_pairs": 0,
+      "actual_vertices": 1376,
+      "actual_triangles": 2748,
+      "actual_compact_host_sha256": "8961411fc590fa23cc7c9873a14d6f1c66e2304959f9c0a323dd803379f7b764",
+      "actual_compact_triangles_sha256": "39dc4b054aea4da3061f4e7adf3637163f821b9fab128ec86b4667517948acc4",
+      "actual_self_witnesses": [],
+      "actual_source_leaf_reseat": [
+        {
+          "actor": 0,
+          "actual_original_material_station": 0.07,
+          "actual_old_exit_m": [
+            0.0016596702416434503
+          ],
+          "actual_new_exit_m": [
+            0.0014708913122903219
+          ],
+          "actual_source_translation_xyz_m": [
+            -0.002627524446864409,
+            -0.0018995620841804023,
+            0.0004214848661701455
+          ],
+          "actual_original_local_leaf_geometry_sha256": "c836d4a86a088ae4f94db61b5904d1f9a8d5f95bdc73944f2fc8ccf813363b54",
+          "actual_candidate_world_sha256": "4ee727df4a410b6439719007bcc0cc60dd4db5c0e2d12f1e372a0d4f29637651",
+          "fan_checks": [
+            {
+              "fan": 0,
+              "actual_narrow_pairs": 134,
+              "actual_finite_petiole_contacts": 22,
+              "actual_distal_contacts": 0
+            },
+            {
+              "fan": 1,
+              "actual_narrow_pairs": 122,
+              "actual_finite_petiole_contacts": 20,
+              "actual_distal_contacts": 0
+            }
+          ]
+        },
+        {
+          "actor": 1,
+          "actual_original_material_station": 0.09400000000000001,
+          "actual_old_exit_m": [
+            0.0008293310263892107
+          ],
+          "actual_new_exit_m": [
+            0.0009100788484697932
+          ],
+          "actual_source_translation_xyz_m": [
+            -0.0021371039981830354,
+            -0.0014350629281227093,
+            0.0004176737150754464
+          ],
+          "actual_original_local_leaf_geometry_sha256": "f57f077ed6aecb74283ab056af65f30d689deb65f62a8e115f12df2fba521e63",
+          "actual_candidate_world_sha256": "f6459f7d0d753e7f9c47213648ba9d853facea953bd459d5adb891a894d8bfd8",
+          "fan_checks": [
+            {
+              "fan": 0,
+              "actual_narrow_pairs": 449,
+              "actual_finite_petiole_contacts": 28,
+              "actual_distal_contacts": 0
+            },
+            {
+              "fan": 1,
+              "actual_narrow_pairs": 441,
+              "actual_finite_petiole_contacts": 28,
+              "actual_distal_contacts": 0
+            }
+          ]
+        },
+        {
+          "actor": 2,
+          "actual_original_material_station": 0.119,
+          "actual_old_exit_m": [
+            0.0009438063354778251
+          ],
+          "actual_new_exit_m": [
+            0.000990666489278235
+          ],
+          "actual_source_translation_xyz_m": [
+            -0.0022732366641669676,
+            -0.0015237897016813955,
+            0.0003934368588304556
+          ],
+          "actual_original_local_leaf_geometry_sha256": "3a3c2bc1d1e11ea596e1f89b4385a35d98006cd6bd2f08c7356609df3829ea6f",
+          "actual_candidate_world_sha256": "a4232bc94322a33c08fd91bb94b3aa5242050ac386edb1705371aae535c2a73f",
+          "fan_checks": [
+            {
+              "fan": 0,
+              "actual_narrow_pairs": 888,
+              "actual_finite_petiole_contacts": 20,
+              "actual_distal_contacts": 0
+            },
+            {
+              "fan": 1,
+              "actual_narrow_pairs": 878,
+              "actual_finite_petiole_contacts": 24,
+              "actual_distal_contacts": 0
+            }
+          ]
+        },
+        {
+          "actor": 3,
+          "actual_original_material_station": 0.151,
+          "actual_old_exit_m": [
+            0.0003051672079099455
+          ],
+          "actual_new_exit_m": [
+            0.00031210053679524616
+          ],
+          "actual_source_translation_xyz_m": [
+            -1.3682164170252864e-05,
+            -8.469519383199612e-07,
+            1.376709859658964e-06
+          ],
+          "actual_original_local_leaf_geometry_sha256": "6741990d2d6f9b80842e5d3534b3ada9bff48bc9790f0c2eaae2ff504e202d44",
+          "actual_candidate_world_sha256": "2e4283ef087865fc4522c0ad5ead2de25ae539224a965ae74384db7347a98f50",
+          "fan_checks": [
+            {
+              "fan": 0,
+              "actual_narrow_pairs": 2456,
+              "actual_finite_petiole_contacts": 26,
+              "actual_distal_contacts": 0
+            },
+            {
+              "fan": 1,
+              "actual_narrow_pairs": 2452,
+              "actual_finite_petiole_contacts": 26,
+              "actual_distal_contacts": 0
+            }
+          ]
+        }
+      ],
+      "actual_root_checks": [
+        {
+          "axis": 1,
+          "narrow_pairs": 308,
+          "actual_contact_pairs": 19,
+          "actual_min_true_contact_burial_m": 0.0016237554862298387,
+          "actual_max_old_basal_material_gap_m": 2.6255324315557613e-11,
+          "actual_max_SAT_only_nearest_distance_m": 0.0
+        },
+        {
+          "axis": 2,
+          "narrow_pairs": 281,
+          "actual_contact_pairs": 17,
+          "actual_min_true_contact_burial_m": 0.0015677174113425413,
+          "actual_max_old_basal_material_gap_m": 1.3833401179155145e-11,
+          "actual_max_SAT_only_nearest_distance_m": 0.0
+        },
+        {
+          "axis": 3,
+          "narrow_pairs": 288,
+          "actual_contact_pairs": 24,
+          "actual_min_true_contact_burial_m": 0.0015083379128068945,
+          "actual_max_old_basal_material_gap_m": 3.9120282010555255e-11,
+          "actual_max_SAT_only_nearest_distance_m": 0.0
+        },
+        {
+          "axis": 4,
+          "narrow_pairs": 277,
+          "actual_contact_pairs": 22,
+          "actual_min_true_contact_burial_m": 0.001457180775870556,
+          "actual_max_old_basal_material_gap_m": 3.345787936348509e-11,
+          "actual_max_SAT_only_nearest_distance_m": 0.0
+        },
+        {
+          "axis": 5,
+          "narrow_pairs": 264,
+          "actual_contact_pairs": 21,
+          "actual_min_true_contact_burial_m": 0.0015504177157386091,
+          "actual_max_old_basal_material_gap_m": 2.6129940954518553e-11,
+          "actual_max_SAT_only_nearest_distance_m": 0.0
+        },
+        {
+          "axis": 6,
+          "narrow_pairs": 279,
+          "actual_contact_pairs": 16,
+          "actual_min_true_contact_burial_m": 0.0014495673124661265,
+          "actual_max_old_basal_material_gap_m": 4.1148056882928563e-11,
+          "actual_max_SAT_only_nearest_distance_m": 0.0
+        }
+      ]
+    },
+    {
+      "fan": 1,
+      "actual_changed_host_narrow_pairs": 100763,
+      "actual_changed_host_nonadjacent_self_pairs": 0,
+      "actual_vertices": 1376,
+      "actual_triangles": 2748,
+      "actual_compact_host_sha256": "f7a6870a2e864ffc3044c310f43bf596b6bc4aca20bb534634d53c771119b42c",
+      "actual_compact_triangles_sha256": "844b04c44155b5352011a15446708a68f855b90974a6e8ff01ead2881edb3c8c",
+      "actual_self_witnesses": [],
+      "actual_root_checks": [
+        {
+          "axis": 1,
+          "narrow_pairs": 301,
+          "actual_contact_pairs": 17,
+          "actual_min_true_contact_burial_m": 0.0016237156855512767,
+          "actual_max_old_basal_material_gap_m": 2.6989576466156432e-11,
+          "actual_max_SAT_only_nearest_distance_m": 0.0
+        },
+        {
+          "axis": 2,
+          "narrow_pairs": 281,
+          "actual_contact_pairs": 19,
+          "actual_min_true_contact_burial_m": 0.0015677162753723554,
+          "actual_max_old_basal_material_gap_m": 2.9651026477300694e-11,
+          "actual_max_SAT_only_nearest_distance_m": 0.0
+        },
+        {
+          "axis": 3,
+          "narrow_pairs": 295,
+          "actual_contact_pairs": 24,
+          "actual_min_true_contact_burial_m": 0.0015082916954712866,
+          "actual_max_old_basal_material_gap_m": 3.29628319922289e-11,
+          "actual_max_SAT_only_nearest_distance_m": 0.0
+        },
+        {
+          "axis": 4,
+          "narrow_pairs": 279,
+          "actual_contact_pairs": 19,
+          "actual_min_true_contact_burial_m": 0.0014572286682473755,
+          "actual_max_old_basal_material_gap_m": 4.055271728222605e-11,
+          "actual_max_SAT_only_nearest_distance_m": 0.0
+        },
+        {
+          "axis": 5,
+          "narrow_pairs": 275,
+          "actual_contact_pairs": 20,
+          "actual_min_true_contact_burial_m": 0.0015503832105648926,
+          "actual_max_old_basal_material_gap_m": 1.0309111544070956e-11,
+          "actual_max_SAT_only_nearest_distance_m": 0.0
+        },
+        {
+          "axis": 6,
+          "narrow_pairs": 276,
+          "actual_contact_pairs": 16,
+          "actual_min_true_contact_burial_m": 0.0014495905745218283,
+          "actual_max_old_basal_material_gap_m": 2.0879521838490412e-11,
+          "actual_max_SAT_only_nearest_distance_m": 0.0
+        }
+      ]
+    }
+  ]
+}

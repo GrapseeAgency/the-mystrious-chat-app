@@ -1,0 +1,21 @@
+{
+  "actual_meristem_rigid_cap_error_m": 4.8980985599049106e-17,
+  "actual_meristem_to_nonrigid_lower_bound_m": 0.1602721896512581,
+  "actual_new_tiny_pioneer_seat_m": 0.004898951621793306,
+  "files": {
+    "audit_floral_ap3_camellia_upper_leader_local_support_dec28.py": {
+      "bytes": 3477,
+      "sha256": "357cf147812a7700158c35e050df2f1cf1781641d7dcfc1f458d7bd6f1f64def"
+    },
+    "floral-ap3-camellia-upper-leader-local-support-dec28-proof.json": {
+      "bytes": 2326,
+      "sha256": "10f76e2ff481b0477f4ee3a31732f821c63c16c9333900c10ea0687df7b80e87"
+    },
+    "floral_ap3_camellia_pioneer_3747_true_seat_dec28.py": {
+      "bytes": 2349,
+      "sha256": "15dd7a1fc56f497c03fc62f394b648ba23f1b3eb5bf26fe847af5c3428c32319"
+    }
+  },
+  "native_acceptance": false,
+  "scope": "Actual original tiny pioneer 3747 physical ring seat and exact previous qualified main meristem cap relative coordinates. No full global/native."
+}

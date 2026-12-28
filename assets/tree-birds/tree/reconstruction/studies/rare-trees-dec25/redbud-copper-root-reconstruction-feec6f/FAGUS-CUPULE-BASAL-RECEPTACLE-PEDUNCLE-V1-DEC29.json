@@ -1,0 +1,167 @@
+{
+  "actualCupuleRimZMeterClosed": 0.008284745762711864,
+  "actualFullLinearShapeProjectedChecks": [
+    {
+      "actualMinimumProjectedAreaM2": 4.4298572497708785e-12,
+      "actualNewTriangles": 286,
+      "fan": 0,
+      "heldTriangleIDs": []
+    },
+    {
+      "actualMinimumProjectedAreaM2": 4.429857249768862e-12,
+      "actualNewTriangles": 286,
+      "fan": 1,
+      "heldTriangleIDs": []
+    }
+  ],
+  "actualTrueOriginalValveBaselineSharedEdges": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      282,
+      283
+    ],
+    [
+      283,
+      284
+    ],
+    [
+      284,
+      285
+    ],
+    [
+      285,
+      286
+    ],
+    [
+      286,
+      287
+    ],
+    [
+      287,
+      288
+    ],
+    [
+      288,
+      289
+    ],
+    [
+      564,
+      565
+    ],
+    [
+      565,
+      566
+    ],
+    [
+      566,
+      567
+    ],
+    [
+      567,
+      568
+    ],
+    [
+      568,
+      569
+    ],
+    [
+      569,
+      570
+    ],
+    [
+      570,
+      571
+    ],
+    [
+      846,
+      847
+    ],
+    [
+      847,
+      848
+    ],
+    [
+      848,
+      849
+    ],
+    [
+      849,
+      850
+    ],
+    [
+      850,
+      851
+    ],
+    [
+      851,
+      852
+    ],
+    [
+      852,
+      853
+    ]
+  ],
+  "artAccepted": false,
+  "held": false,
+  "kind": "Original mature Fagus cupule source plus material-shared basal receptacle/peduncle; existing donor opening untouched",
+  "nativeAndNutPeerWallPending": true,
+  "nativeStarted": false,
+  "newFaceCount": 129,
+  "newVertexCount": 128,
+  "oldOriginalOpeningKeys": [
+    [
+      1,
+      0
+    ],
+    [
+      536,
+      0
+    ],
+    [
+      561,
+      0.2
+    ],
+    [
+      581,
+      0.96
+    ],
+    [
+      626,
+      1
+    ]
+  ],
+  "originalDonorSHA256": "94585e800745fd2baf2a07361d44dc8b1a7d68a6e8eef0475aad3045642c032f",
+  "originalFaceCount": 946,
+  "originalLowestTissueZMeter": 0.006565240195857513,
+  "originalNutBrisleValveMaterialExact": true,
+  "originalPrimitiveSHA256": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6",
+  "originalVertexCount": 1152,
+  "rootRadiusM": 0.00077
+}

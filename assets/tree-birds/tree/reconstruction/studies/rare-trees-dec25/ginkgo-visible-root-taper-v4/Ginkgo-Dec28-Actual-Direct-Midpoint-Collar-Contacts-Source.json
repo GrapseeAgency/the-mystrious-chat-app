@@ -1,0 +1,99 @@
+{
+  "actual_direct_midpoint_guard_sha256": "746cf10666d7d1352bf17354eeb64bbbe750d5efcb0a3cb3582cc2288ab660b1",
+  "actual_direct_midpoint_receipt_sha256": "4f4ad6e500484656005eb6d1469e23811809d998aad60114fa848430e92aa454",
+  "actual_held_new_crossings": false,
+  "actual_older_key_rows": [
+    {
+      "actual_potential_active_wood_faces": 16337,
+      "actual_target_axes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "actual_target_material_vertex_count": 1440,
+      "age": 0.263,
+      "checks": [
+        {
+          "actual_corrected_crossing_pairs": [],
+          "actual_corrected_narrow_pairs": 3848,
+          "actual_corrected_target_triangles": 3191,
+          "actual_new_crossing_pairs": [],
+          "actual_original_crossing_pairs": [],
+          "actual_original_narrow_pairs": 3684,
+          "actual_original_target_triangles": 3191,
+          "actual_removed_crossing_pairs": [],
+          "diag": 0
+        },
+        {
+          "actual_corrected_crossing_pairs": [],
+          "actual_corrected_narrow_pairs": 3631,
+          "actual_corrected_target_triangles": 3191,
+          "actual_new_crossing_pairs": [],
+          "actual_original_crossing_pairs": [],
+          "actual_original_narrow_pairs": 3407,
+          "actual_original_target_triangles": 3191,
+          "actual_removed_crossing_pairs": [],
+          "diag": 1
+        }
+      ]
+    },
+    {
+      "actual_potential_active_wood_faces": 24569,
+      "actual_target_axes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "actual_target_material_vertex_count": 2000,
+      "age": 0.3175,
+      "checks": [
+        {
+          "actual_corrected_crossing_pairs": [],
+          "actual_corrected_narrow_pairs": 6396,
+          "actual_corrected_target_triangles": 4465,
+          "actual_new_crossing_pairs": [],
+          "actual_original_crossing_pairs": [],
+          "actual_original_narrow_pairs": 6395,
+          "actual_original_target_triangles": 4465,
+          "actual_removed_crossing_pairs": [],
+          "diag": 0
+        },
+        {
+          "actual_corrected_crossing_pairs": [],
+          "actual_corrected_narrow_pairs": 5769,
+          "actual_corrected_target_triangles": 4465,
+          "actual_new_crossing_pairs": [],
+          "actual_original_crossing_pairs": [],
+          "actual_original_narrow_pairs": 5669,
+          "actual_original_target_triangles": 4465,
+          "actual_removed_crossing_pairs": [],
+          "diag": 1
+        }
+      ]
+    }
+  ],
+  "schema": "anuxeve.ginkgo.dec28.actual_direct_midpoint_transport_collar_contact_screen",
+  "scope": "Actual original and corrected later root shoulder and active first-primary collar/first-five shaft rings vs all active wood, both source triangulations. Strict transverse crossings only, no full source root/whole wood/leaf clearance or continuous/native claim."
+}
