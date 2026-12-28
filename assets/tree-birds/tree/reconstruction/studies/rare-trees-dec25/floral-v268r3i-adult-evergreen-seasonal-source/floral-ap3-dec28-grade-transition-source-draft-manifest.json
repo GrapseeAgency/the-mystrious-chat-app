@@ -1,0 +1,29 @@
+{
+  "AP3_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "candidate_local_contact_audit_pending": true,
+  "existing_Cam_actual_author_receipt_sha256": "4640f7eebc0e1e71f2a1789efcf7f0a24426363fe19196f15827ccb456915682",
+  "existing_native_art_rejected": true,
+  "immutable_source_git_head": "9c34115ae2722fca7a66640d63c0547e462189b1",
+  "kind": "fresh Dec28 AP3 grade transition source draft, not recovered AP5/Rhodo artifacts",
+  "members": [
+    {
+      "bytes": 3552,
+      "path": "floral_ap3_juvenile_root_transition_dec28.py",
+      "sha256": "1f80612079c87501af56d2eade47ace3d864e857bf56a5b678f17458d61680cb"
+    },
+    {
+      "bytes": 6824,
+      "path": "audit_floral_ap3_juvenile_root_transition_dec28.py",
+      "sha256": "28ddba0803fc8eec27664d7d8c4f8fd72c440661aebd19c7ba08df785ce1a8b6"
+    },
+    {
+      "bytes": 1526,
+      "path": "floral_ap3_root_transition_native_attribute_adapter_dec28.py",
+      "sha256": "a0f0e16cae1872dbb60b7ae83becf8dd4e0a16632999e406290259246c47b499"
+    }
+  ],
+  "missing_prior_composed_manifest_at_head": true,
+  "native_run": false,
+  "verified_engine_files": 33,
+  "verified_support_files": 11
+}
