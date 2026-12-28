@@ -1,0 +1,10 @@
+{
+  "actual_changed_basal_faces": 555,
+  "actual_minimum_projected_gap_m": 0.06882927511872713,
+  "actual_new_source_key_sha256": "b73f9eb09d3421bd87ed56ba8b375ce5a9cd1bcac8e9b6f77d9accebaba3ffe7",
+  "actual_original_grass_blades_checked": 1112,
+  "held": [],
+  "original_grass_sha256": "fe47237b530e2d392b2cbc5fef46cbbbcda4ff8aee50ae0f9d024716dc2c3544",
+  "schema": "anuxeve.sweetgum.dec28.actual_changed_basal_flare_original_meadow_xy_clearance",
+  "scope": "Conservative XY AABB disjoint from every actual changed basal face; exact original root tubes unchanged and prior root grass envelope qualification retained. Source only, independent native terrain/optic pending."
+}
