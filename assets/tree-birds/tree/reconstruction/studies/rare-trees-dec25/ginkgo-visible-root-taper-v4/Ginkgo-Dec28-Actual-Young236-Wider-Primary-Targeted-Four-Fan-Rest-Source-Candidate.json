@@ -1,0 +1,254 @@
+{
+  "actual_all28_static_source_qualified": true,
+  "actual_rows": [
+    {
+      "actual_host_ring": 24,
+      "actual_host_side": 8,
+      "actual_radial": [
+        0.10704354764318028,
+        -0.6337784863255039,
+        0.7660721305327033
+      ],
+      "actual_selected_euler": [
+        0.6029545915587289,
+        0.08839924617120865,
+        2.9266305484868687
+      ],
+      "actual_selected_matrix": [
+        [
+          -0.9731696766546258,
+          -0.22460784539170123,
+          0.04992089971574255
+        ],
+        [
+          0.21247749906289162,
+          -0.7940274934118298,
+          0.5695381041669694
+        ],
+        [
+          -0.08828415957526294,
+          0.5648642805972286,
+          0.8204475922772064
+        ]
+      ],
+      "actual_selected_radial_dot": 0.9119215051751064,
+      "display_weight": 0.856019194501813,
+      "id": 59652,
+      "new_actual_peer_pairs": [
+        {},
+        {}
+      ],
+      "new_actual_wood_pairs": [
+        [],
+        []
+      ],
+      "phase": 0.2452216958872916,
+      "prior_actual_wood_pairs": [
+        6,
+        6
+      ],
+      "prior_radial_dot": 0.8384421262211412,
+      "rigid_delta_from_previous_degrees": 23.1240819734541,
+      "source_branch": 8,
+      "source_clock": 0.19266919999999998,
+      "source_host": 5326,
+      "source_scale": 0.856019194501813
+    },
+    {
+      "actual_host_ring": 20,
+      "actual_host_side": 10,
+      "actual_radial": [
+        0.8882849009164745,
+        0.355588693757306,
+        -0.290700216160535
+      ],
+      "actual_selected_euler": [
+        0.4399418221195954,
+        -1.0939557033625982,
+        -1.8903453700875987
+      ],
+      "actual_selected_matrix": [
+        [
+          -0.14418155242338243,
+          0.9778374740201531,
+          -0.15180762280817706
+        ],
+        [
+          -0.43573993866110794,
+          0.07499921789961221,
+          0.8969424859878476
+        ],
+        [
+          0.8884494278215262,
+          0.19547120431493947,
+          0.41526933728276877
+        ]
+      ],
+      "actual_selected_radial_dot": 0.838443616300637,
+      "display_weight": 0.962243226113884,
+      "id": 59656,
+      "new_actual_peer_pairs": [
+        {},
+        {}
+      ],
+      "new_actual_wood_pairs": [
+        [],
+        []
+      ],
+      "phase": 0.38329627197399296,
+      "prior_actual_wood_pairs": [
+        2,
+        2
+      ],
+      "prior_radial_dot": 0.35000336446877234,
+      "rigid_delta_from_previous_degrees": 36.488611543462994,
+      "source_branch": 9,
+      "source_clock": 0.20382519999999998,
+      "source_host": 5828,
+      "source_scale": 0.962243226113884
+    },
+    {
+      "actual_host_ring": 24,
+      "actual_host_side": 18,
+      "actual_radial": [
+        -0.9643966663074495,
+        -0.07336475417267492,
+        -0.25408007174955877
+      ],
+      "actual_selected_euler": [
+        -0.49937754282626917,
+        0.25418607006844307,
+        1.1250036424088317
+      ],
+      "actual_selected_matrix": [
+        [
+          0.41731889511127584,
+          -0.8440057489021189,
+          -0.33689647609210377
+        ],
+        [
+          0.873277709166044,
+          0.2698693785673001,
+          0.40565571755542373
+        ],
+        [
+          -0.2514577150473024,
+          -0.4634919787136265,
+          0.849672997812286
+        ]
+      ],
+      "actual_selected_radial_dot": 0.9119215051751064,
+      "display_weight": 0.810108605786064,
+      "id": 59657,
+      "new_actual_peer_pairs": [
+        {},
+        {}
+      ],
+      "new_actual_wood_pairs": [
+        [],
+        []
+      ],
+      "phase": 0.24703865266166414,
+      "prior_actual_wood_pairs": [
+        4,
+        4
+      ],
+      "prior_radial_dot": 0.3621511563116733,
+      "rigid_delta_from_previous_degrees": 44.53988987952015,
+      "source_branch": 9,
+      "source_clock": 0.21066919999999997,
+      "source_host": 5916,
+      "source_scale": 0.810108605786064
+    },
+    {
+      "actual_host_ring": 18,
+      "actual_host_side": 8,
+      "actual_radial": [
+        -0.4755074405569293,
+        0.7233569655437253,
+        0.5006469558225359
+      ],
+      "actual_selected_euler": [
+        1.3833421159951773,
+        0.65648912532445,
+        2.4504386821933246
+      ],
+      "actual_selected_matrix": [
+        [
+          -0.6103524983208427,
+          -0.5808247367339291,
+          0.5386208805750736
+        ],
+        [
+          0.5049311873183614,
+          0.2386402364380715,
+          0.829515119588577
+        ],
+        [
+          -0.6103395152427669,
+          0.7782631063790337,
+          0.14762185943308395
+        ]
+      ],
+      "actual_selected_radial_dot": 0.838443616300637,
+      "display_weight": 0.9050174715432139,
+      "id": 59660,
+      "new_actual_peer_pairs": [
+        {},
+        {}
+      ],
+      "new_actual_wood_pairs": [
+        [],
+        []
+      ],
+      "phase": 0.2283755294676415,
+      "prior_actual_wood_pairs": [
+        4,
+        4
+      ],
+      "prior_radial_dot": 0.4271934978323305,
+      "rigid_delta_from_previous_degrees": 31.6865485815589,
+      "source_branch": 10,
+      "source_clock": 0.21498119999999998,
+      "source_host": 6366,
+      "source_scale": 0.9050174715432139
+    }
+  ],
+  "actual_target_ids": [
+    59652,
+    59656,
+    59657,
+    59660
+  ],
+  "actual_unchanged_actor_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    59648,
+    59649,
+    59650,
+    59651,
+    59653,
+    59654,
+    59655,
+    59658,
+    59659,
+    59661,
+    59662,
+    59663,
+    59664,
+    59665
+  ],
+  "actual_wood_key_sha256": "6f3e254e19b357d1648191dead91f62d3cb005dee89bd0fe71dc22cea05fbc0b",
+  "held": false,
+  "previous_actual_wider_all28_held_proof_sha256": "0de3c0807b3b300291fd9691fd78af7262eb4743f7e653623c6a7c70ae0815b9",
+  "schema": "anuxeve.ginkgo.dec28.actual_young236_wider_primary_targeted_four_fan_radial_rest_source_candidate",
+  "scope": "Exact prior all28 source screen; only four actual held actor endpoints changed, each rechecked versus all actual active wood and all 27 peers in both diagonals. Original donor, insertion, growth clock and scale fixed; no native or full-life acceptance."
+}

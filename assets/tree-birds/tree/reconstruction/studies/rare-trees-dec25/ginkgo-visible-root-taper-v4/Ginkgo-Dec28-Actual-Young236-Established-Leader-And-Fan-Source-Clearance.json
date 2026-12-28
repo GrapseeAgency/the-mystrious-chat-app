@@ -1,0 +1,125 @@
+{
+  "actual_candidate_key_sha256": "8025daa39baea55312af6b0a329790c31f33375bf71416b0f4d6734a738294e3",
+  "actual_previous_key_sha256": "6f3e254e19b357d1648191dead91f62d3cb005dee89bd0fe71dc22cea05fbc0b",
+  "actual_prior_wider_28_source_clearance_sha256": "c9dcd23a7769af7895b0e47ab238d87f69cf2757378f36cc0470f697791dc82d",
+  "actual_source_candidate_sha256": "b749f6e05d62d27a8d044f73f61bade22e53d053aa42c3736f7772d010de5a94",
+  "held": true,
+  "rows": [
+    {
+      "actual_active_source_wood_triangles": 20594,
+      "actual_changed_active_wood_triangles": 17310,
+      "actual_held_leaf_peer_pairs": {},
+      "actual_held_leaf_wood_actors": {
+        "9": [
+          [
+            267,
+            2919
+          ]
+        ]
+      },
+      "actual_intentional_own_2mm_pairs": 229,
+      "actual_new_changed_wood_pairs": [
+        [
+          17353,
+          17372
+        ],
+        [
+          17353,
+          17373
+        ]
+      ],
+      "actual_new_changed_wood_strict_pairs": [
+        [
+          17353,
+          17372
+        ],
+        [
+          17353,
+          17373
+        ]
+      ],
+      "actual_old_changed_wood_strict_pairs": [],
+      "actual_source_existing28_actor_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        59648,
+        59649,
+        59650,
+        59651,
+        59652,
+        59653,
+        59654,
+        59655,
+        59656,
+        59657,
+        59658,
+        59659,
+        59660,
+        59661,
+        59662,
+        59663,
+        59664,
+        59665
+      ],
+      "diag": 0
+    },
+    {
+      "actual_active_source_wood_triangles": 20594,
+      "actual_changed_active_wood_triangles": 17310,
+      "actual_held_leaf_peer_pairs": {},
+      "actual_held_leaf_wood_actors": {
+        "9": [
+          [
+            267,
+            2919
+          ]
+        ]
+      },
+      "actual_intentional_own_2mm_pairs": 223,
+      "actual_new_changed_wood_pairs": [],
+      "actual_new_changed_wood_strict_pairs": [],
+      "actual_old_changed_wood_strict_pairs": [],
+      "actual_source_existing28_actor_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        59648,
+        59649,
+        59650,
+        59651,
+        59652,
+        59653,
+        59654,
+        59655,
+        59656,
+        59657,
+        59658,
+        59659,
+        59660,
+        59661,
+        59662,
+        59663,
+        59664,
+        59665
+      ],
+      "diag": 1
+    }
+  ],
+  "schema": "anuxeve.ginkgo.dec28.actual_young236_established_leader_scale_and_existing28_fan_source_clearance",
+  "scope": "Actual established leader scale and all28 original living fan source static pose clearance, both diagonals. New display actor 59665 is already original source row. Held if actual strict crossings. No native or continuous growth/wind/optic."
+}

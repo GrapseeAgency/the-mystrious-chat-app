@@ -1,0 +1,114 @@
+{
+  "actual_all28_static_source_qualified": true,
+  "actual_changed_only_wood_and_other27_checks": [
+    {
+      "actual_changed_active_wood_triangles": 94,
+      "actual_unchanged27_fan_vs_changed_wood_held": {},
+      "diag": 0,
+      "new_changed_wood_pairs": [],
+      "old_changed_wood_pairs": [
+        [
+          17353,
+          17372
+        ],
+        [
+          17353,
+          17373
+        ]
+      ]
+    },
+    {
+      "actual_changed_active_wood_triangles": 94,
+      "actual_unchanged27_fan_vs_changed_wood_held": {},
+      "diag": 1,
+      "new_changed_wood_pairs": [],
+      "old_changed_wood_pairs": []
+    }
+  ],
+  "actual_final_corrected_key_sha256": "0e9bfb6030ec4e283d5c54b03c2485c66700fd9365781bed650c19ad7697ac12",
+  "actual_prior_all28_leader_hold_sha256": "be58d9b964f5a62c8f77d50ccb5fbe1237e20fd49678d6de74b206a4ac87d7bf",
+  "actual_prior_dormant29_local_source_sha256": "bbcf019fc6a6844cb6d1d28e5710ebfb5e3ab0333dc82b1314d94d013ac4a35b",
+  "actual_prior_leader_held_key_sha256": "8025daa39baea55312af6b0a329790c31f33375bf71416b0f4d6734a738294e3",
+  "actual_single_source_fan9": {
+    "actual_display_weight": 0.8276978930994241,
+    "actual_host_ring": 76,
+    "actual_host_side": 18,
+    "actual_prior_held_pose": {
+      "actual_peer_pairs": [
+        {},
+        {}
+      ],
+      "actual_radial_dot": 0.9999255343163991,
+      "actual_rigid_rest_delta_deg": 0.0,
+      "actual_wood_pairs": [
+        [
+          [
+            267,
+            2919
+          ]
+        ],
+        [
+          [
+            267,
+            2919
+          ]
+        ]
+      ],
+      "matrix": [
+        [
+          0.4340724436740653,
+          -0.900572989345822,
+          -0.023439379333837444
+        ],
+        [
+          0.894724241671585,
+          0.43399733824066583,
+          -0.10542694990003479
+        ],
+        [
+          0.10511729166998522,
+          0.02479115287249103,
+          0.9941507701205184
+        ]
+      ]
+    },
+    "actual_selected_pose": {
+      "actual_peer_pairs": [
+        {},
+        {}
+      ],
+      "actual_radial_dot": 1.0,
+      "actual_rigid_rest_delta_deg": 0.6992273635639769,
+      "actual_wood_pairs": [
+        [],
+        []
+      ],
+      "matrix": [
+        [
+          0.4347788130073029,
+          -0.9004509014622826,
+          -0.012472281897212773
+        ],
+        [
+          0.894384051401602,
+          0.43338290440315447,
+          -0.11070874748430208
+        ],
+        [
+          0.10509306522514893,
+          0.03697880780729807,
+          0.9937746300921217
+        ]
+      ]
+    },
+    "source_birth": 0.116979,
+    "source_branch": 0,
+    "source_host": 3136,
+    "source_id": 9,
+    "source_phase": 0.6386846338841683,
+    "source_scale": 0.8276978930994241
+  },
+  "held": false,
+  "schema": "anuxeve.ginkgo.dec28.actual_young236_final_leader_dormant29_and_fan9_source_clearance",
+  "scope": "Actual previously held leader scale wood pairs removed by dormant29 source rebind; changed local wood compared to all active actual wood, other unchanged27 fans tested against changed wood, actor9 physical radial rest checked all actual wood/all27 peers both source diagonals. No native, continuous growth or optic acceptance."
+}

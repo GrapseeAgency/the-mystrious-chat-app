@@ -1,0 +1,12 @@
+{
+  "scope": "Actual exact reconstructed corrected numeric archive, independent current full raw source gate. Not native master, owner curves or optical.",
+  "species": "jac",
+  "actual_current_raw_compatibility_sha256": "5adde750331f8e72fa2123b63c87d955a185e250cf50f32acba9d63ee9f61b92",
+  "actual_new_corrected_receipt_sha256": "3df6d05f31335fe61b22ecae83cc0df7d2b900340078a197aed6bc96864395b6",
+  "actual_all_corrected_archive_bytes_exact": true,
+  "actual_corrected_archive_sha256": "1a7a9cc556120b3955de5448dfd9f109b86901be4668e6556b785244cc0be849",
+  "actual_corrected_archive_bytes": 25881062,
+  "actual_independent_axes": 802,
+  "actual_independent_keys": 31427,
+  "actual_owner_and_native_held": true
+}

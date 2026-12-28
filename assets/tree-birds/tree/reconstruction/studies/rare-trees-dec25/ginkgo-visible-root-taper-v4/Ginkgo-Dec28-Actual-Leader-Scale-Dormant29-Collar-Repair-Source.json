@@ -1,0 +1,37 @@
+{
+  "actual_candidate_key_sha256": "0e9bfb6030ec4e283d5c54b03c2485c66700fd9365781bed650c19ad7697ac12",
+  "actual_changed_original_coordinate_rows": 20496,
+  "actual_dormant_axes": 748,
+  "actual_held_clearance_sha256": "be58d9b964f5a62c8f77d50ccb5fbe1237e20fd49678d6de74b206a4ac87d7bf",
+  "actual_held_leader_key_sha256": "8025daa39baea55312af6b0a329790c31f33375bf71416b0f4d6734a738294e3",
+  "actual_local_checks": [
+    {
+      "actual_changed_local_triangles": 202,
+      "actual_introduced_pairs": [],
+      "actual_new_strict_pairs": [],
+      "actual_old_strict_pairs": [
+        [
+          17353,
+          17372
+        ],
+        [
+          17353,
+          17373
+        ]
+      ],
+      "diag": 0
+    },
+    {
+      "actual_changed_local_triangles": 202,
+      "actual_introduced_pairs": [],
+      "actual_new_strict_pairs": [],
+      "actual_old_strict_pairs": [],
+      "diag": 1
+    }
+  ],
+  "actual_max_local_vertical_rebind_m": 0.002113938331604004,
+  "actual_prior_wider_key_sha256": "6f3e254e19b357d1648191dead91f62d3cb005dee89bd0fe71dc22cea05fbc0b",
+  "held": false,
+  "schema": "anuxeve.ginkgo.dec28.actual_young236_leader_dormant29_collar_repair",
+  "scope": "Actual dormant axis29 material z rebind through exact parent monotonic centerline map. Original two local pairs tested across both diagonals; all other coordinates and living leaf hosts exact. Native absent; all-source changed wood qualification still separate."
+}
