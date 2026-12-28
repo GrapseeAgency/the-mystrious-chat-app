@@ -1,0 +1,95 @@
+{
+  "active_actual_paper_actors": 50,
+  "art_accepted": false,
+  "both_diagonals_each": true,
+  "host_pairs": 0,
+  "inter_actor_contacts": 0,
+  "native_accepted": false,
+  "old_actors": 39,
+  "paper_cutoff": 0.001,
+  "peer_actor_union_aabb_overlap": 0,
+  "rows": [
+    {
+      "changed_triangles": 1026,
+      "host_triangles": [
+        80,
+        79
+      ],
+      "id": 1001875,
+      "old_new_narrow_candidates": [
+        [
+          2254,
+          2052
+        ],
+        [
+          2002,
+          1902
+        ],
+        [
+          2256,
+          2058
+        ],
+        [
+          2003,
+          1907
+        ]
+      ]
+    },
+    {
+      "changed_triangles": 1022,
+      "host_triangles": [
+        23,
+        24
+      ],
+      "id": 1002483,
+      "old_new_narrow_candidates": [
+        [
+          1213,
+          1015
+        ],
+        [
+          2128,
+          1784
+        ],
+        [
+          1213,
+          1015
+        ],
+        [
+          2128,
+          1784
+        ]
+      ]
+    },
+    {
+      "changed_triangles": 1038,
+      "host_triangles": [
+        24,
+        24
+      ],
+      "id": 1001761,
+      "old_new_narrow_candidates": [
+        [
+          1679,
+          1576
+        ],
+        [
+          1757,
+          1584
+        ],
+        [
+          1678,
+          1575
+        ],
+        [
+          1755,
+          1582
+        ]
+      ]
+    }
+  ],
+  "sat_inclusive_tolerance_m": 1e-10,
+  "scope": "Worker actual f423/day203 local test; root preserved exact source and reported result, no independent rerun. Not self, signed exterior, continuous, wind, native or optical acceptance.",
+  "source_sha256": "41d548b07e5e68b0981b861314fbd9f434f090557fbf407635bba6f8e6fef3d6",
+  "v61_v631": 11
+}

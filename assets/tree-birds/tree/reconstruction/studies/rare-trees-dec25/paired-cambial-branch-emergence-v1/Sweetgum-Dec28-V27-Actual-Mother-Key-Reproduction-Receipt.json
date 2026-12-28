@@ -1,0 +1,173 @@
+{
+  "actual_new_strict_audit_executed": false,
+  "actual_regenerated_keys": [
+    {
+      "age": 0.0,
+      "bytes": 3485532,
+      "exact_v27_sha256": "bb6f987c69dbe53bb9dbf7e3b6747c139d4417731a098103a29425efba5cd7f1",
+      "original_sha256": "bb6f987c69dbe53bb9dbf7e3b6747c139d4417731a098103a29425efba5cd7f1",
+      "path": "V27-Wood-Age-0p000.f32le",
+      "v26_sha256": "bb6f987c69dbe53bb9dbf7e3b6747c139d4417731a098103a29425efba5cd7f1"
+    },
+    {
+      "age": 0.038,
+      "bytes": 3485532,
+      "exact_v27_sha256": "7818b093977258f76af64048673f3ccd1953500c038785cf4bf198bc2d90433f",
+      "original_sha256": "7818b093977258f76af64048673f3ccd1953500c038785cf4bf198bc2d90433f",
+      "path": "V27-Wood-Age-0p038.f32le",
+      "v26_sha256": "7818b093977258f76af64048673f3ccd1953500c038785cf4bf198bc2d90433f"
+    },
+    {
+      "age": 0.083,
+      "bytes": 3485532,
+      "exact_v27_sha256": "4eff8de3a5ec581a88e39de5853dd7fa0b708f7a8d6faaa586f7b4ba5cc3793c",
+      "original_sha256": "4eff8de3a5ec581a88e39de5853dd7fa0b708f7a8d6faaa586f7b4ba5cc3793c",
+      "path": "V27-Wood-Age-0p083.f32le",
+      "v26_sha256": "4eff8de3a5ec581a88e39de5853dd7fa0b708f7a8d6faaa586f7b4ba5cc3793c"
+    },
+    {
+      "age": 0.13,
+      "bytes": 3485532,
+      "exact_v27_sha256": "9771938e8a82a76136ea2cf5499af14348e3acc404e9e3da583a33d8ac2d2de9",
+      "original_sha256": "9771938e8a82a76136ea2cf5499af14348e3acc404e9e3da583a33d8ac2d2de9",
+      "path": "V27-Wood-Age-0p130.f32le",
+      "v26_sha256": "9771938e8a82a76136ea2cf5499af14348e3acc404e9e3da583a33d8ac2d2de9"
+    },
+    {
+      "age": 0.18,
+      "bytes": 3485532,
+      "exact_v27_sha256": "38c3db3ec24f6a8551186ee119a55c85a738c8fce259d4dd3d61a8d222610688",
+      "original_sha256": "574f401e3918db696be911129d67cec66f1aed52a0d577296cb94019cf756ab9",
+      "path": "V27-Wood-Age-0p180.f32le",
+      "v26_sha256": "38c3db3ec24f6a8551186ee119a55c85a738c8fce259d4dd3d61a8d222610688"
+    },
+    {
+      "age": 0.236,
+      "bytes": 3485532,
+      "exact_v27_sha256": "15e45ac16d7ef6dec3f2ba6c01007cf49aaa5f9e8f9fab9b4a9a0ed7427119d3",
+      "original_sha256": "cb5a5975b949de38cd677d75c78ee84c9d3082284100174f207db3a36c683729",
+      "path": "V27-Wood-Age-0p236.f32le",
+      "v26_sha256": "15e45ac16d7ef6dec3f2ba6c01007cf49aaa5f9e8f9fab9b4a9a0ed7427119d3"
+    },
+    {
+      "age": 0.29,
+      "bytes": 3485532,
+      "exact_v27_sha256": "f8003ad6b67bb257d5a78515703c7c430b30c6c3a61a10ca5219515b4875d52b",
+      "original_sha256": "b815a5d48d535664184971dde19c6885fe0e88b299f2b80c6f1085c06fcb522b",
+      "path": "V27-Wood-Age-0p290.f32le",
+      "v26_sha256": "f8003ad6b67bb257d5a78515703c7c430b30c6c3a61a10ca5219515b4875d52b"
+    },
+    {
+      "age": 0.345,
+      "bytes": 3485532,
+      "exact_v27_sha256": "2de244ab3c0e08a5bcf75918636de315620c40abdb119f562372dc3caf266791",
+      "original_sha256": "40e40a1fb6ace505c3892d4d2264ad7fd414eb318f1b08f5e79b419d6dd7733a",
+      "path": "V27-Wood-Age-0p345.f32le",
+      "v26_sha256": "2de244ab3c0e08a5bcf75918636de315620c40abdb119f562372dc3caf266791"
+    },
+    {
+      "age": 0.404,
+      "bytes": 3485532,
+      "exact_v27_sha256": "3ad2a361237224f4d19f077db24ee78abc78ebf160bd4945053226ef5990e6d5",
+      "original_sha256": "049e3496e29d0339031c0fd9ab95b69115dd18dc3e06d384c419be116b81f2a8",
+      "path": "V27-Wood-Age-0p404.f32le",
+      "v26_sha256": "3ad2a361237224f4d19f077db24ee78abc78ebf160bd4945053226ef5990e6d5"
+    },
+    {
+      "age": 0.46,
+      "bytes": 3485532,
+      "exact_v27_sha256": "0741cf8329f3506c3fdaab4266da136917ed39bd8c57061f9a87a2b6f52b8894",
+      "original_sha256": "3e834d2d497d309107d272bf4999a1bc49a972164d8d514caf17fda59d64c932",
+      "path": "V27-Wood-Age-0p460.f32le",
+      "v26_sha256": "0741cf8329f3506c3fdaab4266da136917ed39bd8c57061f9a87a2b6f52b8894"
+    },
+    {
+      "age": 0.516,
+      "bytes": 3485532,
+      "exact_v27_sha256": "f94d0ee37122d860a16b4d408699b527d36ce103dabad1faa9d9379dda27527a",
+      "original_sha256": "39b97190f487c3206794c4aff243ade94e6d2253ddecc2dceaeb751d6acf25c3",
+      "path": "V27-Wood-Age-0p516.f32le",
+      "v26_sha256": "db6403a252cc745007b3ddfc4be823492f7b7d1fe7c9e180be86f3223861b986"
+    },
+    {
+      "age": 0.576,
+      "bytes": 3485532,
+      "exact_v27_sha256": "c4fc8b0b35ded6b995104d967375a45809b2a5c5f0047760792d8259befd33e4",
+      "original_sha256": "b34aef0ab7214853e7628d1a52d1e098653f88da77bb58c95a059cb06bc5d520",
+      "path": "V27-Wood-Age-0p576.f32le",
+      "v26_sha256": "41a789c06a03744b89fa9a0588e8408b624a04a31347ceb2673c43e3aafa9c6a"
+    },
+    {
+      "age": 0.635,
+      "bytes": 3485532,
+      "exact_v27_sha256": "104fc5d1f0edf6af3a04a00480263f5225f27cb3780c290e92f39aa4a3ab7487",
+      "original_sha256": "c4c7abd26db11f033ff0472fbcc943776c6d83c3a0888473832c9f18a5fae90e",
+      "path": "V27-Wood-Age-0p635.f32le",
+      "v26_sha256": "65429058bac9456ce0b0c6496fbcd6aa70a39f00741783230c761388ad204fe8"
+    },
+    {
+      "age": 0.691,
+      "bytes": 3485532,
+      "exact_v27_sha256": "26d0622aec7f3f0472ddf1febe1fa79666efd8b03aa291a368904765c154c218",
+      "original_sha256": "8f286a753d0705816ea3adedb3b43ffaefedf1c28db6f25491af3d97964977f6",
+      "path": "V27-Wood-Age-0p691.f32le",
+      "v26_sha256": "b86156e1d8227efae447f1eeba093a1a406593956412e6afdcc2c73d574540d5"
+    },
+    {
+      "age": 0.748,
+      "bytes": 3485532,
+      "exact_v27_sha256": "4751053bb14fcf1e99f16939f3a4aa8e893ca6425324de6127c064895a155082",
+      "original_sha256": "88275420f2b5072acbfa8dc05c8e213b9dde324f28aacadb63bbed4536267e97",
+      "path": "V27-Wood-Age-0p748.f32le",
+      "v26_sha256": "de807634428b45c149d8c0cbec7e6439961c0db501b096c5ec0487f616689f0f"
+    },
+    {
+      "age": 0.807,
+      "bytes": 3485532,
+      "exact_v27_sha256": "51787e54db55c8c195b26286eca9f3e615ab874dc39e0d838954defe7713bbdb",
+      "original_sha256": "415c11b36adbdc50c6e50a320e0ef028bc9c3ca85ca228cd80182e3c6c961d8f",
+      "path": "V27-Wood-Age-0p807.f32le",
+      "v26_sha256": "f3004d7cf3c1a80b0636b8209050a5e10344ae9af126558ed3569d5cf2280ce2"
+    },
+    {
+      "age": 0.86,
+      "bytes": 3485532,
+      "exact_v27_sha256": "d5d4c75f6fef43527a4b8deb6b7c1b4c1b6993f1100f3fbf226b1835cef97f28",
+      "original_sha256": "69d7873a6e5ab73e2fcd5fc812522fea454cf4be5a9935e61f5e99f77b225084",
+      "path": "V27-Wood-Age-0p860.f32le",
+      "v26_sha256": "972440ba84f8be29513458cd0bead0bbd97597f4bc91508699b01e9ee2837c75"
+    },
+    {
+      "age": 0.906,
+      "bytes": 3485532,
+      "exact_v27_sha256": "41814c85858a925fef412595029a80d218b6e3b09740764da0c81cda9376c5a6",
+      "original_sha256": "c49d1c6c8cfce5dadfbd836785afcdd30a7b25543f84cec7d3cded68acc62e4d",
+      "path": "V27-Wood-Age-0p906.f32le",
+      "v26_sha256": "a7e2f3d8c9380c0a3dc946158da4c6fbde2cb469fc2d5442017fcf9ffd443919"
+    },
+    {
+      "age": 0.955,
+      "bytes": 3485532,
+      "exact_v27_sha256": "a1f0af9ae018234e2beba15cf7a2bc2402cdaa7a0f6f6ed9719542114d9ab1ee",
+      "original_sha256": "05c050906266bfe1242e15582cb7c6aa524bd336b9c0a9682229b08dcd096dbe",
+      "path": "V27-Wood-Age-0p955.f32le",
+      "v26_sha256": "2d1e2a514a9b1666f64da79acccb66646bd97a8761bb0225cbe0fbe153ea136b"
+    },
+    {
+      "age": 1.0,
+      "bytes": 3485532,
+      "exact_v27_sha256": "5f4306a942f022cd91f67c5e7aa4dcea11cf9b5f33a70d5d97c1d3c02c084b16",
+      "original_sha256": "963b0a97e15861d880360e7a1a19e49cf67925518d96b47808af95c079467eee",
+      "path": "V27-Wood-Age-1p000.f32le",
+      "v26_sha256": "5acc6ae441c905c0d43352ac480903f4cb8e25f47d93d471c3e111d729524351"
+    }
+  ],
+  "all_requested_keys_exact": true,
+  "claim_scope": "Actual V27 mother coordinate bytes independently rebuilt against saved prior full source proof, no new source contact or native/visual acceptance. Local derived arrays are not upload artifacts.",
+  "exact_original_source_cache_sha256": "6fd14674c54216f47101f4df4838010f16abbfa81db5b733e71275784d241ceb",
+  "historical_binary_recovery": false,
+  "native_executed": false,
+  "prior_independent_v27_39_date_source_proof_sha256": "d6216fb7903840a3e7c6c532a3b62c3955530e5eb11124f1f4455aa1cbe0f6f5",
+  "schema": "anuxeve.sweetgum.dec28-actual-v27-cold-mother-key-readback",
+  "scope": "all-keys"
+}
