@@ -1,0 +1,796 @@
+{
+  "actualCorrectedGeometrySHA256": [
+    "fafbf85d675ee361239ff3de2c9d0478d8dbce64b0579066611665f9ddb6a41e",
+    "97748d370500ab78ffea15434b42de35386c0299b49f9fdb45a31781d5f54fe9"
+  ],
+  "actualHeldOrientationDates": 0,
+  "actualMaterialCorrection": {
+    "actualAllOutsideSectorRowsExact": 15953,
+    "actualChangedOriginalRows": 33,
+    "actualOriginalApertureAndDistalExact": true,
+    "actualOriginalCenterArclengthM": [
+      0.0,
+      0.0005551791251032518,
+      0.0022153620139729303,
+      0.005802467260160137
+    ],
+    "actualOriginalMaterialFaceWitnesses": [
+      {
+        "currentSignedDistancesM": [
+          -0.00037103769621400854,
+          0.0003644559129533858,
+          0.00039668370075342013
+        ],
+        "originalMaterialSignedDistancesM": [
+          -0.0007431571532593531,
+          -2.0643102058137744e-05,
+          -0.00013081125837675808
+        ],
+        "originalPair": [
+          6574,
+          7477
+        ],
+        "originalRoot00Face": [
+          212765,
+          212766,
+          5960
+        ],
+        "originalRoot01Face": [
+          212820,
+          212821,
+          6788
+        ]
+      },
+      {
+        "currentSignedDistancesM": [
+          -0.00010223031396785188,
+          4.4177849178534884e-05,
+          0.0008583427202385868
+        ],
+        "originalMaterialSignedDistancesM": [
+          -0.0006144728708677009,
+          -0.0006368491395916012,
+          0.00015060856767823606
+        ],
+        "originalPair": [
+          6575,
+          7476
+        ],
+        "originalRoot00Face": [
+          212766,
+          5961,
+          5960
+        ],
+        "originalRoot01Face": [
+          212820,
+          6788,
+          6787
+        ]
+      },
+      {
+        "currentSignedDistancesM": [
+          0.00011495287127735994,
+          -0.0003261216821403672,
+          0.0006926120029842842
+        ],
+        "originalMaterialSignedDistancesM": [
+          -0.00045292827667273036,
+          -0.001147224272807139,
+          -0.0001407421661753505
+        ],
+        "originalPair": [
+          6576,
+          7476
+        ],
+        "originalRoot00Face": [
+          212766,
+          212767,
+          5961
+        ],
+        "originalRoot01Face": [
+          212820,
+          6788,
+          6787
+        ]
+      }
+    ],
+    "actualOriginalRootNeighborSectors": {
+      "first": {
+        "actualRoot00SectorVerticalAmplitudeM": -0.00023150846589866574,
+        "ids": [
+          212780,
+          212781,
+          212782,
+          212783,
+          212784,
+          212785,
+          212786,
+          212787,
+          212788,
+          212789,
+          212790,
+          212791,
+          212792,
+          212793,
+          212794,
+          212795,
+          212796,
+          212797,
+          212798,
+          212799,
+          212800,
+          212801
+        ],
+        "opposedPhysicalDirectionDot": -0.9976880545782519,
+        "ringOppositeRoot02ExactRows": 12,
+        "root00Direction": [
+          0.9287058947842476,
+          -0.3707326357205506,
+          -0.007916678892294146
+        ],
+        "root02Direction": [
+          -0.9275276723653757,
+          0.36599967086311247,
+          0.07574072830757371
+        ],
+        "weights": [
+          0.06726554077738162,
+          0.015606441158320376,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.008247388001609436,
+          0.04732410165027205,
+          0.11593022873556331,
+          0.2062120240391363,
+          0.29572224928871554,
+          0.8994981559790783,
+          0.5623163698064045,
+          0.18909648851307015
+        ]
+      },
+      "second": {
+        "actualRoot00SectorVerticalAmplitudeM": -0.0014752309276443614,
+        "ids": [
+          212802,
+          212803,
+          212804,
+          212805,
+          212806,
+          212807,
+          212808,
+          212809,
+          212810,
+          212811,
+          212812,
+          212813,
+          212814,
+          212815,
+          212816,
+          212817,
+          212818,
+          212819,
+          212820,
+          212821,
+          212822,
+          212823
+        ],
+        "opposedPhysicalDirectionDot": -0.9961122510939451,
+        "ringOppositeRoot02ExactRows": 11,
+        "root00Direction": [
+          0.9289449621987467,
+          -0.3701822675686426,
+          0.005132833847598051
+        ],
+        "root02Direction": [
+          -0.928615718436436,
+          0.3617232370356885,
+          0.08263865476400942
+        ],
+        "weights": [
+          0.06313893481061734,
+          0.000823439876885908,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.012775278378736302,
+          0.11111189536025645,
+          0.294632078923686,
+          0.530457641081693,
+          0.7628207484754708,
+          0.9225160325670463,
+          0.9088940065608596,
+          0.5453504948081797,
+          0.23528758309052936
+        ]
+      },
+      "shaft": {
+        "actualRoot00SectorVerticalAmplitudeM": -0.00197919606518436,
+        "ids": [
+          6768,
+          6769,
+          6770,
+          6771,
+          6772,
+          6773,
+          6774,
+          6775,
+          6776,
+          6777,
+          6778,
+          6779,
+          6780,
+          6781,
+          6782,
+          6783,
+          6784,
+          6785,
+          6786,
+          6787,
+          6788,
+          6789,
+          6790,
+          6791
+        ],
+        "opposedPhysicalDirectionDot": -0.9986052146107969,
+        "ringOppositeRoot02ExactRows": 12,
+        "root00Direction": [
+          0.9277262166229174,
+          -0.3732581673918539,
+          -0.0015516010449661646
+        ],
+        "root02Direction": [
+          -0.9281868853883382,
+          0.3681578805471228,
+          0.0541191351016105
+        ],
+        "weights": [
+          0.0703261701207755,
+          4.2769724864725755e-05,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.03975961776360357,
+          0.19919029018647288,
+          0.4393237642933278,
+          0.6957585417937397,
+          0.8996840346385262,
+          0.9963683434156406,
+          0.9366196976011484,
+          0.7561441729090034,
+          0.5069221523376801,
+          0.2558540954580727
+        ]
+      }
+    }
+  },
+  "actualNewStrictPairTotal": 0,
+  "actualOrientationAndGradeHalfdates": [
+    {
+      "actualMinAreaRatio": 0.29860051660864867,
+      "actualMinNormalDot": 0.2627924326932042,
+      "actualOrientationFaults": [],
+      "allCapGradeExactV4": true,
+      "frame": 18.0,
+      "originalTriangleCount": 13920
+    },
+    {
+      "actualMinAreaRatio": 0.3095237626810151,
+      "actualMinNormalDot": 0.2589253824797529,
+      "actualOrientationFaults": [],
+      "allCapGradeExactV4": true,
+      "frame": 18.5,
+      "originalTriangleCount": 13920
+    },
+    {
+      "actualMinAreaRatio": 0.3247710772337122,
+      "actualMinNormalDot": 0.25737089106117916,
+      "actualOrientationFaults": [],
+      "allCapGradeExactV4": true,
+      "frame": 19.0,
+      "originalTriangleCount": 13920
+    },
+    {
+      "actualMinAreaRatio": 0.34427696306711525,
+      "actualMinNormalDot": 0.24730728350757172,
+      "actualOrientationFaults": [],
+      "allCapGradeExactV4": true,
+      "frame": 19.5,
+      "originalTriangleCount": 13920
+    },
+    {
+      "actualMinAreaRatio": 0.3501611750897293,
+      "actualMinNormalDot": 0.20887600562262174,
+      "actualOrientationFaults": [],
+      "allCapGradeExactV4": true,
+      "frame": 20.0,
+      "originalTriangleCount": 13920
+    },
+    {
+      "actualMinAreaRatio": 0.34499610066020453,
+      "actualMinNormalDot": 0.16435773256302993,
+      "actualOrientationFaults": [],
+      "allCapGradeExactV4": true,
+      "frame": 20.5,
+      "originalTriangleCount": 13920
+    },
+    {
+      "actualMinAreaRatio": 0.34354826583259584,
+      "actualMinNormalDot": 0.12920648902877716,
+      "actualOrientationFaults": [],
+      "allCapGradeExactV4": true,
+      "frame": 21.0,
+      "originalTriangleCount": 13920
+    },
+    {
+      "actualMinAreaRatio": 0.34660948667148067,
+      "actualMinNormalDot": 0.10271874035486514,
+      "actualOrientationFaults": [],
+      "allCapGradeExactV4": true,
+      "frame": 21.5,
+      "originalTriangleCount": 13920
+    },
+    {
+      "actualMinAreaRatio": 0.35488967800686727,
+      "actualMinNormalDot": 0.08407930562757625,
+      "actualOrientationFaults": [],
+      "allCapGradeExactV4": true,
+      "frame": 22.0,
+      "originalTriangleCount": 13920
+    },
+    {
+      "actualMinAreaRatio": 0.36892399857259894,
+      "actualMinNormalDot": 0.0724720268091895,
+      "actualOrientationFaults": [],
+      "allCapGradeExactV4": true,
+      "frame": 22.5,
+      "originalTriangleCount": 13920
+    },
+    {
+      "actualMinAreaRatio": 0.3747492698782261,
+      "actualMinNormalDot": 0.0671246209590251,
+      "actualOrientationFaults": [],
+      "allCapGradeExactV4": true,
+      "frame": 23.0,
+      "originalTriangleCount": 13920
+    },
+    {
+      "actualMinAreaRatio": 0.36497779186935186,
+      "actualMinNormalDot": 0.06734038506305687,
+      "actualOrientationFaults": [],
+      "allCapGradeExactV4": true,
+      "frame": 23.5,
+      "originalTriangleCount": 13920
+    },
+    {
+      "actualMinAreaRatio": 0.3484513741026877,
+      "actualMinNormalDot": 0.0724927338428113,
+      "actualOrientationFaults": [],
+      "allCapGradeExactV4": true,
+      "frame": 24.0,
+      "originalTriangleCount": 13920
+    },
+    {
+      "actualMinAreaRatio": 0.3307129075060637,
+      "actualMinNormalDot": 0.08201634541773672,
+      "actualOrientationFaults": [],
+      "allCapGradeExactV4": true,
+      "frame": 24.5,
+      "originalTriangleCount": 13920
+    },
+    {
+      "actualMinAreaRatio": 0.3158895807053245,
+      "actualMinNormalDot": 0.08827702764662404,
+      "actualOrientationFaults": [],
+      "allCapGradeExactV4": true,
+      "frame": 25.0,
+      "originalTriangleCount": 13920
+    },
+    {
+      "actualMinAreaRatio": 0.3056640794919282,
+      "actualMinNormalDot": 0.09735368481675116,
+      "actualOrientationFaults": [],
+      "allCapGradeExactV4": true,
+      "frame": 25.5,
+      "originalTriangleCount": 13920
+    },
+    {
+      "actualMinAreaRatio": 0.3020895304228597,
+      "actualMinNormalDot": 0.11004596032504153,
+      "actualOrientationFaults": [],
+      "allCapGradeExactV4": true,
+      "frame": 26.0,
+      "originalTriangleCount": 13920
+    },
+    {
+      "actualMinAreaRatio": 0.30732892883045915,
+      "actualMinNormalDot": 0.12593175295843237,
+      "actualOrientationFaults": [],
+      "allCapGradeExactV4": true,
+      "frame": 26.5,
+      "originalTriangleCount": 13920
+    },
+    {
+      "actualMinAreaRatio": 0.3207333008687231,
+      "actualMinNormalDot": 0.14461739559731712,
+      "actualOrientationFaults": [],
+      "allCapGradeExactV4": true,
+      "frame": 27.0,
+      "originalTriangleCount": 13920
+    },
+    {
+      "actualMinAreaRatio": 0.3116384297842781,
+      "actualMinNormalDot": 0.16572487318327034,
+      "actualOrientationFaults": [],
+      "allCapGradeExactV4": true,
+      "frame": 27.5,
+      "originalTriangleCount": 13920
+    },
+    {
+      "actualMinAreaRatio": 0.30801166121081797,
+      "actualMinNormalDot": 0.188896174222247,
+      "actualOrientationFaults": [],
+      "allCapGradeExactV4": true,
+      "frame": 28.0,
+      "originalTriangleCount": 13920
+    }
+  ],
+  "actualStrictContactRows": [
+    {
+      "actualBroadphase": [
+        3937,
+        4764,
+        4801
+      ],
+      "actualOriginalContactCount": 45,
+      "actualV4NewVersusOriginal": [
+        [
+          [
+            6574,
+            0
+          ],
+          [
+            7477,
+            0
+          ]
+        ],
+        [
+          [
+            6575,
+            0
+          ],
+          [
+            7476,
+            0
+          ]
+        ],
+        [
+          [
+            6576,
+            0
+          ],
+          [
+            7476,
+            0
+          ]
+        ]
+      ],
+      "actualV6NewVersusOriginal": [],
+      "actualV6NewVersusV4": [
+        [
+          [
+            6543,
+            0
+          ],
+          [
+            7477,
+            0
+          ]
+        ],
+        [
+          [
+            6543,
+            1
+          ],
+          [
+            7477,
+            0
+          ]
+        ],
+        [
+          [
+            6545,
+            1
+          ],
+          [
+            7475,
+            0
+          ]
+        ],
+        [
+          [
+            6572,
+            0
+          ],
+          [
+            7476,
+            0
+          ]
+        ],
+        [
+          [
+            6572,
+            0
+          ],
+          [
+            7477,
+            0
+          ]
+        ],
+        [
+          [
+            6573,
+            0
+          ],
+          [
+            7476,
+            0
+          ]
+        ],
+        [
+          [
+            6574,
+            0
+          ],
+          [
+            7475,
+            0
+          ]
+        ],
+        [
+          [
+            6575,
+            0
+          ],
+          [
+            7475,
+            0
+          ]
+        ],
+        [
+          [
+            6576,
+            0
+          ],
+          [
+            7475,
+            0
+          ]
+        ]
+      ],
+      "fan": 0,
+      "frame": 18.0
+    },
+    {
+      "actualBroadphase": [
+        3162,
+        4762,
+        4758
+      ],
+      "actualOriginalContactCount": 20,
+      "actualV4NewVersusOriginal": [],
+      "actualV6NewVersusOriginal": [],
+      "actualV6NewVersusV4": [],
+      "fan": 0,
+      "frame": 27.5
+    },
+    {
+      "actualBroadphase": [
+        3134,
+        4792,
+        4792
+      ],
+      "actualOriginalContactCount": 20,
+      "actualV4NewVersusOriginal": [],
+      "actualV6NewVersusOriginal": [],
+      "actualV6NewVersusV4": [],
+      "fan": 0,
+      "frame": 28.0
+    },
+    {
+      "actualBroadphase": [
+        3327,
+        4088,
+        4123
+      ],
+      "actualOriginalContactCount": 40,
+      "actualV4NewVersusOriginal": [
+        [
+          [
+            6574,
+            0
+          ],
+          [
+            7477,
+            0
+          ]
+        ],
+        [
+          [
+            6575,
+            0
+          ],
+          [
+            7476,
+            0
+          ]
+        ],
+        [
+          [
+            6576,
+            0
+          ],
+          [
+            7476,
+            0
+          ]
+        ]
+      ],
+      "actualV6NewVersusOriginal": [],
+      "actualV6NewVersusV4": [
+        [
+          [
+            6543,
+            0
+          ],
+          [
+            7477,
+            0
+          ]
+        ],
+        [
+          [
+            6544,
+            1
+          ],
+          [
+            7477,
+            0
+          ]
+        ],
+        [
+          [
+            6545,
+            0
+          ],
+          [
+            7475,
+            0
+          ]
+        ],
+        [
+          [
+            6572,
+            0
+          ],
+          [
+            7476,
+            0
+          ]
+        ],
+        [
+          [
+            6572,
+            0
+          ],
+          [
+            7477,
+            0
+          ]
+        ],
+        [
+          [
+            6573,
+            0
+          ],
+          [
+            7476,
+            0
+          ]
+        ],
+        [
+          [
+            6574,
+            0
+          ],
+          [
+            7475,
+            0
+          ]
+        ],
+        [
+          [
+            6575,
+            0
+          ],
+          [
+            7475,
+            0
+          ]
+        ],
+        [
+          [
+            6576,
+            0
+          ],
+          [
+            7475,
+            0
+          ]
+        ]
+      ],
+      "fan": 1,
+      "frame": 18.0
+    },
+    {
+      "actualBroadphase": [
+        2482,
+        4116,
+        4116
+      ],
+      "actualOriginalContactCount": 20,
+      "actualV4NewVersusOriginal": [],
+      "actualV6NewVersusOriginal": [],
+      "actualV6NewVersusV4": [],
+      "fan": 1,
+      "frame": 27.5
+    },
+    {
+      "actualBroadphase": [
+        2454,
+        4168,
+        4168
+      ],
+      "actualOriginalContactCount": 20,
+      "actualV4NewVersusOriginal": [],
+      "actualV6NewVersusOriginal": [],
+      "actualV6NewVersusV4": [],
+      "fan": 1,
+      "frame": 28.0
+    }
+  ],
+  "held": false,
+  "kind": "Actual original cached source measured root00-facing sector material correction; opposite root02 sector unchanged",
+  "nativeStarted": false,
+  "npzSHA256": "2dd3f6d074163e2e1cf62afdfee2b18cd063b256e37f1573779051275c957bc4",
+  "priorStrictReceiptSHA256": "aa2db019c4f1bcdb0fa274d9f4b521f0ac5231bac2ef56363725219d6ff2cfde",
+  "sourceSHA256": "7d74554a7b33cd0f48f411e64b8611aa4bbc065902a6921d0f2e2cbc536adb95",
+  "visualAcceptance": false,
+  "wholeChronologyNotChecked": true
+}
