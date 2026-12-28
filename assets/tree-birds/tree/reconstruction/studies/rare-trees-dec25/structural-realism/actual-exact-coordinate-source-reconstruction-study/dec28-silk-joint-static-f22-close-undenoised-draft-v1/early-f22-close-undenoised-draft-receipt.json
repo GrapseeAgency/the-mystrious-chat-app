@@ -1,0 +1,146 @@
+{
+  "scope": "Actual joint static f22 true belowgrade root and four juvenile Silk leaves, same prior exact temporary diagnostic camera, physically derived from actual source plant bounds. Original source portrait retained. Deliberately undenoised 6spp Cycles CPU, no native save, not historical optic or final art.",
+  "actual_native_master_sha256": "4306956f2a0c9af4b78940745f49aa988af422907d83f4a3cd7ce924c0a8108f",
+  "actual_native_author_sha256": "0ea7286d44605952c64960d118ca270399c59c8939aa2faa2dcd94fa21ff35a0",
+  "actual_native_stock_sha256": "22b667764604dc899c7e64617f640fe7bcc98476f545e6fd23bb8dd407e7b800",
+  "actual_numeric_source_sha256": "5d41fffca08acdc118761f4ae747320341ce267917cb9bef465219e48452242f",
+  "actual_root_source_world_error_m": 0.0,
+  "actual_first_pinnate_source_world_error_m": 5.1329368394581465e-09,
+  "actual_second_one_pair_source_world_error_m": 6.342461320030246e-09,
+  "actual_third_and_fourth_source_world_witness": [
+    {
+      "actor": "Leaf 0002 \u2022 000 axis actual station",
+      "actual_source_world_error_m": 6.4968091184614e-09,
+      "actual_world_bounds_m": [
+        [
+          0.014407001428978978,
+          0.014805432468905512,
+          0.08561990820055268
+        ],
+        [
+          0.04530710550230001,
+          0.04877940483952243,
+          0.09136768398568926
+        ]
+      ]
+    },
+    {
+      "actor": "Leaf 0003 \u2022 000 axis actual station",
+      "actual_source_world_error_m": 5.787430729098375e-09,
+      "actual_world_bounds_m": [
+        [
+          0.0029748607132650054,
+          0.037764012191406654,
+          0.11075914178628965
+        ],
+        [
+          0.02035877513433985,
+          0.05578254340331995,
+          0.11387498093215874
+        ]
+      ]
+    }
+  ],
+  "actual_second_one_pair_world_bounds_m": [
+    [
+      -0.02990267179982213,
+      -0.018492492907166508,
+      0.06706400526411996
+    ],
+    [
+      0.007844446241065575,
+      0.02054880404740663,
+      0.06961543991610959
+    ]
+  ],
+  "actual_f22_green_source_mask_sha256": "6272e5145f3ac4fe93840b0752246d3544093b46a9ba47232221f2ee3ae819a9",
+  "actual_root_height_above_initial_plane_m": 0.14735563658177853,
+  "actual_first_pinnate_world_bounds_m": [
+    [
+      -0.0027008664280971373,
+      0.01652583296299236,
+      0.047017058321222036
+    ],
+    [
+      0.014929383844242895,
+      0.04127176692258208,
+      0.05274820700354172
+    ]
+  ],
+  "settings": {
+    "frame": 22,
+    "camera_name": "Diagnostic | actual early Silk leaf and root close-up",
+    "source_camera_plan_sha256": "b8aea900bf34e740a586ed714e7c7c7c77e44eb55f72356f62d9b8f2a0b08d38",
+    "original_camera_name": "01 | Portrait from seedling through standing seasons",
+    "original_camera_matrix_world": [
+      [
+        0.9975589513778687,
+        0.011006086133420467,
+        -0.06895633041858673,
+        -1.3670239448547363
+      ],
+      [
+        -0.06982915103435516,
+        0.15722975134849548,
+        -0.9850901961326599,
+        -19.701805114746094
+      ],
+      [
+        -4.737978898106121e-10,
+        0.9875007271766663,
+        0.15761449933052063,
+        3.461674451828003
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "original_camera_ortho_scale": 1.1714614629745483,
+    "camera_matrix_world": [
+      [
+        -0.04240366071462631,
+        0.8184152841567993,
+        -0.5730605125427246,
+        -0.8184890151023865
+      ],
+      [
+        -0.9991005659103394,
+        -0.03473503515124321,
+        0.024321751669049263,
+        0.031735196709632874
+      ],
+      [
+        1.5156441435237866e-08,
+        0.5735764503479004,
+        0.8191520571708679,
+        1.2842071056365967
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera_type": "ORTHO",
+    "camera_ortho_scale": 0.36786049604415894,
+    "clip_start": 0.004000000189989805,
+    "clip_end": 450.0,
+    "dimensions": [
+      384,
+      682
+    ],
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 6,
+    "seed": 579,
+    "denoising": false,
+    "compositing": false,
+    "sequencer": false
+  },
+  "actual_png_sha256": "d8f022c15758baa6ace16649e6687896a30336c18d4bfbca83444320e179dfd2",
+  "actual_png_bytes": 505052
+}

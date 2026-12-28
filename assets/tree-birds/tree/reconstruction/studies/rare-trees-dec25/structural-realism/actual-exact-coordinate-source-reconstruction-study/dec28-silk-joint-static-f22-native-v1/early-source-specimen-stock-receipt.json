@@ -1,0 +1,79 @@
+{
+  "scope": "Independent fresh stock reopen of bounded early specimen, no save and no render. No historical native/full lifecycle/photoreal acceptance.",
+  "actual_fresh_native_stock_pass": true,
+  "actual_native_master_sha256": "4306956f2a0c9af4b78940745f49aa988af422907d83f4a3cd7ce924c0a8108f",
+  "actual_native_author_receipt_sha256": "0ea7286d44605952c64960d118ca270399c59c8939aa2faa2dcd94fa21ff35a0",
+  "source_receipt_sha256": "c8d67829a797c86174ce01bd9222e8e9678776fcb7e8d024d6a0b8dcb68e23b0",
+  "actual_sampled_native_world_rows": [
+    {
+      "frame": 22.0,
+      "green_source": {
+        "actual_source_green_fields_sha256": "6272e5145f3ac4fe93840b0752246d3544093b46a9ba47232221f2ee3ae819a9",
+        "actual_early_bump_distance_m": 4.2132338421652094e-05
+      },
+      "root_source_world_error_m": 0.0,
+      "first_pinnate_source_world_error_m": 5.1329368394581465e-09,
+      "companion_source_world_samples": [
+        {
+          "actor": "Leaf 0001 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 6.342461320030246e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 6.4968091184614e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 5.787430729098375e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        },
+        {
+          "actor": "Leaf 0004 \u2022 000 axis actual station",
+          "source_adapter_world_error_m": 6.1267801942932465e-09,
+          "source_gate_hidden": false,
+          "source_hidden_zero_scale": false,
+          "transient_visibility_override_for_evaluation": false,
+          "original_gate_restored": true
+        }
+      ],
+      "camera_matrix_world": [
+        [
+          0.9975589513778687,
+          0.011006086133420467,
+          -0.06895633041858673,
+          -1.3670239448547363
+        ],
+        [
+          -0.06982915103435516,
+          0.15722975134849548,
+          -0.9850901961326599,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007271766663,
+          0.15761449933052063,
+          3.461674451828003
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_ortho_scale": 1.1714614629745483
+    }
+  ]
+}

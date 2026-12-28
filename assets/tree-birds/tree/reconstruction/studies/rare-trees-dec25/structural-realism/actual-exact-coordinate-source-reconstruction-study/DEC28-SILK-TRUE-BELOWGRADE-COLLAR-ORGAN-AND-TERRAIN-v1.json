@@ -1,0 +1,397 @@
+{
+  "scope": "Actual four prior strict source dates, f32 new roof and unchanged qualified first/second owners, old uncorrected neighboring donors checked only for new root contacts. Exact actual original ground both fans, original clock. No native, full shape-key or full lifecycle claim.",
+  "source_archive_sha256": "94d32be475493a7f8841ba9da00185bd8b504ce5ba7a1992f7dbcea505585d8a",
+  "root_source_receipt_sha256": "159e408e7af1c431fea5f492f9a40cbbca3c34ce59833774e308f21723c5b82b",
+  "actual_selected_root_organ_ground_pass": false,
+  "rows": [
+    {
+      "frame": 1.0,
+      "root_candidate_f4_sha256": "5e77eae060022ac3cacfed4700abddbda29aa2806372494f2bbbaf0d986abd66",
+      "actual_changed_vertex_count": 3828,
+      "roof_ground": [
+        {
+          "fan": 0,
+          "actual_roof_ground_narrow_pairs": 0,
+          "actual_roof_ground_contacts": 0,
+          "witness": []
+        },
+        {
+          "fan": 1,
+          "actual_roof_ground_narrow_pairs": 0,
+          "actual_roof_ground_contacts": 0,
+          "witness": []
+        }
+      ],
+      "organ_contacts": [],
+      "held": false
+    },
+    {
+      "frame": 2.0,
+      "root_candidate_f4_sha256": "86ca3e18b5f525997b240df96d68c459b29b0adf6a0dece403ec1fb74f629cb1",
+      "actual_changed_vertex_count": 3828,
+      "roof_ground": [
+        {
+          "fan": 0,
+          "actual_roof_ground_narrow_pairs": 0,
+          "actual_roof_ground_contacts": 0,
+          "witness": []
+        },
+        {
+          "fan": 1,
+          "actual_roof_ground_narrow_pairs": 0,
+          "actual_roof_ground_contacts": 0,
+          "witness": []
+        }
+      ],
+      "organ_contacts": [
+        {
+          "actor": 0,
+          "fan": 0,
+          "actual_narrow_pairs": 3933,
+          "actual_finite_petiole_contacts": 0,
+          "actual_held_contacts": 89,
+          "actual_new_root_contact_pairs": 89,
+          "witness": [
+            [
+              36,
+              367
+            ],
+            [
+              37,
+              367
+            ],
+            [
+              40,
+              367
+            ],
+            [
+              41,
+              367
+            ],
+            [
+              44,
+              367
+            ]
+          ],
+          "actual_pass": false
+        },
+        {
+          "actor": 0,
+          "fan": 1,
+          "actual_narrow_pairs": 4161,
+          "actual_finite_petiole_contacts": 0,
+          "actual_held_contacts": 89,
+          "actual_new_root_contact_pairs": 89,
+          "witness": [
+            [
+              36,
+              367
+            ],
+            [
+              37,
+              367
+            ],
+            [
+              40,
+              367
+            ],
+            [
+              41,
+              367
+            ],
+            [
+              44,
+              367
+            ]
+          ],
+          "actual_pass": false
+        },
+        {
+          "actor": 1,
+          "fan": 0,
+          "actual_narrow_pairs": 250170,
+          "actual_finite_petiole_contacts": 20,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 0,
+          "witness": [],
+          "actual_pass": true
+        },
+        {
+          "actor": 1,
+          "fan": 1,
+          "actual_narrow_pairs": 250170,
+          "actual_finite_petiole_contacts": 20,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 0,
+          "witness": [],
+          "actual_pass": true
+        },
+        {
+          "actor": 2,
+          "fan": 0,
+          "actual_narrow_pairs": 38104,
+          "actual_finite_petiole_contacts": null,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 0,
+          "witness": [],
+          "actual_pass": true
+        },
+        {
+          "actor": 2,
+          "fan": 1,
+          "actual_narrow_pairs": 38104,
+          "actual_finite_petiole_contacts": null,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 0,
+          "witness": [],
+          "actual_pass": true
+        },
+        {
+          "actor": 3,
+          "fan": 0,
+          "actual_narrow_pairs": 50424,
+          "actual_finite_petiole_contacts": null,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 0,
+          "witness": [],
+          "actual_pass": true
+        },
+        {
+          "actor": 3,
+          "fan": 1,
+          "actual_narrow_pairs": 50424,
+          "actual_finite_petiole_contacts": null,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 0,
+          "witness": [],
+          "actual_pass": true
+        }
+      ],
+      "held": true
+    },
+    {
+      "frame": 15.0,
+      "root_candidate_f4_sha256": "0c953df17a308ad0e9498c0a06e7b98a32c8c0243939eaa0b2ebe91483c43aa6",
+      "actual_changed_vertex_count": 3828,
+      "roof_ground": [
+        {
+          "fan": 0,
+          "actual_roof_ground_narrow_pairs": 0,
+          "actual_roof_ground_contacts": 0,
+          "witness": []
+        },
+        {
+          "fan": 1,
+          "actual_roof_ground_narrow_pairs": 0,
+          "actual_roof_ground_contacts": 0,
+          "witness": []
+        }
+      ],
+      "organ_contacts": [
+        {
+          "actor": 0,
+          "fan": 0,
+          "actual_narrow_pairs": 1536,
+          "actual_finite_petiole_contacts": 24,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 7,
+          "witness": [],
+          "actual_pass": true
+        },
+        {
+          "actor": 0,
+          "fan": 1,
+          "actual_narrow_pairs": 1653,
+          "actual_finite_petiole_contacts": 26,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 8,
+          "witness": [],
+          "actual_pass": true
+        },
+        {
+          "actor": 1,
+          "fan": 0,
+          "actual_narrow_pairs": 846,
+          "actual_finite_petiole_contacts": 22,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 0,
+          "witness": [],
+          "actual_pass": true
+        },
+        {
+          "actor": 1,
+          "fan": 1,
+          "actual_narrow_pairs": 846,
+          "actual_finite_petiole_contacts": 22,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 0,
+          "witness": [],
+          "actual_pass": true
+        },
+        {
+          "actor": 2,
+          "fan": 0,
+          "actual_narrow_pairs": 7148,
+          "actual_finite_petiole_contacts": null,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 0,
+          "witness": [],
+          "actual_pass": true
+        },
+        {
+          "actor": 2,
+          "fan": 1,
+          "actual_narrow_pairs": 7148,
+          "actual_finite_petiole_contacts": null,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 0,
+          "witness": [],
+          "actual_pass": true
+        },
+        {
+          "actor": 3,
+          "fan": 0,
+          "actual_narrow_pairs": 42175,
+          "actual_finite_petiole_contacts": null,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 0,
+          "witness": [],
+          "actual_pass": true
+        },
+        {
+          "actor": 3,
+          "fan": 1,
+          "actual_narrow_pairs": 42175,
+          "actual_finite_petiole_contacts": null,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 0,
+          "witness": [],
+          "actual_pass": true
+        }
+      ],
+      "held": false
+    },
+    {
+      "frame": 22.0,
+      "root_candidate_f4_sha256": "9f03f4fa39b52aa7434904c682c41efdd5eb19469156849c7356373ab0908f8b",
+      "actual_changed_vertex_count": 3828,
+      "roof_ground": [
+        {
+          "fan": 0,
+          "actual_roof_ground_narrow_pairs": 0,
+          "actual_roof_ground_contacts": 0,
+          "witness": []
+        },
+        {
+          "fan": 1,
+          "actual_roof_ground_narrow_pairs": 0,
+          "actual_roof_ground_contacts": 0,
+          "witness": []
+        }
+      ],
+      "organ_contacts": [
+        {
+          "actor": 0,
+          "fan": 0,
+          "actual_narrow_pairs": 1342,
+          "actual_finite_petiole_contacts": 22,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 6,
+          "witness": [],
+          "actual_pass": true
+        },
+        {
+          "actor": 0,
+          "fan": 1,
+          "actual_narrow_pairs": 1309,
+          "actual_finite_petiole_contacts": 20,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 4,
+          "witness": [],
+          "actual_pass": true
+        },
+        {
+          "actor": 1,
+          "fan": 0,
+          "actual_narrow_pairs": 459,
+          "actual_finite_petiole_contacts": 22,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 0,
+          "witness": [],
+          "actual_pass": true
+        },
+        {
+          "actor": 1,
+          "fan": 1,
+          "actual_narrow_pairs": 459,
+          "actual_finite_petiole_contacts": 22,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 0,
+          "witness": [],
+          "actual_pass": true
+        },
+        {
+          "actor": 2,
+          "fan": 0,
+          "actual_narrow_pairs": 286,
+          "actual_finite_petiole_contacts": null,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 0,
+          "witness": [],
+          "actual_pass": true
+        },
+        {
+          "actor": 2,
+          "fan": 1,
+          "actual_narrow_pairs": 286,
+          "actual_finite_petiole_contacts": null,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 0,
+          "witness": [],
+          "actual_pass": true
+        },
+        {
+          "actor": 3,
+          "fan": 0,
+          "actual_narrow_pairs": 949,
+          "actual_finite_petiole_contacts": null,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 0,
+          "witness": [],
+          "actual_pass": true
+        },
+        {
+          "actor": 3,
+          "fan": 1,
+          "actual_narrow_pairs": 968,
+          "actual_finite_petiole_contacts": null,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 0,
+          "witness": [],
+          "actual_pass": true
+        },
+        {
+          "actor": 4,
+          "fan": 0,
+          "actual_narrow_pairs": 23544,
+          "actual_finite_petiole_contacts": null,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 0,
+          "witness": [],
+          "actual_pass": true
+        },
+        {
+          "actor": 4,
+          "fan": 1,
+          "actual_narrow_pairs": 23544,
+          "actual_finite_petiole_contacts": null,
+          "actual_held_contacts": 0,
+          "actual_new_root_contact_pairs": 0,
+          "witness": [],
+          "actual_pass": true
+        }
+      ],
+      "held": false
+    }
+  ]
+}

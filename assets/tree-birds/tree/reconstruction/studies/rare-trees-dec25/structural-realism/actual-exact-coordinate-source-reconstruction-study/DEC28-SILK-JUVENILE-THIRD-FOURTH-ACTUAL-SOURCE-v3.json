@@ -1,0 +1,608 @@
+{
+  "scope": "Distinct 2-pinna-pair juvenile Albizia Leaf0002/0003 local source candidate, actual selected host/first and second donors/fifth old donor. Any support/contact held. No native/visual/full continuous claim.",
+  "source_archive_sha256": "94d32be475493a7f8841ba9da00185bd8b504ce5ba7a1992f7dbcea505585d8a",
+  "source_receipt_sha256": "2c447e68adb3578e376321e159211ba9798160d8a235972202f8261ce413672d",
+  "actual_selected_source_pass": true,
+  "rows": [
+    {
+      "frame": 1.5,
+      "actors": [
+        {
+          "actor": 2,
+          "station": 0.119,
+          "source_q": 0.012075498218384278,
+          "old_actor_extent_m": [
+            0.0022338350381282037,
+            0.0009585769755529744,
+            0.00018088547955712186
+          ],
+          "candidate_world_extent_m": [
+            0.0005394546309321815,
+            0.00023263314989594233,
+            7.338512132040037e-05
+          ],
+          "source_socket_m": [
+            0.008872649187198618,
+            0.024405784722161938,
+            0.037080124549147914
+          ],
+          "source_scale_xyz": [
+            0.006959884294441768,
+            0.013131364115646907,
+            0.009659906583172935
+          ],
+          "source_rotation_xyz_rad": [
+            0.38207180478743147,
+            -0.3102475292980671,
+            4.740772434643337
+          ],
+          "source_local_duplicate_pitch_relief_rad": -0.380264545012968,
+          "source_min_actual_radial_exit_m": 0.0005270333188089241,
+          "host": [
+            {
+              "fan": 0,
+              "narrow_pairs": 310992,
+              "finite_petiole_contacts": 18,
+              "distal_contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "fan": 1,
+              "narrow_pairs": 310992,
+              "finite_petiole_contacts": 18,
+              "distal_contact_pairs": 0,
+              "witness": []
+            }
+          ],
+          "neighbors": [
+            {
+              "actor": 0,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "actor": 1,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "actor": 3,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            }
+          ],
+          "actual_own_lamina_narrow_candidates": 0,
+          "actual_own_lamina_contacts": [],
+          "held": false
+        },
+        {
+          "actor": 3,
+          "station": 0.151,
+          "source_q": 0.0027114713150504267,
+          "old_actor_extent_m": [
+            0.0004086257972518211,
+            0.00025351316639097426,
+            4.576805110380333e-06
+          ],
+          "candidate_world_extent_m": [
+            0.00010208927791569358,
+            6.47137815229723e-05,
+            8.583718477145341e-06
+          ],
+          "source_socket_m": [
+            0.015337580314611729,
+            0.03203623182518636,
+            0.044731687916456014
+          ],
+          "source_scale_xyz": [
+            0.0010225856011467321,
+            0.002759964604462896,
+            0.0017826888444168226
+          ],
+          "source_rotation_xyz_rad": [
+            -0.15554850229195186,
+            0.01370877556369773,
+            7.328290104866028
+          ],
+          "source_local_duplicate_pitch_relief_rad": -0.0,
+          "source_min_actual_radial_exit_m": 0.0005344417657791482,
+          "host": [
+            {
+              "fan": 0,
+              "narrow_pairs": 310992,
+              "finite_petiole_contacts": 18,
+              "distal_contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "fan": 1,
+              "narrow_pairs": 310992,
+              "finite_petiole_contacts": 20,
+              "distal_contact_pairs": 0,
+              "witness": []
+            }
+          ],
+          "neighbors": [
+            {
+              "actor": 0,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "actor": 1,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "actor": 2,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            }
+          ],
+          "actual_own_lamina_narrow_candidates": 0,
+          "actual_own_lamina_contacts": [],
+          "held": false
+        }
+      ]
+    },
+    {
+      "frame": 5.0,
+      "actors": [
+        {
+          "actor": 2,
+          "station": 0.119,
+          "source_q": 0.09660398574707423,
+          "old_actor_extent_m": [
+            0.017984155059386178,
+            0.007653749769719307,
+            0.0015477239400546877
+          ],
+          "candidate_world_extent_m": [
+            0.0038325806035728813,
+            0.0019429497400705424,
+            0.0006619293569185905
+          ],
+          "source_socket_m": [
+            0.009456440821031633,
+            0.025489580479986722,
+            0.04352995510689879
+          ],
+          "source_scale_xyz": [
+            0.055679074355534146,
+            0.10505091292517525,
+            0.07727925266538348
+          ],
+          "source_rotation_xyz_rad": [
+            0.37101313897541593,
+            -0.2871033549308777,
+            4.743227073124477
+          ],
+          "source_local_duplicate_pitch_relief_rad": -0.28037577657992163,
+          "source_min_actual_radial_exit_m": 0.0006796897118059016,
+          "host": [
+            {
+              "fan": 0,
+              "narrow_pairs": 310992,
+              "finite_petiole_contacts": 18,
+              "distal_contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "fan": 1,
+              "narrow_pairs": 310992,
+              "finite_petiole_contacts": 18,
+              "distal_contact_pairs": 0,
+              "witness": []
+            }
+          ],
+          "neighbors": [
+            {
+              "actor": 0,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "actor": 1,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "actor": 3,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            }
+          ],
+          "actual_own_lamina_narrow_candidates": 0,
+          "actual_own_lamina_contacts": [],
+          "held": false
+        },
+        {
+          "actor": 3,
+          "station": 0.151,
+          "source_q": 0.021691770520403414,
+          "old_actor_extent_m": [
+            0.0032707391898048714,
+            0.002025012439970268,
+            4.106625393764107e-05
+          ],
+          "candidate_world_extent_m": [
+            0.0008099699653508347,
+            0.0005288800577407313,
+            7.425132079229291e-05
+          ],
+          "source_socket_m": [
+            0.016437452788118173,
+            0.03426609254177055,
+            0.05379640974868175
+          ],
+          "source_scale_xyz": [
+            0.008180684809173857,
+            0.02207971683570317,
+            0.014261510755334581
+          ],
+          "source_rotation_xyz_rad": [
+            -0.15537360736301967,
+            0.04139831143298319,
+            7.328441143035889
+          ],
+          "source_local_duplicate_pitch_relief_rad": -0.0,
+          "source_min_actual_radial_exit_m": 0.0006394723088411342,
+          "host": [
+            {
+              "fan": 0,
+              "narrow_pairs": 310992,
+              "finite_petiole_contacts": 18,
+              "distal_contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "fan": 1,
+              "narrow_pairs": 310992,
+              "finite_petiole_contacts": 18,
+              "distal_contact_pairs": 0,
+              "witness": []
+            }
+          ],
+          "neighbors": [
+            {
+              "actor": 0,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "actor": 1,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "actor": 2,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            }
+          ],
+          "actual_own_lamina_narrow_candidates": 0,
+          "actual_own_lamina_contacts": [],
+          "held": false
+        }
+      ]
+    },
+    {
+      "frame": 15.0,
+      "actors": [
+        {
+          "actor": 2,
+          "station": 0.119,
+          "source_q": 0.3381139501147598,
+          "old_actor_extent_m": [
+            0.06405554904080989,
+            0.026621092413244566,
+            0.006306562138279764
+          ],
+          "candidate_world_extent_m": [
+            0.010484892804676887,
+            0.009674384859271894,
+            0.002917348265500025
+          ],
+          "source_socket_m": [
+            0.011174037973940577,
+            0.028548536547352895,
+            0.0639207943375425
+          ],
+          "source_scale_xyz": [
+            0.1948767602443695,
+            0.3676781952381134,
+            0.27047738432884216
+          ],
+          "source_rotation_xyz_rad": [
+            0.3394169509410858,
+            -0.22097714245319366,
+            4.750240325927734
+          ],
+          "source_local_duplicate_pitch_relief_rad": -0.0,
+          "source_min_actual_radial_exit_m": 0.001154117050399612,
+          "host": [
+            {
+              "fan": 0,
+              "narrow_pairs": 310992,
+              "finite_petiole_contacts": 21,
+              "distal_contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "fan": 1,
+              "narrow_pairs": 310992,
+              "finite_petiole_contacts": 18,
+              "distal_contact_pairs": 0,
+              "witness": []
+            }
+          ],
+          "neighbors": [
+            {
+              "actor": 0,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "actor": 1,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "actor": 3,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            }
+          ],
+          "actual_own_lamina_narrow_candidates": 0,
+          "actual_own_lamina_contacts": [],
+          "held": false
+        },
+        {
+          "actor": 3,
+          "station": 0.151,
+          "source_q": 0.07592119682141195,
+          "old_actor_extent_m": [
+            0.011462749268760506,
+            0.007054206053838337,
+            0.0001913375983846749
+          ],
+          "candidate_world_extent_m": [
+            0.002753151456614398,
+            0.001962302772235802,
+            0.00031071018836588415
+          ],
+          "source_socket_m": [
+            0.019594784600631646,
+            0.04064924041580297,
+            0.0833042692890459
+          ],
+          "source_scale_xyz": [
+            0.028632396832108498,
+            0.07727900892496109,
+            0.049915287643671036
+          ],
+          "source_rotation_xyz_rad": [
+            -0.15487390756607056,
+            0.12051127105951309,
+            7.3288726806640625
+          ],
+          "source_local_duplicate_pitch_relief_rad": -0.0,
+          "source_min_actual_radial_exit_m": 0.0009345274886168896,
+          "host": [
+            {
+              "fan": 0,
+              "narrow_pairs": 310992,
+              "finite_petiole_contacts": 18,
+              "distal_contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "fan": 1,
+              "narrow_pairs": 310992,
+              "finite_petiole_contacts": 18,
+              "distal_contact_pairs": 0,
+              "witness": []
+            }
+          ],
+          "neighbors": [
+            {
+              "actor": 0,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "actor": 1,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "actor": 2,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            }
+          ],
+          "actual_own_lamina_narrow_candidates": 0,
+          "actual_own_lamina_contacts": [],
+          "held": false
+        }
+      ]
+    },
+    {
+      "frame": 22.0,
+      "actors": [
+        {
+          "actor": 2,
+          "station": 0.119,
+          "source_q": 0.6418610837690792,
+          "old_actor_extent_m": [
+            0.12807737189754304,
+            0.07816943099228849,
+            0.012675248190748292
+          ],
+          "candidate_world_extent_m": [
+            0.030900104402108546,
+            0.03397397106902289,
+            0.005747775790860443
+          ],
+          "source_socket_m": [
+            0.014698359354357995,
+            0.029134550071103833,
+            0.08571279747682925
+          ],
+          "source_scale_xyz": [
+            0.6057081063588461,
+            0.6979845841725667,
+            0.6460790634155273
+          ],
+          "source_rotation_xyz_rad": [
+            0.20151282946268717,
+            -0.19884546796480815,
+            4.725218613942464
+          ],
+          "source_local_duplicate_pitch_relief_rad": -0.0,
+          "source_min_actual_radial_exit_m": 0.0013752793696363273,
+          "host": [
+            {
+              "fan": 0,
+              "narrow_pairs": 1386,
+              "finite_petiole_contacts": 22,
+              "distal_contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "fan": 1,
+              "narrow_pairs": 1386,
+              "finite_petiole_contacts": 22,
+              "distal_contact_pairs": 0,
+              "witness": []
+            }
+          ],
+          "neighbors": [
+            {
+              "actor": 0,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "actor": 1,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "actor": 3,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "actor": 4,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            }
+          ],
+          "actual_own_lamina_narrow_candidates": 0,
+          "actual_own_lamina_contacts": [],
+          "held": false
+        },
+        {
+          "actor": 3,
+          "station": 0.151,
+          "source_q": 0.41321961256722484,
+          "old_actor_extent_m": [
+            0.06433268667447645,
+            0.04787176936980324,
+            0.00240489264551684
+          ],
+          "candidate_world_extent_m": [
+            0.01738391589241997,
+            0.018018532756389767,
+            0.003115839197170331
+          ],
+          "source_socket_m": [
+            0.02013810036330773,
+            0.03967945875963358,
+            0.11082021079147547
+          ],
+          "source_scale_xyz": [
+            0.3691095401843389,
+            0.42060983578364053,
+            0.3916409393151601
+          ],
+          "source_rotation_xyz_rad": [
+            -0.08783826095362504,
+            0.18144145607948303,
+            7.304611333211263
+          ],
+          "source_local_duplicate_pitch_relief_rad": -0.0,
+          "source_min_actual_radial_exit_m": 0.0007139256157884102,
+          "host": [
+            {
+              "fan": 0,
+              "narrow_pairs": 66021,
+              "finite_petiole_contacts": 24,
+              "distal_contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "fan": 1,
+              "narrow_pairs": 66742,
+              "finite_petiole_contacts": 24,
+              "distal_contact_pairs": 0,
+              "witness": []
+            }
+          ],
+          "neighbors": [
+            {
+              "actor": 0,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "actor": 1,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "actor": 2,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            },
+            {
+              "actor": 4,
+              "narrow_pairs": 0,
+              "contact_pairs": 0,
+              "witness": []
+            }
+          ],
+          "actual_own_lamina_narrow_candidates": 0,
+          "actual_own_lamina_contacts": [],
+          "held": false
+        }
+      ]
+    }
+  ]
+}
