@@ -1,0 +1,765 @@
+{
+  "actualFactoryFaces": 93591,
+  "actualFactoryVertices": 99506,
+  "artAccepted": false,
+  "candidateSourceSHA256": "ca34fc000a2d15690f61a4890577b97da05e455a1be49b184d55d23de80ca173",
+  "factorySourceSHA256": {
+    "apical_growth.py": "acef106c6b35e322754a8da2d14c2747bb9ef17792c1db36548dbb841bbeb08c",
+    "cambial_wood.py": "78ee28a7f3f4419933693d9e919f396cf5277a9d5473ec297ee340f162684b38",
+    "fruit_node_continuity.py": "9a7527136735c84751e52e8446cdff1c58e4d990760b7ddf89e06653ab522c5c",
+    "juvenile_node_coverage.py": "484ddf3450f9f168099e371d2418e3fa247c5704df6b0c6dc15ab63e1b74c54f",
+    "plant_model.py": "a946771981e1dab924cdad04fc0969a81bce80a3234692e66e3047a4bb2056e3",
+    "root_collar_fairing.py": "5a83283ed4c33c00ad571ebce74eb401318195d2d3d0c3091cd1a0e1b80568c4",
+    "season_handoff.py": "98ef93a1fba0f090b97e29ef96bf9dd7913213443679a641af859204b0d900f5"
+  },
+  "fullSweptClearance": false,
+  "held": [],
+  "kind": "Actual original Git C3.9 factory source arithmetic comparison. Distinct from missing corrected native geometry; no current native or contact claim.",
+  "nativeStarted": false,
+  "rows": [
+    {
+      "activeApertureComparisons": [
+        {
+          "owner": "arm/00/00",
+          "previousCompressionSpanRatio": 0.3104383141527639,
+          "previousFitErrorM": 0.0757931829754349,
+          "protectedFitErrorM": 0.0009027059874716893,
+          "protectedSpanRatio": 0.9998857039651232
+        },
+        {
+          "owner": "arm/00/01",
+          "previousCompressionSpanRatio": 0.22460847665321326,
+          "previousFitErrorM": 0.08661519761551875,
+          "protectedFitErrorM": 0.0010909318706729507,
+          "protectedSpanRatio": 0.9982043658673153
+        },
+        {
+          "owner": "arm/00/02",
+          "previousCompressionSpanRatio": 0.31157281534405235,
+          "previousFitErrorM": 0.042733391773609665,
+          "protectedFitErrorM": 4.4166703208818274e-05,
+          "protectedSpanRatio": 0.9990210306297753
+        },
+        {
+          "owner": "arm/00/03",
+          "previousCompressionSpanRatio": 0.6197987349100227,
+          "previousFitErrorM": 0.01791249580677912,
+          "protectedFitErrorM": 0.00015457111608432268,
+          "protectedSpanRatio": 0.9993725777931087
+        },
+        {
+          "owner": "arm/01/00",
+          "previousCompressionSpanRatio": 0.32825181179491647,
+          "previousFitErrorM": 0.07411973585084106,
+          "protectedFitErrorM": 0.00026441214237156284,
+          "protectedSpanRatio": 0.99897053149004
+        },
+        {
+          "owner": "arm/01/01",
+          "previousCompressionSpanRatio": 0.3576061912026912,
+          "previousFitErrorM": 0.07346229469130242,
+          "protectedFitErrorM": 0.0002768814863614168,
+          "protectedSpanRatio": 0.9985784664870745
+        }
+      ],
+      "actualChildTransportRecords": [
+        {
+          "actualSeatDeltaM": 0.24440698595470156,
+          "child": "arm/00/00",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 14
+        },
+        {
+          "actualSeatDeltaM": 0.26199425454804864,
+          "child": "arm/00/01",
+          "originalDescendantAxes": 38,
+          "originalSourceMaterialEdge": 5
+        },
+        {
+          "actualSeatDeltaM": 0.28508781494004154,
+          "child": "arm/00/02",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 19
+        },
+        {
+          "actualSeatDeltaM": 0.32632488458819175,
+          "child": "arm/00/03",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 9
+        },
+        {
+          "actualSeatDeltaM": 0.38121081327923206,
+          "child": "arm/00/04",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 21
+        },
+        {
+          "actualSeatDeltaM": 0.3813087574613544,
+          "child": "arm/00/05",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 7
+        },
+        {
+          "actualSeatDeltaM": 0.38165886732079174,
+          "child": "arm/00/06",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 14
+        },
+        {
+          "actualSeatDeltaM": 0.16430735935774027,
+          "child": "arm/01/00",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 7
+        },
+        {
+          "actualSeatDeltaM": 0.18389360271143737,
+          "child": "arm/01/01",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 10
+        },
+        {
+          "actualSeatDeltaM": 0.2122807707054677,
+          "child": "arm/01/02",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 10
+        },
+        {
+          "actualSeatDeltaM": 0.23086092467706465,
+          "child": "arm/01/03",
+          "originalDescendantAxes": 37,
+          "originalSourceMaterialEdge": 9
+        },
+        {
+          "actualSeatDeltaM": 0.23084833338049832,
+          "child": "arm/01/04",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 8
+        },
+        {
+          "actualSeatDeltaM": 0.23095373613597517,
+          "child": "arm/01/05",
+          "originalDescendantAxes": 37,
+          "originalSourceMaterialEdge": 11
+        },
+        {
+          "actualSeatDeltaM": 0.23114866724300312,
+          "child": "arm/01/06",
+          "originalDescendantAxes": 35,
+          "originalSourceMaterialEdge": 14
+        }
+      ],
+      "actualOriginalRootAndStemExact": true,
+      "actualPrimarySourceRecords": [
+        {
+          "actualFreeApertureIntervalCapacityM": 0.6937218707626973,
+          "actualTravelShorteningM": 0.3815470289194838,
+          "candidateArcM": 1.7673648954361283,
+          "originalArcM": 2.1499487936767157,
+          "owner": "arm/00",
+          "requestedM": 1.012463721228833,
+          "sourceApertureRoster": [
+            {
+              "candidatePhysicalChordSpanM": 0.23568676539489497,
+              "originalPhysicalAxialSpanM": 0.23571370653691825,
+              "owner": "arm/00/00",
+              "protectedIntervals": 2,
+              "relativePhysicalChordSpan": 0.9998857039651232,
+              "requestedAxialArcSpanM": 0.23571370653691825,
+              "sourceBoundaryRingMax": 8,
+              "sourceBoundaryRingMin": 6
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.23864287677614054,
+              "originalPhysicalAxialSpanM": 0.23907216291204025,
+              "owner": "arm/00/01",
+              "protectedIntervals": 2,
+              "relativePhysicalChordSpan": 0.9982043658673149,
+              "requestedAxialArcSpanM": 0.23907216291204025,
+              "sourceBoundaryRingMax": 11,
+              "sourceBoundaryRingMin": 9
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.1236699137733426,
+              "originalPhysicalAxialSpanM": 0.12379110146998817,
+              "owner": "arm/00/02",
+              "protectedIntervals": 1,
+              "relativePhysicalChordSpan": 0.9990210306297748,
+              "requestedAxialArcSpanM": 0.12379110146998817,
+              "sourceBoundaryRingMax": 13,
+              "sourceBoundaryRingMin": 12
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.09345404706442716,
+              "originalPhysicalAxialSpanM": 0.0935127190209677,
+              "owner": "arm/00/03",
+              "protectedIntervals": 1,
+              "relativePhysicalChordSpan": 0.9993725777931087,
+              "requestedAxialArcSpanM": 0.0935127190209677,
+              "sourceBoundaryRingMax": 16,
+              "sourceBoundaryRingMin": 15
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.0384567945865424,
+              "originalPhysicalAxialSpanM": 0.038456797515344476,
+              "owner": "arm/00/04",
+              "protectedIntervals": 2,
+              "relativePhysicalChordSpan": 0.9999999238417584,
+              "requestedAxialArcSpanM": 0.038456797515344476,
+              "sourceBoundaryRingMax": 21,
+              "sourceBoundaryRingMin": 19
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.03840615430779903,
+              "originalPhysicalAxialSpanM": 0.03840925694072039,
+              "owner": "arm/00/05",
+              "protectedIntervals": 2,
+              "relativePhysicalChordSpan": 0.9999192217405779,
+              "requestedAxialArcSpanM": 0.03840925694072039,
+              "sourceBoundaryRingMax": 24,
+              "sourceBoundaryRingMin": 22
+            }
+          ]
+        },
+        {
+          "actualFreeApertureIntervalCapacityM": 0.4204017463900796,
+          "actualTravelShorteningM": 0.23122096051454388,
+          "candidateArcM": 1.2821097510404944,
+          "originalArcM": 1.5141934415937732,
+          "owner": "arm/01",
+          "requestedM": 0.6333994792092582,
+          "sourceApertureRoster": [
+            {
+              "candidatePhysicalChordSpanM": 0.2393800811562733,
+              "originalPhysicalAxialSpanM": 0.23962676936948257,
+              "owner": "arm/01/00",
+              "protectedIntervals": 2,
+              "relativePhysicalChordSpan": 0.9989705314900402,
+              "requestedAxialArcSpanM": 0.23962676936948252,
+              "sourceBoundaryRingMax": 7,
+              "sourceBoundaryRingMin": 5
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.24406911999012565,
+              "originalPhysicalAxialSpanM": 0.2444165663302783,
+              "owner": "arm/01/01",
+              "protectedIntervals": 2,
+              "relativePhysicalChordSpan": 0.9985784664870746,
+              "requestedAxialArcSpanM": 0.24441656633027842,
+              "sourceBoundaryRingMax": 10,
+              "sourceBoundaryRingMin": 8
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.04964121046579907,
+              "originalPhysicalAxialSpanM": 0.049641211021749676,
+              "owner": "arm/01/02",
+              "protectedIntervals": 2,
+              "relativePhysicalChordSpan": 0.9999999888006237,
+              "requestedAxialArcSpanM": 0.049641211021749676,
+              "sourceBoundaryRingMax": 13,
+              "sourceBoundaryRingMin": 11
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.020895593608301018,
+              "originalPhysicalAxialSpanM": 0.020899901540146093,
+              "owner": "arm/01/03",
+              "protectedIntervals": 2,
+              "relativePhysicalChordSpan": 0.9997938778880465,
+              "requestedAxialArcSpanM": 0.020899901540146093,
+              "sourceBoundaryRingMax": 17,
+              "sourceBoundaryRingMin": 15
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.010428350953357257,
+              "originalPhysicalAxialSpanM": 0.010428342738683538,
+              "owner": "arm/01/04",
+              "protectedIntervals": 1,
+              "relativePhysicalChordSpan": 1.0000007877257129,
+              "requestedAxialArcSpanM": 0.010428342738683538,
+              "sourceBoundaryRingMax": 19,
+              "sourceBoundaryRingMin": 18
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.010447010483361288,
+              "originalPhysicalAxialSpanM": 0.010447008294638849,
+              "owner": "arm/01/05",
+              "protectedIntervals": 1,
+              "relativePhysicalChordSpan": 1.0000002095071028,
+              "requestedAxialArcSpanM": 0.010447008294638849,
+              "sourceBoundaryRingMax": 22,
+              "sourceBoundaryRingMin": 21
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.010597282825869568,
+              "originalPhysicalAxialSpanM": 0.010597276330081007,
+              "owner": "arm/01/06",
+              "protectedIntervals": 1,
+              "relativePhysicalChordSpan": 1.0000006129677437,
+              "requestedAxialArcSpanM": 0.010597276330081007,
+              "sourceBoundaryRingMax": 27,
+              "sourceBoundaryRingMin": 26
+            }
+          ]
+        }
+      ],
+      "changedRows": 21578,
+      "frame": 82,
+      "newSourceSHA256": "953cb474491b1b9a9a4d37727f569f090d1d24471623f59a6b745ae78b920758",
+      "originalFactorySHA256": "842aa54f8f1527732a79b8c6979abffa6557040b88b8bef3da021cfc2a7cb745",
+      "previousSourceStrategySHA256": "19688b63a6414cfa64ef60a02626206ce7174bb3cf455f1c4d84b8fb1ea29ea6"
+    },
+    {
+      "activeApertureComparisons": [
+        {
+          "owner": "arm/00/00",
+          "previousCompressionSpanRatio": 0.4698278350981812,
+          "previousFitErrorM": 0.057966546896203855,
+          "protectedFitErrorM": 0.0009628512657500959,
+          "protectedSpanRatio": 0.9999141724369339
+        },
+        {
+          "owner": "arm/00/01",
+          "previousCompressionSpanRatio": 0.30474117766219677,
+          "previousFitErrorM": 0.07784199594225617,
+          "protectedFitErrorM": 0.00111399517347502,
+          "protectedSpanRatio": 0.9982306582609646
+        },
+        {
+          "owner": "arm/00/02",
+          "previousCompressionSpanRatio": 0.23218109131044612,
+          "previousFitErrorM": 0.04781268034708908,
+          "protectedFitErrorM": 6.418432700050502e-05,
+          "protectedSpanRatio": 0.9990285626106696
+        },
+        {
+          "owner": "arm/00/03",
+          "previousCompressionSpanRatio": 0.2338413623411226,
+          "previousFitErrorM": 0.047935456411968336,
+          "protectedFitErrorM": 0.0004497047494202364,
+          "protectedSpanRatio": 0.9991636239651694
+        },
+        {
+          "owner": "arm/00/04",
+          "previousCompressionSpanRatio": 0.409414075214593,
+          "previousFitErrorM": 0.06039928371634527,
+          "protectedFitErrorM": 0.0015913473477830282,
+          "protectedSpanRatio": 0.9999017561890706
+        },
+        {
+          "owner": "arm/00/05",
+          "previousCompressionSpanRatio": 0.6069563730741913,
+          "previousFitErrorM": 0.03816517584429181,
+          "protectedFitErrorM": 0.0001973245735254789,
+          "protectedSpanRatio": 0.9996614120940192
+        },
+        {
+          "owner": "arm/01/00",
+          "previousCompressionSpanRatio": 0.5673291304277306,
+          "previousFitErrorM": 0.047521321756052774,
+          "protectedFitErrorM": 0.0002719432813605029,
+          "protectedSpanRatio": 0.9989818868176481
+        },
+        {
+          "owner": "arm/01/01",
+          "previousCompressionSpanRatio": 0.37690901008410166,
+          "previousFitErrorM": 0.07129083012382235,
+          "protectedFitErrorM": 0.00030831154884143597,
+          "protectedSpanRatio": 0.9985772999170054
+        },
+        {
+          "owner": "arm/01/02",
+          "previousCompressionSpanRatio": 0.28754157646905015,
+          "previousFitErrorM": 0.08353459090766081,
+          "protectedFitErrorM": 0.00016534696721100025,
+          "protectedSpanRatio": 0.9996413471729422
+        },
+        {
+          "owner": "arm/01/03",
+          "previousCompressionSpanRatio": 0.34248077124164955,
+          "previousFitErrorM": 0.07765767168377988,
+          "protectedFitErrorM": 0.0007733080141487415,
+          "protectedSpanRatio": 0.9999902872668557
+        },
+        {
+          "owner": "arm/01/04",
+          "previousCompressionSpanRatio": 0.4711111370528981,
+          "previousFitErrorM": 0.031480495884715944,
+          "protectedFitErrorM": 0.0001464014937753311,
+          "protectedSpanRatio": 0.9999134061128033
+        },
+        {
+          "owner": "arm/01/05",
+          "previousCompressionSpanRatio": 0.6937682851851518,
+          "previousFitErrorM": 0.014622785926778204,
+          "protectedFitErrorM": 9.036055508577255e-05,
+          "protectedSpanRatio": 0.9995907125680177
+        }
+      ],
+      "actualChildTransportRecords": [
+        {
+          "actualSeatDeltaM": 0.24363237385438394,
+          "child": "arm/00/00",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 14
+        },
+        {
+          "actualSeatDeltaM": 0.2606941928111708,
+          "child": "arm/00/01",
+          "originalDescendantAxes": 38,
+          "originalSourceMaterialEdge": 5
+        },
+        {
+          "actualSeatDeltaM": 0.28590073378337194,
+          "child": "arm/00/02",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 20
+        },
+        {
+          "actualSeatDeltaM": 0.3250633691221076,
+          "child": "arm/00/03",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 9
+        },
+        {
+          "actualSeatDeltaM": 0.43049706124444415,
+          "child": "arm/00/04",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 20
+        },
+        {
+          "actualSeatDeltaM": 0.44792375311330374,
+          "child": "arm/00/05",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 8
+        },
+        {
+          "actualSeatDeltaM": 0.5559928659878577,
+          "child": "arm/00/06",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 11
+        },
+        {
+          "actualSeatDeltaM": 0.1637973747579041,
+          "child": "arm/01/00",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 6
+        },
+        {
+          "actualSeatDeltaM": 0.18238347208280611,
+          "child": "arm/01/01",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 12
+        },
+        {
+          "actualSeatDeltaM": 0.20422171370062556,
+          "child": "arm/01/02",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 10
+        },
+        {
+          "actualSeatDeltaM": 0.24824560091212858,
+          "child": "arm/01/03",
+          "originalDescendantAxes": 37,
+          "originalSourceMaterialEdge": 8
+        },
+        {
+          "actualSeatDeltaM": 0.26824792557699545,
+          "child": "arm/01/04",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 7
+        },
+        {
+          "actualSeatDeltaM": 0.304972482039754,
+          "child": "arm/01/05",
+          "originalDescendantAxes": 37,
+          "originalSourceMaterialEdge": 13
+        },
+        {
+          "actualSeatDeltaM": 0.37739890950235544,
+          "child": "arm/01/06",
+          "originalDescendantAxes": 35,
+          "originalSourceMaterialEdge": 18
+        },
+        {
+          "actualSeatDeltaM": 0.1309908097446867,
+          "child": "arm/02/00",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 2
+        },
+        {
+          "actualSeatDeltaM": 0.1308608395862203,
+          "child": "arm/02/01",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 9
+        },
+        {
+          "actualSeatDeltaM": 0.1311807070553897,
+          "child": "arm/02/02",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 19
+        },
+        {
+          "actualSeatDeltaM": 0.13084693999911293,
+          "child": "arm/02/03",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 8
+        },
+        {
+          "actualSeatDeltaM": 0.13116173933513592,
+          "child": "arm/02/04",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 20
+        },
+        {
+          "actualSeatDeltaM": 0.13084569524489106,
+          "child": "arm/02/05",
+          "originalDescendantAxes": 39,
+          "originalSourceMaterialEdge": 8
+        },
+        {
+          "actualSeatDeltaM": 0.1311835823359599,
+          "child": "arm/02/06",
+          "originalDescendantAxes": 32,
+          "originalSourceMaterialEdge": 19
+        }
+      ],
+      "actualOriginalRootAndStemExact": true,
+      "actualPrimarySourceRecords": [
+        {
+          "actualFreeApertureIntervalCapacityM": 1.0967798794942933,
+          "actualTravelShorteningM": 0.6032289337218621,
+          "candidateArcM": 2.560206006592315,
+          "originalArcM": 3.1647242224007455,
+          "owner": "arm/00",
+          "requestedM": 1.5456372742909066,
+          "sourceApertureRoster": [
+            {
+              "candidatePhysicalChordSpanM": 0.2356929381522391,
+              "originalPhysicalAxialSpanM": 0.2357131688391031,
+              "owner": "arm/00/00",
+              "protectedIntervals": 2,
+              "relativePhysicalChordSpan": 0.9999141724369341,
+              "requestedAxialArcSpanM": 0.2357131688391031,
+              "sourceBoundaryRingMax": 8,
+              "sourceBoundaryRingMin": 6
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.23864917750179132,
+              "originalPhysicalAxialSpanM": 0.23907217788476487,
+              "owner": "arm/00/01",
+              "protectedIntervals": 2,
+              "relativePhysicalChordSpan": 0.9982306582609649,
+              "requestedAxialArcSpanM": 0.23907217788476487,
+              "sourceBoundaryRingMax": 11,
+              "sourceBoundaryRingMin": 9
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.12367081015889564,
+              "originalPhysicalAxialSpanM": 0.12379106542831786,
+              "owner": "arm/00/02",
+              "protectedIntervals": 1,
+              "relativePhysicalChordSpan": 0.9990285626106687,
+              "requestedAxialArcSpanM": 0.12379106542831808,
+              "sourceBoundaryRingMax": 13,
+              "sourceBoundaryRingMin": 12
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.12465109213769737,
+              "originalPhysicalAxialSpanM": 0.1247554345934061,
+              "owner": "arm/00/03",
+              "protectedIntervals": 1,
+              "relativePhysicalChordSpan": 0.99916362396517,
+              "requestedAxialArcSpanM": 0.1247554345934061,
+              "sourceBoundaryRingMax": 16,
+              "sourceBoundaryRingMin": 15
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.21916137130071933,
+              "originalPhysicalAxialSpanM": 0.21918290466456414,
+              "owner": "arm/00/04",
+              "protectedIntervals": 2,
+              "relativePhysicalChordSpan": 0.9999017561890706,
+              "requestedAxialArcSpanM": 0.21918290466456414,
+              "sourceBoundaryRingMax": 21,
+              "sourceBoundaryRingMin": 19
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.20382773691519357,
+              "originalPhysicalAxialSpanM": 0.2038967738969033,
+              "owner": "arm/00/05",
+              "protectedIntervals": 2,
+              "relativePhysicalChordSpan": 0.9996614120940205,
+              "requestedAxialArcSpanM": 0.20389677389690286,
+              "sourceBoundaryRingMax": 24,
+              "sourceBoundaryRingMin": 22
+            }
+          ]
+        },
+        {
+          "actualFreeApertureIntervalCapacityM": 0.6894273348518303,
+          "actualTravelShorteningM": 0.3791850341685068,
+          "candidateArcM": 2.519625656039918,
+          "originalArcM": 2.8999357461548763,
+          "owner": "arm/01",
+          "requestedM": 1.3021982452333145,
+          "sourceApertureRoster": [
+            {
+              "candidatePhysicalChordSpanM": 0.23938063650733848,
+              "originalPhysicalAxialSpanM": 0.23962460147291376,
+              "owner": "arm/01/00",
+              "protectedIntervals": 2,
+              "relativePhysicalChordSpan": 0.9989818868176487,
+              "requestedAxialArcSpanM": 0.23962460147291376,
+              "sourceBoundaryRingMax": 7,
+              "sourceBoundaryRingMin": 5
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.24406883532769758,
+              "originalPhysicalAxialSpanM": 0.24441656679756574,
+              "owner": "arm/01/01",
+              "protectedIntervals": 2,
+              "relativePhysicalChordSpan": 0.9985772999170054,
+              "requestedAxialArcSpanM": 0.24441656679756574,
+              "sourceBoundaryRingMax": 10,
+              "sourceBoundaryRingMin": 8
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.2533837213584286,
+              "originalPhysicalAxialSpanM": 0.25347463075133514,
+              "owner": "arm/01/02",
+              "protectedIntervals": 2,
+              "relativePhysicalChordSpan": 0.9996413471729417,
+              "requestedAxialArcSpanM": 0.25347463075133514,
+              "sourceBoundaryRingMax": 13,
+              "sourceBoundaryRingMin": 11
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.24913200333999794,
+              "originalPhysicalAxialSpanM": 0.24913442311616651,
+              "owner": "arm/01/03",
+              "protectedIntervals": 2,
+              "relativePhysicalChordSpan": 0.9999902872668566,
+              "requestedAxialArcSpanM": 0.24913442311616651,
+              "sourceBoundaryRingMax": 17,
+              "sourceBoundaryRingMin": 15
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.11783414299044716,
+              "originalPhysicalAxialSpanM": 0.11784434759058904,
+              "owner": "arm/01/04",
+              "protectedIntervals": 1,
+              "relativePhysicalChordSpan": 0.9999134061128045,
+              "requestedAxialArcSpanM": 0.11784434759058904,
+              "sourceBoundaryRingMax": 19,
+              "sourceBoundaryRingMin": 18
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.09571605174035068,
+              "originalPhysicalAxialSpanM": 0.09575524315792183,
+              "owner": "arm/01/05",
+              "protectedIntervals": 1,
+              "relativePhysicalChordSpan": 0.9995907125680156,
+              "requestedAxialArcSpanM": 0.09575524315792183,
+              "sourceBoundaryRingMax": 22,
+              "sourceBoundaryRingMin": 21
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.04640634425313017,
+              "originalPhysicalAxialSpanM": 0.046406342816132984,
+              "owner": "arm/01/06",
+              "protectedIntervals": 1,
+              "relativePhysicalChordSpan": 1.0000000309655341,
+              "requestedAxialArcSpanM": 0.046406342816132984,
+              "sourceBoundaryRingMax": 27,
+              "sourceBoundaryRingMin": 26
+            }
+          ]
+        },
+        {
+          "actualFreeApertureIntervalCapacityM": 0.24231370701170227,
+          "actualTravelShorteningM": 0.13112768763271543,
+          "candidateArcM": 0.3232171468748972,
+          "originalArcM": 0.4543456923527194,
+          "owner": "arm/02",
+          "requestedM": 0.13112768763271546,
+          "sourceApertureRoster": [
+            {
+              "candidatePhysicalChordSpanM": 0.0023019833664543426,
+              "originalPhysicalAxialSpanM": 0.002301985803596751,
+              "owner": "arm/02/00",
+              "protectedIntervals": 1,
+              "relativePhysicalChordSpan": 0.9999989412869512,
+              "requestedAxialArcSpanM": 0.002301985803596751,
+              "sourceBoundaryRingMax": 6,
+              "sourceBoundaryRingMin": 5
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.004529519566963411,
+              "originalPhysicalAxialSpanM": 0.004529517004896233,
+              "owner": "arm/02/01",
+              "protectedIntervals": 2,
+              "relativePhysicalChordSpan": 1.0000005656380526,
+              "requestedAxialArcSpanM": 0.004529517004896233,
+              "sourceBoundaryRingMax": 10,
+              "sourceBoundaryRingMin": 8
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.0022258491667495064,
+              "originalPhysicalAxialSpanM": 0.0022258475413154954,
+              "owner": "arm/02/02",
+              "protectedIntervals": 1,
+              "relativePhysicalChordSpan": 1.0000007302539733,
+              "requestedAxialArcSpanM": 0.0022258475413154954,
+              "sourceBoundaryRingMax": 13,
+              "sourceBoundaryRingMin": 12
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.0043704724916812905,
+              "originalPhysicalAxialSpanM": 0.004370467349772644,
+              "owner": "arm/02/03",
+              "protectedIntervals": 2,
+              "relativePhysicalChordSpan": 1.000001176512312,
+              "requestedAxialArcSpanM": 0.004370467349772644,
+              "sourceBoundaryRingMax": 17,
+              "sourceBoundaryRingMin": 15
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.004300521105787739,
+              "originalPhysicalAxialSpanM": 0.004301377644903515,
+              "owner": "arm/02/04",
+              "protectedIntervals": 2,
+              "relativePhysicalChordSpan": 0.9998008686550015,
+              "requestedAxialArcSpanM": 0.004301377644903515,
+              "sourceBoundaryRingMax": 20,
+              "sourceBoundaryRingMin": 18
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.004292565732182001,
+              "originalPhysicalAxialSpanM": 0.004292570500148141,
+              "owner": "arm/02/05",
+              "protectedIntervals": 2,
+              "relativePhysicalChordSpan": 0.9999988892515242,
+              "requestedAxialArcSpanM": 0.004292570500148141,
+              "sourceBoundaryRingMax": 24,
+              "sourceBoundaryRingMin": 22
+            },
+            {
+              "candidatePhysicalChordSpanM": 0.0021467121373826828,
+              "originalPhysicalAxialSpanM": 0.0021467114126798026,
+              "owner": "arm/02/06",
+              "protectedIntervals": 1,
+              "relativePhysicalChordSpan": 1.0000003375874726,
+              "requestedAxialArcSpanM": 0.002146711412679747,
+              "sourceBoundaryRingMax": 26,
+              "sourceBoundaryRingMin": 25
+            }
+          ]
+        }
+      ],
+      "changedRows": 32260,
+      "frame": 106,
+      "newSourceSHA256": "3746a1029847064a60acafe218e97e95a5bd00b1db138d8876b0341d93a0cc1f",
+      "originalFactorySHA256": "79a11f6e0a27f10937ee2caec41514e8898439c29e97f9ecf874300562b5eea8",
+      "previousSourceStrategySHA256": "5641bf63fdb54a3dbf2a892dc14e909f7c48963d8367fa464d12a5d83fb6271a"
+    }
+  ]
+}
