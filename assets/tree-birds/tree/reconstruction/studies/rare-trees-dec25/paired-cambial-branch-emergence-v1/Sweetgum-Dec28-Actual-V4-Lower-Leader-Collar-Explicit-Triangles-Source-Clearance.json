@@ -1,0 +1,118 @@
+{
+  "actual_exact_four_source_quad_overrides": [
+    {
+      "actual_explicit_native_triangles": [
+        [
+          255989,
+          7206,
+          7205
+        ],
+        [
+          255989,
+          7205,
+          255988
+        ]
+      ],
+      "actual_material_role": 1,
+      "actual_original_boundary_edges_exact": true,
+      "actual_original_source_face_id": 7858,
+      "actual_original_source_vertices": [
+        255988,
+        255989,
+        7206,
+        7205
+      ]
+    },
+    {
+      "actual_explicit_native_triangles": [
+        [
+          255990,
+          7207,
+          7206
+        ],
+        [
+          255990,
+          7206,
+          255989
+        ]
+      ],
+      "actual_material_role": 1,
+      "actual_original_boundary_edges_exact": true,
+      "actual_original_source_face_id": 7859,
+      "actual_original_source_vertices": [
+        255989,
+        255990,
+        7207,
+        7206
+      ]
+    },
+    {
+      "actual_explicit_native_triangles": [
+        [
+          256069,
+          8366,
+          8365
+        ],
+        [
+          256069,
+          8365,
+          256068
+        ]
+      ],
+      "actual_material_role": 1,
+      "actual_original_boundary_edges_exact": true,
+      "actual_original_source_face_id": 9043,
+      "actual_original_source_vertices": [
+        256068,
+        256069,
+        8366,
+        8365
+      ]
+    },
+    {
+      "actual_explicit_native_triangles": [
+        [
+          256070,
+          8367,
+          8366
+        ],
+        [
+          256070,
+          8366,
+          256069
+        ]
+      ],
+      "actual_material_role": 1,
+      "actual_original_boundary_edges_exact": true,
+      "actual_original_source_face_id": 9044,
+      "actual_original_source_vertices": [
+        256069,
+        256070,
+        8367,
+        8366
+      ]
+    }
+  ],
+  "actual_failed_axial_slide_sha256": "4ade500efd5fca7f2ef139b1cc020bd956d9d083fb2d27ed9307f2b4485fdd3b",
+  "actual_mixed_neighbor_diagonal_source_checks": [
+    {
+      "actual_all_active_wood_triangles": 23976,
+      "actual_explicit_override_triangles": 8,
+      "actual_override_wood_strict_pairs": [],
+      "other_source_diag": 0
+    },
+    {
+      "actual_all_active_wood_triangles": 23976,
+      "actual_explicit_override_triangles": 8,
+      "actual_override_wood_strict_pairs": [],
+      "other_source_diag": 1
+    }
+  ],
+  "actual_original_all30_leaf_clearance_includes_original_diag1_triangles": true,
+  "actual_original_residual_clearance_sha256": "13a4e5bebd98a5d72f9c89cf93896772367faadd512aa59faa00ffa6388440c1",
+  "actual_original_source_vertices_unchanged": true,
+  "actual_source_geometry_key_sha256": "f1b083e445dbf60ec65c7b9a740658471c257583311165ee2c9174e11942c54d",
+  "held": false,
+  "schema": "anuxeve.sweetgum.dec28.actual_v4_lower_leader_collar_explicit_source_triangles",
+  "scope": "Actual explicit triangle choice fixes original nonplanar quad ambiguity, preserving original material boundary/coordinates and source face role. Other source triangles remain as previous; all actual active wood checked for mixed neighbor triangulations. Original source both-diagonal all30 leaf wood clearance covers exact override triangles. Native edit integration/optic remain pending."
+}

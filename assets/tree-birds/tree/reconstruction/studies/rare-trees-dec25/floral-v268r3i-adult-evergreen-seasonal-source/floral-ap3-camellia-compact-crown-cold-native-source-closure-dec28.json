@@ -1,0 +1,40 @@
+{
+  "members": [
+    {
+      "path": "ap3_dec28_camellia_compact_crown_artist_author.py",
+      "sha256": "c546bc2331dcb9cf151677f5f16181edf9b027ee922b0ecca640aa3e265783ee",
+      "size_bytes": 18017
+    },
+    {
+      "path": "ap3_dec28_camellia_compact_crown_artist_reopen.py",
+      "sha256": "7efd396117149f3fe35ef241d33c2c75425db1e2c5422c977748c83d329f4e8f",
+      "size_bytes": 13423
+    },
+    {
+      "path": "ap3-dec28-camellia-compact-crown-candidate-source-contract.json",
+      "sha256": "c18f93f509c1ab9b4a4358268cbffcf49d297322efe1929be79f46618cf42209",
+      "size_bytes": 7349
+    },
+    {
+      "path": "guard_floral_dec28_cam_compact_crown_cold_native.py",
+      "sha256": "7b2fd4937c99c1838de3a6bc512085156422bd384857ce021e7bd490bda70df9",
+      "size_bytes": 16040
+    },
+    {
+      "path": "prepare_floral_ap3_camellia_compact_crown_native_candidate_dec28.py",
+      "sha256": "4280c69b043f9f7165acfca3b7502352acc2e8432dcdf7df0a28ec322c2d1938",
+      "size_bytes": 15125
+    },
+    {
+      "path": "floral-ap3-camellia-compact-crown-composed-dec28-proof.json",
+      "sha256": "bc46191abf567c377483cd4b04b6e34bed9ce7aeca879533df2dc9283e4fb8a7",
+      "size_bytes": 25979
+    },
+    {
+      "path": "floral_ap3_camellia_compact_crown_native_source_dec28.py",
+      "sha256": "f1fe7d6214492cec04e7c4c2a0cf541a9c0cb2df4173257d05f9f1d3441f7fee",
+      "size_bytes": 5075
+    }
+  ],
+  "scope": "actual Cam compact crown new native author/independent reopen, complete 56 actor exact source, preserve prior dual-root actual native and rejected draft, no execution"
+}

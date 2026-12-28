@@ -1,0 +1,449 @@
+{
+  "actualAllPrevious4ActorWoodContactsStillHeld": true,
+  "actualHeldSegmentCount": 0,
+  "actualMeshRows": [
+    {
+      "actualExplicitTriangles": 1240,
+      "actualMinAreaM2": 4.71872789709411e-08,
+      "actualMinOutwardDot": 0.8678443978837462,
+      "actualOriginalVertices": 352,
+      "actualTriangleIDsSHA256": "b190d79114e47ddf20dde5a965338858719b94a446c72b672d99be16ebfb7a8c",
+      "actualVertices": 662,
+      "actualVerticesSHA256": "7fba77348e281d9ca7d2622cb3784b4f4b68b8aa52e1bbb5c76bd9ea17367858",
+      "fold": 1.0
+    },
+    {
+      "actualExplicitTriangles": 1240,
+      "actualMinAreaM2": 2.315993002035817e-08,
+      "actualMinOutwardDot": 0.5836852802912764,
+      "actualOriginalVertices": 352,
+      "actualTriangleIDsSHA256": "b190d79114e47ddf20dde5a965338858719b94a446c72b672d99be16ebfb7a8c",
+      "actualVertices": 662,
+      "actualVerticesSHA256": "f3eacf56a1ff099fb2b23b01947a886a7eefb9cea189d18999625797415e69d1",
+      "fold": 0.51
+    }
+  ],
+  "actualRows": [
+    {
+      "actualHeldSegments": [],
+      "actualOriginalRouteStations": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.125,
+          0.0
+        ],
+        [
+          0.25,
+          0.0
+        ],
+        [
+          0.375,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.625,
+          0.0
+        ],
+        [
+          0.75,
+          0.0
+        ],
+        [
+          0.875,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "actualPathSegments": 39,
+      "actualWorstBarycentric": -8.881784197001252e-16,
+      "actualWorstBoundM": -0.00017573821501769084,
+      "fold": 1.0,
+      "organ": "midrib"
+    },
+    {
+      "actualHeldSegments": [],
+      "actualOriginalRouteStations": [
+        [
+          0.003,
+          0.0
+        ],
+        [
+          0.125,
+          -0.14
+        ],
+        [
+          0.27,
+          -0.47
+        ],
+        [
+          0.43,
+          -0.87
+        ]
+      ],
+      "actualPathSegments": 57,
+      "actualWorstBarycentric": -9.769962616701378e-15,
+      "actualWorstBoundM": -0.00016717784889136921,
+      "fold": 1.0,
+      "organ": "palmate-1--1"
+    },
+    {
+      "actualHeldSegments": [],
+      "actualOriginalRouteStations": [
+        [
+          0.003,
+          0.0
+        ],
+        [
+          0.125,
+          0.14
+        ],
+        [
+          0.27,
+          0.47
+        ],
+        [
+          0.43,
+          0.87
+        ]
+      ],
+      "actualPathSegments": 57,
+      "actualWorstBarycentric": -8.84708972748166e-15,
+      "actualWorstBoundM": -0.0001671778488913682,
+      "fold": 1.0,
+      "organ": "palmate-1-1"
+    },
+    {
+      "actualHeldSegments": [],
+      "actualOriginalRouteStations": [
+        [
+          0.003,
+          0.0
+        ],
+        [
+          0.16,
+          -0.14
+        ],
+        [
+          0.356,
+          -0.47
+        ],
+        [
+          0.579,
+          -0.87
+        ]
+      ],
+      "actualPathSegments": 69,
+      "actualWorstBarycentric": -1.554312234475219e-14,
+      "actualWorstBoundM": -0.00016717784889136957,
+      "fold": 1.0,
+      "organ": "palmate-2--1"
+    },
+    {
+      "actualHeldSegments": [],
+      "actualOriginalRouteStations": [
+        [
+          0.003,
+          0.0
+        ],
+        [
+          0.16,
+          0.14
+        ],
+        [
+          0.356,
+          0.47
+        ],
+        [
+          0.579,
+          0.87
+        ]
+      ],
+      "actualPathSegments": 69,
+      "actualWorstBarycentric": -1.670979678300477e-14,
+      "actualWorstBoundM": -0.0001671778488913678,
+      "fold": 1.0,
+      "organ": "palmate-2-1"
+    },
+    {
+      "actualHeldSegments": [],
+      "actualOriginalRouteStations": [
+        [
+          0.003,
+          0.0
+        ],
+        [
+          0.195,
+          -0.14
+        ],
+        [
+          0.442,
+          -0.47
+        ],
+        [
+          0.728,
+          -0.87
+        ]
+      ],
+      "actualPathSegments": 78,
+      "actualWorstBarycentric": -9.769962616701378e-15,
+      "actualWorstBoundM": -0.00016717784889136908,
+      "fold": 1.0,
+      "organ": "palmate-3--1"
+    },
+    {
+      "actualHeldSegments": [],
+      "actualOriginalRouteStations": [
+        [
+          0.003,
+          0.0
+        ],
+        [
+          0.195,
+          0.14
+        ],
+        [
+          0.442,
+          0.47
+        ],
+        [
+          0.728,
+          0.87
+        ]
+      ],
+      "actualPathSegments": 78,
+      "actualWorstBarycentric": -9.806608650131324e-15,
+      "actualWorstBoundM": -0.00016717784889136656,
+      "fold": 1.0,
+      "organ": "palmate-3-1"
+    },
+    {
+      "actualHeldSegments": [],
+      "actualPathSegments": 1,
+      "actualWorstBoundM": -0.000972768231764452,
+      "fold": 1.0,
+      "organ": "petiole"
+    },
+    {
+      "actualHeldSegments": [],
+      "actualOriginalRouteStations": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.125,
+          0.0
+        ],
+        [
+          0.25,
+          0.0
+        ],
+        [
+          0.375,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.625,
+          0.0
+        ],
+        [
+          0.75,
+          0.0
+        ],
+        [
+          0.875,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "actualPathSegments": 39,
+      "actualWorstBarycentric": -8.881784197001252e-16,
+      "actualWorstBoundM": -0.0001757382150176906,
+      "fold": 0.51,
+      "organ": "midrib"
+    },
+    {
+      "actualHeldSegments": [],
+      "actualOriginalRouteStations": [
+        [
+          0.003,
+          0.0
+        ],
+        [
+          0.125,
+          -0.14
+        ],
+        [
+          0.27,
+          -0.47
+        ],
+        [
+          0.43,
+          -0.87
+        ]
+      ],
+      "actualPathSegments": 57,
+      "actualWorstBarycentric": -9.769962616701378e-15,
+      "actualWorstBoundM": -0.0001671778488913658,
+      "fold": 0.51,
+      "organ": "palmate-1--1"
+    },
+    {
+      "actualHeldSegments": [],
+      "actualOriginalRouteStations": [
+        [
+          0.003,
+          0.0
+        ],
+        [
+          0.125,
+          0.14
+        ],
+        [
+          0.27,
+          0.47
+        ],
+        [
+          0.43,
+          0.87
+        ]
+      ],
+      "actualPathSegments": 57,
+      "actualWorstBarycentric": -8.84708972748166e-15,
+      "actualWorstBoundM": -0.0001671778488913644,
+      "fold": 0.51,
+      "organ": "palmate-1-1"
+    },
+    {
+      "actualHeldSegments": [],
+      "actualOriginalRouteStations": [
+        [
+          0.003,
+          0.0
+        ],
+        [
+          0.16,
+          -0.14
+        ],
+        [
+          0.356,
+          -0.47
+        ],
+        [
+          0.579,
+          -0.87
+        ]
+      ],
+      "actualPathSegments": 69,
+      "actualWorstBarycentric": -1.554312234475219e-14,
+      "actualWorstBoundM": -0.00016717784889136875,
+      "fold": 0.51,
+      "organ": "palmate-2--1"
+    },
+    {
+      "actualHeldSegments": [],
+      "actualOriginalRouteStations": [
+        [
+          0.003,
+          0.0
+        ],
+        [
+          0.16,
+          0.14
+        ],
+        [
+          0.356,
+          0.47
+        ],
+        [
+          0.579,
+          0.87
+        ]
+      ],
+      "actualPathSegments": 69,
+      "actualWorstBarycentric": -1.670979678300477e-14,
+      "actualWorstBoundM": -0.00016717784889136344,
+      "fold": 0.51,
+      "organ": "palmate-2-1"
+    },
+    {
+      "actualHeldSegments": [],
+      "actualOriginalRouteStations": [
+        [
+          0.003,
+          0.0
+        ],
+        [
+          0.195,
+          -0.14
+        ],
+        [
+          0.442,
+          -0.47
+        ],
+        [
+          0.728,
+          -0.87
+        ]
+      ],
+      "actualPathSegments": 78,
+      "actualWorstBarycentric": -9.769962616701378e-15,
+      "actualWorstBoundM": -0.00016717784889137176,
+      "fold": 0.51,
+      "organ": "palmate-3--1"
+    },
+    {
+      "actualHeldSegments": [],
+      "actualOriginalRouteStations": [
+        [
+          0.003,
+          0.0
+        ],
+        [
+          0.195,
+          0.14
+        ],
+        [
+          0.442,
+          0.47
+        ],
+        [
+          0.728,
+          0.87
+        ]
+      ],
+      "actualPathSegments": 78,
+      "actualWorstBarycentric": -9.806608650131324e-15,
+      "actualWorstBoundM": -0.00016717784889137155,
+      "fold": 0.51,
+      "organ": "palmate-3-1"
+    },
+    {
+      "actualHeldSegments": [],
+      "actualPathSegments": 1,
+      "actualWorstBoundM": -0.0009727683156022347,
+      "fold": 0.51,
+      "organ": "petiole"
+    }
+  ],
+  "artAccepted": false,
+  "kind": "Exact existing true cordate new candidate explicit lamina and original palmate paths, continuous centerline support facet/radius bounds; no tube polygon/host/native claim",
+  "nativeStarted": false
+}

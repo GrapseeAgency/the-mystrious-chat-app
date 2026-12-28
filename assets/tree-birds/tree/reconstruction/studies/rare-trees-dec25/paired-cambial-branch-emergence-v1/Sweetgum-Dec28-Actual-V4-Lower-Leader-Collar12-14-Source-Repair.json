@@ -1,0 +1,92 @@
+{
+  "actual_candidate_key_sha256": "69ab20c4f84eec4385c24882274ee6d237d89ffdcc37c1173671dc63e9e7957b",
+  "actual_changed_source_coordinates": 2,
+  "actual_final_changed_only_wood_strict_pairs_by_diagonal": [
+    [
+      [
+        7858,
+        7859
+      ],
+      [
+        9043,
+        9044
+      ]
+    ],
+    []
+  ],
+  "actual_prior_clearance_sha256": "13a4e5bebd98a5d72f9c89cf93896772367faadd512aa59faa00ffa6388440c1",
+  "actual_prior_key_sha256": "f1b083e445dbf60ec65c7b9a740658471c257583311165ee2c9174e11942c54d",
+  "actual_source_rows": [
+    {
+      "actual_old_strict_pairs_by_diagonal": [
+        [
+          [
+            7858,
+            7859
+          ]
+        ],
+        []
+      ],
+      "actual_original_axial_parameter": 0.571425950122239,
+      "actual_selected": {
+        "actual_along_path_displacement_m": 1.0618711124166268e-08,
+        "actual_candidate_t": 0.571425950122239,
+        "actual_strict_pairs_by_diagonal": [
+          [
+            [
+              7858,
+              7859
+            ]
+          ],
+          []
+        ],
+        "candidate_coord_m": [
+          -0.0016374543774873018,
+          0.012098925188183784,
+          0.46910735964775085
+        ]
+      },
+      "axis": 12,
+      "source_child_ring0_material_id": 7206,
+      "source_collar0_material_id": 255969,
+      "source_collar1_material_id": 255989
+    },
+    {
+      "actual_old_strict_pairs_by_diagonal": [
+        [
+          [
+            9043,
+            9044
+          ]
+        ],
+        []
+      ],
+      "actual_original_axial_parameter": 0.5714285266610758,
+      "actual_selected": {
+        "actual_along_path_displacement_m": 1.862645149230957e-09,
+        "actual_candidate_t": 0.5714285266610758,
+        "actual_strict_pairs_by_diagonal": [
+          [
+            [
+              9043,
+              9044
+            ]
+          ],
+          []
+        ],
+        "candidate_coord_m": [
+          0.004534774459898472,
+          0.021267451345920563,
+          0.5262669324874878
+        ]
+      },
+      "axis": 14,
+      "source_child_ring0_material_id": 8366,
+      "source_collar0_material_id": 256049,
+      "source_collar1_material_id": 256069
+    }
+  ],
+  "held": true,
+  "schema": "anuxeve.sweetgum.dec28.actual_v4_lower_leader_collar12_14_axial_source_repair",
+  "scope": "Actual two original small juvenile collar seam residuals, minimal slide along exact existing physical C0\u2192ring0 material line; final tested against all active actual source wood on both diagonals. No leaf-vs-changed-wood native or optical proof yet."
+}
