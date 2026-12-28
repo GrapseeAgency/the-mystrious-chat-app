@@ -1,0 +1,1374 @@
+{
+  "actualDirectedEdgeFaults": [],
+  "actualNewFaces": 90,
+  "actualNewMinTriangleAreaM2": 5.953798266595802e-07,
+  "actualNewOriginalWoodSHA256": "cc60d5aaf3466e25fd6c4b4be7571db03c0c4a82e5056bdf722c9275e07b69bb",
+  "actualNewTerminalPositionsSHA256": "4004ebf492698a529cc8b934c6920773f8915bd8f2c2faea7385ce0d7c7d4565",
+  "actualNewVertices": 65,
+  "actualNotYetAdmissibleTerminalSourceRows": [],
+  "actualOriginalOutsideRowsUnchanged": 30926,
+  "actualRows": [
+    {
+      "actualCapFaceLocalIndex": 21261,
+      "actualExistingLeafHostUpdates": [
+        {
+          "actualHostDeltaM": 0.0,
+          "actualNewHostSeat": [
+            -1.2963770964806458,
+            3.0931980851707386,
+            5.624396631090866
+          ],
+          "actualOldHostSeat": [
+            -1.2963770964806458,
+            3.0931980851707386,
+            5.624396631090866
+          ],
+          "group": "juvenile node leaf",
+          "index": 562,
+          "originalOrientationAndClocksExact": true,
+          "originalScale": 0.7356126024533522,
+          "originalSourceActor": {
+            "axis": [
+              0.3184889332272089,
+              0.7643013545663253,
+              0.5607211774312386
+            ],
+            "birth": 152.0,
+            "drift": [
+              -0.30404002071449415,
+              -0.16577623348614298,
+              0.003788870583145243
+            ],
+            "drop": 207.0,
+            "end": 232.22189557507198,
+            "fall": 16.23617458195499,
+            "flutter": 3.6407776928204143,
+            "normal": [
+              -0.029070637078830983,
+              0.8780619744407523,
+              0.47766313140228706
+            ],
+            "owner": "arm/00/00/00",
+            "scale": 0.7356126024533522,
+            "seat": 0.036150235187421054,
+            "sourceActualSeatFirstFrame": 150,
+            "sourceNewNodeBarkRadiusAtBirthM": 0.0022173492837194043,
+            "sourcePhysicalMinimumSpacingM": 0.0589,
+            "sourcePhysicalNodeArcM": 0.06963903439443223
+          }
+        },
+        {
+          "actualHostDeltaM": 0.0,
+          "actualNewHostSeat": [
+            -1.2225212800416905,
+            3.072241302034169,
+            5.615069154723426
+          ],
+          "actualOldHostSeat": [
+            -1.2225212800416905,
+            3.072241302034169,
+            5.615069154723426
+          ],
+          "group": "juvenile node leaf",
+          "index": 563,
+          "originalOrientationAndClocksExact": true,
+          "originalScale": 0.7737959421008239,
+          "originalSourceActor": {
+            "axis": [
+              0.3474551950801743,
+              -0.86419685204056,
+              0.3639212666703948
+            ],
+            "birth": 154.0,
+            "drift": [
+              0.3360898405060056,
+              -0.08311813379352327,
+              0.004878805152627577
+            ],
+            "drop": 207.0,
+            "end": 234.2119864253727,
+            "fall": 16.470686452783156,
+            "flutter": 6.040740692820414,
+            "normal": [
+              -0.00580687930778259,
+              -0.9708847598997529,
+              0.2394766442622416
+            ],
+            "owner": "arm/00/00/00",
+            "scale": 0.7737959421008239,
+            "seat": 0.06717614033169605,
+            "sourceActualSeatFirstFrame": 153,
+            "sourceNewNodeBarkRadiusAtBirthM": 0.0021376181047167734,
+            "sourcePhysicalMinimumSpacingM": 0.0589,
+            "sourcePhysicalNodeArcM": 0.15484828171599138
+          }
+        },
+        {
+          "actualHostDeltaM": 0.0,
+          "actualNewHostSeat": [
+            -1.144736651533691,
+            3.095720712517638,
+            5.596507542088183
+          ],
+          "actualOldHostSeat": [
+            -1.144736651533691,
+            3.095720712517638,
+            5.596507542088183
+          ],
+          "group": "juvenile node leaf",
+          "index": 564,
+          "originalOrientationAndClocksExact": true,
+          "originalScale": 0.6884301602932359,
+          "originalSourceActor": {
+            "axis": [
+              0.4397667530007622,
+              0.5968158640274099,
+              -0.671130410129345
+            ],
+            "birth": 157.0,
+            "drift": [
+              -0.19133430732536277,
+              0.28779928332872046,
+              0.004795694230385004
+            ],
+            "drop": 207.0,
+            "end": 234.4386716337216,
+            "fall": 17.5126069091383,
+            "flutter": 2.157518385640829,
+            "normal": [
+              0.036515349091619846,
+              0.5572038014303501,
+              -0.8295725121725551
+            ],
+            "owner": "arm/00/00/00",
+            "scale": 0.6916373613085645,
+            "seat": 0.10131879276735982,
+            "sourceActualSeatFirstFrame": 155,
+            "sourceNewNodeBarkRadiusAtBirthM": 0.002887854033015846,
+            "sourcePhysicalMinimumSpacingM": 0.0589,
+            "sourcePhysicalNodeArcM": 0.25735796388792015
+          }
+        },
+        {
+          "actualHostDeltaM": 0.0,
+          "actualNewHostSeat": [
+            -1.0638817129789568,
+            3.0960606862397455,
+            5.606387888697075
+          ],
+          "actualOldHostSeat": [
+            -1.0638817129789568,
+            3.0960606862397455,
+            5.606387888697075
+          ],
+          "group": "juvenile node leaf",
+          "index": 565,
+          "originalOrientationAndClocksExact": true,
+          "originalScale": 0.5765880007972257,
+          "originalSourceActor": {
+            "axis": [
+              0.18883758289326671,
+              0.16915738673789887,
+              0.9673293884706664
+            ],
+            "birth": 158.0,
+            "drift": [
+              -0.05353729787165171,
+              -0.3428390831581342,
+              0.004375030820678095
+            ],
+            "drop": 207.0,
+            "end": 232.3019590020803,
+            "fall": 15.761677318059084,
+            "flutter": 4.557481385640827,
+            "normal": [
+              -0.15555384899246644,
+              0.12546315866776167,
+              0.9798275337429222
+            ],
+            "owner": "arm/00/00/00",
+            "scale": 0.6987246346086009,
+            "seat": 0.1370268428009279,
+            "sourceActualSeatFirstFrame": 157,
+            "sourceNewNodeBarkRadiusAtBirthM": 0.002303569846376608,
+            "sourcePhysicalMinimumSpacingM": 0.0589,
+            "sourcePhysicalNodeArcM": 0.3543014939830308
+          }
+        }
+      ],
+      "actualLastSegmentM": 0.017269348399864735,
+      "actualNewFaces": [
+        [
+          42054,
+          42055,
+          221273,
+          221272
+        ],
+        [
+          42055,
+          42056,
+          221274,
+          221273
+        ],
+        [
+          42056,
+          42057,
+          221275,
+          221274
+        ],
+        [
+          42057,
+          42058,
+          221276,
+          221275
+        ],
+        [
+          42058,
+          42059,
+          221277,
+          221276
+        ],
+        [
+          42059,
+          42054,
+          221272,
+          221277
+        ],
+        [
+          221272,
+          221273,
+          221279,
+          221278
+        ],
+        [
+          221273,
+          221274,
+          221280,
+          221279
+        ],
+        [
+          221274,
+          221275,
+          221281,
+          221280
+        ],
+        [
+          221275,
+          221276,
+          221282,
+          221281
+        ],
+        [
+          221276,
+          221277,
+          221283,
+          221282
+        ],
+        [
+          221277,
+          221272,
+          221278,
+          221283
+        ],
+        [
+          221278,
+          221279,
+          221284
+        ],
+        [
+          221279,
+          221280,
+          221284
+        ],
+        [
+          221280,
+          221281,
+          221284
+        ],
+        [
+          221281,
+          221282,
+          221284
+        ],
+        [
+          221282,
+          221283,
+          221284
+        ],
+        [
+          221283,
+          221278,
+          221284
+        ]
+      ],
+      "actualNewRows": [
+        221272,
+        221273,
+        221274,
+        221275,
+        221276,
+        221277,
+        221278,
+        221279,
+        221280,
+        221281,
+        221282,
+        221283,
+        221284
+      ],
+      "actualNewTipCenterCoordinateErrorM": 1.1413420521565984e-07,
+      "actualOriginalCapFaceID": 48311,
+      "actualOriginalFirstShaftIDs": [
+        42018,
+        42019,
+        42020,
+        42021,
+        42022,
+        42023
+      ],
+      "actualOriginalTerminalIDs": [
+        42054,
+        42055,
+        42056,
+        42057,
+        42058,
+        42059
+      ],
+      "actualOwner": "arm/00/00/00",
+      "actualSourceSwitch": 145.0,
+      "actualTipRadiusM": 0.0029541700998166644
+    },
+    {
+      "actualCapFaceLocalIndex": 21326,
+      "actualExistingLeafHostUpdates": [
+        {
+          "actualHostDeltaM": 0.0,
+          "actualNewHostSeat": [
+            -1.5922218502953003,
+            3.765000863071972,
+            6.248544112260704
+          ],
+          "actualOldHostSeat": [
+            -1.5922218502953003,
+            3.765000863071972,
+            6.248544112260704
+          ],
+          "group": "juvenile node leaf",
+          "index": 566,
+          "originalOrientationAndClocksExact": true,
+          "originalScale": 0.44778474306315436,
+          "originalSourceActor": {
+            "axis": [
+              -0.3231123971831316,
+              -0.6000023814765808,
+              0.7318439184751089
+            ],
+            "birth": 160.0,
+            "drift": [
+              -0.28141793648006014,
+              -0.22303930551822734,
+              0.0037953571494512175
+            ],
+            "drop": 207.0,
+            "end": 233.47600410156923,
+            "fall": 16.733157246497328,
+            "flutter": 3.8117776928204137,
+            "normal": [
+              -0.023755313123255295,
+              -0.8118241542225977,
+              0.5834185699128714
+            ],
+            "owner": "arm/00/00/01",
+            "scale": 0.7312997911254838,
+            "seat": 0.04577395887567371,
+            "sourceActualSeatFirstFrame": 158,
+            "sourceNewNodeBarkRadiusAtBirthM": 0.0035338653484044357,
+            "sourcePhysicalMinimumSpacingM": 0.0589,
+            "sourcePhysicalNodeArcM": 0.07094643040815539
+          }
+        }
+      ],
+      "actualLastSegmentM": 0.01297538784108966,
+      "actualNewFaces": [
+        [
+          42096,
+          42097,
+          221286,
+          221285
+        ],
+        [
+          42097,
+          42098,
+          221287,
+          221286
+        ],
+        [
+          42098,
+          42099,
+          221288,
+          221287
+        ],
+        [
+          42099,
+          42100,
+          221289,
+          221288
+        ],
+        [
+          42100,
+          42101,
+          221290,
+          221289
+        ],
+        [
+          42101,
+          42096,
+          221285,
+          221290
+        ],
+        [
+          221285,
+          221286,
+          221292,
+          221291
+        ],
+        [
+          221286,
+          221287,
+          221293,
+          221292
+        ],
+        [
+          221287,
+          221288,
+          221294,
+          221293
+        ],
+        [
+          221288,
+          221289,
+          221295,
+          221294
+        ],
+        [
+          221289,
+          221290,
+          221296,
+          221295
+        ],
+        [
+          221290,
+          221285,
+          221291,
+          221296
+        ],
+        [
+          221291,
+          221292,
+          221297
+        ],
+        [
+          221292,
+          221293,
+          221297
+        ],
+        [
+          221293,
+          221294,
+          221297
+        ],
+        [
+          221294,
+          221295,
+          221297
+        ],
+        [
+          221295,
+          221296,
+          221297
+        ],
+        [
+          221296,
+          221291,
+          221297
+        ]
+      ],
+      "actualNewRows": [
+        221285,
+        221286,
+        221287,
+        221288,
+        221289,
+        221290,
+        221291,
+        221292,
+        221293,
+        221294,
+        221295,
+        221296,
+        221297
+      ],
+      "actualNewTipCenterCoordinateErrorM": 1.6383749776274138e-07,
+      "actualOriginalCapFaceID": 48376,
+      "actualOriginalFirstShaftIDs": [
+        42060,
+        42061,
+        42062,
+        42063,
+        42064,
+        42065
+      ],
+      "actualOriginalTerminalIDs": [
+        42096,
+        42097,
+        42098,
+        42099,
+        42100,
+        42101
+      ],
+      "actualOwner": "arm/00/00/01",
+      "actualSourceSwitch": 153.0,
+      "actualTipRadiusM": 0.0023262719517229934
+    },
+    {
+      "actualCapFaceLocalIndex": 21468,
+      "actualExistingLeafHostUpdates": [
+        {
+          "actualHostDeltaM": 0.0,
+          "actualNewHostSeat": [
+            -2.537824350218163,
+            0.49733334930238077,
+            5.828346625663538
+          ],
+          "actualOldHostSeat": [
+            -2.537824350218163,
+            0.49733334930238077,
+            5.828346625663538
+          ],
+          "group": "juvenile node leaf",
+          "index": 567,
+          "originalOrientationAndClocksExact": true,
+          "originalScale": 0.7031604934113644,
+          "originalSourceActor": {
+            "axis": [
+              -0.2869828880275427,
+              -0.6322595479674471,
+              0.719644833222174
+            ],
+            "birth": 154.0,
+            "drift": [
+              -0.27601320721620937,
+              -0.218755758148784,
+              0.004602857304737463
+            ],
+            "drop": 207.0,
+            "end": 235.20955077299533,
+            "fall": 16.38833890127121,
+            "flutter": 3.8117776928204137,
+            "normal": [
+              0.0405880662586104,
+              -0.7996251687890673,
+              0.5991261956520031
+            ],
+            "owner": "arm/00/01/00",
+            "scale": 0.7031604934113644,
+            "seat": 0.03665990216411177,
+            "sourceActualSeatFirstFrame": 152,
+            "sourceNewNodeBarkRadiusAtBirthM": 0.0032095759624878096,
+            "sourcePhysicalMinimumSpacingM": 0.0589,
+            "sourcePhysicalNodeArcM": 0.07447733933465127
+          }
+        },
+        {
+          "actualHostDeltaM": 0.0,
+          "actualNewHostSeat": [
+            -2.607693224345673,
+            0.5475099150968773,
+            5.8438563696384005
+          ],
+          "actualOldHostSeat": [
+            -2.607693224345673,
+            0.5475099150968773,
+            5.8438563696384005
+          ],
+          "group": "juvenile node leaf",
+          "index": 568,
+          "originalOrientationAndClocksExact": true,
+          "originalScale": 0.7234147341391599,
+          "originalSourceActor": {
+            "axis": [
+              -0.17404702062910465,
+              0.9427708825592555,
+              0.2844128998631647
+            ],
+            "birth": 155.0,
+            "drift": [
+              0.3514069172626829,
+              -0.025148935768444874,
+              0.0035479312743191154
+            ],
+            "drop": 207.0,
+            "end": 234.83398720382078,
+            "fall": 16.943900029728717,
+            "flutter": 6.211740692820413,
+            "normal": [
+              0.18295467726972536,
+              0.9807147642703516,
+              0.06874690689245008
+            ],
+            "owner": "arm/00/01/00",
+            "scale": 0.7367558557404486,
+            "seat": 0.06615034507524926,
+            "sourceActualSeatFirstFrame": 154,
+            "sourceNewNodeBarkRadiusAtBirthM": 0.0025037153531643048,
+            "sourcePhysicalMinimumSpacingM": 0.0589,
+            "sourcePhysicalNodeArcM": 0.15861843671628023
+          }
+        },
+        {
+          "actualHostDeltaM": 0.0,
+          "actualNewHostSeat": [
+            -2.6824888555136432,
+            0.5435968751010811,
+            5.856450310899613
+          ],
+          "actualOldHostSeat": [
+            -2.6824888555136432,
+            0.5435968751010811,
+            5.856450310899613
+          ],
+          "group": "juvenile node leaf",
+          "index": 569,
+          "originalOrientationAndClocksExact": true,
+          "originalScale": 0.67374596762922,
+          "originalSourceActor": {
+            "axis": [
+              -0.6997249937529536,
+              -0.5608793288910986,
+              -0.442492159862861
+            ],
+            "birth": 158.0,
+            "drift": [
+              -0.24213724775193585,
+              0.25592519658453394,
+              0.004136214215193145
+            ],
+            "drop": 207.0,
+            "end": 233.79817640455968,
+            "fall": 17.742316214747955,
+            "flutter": 2.3285183856408285,
+            "normal": [
+              -0.331757411620877,
+              -0.6360401422072262,
+              -0.6966993306553607
+            ],
+            "owner": "arm/00/01/00",
+            "scale": 0.7211053612470596,
+            "seat": 0.09272605259059484,
+            "sourceActualSeatFirstFrame": 156,
+            "sourceNewNodeBarkRadiusAtBirthM": 0.004381585268862202,
+            "sourcePhysicalMinimumSpacingM": 0.0589,
+            "sourcePhysicalNodeArcM": 0.2444075767266869
+          }
+        },
+        {
+          "actualHostDeltaM": 0.0,
+          "actualNewHostSeat": [
+            -2.73946489495219,
+            0.5712400269071003,
+            5.901461065874807
+          ],
+          "actualOldHostSeat": [
+            -2.73946489495219,
+            0.5712400269071003,
+            5.901461065874807
+          ],
+          "group": "juvenile node leaf",
+          "index": 570,
+          "originalOrientationAndClocksExact": true,
+          "originalScale": 0.5806014339919384,
+          "originalSourceActor": {
+            "axis": [
+              -0.05283581658379688,
+              0.02622489418249577,
+              0.9982587998164806
+            ],
+            "birth": 158.0,
+            "drift": [
+              0.005696411772210826,
+              -0.35395082017515944,
+              0.004503879419170126
+            ],
+            "drop": 207.0,
+            "end": 234.3587897867887,
+            "fall": 16.09996226234351,
+            "flutter": 4.728481385640826,
+            "normal": [
+              0.30187103668856924,
+              -0.055469761428943117,
+              0.9517336721875426
+            ],
+            "owner": "arm/00/01/00",
+            "scale": 0.7109772054427449,
+            "seat": 0.11953922279096597,
+            "sourceActualSeatFirstFrame": 157,
+            "sourceNewNodeBarkRadiusAtBirthM": 0.00306491901492881,
+            "sourcePhysicalMinimumSpacingM": 0.0589,
+            "sourcePhysicalNodeArcM": 0.3331771833493079
+          }
+        }
+      ],
+      "actualLastSegmentM": 0.032376088562669526,
+      "actualNewFaces": [
+        [
+          42264,
+          42265,
+          221299,
+          221298
+        ],
+        [
+          42265,
+          42266,
+          221300,
+          221299
+        ],
+        [
+          42266,
+          42267,
+          221301,
+          221300
+        ],
+        [
+          42267,
+          42268,
+          221302,
+          221301
+        ],
+        [
+          42268,
+          42269,
+          221303,
+          221302
+        ],
+        [
+          42269,
+          42264,
+          221298,
+          221303
+        ],
+        [
+          221298,
+          221299,
+          221305,
+          221304
+        ],
+        [
+          221299,
+          221300,
+          221306,
+          221305
+        ],
+        [
+          221300,
+          221301,
+          221307,
+          221306
+        ],
+        [
+          221301,
+          221302,
+          221308,
+          221307
+        ],
+        [
+          221302,
+          221303,
+          221309,
+          221308
+        ],
+        [
+          221303,
+          221298,
+          221304,
+          221309
+        ],
+        [
+          221304,
+          221305,
+          221310
+        ],
+        [
+          221305,
+          221306,
+          221310
+        ],
+        [
+          221306,
+          221307,
+          221310
+        ],
+        [
+          221307,
+          221308,
+          221310
+        ],
+        [
+          221308,
+          221309,
+          221310
+        ],
+        [
+          221309,
+          221304,
+          221310
+        ]
+      ],
+      "actualNewRows": [
+        221298,
+        221299,
+        221300,
+        221301,
+        221302,
+        221303,
+        221304,
+        221305,
+        221306,
+        221307,
+        221308,
+        221309,
+        221310
+      ],
+      "actualNewTipCenterCoordinateErrorM": 8.191874888137069e-08,
+      "actualOriginalCapFaceID": 48629,
+      "actualOriginalFirstShaftIDs": [
+        42228,
+        42229,
+        42230,
+        42231,
+        42232,
+        42233
+      ],
+      "actualOriginalTerminalIDs": [
+        42264,
+        42265,
+        42266,
+        42267,
+        42268,
+        42269
+      ],
+      "actualOwner": "arm/00/01/00",
+      "actualSourceSwitch": 148.0,
+      "actualTipRadiusM": 0.003621672525430103
+    },
+    {
+      "actualCapFaceLocalIndex": 21644,
+      "actualExistingLeafHostUpdates": [
+        {
+          "actualHostDeltaM": 0.0,
+          "actualNewHostSeat": [
+            -4.502607449364667,
+            2.8390152681972447,
+            6.669477700674991
+          ],
+          "actualOldHostSeat": [
+            -4.502607449364667,
+            2.8390152681972447,
+            6.669477700674991
+          ],
+          "group": "juvenile node leaf",
+          "index": 571,
+          "originalOrientationAndClocksExact": true,
+          "originalScale": 0.536350754590756,
+          "originalSourceActor": {
+            "axis": [
+              -0.18088106400245163,
+              0.591199702709331,
+              0.7859802492440504
+            ],
+            "birth": 159.0,
+            "drift": [
+              -0.24557140876777847,
+              -0.27462148787133805,
+              0.0035830062937134348
+            ],
+            "drop": 207.0,
+            "end": 233.06627841433465,
+            "fall": 17.07481876645896,
+            "flutter": 3.982777692820415,
+            "normal": [
+              -0.5090377250700956,
+              0.4403895372843656,
+              0.7395523307419999
+            ],
+            "owner": "arm/00/02/00",
+            "scale": 0.7270193761176551,
+            "seat": 0.03365938294796142,
+            "sourceActualSeatFirstFrame": 157,
+            "sourceNewNodeBarkRadiusAtBirthM": 0.004083198787442089,
+            "sourcePhysicalMinimumSpacingM": 0.0589,
+            "sourcePhysicalNodeArcM": 0.078869001639375
+          }
+        }
+      ],
+      "actualLastSegmentM": 0.030570838298571018,
+      "actualNewFaces": [
+        [
+          42474,
+          42475,
+          221312,
+          221311
+        ],
+        [
+          42475,
+          42476,
+          221313,
+          221312
+        ],
+        [
+          42476,
+          42477,
+          221314,
+          221313
+        ],
+        [
+          42477,
+          42478,
+          221315,
+          221314
+        ],
+        [
+          42478,
+          42479,
+          221316,
+          221315
+        ],
+        [
+          42479,
+          42474,
+          221311,
+          221316
+        ],
+        [
+          221311,
+          221312,
+          221318,
+          221317
+        ],
+        [
+          221312,
+          221313,
+          221319,
+          221318
+        ],
+        [
+          221313,
+          221314,
+          221320,
+          221319
+        ],
+        [
+          221314,
+          221315,
+          221321,
+          221320
+        ],
+        [
+          221315,
+          221316,
+          221322,
+          221321
+        ],
+        [
+          221316,
+          221311,
+          221317,
+          221322
+        ],
+        [
+          221317,
+          221318,
+          221323
+        ],
+        [
+          221318,
+          221319,
+          221323
+        ],
+        [
+          221319,
+          221320,
+          221323
+        ],
+        [
+          221320,
+          221321,
+          221323
+        ],
+        [
+          221321,
+          221322,
+          221323
+        ],
+        [
+          221322,
+          221317,
+          221323
+        ]
+      ],
+      "actualNewRows": [
+        221311,
+        221312,
+        221313,
+        221314,
+        221315,
+        221316,
+        221317,
+        221318,
+        221319,
+        221320,
+        221321,
+        221322,
+        221323
+      ],
+      "actualNewTipCenterCoordinateErrorM": 1.1920928955078125e-07,
+      "actualOriginalCapFaceID": 48926,
+      "actualOriginalFirstShaftIDs": [
+        42438,
+        42439,
+        42440,
+        42441,
+        42442,
+        42443
+      ],
+      "actualOriginalTerminalIDs": [
+        42474,
+        42475,
+        42476,
+        42477,
+        42478,
+        42479
+      ],
+      "actualOwner": "arm/00/02/00",
+      "actualSourceSwitch": 154.0,
+      "actualTipRadiusM": 0.0027830402479017535
+    },
+    {
+      "actualCapFaceLocalIndex": 21930,
+      "actualExistingLeafHostUpdates": [
+        {
+          "actualHostDeltaM": 0.0,
+          "actualNewHostSeat": [
+            -5.443257485293219,
+            1.0521358609738032,
+            7.640436988792941
+          ],
+          "actualOldHostSeat": [
+            -5.443257485293219,
+            1.0521358609738032,
+            7.640436988792941
+          ],
+          "group": "juvenile node leaf",
+          "index": 572,
+          "originalOrientationAndClocksExact": true,
+          "originalScale": 0.73176562127585,
+          "originalSourceActor": {
+            "axis": [
+              -0.6054287950575121,
+              -0.5787099982775412,
+              -0.5463979429031711
+            ],
+            "birth": 156.0,
+            "drift": [
+              -0.2857253825630273,
+              0.26174797649010867,
+              0.004655550455185544
+            ],
+            "drop": 207.0,
+            "end": 235.4734307856105,
+            "fall": 19.450151585689778,
+            "flutter": 2.399963,
+            "normal": [
+              -0.2267546286399498,
+              -0.7017265482584892,
+              -0.6753978011954026
+            ],
+            "owner": "arm/00/03/00",
+            "scale": 0.73176562127585,
+            "seat": 0.03832180193041791,
+            "sourceActualSeatFirstFrame": 154,
+            "sourceNewNodeBarkRadiusAtBirthM": 0.003698695896300989,
+            "sourcePhysicalMinimumSpacingM": 0.0589,
+            "sourcePhysicalNodeArcM": 0.08271155345705052
+          }
+        },
+        {
+          "actualHostDeltaM": 0.0,
+          "actualNewHostSeat": [
+            -5.521594452158214,
+            1.0864574487170908,
+            7.666760895503602
+          ],
+          "actualOldHostSeat": [
+            -5.521594452158214,
+            1.0864574487170908,
+            7.666760895503602
+          ],
+          "group": "juvenile node leaf",
+          "index": 573,
+          "originalOrientationAndClocksExact": true,
+          "originalScale": 0.663923794000739,
+          "originalSourceActor": {
+            "axis": [
+              -0.29880040156398835,
+              0.1748489070607291,
+              0.9381610627844601
+            ],
+            "birth": 157.0,
+            "drift": [
+              0.03393432913693892,
+              -0.3866662178243563,
+              0.0048127045511054045
+            ],
+            "drop": 207.0,
+            "end": 233.1469057933248,
+            "fall": 17.811450018715735,
+            "flutter": 4.799926,
+            "normal": [
+              0.01536071188688858,
+              0.08698804748308787,
+              0.9960909236236459
+            ],
+            "owner": "arm/00/03/00",
+            "scale": 0.7302814828340545,
+            "seat": 0.07030442942781327,
+            "sourceActualSeatFirstFrame": 156,
+            "sourceNewNodeBarkRadiusAtBirthM": 0.0030676636259758623,
+            "sourcePhysicalMinimumSpacingM": 0.0589,
+            "sourcePhysicalNodeArcM": 0.18055864949378714
+          }
+        },
+        {
+          "actualHostDeltaM": 0.0,
+          "actualNewHostSeat": [
+            -5.601041923475957,
+            1.1143000230633473,
+            7.641212395305151
+          ],
+          "actualOldHostSeat": [
+            -5.601041923475957,
+            1.1143000230633473,
+            7.641212395305151
+          ],
+          "group": "juvenile node leaf",
+          "index": 574,
+          "originalOrientationAndClocksExact": true,
+          "originalScale": 0.6787936622546349,
+          "originalSourceActor": {
+            "axis": [
+              -0.20683282639699618,
+              0.712636095171029,
+              -0.6703506379381005
+            ],
+            "birth": 159.0,
+            "drift": [
+              0.2356834994320727,
+              0.3074069512163764,
+              0.00386410257041828
+            ],
+            "drop": 207.0,
+            "end": 234.9958810417199,
+            "fall": 19.561469701147026,
+            "flutter": 0.9167036928204144,
+            "normal": [
+              0.17657533019339786,
+              0.5822557529582555,
+              -0.7935990114120024
+            ],
+            "owner": "arm/00/03/00",
+            "scale": 0.7455595502823577,
+            "seat": 0.10179782494262489,
+            "sourceActualSeatFirstFrame": 157,
+            "sourceNewNodeBarkRadiusAtBirthM": 0.004139883313582383,
+            "sourcePhysicalMinimumSpacingM": 0.0589,
+            "sourcePhysicalNodeArcM": 0.2869631744278247
+          }
+        }
+      ],
+      "actualLastSegmentM": 0.029364922470684153,
+      "actualNewFaces": [
+        [
+          42684,
+          42685,
+          221325,
+          221324
+        ],
+        [
+          42685,
+          42686,
+          221326,
+          221325
+        ],
+        [
+          42686,
+          42687,
+          221327,
+          221326
+        ],
+        [
+          42687,
+          42688,
+          221328,
+          221327
+        ],
+        [
+          42688,
+          42689,
+          221329,
+          221328
+        ],
+        [
+          42689,
+          42684,
+          221324,
+          221329
+        ],
+        [
+          221324,
+          221325,
+          221331,
+          221330
+        ],
+        [
+          221325,
+          221326,
+          221332,
+          221331
+        ],
+        [
+          221326,
+          221327,
+          221333,
+          221332
+        ],
+        [
+          221327,
+          221328,
+          221334,
+          221333
+        ],
+        [
+          221328,
+          221329,
+          221335,
+          221334
+        ],
+        [
+          221329,
+          221324,
+          221330,
+          221335
+        ],
+        [
+          221330,
+          221331,
+          221336
+        ],
+        [
+          221331,
+          221332,
+          221336
+        ],
+        [
+          221332,
+          221333,
+          221336
+        ],
+        [
+          221333,
+          221334,
+          221336
+        ],
+        [
+          221334,
+          221335,
+          221336
+        ],
+        [
+          221335,
+          221330,
+          221336
+        ]
+      ],
+      "actualNewRows": [
+        221324,
+        221325,
+        221326,
+        221327,
+        221328,
+        221329,
+        221330,
+        221331,
+        221332,
+        221333,
+        221334,
+        221335,
+        221336
+      ],
+      "actualNewTipCenterCoordinateErrorM": 8.191874842361401e-08,
+      "actualOriginalCapFaceID": 49250,
+      "actualOriginalFirstShaftIDs": [
+        42648,
+        42649,
+        42650,
+        42651,
+        42652,
+        42653
+      ],
+      "actualOriginalTerminalIDs": [
+        42684,
+        42685,
+        42686,
+        42687,
+        42688,
+        42689
+      ],
+      "actualOwner": "arm/00/03/00",
+      "actualSourceSwitch": 151.0,
+      "actualTipRadiusM": 0.0037483763353489707
+    }
+  ],
+  "actualStrictSourcePairs": [
+    {
+      "actualBroadphaseCounts": [
+        386,
+        419
+      ],
+      "actualIntroducedOriginalParentPairs": [],
+      "actualLocalTriangles": [
+        80,
+        210
+      ],
+      "actualNewStrictPairs": [],
+      "actualOldStrictPairs": [],
+      "fan": 0
+    },
+    {
+      "actualBroadphaseCounts": [
+        366,
+        401
+      ],
+      "actualIntroducedOriginalParentPairs": [],
+      "actualLocalTriangles": [
+        80,
+        210
+      ],
+      "actualNewStrictPairs": [],
+      "actualOldStrictPairs": [],
+      "fan": 1
+    }
+  ],
+  "held": false,
+  "kind": "Actual Fagus f166 original locally rounded wood tip on each real current leaf-bearing tertiary shoot, future dormant spindle buds not invented; prior held source branches unchanged",
+  "matureAndAcrossAgeAndLeafContactPending": true,
+  "nativeStarted": false
+}

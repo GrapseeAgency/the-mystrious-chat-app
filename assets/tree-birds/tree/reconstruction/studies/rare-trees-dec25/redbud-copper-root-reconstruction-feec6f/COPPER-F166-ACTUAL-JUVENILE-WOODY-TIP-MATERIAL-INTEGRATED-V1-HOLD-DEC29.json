@@ -1,0 +1,15 @@
+{
+  "actualExit": 124,
+  "actualIntegratorSHA256": "14b385e0c555815380a3540340fdcb938ad8e9d28bbeb0f8bcd9773c5fa2a1a8",
+  "actualOriginalQualifiedSourceSHA256": "23fd1fc7f437387ddb4d3db08c054be24f39fbb0d618e341185d338626a65611",
+  "actualPartialFileNamesAndSizes": [
+    [
+      "copper-f166-actual-juvenile-woody-tip-material-integrated-v1.npz",
+      787224
+    ]
+  ],
+  "kind": "Actual bounded Copper locally-qualified terminal material integration attempt exited124 at existing 15s limit; no completed material output receipt",
+  "nativeStarted": false,
+  "retryNotStarted": true,
+  "sourceQualifiedProofUnchanged": true
+}

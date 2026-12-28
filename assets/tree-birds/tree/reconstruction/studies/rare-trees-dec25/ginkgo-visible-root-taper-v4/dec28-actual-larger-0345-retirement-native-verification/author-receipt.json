@@ -1,0 +1,677 @@
+{
+  "actual_current_source_composition_sha256": "963fbdee4934af14005994cd2ab087176488142b2a761ca2b4da80af8645f234",
+  "actual_prior_native_custody_sha256": "417252e3a3175e06ed8a8e5980297f19b8d55a693e831e557fac707a37b4fae3",
+  "actual_prior_native_master_sha256": "4f0ea6fe7ebd0357cfb81cfca529b698630a3d6b410f14a815261c96f0656068",
+  "master_bytes": 14307829,
+  "master_sha256": "491c43fbc4cf64359802001da9c2e2727f1ad052c526bdb5f17a786dd223f65e",
+  "mode": "author",
+  "proof": {
+    "actual_face_indices_sha256": "eb6124021c990159e63947d8b1af46b566d709110a5d741c56d477ce0ca66fbd",
+    "actual_face_offsets_sha256": "39f7b930efd1ceb276293c0878477020da91ecd12bb843da42adc04baf8712dd",
+    "actual_material_roles_sha256": "ce98bb9420b34b6eaab7c92f10395dce57ea596256fd130d9e2024a880dddfa3",
+    "actual_native_bark_field_sha256s": {
+      "physical_root_site": "ec059af2a3aca8b3141a3ff285d71ce487f6d812ed79002409f7a5880f0fdeea",
+      "source_axial_direction": "8a07c03435ed5976d70e3988490fcfe967e8f0be317338a13bb3203d490cf809",
+      "source_axis_birth": "8b3f4fedb0804a73ff776ed4ccbeb439ffed8abeb70fb583d4c32b790ebb881a",
+      "source_axis_order": "1acd22073589d6324a64390a74a8e203fbb85a5cc4900c081ebfde425a2874ac",
+      "source_grain_projector_diag": "2f7a2e267f8c460da60bd8c2d3b07fd4a20a3fcfda7194a9f4a3f4e8f6aade84",
+      "source_grain_projector_offdiag": "0ad273fe3fec5efdcc2e6b4afea35d87540daebf6127d9eaf2c9a78331c21bff"
+    },
+    "actual_native_bark_field_visible_rows": 30506,
+    "actual_native_fullsize_retirement_target_count": 14,
+    "actual_native_grain_projector_graph_verified": true,
+    "actual_native_grass_base_max_error_m": 8.493661880597247e-10,
+    "actual_native_grass_base_rays": 4888,
+    "actual_native_grass_geometry_sha256": "f5a60c1a95864d300883368e5ea727e00b6d6eed36d9a1837c8fd3711a317ece",
+    "actual_native_grass_site_sha256": "182f153f27130ee923d11b9a9268092f084b3f2f4d3f05a40b3824804cf504f7",
+    "actual_native_leaf_world_rows": [
+      {
+        "actual_max_world_error_m": 1.1543372230304882e-08,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "262d31815d9a9af6d6043051cb1d5098238a62be668c0e3eee10b23649454d73",
+        "source_id": 0
+      },
+      {
+        "actual_max_world_error_m": 8.323197242532387e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "5df4f1696de2fcc0a27b4db0053aea4ca97204fd81e99147e8444599ae769aa4",
+        "source_id": 1
+      },
+      {
+        "actual_max_world_error_m": 1.2335463803192503e-08,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "f62bea82bf650b29db3780d5f67653b95f6f0d0860fddc870bc7e9aa7b458df7",
+        "source_id": 2
+      },
+      {
+        "actual_max_world_error_m": 4.109801610141517e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "6abc15419f95f4e9f5d1b7128d9115c543b80aa62cfa090287906683bf30b21f",
+        "source_id": 3
+      },
+      {
+        "actual_max_world_error_m": 7.268075252753192e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "4a411d4de743a1f08b06767ba96d3eedfec6d831f8e2708a53475ae0b6044266",
+        "source_id": 4
+      },
+      {
+        "actual_max_world_error_m": 1.0830654588456223e-08,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "b1f01536e042987362bf7a80d5b35ecc154b44473585bab384ec8248e1c93016",
+        "source_id": 5
+      },
+      {
+        "actual_max_world_error_m": 1.119984512770733e-08,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "05f9f037f856937435f9e8fba6f49d70cbf7158a8ffd02a9ba209882cc531126",
+        "source_id": 6
+      },
+      {
+        "actual_max_world_error_m": 3.9874367196990335e-08,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "b6caddab7d4d1a2168fb58c787dcd989accfbe0ca9ecb790147d75032eaa1739",
+        "source_id": 7
+      },
+      {
+        "actual_max_world_error_m": 9.666082823045485e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "e790dfa04b05afcb6f6de4cff228de423ff5a65c5c05ca8389d0dc1b39d6d267",
+        "source_id": 8
+      },
+      {
+        "actual_max_world_error_m": 1.1122011235598084e-08,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "73187a32237ad6e1fe8e3a3ca1420fb4617fbc6acf199c4ca949c3ae9a38f55b",
+        "source_id": 9
+      },
+      {
+        "actual_max_world_error_m": 1.0605700040411392e-08,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "35b2ee04c12aa3a3921a6e48afd1113f96c2388cb7873fa6021741fc0d728559",
+        "source_id": 10
+      },
+      {
+        "actual_max_world_error_m": 3.560175093619833e-08,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "2c6cab726161b16b5476d4bf7f22208c38803db793b0da8dea91823a4ef25cd5",
+        "source_id": 11
+      },
+      {
+        "actual_max_world_error_m": 7.856060205146953e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "4fc0c7b66f179224dab6e4995ec2d194e241d7eefb7388b22b564a924716ad6a",
+        "source_id": 12
+      },
+      {
+        "actual_max_world_error_m": 7.150826597523974e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "0e18e490c54271cc4229bda4281bd66c64a1b556a8313ae42de13d709f5762ab",
+        "source_id": 13
+      },
+      {
+        "actual_max_world_error_m": 1.213890343798596e-08,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "3aff44498b6dadc1f94344396b125dc493087accb1b8f15e616dadcfe632928a",
+        "source_id": 15
+      },
+      {
+        "actual_max_world_error_m": 7.269472690474288e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "2664d08540b1b4b009a6266a8513d05cc9b025a1c18ec930bac4e94d2dca876f",
+        "source_id": 16
+      },
+      {
+        "actual_max_world_error_m": 4.853362822743179e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "975135282fd283856d2b0c19f6a4c925a38591e4dccac50326b55fc6f73c228e",
+        "source_id": 17
+      },
+      {
+        "actual_max_world_error_m": 4.481370774467308e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "b83bf278e7d20755a5212b9cca2e07b77b17099ea93600718ff70b53a171b6f8",
+        "source_id": 18
+      },
+      {
+        "actual_max_world_error_m": 6.700414653670883e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "8cf2f895daf11a59682796980c5cc49f59e179c203c58484729a922a834cae2e",
+        "source_id": 20
+      },
+      {
+        "actual_max_world_error_m": 1.5754230697773153e-08,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "0980f47a7801bf679be345d2229a0973324d2c5f1585e1e78e30b5a727d3d50c",
+        "source_id": 21
+      },
+      {
+        "actual_max_world_error_m": 2.220789388496236e-08,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "d9c23ebe1b1144b25f78e9d123e2b2118ae7528801d735c51137565afb12631e",
+        "source_id": 22
+      },
+      {
+        "actual_max_world_error_m": 8.146334939951316e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "8911e26d6e9f2f4ce79c0898325a0d7f8d69ae2fa367106161d3b53a46165447",
+        "source_id": 23
+      },
+      {
+        "actual_max_world_error_m": 4.468812694891078e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "7af64582f75841d9f7bf0cdb0b5ab5aa50771e474a3dc55990ed7514e289c37b",
+        "source_id": 24
+      },
+      {
+        "actual_max_world_error_m": 5.43394290675181e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "3fe6af7eb46cb05940793fd9d494193672c790fb0c0a62f8dc4c4c93e19d09de",
+        "source_id": 25
+      },
+      {
+        "actual_max_world_error_m": 3.546636317963703e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "55885ce3a8172cfbae02b9d1a84cab2ac232f13650634b45694e66c5efc5a576",
+        "source_id": 26
+      },
+      {
+        "actual_max_world_error_m": 5.7313045420670505e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "867b429e47184f8448f93f4281e0c15935cf2de05afddb5ae8be3f87abbe18ac",
+        "source_id": 27
+      },
+      {
+        "actual_max_world_error_m": 3.317613711528722e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "46ea4adb78397f1f366603941ce071914d676c978ade63e6a51785bebda8f517",
+        "source_id": 29
+      },
+      {
+        "actual_max_world_error_m": 3.3345814581808852e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "e84079704093d17a005be42e88895d9e2d965fc4530f7aac7ebfebb272cdd43b",
+        "source_id": 30
+      },
+      {
+        "actual_max_world_error_m": 5.441036343700745e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "adb0c6ce6c8edacb9e0d1aedb8f4e02508ee9d0b27ecbe7961c7ea38b382cfac",
+        "source_id": 31
+      },
+      {
+        "actual_max_world_error_m": 2.3188953257591294e-08,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "7e858e02e879d788d1f2192e639a215199b3976edab0b579cfc60a06b7641ca1",
+        "source_id": 32
+      },
+      {
+        "actual_max_world_error_m": 9.235943565499838e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "b64c301f58bd3f4c6ae62b77da44a098fb6f9302ba4eacc171ff75b57c45cb22",
+        "source_id": 33
+      },
+      {
+        "actual_max_world_error_m": 7.758439897476155e-10,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "6462193459472b95e1ccb6d2eec92a8cd4e0387646d91715ba3e9c10900081b0",
+        "source_id": 34
+      },
+      {
+        "actual_max_world_error_m": 8.833634379534772e-10,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "7169e4abf2d3c7b02b3a91150de1948bf677b61a8ed505c9d95380dc9782c73e",
+        "source_id": 35
+      },
+      {
+        "actual_max_world_error_m": 1.4472549183380812e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "59b62644651b0afa20f8c2a6b82267926ed1db8b4c5f49418a4b67fb9044a05d",
+        "source_id": 36
+      },
+      {
+        "actual_max_world_error_m": 3.201520437645655e-10,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "06280b62a9ac750447111315b2c67ea865d229a7e16f7c25d911d5845243bd96",
+        "source_id": 49
+      },
+      {
+        "actual_max_world_error_m": 5.376986633720549e-10,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "167cfdb9552817cb9545e58a9734a04416ce607cef30486202b9a1291c1f8d99",
+        "source_id": 50
+      },
+      {
+        "actual_max_world_error_m": 3.6030189942692914e-10,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "81b7907b1b2efd2497fcea2dfc76b5bf2ef507528deae60d12906d060fc25192",
+        "source_id": 51
+      },
+      {
+        "actual_max_world_error_m": 4.1145600359997203e-10,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "1f90908dfab1dbbf75ed3b34ea4ba8e5727d493e3ca6ff11326556ea4b8fb7d6",
+        "source_id": 52
+      },
+      {
+        "actual_max_world_error_m": 2.604891857771463e-10,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "5a682c956f22cbf23276f2ff4f00f0d60433aadbcc22539b23259eac541a960c",
+        "source_id": 53
+      },
+      {
+        "actual_max_world_error_m": 3.805055229233467e-10,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "3c2d90f9c82f782ddb27139172e3e14a8837651720fe799882b711fc054eb105",
+        "source_id": 58
+      },
+      {
+        "actual_max_world_error_m": 4.950643228696094e-10,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "3e08089f2e374d4cbed5f30c9b55ae175249136d97aed024fb7ea676a523565a",
+        "source_id": 59
+      },
+      {
+        "actual_max_world_error_m": 3.308552321001912e-10,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "6593d05329f33540c27eee7b222fe74c8d451b553b56f6cbced14787bcf57dae",
+        "source_id": 60
+      },
+      {
+        "actual_max_world_error_m": 1.6500523170037695e-10,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "11324d1d1858d8f96e0b3b099361770f5c1ac0b420fcf9e7a645d78527de40c9",
+        "source_id": 61
+      },
+      {
+        "actual_max_world_error_m": 2.162359014068471e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "40e75b9068ed21dbab9082ad0e4eb74c2d6dac3aa612dd8d4dd6f0bf94e14e16",
+        "source_id": 100
+      },
+      {
+        "actual_max_world_error_m": 2.5464696740140624e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "accf5b232d769b520bd7edf18f86addba5e16aea0ddc766966d1b4130b8fd3b5",
+        "source_id": 101
+      },
+      {
+        "actual_max_world_error_m": 3.798678316346837e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "9297b7e5cefe5f0462ee42414b96359855ee6c631d6e2335f090a9fedceecb7d",
+        "source_id": 102
+      },
+      {
+        "actual_max_world_error_m": 2.2440156122183197e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "ae2a1137026606536b99fa4081fdbc6add9ab89f9bde1fafcb11777a10b18ed8",
+        "source_id": 103
+      },
+      {
+        "actual_max_world_error_m": 1.0995459265306096e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "a66f383be0e4997f8e889427abc2ff3482da6301fbe1c6546da0f8ad0f79ea6f",
+        "source_id": 104
+      },
+      {
+        "actual_max_world_error_m": 1.9392670802531597e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "073ad83d5d449fd2175e8137746b0f7c41311b42f1a70d6fa9e4ce95be9b86a9",
+        "source_id": 105
+      },
+      {
+        "actual_max_world_error_m": 1.4421474014980618e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "645bbc22c89c0347bac940de1fcd8ab2a2295b23f42c1f20229984cb8a11514e",
+        "source_id": 106
+      },
+      {
+        "actual_max_world_error_m": 1.7951278241667978e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "f6b205b4b5bb251781b2e3ad1fbc53d35c6dccdae24c1ceeff9123b97dfb0c9c",
+        "source_id": 107
+      },
+      {
+        "actual_max_world_error_m": 1.9010725216261903e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "9b94f6560e43d963ce4b9e994f8c9dba7624b69d37ee36098ea27c8c00299aab",
+        "source_id": 108
+      },
+      {
+        "actual_max_world_error_m": 8.335007684046047e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "5163738780194a5dfa1238c3de5ad0292d557f83906f76898f6cac1b34292fe1",
+        "source_id": 113
+      },
+      {
+        "actual_max_world_error_m": 9.179859705721327e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "5bfba9dc281394022b2ad3aa53fe080a67e6e7edc2d76ad3f50185e7b07d4832",
+        "source_id": 114
+      },
+      {
+        "actual_max_world_error_m": 6.881353264986956e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "7179f6b86f6bd8a2137a58ae19945d8dcf3f08e89408761be73315c1eab945e7",
+        "source_id": 115
+      },
+      {
+        "actual_max_world_error_m": 3.842816731491894e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "11090c24c7cc4ca7f19b528050e91016f9d1a9df4a902bdf0549e27405e89f6e",
+        "source_id": 116
+      },
+      {
+        "actual_max_world_error_m": 4.4123702747089766e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "03f08401f9be972802103d7bcfccec21656f6ef43e5115528fbad3e58311fcd3",
+        "source_id": 118
+      },
+      {
+        "actual_max_world_error_m": 4.236038186888891e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "402e8b15df7845f4867dcf52c4277466f829b334e3cbb5fe161753888a8268e9",
+        "source_id": 119
+      },
+      {
+        "actual_max_world_error_m": 4.16936885017094e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "4d664ddf7b7335b5d1e2476fa24b1e63f388c2b18eeca8944a277c6da4a5d764",
+        "source_id": 120
+      },
+      {
+        "actual_max_world_error_m": 4.663497393808669e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "59639202e0397bedc6c5fd8307582450f7c69fc7b9937a86f9560bd70e0200d2",
+        "source_id": 121
+      },
+      {
+        "actual_max_world_error_m": 4.02688699052689e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "da428b39bdfa83c025490120bc86a106214d65fa018290c2aaa9ff3949aeeaa5",
+        "source_id": 122
+      },
+      {
+        "actual_max_world_error_m": 8.399870798925235e-10,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "13f1e0080a534d77188f090fa19d947efa58303aeaad3d2650a43ba0e5ed5529",
+        "source_id": 138
+      },
+      {
+        "actual_max_world_error_m": 6.260557627868479e-10,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "e3a200c848113f71a86bc0731dde19eeeb8c691e0153f4d649c7e99f876c0759",
+        "source_id": 139
+      },
+      {
+        "actual_max_world_error_m": 6.724338863506318e-10,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "899ec00bf705c5fa3a5bcb6b21697da7d6f3b86df26729009160a0f2eeba4aa8",
+        "source_id": 140
+      },
+      {
+        "actual_max_world_error_m": 1.1341237393658332e-09,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "9834a709f79fe62e579068159eb4c4bd58760fb0fd6094eb19b8e22988324e8c",
+        "source_id": 141
+      },
+      {
+        "actual_max_world_error_m": 7.737483986858251e-10,
+        "actual_scoped_physical_target": false,
+        "actual_world_vertices_sha256": "68139e888ec38f5165323f58b3848bf6d73fb1856486b98f9b6c1a2970b11d45",
+        "source_id": 142
+      },
+      {
+        "actual_max_world_error_m": 9.758546012927916e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "ca90451340fc14e5f20d99e0796ceb3f808e78a95c7c20dec4c3230ea858b86c",
+        "source_id": 59648
+      },
+      {
+        "actual_max_world_error_m": 8.7822569216911e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "1daac187f02df42ebe7f9fc9826c6f0562519e891391aca35b3fe33968986903",
+        "source_id": 59649
+      },
+      {
+        "actual_max_world_error_m": 3.306111118206445e-08,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "2c3cdefbbf100a4b70f978e21305d83794a6fac5262811ec910d7390b1c040d1",
+        "source_id": 59650
+      },
+      {
+        "actual_max_world_error_m": 5.74267874919876e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "fae73355adce015ae95846ac35db9306ddf55bf2c26b64e6512c33b1b6d9ee16",
+        "source_id": 59651
+      },
+      {
+        "actual_max_world_error_m": 2.9396361539424376e-08,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "11f3fa44e2644bd7b628cf4fb245d715ccbb52500420aab3dfadcb21ad963dd4",
+        "source_id": 59652
+      },
+      {
+        "actual_max_world_error_m": 5.54656909290685e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "1c0fa8a5b9ebf91f4e13821f1bff347ed47c3e271d224602ab256d352fee34c4",
+        "source_id": 59653
+      },
+      {
+        "actual_max_world_error_m": 1.6727838225705227e-08,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "d87291ae8721c493ce0ed69d2286e59190bab4f0301b63e696cedffae8899f74",
+        "source_id": 59654
+      },
+      {
+        "actual_max_world_error_m": 1.3298399603733912e-08,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "b55af14804b3c4917ba809ce73ceb58b069f94851a8e7a5de86ffd045678d3c0",
+        "source_id": 59655
+      },
+      {
+        "actual_max_world_error_m": 7.3744483852777876e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "16549c0c773f1dcb3e0197a4fb3f15ed728f876715d0e8ef19699ce97f5becc5",
+        "source_id": 59656
+      },
+      {
+        "actual_max_world_error_m": 9.425668356932704e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "6cc80ca96fe3ddf8d61fb6645a04bd858ea5ce9ece18c266be542b5893ec807e",
+        "source_id": 59657
+      },
+      {
+        "actual_max_world_error_m": 8.238824900086428e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "686f9c5a466ab07a437947a82f966acc3906660acf2911af24f220fc907ec0f1",
+        "source_id": 59658
+      },
+      {
+        "actual_max_world_error_m": 1.011169281639468e-08,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "c2f0c76c225f101f2092ea52aef1dc80bc504ac8719f7112935d66f09b99ea28",
+        "source_id": 59659
+      },
+      {
+        "actual_max_world_error_m": 9.427274294537824e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "8d56698600f951ca2f1582c155180135f761c3675c24789c72ae5da02c19084a",
+        "source_id": 59660
+      },
+      {
+        "actual_max_world_error_m": 6.595574475465327e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "0d59f6fe1effedee14172c74d9ac70fc9c83fd3c795d4c97a8fecc65d369c752",
+        "source_id": 59661
+      },
+      {
+        "actual_max_world_error_m": 5.915179901450074e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "89495bbb5845fd13954f88be652af637ba0797c0f067117e95a88449e0fa6424",
+        "source_id": 59662
+      },
+      {
+        "actual_max_world_error_m": 7.438473004217627e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "32399be396df734b2c5d86a87b1b04d8a837781dfaf75c8dddb4d9c85890904d",
+        "source_id": 59663
+      },
+      {
+        "actual_max_world_error_m": 3.334484344197364e-08,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "d64d3fe21a1ba6c23677caef611caee7ef62b98c1b0ec273b9b62a6a49c45c75",
+        "source_id": 59664
+      },
+      {
+        "actual_max_world_error_m": 8.521109373660352e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "7a0928a642cfb5d03c60765ea5a7cefab835c7a75183485ac01ec3cb8d51531c",
+        "source_id": 59665
+      },
+      {
+        "actual_max_world_error_m": 7.100296239848092e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "6ad1c4a7a6a7a1caff7ff9f441566f6632f27f10336f06d71d91b9ae63a9fbac",
+        "source_id": 59666
+      },
+      {
+        "actual_max_world_error_m": 7.367826682092016e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "800b56e470aa0e710939b3b0ab6f68ecb0f8a93444626fa35cfe490bd7a7622a",
+        "source_id": 59667
+      },
+      {
+        "actual_max_world_error_m": 1.524183942946955e-08,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "9f904e0b89c4c6c2f3ac840d120ed779177523b3df3149f99d4fdf31178df276",
+        "source_id": 83128
+      },
+      {
+        "actual_max_world_error_m": 4.77897005302097e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "e9e323e620e361ea5e616c9614fc90dac2bda18868e669b8f25fc745de4b44bb",
+        "source_id": 83129
+      },
+      {
+        "actual_max_world_error_m": 7.890152767253689e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "3d9875ffc72c6d02a098988abf6b0b69bca44ee40434c709a20800d11c55ddbb",
+        "source_id": 83130
+      },
+      {
+        "actual_max_world_error_m": 3.288341354767965e-08,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "1d21e7506c88d5430276d33678fdb117be34f245424840eb0e5db5dffe17ec39",
+        "source_id": 83131
+      },
+      {
+        "actual_max_world_error_m": 6.756558909581933e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "528ea2dbc35c51bdb381f50039b0d4428d625f6dc22b5b1c9073b02fb9db9882",
+        "source_id": 83132
+      },
+      {
+        "actual_max_world_error_m": 9.749214158194519e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "ccb78b33e474f6ec093e3aee14de566e6f9004cd21a94c07cf6e43389f6e2933",
+        "source_id": 83133
+      },
+      {
+        "actual_max_world_error_m": 1.6629406032753202e-08,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "8918fef6248e47f94344d4b952345a9c4b2b50af051645dfe84d7db3ec99f183",
+        "source_id": 83134
+      },
+      {
+        "actual_max_world_error_m": 8.99065422110823e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "0689f7a8ad6cff34404c2bcc69a57e8e6889c7180bf6415cc23f161392e5fa1e",
+        "source_id": 83135
+      },
+      {
+        "actual_max_world_error_m": 1.6369283151185243e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "eb0a5951c42b8e7fa1b13ae0a8e3c38e5880bc77a7140db06d4e497dd198df09",
+        "source_id": 83136
+      },
+      {
+        "actual_max_world_error_m": 5.34794322715193e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "97d77beabc3d6d5fb26d3a171dea87bab4dc1f54c7f2eb8b3f4a22253ee9dd76",
+        "source_id": 83137
+      },
+      {
+        "actual_max_world_error_m": 2.234203294593229e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "b298bc255eb1752ee3854f16762b4535683c17ac775234451d5d79de0c6c174e",
+        "source_id": 83138
+      },
+      {
+        "actual_max_world_error_m": 5.517930168341678e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "d19714d0933d811c0187a2a792433eaa6bac65a94a3240cc4ab6da9abdbf9bcd",
+        "source_id": 83142
+      },
+      {
+        "actual_max_world_error_m": 1.071541272379406e-09,
+        "actual_scoped_physical_target": true,
+        "actual_world_vertices_sha256": "92b888c0d2707ee56d11a1bbce9c5e8a3bf4ef0f125e2c33ff63fb5dcc2053ae",
+        "source_id": 83143
+      }
+    ],
+    "actual_native_root_grade_rays": 1622,
+    "actual_native_root_rows": [
+      {
+        "actual_distal_tip_grade_m": -0.04271796718239784,
+        "actual_floating": 0,
+        "actual_visible_grade_stations": 4,
+        "axis": 1
+      },
+      {
+        "actual_distal_tip_grade_m": -0.04634794592857361,
+        "actual_floating": 0,
+        "actual_visible_grade_stations": 4,
+        "axis": 2
+      },
+      {
+        "actual_distal_tip_grade_m": -0.03894675523042679,
+        "actual_floating": 0,
+        "actual_visible_grade_stations": 5,
+        "axis": 3
+      },
+      {
+        "actual_distal_tip_grade_m": -0.03567584976553917,
+        "actual_floating": 0,
+        "actual_visible_grade_stations": 4,
+        "axis": 4
+      },
+      {
+        "actual_distal_tip_grade_m": -0.04215092957019806,
+        "actual_floating": 0,
+        "actual_visible_grade_stations": 5,
+        "axis": 5
+      },
+      {
+        "actual_distal_tip_grade_m": -0.03698157146573067,
+        "actual_floating": 0,
+        "actual_visible_grade_stations": 5,
+        "axis": 6
+      },
+      {
+        "actual_distal_tip_grade_m": -0.036038320511579514,
+        "actual_floating": 0,
+        "actual_visible_grade_stations": 5,
+        "axis": 7
+      }
+    ],
+    "actual_native_source_leaf_count": 99,
+    "actual_native_terrain_sha256": "aa488f0f53e0c203f27a333e52fc00e58f76a6eda69579a6eb9d109c70686ba4",
+    "actual_original_native_grass_blades": 2444,
+    "actual_other_source_peers_not_globally_certified": 56,
+    "actual_scoped_physical_target_count": 43,
+    "actual_wood_key_sha256": "58c1d8868db59ccfeff251c584fcb611bdadb09a85e582a2b77afb1e914fabb5"
+  },
+  "schema": "anuxeve.ginkgo.dec28.actual_0345.native_larger_retirement_static_specimen",
+  "scope": "Distinct larger Ginkgo .345 actual static scene; 99 source fans including 14 additionally requalified full-size senescing actors and 43 physically source-scoped targets and 56 remaining peers not globally certified, exact current source bark, terrain, original meadow. Prior .236 optics/master preserved, no continuous contact, full lifecycle, production or artist acceptance."
+}

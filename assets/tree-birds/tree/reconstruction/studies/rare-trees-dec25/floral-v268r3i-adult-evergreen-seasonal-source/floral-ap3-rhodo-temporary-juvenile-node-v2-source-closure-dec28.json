@@ -1,0 +1,40 @@
+{
+  "scope": "Actual f145 temporary juvenile role and original node clock. Centerline prior source held, new true perimeter mount all three petioles and visible neighbor source pass. Native, other dates, legacy native curve surfaces remain held.",
+  "files": [
+    {
+      "path": "floral_ap3_rhodo_temporary_juvenile_node_dec28.py",
+      "bytes": 2917,
+      "sha256": "3afbc263c6ce86a204e414cb160d1785e4380780b2d29e9d71c61b2e22915154"
+    },
+    {
+      "path": "audit_floral_ap3_rhodo_temporary_juvenile_node_dec28.py",
+      "bytes": 2929,
+      "sha256": "c800354ed9d53be745f2d85819c30d05457b9843d1a1154be196b5a15f491702"
+    },
+    {
+      "path": "floral-ap3-rhodo-temporary-juvenile-node-f145-dec28-proof.json",
+      "bytes": 24321,
+      "sha256": "d9c079e8f417365fcdc9f5b992ebed7175b9294da3e2ddc8b632f66f7cb6d538"
+    },
+    {
+      "path": "floral_ap3_rhodo_temporary_juvenile_node_v2_dec28.py",
+      "bytes": 2512,
+      "sha256": "2bc4254f9308c9bcecd810e994c3d280f3ab65719504fb0780f39cf5153e3438"
+    },
+    {
+      "path": "audit_floral_ap3_rhodo_temporary_juvenile_node_v2_dec28.py",
+      "bytes": 3080,
+      "sha256": "dc134f41d9120a8bf84d1ff61564e6b6f39098f312160a9877571c794501ce19"
+    },
+    {
+      "path": "floral-ap3-rhodo-temporary-juvenile-node-f145-v2-dec28-proof.json",
+      "bytes": 5231,
+      "sha256": "84bf78e02a0c4491981c6ff19552f5380306856cedf3bcecbcda007b266ba8d6"
+    },
+    {
+      "path": "floral-ap3-rhodo-temporary-juvenile-node-f145-v2-each-petiole-dec28-proof.json",
+      "bytes": 799,
+      "sha256": "3f4369ea245e4156924b003794cb0477ced3cdd7b44d9d8ba93d0c2909deeca4"
+    }
+  ]
+}

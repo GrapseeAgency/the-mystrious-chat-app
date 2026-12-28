@@ -1,0 +1,32 @@
+{
+  "actual_author_sha256": "b80565551b8bce56b50a7c9328f6f8aeddafb14eb1c3598c7e0f9371b96d6113",
+  "actual_independent_stock_sha256": "e7952796c38810986bfd5ddff483b9fea31c0df9fb279aa96d5be341a390837c",
+  "actual_native_camera_name": "Whole larger Ginkgo",
+  "age": 0.345,
+  "camera": "whole",
+  "camera_lens_mm": 52.0,
+  "camera_location_m": [
+    2.688361167907715,
+    -3.4564642906188965,
+    1.8486063480377197
+  ],
+  "camera_rotation_euler": [
+    1.4507803916931152,
+    1.6328925767084e-08,
+    0.6610432267189026
+  ],
+  "denoising": false,
+  "dimensions": [
+    360,
+    540
+  ],
+  "image_bytes": 258048,
+  "image_sha256": "9c9a11b91fca817b99adef7bcb307b1410ca664d52b2b2a409b4043d956ae228",
+  "master_sha256": "491c43fbc4cf64359802001da9c2e2727f1ad052c526bdb5f17a786dd223f65e",
+  "render_engine": "CYCLES CPU",
+  "samples": 16,
+  "schema": "anuxeve.ginkgo.dec28.independent-stock-matched-0345-retirement-native-static-draft-camera",
+  "scope": "Actual larger .345 Ginkgo specimen: 99 source fans (14 full-size retirement), 43 scoped physical targets and 56 other peers not globally certified. Distinct authored stage camera, previous .236 optics and held source remain preserved. No continuous/lifecycle or artistic acceptance.",
+  "season": 0.5,
+  "source_master_untouched": true
+}

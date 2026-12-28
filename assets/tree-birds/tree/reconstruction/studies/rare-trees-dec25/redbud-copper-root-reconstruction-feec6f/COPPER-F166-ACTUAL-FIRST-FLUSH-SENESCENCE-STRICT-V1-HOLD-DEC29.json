@@ -1,0 +1,11 @@
+{
+  "actualCandidateFoldHeld": true,
+  "actualExit": 124,
+  "actualFiniteRosterSHA256": "dc46953883c288431d7da4bb80f76ab9a3ee771e5895b642acc08c29d663bc55",
+  "actualOutputExists": false,
+  "actualStrictScriptSHA256": "5db06fb385b4dd51bac653b059470e8823728b57d1065ad545869eae15e13aa8",
+  "kind": "Actual all-21 old first-cohort f166 Copper strict curl audit stopped at unchanged 15s local wall cap; no completed strict result",
+  "nativeStarted": false,
+  "retryNotStarted": true,
+  "sourceOriginalUnchanged": true
+}
