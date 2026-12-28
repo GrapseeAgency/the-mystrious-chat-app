@@ -1,0 +1,17 @@
+{
+  "actual_prior_failure_log_sha256": "93412deefc4cec36715beb904ded1a03e230be7c612bdd976949911da999d6cb",
+  "baseline_guard_sha256": "900a497cc17fc3f9d8e31dba5b3635b96d1b5e902a505e9237dfec3015ad7f47",
+  "members": [
+    {
+      "path": "prepare_floral_dec28_future_draft_guard.py",
+      "sha256": "6c1b219f0a71e9053394a3b168ae183e3033c25951d955baa00ff43c511836ab",
+      "size_bytes": 6056
+    },
+    {
+      "path": "render_floral_dec28_future_undenoised_draft.py",
+      "sha256": "7ccc351d4f8b168458c5b3c33940294242a72c6814eb47b44755d3071ca4d377",
+      "size_bytes": 3421
+    }
+  ],
+  "scope": "future distinct improved Cam candidate un-denoised 24-sample native geometry draft recipe; no native execution; old rejected candidate explicitly excluded"
+}
