@@ -1,0 +1,138 @@
+{
+  "status": "ACTUAL_SOURCE_BOUNDS_AND_DISTINCT_CLOSE_DRAFT_READY_NO_NATIVE_RENDER",
+  "scope": "Actual f22 early specimen temporary secondary camera from selected physical bounds/leaf orientation. Original camera matrix/ortho unchanged and restored after draft; no source geometry/clock edits or native save. Single undenoised low-spp preview only.",
+  "source_camera_plan_sha256": "b8aea900bf34e740a586ed714e7c7c7c77e44eb55f72356f62d9b8f2a0b08d38",
+  "camera_plan": {
+    "side_sign": 1,
+    "elevation_deg": 55.0,
+    "camera_eye_m": [
+      -0.8184890073485869,
+      0.031735195529412466,
+      1.284207060054236
+    ],
+    "camera_target_m": [
+      0.0247363184788863,
+      -0.004052830628032246,
+      0.07887236606357854
+    ],
+    "camera_matrix_world": [
+      [
+        -0.04240365640913466,
+        0.8184152665558623,
+        -0.5730605390283239,
+        -0.8184890073485869
+      ],
+      [
+        -0.9991005604658302,
+        -0.03473504183287067,
+        0.024321738131405663,
+        0.031735195529412466
+      ],
+      [
+        0.0,
+        0.5735764363510463,
+        0.8191520442889918,
+        1.284207060054236
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ortho_scale_m": 0.36786049134409005,
+    "first_leaf_projected_span_px": [
+      46.419542734440526,
+      26.037923145741786
+    ],
+    "first_lamina_projected_triangle_area_sum_px2": 788.3433251578634,
+    "first_lamina_centroid_occlusion": [
+      {
+        "root": false,
+        "terrain": false,
+        "other_leaves": false
+      },
+      {
+        "root": false,
+        "terrain": false,
+        "other_leaves": false
+      },
+      {
+        "root": false,
+        "terrain": false,
+        "other_leaves": false
+      },
+      {
+        "root": false,
+        "terrain": false,
+        "other_leaves": false
+      },
+      {
+        "root": false,
+        "terrain": false,
+        "other_leaves": false
+      },
+      {
+        "root": false,
+        "terrain": false,
+        "other_leaves": false
+      }
+    ],
+    "visible_centroid_count": 6,
+    "score": 788.3433251578634
+  },
+  "actual_custody_pin_readback": [
+    {
+      "path": "render_dec28_system_silk_early_specimen_f22_close_undenoised_draft_v1.py",
+      "sha256": "e209b91026aa75caab0dd6f931082208a756caff3a0be34e1fbb82d40f684f93"
+    },
+    {
+      "path": "dec28-silk-early-specimen-native-v2/Persian-Silk-Early-Source-Specimen-v2.blend",
+      "sha256": "8cff7efb53c78408172491a8c7bc93e42962f9b417344a3b167095b78069cf90"
+    },
+    {
+      "path": "dec28-silk-early-specimen-native-v2/early-source-specimen-author-receipt.json",
+      "sha256": "7f9760ae3450b1ceaf8da916070b5af1b2c661a338517c509c429b976ffc75c8"
+    },
+    {
+      "path": "dec28-silk-early-specimen-native-v2/early-source-specimen-stock-receipt.json",
+      "sha256": "4e308c7020a38346006be1d657ec5234ca0cff39eaee816c141dffe07879af6a"
+    },
+    {
+      "path": "dec28-silk-early-specimen-source-input-v1/early-specimen-native-source-input.npz",
+      "sha256": "8ee623ef47b38602e76794d40366772aee10fb93acf4a77f8dbdfe8199ce64d4"
+    }
+  ],
+  "source_ordinary": [
+    {
+      "path": "render_dec28_system_silk_early_specimen_f22_close_undenoised_draft_v1.py",
+      "bytes": 6949,
+      "sha256": "e209b91026aa75caab0dd6f931082208a756caff3a0be34e1fbb82d40f684f93"
+    },
+    {
+      "path": "no_network_dec28_system_silk_early_f22_close_draft_exec_v1.py",
+      "bytes": 4154,
+      "sha256": "304887384679b3227fa45cda177f3e478432a1727fd3bd3a3d4eca65e759ae55"
+    },
+    {
+      "path": "run_dec28_system_silk_early_f22_close_draft_guarded_v1.sh",
+      "bytes": 2562,
+      "sha256": "094b8d61957c102fcad90cdc3ef6c4402b4c5cded50e4f50455d66ccccdb98c3"
+    }
+  ],
+  "render_settings": {
+    "width": 384,
+    "height": 682,
+    "samples": 6,
+    "seed": 579,
+    "denoising": false,
+    "device": "CPU",
+    "engine": "CYCLES",
+    "compositing": false,
+    "sequencer": false
+  },
+  "original_security_resource_bounds_unchanged": true,
+  "root_command": "bash run_dec28_system_silk_early_f22_close_draft_guarded_v1.sh ROOT_COORDINATED_DEC28_SILK_EARLY_SPECIMEN_F22_CLOSE_UNDENOISED_DRAFT_ONLY",
+  "native_execution_performed": false
+}
