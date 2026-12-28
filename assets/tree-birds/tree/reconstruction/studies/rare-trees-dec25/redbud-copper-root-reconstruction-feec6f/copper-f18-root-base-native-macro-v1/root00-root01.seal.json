@@ -1,0 +1,62 @@
+{
+  "actualOpticReceiptSHA256": "b8bed012928d57f69991d273f7dca1116a34ddf12acd59fb48c142879f8ed23b",
+  "actualPNGBytes": 659843,
+  "actualPNGSHA256": "6bcba128a56bcbbb968a93e67b12171c666ce4eff0a15e6e437d0260a235dc57",
+  "artAccepted": false,
+  "guardLogSHA256": "648e078922ef3c2bcdd8d746b2942dce0657fd1eb3c766a8380f77f0dfb027b0",
+  "kind": "Actual original source specimen single macro draft",
+  "nativeSceneSHA256": "6066584193c7ef0ceeb16bf64fcb1b6618f40a4b07ed5ad5b5ac1165792dcdac",
+  "offlineChildProof": {
+    "capabilityRSSKiB": 9344,
+    "childFilters": 2,
+    "deniedNativeSyscalls": [
+      "socket",
+      "socketpair",
+      "connect",
+      "bind",
+      "listen",
+      "accept",
+      "accept4",
+      "sendto",
+      "sendmsg",
+      "sendmmsg",
+      "recvfrom",
+      "recvmsg",
+      "recvmmsg",
+      "shutdown",
+      "getsockname",
+      "getpeername",
+      "setsockopt",
+      "getsockopt",
+      "io_uring_setup",
+      "io_uring_enter",
+      "io_uring_register",
+      "pidfd_getfd",
+      "ptrace",
+      "bpf",
+      "setns",
+      "unshare"
+    ],
+    "environmentKeyCount": 21,
+    "nativeStarted": false,
+    "noNewPrivileges": 1,
+    "ordinarySocketProbesErrno": {
+      "AF_UNIX": 1,
+      "IPv4": 1,
+      "IPv6": 1,
+      "socketpair": 1
+    },
+    "outerFilters": 1,
+    "rawAddressLimitBytes": [
+      2684354560,
+      2684354560
+    ],
+    "seccompMode": 2,
+    "twoCPUIds": [
+      0,
+      1
+    ]
+  },
+  "view": "root00-root01",
+  "wholeMaster": false
+}

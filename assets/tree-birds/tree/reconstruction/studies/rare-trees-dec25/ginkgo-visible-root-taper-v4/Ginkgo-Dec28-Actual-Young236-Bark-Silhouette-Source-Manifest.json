@@ -1,0 +1,133 @@
+{
+  "actual_active_source_axes": 13,
+  "actual_all_potential_visible_source_faces_field_bound": true,
+  "actual_dormant_fragment_rows_inherited": 2873,
+  "actual_dormant_inheritance_max_distance_m": 0.0019309086954823072,
+  "actual_flow_max_norm_error": 5.960464477539063e-08,
+  "actual_original_bark_palette_sha256": "3165cb306535a35afc29c6e187a5b6a5f30b97caf7527ca63d391de99efdf3bc",
+  "actual_original_source_cache_sha256": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a",
+  "actual_potential_visible_source_faces": 13075,
+  "actual_primary_silhouette_rows": [
+    {
+      "actual_parent_aperture_rings": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "actual_primary_reach_m": 0.214619533502964,
+      "actual_primary_source_birth": 0.12,
+      "actual_proximal_to_parent_radius_ratio": 0.715175201964868,
+      "actual_shoot_rise_deg": 23.09723340536674,
+      "axis": 8
+    },
+    {
+      "actual_parent_aperture_rings": [
+        22,
+        23,
+        24
+      ],
+      "actual_primary_reach_m": 0.3157031166209425,
+      "actual_primary_source_birth": 0.13799999999999998,
+      "actual_proximal_to_parent_radius_ratio": 0.7149744309478105,
+      "actual_shoot_rise_deg": 30.137780594577517,
+      "axis": 9
+    },
+    {
+      "actual_parent_aperture_rings": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "actual_primary_reach_m": 0.28923679930572843,
+      "actual_primary_source_birth": 0.156,
+      "actual_proximal_to_parent_radius_ratio": 0.7115772438452344,
+      "actual_shoot_rise_deg": 25.58694357398433,
+      "axis": 10
+    },
+    {
+      "actual_parent_aperture_rings": [
+        27,
+        28
+      ],
+      "actual_primary_reach_m": 0.19295893057814315,
+      "actual_primary_source_birth": 0.174,
+      "actual_proximal_to_parent_radius_ratio": 0.6528970149374026,
+      "actual_shoot_rise_deg": 37.264553661112906,
+      "axis": 11
+    }
+  ],
+  "actual_root_site_rows": 1622,
+  "actual_source_key_sha256": "b9c06678c79266de182119521f91cfb738feb783ce64b1cdae55eeb590d2e9d0",
+  "actual_visible_axis_and_parent_collar_material_rows": 13093,
+  "members": {
+    "AxisBirth.f32le": {
+      "bytes": 2119960,
+      "sha256": "e437e55a4937cc0222260672e46b9bd95e102ee195e71b774c6974d5df3b0441"
+    },
+    "Flow.f32le": {
+      "bytes": 6359880,
+      "sha256": "528edd72f8e8d9e25576e3fe2b9ade89af262803f22f20fa3e5eb4d06b3d21ad"
+    },
+    "MaterialActive.u8": {
+      "bytes": 529990,
+      "sha256": "3282832d9f30ba49352a0328bbc79639cc82e55cc1e8481e06685e80b01654a5"
+    },
+    "RootSite.f32le": {
+      "bytes": 2119960,
+      "sha256": "ec059af2a3aca8b3141a3ff285d71ce487f6d812ed79002409f7a5880f0fdeea"
+    },
+    "SourceOrder.f32le": {
+      "bytes": 2119960,
+      "sha256": "bb71ea2a9d49886e6b233bddde48aec0e8bdd6e48f1e0b8f96af805ba3000bf6"
+    }
+  },
+  "native_proposed_millimetric_relief_m": [
+    0.00012,
+    8e-05,
+    4.5e-05,
+    5.5e-05
+  ],
+  "native_proposed_oriented_pigment_along_scale_m_inv": [
+    35.0,
+    48.0,
+    68.0,
+    56.0
+  ],
+  "native_proposed_oriented_pigment_cross_scale_m_inv": [
+    165.0,
+    190.0,
+    250.0,
+    220.0
+  ],
+  "native_young_bark_palette": [
+    [
+      132,
+      130,
+      119
+    ],
+    [
+      131,
+      125,
+      111
+    ],
+    [
+      138,
+      128,
+      102
+    ],
+    [
+      104,
+      97,
+      85
+    ]
+  ],
+  "references": [
+    "https://ask.ifas.ufl.edu/publication/ST274",
+    "https://www.arboretum.purdue.edu/explorer/plants/260/",
+    "https://research.fs.usda.gov/treesearch/32795"
+  ],
+  "schema": "anuxeve.ginkgo.dec28.actual_young236_bark_silhouette_source_fields_v2",
+  "scope": "Exact static actual source field rows and original axis birth clocks, real physical ring/loft flow. Inactive collapsed rows default; no sliding adult texture. Species-specific restrained young cortex candidate, not visual acceptance or mature bark V46/V57 replacement. Preserve actual irregular open juvenile Ginkgo scaffold; native shader and optic pending."
+}

@@ -1,0 +1,32 @@
+{
+  "actual_author_sha256": "5c5856d09f1c8f85b295b89c0276c5c3a3c3d57a51742574b967177906e7530e",
+  "actual_independent_stock_sha256": "e1db4a1da493af8f8c9c7d212467212994d90e84b90be63363ca6bdf1779fd1e",
+  "actual_native_camera_name": "Whole juvenile",
+  "age": 0.236,
+  "camera": "whole",
+  "camera_lens_mm": 52.0,
+  "camera_location_m": [
+    3.0,
+    -4.0,
+    1.7000000476837158
+  ],
+  "camera_rotation_euler": [
+    1.4219064712524414,
+    5.0190497091762154e-08,
+    0.6435011029243469
+  ],
+  "denoising": false,
+  "dimensions": [
+    360,
+    540
+  ],
+  "image_bytes": 253754,
+  "image_sha256": "5fc10318f50cc97fab3bd025a4f4019ca3ce6901f8b0dfa221ea3cc4993503d1",
+  "master_sha256": "a8f11002bb9153684fe28527f6d9cee75e6c9f79acf6adf534eb12ae21f02e86",
+  "render_engine": "CYCLES CPU",
+  "samples": 16,
+  "schema": "anuxeve.sweetgum.dec28.independent-stock-matched-native-static-v3-draft-camera",
+  "scope": "Actual corrected V3 newly authored static scene draft image; comparable prior V1 camera positions and lens retained, prior V1/V2 rejected images untouched. No full lifecycle, native previous master recovery, photoreal acceptance, or app claim.",
+  "season": 0.5,
+  "source_master_untouched": true
+}

@@ -1,0 +1,32 @@
+{
+  "OIDNUsed": false,
+  "actualNativeRendered": true,
+  "actualPNGBytes": 659843,
+  "actualPNGSHA256": "6bcba128a56bcbbb968a93e67b12171c666ce4eff0a15e6e437d0260a235dc57",
+  "artAccepted": false,
+  "cameraEuler": [
+    1.258677363395691,
+    -8.77411139299511e-08,
+    2.4679715633392334
+  ],
+  "cameraLocation": [
+    0.18000000715255737,
+    0.23000000417232513,
+    0.10499999672174454
+  ],
+  "cyclesSamples": 32,
+  "denoising": false,
+  "frame": 18,
+  "kind": "Actual reopened Copper f18 root-base native macro draft, not whole master",
+  "lensMM": 78.0,
+  "masterSHA256": "6066584193c7ef0ceeb16bf64fcb1b6618f40a4b07ed5ad5b5ac1165792dcdac",
+  "nativeSourceSavedOrChanged": false,
+  "originalCamera": "Root00-root01 actual basal junction macro",
+  "resolution": [
+    640,
+    800
+  ],
+  "stockSealSHA256": "b2394d8f57fac1b7dff7fedf4141c48aa89b8661c7274f246072833d36e342ec",
+  "twoCPUThreads": true,
+  "wholeMaster": false
+}
