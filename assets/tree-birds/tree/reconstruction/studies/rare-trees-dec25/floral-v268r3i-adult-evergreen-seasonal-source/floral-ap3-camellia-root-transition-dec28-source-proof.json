@@ -1,0 +1,486 @@
+{
+  "audit_sha256": "28ddba0803fc8eec27664d7d8c4f8fd72c440661aebd19c7ba08df785ce1a8b6",
+  "candidate_sha256": "1f80612079c87501af56d2eade47ace3d864e857bf56a5b678f17458d61680cb",
+  "kind": "Dec28 fresh source root transition; not original unsaved AP5 recovery",
+  "pass_local": true,
+  "rows": [
+    {
+      "basal_radius_m": 0.017825,
+      "frame": 105,
+      "new_faces_sha256": "6b24a792bf6beb2331dce9a38ded5b5522c1446f7a0704f3d056da7e5605a268",
+      "new_raw_sha256": "7910f9add58b670806b50f4784541b918ec6c71922b6fd212abb619681025ca2",
+      "original_raw_sha256": "417a4258a8854691f6a618a1e2376f54f7bbcbbdce50c6b15dc21928838ab528",
+      "root_doses": [
+        {
+          "fraction": 0.3333333333333333,
+          "new_crest_m": 0.0039215000000000005,
+          "old_crest_m": 0.005870521706833132,
+          "root": 4,
+          "whole_ring_lowering_m": 0.0019490217068331315
+        },
+        {
+          "fraction": 0.6666666666666666,
+          "new_crest_m": 0.00044562500000000006,
+          "old_crest_m": 0.0006613926701073518,
+          "root": 4,
+          "whole_ring_lowering_m": 0.00021576767010735172
+        },
+        {
+          "fraction": 0.3333333333333333,
+          "new_crest_m": 0.0034428109649637653,
+          "old_crest_m": 0.0034428109649637653,
+          "root": 6,
+          "whole_ring_lowering_m": 0.0
+        },
+        {
+          "fraction": 0.6666666666666666,
+          "new_crest_m": -0.0006561907955279734,
+          "old_crest_m": -0.0006561907955279734,
+          "root": 6,
+          "whole_ring_lowering_m": 0.0
+        }
+      ],
+      "roots": [
+        {
+          "axis": 4,
+          "checks": [
+            {
+              "after": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 64,
+                "self_contacts": 0,
+                "self_pair_tests": 79
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.001426834264069307,
+                "sampled_visible_radius_m": 0.07626485063968502
+              },
+              "before": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 65,
+                "self_contacts": 0,
+                "self_pair_tests": 169
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.0017267243021594392,
+                "sampled_visible_radius_m": 0.0814171515064958
+              },
+              "diagonal": 0,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            },
+            {
+              "after": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 82,
+                "self_contacts": 0,
+                "self_pair_tests": 80
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.0014270332631268344,
+                "sampled_visible_radius_m": 0.07626485063968502
+              },
+              "before": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 72,
+                "self_contacts": 0,
+                "self_pair_tests": 169
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.0017278290966425732,
+                "sampled_visible_radius_m": 0.0814171515064958
+              },
+              "diagonal": 1,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            }
+          ]
+        },
+        {
+          "axis": 6,
+          "checks": [
+            {
+              "after": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 122,
+                "self_contacts": 0,
+                "self_pair_tests": 530
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.0009272694791254055,
+                "sampled_visible_radius_m": 0.07393794095564596
+              },
+              "before": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 122,
+                "self_contacts": 0,
+                "self_pair_tests": 432
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.0009289784466233606,
+                "sampled_visible_radius_m": 0.0733922906990366
+              },
+              "diagonal": 0,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            },
+            {
+              "after": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 129,
+                "self_contacts": 0,
+                "self_pair_tests": 533
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.0009263508047511121,
+                "sampled_visible_radius_m": 0.07393794095564596
+              },
+              "before": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 131,
+                "self_contacts": 0,
+                "self_pair_tests": 432
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.0009274690141184853,
+                "sampled_visible_radius_m": 0.0733922906990366
+              },
+              "diagonal": 1,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            }
+          ]
+        }
+      ],
+      "topology": {
+        "connected": true,
+        "edges": 71450,
+        "euler": 2,
+        "faces": 35853,
+        "vertices": 35599
+      },
+      "unchanged_old_vertex_prefix": true,
+      "unchanged_organ_tracks": true
+    },
+    {
+      "basal_radius_m": 0.019575,
+      "frame": 115,
+      "new_faces_sha256": "6b24a792bf6beb2331dce9a38ded5b5522c1446f7a0704f3d056da7e5605a268",
+      "new_raw_sha256": "dbca6865f7fbf5aaecd0a77792e4dfae14f8d84bb38d136963eaa4454dcc9f6a",
+      "original_raw_sha256": "62f40d6c22055c6e668d2b9bffb8eb50a587cb5d3f07a6d99f76ff373c82dc51",
+      "root_doses": [
+        {
+          "fraction": 0.3333333333333333,
+          "new_crest_m": 0.0043064999999999996,
+          "old_crest_m": 0.008083955517156138,
+          "root": 4,
+          "whole_ring_lowering_m": 0.003777455517156138
+        },
+        {
+          "fraction": 0.6666666666666666,
+          "new_crest_m": 0.0004893749999999998,
+          "old_crest_m": 0.0024712410608990995,
+          "root": 4,
+          "whole_ring_lowering_m": 0.0019818660608990997
+        },
+        {
+          "fraction": 0.3333333333333333,
+          "new_crest_m": 0.0043064999999999996,
+          "old_crest_m": 0.005295917225946481,
+          "root": 6,
+          "whole_ring_lowering_m": 0.0009894172259464814
+        },
+        {
+          "fraction": 0.6666666666666666,
+          "new_crest_m": 0.000489375,
+          "old_crest_m": 0.0007554511023539967,
+          "root": 6,
+          "whole_ring_lowering_m": 0.00026607610235399666
+        }
+      ],
+      "roots": [
+        {
+          "axis": 4,
+          "checks": [
+            {
+              "after": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 58,
+                "self_contacts": 0,
+                "self_pair_tests": 73
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.0015785793636278315,
+                "sampled_visible_radius_m": 0.07756465801045932
+              },
+              "before": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 55,
+                "self_contacts": 0,
+                "self_pair_tests": 139
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.0021816336470228902,
+                "sampled_visible_radius_m": 0.08681718580733198
+              },
+              "diagonal": 0,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            },
+            {
+              "after": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 75,
+                "self_contacts": 0,
+                "self_pair_tests": 76
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.0015779860211611746,
+                "sampled_visible_radius_m": 0.07756465801045932
+              },
+              "before": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 64,
+                "self_contacts": 0,
+                "self_pair_tests": 142
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.002181814897331983,
+                "sampled_visible_radius_m": 0.08681718580733198
+              },
+              "diagonal": 1,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            }
+          ]
+        },
+        {
+          "axis": 6,
+          "checks": [
+            {
+              "after": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 115,
+                "self_contacts": 0,
+                "self_pair_tests": 436
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.0011829745459551325,
+                "sampled_visible_radius_m": 0.08012975894636758
+              },
+              "before": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 115,
+                "self_contacts": 0,
+                "self_pair_tests": 432
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.001268095746363787,
+                "sampled_visible_radius_m": 0.08063342624776547
+              },
+              "diagonal": 0,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            },
+            {
+              "after": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 121,
+                "self_contacts": 0,
+                "self_pair_tests": 435
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.0011822450040800804,
+                "sampled_visible_radius_m": 0.08012975894636758
+              },
+              "before": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 121,
+                "self_contacts": 0,
+                "self_pair_tests": 432
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.0012668701182424254,
+                "sampled_visible_radius_m": 0.08063342624776547
+              },
+              "diagonal": 1,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            }
+          ]
+        }
+      ],
+      "topology": {
+        "connected": true,
+        "edges": 71450,
+        "euler": 2,
+        "faces": 35853,
+        "vertices": 35599
+      },
+      "unchanged_old_vertex_prefix": true,
+      "unchanged_organ_tracks": true
+    },
+    {
+      "basal_radius_m": 0.0243505008,
+      "frame": 129,
+      "new_faces_sha256": "6b24a792bf6beb2331dce9a38ded5b5522c1446f7a0704f3d056da7e5605a268",
+      "new_raw_sha256": "b4fd0b4b97a20a6dc1b0406dc126b53b8157423c00a625fcc4ea395194c2a14e",
+      "original_raw_sha256": "8d3e7b9a7b152576d7fac6a16f1c44d70b330f42e8383e874eeb9be654f44eb3",
+      "root_doses": [
+        {
+          "fraction": 0.3333333333333333,
+          "new_crest_m": 0.005357110176,
+          "old_crest_m": 0.010864160187071762,
+          "root": 4,
+          "whole_ring_lowering_m": 0.005507050011071762
+        },
+        {
+          "fraction": 0.6666666666666666,
+          "new_crest_m": 0.0006087625200000002,
+          "old_crest_m": 0.004453933541824521,
+          "root": 4,
+          "whole_ring_lowering_m": 0.003845171021824521
+        },
+        {
+          "fraction": 0.3333333333333333,
+          "new_crest_m": 0.005357110176,
+          "old_crest_m": 0.010209623036155618,
+          "root": 6,
+          "whole_ring_lowering_m": 0.0048525128601556175
+        },
+        {
+          "fraction": 0.6666666666666666,
+          "new_crest_m": 0.0006087625200000002,
+          "old_crest_m": 0.004435839287567368,
+          "root": 6,
+          "whole_ring_lowering_m": 0.0038270767675673677
+        }
+      ],
+      "roots": [
+        {
+          "axis": 4,
+          "checks": [
+            {
+              "after": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 57,
+                "self_contacts": 0,
+                "self_pair_tests": 81
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.0017337579558052638,
+                "sampled_visible_radius_m": 0.08201751512898876
+              },
+              "before": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 55,
+                "self_contacts": 0,
+                "self_pair_tests": 108
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.0024761256782404747,
+                "sampled_visible_radius_m": 0.09018312599266885
+              },
+              "diagonal": 0,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            },
+            {
+              "after": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 74,
+                "self_contacts": 0,
+                "self_pair_tests": 83
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.0017317194288029676,
+                "sampled_visible_radius_m": 0.08201751512898876
+              },
+              "before": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 65,
+                "self_contacts": 0,
+                "self_pair_tests": 112
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.0024755689066013197,
+                "sampled_visible_radius_m": 0.09018312599266885
+              },
+              "diagonal": 1,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            }
+          ]
+        },
+        {
+          "axis": 6,
+          "checks": [
+            {
+              "after": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 113,
+                "self_contacts": 0,
+                "self_pair_tests": 290
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.0014089090500050566,
+                "sampled_visible_radius_m": 0.0812928736555063
+              },
+              "before": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 113,
+                "self_contacts": 0,
+                "self_pair_tests": 421
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.0019499749113577188,
+                "sampled_visible_radius_m": 0.08895430467366323
+              },
+              "diagonal": 0,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            },
+            {
+              "after": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 120,
+                "self_contacts": 0,
+                "self_pair_tests": 291
+              },
+              "after_exposed": {
+                "sampled_clipped_area_m2": 0.001406461531048184,
+                "sampled_visible_radius_m": 0.0812928736555063
+              },
+              "before": {
+                "outside_face_contact_ids": [],
+                "outside_pair_tests": 120,
+                "self_contacts": 0,
+                "self_pair_tests": 421
+              },
+              "before_exposed": {
+                "sampled_clipped_area_m2": 0.0019511155534180536,
+                "sampled_visible_radius_m": 0.08895430467366323
+              },
+              "diagonal": 1,
+              "new_outside_face_ids": [],
+              "pass_contact": true
+            }
+          ]
+        }
+      ],
+      "topology": {
+        "connected": true,
+        "edges": 71450,
+        "euler": 2,
+        "faces": 35853,
+        "vertices": 35599
+      },
+      "unchanged_old_vertex_prefix": true,
+      "unchanged_organ_tracks": true
+    }
+  ],
+  "scope": "three actual AP3 juvenile dates; both diagonals local source body only; no continuous/native/art acceptance",
+  "source_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "species": "camellia-japonica",
+  "strength": 1.0
+}
