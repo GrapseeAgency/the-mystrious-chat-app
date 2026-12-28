@@ -1,0 +1,41 @@
+#!/usr/bin/python3
+from pathlib import Path
+import argparse,fcntl,hashlib,json,os,re,subprocess,sys,time
+HERE=Path(__file__).resolve().parent;sys.dont_write_bytecode=True
+P=HERE/'run_euc_v705_installed432_f423_scope_fix_only.py';assert P.is_file()and not P.is_symlink()and hashlib.sha256(P.read_bytes()).hexdigest()=='38ef5c523418c6a9379ed1996a8ce3fe71cf420c278f916a9693e3c3a5783592'
+sys.path.insert(0,str(HERE));import run_euc_v705_installed432_f423_scope_fix_only as prior
+old=prior.old;M=prior.M;M_SHA=prior.prior.MASTER_SHA;B_STOCK=prior.STOCK;B_STOCK_SHA='53540dbbd6bdce9e5f9c0597ea418cb330d531ac9cdb15ca8745d14bf6f1d70e';B_LOG_SHA='a454a99bf2286ffafc525689ca579b58289c358d55740095aafd4dc8663937cd';H=HERE/'native_v706_current_f423_three_lip_specimen.py';E=HERE/'native_v706_f423_specimen_entry.py';O=old.W/'euc-dec28-v706-fresh-current-f423-specimen-v1';M2=O/'Eucalyptus-V706-Three-Admitted-Lips-F423-Installed432.blend';AUTH=O/'current-specimen-author-seal.json';STOCK=O/'current-specimen-reopen-seal.json';ALOG=O/'current-specimen-author.log';SLOG=O/'current-specimen-reopen.log'
+PINS={'derive_v701_current_actual_isometric_row_strip.py':'a717c09c38a96de7f51b039bc07ec88f8f41b17b36aadf90625a68e80ef9ce56','derive_v702_current_actual_midsurface_normal_transport.py':'82d4291e2b58ec3f073c9d824ac6a81f7b8fa07ad88c4513cd3aae363b26e716','compose_v703_current_date_three_admitted_lips.py':'ad086b7a2abcaf36a3a81b0257bd7c6e32af334307da92aa3f33fb8fc55f0d7d','audit_v702_current_actual_three_lip_host_adjacent.py':'41d548b07e5e68b0981b861314fbd9f434f090557fbf407635bba6f8e6fef3d6','audit_v702_current_actual_three_lip_signed_self.py':'816648ddce537890da5a34e7e5468576794b3a449857ee9bf1cb847b42412d87'}
+PERMIT={'author':'ROOT_COORDINATED_EUC_V706_F423_SPECIMEN_AUTHOR_ONCE','reopen':'ROOT_COORDINATED_EUC_V706_F423_SPECIMEN_REOPEN_ONCE'}
+def check(h,e):
+ context=prior.check();old.exact(B_STOCK,B_STOCK_SHA);old.exact(prior.LOG,B_LOG_SHA);old.exact(M,M_SHA,38298041);old.exact(H,h);old.exact(E,e)
+ for n,pin in PINS.items():old.exact(HERE/n,pin)
+ b=json.loads(B_STOCK.read_bytes());old.require(b['actual_fresh_independent_f423_stock_pass']and b['master_sha256']==M_SHA and b['author_seal_sha256']==prior.prior.AUTHOR_SHA and b['reopen_log_sha256']==B_LOG_SHA and b['source_closure']==context and b['specimen_correction_pending']and not b['historical_native_recovered'],'actual sealed V705 baseline f423 stock')
+ return {'baseline_source_closure':context,'baseline_master_sha256':M_SHA,'baseline_stock_seal_sha256':B_STOCK_SHA,'helper_sha256':h,'entry_sha256':e,'three_lip_source_pins':PINS}
+def run(mode,tail,wall,log,context,scene):
+ sub=O/(mode+'-environment');old.fresh(sub,log);sub.mkdir(mode=0o700)
+ for n in ('home','tmp','config','cache'):(sub/n).mkdir(mode=0o700)
+ env={'PATH':'/usr/bin:/bin','LANG':'C.UTF-8','HOME':str(sub/'home'),'TMPDIR':str(sub/'tmp'),'BLENDER_USER_CONFIG':str(sub/'config'),'XDG_CACHE_HOME':str(sub/'cache'),'OMP_NUM_THREADS':'2','OPENBLAS_NUM_THREADS':'1','MKL_NUM_THREADS':'1','SDL_AUDIODRIVER':'dummy'}
+ cmd=['/usr/bin/timeout','--kill-after=9s',str(wall)+'s','/usr/bin/nice','-n8','/usr/bin/python3','-I','-B',str(old.N),'--disable-autoexec','--factory-startup','--background',str(scene),'--threads','2','--python-exit-code','17','-P',str(E),'--',*map(str,tail)]
+ with log.open('x')as f:
+  f.write(json.dumps({'mode':mode,'source_closure':context,'resources':old.info(),'wall_seconds':wall,'native_caps':{'AS_bytes':7*1024**3,'CPU_soft_hard_s':[280,300],'file_size_bytes':512*1024**2,'nofile':512,'core':0,'threads':2},'scope':'current f423 only, original baseline immutable, no historical recovery'},sort_keys=True)+'\n');f.flush();t=time.monotonic();rc=subprocess.run(cmd,stdin=subprocess.DEVNULL,stdout=f,stderr=subprocess.STDOUT,cwd=O,env=env,close_fds=True).returncode;f.write(json.dumps({'exit':rc,'wall_seconds':round(time.monotonic()-t,3)})+'\n')
+ old.require(rc==0,'current specimen child exit '+str(rc)+'; preserve held source/baseline/log, no automatic retry');txt=log.read_text(errors='replace');old.require(txt.count('FRESH_INSTALLED432_EUC_OFFLINE_GUARD_OK')==1 and not any(k in txt for k in ('Error in PyDriver','BPY_driver_exec: restricted','Traceback (most recent')),'same offline/driver guard');reports=[]
+ for line in txt.splitlines():
+  if line.startswith('{'):
+   try:reports.append(json.loads(line))
+   except json.JSONDecodeError:pass
+ return reports
+def main():
+ old.require(sys.flags.isolated and not sys.flags.optimize,'use python3 -I -B');p=argparse.ArgumentParser();p.add_argument('mode',choices=PERMIT);p.add_argument('--permit',required=True);p.add_argument('--helper-sha',required=True);p.add_argument('--entry-sha',required=True);a=p.parse_args();old.require(a.permit==PERMIT[a.mode]and all(re.fullmatch('[0-9a-f]{64}',s)for s in (a.helper_sha,a.entry_sha)),'exact source pins and distinct root permit');os.umask(0o077);check(a.helper_sha,a.entry_sha)
+ with open('/tmp/anuxeve-native.lock','a+')as lane:
+  try:fcntl.flock(lane,fcntl.LOCK_EX|fcntl.LOCK_NB)
+  except BlockingIOError:raise SystemExit('HELD: shared native lane busy')
+  context=check(a.helper_sha,a.entry_sha)
+  if a.mode=='author':
+   old.fresh(O);O.mkdir(mode=0o700);old.fresh(M2,AUTH,ALOG);reports=run('author',['author',M2,'ROOT_COORDINATED_EUC_V706_NATIVE_CURRENT_DATE_SPECIMEN_AUTHOR_ONLY'],240,ALOG,context,M)
+   old.require(M2.is_file()and not M2.is_symlink()and 0<M2.stat().st_size<=512*1024**2,'actual distinct specimen output missing');h=old.H(M2);q=[r for r in reports if r.get('actual_native_candidate_ready')and r.get('actual_specimen_sha256')==h and r.get('actual_specimen_bytes')==M2.stat().st_size and r.get('original_baseline_master_sha256')==M_SHA and r.get('original_baseline_stock_seal_sha256')==B_STOCK_SHA and r.get('actual_frame')==423 and r.get('actual_date')==203. and r.get('actual_age')==27.5 and r.get('actual_wind')==.58 and set(r.get('actual_three_lips',[]))=={1001875,1002483,1001761} and r.get('actual_other_42_source_rows_exact')];old.require(len(q)==1,'actual three-lip author receipt absent');check(a.helper_sha,a.entry_sha)
+   old.write(AUTH,{'actual_specimen_author_pass':True,'actual_specimen_sha256':h,'actual_specimen_bytes':M2.stat().st_size,'baseline_master_sha256':M_SHA,'baseline_stock_seal_sha256':B_STOCK_SHA,'source_closure':context,'author_log_sha256':old.H(ALOG),'actual_author_report':q[0],'same_date_only':True,'independent_reopen_pending':True,'art_accepted':False});print(json.dumps({'actual_new_specimen_sha256':h,'author_seal_sha256':old.H(AUTH),'independent_reopen_pending':True},sort_keys=True));return
+  old.require(O.is_dir()and not O.is_symlink()and AUTH.is_file()and not AUTH.is_symlink(),'author seal required');q=json.loads(AUTH.read_bytes());old.require(q['actual_specimen_author_pass']and q['source_closure']==context and q['baseline_master_sha256']==M_SHA and q['baseline_stock_seal_sha256']==B_STOCK_SHA,'exact same route author seal');h=q['actual_specimen_sha256'];old.exact(M2,h,q['actual_specimen_bytes']);old.exact(ALOG,q['author_log_sha256']);old.fresh(STOCK,SLOG)
+  reports=run('reopen',['reopen',M2,h,AUTH,'ROOT_COORDINATED_EUC_V706_NATIVE_CURRENT_DATE_SPECIMEN_REOPEN_ONLY'],120,SLOG,context,M2);d=[r for r in reports if r.get('actual_native_candidate_ready')and r.get('actual_specimen_sha256')==h and r.get('original_baseline_master_sha256')==M_SHA and r.get('original_baseline_stock_seal_sha256')==B_STOCK_SHA and r.get('actual_same_delta_source_float32_sha256')==q['actual_author_report']['actual_delta_source_float32_sha256'] and r.get('actual_frame')==423 and r.get('actual_date')==203. and r.get('actual_age')==27.5 and r.get('actual_wind')==.58];old.require(len(d)==1,'actual independent specimen reopen report absent');old.exact(M2,h,q['actual_specimen_bytes']);check(a.helper_sha,a.entry_sha)
+  old.write(STOCK,{'actual_independent_specimen_reopen_pass':True,'actual_specimen_sha256':h,'baseline_master_sha256':M_SHA,'baseline_stock_seal_sha256':B_STOCK_SHA,'source_closure':context,'author_seal_sha256':old.H(AUTH),'reopen_log_sha256':old.H(SLOG),'actual_reopen_report':d[0],'same_date_only':True,'art_accepted':False});print(json.dumps({'actual_same_specimen_sha256':h,'reopen_seal_sha256':old.H(STOCK),'same_date_only':True},sort_keys=True))
+if __name__=='__main__':main()
