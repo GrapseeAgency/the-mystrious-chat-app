@@ -1,0 +1,16 @@
+{
+  "actual_source_date_poses": 494,
+  "actual_source_sites": 13,
+  "files": {
+    "audit_floral_ap3_camellia_preformed_leaf_temporal_dec28.py": {
+      "bytes": 3693,
+      "sha256": "5a3317c31bad26842406fb7930a9c9dc6c5149b30fa959aeaaa16bcf088d020d"
+    },
+    "floral-ap3-camellia-preformed-leaf-temporal-dec28-proof.json": {
+      "bytes": 120936,
+      "sha256": "ca289c9a5cd156632b0dcd6e682761c55d6ab4e6958d156d8e1848c4e96b38b9"
+    }
+  },
+  "native_acceptance": false,
+  "scope": "Actual original Cam13 preformed leaf donor shapes at original birth-to-17-day expansion integer/halfdate values; local physical blade length/breadth/area monotonic, no early full maturation and petiole exact. Contact/native separate."
+}

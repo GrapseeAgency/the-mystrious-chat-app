@@ -1,0 +1,719 @@
+{
+  "actualRows": [
+    {
+      "actualChangedTriangles": 186,
+      "actualMinimumAreaRatio": 0.00017598526604169988,
+      "actualMinimumNormalDot": -0.997612472166847,
+      "actualOldNormalFaults": [
+        {
+          "faceFan": [
+            21916,
+            1
+          ],
+          "originalVertexIDs": [
+            20877,
+            20890,
+            20889
+          ]
+        },
+        {
+          "faceFan": [
+            21922,
+            1
+          ],
+          "originalVertexIDs": [
+            20883,
+            20896,
+            20895
+          ]
+        },
+        {
+          "faceFan": [
+            21940,
+            1
+          ],
+          "originalVertexIDs": [
+            20901,
+            20914,
+            20913
+          ]
+        },
+        {
+          "faceFan": [
+            21946,
+            0
+          ],
+          "originalVertexIDs": [
+            20907,
+            20908,
+            20920
+          ]
+        },
+        {
+          "faceFan": [
+            21952,
+            0
+          ],
+          "originalVertexIDs": [
+            20913,
+            20914,
+            20926
+          ]
+        },
+        {
+          "faceFan": [
+            21958,
+            0
+          ],
+          "originalVertexIDs": [
+            20919,
+            20920,
+            20932
+          ]
+        },
+        {
+          "faceFan": [
+            49130,
+            1
+          ],
+          "originalVertexIDs": [
+            20890,
+            217569,
+            217568
+          ]
+        },
+        {
+          "faceFan": [
+            49131,
+            1
+          ],
+          "originalVertexIDs": [
+            20891,
+            217570,
+            217569
+          ]
+        },
+        {
+          "faceFan": [
+            49132,
+            1
+          ],
+          "originalVertexIDs": [
+            20892,
+            217571,
+            217570
+          ]
+        },
+        {
+          "faceFan": [
+            49133,
+            1
+          ],
+          "originalVertexIDs": [
+            20893,
+            217572,
+            217571
+          ]
+        },
+        {
+          "faceFan": [
+            49135,
+            0
+          ],
+          "originalVertexIDs": [
+            20895,
+            20907,
+            217574
+          ]
+        },
+        {
+          "faceFan": [
+            49135,
+            1
+          ],
+          "originalVertexIDs": [
+            20895,
+            217574,
+            217573
+          ]
+        },
+        {
+          "faceFan": [
+            49136,
+            0
+          ],
+          "originalVertexIDs": [
+            20907,
+            20919,
+            217575
+          ]
+        },
+        {
+          "faceFan": [
+            49136,
+            1
+          ],
+          "originalVertexIDs": [
+            20907,
+            217575,
+            217574
+          ]
+        },
+        {
+          "faceFan": [
+            49144,
+            1
+          ],
+          "originalVertexIDs": [
+            217568,
+            217583,
+            217582
+          ]
+        },
+        {
+          "faceFan": [
+            49145,
+            0
+          ],
+          "originalVertexIDs": [
+            217569,
+            217570,
+            217584
+          ]
+        },
+        {
+          "faceFan": [
+            49145,
+            1
+          ],
+          "originalVertexIDs": [
+            217569,
+            217584,
+            217583
+          ]
+        },
+        {
+          "faceFan": [
+            49146,
+            0
+          ],
+          "originalVertexIDs": [
+            217570,
+            217571,
+            217585
+          ]
+        },
+        {
+          "faceFan": [
+            49146,
+            1
+          ],
+          "originalVertexIDs": [
+            217570,
+            217585,
+            217584
+          ]
+        },
+        {
+          "faceFan": [
+            49147,
+            0
+          ],
+          "originalVertexIDs": [
+            217571,
+            217572,
+            217586
+          ]
+        },
+        {
+          "faceFan": [
+            49147,
+            1
+          ],
+          "originalVertexIDs": [
+            217571,
+            217586,
+            217585
+          ]
+        },
+        {
+          "faceFan": [
+            49149,
+            0
+          ],
+          "originalVertexIDs": [
+            217573,
+            217574,
+            217588
+          ]
+        },
+        {
+          "faceFan": [
+            49149,
+            1
+          ],
+          "originalVertexIDs": [
+            217573,
+            217588,
+            217587
+          ]
+        },
+        {
+          "faceFan": [
+            49150,
+            0
+          ],
+          "originalVertexIDs": [
+            217574,
+            217575,
+            217589
+          ]
+        },
+        {
+          "faceFan": [
+            49150,
+            1
+          ],
+          "originalVertexIDs": [
+            217574,
+            217589,
+            217588
+          ]
+        },
+        {
+          "faceFan": [
+            49157,
+            1
+          ],
+          "originalVertexIDs": [
+            217581,
+            217582,
+            217595
+          ]
+        },
+        {
+          "faceFan": [
+            49161,
+            0
+          ],
+          "originalVertexIDs": [
+            217584,
+            217585,
+            42565
+          ]
+        },
+        {
+          "faceFan": [
+            49166,
+            0
+          ],
+          "originalVertexIDs": [
+            217588,
+            217589,
+            42567
+          ]
+        },
+        {
+          "faceFan": [
+            49166,
+            1
+          ],
+          "originalVertexIDs": [
+            217588,
+            42567,
+            42566
+          ]
+        },
+        {
+          "faceFan": [
+            49167,
+            0
+          ],
+          "originalVertexIDs": [
+            217589,
+            217590,
+            42567
+          ]
+        },
+        {
+          "faceFan": [
+            49174,
+            0
+          ],
+          "originalVertexIDs": [
+            217594,
+            217595,
+            42569
+          ]
+        },
+        {
+          "faceFan": [
+            49175,
+            1
+          ],
+          "originalVertexIDs": [
+            217595,
+            42564,
+            42569
+          ]
+        }
+      ],
+      "fan": 0
+    },
+    {
+      "actualChangedTriangles": 186,
+      "actualMinimumAreaRatio": 0.00012915661449531459,
+      "actualMinimumNormalDot": -0.9670472120497536,
+      "actualOldNormalFaults": [
+        {
+          "faceFan": [
+            21916,
+            0
+          ],
+          "originalVertexIDs": [
+            20878,
+            20890,
+            20889
+          ]
+        },
+        {
+          "faceFan": [
+            21922,
+            0
+          ],
+          "originalVertexIDs": [
+            20884,
+            20896,
+            20895
+          ]
+        },
+        {
+          "faceFan": [
+            21940,
+            1
+          ],
+          "originalVertexIDs": [
+            20902,
+            20913,
+            20901
+          ]
+        },
+        {
+          "faceFan": [
+            21946,
+            0
+          ],
+          "originalVertexIDs": [
+            20908,
+            20920,
+            20919
+          ]
+        },
+        {
+          "faceFan": [
+            21952,
+            1
+          ],
+          "originalVertexIDs": [
+            20914,
+            20925,
+            20913
+          ]
+        },
+        {
+          "faceFan": [
+            21958,
+            1
+          ],
+          "originalVertexIDs": [
+            20920,
+            20931,
+            20919
+          ]
+        },
+        {
+          "faceFan": [
+            49131,
+            0
+          ],
+          "originalVertexIDs": [
+            20892,
+            217570,
+            217569
+          ]
+        },
+        {
+          "faceFan": [
+            49132,
+            0
+          ],
+          "originalVertexIDs": [
+            20893,
+            217571,
+            217570
+          ]
+        },
+        {
+          "faceFan": [
+            49132,
+            1
+          ],
+          "originalVertexIDs": [
+            20893,
+            217570,
+            20892
+          ]
+        },
+        {
+          "faceFan": [
+            49133,
+            0
+          ],
+          "originalVertexIDs": [
+            20894,
+            217572,
+            217571
+          ]
+        },
+        {
+          "faceFan": [
+            49133,
+            1
+          ],
+          "originalVertexIDs": [
+            20894,
+            217571,
+            20893
+          ]
+        },
+        {
+          "faceFan": [
+            49135,
+            0
+          ],
+          "originalVertexIDs": [
+            20907,
+            217574,
+            217573
+          ]
+        },
+        {
+          "faceFan": [
+            49135,
+            1
+          ],
+          "originalVertexIDs": [
+            20907,
+            217573,
+            20895
+          ]
+        },
+        {
+          "faceFan": [
+            49136,
+            0
+          ],
+          "originalVertexIDs": [
+            20919,
+            217575,
+            217574
+          ]
+        },
+        {
+          "faceFan": [
+            49136,
+            1
+          ],
+          "originalVertexIDs": [
+            20919,
+            217574,
+            20907
+          ]
+        },
+        {
+          "faceFan": [
+            49144,
+            0
+          ],
+          "originalVertexIDs": [
+            217569,
+            217583,
+            217582
+          ]
+        },
+        {
+          "faceFan": [
+            49144,
+            1
+          ],
+          "originalVertexIDs": [
+            217569,
+            217582,
+            217568
+          ]
+        },
+        {
+          "faceFan": [
+            49145,
+            0
+          ],
+          "originalVertexIDs": [
+            217570,
+            217584,
+            217583
+          ]
+        },
+        {
+          "faceFan": [
+            49145,
+            1
+          ],
+          "originalVertexIDs": [
+            217570,
+            217583,
+            217569
+          ]
+        },
+        {
+          "faceFan": [
+            49146,
+            0
+          ],
+          "originalVertexIDs": [
+            217571,
+            217585,
+            217584
+          ]
+        },
+        {
+          "faceFan": [
+            49146,
+            1
+          ],
+          "originalVertexIDs": [
+            217571,
+            217584,
+            217570
+          ]
+        },
+        {
+          "faceFan": [
+            49147,
+            0
+          ],
+          "originalVertexIDs": [
+            217572,
+            217586,
+            217585
+          ]
+        },
+        {
+          "faceFan": [
+            49147,
+            1
+          ],
+          "originalVertexIDs": [
+            217572,
+            217585,
+            217571
+          ]
+        },
+        {
+          "faceFan": [
+            49149,
+            0
+          ],
+          "originalVertexIDs": [
+            217574,
+            217588,
+            217587
+          ]
+        },
+        {
+          "faceFan": [
+            49149,
+            1
+          ],
+          "originalVertexIDs": [
+            217574,
+            217587,
+            217573
+          ]
+        },
+        {
+          "faceFan": [
+            49150,
+            0
+          ],
+          "originalVertexIDs": [
+            217575,
+            217589,
+            217588
+          ]
+        },
+        {
+          "faceFan": [
+            49150,
+            1
+          ],
+          "originalVertexIDs": [
+            217575,
+            217588,
+            217574
+          ]
+        },
+        {
+          "faceFan": [
+            49161,
+            0
+          ],
+          "originalVertexIDs": [
+            217585,
+            42565,
+            217584
+          ]
+        },
+        {
+          "faceFan": [
+            49166,
+            1
+          ],
+          "originalVertexIDs": [
+            217589,
+            42566,
+            217588
+          ]
+        },
+        {
+          "faceFan": [
+            49167,
+            0
+          ],
+          "originalVertexIDs": [
+            217590,
+            42567,
+            217589
+          ]
+        },
+        {
+          "faceFan": [
+            49174,
+            0
+          ],
+          "originalVertexIDs": [
+            217595,
+            42569,
+            217594
+          ]
+        }
+      ],
+      "fan": 1
+    }
+  ],
+  "artAccepted": false,
+  "held": true,
+  "kind": "First unchanged old source normal/area gate, actual f166 Copper prior candidate",
+  "nativeStarted": false,
+  "priorCandidateReceiptSHA256": "19f326f0b1e486fe89a40e910eb1af4e869e6533b78b5a4ce6387513a295fd08",
+  "strictContactPending": true
+}

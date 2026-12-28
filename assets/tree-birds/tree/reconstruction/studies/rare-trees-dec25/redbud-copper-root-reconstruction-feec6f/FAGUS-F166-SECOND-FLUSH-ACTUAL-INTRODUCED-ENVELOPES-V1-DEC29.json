@@ -1,0 +1,61 @@
+{
+  "actualIntroducedPeerIdentities": 0,
+  "actualIntroducedWoodIdentities": 3,
+  "actualRows": [
+    {
+      "actorReceiptIndex": 275,
+      "actualOriginalWoodFaceID": 27379,
+      "checks": [
+        {
+          "broadphase": 4,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 8,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 395,
+      "actualOriginalWoodFaceID": 21903,
+      "checks": [
+        {
+          "broadphase": 4,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 8,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 514,
+      "actualOriginalWoodFaceID": 23842,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 0,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    }
+  ],
+  "actualStrictContactRows": 0,
+  "allSharedPotentialRowsStillPending": true,
+  "artAccepted": false,
+  "held": false,
+  "kind": "Actual introduced broadphase identities only, explicit true Fagus ciliate body strict SAT; inherited broadphase identities untested",
+  "nativeStarted": false,
+  "priorReceiptSHA256": "ae9b9ff1b4487cf1e21e0106363469c2beb19970cf3b416f70ad0bba6ac18595"
+}

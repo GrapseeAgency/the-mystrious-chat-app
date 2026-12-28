@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Exact guarded f166 original 738 leaf roster, independent local opening
+source for second-growth individuals. Read actual positions from original
+source; conservative AABBs against actual source active wood and all peer
+leaves. This is preliminary broadphase only; no strict contact result.
+"""
+import argparse,json
+from pathlib import Path
+import numpy as np
+from readback_redbud_f82_compact_station_v4_1_dec28 import H,F,need
+from cercis_f166_second_flush_actual_leaf_age_source_dec29_v1 import donor,placed,source_world,local_fold
+HERE=Path(__file__).resolve().parent
+def main():
+ p=argparse.ArgumentParser();p.add_argument('receipt',type=Path);p.add_argument('npz',type=Path);p.add_argument('out',type=Path);a=p.parse_args()
+ need(not a.out.exists() and H(a.receipt)=='126a9394866933677345a43f92300a46a3e56d2256e9efb9a1924b4d9de76678' and H(a.npz)=='7c23ad3c798d062fdd88354424b89f39d1d88b13ad05bac41fa34763aef517b3','exact original guarded f166 source')
+ Q=json.loads(a.receipt.read_text());rows=Q['actualAttachedLeafRows'];need(len(rows)==738 and Q['secondGrowthBirth152OrLaterPositiveActors']==232,'actual original later source actor roster')
+ O,C,faces,cat,blocks=donor();need(O.shape==C.shape==(2039,3) and len(faces)==2607,'prior exact true cordate donor topology')
+ # Body (blade only) source envelopes, not whole tubes.
+ blade=blocks['blade'];O=O[blade[0]:blade[1]];C=C[blade[0]:blade[1]]
+ with np.load(a.npz,allow_pickle=False) as d:ids=d['original_row_ids'];raw=d['source_xyz'];fids=d['source_active_face_ids'];off=d['source_polygon_offsets'];flat=d['source_original_polygon_vertices'];seats=d['actor_seat_xyz']
+ need(np.array_equal(seats,np.asarray([r['physicalSeat'] for r in rows])),'actual original source actor seats exact')
+ polys=[raw[np.searchsorted(ids,flat[l:r])].astype(float) for l,r in zip(off[:-1],off[1:])]
+ wl=np.array([p.min(0) for p in polys]);wh=np.array([p.max(0) for p in polys])
+ old=[];new=[];positive=[]
+ for i,r in enumerate(rows):
+  if r['originalScale']<=0:continue
+  P,R,s=source_world(r);o=O.astype(float)*s@R.T+P;n=placed(r,O,C);u=local_fold(r)
+  need(np.isfinite(o).all() and np.isfinite(n).all() and 0<=u<=1 and r['actualOwnerReach']>=r['originalRow']['seat'],'original source physical station and local clock')
+  if u==0:need(np.array_equal(o,n),'untargeted/full open original donor pose exact')
+  old.append((o.min(0),o.max(0)));new.append((n.min(0),n.max(0)));positive.append(i)
+ old=np.asarray(old);new=np.asarray(new);out=[]
+ for j,i in enumerate(positive):
+  r=rows[i];u=local_fold(r)
+  if u==0:continue
+  def wood(A):return set(map(int,fids[((wl<=A[1]+1e-9)&(wh>=A[0]-1e-9)).all(1)]))
+  def peer(A,k):
+   m=((A[:,0]<=A[k,1]+1e-9)&(A[:,1]>=A[k,0]-1e-9)).all(1);m[k]=False;return {positive[t] for t in np.flatnonzero(m)}
+  o=wood(old[j]);n=wood(new[j]);po=peer(old,j);pn=peer(new,j)
+  out.append({'actualOriginalActor':[r['group'],r['index']],'originalReceiptRowIndex':i,'originalBirth':r['originalRow']['birth'],'originalOpenSpan':r['openSpan'],'originalScale':r['originalScale'],'actualPhysicalSeat':r['physicalSeat'],'candidateLocalFold':u,'oldCandidateBodyAABB':[old[j].tolist(),new[j].tolist()],'oldWoodAABBPossibleFaceCount':len(o),'newWoodAABBPossibleFaceCount':len(n),'introducedPotentialWoodFaceIDs':sorted(n-o),'oldPeerAABBPossibleCount':len(po),'newPeerAABBPossibleCount':len(pn),'introducedPotentialPeerReceiptIDs':sorted(pn-po)})
+ report={'kind':'Actual original f166 second-growth leaf staging, existing true cordate candidate donor old shared-open versus local actor fold, actual raw source physical seats and full active wood body envelope screen; not strict SAT','actualOriginalReceiptSHA256':H(a.receipt),'actualOriginalSourceBundleSHA256':H(a.npz),'actualAllActorRows':len(rows),'actualPositiveActors':len(positive),'actualSecondGrowthPositiveActors':232,'actualCurrentlyOpeningNewActors':len(out),'actualRows':out,'actualNewPotentialWoodFaceCount':sum(len(r['introducedPotentialWoodFaceIDs']) for r in out),'actualNewPotentialLeafPeerRowCount':sum(len(r['introducedPotentialPeerReceiptIDs']) for r in out),'nonSecondGrowthSourceIdentical':True,'actualSourceBodyOnly':True,'strictSATAndTubeAndNativePending':True,'nativeStarted':False,'artAccepted':False}
+ a.out.write_text(json.dumps(report,sort_keys=True,indent=2)+'\n');print('CERCIS_F166_FLUSH_SOURCE',H(a.out),len(out),report['actualNewPotentialWoodFaceCount'],report['actualNewPotentialLeafPeerRowCount'])
+if __name__=='__main__':main()

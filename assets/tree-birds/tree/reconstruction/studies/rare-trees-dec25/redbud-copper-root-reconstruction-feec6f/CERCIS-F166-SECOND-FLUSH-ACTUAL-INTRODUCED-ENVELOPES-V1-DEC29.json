@@ -1,0 +1,511 @@
+{
+  "actualIntroducedPeerIdentities": 6,
+  "actualIntroducedWoodIdentities": 27,
+  "actualRows": [
+    {
+      "actorReceiptIndex": 86,
+      "actualOriginalWoodFaceID": 50658,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 0,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 86,
+      "actualOriginalWoodFaceID": 50659,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 0,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 86,
+      "actualOriginalWoodFaceID": 50660,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 0,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 176,
+      "actualOriginalPeerReceiptIndex": 372,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": "explicit triangles",
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 176,
+      "actualOriginalPeerReceiptIndex": 373,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": "explicit triangles",
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 184,
+      "actualOriginalPeerReceiptIndex": 185,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": "explicit triangles",
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 185,
+      "actualOriginalPeerReceiptIndex": 184,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": "explicit triangles",
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 196,
+      "actualOriginalWoodFaceID": 48881,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 0,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 196,
+      "actualOriginalWoodFaceID": 48882,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 0,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 196,
+      "actualOriginalWoodFaceID": 48883,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 0,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 226,
+      "actualOriginalWoodFaceID": 49462,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 0,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 226,
+      "actualOriginalWoodFaceID": 49463,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 0,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 226,
+      "actualOriginalWoodFaceID": 49464,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 0,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 236,
+      "actualOriginalWoodFaceID": 72975,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 0,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 270,
+      "actualOriginalWoodFaceID": 50298,
+      "checks": [
+        {
+          "broadphase": 8,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 4,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 270,
+      "actualOriginalWoodFaceID": 50299,
+      "checks": [
+        {
+          "broadphase": 4,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 8,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 270,
+      "actualOriginalWoodFaceID": 50304,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 0,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 277,
+      "actualOriginalWoodFaceID": 73887,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 0,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 277,
+      "actualOriginalWoodFaceID": 73891,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 0,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 277,
+      "actualOriginalWoodFaceID": 73892,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 0,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 343,
+      "actualOriginalWoodFaceID": 52336,
+      "checks": [
+        {
+          "broadphase": 14,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 11,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 343,
+      "actualOriginalWoodFaceID": 52337,
+      "checks": [
+        {
+          "broadphase": 8,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 8,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 343,
+      "actualOriginalWoodFaceID": 52338,
+      "checks": [
+        {
+          "broadphase": 11,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 14,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 350,
+      "actualOriginalWoodFaceID": 52473,
+      "checks": [
+        {
+          "broadphase": 120,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 120,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 360,
+      "actualOriginalWoodFaceID": 71035,
+      "checks": [
+        {
+          "broadphase": 26,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 13,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 360,
+      "actualOriginalWoodFaceID": 71036,
+      "checks": [
+        {
+          "broadphase": 13,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 26,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 372,
+      "actualOriginalPeerReceiptIndex": 176,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": "explicit triangles",
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 373,
+      "actualOriginalPeerReceiptIndex": 176,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": "explicit triangles",
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 396,
+      "actualOriginalWoodFaceID": 4571,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 0,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 396,
+      "actualOriginalWoodFaceID": 4572,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 0,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 396,
+      "actualOriginalWoodFaceID": 4573,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 0,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 396,
+      "actualOriginalWoodFaceID": 4574,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 0,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    },
+    {
+      "actorReceiptIndex": 396,
+      "actualOriginalWoodFaceID": 4575,
+      "checks": [
+        {
+          "broadphase": 0,
+          "fan": 0,
+          "strictPairs": []
+        },
+        {
+          "broadphase": 0,
+          "fan": 1,
+          "strictPairs": []
+        }
+      ]
+    }
+  ],
+  "actualStrictContactRows": 0,
+  "allSharedPotentialRowsStillPending": true,
+  "artAccepted": false,
+  "held": false,
+  "kind": "Actual introduced broadphase identities only, explicit true cordate body strict SAT; inherited broadphase identities untested",
+  "nativeStarted": false,
+  "priorReceiptSHA256": "c00d24832840c624b7f10efdea9ba16f1bb2627acc18cefb9f8a924620cf45d6"
+}

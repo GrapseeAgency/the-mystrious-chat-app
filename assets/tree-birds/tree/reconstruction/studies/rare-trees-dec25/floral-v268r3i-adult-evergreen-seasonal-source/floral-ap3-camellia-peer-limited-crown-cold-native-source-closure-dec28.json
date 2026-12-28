@@ -1,0 +1,40 @@
+{
+  "members": [
+    {
+      "path": "ap3_dec28_camellia_peer_limited_crown_artist_author.py",
+      "sha256": "4d2b926d0f6df1631d114dd862bb8eb21df7e2c6d03f593879c36a6e13b0262f",
+      "size_bytes": 18960
+    },
+    {
+      "path": "ap3_dec28_camellia_peer_limited_crown_artist_reopen.py",
+      "sha256": "66e750486ac445951928874b3c34e826c49ad9f0f243410b4ad68ebee043072e",
+      "size_bytes": 14410
+    },
+    {
+      "path": "ap3-dec28-camellia-peer-limited-crown-candidate-source-contract.json",
+      "sha256": "7b98ba93c80d50bd602cb1f95f4baa5aa0b13071e8517b614b88fa86e0fe25ff",
+      "size_bytes": 9517
+    },
+    {
+      "path": "guard_floral_dec28_cam_peer_limited_crown_cold_native.py",
+      "sha256": "3dade9b8303de26ef2da56599669d2a6f18362f5d3d601bf4d28232b69e7ae74",
+      "size_bytes": 20034
+    },
+    {
+      "path": "prepare_floral_ap3_camellia_peer_limited_crown_native_candidate_dec28.py",
+      "sha256": "f0902aa39d71bdb6bb15c94174e3fad65da381adf5563b25206cafa645bedf54",
+      "size_bytes": 12566
+    },
+    {
+      "path": "floral-ap3-camellia-peer-limited-crown-composed-dec28-proof.json",
+      "sha256": "dd0a925d16fe0c430c43cf3beccc3632238e97b4498d64f40d2cc4eeb5f76f97",
+      "size_bytes": 16180
+    },
+    {
+      "path": "floral_ap3_camellia_peer_limited_crown_native_source_dec28.py",
+      "sha256": "51f8cb26eac410450f2f17111114961b5a39f1897e69b5ec27f884be9f7a25bf",
+      "size_bytes": 3748
+    }
+  ],
+  "scope": "Actual new peer-limited crown native author and independent reopen source, exact prior native and artist rejected draft custody, no execution."
+}

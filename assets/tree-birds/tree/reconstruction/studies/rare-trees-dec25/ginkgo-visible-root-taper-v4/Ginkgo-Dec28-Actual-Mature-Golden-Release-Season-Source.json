@@ -1,0 +1,495 @@
+{
+  "actual_adult_source_actors": 78566,
+  "actual_distinct_annual_cohort_id_pair_hashes": [
+    "5a59d56d8be16c1d7cdcd05553c77cbcae6eb062dcf96378a04b1d7c11a7813c",
+    "82e8ddb9e39a2238dda16955766efc1d7a9dca15c9e6c7ce38b770ad3fda46c2"
+  ],
+  "actual_drop_and_landing_size_continuity": true,
+  "actual_exact_mature_release_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+  "actual_leaf_clock_ranges": {
+    "buds": [
+      0.2050005678279966,
+      0.25799982297647917
+    ],
+    "drop": [
+      0.8110002464159232,
+      0.8339999231784722
+    ],
+    "land": [
+      0.8376003364113037,
+      0.8689998951219141
+    ]
+  },
+  "actual_male_pollen_samples": [
+    {
+      "actual_pollen_source_gate_sha256": "c13dce11b2fd969ef7945862c68860c142aa1a099a833c93c1cc577533f44bdc",
+      "actual_positive_pollen_rows": 0,
+      "female_or_fruit_rows": 0,
+      "season": 0.1
+    },
+    {
+      "actual_pollen_source_gate_sha256": "c13dce11b2fd969ef7945862c68860c142aa1a099a833c93c1cc577533f44bdc",
+      "actual_positive_pollen_rows": 0,
+      "female_or_fruit_rows": 0,
+      "season": 0.147
+    },
+    {
+      "actual_pollen_source_gate_sha256": "9fe4ceb68895c7af371ae9a23bee1674568a2e6050f0a03dd063c13e53923160",
+      "actual_positive_pollen_rows": 704,
+      "female_or_fruit_rows": 0,
+      "season": 0.18
+    },
+    {
+      "actual_pollen_source_gate_sha256": "80be30ac41460f78c598d0afbdd1ab1e5a59c00d77d0b9ce61c067f33583bc62",
+      "actual_positive_pollen_rows": 704,
+      "female_or_fruit_rows": 0,
+      "season": 0.213
+    },
+    {
+      "actual_pollen_source_gate_sha256": "80be30ac41460f78c598d0afbdd1ab1e5a59c00d77d0b9ce61c067f33583bc62",
+      "actual_positive_pollen_rows": 704,
+      "female_or_fruit_rows": 0,
+      "season": 0.25
+    },
+    {
+      "actual_pollen_source_gate_sha256": "80be30ac41460f78c598d0afbdd1ab1e5a59c00d77d0b9ce61c067f33583bc62",
+      "actual_positive_pollen_rows": 704,
+      "female_or_fruit_rows": 0,
+      "season": 0.296
+    },
+    {
+      "actual_pollen_source_gate_sha256": "a8310bb574a295fc9b06e52af0ae7c2dae971c81d5538deb6c723aa05ceca81d",
+      "actual_positive_pollen_rows": 704,
+      "female_or_fruit_rows": 0,
+      "season": 0.33
+    },
+    {
+      "actual_pollen_source_gate_sha256": "c13dce11b2fd969ef7945862c68860c142aa1a099a833c93c1cc577533f44bdc",
+      "actual_positive_pollen_rows": 0,
+      "female_or_fruit_rows": 0,
+      "season": 0.362
+    },
+    {
+      "actual_pollen_source_gate_sha256": "c13dce11b2fd969ef7945862c68860c142aa1a099a833c93c1cc577533f44bdc",
+      "actual_positive_pollen_rows": 0,
+      "female_or_fruit_rows": 0,
+      "season": 0.5
+    },
+    {
+      "actual_pollen_source_gate_sha256": "c13dce11b2fd969ef7945862c68860c142aa1a099a833c93c1cc577533f44bdc",
+      "actual_positive_pollen_rows": 0,
+      "female_or_fruit_rows": 0,
+      "season": 0.85
+    }
+  ],
+  "actual_mature_season_samples": [
+    {
+      "actual_current_attached": 0,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "8c3ec36bba27326b86f428dd3d6534c0147acba8a9219d6d21cbe0cde1a3c2e2",
+      "actual_current_source_state_sha256": "347aa7dbf946d9449a90f000e586db6805b3f9675105385492f1b326b6a27879",
+      "actual_current_travel_progress_sha256": "8c3ec36bba27326b86f428dd3d6534c0147acba8a9219d6d21cbe0cde1a3c2e2",
+      "actual_current_visible_count": 0,
+      "actual_fully_golden_source_count": 0,
+      "actual_prior_distinct_year_litter_count": 78566,
+      "actual_prior_distinct_year_litter_opacity": 1.0,
+      "actual_role0_linear_mean": [
+        0.4452011945169129,
+        0.5711248294656706,
+        0.11443537382712361
+      ],
+      "actual_role0_linear_pigment_sha256": "379530de8551cb4334e8b0bb8d18f7ba9bb85d73af8a9c5de6a316af4c31ae3a",
+      "season": 0.05
+    },
+    {
+      "actual_current_attached": 0,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "8c3ec36bba27326b86f428dd3d6534c0147acba8a9219d6d21cbe0cde1a3c2e2",
+      "actual_current_source_state_sha256": "347aa7dbf946d9449a90f000e586db6805b3f9675105385492f1b326b6a27879",
+      "actual_current_travel_progress_sha256": "8c3ec36bba27326b86f428dd3d6534c0147acba8a9219d6d21cbe0cde1a3c2e2",
+      "actual_current_visible_count": 0,
+      "actual_fully_golden_source_count": 0,
+      "actual_prior_distinct_year_litter_count": 78566,
+      "actual_prior_distinct_year_litter_opacity": 1.0,
+      "actual_role0_linear_mean": [
+        0.4452011945169129,
+        0.5711248294656706,
+        0.11443537382712361
+      ],
+      "actual_role0_linear_pigment_sha256": "379530de8551cb4334e8b0bb8d18f7ba9bb85d73af8a9c5de6a316af4c31ae3a",
+      "season": 0.133
+    },
+    {
+      "actual_current_attached": 0,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "8c3ec36bba27326b86f428dd3d6534c0147acba8a9219d6d21cbe0cde1a3c2e2",
+      "actual_current_source_state_sha256": "347aa7dbf946d9449a90f000e586db6805b3f9675105385492f1b326b6a27879",
+      "actual_current_travel_progress_sha256": "8c3ec36bba27326b86f428dd3d6534c0147acba8a9219d6d21cbe0cde1a3c2e2",
+      "actual_current_visible_count": 0,
+      "actual_fully_golden_source_count": 0,
+      "actual_prior_distinct_year_litter_count": 78566,
+      "actual_prior_distinct_year_litter_opacity": 0.6788344224428959,
+      "actual_role0_linear_mean": [
+        0.4452011945169129,
+        0.5711248294656706,
+        0.11443537382712361
+      ],
+      "actual_role0_linear_pigment_sha256": "379530de8551cb4334e8b0bb8d18f7ba9bb85d73af8a9c5de6a316af4c31ae3a",
+      "season": 0.205
+    },
+    {
+      "actual_current_attached": 36940,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "f353694aa75cf620cff09d3827bd74102d0d2680125b3b218affb1fd5b9d21a7",
+      "actual_current_source_state_sha256": "347aa7dbf946d9449a90f000e586db6805b3f9675105385492f1b326b6a27879",
+      "actual_current_travel_progress_sha256": "8c3ec36bba27326b86f428dd3d6534c0147acba8a9219d6d21cbe0cde1a3c2e2",
+      "actual_current_visible_count": 36940,
+      "actual_fully_golden_source_count": 0,
+      "actual_prior_distinct_year_litter_count": 78566,
+      "actual_prior_distinct_year_litter_opacity": 0.4797346652715536,
+      "actual_role0_linear_mean": [
+        0.44209949339688137,
+        0.5678972704655612,
+        0.11379750797072327
+      ],
+      "actual_role0_linear_pigment_sha256": "cdf88eac4fafcb402b09b823639c265329bf087a1c099ecb95031c32d77b227b",
+      "season": 0.23
+    },
+    {
+      "actual_current_attached": 78566,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "1c013fd58d1d055ede59c2247e7faf29e4dba7759e63221067f277f6a1b69597",
+      "actual_current_source_state_sha256": "347aa7dbf946d9449a90f000e586db6805b3f9675105385492f1b326b6a27879",
+      "actual_current_travel_progress_sha256": "8c3ec36bba27326b86f428dd3d6534c0147acba8a9219d6d21cbe0cde1a3c2e2",
+      "actual_current_visible_count": 78566,
+      "actual_fully_golden_source_count": 0,
+      "actual_prior_distinct_year_litter_count": 78566,
+      "actual_prior_distinct_year_litter_opacity": 0.2616648964523326,
+      "actual_role0_linear_mean": [
+        0.42082968346038135,
+        0.5457643943954239,
+        0.1094233645548769
+      ],
+      "actual_role0_linear_pigment_sha256": "8361e37d9a0afdbd2e6405844ec0dfaf79b6e3e9eb19d40455ab7790f0105d38",
+      "season": 0.258
+    },
+    {
+      "actual_current_attached": 78566,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "6f7a317dc36b7d53a96fb704d37e2255c8683a8ad5770c9a189c75b8f507e3f7",
+      "actual_current_source_state_sha256": "347aa7dbf946d9449a90f000e586db6805b3f9675105385492f1b326b6a27879",
+      "actual_current_travel_progress_sha256": "8c3ec36bba27326b86f428dd3d6534c0147acba8a9219d6d21cbe0cde1a3c2e2",
+      "actual_current_visible_count": 78566,
+      "actual_fully_golden_source_count": 0,
+      "actual_prior_distinct_year_litter_count": 78566,
+      "actual_prior_distinct_year_litter_opacity": 0.032535091702367125,
+      "actual_role0_linear_mean": [
+        0.3437479362026117,
+        0.4655548972540988,
+        0.0935714778548149
+      ],
+      "actual_role0_linear_pigment_sha256": "e56b286e962e261c1afddc631fa51da75101e069552e8aff715f6533aa0ef8c5",
+      "season": 0.3
+    },
+    {
+      "actual_current_attached": 78566,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_current_source_state_sha256": "347aa7dbf946d9449a90f000e586db6805b3f9675105385492f1b326b6a27879",
+      "actual_current_travel_progress_sha256": "8c3ec36bba27326b86f428dd3d6534c0147acba8a9219d6d21cbe0cde1a3c2e2",
+      "actual_current_visible_count": 78566,
+      "actual_fully_golden_source_count": 0,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.10303715409948441,
+        0.2150767817993935,
+        0.04406922626929834
+      ],
+      "actual_role0_linear_pigment_sha256": "48983b62a6766304db16fdf6f353a57dc4026e4f1c1734c3bab6a3dbc07c9363",
+      "season": 0.45
+    },
+    {
+      "actual_current_attached": 78566,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_current_source_state_sha256": "347aa7dbf946d9449a90f000e586db6805b3f9675105385492f1b326b6a27879",
+      "actual_current_travel_progress_sha256": "8c3ec36bba27326b86f428dd3d6534c0147acba8a9219d6d21cbe0cde1a3c2e2",
+      "actual_current_visible_count": 78566,
+      "actual_fully_golden_source_count": 0,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.10303715409948441,
+        0.2150767817993935,
+        0.04406922626929834
+      ],
+      "actual_role0_linear_pigment_sha256": "48983b62a6766304db16fdf6f353a57dc4026e4f1c1734c3bab6a3dbc07c9363",
+      "season": 0.5
+    },
+    {
+      "actual_current_attached": 78566,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_current_source_state_sha256": "347aa7dbf946d9449a90f000e586db6805b3f9675105385492f1b326b6a27879",
+      "actual_current_travel_progress_sha256": "8c3ec36bba27326b86f428dd3d6534c0147acba8a9219d6d21cbe0cde1a3c2e2",
+      "actual_current_visible_count": 78566,
+      "actual_fully_golden_source_count": 0,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.10303715409948441,
+        0.2150767817993935,
+        0.04406922626929834
+      ],
+      "actual_role0_linear_pigment_sha256": "48983b62a6766304db16fdf6f353a57dc4026e4f1c1734c3bab6a3dbc07c9363",
+      "season": 0.638
+    },
+    {
+      "actual_current_attached": 78566,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_current_source_state_sha256": "347aa7dbf946d9449a90f000e586db6805b3f9675105385492f1b326b6a27879",
+      "actual_current_travel_progress_sha256": "8c3ec36bba27326b86f428dd3d6534c0147acba8a9219d6d21cbe0cde1a3c2e2",
+      "actual_current_visible_count": 78566,
+      "actual_fully_golden_source_count": 0,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.1492923496991368,
+        0.24155101784211036,
+        0.043732034453188705
+      ],
+      "actual_role0_linear_pigment_sha256": "8c45807992be0c7ceb2348646f1522b91d87425b0aaf0d43a1e9039c13bd5b4e",
+      "season": 0.66
+    },
+    {
+      "actual_current_attached": 78566,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_current_source_state_sha256": "347aa7dbf946d9449a90f000e586db6805b3f9675105385492f1b326b6a27879",
+      "actual_current_travel_progress_sha256": "8c3ec36bba27326b86f428dd3d6534c0147acba8a9219d6d21cbe0cde1a3c2e2",
+      "actual_current_visible_count": 78566,
+      "actual_fully_golden_source_count": 0,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.4386034534266981,
+        0.40768764292012194,
+        0.041226865096350346
+      ],
+      "actual_role0_linear_pigment_sha256": "f39de005f02bb0ffcc1338e6a2de41ea79610caae7fdcd740e750bd4bdce3578",
+      "season": 0.683
+    },
+    {
+      "actual_current_attached": 78566,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_current_source_state_sha256": "347aa7dbf946d9449a90f000e586db6805b3f9675105385492f1b326b6a27879",
+      "actual_current_travel_progress_sha256": "8c3ec36bba27326b86f428dd3d6534c0147acba8a9219d6d21cbe0cde1a3c2e2",
+      "actual_current_visible_count": 78566,
+      "actual_fully_golden_source_count": 0,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.8518177757811257,
+        0.6446361703728398,
+        0.03722105985417572
+      ],
+      "actual_role0_linear_pigment_sha256": "2c3eed65eb2fe3463bf473cc92ced42b05005a5646f603ac9a70b438cdc1e141",
+      "season": 0.71
+    },
+    {
+      "actual_current_attached": 78566,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_current_source_state_sha256": "347aa7dbf946d9449a90f000e586db6805b3f9675105385492f1b326b6a27879",
+      "actual_current_travel_progress_sha256": "8c3ec36bba27326b86f428dd3d6534c0147acba8a9219d6d21cbe0cde1a3c2e2",
+      "actual_current_visible_count": 78566,
+      "actual_fully_golden_source_count": 78566,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.9508407501756219,
+        0.7010420730799506,
+        0.036043421303064496
+      ],
+      "actual_role0_linear_pigment_sha256": "45daa898784c2ee9175ac18591623396a6d1e8deb81d152a960581ec731dcfb2",
+      "season": 0.74
+    },
+    {
+      "actual_current_attached": 78566,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_current_source_state_sha256": "347aa7dbf946d9449a90f000e586db6805b3f9675105385492f1b326b6a27879",
+      "actual_current_travel_progress_sha256": "8c3ec36bba27326b86f428dd3d6534c0147acba8a9219d6d21cbe0cde1a3c2e2",
+      "actual_current_visible_count": 78566,
+      "actual_fully_golden_source_count": 78566,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.9508407501756219,
+        0.7010420730799506,
+        0.036043421303064496
+      ],
+      "actual_role0_linear_pigment_sha256": "1a5b0857898ecc1f0e1a114b0f4fd229926e59144b674fd8eb051d82c788c0f8",
+      "season": 0.79
+    },
+    {
+      "actual_current_attached": 78566,
+      "actual_current_flying": 0,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_current_source_state_sha256": "347aa7dbf946d9449a90f000e586db6805b3f9675105385492f1b326b6a27879",
+      "actual_current_travel_progress_sha256": "8c3ec36bba27326b86f428dd3d6534c0147acba8a9219d6d21cbe0cde1a3c2e2",
+      "actual_current_visible_count": 78566,
+      "actual_fully_golden_source_count": 78566,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.9508407501756219,
+        0.7010420730799506,
+        0.036043421303064496
+      ],
+      "actual_role0_linear_pigment_sha256": "1a5b0857898ecc1f0e1a114b0f4fd229926e59144b674fd8eb051d82c788c0f8",
+      "season": 0.811
+    },
+    {
+      "actual_current_attached": 37708,
+      "actual_current_flying": 40858,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_current_source_state_sha256": "e20a3b6e777bf9e26d4a19db6bafb2e0bf684b12122c01366947e9b833ae450e",
+      "actual_current_travel_progress_sha256": "32d95d3cf35e3e3a988e91a25f408407c7f41497485d2129d7d438f44db355d3",
+      "actual_current_visible_count": 78566,
+      "actual_fully_golden_source_count": 78566,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.9508407501756219,
+        0.7010420730799506,
+        0.036043421303064496
+      ],
+      "actual_role0_linear_pigment_sha256": "1a5b0857898ecc1f0e1a114b0f4fd229926e59144b674fd8eb051d82c788c0f8",
+      "season": 0.823
+    },
+    {
+      "actual_current_attached": 0,
+      "actual_current_flying": 78566,
+      "actual_current_landed": 0,
+      "actual_current_source_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_current_source_state_sha256": "df93b56f650d5376a8dcb5254546a432558f395c44617554e20bd6f1823327c2",
+      "actual_current_travel_progress_sha256": "043997fe685ce439f5883685481c802607b8401159a9a0f9f5a029a7dd2cd064",
+      "actual_current_visible_count": 78566,
+      "actual_fully_golden_source_count": 78566,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.9508407501756219,
+        0.7010420730799506,
+        0.036043421303064496
+      ],
+      "actual_role0_linear_pigment_sha256": "1a5b0857898ecc1f0e1a114b0f4fd229926e59144b674fd8eb051d82c788c0f8",
+      "season": 0.834
+    },
+    {
+      "actual_current_attached": 0,
+      "actual_current_flying": 47613,
+      "actual_current_landed": 30953,
+      "actual_current_source_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_current_source_state_sha256": "d6f0ae84fc664ea9b0803d650fa2f84e71271fc2a0249846f3e6b67832c6ea90",
+      "actual_current_travel_progress_sha256": "a20542c2ce44efb8bb6719fa9c4ce71c2f56ac2cd78238b56f8f56a8106c4461",
+      "actual_current_visible_count": 78566,
+      "actual_fully_golden_source_count": 78566,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.9508407501756219,
+        0.7010420730799506,
+        0.036043421303064496
+      ],
+      "actual_role0_linear_pigment_sha256": "1a5b0857898ecc1f0e1a114b0f4fd229926e59144b674fd8eb051d82c788c0f8",
+      "season": 0.85
+    },
+    {
+      "actual_current_attached": 0,
+      "actual_current_flying": 0,
+      "actual_current_landed": 78566,
+      "actual_current_source_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_current_source_state_sha256": "0aca0708e8d8398356a9c4dcecc840bfa1efce0557bf9d12113bdfec2952bec6",
+      "actual_current_travel_progress_sha256": "1f8cd3a2545ee8f9e190eccdb111f190c0fd8992630bff5be1c1b2512f77e945",
+      "actual_current_visible_count": 78566,
+      "actual_fully_golden_source_count": 78566,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.9508407501756219,
+        0.7010420730799506,
+        0.036043421303064496
+      ],
+      "actual_role0_linear_pigment_sha256": "1a5b0857898ecc1f0e1a114b0f4fd229926e59144b674fd8eb051d82c788c0f8",
+      "season": 0.87
+    },
+    {
+      "actual_current_attached": 0,
+      "actual_current_flying": 0,
+      "actual_current_landed": 78566,
+      "actual_current_source_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_current_source_state_sha256": "0aca0708e8d8398356a9c4dcecc840bfa1efce0557bf9d12113bdfec2952bec6",
+      "actual_current_travel_progress_sha256": "1f8cd3a2545ee8f9e190eccdb111f190c0fd8992630bff5be1c1b2512f77e945",
+      "actual_current_visible_count": 78566,
+      "actual_fully_golden_source_count": 78566,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.9508407501756219,
+        0.7010420730799506,
+        0.036043421303064496
+      ],
+      "actual_role0_linear_pigment_sha256": "1a5b0857898ecc1f0e1a114b0f4fd229926e59144b674fd8eb051d82c788c0f8",
+      "season": 0.94
+    },
+    {
+      "actual_current_attached": 0,
+      "actual_current_flying": 0,
+      "actual_current_landed": 78566,
+      "actual_current_source_size_sha256": "a3f86a7d3449a41118f35d354f2b56ccaf959754722f5601d73723cc2cd5c3d8",
+      "actual_current_source_state_sha256": "0aca0708e8d8398356a9c4dcecc840bfa1efce0557bf9d12113bdfec2952bec6",
+      "actual_current_travel_progress_sha256": "1f8cd3a2545ee8f9e190eccdb111f190c0fd8992630bff5be1c1b2512f77e945",
+      "actual_current_visible_count": 78566,
+      "actual_fully_golden_source_count": 78566,
+      "actual_prior_distinct_year_litter_count": 0,
+      "actual_prior_distinct_year_litter_opacity": 0.0,
+      "actual_role0_linear_mean": [
+        0.9508407501756219,
+        0.7010420730799506,
+        0.036043421303064496
+      ],
+      "actual_role0_linear_pigment_sha256": "1a5b0857898ecc1f0e1a114b0f4fd229926e59144b674fd8eb051d82c788c0f8",
+      "season": 0.99
+    }
+  ],
+  "actual_mature_source_geometry_sha256": "4698eb615c6c597a41cba432072952c6f9c8b24edcef8786591442e7c54453b6",
+  "actual_missing_growing_release_history_held": true,
+  "actual_original_palette_source_sha256": "a1919ab9d2f48249529746ce8b5f12adf7529f24d86956ee02a7913756dbc23e",
+  "actual_original_palette_variant_offset": 0.004,
+  "actual_prior_annual_cohort_source_sha256": "1f7627d8aad6e1a15ed6ef9f525e90261fb6ba42c7d02965b2cd7b8eb6a01479",
+  "actual_same_cohort_duplicate_state_count": 0,
+  "actual_source_actor_roster_sha256": "795c6fe59b8281e3408d30096a88e3ddd65f0bb5ebdb9323a725bbdc7c6f44b8",
+  "schema": "anuxeve.ginkgo.dec28.actual_mature_golden_release_season_source",
+  "scope": "Actual author Ginkgo role0 material palette (golden cultivar) and actual mature source cohort IDs, source drop/bud/landing clocks, one stable current organ descriptor through release and distinct previous-year litter. Source size and progress continuity only; no actual physical positions or flight rendering, no growing missing release history inference. Actual mature male pollen only."
+}

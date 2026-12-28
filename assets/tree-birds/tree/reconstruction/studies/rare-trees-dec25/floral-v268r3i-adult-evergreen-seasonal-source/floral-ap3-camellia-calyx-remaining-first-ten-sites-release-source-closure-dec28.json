@@ -1,0 +1,58 @@
+{
+  "actual_additional_members": 50,
+  "actual_additional_sites": 10,
+  "actual_halfdate_grade_checks": 3270,
+  "files": {
+    "audit_floral_ap3_camellia_calyx_remaining_release_ground_dec28.py": {
+      "bytes": 7442,
+      "sha256": "75415b45d7bf8d0b70035fdb99d46e37b7daf8cf70c45e959dcfb160ac99068f"
+    },
+    "floral-ap3-camellia-calyx-release-ground-batch0-10-dec28-proof.json": {
+      "bytes": 50449,
+      "sha256": "2dc9f545222b30e40865853aef632a3d4ef779573645c16514b7a8d7b220b525"
+    },
+    "floral-ap3-camellia-calyx-release-ground-site1351-dec28-proof.json": {
+      "bytes": 5037,
+      "sha256": "ed4a4241728adbad6372698adc64b08a82d6724c9856a024317b13351208634a"
+    },
+    "floral-ap3-camellia-calyx-release-ground-site1440-dec28-proof.json": {
+      "bytes": 5039,
+      "sha256": "c128218129e437dde154bae2e621ca9877c1f9742bd81054490bbc0f34c0df3b"
+    },
+    "floral-ap3-camellia-calyx-release-ground-site1446-dec28-proof.json": {
+      "bytes": 5033,
+      "sha256": "772ed9779536357c94a0b2724a3d96a257da9a8312ba720b23a87d62969b3098"
+    },
+    "floral-ap3-camellia-calyx-release-ground-site1547-dec28-proof.json": {
+      "bytes": 5030,
+      "sha256": "6ee33362b5cd5070f17e708453c1a8c61f93f76d775e1c184d957b22b3218e82"
+    },
+    "floral-ap3-camellia-calyx-release-ground-site1563-dec28-proof.json": {
+      "bytes": 5038,
+      "sha256": "73d2a3a195d5f8e4fd3a84704f7b18dda96b028ececb669f73bd034ed3336c3e"
+    },
+    "floral-ap3-camellia-calyx-release-ground-site1630-dec28-proof.json": {
+      "bytes": 5032,
+      "sha256": "62725dd0752b377e720b6fd2fe15928b0a5a4ae09537658c575210fa93d4dff1"
+    },
+    "floral-ap3-camellia-calyx-release-ground-site1743-dec28-proof.json": {
+      "bytes": 5041,
+      "sha256": "72a6293d332840baa7d95f9bab6ed3ed0cbff1a7b18c15d018c0b57cfa475bd9"
+    },
+    "floral-ap3-camellia-calyx-release-ground-site1817-dec28-proof.json": {
+      "bytes": 5041,
+      "sha256": "005daf1b1740cd933f023656a4548a085886890f0cea48be4a81d58189f0464c"
+    },
+    "floral-ap3-camellia-calyx-release-ground-site577-dec28-proof.json": {
+      "bytes": 5031,
+      "sha256": "27c7bf45ebabb16505bfecaa22254acacdcded77cbd5d45237bc63666739b003"
+    },
+    "floral-ap3-camellia-calyx-release-ground-site583-dec28-proof.json": {
+      "bytes": 5047,
+      "sha256": "497cdbfb3f3796fc55990c92d644116b698565c0ec95c63b5a8c9673c40aeedf"
+    }
+  },
+  "minimum_grade_margin_m": 0.00014999999999999736,
+  "native_acceptance": false,
+  "scope": "Actual ten additional original Cam fruiting sites five retained calyx release members each, true local source flight/ground/pair bounds. Neighbor canopy/full-life native separate."
+}

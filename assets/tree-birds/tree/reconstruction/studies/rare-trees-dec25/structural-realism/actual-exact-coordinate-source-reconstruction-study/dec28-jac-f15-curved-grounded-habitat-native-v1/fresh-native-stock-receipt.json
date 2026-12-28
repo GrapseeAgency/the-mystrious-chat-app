@@ -1,0 +1,141 @@
+{
+  "scope": "Independent actual static curved/rooted/habitat Jac f15 stock, no save/render.",
+  "actual_fresh_native_stock_pass": true,
+  "actual_master_sha256": "2c5f67cdaa03fd1e2c16677cb1ce61013f420f3e1cb27f3b4de08135034694d8",
+  "actual_author_receipt_sha256": "67b0992e94e67c075fcfbc53115e2626f99efdb6244f9c566203b88621da0f2b",
+  "actual_source_input_sha256": "52971a23a891ed9821493811986b95a8bcf427acc51e5b6c3fce213b81ba4127",
+  "actual_source_receipt_sha256": "8322e373d37ebe2cc1e0b930964cf4ef3a97b926517cd761d0eeb7e5c5eab42b",
+  "actual_habitat_source_sha256": "b9c2a2a2c50e4fcbe73e95a16a310a5542e67620ce0b0889eeaf467c6d0085e8",
+  "actual_habitat_receipt_sha256": "abff7d8d1177942a52502213f632c40039d065156af18668193d8524f69b7675",
+  "actual_stock_observations": {
+    "root_source_world_error_m": 0.0,
+    "ground_source_world_error_m": 0.0,
+    "actual_leaf_world_witnesses": [
+      {
+        "actor": "Leaf 0000 \u2022 000 axis actual station",
+        "actual_source_world_error_m": 3.7618575893239026e-09,
+        "actual_source_world_bounds_m": [
+          [
+            -0.0075528072517492394,
+            0.008424505566881922,
+            0.0303127604583194
+          ],
+          [
+            -0.001115107273235787,
+            0.025709276813108098,
+            0.031908445786494606
+          ]
+        ]
+      },
+      {
+        "actor": "Leaf 0001 \u2022 000 axis actual station",
+        "actual_source_world_error_m": 3.377902423051804e-09,
+        "actual_source_world_bounds_m": [
+          [
+            -0.015994946426184337,
+            -0.005788191466894875,
+            0.04411856622714921
+          ],
+          [
+            -0.000162888180368863,
+            0.014204761003974893,
+            0.04487696537584752
+          ]
+        ]
+      },
+      {
+        "actor": "Leaf 0002 \u2022 000 axis actual station",
+        "actual_source_world_error_m": 2.356159017891102e-09,
+        "actual_source_world_bounds_m": [
+          [
+            0.013264748046749,
+            0.023912531844742423,
+            0.0577610219662234
+          ],
+          [
+            0.02987378747088648,
+            0.0287347181533628,
+            0.0593365644605514
+          ]
+        ]
+      },
+      {
+        "actor": "Leaf 0003 \u2022 000 axis actual station",
+        "actual_source_world_error_m": 1.228604035174996e-08,
+        "actual_source_world_bounds_m": [
+          [
+            0.028923715635458917,
+            0.044006570550839716,
+            0.07443979715094129
+          ],
+          [
+            0.030999476949969112,
+            0.04611390732084209,
+            0.07448818619690992
+          ]
+        ]
+      }
+    ],
+    "actual_young_cortex_mask_sha256": "c674f355e2436161bcfe1d10c06300d780d6829baa185218a8a6e34578abfb02",
+    "actual_camera_name": "01 | Portrait from seedling through standing seasons",
+    "actual_original_camera_matrix": [
+      [
+        0.9975589513778687,
+        0.011006086133420467,
+        -0.06895633041858673,
+        -1.36117422580719
+      ],
+      [
+        -0.06982915103435516,
+        0.15722975134849548,
+        -0.9850901961326599,
+        -19.701805114746094
+      ],
+      [
+        -4.737978898106121e-10,
+        0.9875007271766663,
+        0.15761449933052063,
+        3.448637008666992
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "actual_original_camera_ortho_m": 1.1699999570846558,
+    "actual_diagnostic_camera_matrix": [
+      [
+        1.0,
+        1.5047578689153068e-16,
+        -1.0536428119353454e-16,
+        0.01270425133407116
+      ],
+      [
+        -1.8369701465288538e-16,
+        0.8191520571708679,
+        -0.5735764503479004,
+        -0.242402121424675
+      ],
+      [
+        3.1088968831714814e-24,
+        0.5735764503479004,
+        0.8191520571708679,
+        0.41643837094306946
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "actual_diagnostic_camera_ortho_m": 0.11670588701963425,
+    "actual_soil_aggregate_source_world_error_m": 0.0,
+    "actual_soil_aggregate_weight_sha256": "1ea7ba53993c27c1666a97e868b95ccbb2ef2a9ac2cccd40a68c3f7c9f954714",
+    "actual_soil_aggregate_vertices": 6408,
+    "actual_soil_aggregate_triangles": 12096,
+    "actual_soil_aggregate_count": 180
+  }
+}
