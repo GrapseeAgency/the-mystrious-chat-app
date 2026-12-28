@@ -1,0 +1,30 @@
+{
+  "AP_engine_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "actual_composed_source_proof_sha256": "8c6f4e711be9cf4d70b820113dc568bbada5ef635ee4e3f5f88617f1652b6480",
+  "compact_source_sha256": {
+    "ap3_dec28_rhodo_composed_artist_author.py": "f30b1251a62237f103f7688ccfcb61068474f3e54a66e2ac839fab36d2413ac2",
+    "ap3_dec28_rhodo_composed_artist_reopen.py": "065f65feac98ced51f5444f6e3c75b0eccf04ab505a104aa5e345af38e606a6f",
+    "audit_floral_ap3_rhodo_dec28_composed_artist_source.py": "efd2cc767c9c7d6298360a3995352beacc210ed0875368e9daff4b37af76b7ea",
+    "audit_floral_ap3_rhodo_supported_tip_and_leaf_dec28.py": "788cae8cc7fb9f2ad5558f30df645189d0e4108126ebf2507bf322424d2da2e7",
+    "floral-ap3-rhodo-dec28-composed-artist-source-proof.json": "8c6f4e711be9cf4d70b820113dc568bbada5ef635ee4e3f5f88617f1652b6480",
+    "floral-ap3-rhodo-living-tip-dec28-pose-proof.json": "95d1abb9feb44d4090980ae44bb46969da07241c9f789ffe435597bfd1e14a42",
+    "floral-ap3-rhodo-root-transition-dec28-source-proof.json": "0554a628815576f75e6f8a684110d640745f926a11c27e6cf05249ee6d9476b6",
+    "floral-ap3-rhodo-tip-primordia-internal-contact-v2-dec28-proof.json": "3cdc31e450a639c694c9c0ed06a268bca36d100961eea67b42aeab9460b272b5",
+    "floral-ap3-rhodo-v2-supported-tip-and-low-sky-leaf-dec28-proof.json": "a252793f20af46c0752d7c035375f4041d5d6a94d61067520f26caf82f044f02",
+    "floral_ap3_juvenile_root_transition_dec28.py": "1f80612079c87501af56d2eade47ace3d864e857bf56a5b678f17458d61680cb",
+    "floral_ap3_rhodo_dec28_qualified_artist_candidate.py": "b7756a9b7e99d8af6441af920bde9e02d6bc1b0ce426fa0d74021d33a7102205",
+    "floral_ap3_rhodo_living_tip_primordia_dec28.py": "da45dd7123b5c46ad99d5f37c89c78d5670dd41a7ab27d54b537fe1d47e22658",
+    "floral_ap3_rhodo_native_double_readback_dec28.py": "1991af8ef1e4146f6ba32ca2aef1abc9741142cb4da7afa976abc199c57a2f3b",
+    "floral_ap3_rhodo_supported_living_tip_v2_dec28.py": "b464d4b3dfb751ce2789b34aa842373e66289b48a2b8e0ad9317387dd1e60bd2",
+    "floral_ap3_root_transition_native_attribute_adapter_dec28.py": "a0f0e16cae1872dbb60b7ae83becf8dd4e0a16632999e406290259246c47b499",
+    "floral_ap3_source_vector_double_dec28.py": "d08e61bc90828589cbac55e9903d946c13499c2d8746333c00fa6c3f25a529de",
+    "prepare_floral_ap3_rhodo_composed_author_dec28.py": "90e71a5b9faeaa4dd606c894af0c69475f3c23dd248c67de09241fa3cc5ecf3b",
+    "prepare_floral_ap3_rhodo_composed_reopen_dec28.py": "06e67400a8ec9a0321c1a36bd63935090a22ae742097750d786df4fa4223abf4",
+    "render_ap3_rooted_f115_artist_specimen.py": "5d1071d295002fc6ecd1c819f6b28ae0ce6cbc0c790ca4174333132444d6c6ac"
+  },
+  "exact_source_double_clearance_margin_m": 3e-06,
+  "kind": "new Dec28 actual Rhodo compact grade/V2 living tip/existing low-sky leaf native source candidate, independent source-double 1um readback and reconstructed original camera, no native authorization or historical recovery",
+  "maximum_native_source_world_error_m": 1e-06,
+  "native_optical_acceptance": false,
+  "requires_actual_Cam_installed_runtime_author_and_reopen": true
+}

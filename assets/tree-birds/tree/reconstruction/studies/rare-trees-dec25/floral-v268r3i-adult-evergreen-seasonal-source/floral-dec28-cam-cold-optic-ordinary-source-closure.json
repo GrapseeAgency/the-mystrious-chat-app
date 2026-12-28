@@ -1,0 +1,23 @@
+{
+  "kind": "actual Cam distinct installed-runtime same absolute camera single optic source recipe; native author and independent reopen required first",
+  "members": [
+    {
+      "bytes": 11663,
+      "path": "guard_floral_dec28_cam_root_transition_cold_optic.py",
+      "sha256": "900a497cc17fc3f9d8e31dba5b3635b96d1b5e902a505e9237dfec3015ad7f47"
+    },
+    {
+      "bytes": 2671,
+      "path": "audit_floral_dec28_cam_cold_optic_source.py",
+      "sha256": "a9fc457c342aec4a723c1b81cd750fc59b1f655aa517a64b297ac5176a1d45c3"
+    },
+    {
+      "bytes": 1948,
+      "path": "floral-dec28-cam-cold-optic-source-audit.json",
+      "sha256": "950897efa98fe09d4e3cb365c6932402484ec4bd70a48ce5999e8adc78d9cb75"
+    }
+  ],
+  "native_execution": false,
+  "security_resource_caps_unchanged": true,
+  "source_audit_sha256": "950897efa98fe09d4e3cb365c6932402484ec4bd70a48ce5999e8adc78d9cb75"
+}
