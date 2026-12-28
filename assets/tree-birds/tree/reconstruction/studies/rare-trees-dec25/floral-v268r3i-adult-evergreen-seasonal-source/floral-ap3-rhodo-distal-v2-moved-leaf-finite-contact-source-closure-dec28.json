@@ -1,0 +1,20 @@
+{
+  "members": [
+    {
+      "path": "floral_ap3_exact_source_contact_bvh_dec28.py",
+      "sha256": "fbc9a09b53c8f730c1c74ca47cd1a908338615fd615c093d852fb55ecd5abb35",
+      "size_bytes": 3057
+    },
+    {
+      "path": "audit_floral_ap3_rhodo_distal_v2_moved_leaf_finite_contact_dec28.py",
+      "sha256": "0846ea32d734b1a38e13fea971f0a6d010f368a4ceddd4946dc0fe450dbdd0cb",
+      "size_bytes": 6323
+    },
+    {
+      "path": "floral-ap3-rhodo-distal-v2-moved-leaf-finite-contact-dec28-proof.json",
+      "sha256": "b537116737ae9acc5a361e05be24420156b1ac2621332d415d15287f96afd0b2",
+      "size_bytes": 10770
+    }
+  ],
+  "scope": "actual f115 V2 moved-leaf-only finite contact qualified; old broad 150s audit unchanged, no global wood self/meristem/lifecycle/native acceptance"
+}
