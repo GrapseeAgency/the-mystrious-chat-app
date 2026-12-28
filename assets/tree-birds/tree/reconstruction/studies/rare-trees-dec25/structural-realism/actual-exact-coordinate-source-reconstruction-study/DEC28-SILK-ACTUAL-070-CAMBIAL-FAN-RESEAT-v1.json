@@ -1,0 +1,2280 @@
+{
+  "scope": "Actual .070 original leaf centerline seat defect, distinct early upper fan subdivision using exact original cambial station. All original vertices unchanged. Actual sampled source parity and local triangle SAT; full continuous motion, ground/old organ contacts, clock/material seat binding and native/art held.",
+  "inputs": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-early-apical-bud-seat-safe-source-v2/actual-silk-early-apical-bud-seat-safe-arrays-v2.npz": "c09686963d964dc45d2adfc61a5eb43cfa4724cf3089db1b60cdde769facce01",
+    "structural-realism/persian-jacaranda-reviewed-v4-v3/persian-v4-offline-precompute-attempt1/corrected-native-ring-arrays.npz": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a",
+    "structural-realism/native-root-safe-trunk-cap-study/persian-v42-root-safe-trunk-cap-readable-patch.json": "36c5e079065a2695d994eead7e4304e27678f7a8324716fe535c548a91bfb666",
+    "persian-silk-tree/v4-structural-clean-native-source/persian-silk-tree-native-v4-living-junctions.author.json": "0a3e26294e3e515e4f386295730d66b7a4dd160e7cdacc31755472db6c856dbe",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-young-vertical-growth-field-v1.json": "0292e27ec3a0583055c4a11907e1b8beba7ede6e9cbbfaa7342840f8c05588a2"
+  },
+  "source_actor": {
+    "axis": 0,
+    "station": 0.07,
+    "first": 1,
+    "name": "Leaf 0000 \u2022 000 axis actual station"
+  },
+  "original_fan_faces": 143,
+  "new_fan_polygons": 286,
+  "actual_new_vertices": 143,
+  "original_nonfan_faces_preserved": 4214,
+  "rows": [
+    {
+      "frame": 1.0,
+      "old_vertex_rows_unchanged": 4225,
+      "actual_inserted_material_vertices": 143,
+      "actual_changed_new_vertices": 143,
+      "correction_fade": 1.0,
+      "source_growth_scale": 0.14000000059604645,
+      "actual_old_fan_cut_fraction": 0.3358917695433896,
+      "actual_max_new_vertex_move_m": 0.003003232908575352,
+      "actual_sampled_all_rays_inside": true,
+      "actual_min_radial_exit_m": 0.0008426467448540883,
+      "maximum_open_first_pinnate_donor_scale_from_sampled_host_if_site_and_clock_valid": 0.6501903895479076,
+      "actual_min_changed_triangle_areas_m2": [
+        5.815188158911923e-08,
+        5.815188158911876e-08
+      ],
+      "local_source_contact_screen": [
+        {
+          "narrow_pairs": 11576,
+          "candidate_contacts": 0,
+          "new_pairs": 0,
+          "examples": []
+        },
+        {
+          "narrow_pairs": 11413,
+          "candidate_contacts": 0,
+          "new_pairs": 0,
+          "examples": []
+        }
+      ],
+      "actual_mature_original_edge_interpolation_exact": false,
+      "rays": [
+        {
+          "fan": 0,
+          "azimuth_deg": 0.0,
+          "crossings": 1,
+          "exit_m": 0.0012004179640180545
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 22.5,
+          "crossings": 1,
+          "exit_m": 0.0011385460416905523
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 45.0,
+          "crossings": 1,
+          "exit_m": 0.0009438402997260516
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 67.5,
+          "crossings": 1,
+          "exit_m": 0.0008517176930277349
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 90.0,
+          "crossings": 1,
+          "exit_m": 0.0008426467448540887
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 112.5,
+          "crossings": 1,
+          "exit_m": 0.0009074181856516576
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 135.0,
+          "crossings": 1,
+          "exit_m": 0.0010592774155082738
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 157.5,
+          "crossings": 1,
+          "exit_m": 0.0010905402708737133
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 180.0,
+          "crossings": 1,
+          "exit_m": 0.0010692607595938987
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 202.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.0010673485213018097
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 225.0,
+          "crossings": 1,
+          "exit_m": 0.0011435189103136793
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 247.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.0010786389140601269
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 270.0,
+          "crossings": 1,
+          "exit_m": 0.0010389483081618305
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 292.50000000000006,
+          "crossings": 1,
+          "exit_m": 0.0009955829171619673
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 315.0,
+          "crossings": 1,
+          "exit_m": 0.001030963856581486
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 337.49999999999994,
+          "crossings": 1,
+          "exit_m": 0.0011198947805383646
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 0.0,
+          "crossings": 1,
+          "exit_m": 0.001200406331011248
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 22.5,
+          "crossings": 1,
+          "exit_m": 0.0011385460416905452
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 45.0,
+          "crossings": 1,
+          "exit_m": 0.0009438402997260503
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 67.5,
+          "crossings": 1,
+          "exit_m": 0.0008518363418938244
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 90.0,
+          "crossings": 1,
+          "exit_m": 0.0008426467448540883
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 112.5,
+          "crossings": 1,
+          "exit_m": 0.0009075471269209622
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 135.0,
+          "crossings": 1,
+          "exit_m": 0.0010592774155082677
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 157.5,
+          "crossings": 1,
+          "exit_m": 0.001090540270873718
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 180.0,
+          "crossings": 1,
+          "exit_m": 0.0010692810101211494
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 202.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.0010673485213018332
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 225.0,
+          "crossings": 1,
+          "exit_m": 0.0011437381916826507
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 247.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.0010771411778662946
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 270.0,
+          "crossings": 1,
+          "exit_m": 0.00103894830816183
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 292.50000000000006,
+          "crossings": 1,
+          "exit_m": 0.000995971591921664
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 315.0,
+          "crossings": 1,
+          "exit_m": 0.001031867632396471
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 337.49999999999994,
+          "crossings": 1,
+          "exit_m": 0.001119894780538423
+        }
+      ]
+    },
+    {
+      "frame": 2.0,
+      "old_vertex_rows_unchanged": 4225,
+      "actual_inserted_material_vertices": 143,
+      "actual_changed_new_vertices": 143,
+      "correction_fade": 1.0,
+      "source_growth_scale": 0.1435714289546013,
+      "actual_old_fan_cut_fraction": 0.33589902386437903,
+      "actual_max_new_vertex_move_m": 0.0029928156152593476,
+      "actual_sampled_all_rays_inside": true,
+      "actual_min_radial_exit_m": 0.0008979397502069034,
+      "maximum_open_first_pinnate_donor_scale_from_sampled_host_if_site_and_clock_valid": 0.692854745530018,
+      "actual_min_changed_triangle_areas_m2": [
+        6.269387842579972e-08,
+        6.269387842579961e-08
+      ],
+      "local_source_contact_screen": [
+        {
+          "narrow_pairs": 11147,
+          "candidate_contacts": 0,
+          "new_pairs": 0,
+          "examples": []
+        },
+        {
+          "narrow_pairs": 10950,
+          "candidate_contacts": 0,
+          "new_pairs": 0,
+          "examples": []
+        }
+      ],
+      "actual_mature_original_edge_interpolation_exact": false,
+      "rays": [
+        {
+          "fan": 0,
+          "azimuth_deg": 0.0,
+          "crossings": 1,
+          "exit_m": 0.0012635585522329214
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 22.5,
+          "crossings": 1,
+          "exit_m": 0.0012002822902234533
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 45.0,
+          "crossings": 1,
+          "exit_m": 0.0010022950743993873
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 67.5,
+          "crossings": 1,
+          "exit_m": 0.0009067276893820051
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 90.0,
+          "crossings": 1,
+          "exit_m": 0.0008979397502069034
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 112.5,
+          "crossings": 1,
+          "exit_m": 0.0009649164636181779
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 135.0,
+          "crossings": 1,
+          "exit_m": 0.0011242597991888794
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 157.5,
+          "crossings": 1,
+          "exit_m": 0.0011479705553353817
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 180.0,
+          "crossings": 1,
+          "exit_m": 0.001124773386051601
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 202.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.0011245143635521281
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 225.0,
+          "crossings": 1,
+          "exit_m": 0.0012061946126801077
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 247.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.0011393274574252286
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 270.0,
+          "crossings": 1,
+          "exit_m": 0.0010970369165047918
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 292.50000000000006,
+          "crossings": 1,
+          "exit_m": 0.0010508737501251373
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 315.0,
+          "crossings": 1,
+          "exit_m": 0.0010873405786360581
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 337.49999999999994,
+          "crossings": 1,
+          "exit_m": 0.0011791147999907071
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 0.0,
+          "crossings": 1,
+          "exit_m": 0.001263558552232929
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 22.5,
+          "crossings": 1,
+          "exit_m": 0.0012002822902234531
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 45.0,
+          "crossings": 1,
+          "exit_m": 0.0010022950743993851
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 67.5,
+          "crossings": 1,
+          "exit_m": 0.0009068535843083585
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 90.0,
+          "crossings": 1,
+          "exit_m": 0.0008979397502069053
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 112.5,
+          "crossings": 1,
+          "exit_m": 0.000965053014760874
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 135.0,
+          "crossings": 1,
+          "exit_m": 0.0011242597991888757
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 157.5,
+          "crossings": 1,
+          "exit_m": 0.0011479705553353768
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 180.0,
+          "crossings": 1,
+          "exit_m": 0.0011247855896403126
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 202.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.0011245143635521702
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 225.0,
+          "crossings": 1,
+          "exit_m": 0.0012064224647240123
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 247.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.0011377600515179525
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 270.0,
+          "crossings": 1,
+          "exit_m": 0.0010970369165047898
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 292.50000000000006,
+          "crossings": 1,
+          "exit_m": 0.001051282041509004
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 315.0,
+          "crossings": 1,
+          "exit_m": 0.0010882906599362203
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 337.49999999999994,
+          "crossings": 1,
+          "exit_m": 0.0011791147999906891
+        }
+      ]
+    },
+    {
+      "frame": 15.0,
+      "old_vertex_rows_unchanged": 4225,
+      "actual_inserted_material_vertices": 143,
+      "actual_changed_new_vertices": 143,
+      "correction_fade": 1.0,
+      "source_growth_scale": 0.1899999976158142,
+      "actual_old_fan_cut_fraction": 0.3359933878431147,
+      "actual_max_new_vertex_move_m": 0.0028650316575734424,
+      "actual_sampled_all_rays_inside": true,
+      "actual_min_radial_exit_m": 0.001652909808158489,
+      "maximum_open_first_pinnate_donor_scale_from_sampled_host_if_site_and_clock_valid": 1.2753933704926612,
+      "actual_min_changed_triangle_areas_m2": [
+        1.3567056068801224e-07,
+        1.356705606880131e-07
+      ],
+      "local_source_contact_screen": [
+        {
+          "narrow_pairs": 11258,
+          "candidate_contacts": 0,
+          "new_pairs": 0,
+          "examples": []
+        },
+        {
+          "narrow_pairs": 11113,
+          "candidate_contacts": 0,
+          "new_pairs": 0,
+          "examples": []
+        }
+      ],
+      "actual_mature_original_edge_interpolation_exact": false,
+      "rays": [
+        {
+          "fan": 0,
+          "azimuth_deg": 0.0,
+          "crossings": 1,
+          "exit_m": 0.0020787309680780565
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 22.5,
+          "crossings": 1,
+          "exit_m": 0.0020042103420825773
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 45.0,
+          "crossings": 1,
+          "exit_m": 0.001785084118627453
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 67.5,
+          "crossings": 1,
+          "exit_m": 0.0016538272411604712
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 90.0,
+          "crossings": 1,
+          "exit_m": 0.001652909808158489
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 112.5,
+          "crossings": 1,
+          "exit_m": 0.0017409196966556067
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 135.0,
+          "crossings": 1,
+          "exit_m": 0.001996497332184508
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 157.5,
+          "crossings": 1,
+          "exit_m": 0.0018966989922199438
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 180.0,
+          "crossings": 1,
+          "exit_m": 0.0018462137740976685
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 202.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.0018685630589712163
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 225.0,
+          "crossings": 1,
+          "exit_m": 0.0020237424917227812
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 247.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.001936310732110032
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 270.0,
+          "crossings": 1,
+          "exit_m": 0.001861281424442325
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 292.50000000000006,
+          "crossings": 1,
+          "exit_m": 0.0017771849602748703
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 315.0,
+          "crossings": 1,
+          "exit_m": 0.00182573836091999
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 337.49999999999994,
+          "crossings": 1,
+          "exit_m": 0.001950089216391065
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 0.0,
+          "crossings": 1,
+          "exit_m": 0.002078715033142125
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 22.5,
+          "crossings": 1,
+          "exit_m": 0.002004210342082572
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 45.0,
+          "crossings": 1,
+          "exit_m": 0.0017850841186274502
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 67.5,
+          "crossings": 1,
+          "exit_m": 0.0016538136730270675
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 90.0,
+          "crossings": 1,
+          "exit_m": 0.0016529098081584893
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 112.5,
+          "crossings": 1,
+          "exit_m": 0.001741551321078831
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 135.0,
+          "crossings": 1,
+          "exit_m": 0.001996497332184513
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 157.5,
+          "crossings": 1,
+          "exit_m": 0.0018966989922199469
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 180.0,
+          "crossings": 1,
+          "exit_m": 0.0018462137740976657
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 202.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.0018685630589711769
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 225.0,
+          "crossings": 1,
+          "exit_m": 0.0020240303565943686
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 247.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.0019341528485558343
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 270.0,
+          "crossings": 1,
+          "exit_m": 0.0018612814244423196
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 292.50000000000006,
+          "crossings": 1,
+          "exit_m": 0.0017777837769959955
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 315.0,
+          "crossings": 1,
+          "exit_m": 0.001827165834703561
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 337.49999999999994,
+          "crossings": 1,
+          "exit_m": 0.001950089216391044
+        }
+      ]
+    },
+    {
+      "frame": 22.0,
+      "old_vertex_rows_unchanged": 4225,
+      "actual_inserted_material_vertices": 143,
+      "actual_changed_new_vertices": 143,
+      "correction_fade": 1.0,
+      "source_growth_scale": 0.24133333762486775,
+      "actual_old_fan_cut_fraction": 0.3360533417480648,
+      "actual_max_new_vertex_move_m": 0.003418242179419294,
+      "actual_sampled_all_rays_inside": true,
+      "actual_min_radial_exit_m": 0.002007485810235176,
+      "maximum_open_first_pinnate_donor_scale_from_sampled_host_if_site_and_clock_valid": 1.5489859646876358,
+      "actual_min_changed_triangle_areas_m2": [
+        2.1091833331970877e-07,
+        2.1091833331970645e-07
+      ],
+      "local_source_contact_screen": [
+        {
+          "narrow_pairs": 38038,
+          "candidate_contacts": 0,
+          "new_pairs": 0,
+          "examples": []
+        },
+        {
+          "narrow_pairs": 38049,
+          "candidate_contacts": 0,
+          "new_pairs": 0,
+          "examples": []
+        }
+      ],
+      "actual_mature_original_edge_interpolation_exact": false,
+      "rays": [
+        {
+          "fan": 0,
+          "azimuth_deg": 0.0,
+          "crossings": 1,
+          "exit_m": 0.0024842685866522133
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 22.5,
+          "crossings": 1,
+          "exit_m": 0.0023452670269018144
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 45.0,
+          "crossings": 1,
+          "exit_m": 0.002109906279973075
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 67.5,
+          "crossings": 1,
+          "exit_m": 0.0020078700910567955
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 90.0,
+          "crossings": 1,
+          "exit_m": 0.0020385531722731643
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 112.5,
+          "crossings": 1,
+          "exit_m": 0.0022245358483332983
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 135.0,
+          "crossings": 1,
+          "exit_m": 0.002553611992256579
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 157.5,
+          "crossings": 1,
+          "exit_m": 0.0023596656885360727
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 180.0,
+          "crossings": 1,
+          "exit_m": 0.0022290806629253752
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 202.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.0022468858672182192
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 225.0,
+          "crossings": 1,
+          "exit_m": 0.0024217328862689296
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 247.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.0023516837630147237
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 270.0,
+          "crossings": 1,
+          "exit_m": 0.002299066691386233
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 292.50000000000006,
+          "crossings": 1,
+          "exit_m": 0.0021931878304040065
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 315.0,
+          "crossings": 1,
+          "exit_m": 0.002254533384972025
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 337.49999999999994,
+          "crossings": 1,
+          "exit_m": 0.002394450408867992
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 0.0,
+          "crossings": 1,
+          "exit_m": 0.0024839417580211076
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 22.5,
+          "crossings": 1,
+          "exit_m": 0.0023452670269018118
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 45.0,
+          "crossings": 1,
+          "exit_m": 0.002109906279973078
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 67.5,
+          "crossings": 1,
+          "exit_m": 0.002007485810235176
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 90.0,
+          "crossings": 1,
+          "exit_m": 0.0020385531722731647
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 112.5,
+          "crossings": 1,
+          "exit_m": 0.0022246196647938104
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 135.0,
+          "crossings": 1,
+          "exit_m": 0.0025530198588068222
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 157.5,
+          "crossings": 1,
+          "exit_m": 0.0023596656885360653
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 180.0,
+          "crossings": 1,
+          "exit_m": 0.0022297600259935805
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 202.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.002246885867218223
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 225.0,
+          "crossings": 1,
+          "exit_m": 0.002422129225257176
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 247.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.0023491852841047685
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 270.0,
+          "crossings": 1,
+          "exit_m": 0.002299066691386229
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 292.50000000000006,
+          "crossings": 1,
+          "exit_m": 0.002193697687075751
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 315.0,
+          "crossings": 1,
+          "exit_m": 0.0022554392312709127
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 337.49999999999994,
+          "crossings": 1,
+          "exit_m": 0.0023944504088680174
+        }
+      ]
+    },
+    {
+      "frame": 43.5,
+      "old_vertex_rows_unchanged": 4225,
+      "actual_inserted_material_vertices": 143,
+      "actual_changed_new_vertices": 143,
+      "correction_fade": 1.0,
+      "source_growth_scale": 0.3750000074505806,
+      "actual_old_fan_cut_fraction": 0.3362585509693629,
+      "actual_max_new_vertex_move_m": 0.006117677409281129,
+      "actual_sampled_all_rays_inside": true,
+      "actual_min_radial_exit_m": 0.0030843171269329442,
+      "maximum_open_first_pinnate_donor_scale_from_sampled_host_if_site_and_clock_valid": 2.379874326337148,
+      "actual_min_changed_triangle_areas_m2": [
+        5.22244499871778e-07,
+        5.222444998717841e-07
+      ],
+      "local_source_contact_screen": [
+        {
+          "narrow_pairs": 41396,
+          "candidate_contacts": 0,
+          "new_pairs": 0,
+          "examples": []
+        },
+        {
+          "narrow_pairs": 41261,
+          "candidate_contacts": 0,
+          "new_pairs": 0,
+          "examples": []
+        }
+      ],
+      "actual_mature_original_edge_interpolation_exact": false,
+      "rays": [
+        {
+          "fan": 0,
+          "azimuth_deg": 0.0,
+          "crossings": 1,
+          "exit_m": 0.0035785091672205912
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 22.5,
+          "crossings": 1,
+          "exit_m": 0.0033530597767482706
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 45.0,
+          "crossings": 1,
+          "exit_m": 0.0031485803998549415
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 67.5,
+          "crossings": 1,
+          "exit_m": 0.0030843171269329442
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 90.0,
+          "crossings": 1,
+          "exit_m": 0.003241270421665546
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 112.5,
+          "crossings": 1,
+          "exit_m": 0.0036398241655270095
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 135.0,
+          "crossings": 1,
+          "exit_m": 0.004000138719554081
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 157.5,
+          "crossings": 1,
+          "exit_m": 0.0036426123651717773
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 180.0,
+          "crossings": 1,
+          "exit_m": 0.0034071306975497363
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 202.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.0034336622244455044
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 225.0,
+          "crossings": 1,
+          "exit_m": 0.0036946294308484945
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 247.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.0036696245385473224
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 270.0,
+          "crossings": 1,
+          "exit_m": 0.003649129607269295
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 292.50000000000006,
+          "crossings": 1,
+          "exit_m": 0.0034701013484900404
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 315.0,
+          "crossings": 1,
+          "exit_m": 0.0035578384445316587
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 337.49999999999994,
+          "crossings": 1,
+          "exit_m": 0.003632435494859913
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 0.0,
+          "crossings": 1,
+          "exit_m": 0.0035778261593733384
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 22.5,
+          "crossings": 1,
+          "exit_m": 0.003353059776748296
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 45.0,
+          "crossings": 1,
+          "exit_m": 0.003148580399854972
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 67.5,
+          "crossings": 1,
+          "exit_m": 0.003084317126932981
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 90.0,
+          "crossings": 1,
+          "exit_m": 0.0032412704216655736
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 112.5,
+          "crossings": 1,
+          "exit_m": 0.0036401023287783024
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 135.0,
+          "crossings": 1,
+          "exit_m": 0.00400013871955407
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 157.5,
+          "crossings": 1,
+          "exit_m": 0.0036413289652013356
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 180.0,
+          "crossings": 1,
+          "exit_m": 0.0034096917402211438
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 202.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.0034336622244454736
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 225.0,
+          "crossings": 1,
+          "exit_m": 0.0036953449926490425
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 247.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.0036658391994883765
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 270.0,
+          "crossings": 1,
+          "exit_m": 0.0036491296072692927
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 292.50000000000006,
+          "crossings": 1,
+          "exit_m": 0.0034705023497587743
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 315.0,
+          "crossings": 1,
+          "exit_m": 0.003557838444531686
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 337.49999999999994,
+          "crossings": 1,
+          "exit_m": 0.0036324354948599233
+        }
+      ]
+    },
+    {
+      "frame": 70.0,
+      "old_vertex_rows_unchanged": 4225,
+      "actual_inserted_material_vertices": 143,
+      "actual_changed_new_vertices": 143,
+      "correction_fade": 1.0,
+      "source_growth_scale": 0.550000011920929,
+      "actual_old_fan_cut_fraction": 0.33661107837555415,
+      "actual_max_new_vertex_move_m": 0.008331577648607567,
+      "actual_sampled_all_rays_inside": true,
+      "actual_min_radial_exit_m": 0.005017555156606946,
+      "maximum_open_first_pinnate_donor_scale_from_sampled_host_if_site_and_clock_valid": 3.8715703368880754,
+      "actual_min_changed_triangle_areas_m2": [
+        1.2080383510842711e-06,
+        1.2080383510842775e-06
+      ],
+      "local_source_contact_screen": [
+        {
+          "narrow_pairs": 44453,
+          "candidate_contacts": 0,
+          "new_pairs": 0,
+          "examples": []
+        },
+        {
+          "narrow_pairs": 44109,
+          "candidate_contacts": 0,
+          "new_pairs": 0,
+          "examples": []
+        }
+      ],
+      "actual_mature_original_edge_interpolation_exact": false,
+      "rays": [
+        {
+          "fan": 0,
+          "azimuth_deg": 0.0,
+          "crossings": 1,
+          "exit_m": 0.005648377540651436
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 22.5,
+          "crossings": 1,
+          "exit_m": 0.005340206759524687
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 45.0,
+          "crossings": 1,
+          "exit_m": 0.005103939242801387
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 67.5,
+          "crossings": 1,
+          "exit_m": 0.005017555156606946
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 90.0,
+          "crossings": 1,
+          "exit_m": 0.005274657155755351
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 112.5,
+          "crossings": 1,
+          "exit_m": 0.005824920329367684
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 135.0,
+          "crossings": 1,
+          "exit_m": 0.0062711886823538475
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 157.5,
+          "crossings": 1,
+          "exit_m": 0.005720181479293382
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 180.0,
+          "crossings": 1,
+          "exit_m": 0.0053672840578241595
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 202.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.005439129929074899
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 225.0,
+          "crossings": 1,
+          "exit_m": 0.00587963569099541
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 247.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.0058436268674205705
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 270.0,
+          "crossings": 1,
+          "exit_m": 0.005778070228215244
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 292.50000000000006,
+          "crossings": 1,
+          "exit_m": 0.005490049532145996
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 315.0,
+          "crossings": 1,
+          "exit_m": 0.005621587131492902
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 337.49999999999994,
+          "crossings": 1,
+          "exit_m": 0.005674500191372625
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 0.0,
+          "crossings": 1,
+          "exit_m": 0.0056472927210953865
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 22.5,
+          "crossings": 1,
+          "exit_m": 0.005340206759524699
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 45.0,
+          "crossings": 1,
+          "exit_m": 0.005105776241050958
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 67.5,
+          "crossings": 1,
+          "exit_m": 0.00501755515660697
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 90.0,
+          "crossings": 1,
+          "exit_m": 0.0052746571557553525
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 112.5,
+          "crossings": 1,
+          "exit_m": 0.005825377531362921
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 135.0,
+          "crossings": 1,
+          "exit_m": 0.006271188682353798
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 157.5,
+          "crossings": 1,
+          "exit_m": 0.00571770724273159
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 180.0,
+          "crossings": 1,
+          "exit_m": 0.0053713988793875934
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 202.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.005439129929074856
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 225.0,
+          "crossings": 1,
+          "exit_m": 0.0058806693348463675
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 247.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.005838517918880025
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 270.0,
+          "crossings": 1,
+          "exit_m": 0.005778070228215187
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 292.50000000000006,
+          "crossings": 1,
+          "exit_m": 0.00549041479527241
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 315.0,
+          "crossings": 1,
+          "exit_m": 0.0056215871314928756
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 337.49999999999994,
+          "crossings": 1,
+          "exit_m": 0.0056745001913725834
+        }
+      ]
+    },
+    {
+      "frame": 90.0,
+      "old_vertex_rows_unchanged": 4225,
+      "actual_inserted_material_vertices": 143,
+      "actual_changed_new_vertices": 143,
+      "correction_fade": 1.0,
+      "source_growth_scale": 0.6299999952316284,
+      "actual_old_fan_cut_fraction": 0.336939075222202,
+      "actual_max_new_vertex_move_m": 0.008739280372396513,
+      "actual_sampled_all_rays_inside": true,
+      "actual_min_radial_exit_m": 0.00679949542541256,
+      "maximum_open_first_pinnate_donor_scale_from_sampled_host_if_site_and_clock_valid": 5.246524248003518,
+      "actual_min_changed_triangle_areas_m2": [
+        1.8223658631065437e-06,
+        1.822365863106537e-06
+      ],
+      "local_source_contact_screen": [
+        {
+          "narrow_pairs": 39578,
+          "candidate_contacts": 0,
+          "new_pairs": 0,
+          "examples": []
+        },
+        {
+          "narrow_pairs": 39507,
+          "candidate_contacts": 0,
+          "new_pairs": 0,
+          "examples": []
+        }
+      ],
+      "actual_mature_original_edge_interpolation_exact": false,
+      "rays": [
+        {
+          "fan": 0,
+          "azimuth_deg": 0.0,
+          "crossings": 1,
+          "exit_m": 0.007671629116203465
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 22.5,
+          "crossings": 1,
+          "exit_m": 0.007281776735341274
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 45.0,
+          "crossings": 1,
+          "exit_m": 0.00694554415184612
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 67.5,
+          "crossings": 1,
+          "exit_m": 0.00679949542541256
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 90.0,
+          "crossings": 1,
+          "exit_m": 0.007079656580295445
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 112.5,
+          "crossings": 1,
+          "exit_m": 0.007716492382685857
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 135.0,
+          "crossings": 1,
+          "exit_m": 0.00828890484283184
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 157.5,
+          "crossings": 1,
+          "exit_m": 0.007585458419344748
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 180.0,
+          "crossings": 1,
+          "exit_m": 0.00714672967368501
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 202.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.007261094259357041
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 225.0,
+          "crossings": 1,
+          "exit_m": 0.007863229706911773
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 247.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.007770676923615082
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 270.0,
+          "crossings": 1,
+          "exit_m": 0.007634580750311588
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 292.50000000000006,
+          "crossings": 1,
+          "exit_m": 0.007256379615186786
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 315.0,
+          "crossings": 1,
+          "exit_m": 0.007429438345490991
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 337.49999999999994,
+          "crossings": 1,
+          "exit_m": 0.007588428481324249
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 0.0,
+          "crossings": 1,
+          "exit_m": 0.007669831240558224
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 22.5,
+          "crossings": 1,
+          "exit_m": 0.007281776735341247
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 45.0,
+          "crossings": 1,
+          "exit_m": 0.006945544151846123
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 67.5,
+          "crossings": 1,
+          "exit_m": 0.006799495425412568
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 90.0,
+          "crossings": 1,
+          "exit_m": 0.007079656580295496
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 112.5,
+          "crossings": 1,
+          "exit_m": 0.007716492382685887
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 135.0,
+          "crossings": 1,
+          "exit_m": 0.008288904842831896
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 157.5,
+          "crossings": 1,
+          "exit_m": 0.007582518178717957
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 180.0,
+          "crossings": 1,
+          "exit_m": 0.0071517998273324815
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 202.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.0072610942593570775
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 225.0,
+          "crossings": 1,
+          "exit_m": 0.007864459787825667
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 247.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.0077642557641896875
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 270.0,
+          "crossings": 1,
+          "exit_m": 0.007634580750311528
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 292.50000000000006,
+          "crossings": 1,
+          "exit_m": 0.007256846054516863
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 315.0,
+          "crossings": 1,
+          "exit_m": 0.0074294383454910256
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 337.49999999999994,
+          "crossings": 1,
+          "exit_m": 0.007588428481324233
+        }
+      ]
+    },
+    {
+      "frame": 115.0,
+      "old_vertex_rows_unchanged": 4225,
+      "actual_inserted_material_vertices": 143,
+      "actual_changed_new_vertices": 143,
+      "correction_fade": 0.999999999999996,
+      "source_growth_scale": 0.7400000095367432,
+      "actual_old_fan_cut_fraction": 0.3374445894957319,
+      "actual_max_new_vertex_move_m": 0.008722746479945604,
+      "actual_sampled_all_rays_inside": true,
+      "actual_min_radial_exit_m": 0.00966780356351359,
+      "maximum_open_first_pinnate_donor_scale_from_sampled_host_if_site_and_clock_valid": 7.4597249718469065,
+      "actual_min_changed_triangle_areas_m2": [
+        2.928276847842453e-06,
+        2.928276847842448e-06
+      ],
+      "local_source_contact_screen": [
+        {
+          "narrow_pairs": 38503,
+          "candidate_contacts": 0,
+          "new_pairs": 0,
+          "examples": []
+        },
+        {
+          "narrow_pairs": 38503,
+          "candidate_contacts": 0,
+          "new_pairs": 0,
+          "examples": []
+        }
+      ],
+      "actual_mature_original_edge_interpolation_exact": false,
+      "rays": [
+        {
+          "fan": 0,
+          "azimuth_deg": 0.0,
+          "crossings": 1,
+          "exit_m": 0.010943148373360327
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 22.5,
+          "crossings": 1,
+          "exit_m": 0.010444600654353566
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 45.0,
+          "crossings": 1,
+          "exit_m": 0.009937861885596089
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 67.5,
+          "crossings": 1,
+          "exit_m": 0.009669425001672787
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 90.0,
+          "crossings": 1,
+          "exit_m": 0.009931562078370442
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 112.5,
+          "crossings": 1,
+          "exit_m": 0.010632223710325052
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 135.0,
+          "crossings": 1,
+          "exit_m": 0.011386588408157495
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 157.5,
+          "crossings": 1,
+          "exit_m": 0.010464526294010157
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 180.0,
+          "crossings": 1,
+          "exit_m": 0.009910774744870213
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 202.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.010102148315401663
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 225.0,
+          "crossings": 1,
+          "exit_m": 0.010968096778922977
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 247.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.01076368777648869
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 270.0,
+          "crossings": 1,
+          "exit_m": 0.010492095017548896
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 292.50000000000006,
+          "crossings": 1,
+          "exit_m": 0.009974388365400256
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 315.0,
+          "crossings": 1,
+          "exit_m": 0.010202711100846341
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 337.49999999999994,
+          "crossings": 1,
+          "exit_m": 0.010590197914638385
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 0.0,
+          "crossings": 1,
+          "exit_m": 0.010940850983587972
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 22.5,
+          "crossings": 1,
+          "exit_m": 0.01044460065435358
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 45.0,
+          "crossings": 1,
+          "exit_m": 0.00993786188559609
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 67.5,
+          "crossings": 1,
+          "exit_m": 0.00966780356351359
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 90.0,
+          "crossings": 1,
+          "exit_m": 0.009931562078370428
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 112.5,
+          "crossings": 1,
+          "exit_m": 0.010632223710325068
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 135.0,
+          "crossings": 1,
+          "exit_m": 0.011386588408157431
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 157.5,
+          "crossings": 1,
+          "exit_m": 0.010461875850936206
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 180.0,
+          "crossings": 1,
+          "exit_m": 0.00991576489804869
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 202.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.010102148315401729
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 225.0,
+          "crossings": 1,
+          "exit_m": 0.010969331487335606
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 247.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.01075685848666283
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 270.0,
+          "crossings": 1,
+          "exit_m": 0.010492095017548822
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 292.50000000000006,
+          "crossings": 1,
+          "exit_m": 0.009974957023862523
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 315.0,
+          "crossings": 1,
+          "exit_m": 0.010202711100846364
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 337.49999999999994,
+          "crossings": 1,
+          "exit_m": 0.010591678806917849
+        }
+      ]
+    },
+    {
+      "frame": 170.0,
+      "old_vertex_rows_unchanged": 4225,
+      "actual_inserted_material_vertices": 143,
+      "actual_changed_new_vertices": 143,
+      "correction_fade": 0.22576232123603301,
+      "source_growth_scale": 0.9200000166893005,
+      "actual_old_fan_cut_fraction": 0.3390040378872129,
+      "actual_max_new_vertex_move_m": 0.0018596612846329746,
+      "actual_sampled_all_rays_inside": true,
+      "actual_min_radial_exit_m": 0.012822902371525533,
+      "maximum_open_first_pinnate_donor_scale_from_sampled_host_if_site_and_clock_valid": 9.894214792843774,
+      "actual_min_changed_triangle_areas_m2": [
+        7.2574933713502305e-06,
+        7.257493371350228e-06
+      ],
+      "local_source_contact_screen": [
+        {
+          "narrow_pairs": 15784,
+          "candidate_contacts": 0,
+          "new_pairs": 0,
+          "examples": []
+        },
+        {
+          "narrow_pairs": 15858,
+          "candidate_contacts": 0,
+          "new_pairs": 0,
+          "examples": []
+        }
+      ],
+      "actual_mature_original_edge_interpolation_exact": false,
+      "rays": [
+        {
+          "fan": 0,
+          "azimuth_deg": 0.0,
+          "crossings": 1,
+          "exit_m": 0.015697151881784284
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 22.5,
+          "crossings": 1,
+          "exit_m": 0.014937672143476842
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 45.0,
+          "crossings": 1,
+          "exit_m": 0.01325582732962733
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 67.5,
+          "crossings": 1,
+          "exit_m": 0.012822930113364241
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 90.0,
+          "crossings": 1,
+          "exit_m": 0.013510934691956515
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 112.5,
+          "crossings": 1,
+          "exit_m": 0.016367953833555
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 135.0,
+          "crossings": 1,
+          "exit_m": 0.01917609878996247
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 157.5,
+          "crossings": 1,
+          "exit_m": 0.021722493128088043
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 180.0,
+          "crossings": 1,
+          "exit_m": 0.0228762233184201
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 202.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.024010411121529802
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 225.0,
+          "crossings": 1,
+          "exit_m": 0.02622735103753392
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 247.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.025356939449992545
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 270.0,
+          "crossings": 1,
+          "exit_m": 0.022172204816618312
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 292.50000000000006,
+          "crossings": 1,
+          "exit_m": 0.019918712661516604
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 315.0,
+          "crossings": 1,
+          "exit_m": 0.019474339014994024
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 337.49999999999994,
+          "crossings": 1,
+          "exit_m": 0.0173061051282198
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 0.0,
+          "crossings": 1,
+          "exit_m": 0.015696619141993873
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 22.5,
+          "crossings": 1,
+          "exit_m": 0.014937215017151098
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 45.0,
+          "crossings": 1,
+          "exit_m": 0.013255792111910539
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 67.5,
+          "crossings": 1,
+          "exit_m": 0.012822902371525533
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 90.0,
+          "crossings": 1,
+          "exit_m": 0.0135109346919565
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 112.5,
+          "crossings": 1,
+          "exit_m": 0.016368675385639245
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 135.0,
+          "crossings": 1,
+          "exit_m": 0.019175395737068456
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 157.5,
+          "crossings": 1,
+          "exit_m": 0.021722493128087925
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 180.0,
+          "crossings": 1,
+          "exit_m": 0.022876223318420045
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 202.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.024012988611715223
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 225.0,
+          "crossings": 1,
+          "exit_m": 0.02622782448361822
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 247.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.02535358308958675
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 270.0,
+          "crossings": 1,
+          "exit_m": 0.022173002574083948
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 292.50000000000006,
+          "crossings": 1,
+          "exit_m": 0.019920448678720958
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 315.0,
+          "crossings": 1,
+          "exit_m": 0.019474339014994065
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 337.49999999999994,
+          "crossings": 1,
+          "exit_m": 0.01730602939345086
+        }
+      ]
+    },
+    {
+      "frame": 221.0,
+      "old_vertex_rows_unchanged": 4225,
+      "actual_inserted_material_vertices": 143,
+      "actual_changed_new_vertices": 0,
+      "correction_fade": 0.0,
+      "source_growth_scale": 1.0,
+      "actual_old_fan_cut_fraction": 0.3420564577946276,
+      "actual_max_new_vertex_move_m": 0.0,
+      "actual_sampled_all_rays_inside": true,
+      "actual_min_radial_exit_m": 0.032060027185769814,
+      "maximum_open_first_pinnate_donor_scale_from_sampled_host_if_site_and_clock_valid": 24.73767529766189,
+      "actual_min_changed_triangle_areas_m2": [
+        null,
+        null
+      ],
+      "local_source_contact_screen": [
+        {
+          "narrow_pairs": 0,
+          "new_pairs": 0,
+          "examples": []
+        },
+        {
+          "narrow_pairs": 0,
+          "new_pairs": 0,
+          "examples": []
+        }
+      ],
+      "actual_mature_original_edge_interpolation_exact": true,
+      "rays": [
+        {
+          "fan": 0,
+          "azimuth_deg": 0.0,
+          "crossings": 1,
+          "exit_m": 0.03869417542996322
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 22.5,
+          "crossings": 1,
+          "exit_m": 0.03619675617247857
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 45.0,
+          "crossings": 1,
+          "exit_m": 0.03298668214652364
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 67.5,
+          "crossings": 1,
+          "exit_m": 0.03206002718576982
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 90.0,
+          "crossings": 1,
+          "exit_m": 0.03267211468021231
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 112.5,
+          "crossings": 1,
+          "exit_m": 0.03815793280009113
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 135.0,
+          "crossings": 1,
+          "exit_m": 0.04246762250134079
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 157.5,
+          "crossings": 1,
+          "exit_m": 0.04280908763294925
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 180.0,
+          "crossings": 1,
+          "exit_m": 0.04345724601534383
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 202.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.04575560196081833
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 225.0,
+          "crossings": 1,
+          "exit_m": 0.04954943672144875
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 247.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.048546995486997
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 270.0,
+          "crossings": 1,
+          "exit_m": 0.04426868367957524
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 292.50000000000006,
+          "crossings": 1,
+          "exit_m": 0.04153104945811051
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 315.0,
+          "crossings": 1,
+          "exit_m": 0.04150984165800914
+        },
+        {
+          "fan": 0,
+          "azimuth_deg": 337.49999999999994,
+          "crossings": 1,
+          "exit_m": 0.03903849862639947
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 0.0,
+          "crossings": 1,
+          "exit_m": 0.03869417542996329
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 22.5,
+          "crossings": 1,
+          "exit_m": 0.03619675617247857
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 45.0,
+          "crossings": 1,
+          "exit_m": 0.03298668214652363
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 67.5,
+          "crossings": 1,
+          "exit_m": 0.032060027185769814
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 90.0,
+          "crossings": 1,
+          "exit_m": 0.03267211468021231
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 112.5,
+          "crossings": 1,
+          "exit_m": 0.0381579328000911
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 135.0,
+          "crossings": 1,
+          "exit_m": 0.042467622501340785
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 157.5,
+          "crossings": 1,
+          "exit_m": 0.04280908763294924
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 180.0,
+          "crossings": 1,
+          "exit_m": 0.04345724601534426
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 202.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.04575560196081855
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 225.0,
+          "crossings": 1,
+          "exit_m": 0.04954943672144875
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 247.49999999999997,
+          "crossings": 1,
+          "exit_m": 0.048546995486997015
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 270.0,
+          "crossings": 1,
+          "exit_m": 0.04426868367957526
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 292.50000000000006,
+          "crossings": 1,
+          "exit_m": 0.04153104945811052
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 315.0,
+          "crossings": 1,
+          "exit_m": 0.04150984165800914
+        },
+        {
+          "fan": 1,
+          "azimuth_deg": 337.49999999999994,
+          "crossings": 1,
+          "exit_m": 0.039038498626399465
+        }
+      ]
+    }
+  ]
+}
