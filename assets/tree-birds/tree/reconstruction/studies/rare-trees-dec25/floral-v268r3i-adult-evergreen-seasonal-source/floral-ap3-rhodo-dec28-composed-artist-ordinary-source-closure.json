@@ -1,0 +1,31 @@
+{
+  "actual_compose_pass": true,
+  "actual_previous_root_proof_sha256": "0554a628815576f75e6f8a684110d640745f926a11c27e6cf05249ee6d9476b6",
+  "actual_previous_v2_tip_leaf_proof_sha256": "a252793f20af46c0752d7c035375f4041d5d6a94d61067520f26caf82f044f02",
+  "both_diagonals_actual_pair_scope_count": 30,
+  "kind": "actual fresh Dec28 Rhodo compact f115 composed grade/tips/existing natural leaf source qualification",
+  "members": [
+    {
+      "bytes": 3630,
+      "path": "floral-ap3-rhodo-dec28-v2-tip-low-sky-source-qualified-closure.json",
+      "sha256": "0fc8a3fe9c188c6bec48d376f0893c5e8f2203f00ffbf1c28c9e4a6fea1a6425"
+    },
+    {
+      "bytes": 1277,
+      "path": "floral_ap3_rhodo_dec28_qualified_artist_candidate.py",
+      "sha256": "b7756a9b7e99d8af6441af920bde9e02d6bc1b0ce426fa0d74021d33a7102205"
+    },
+    {
+      "bytes": 4431,
+      "path": "audit_floral_ap3_rhodo_dec28_composed_artist_source.py",
+      "sha256": "efd2cc767c9c7d6298360a3995352beacc210ed0875368e9daff4b37af76b7ea"
+    },
+    {
+      "bytes": 6840,
+      "path": "floral-ap3-rhodo-dec28-composed-artist-source-proof.json",
+      "sha256": "8c6f4e711be9cf4d70b820113dc568bbada5ef635ee4e3f5f88617f1652b6480"
+    }
+  ],
+  "native_or_continuous_acceptance": false,
+  "source_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d"
+}

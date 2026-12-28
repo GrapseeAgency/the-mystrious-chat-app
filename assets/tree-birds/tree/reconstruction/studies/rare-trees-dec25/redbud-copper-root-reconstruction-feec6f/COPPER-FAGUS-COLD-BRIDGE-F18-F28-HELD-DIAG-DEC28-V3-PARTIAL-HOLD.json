@@ -1,0 +1,11 @@
+{
+  "actualReceiptProduced": false,
+  "actualStdout": "",
+  "exitCode": 124,
+  "fullChronologyAccepted": false,
+  "kind": "Actual shortened local diagnosis process exit124 before any output or receipt; no result claimed",
+  "nativeStarted": false,
+  "priorFullSpanHoldSHA256": "8161de7c645f0f9003d50fbc0f4ca14159a95e81013a7a8285a278ec354c804c",
+  "sourceSHA256": "02d88c3ee126558a51b7416a62ac51b0a04128968f9f9269d072e2b92046fc97",
+  "timeoutSeconds": 70
+}

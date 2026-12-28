@@ -1,0 +1,119 @@
+{
+  "actualPriorUnpublishedV3FilesMissing": [
+    "REDBUD-ROOT03-CREST-TAPER-AXIS-V3-PROOF.json",
+    "redbud_root03_crest_taper_source_v3_candidate.py",
+    "run_reconstructed_redbud_root03_taper_v3.py",
+    "patch_reconstructed_redbud_root03_taper_v3.py"
+  ],
+  "actualRoot03V43SourceClosureRestored": "9aaebace488e50390de1145037d76edcccfa2def68d408418279c657603d0f4f",
+  "artAccepted": false,
+  "copperActualFactoryVertices": 221272,
+  "copperCompactExactKernelParityNotRun": true,
+  "copperFullChronologyHeld": true,
+  "copperOriginalRootCapHeightsRecoveredExactly": true,
+  "copperV2ThreeDateBothFanLocalOrientationPass": true,
+  "immutableIncomingGitHubMain": "9c34115ae2722fca7a66640d63c0547e462189b1",
+  "kind": "Actual cold Git factory source recovery and bounded structural improvements; inherited native files not recovered; no final art",
+  "members": [
+    {
+      "bytes": 5210,
+      "path": "copper_fagus_juvenile_root_descent_reconstruction_dec28_v1.py",
+      "sha256": "ffcb729f259e52c571af6e077a853664908df0cc55dc2daaa6535451bb712fd4"
+    },
+    {
+      "bytes": 5097,
+      "path": "audit_copper_fagus_juvenile_root_descent_cold_factory_dec28_v1.py",
+      "sha256": "8c4d24614ba1596357d50988b55ff08c8906cc40c98467d1064c977a81514b60"
+    },
+    {
+      "bytes": 10572,
+      "path": "COPPER-FAGUS-JUVENILE-ROOT-DESCENT-COLD-FACTORY-DEC28-V1.json",
+      "sha256": "410e6e5841e0d4fc843449359378c35efc805d36daeac47106e869f1efdaf471"
+    },
+    {
+      "bytes": 1762,
+      "path": "copper_fagus_juvenile_root_descent_cold_bridge_dec28_v2.py",
+      "sha256": "4ed31f0482bab7e1eb4dfb83b2c99884048c0669b3350396477b0f04ffb2d0b3"
+    },
+    {
+      "bytes": 6147,
+      "path": "audit_copper_fagus_juvenile_root_descent_cold_bridge_dec28_v2.py",
+      "sha256": "0489aea8231f6e0e6de85f42e4f1b3bfa7d17ce11c4b5ea03d16331ffaf1c974"
+    },
+    {
+      "bytes": 10267,
+      "path": "COPPER-FAGUS-JUVENILE-ROOT-DESCENT-COLD-BRIDGE-DEC28-V2.json",
+      "sha256": "83fe61089ad27d4b6bbc464c411f30adb137f77810977b8985067a6be7eb50f5"
+    },
+    {
+      "bytes": 4722,
+      "path": "audit_copper_fagus_juvenile_root_descent_cold_chronology_dec28_v3.py",
+      "sha256": "bfc66cbfd9c61376e5891cc9faffa036dfe3d42b5ced27c98982c640e3d9dc70"
+    },
+    {
+      "bytes": 737,
+      "path": "COPPER-FAGUS-JUVENILE-ROOT-DESCENT-COLD-CHRONOLOGY-DEC28-V3-PARTIAL-HOLD.json",
+      "sha256": "8161de7c645f0f9003d50fbc0f4ca14159a95e81013a7a8285a278ec354c804c"
+    },
+    {
+      "bytes": 3982,
+      "path": "diagnose_copper_fagus_cold_bridge_f18_f28_held_dec28_v3.py",
+      "sha256": "02d88c3ee126558a51b7416a62ac51b0a04128968f9f9269d072e2b92046fc97"
+    },
+    {
+      "bytes": 456,
+      "path": "COPPER-FAGUS-COLD-BRIDGE-F18-F28-HELD-DIAG-DEC28-V3-PARTIAL-HOLD.json",
+      "sha256": "75e42e47b40af95169b0b2ceb74bf2f12f6e9946c2cf4bd7d90657cfad301c16"
+    },
+    {
+      "bytes": 4231,
+      "path": "copper_fagus_cold_root_only_original_index_kernel_dec28_v1.py",
+      "sha256": "5de66475a2ab75dd376a20276a1455ff15f8c702b5164428623e3e3c9243a4b5"
+    },
+    {
+      "bytes": 2639,
+      "path": "audit_copper_fagus_cold_root_only_original_index_kernel_dec28_v1.py",
+      "sha256": "62b31f9071add43369726a65537c8c59b24650d43b4128ef20af40dffc7dc96f"
+    },
+    {
+      "bytes": 5631,
+      "path": "redbud_cold_juvenile_cogrowth_aperture_preserving_v2_dec28.py",
+      "sha256": "ca34fc000a2d15690f61a4890577b97da05e455a1be49b184d55d23de80ca173"
+    },
+    {
+      "bytes": 4586,
+      "path": "audit_redbud_cold_cogrowth_aperture_preserving_dec28_v2.py",
+      "sha256": "5f21bc128475c622250110e62c0d2572e69f6402f6a7ea6a052b694233ff8989"
+    },
+    {
+      "bytes": 30126,
+      "path": "REDBUD-COLD-COGROWTH-APERTURE-PRESERVING-DEC28-V2.json",
+      "sha256": "b90c5a499d25004bd2cf28798b11b73008da24e644c2153cadf3b7f03f633bcd"
+    },
+    {
+      "bytes": 3416,
+      "path": "audit_redbud_cold_cogrowth_selected_arm00_00_contact_dec28_v2.py",
+      "sha256": "8987a7db90944fc50ae7c1916c71cec6ef55b5e7c654a170ebcb87fcde2b9b63"
+    },
+    {
+      "bytes": 9719,
+      "path": "REDBUD-COLD-COGROWTH-SELECTED-ARM00-00-CONTACT-DEC28-V2.json",
+      "sha256": "59448b94741338a6d31fcf10e44670342afc006cb9fca533ce2bc733afd19a46"
+    },
+    {
+      "bytes": 3116,
+      "path": "audit_redbud_cold_cogrowth_protected_aperture_saddle_dec28_v3.py",
+      "sha256": "2ba34d003fe2ba6b1baf2b5d09e05bc0ebd61f09676b4f0d80b5fc2d80e94f47"
+    },
+    {
+      "bytes": 296,
+      "path": "REDBUD-COLD-COGROWTH-PROTECTED-APERTURE-SADDLE-DEC28-V3-PARTIAL-HOLD.json",
+      "sha256": "e7f4847b7d68ab1b8747a1c38880bfba821bc3bd2bd3a1a54606706a7cc3082d"
+    }
+  ],
+  "nativeStarted": false,
+  "redbudActualFactoryVertices": 99506,
+  "redbudActualProtectedApertureArithmeticPass": true,
+  "redbudOneChildStrictSourceContactHeld66": true,
+  "redbudSelectedSaddleInterruptedForSharedLane": true
+}

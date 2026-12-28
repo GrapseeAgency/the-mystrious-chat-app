@@ -1,0 +1,8 @@
+{
+  "clearanceClaim": false,
+  "exitCode": 130,
+  "kind": "Actual process manually interrupted for shared source lane coordination; no stdout or receipt",
+  "nativeStarted": false,
+  "noOutputProduced": true,
+  "sourceSHA256": "2ba34d003fe2ba6b1baf2b5d09e05bc0ebd61f09676b4f0d80b5fc2d80e94f47"
+}
