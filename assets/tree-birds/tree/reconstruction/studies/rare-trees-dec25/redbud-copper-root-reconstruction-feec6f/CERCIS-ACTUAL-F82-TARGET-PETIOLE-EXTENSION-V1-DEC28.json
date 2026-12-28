@@ -1,0 +1,188 @@
+{
+  "actualAllOtherActorsNewLocalAgeFoldCandidate": true,
+  "actualFullChronologyAndNativeNotChecked": true,
+  "actualNonTargetWoodContactsNotChecked": true,
+  "actualOriginalAllOtherActorsHostAndClockUnchanged": true,
+  "actualPetioleTubeAndVeinContactsNotChecked": true,
+  "actualSourceActorRows": [
+    {
+      "actor": [
+        "juvenile leaf",
+        1
+      ],
+      "actualAgeFoldF82": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        -0.0004665981835366467,
+        0.014335912854377146,
+        -0.01010809961828061
+      ],
+      "actualMaterialPlaneBound": {
+        "actualExistingPetioleTerminalRadiusM": 0.0006802357790961812,
+        "actualHeldWoodMaxOutwardM": 0.019931001527029844,
+        "actualMeasuredExtensionM": 0.012270479994884584,
+        "actualPreviousBodyMinOutwardM": 0.008340757311241441
+      },
+      "actualNativeBodyPoseAndClockUnchanged": true,
+      "actualNewPetioleLengthM": 0.034694488650239934,
+      "actualOriginalBirth": 48.0,
+      "actualOriginalOpenSpan": 20.244905517062257,
+      "actualOriginalPetioleLengthM": 0.024619534964000947,
+      "actualOriginalScale": 0.6992779009342215,
+      "actualRootSeatXYZ": [
+        0.02489296424964066,
+        0.015524344887469958,
+        0.15496144618696317
+      ]
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        15
+      ],
+      "actualAgeFoldF82": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        -0.0021909194933334474,
+        0.030030143878022345,
+        -0.016335219304298067
+      ],
+      "actualMaterialPlaneBound": {
+        "actualExistingPetioleTerminalRadiusM": 0.0005462770501540378,
+        "actualHeldWoodMaxOutwardM": 0.02755709279979931,
+        "actualMeasuredExtensionM": 0.019236914223425404,
+        "actualPreviousBodyMinOutwardM": 0.008866455626527945
+      },
+      "actualNativeBodyPoseAndClockUnchanged": true,
+      "actualNewPetioleLengthM": 0.03715003272905328,
+      "actualOriginalBirth": 70.0,
+      "actualOriginalOpenSpan": 9.160982129251051,
+      "actualOriginalPetioleLengthM": 0.019771213672659542,
+      "actualOriginalScale": 0.5615692098228218,
+      "actualRootSeatXYZ": [
+        -0.649354901561505,
+        0.5406078881472077,
+        0.9265096576233187
+      ]
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        73
+      ],
+      "actualAgeFoldF82": 0.9214251996794212,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMaterialPlaneBound": {},
+      "actualNativeBodyPoseAndClockUnchanged": true,
+      "actualNewPetioleLengthM": 0.0015445147890673062,
+      "actualOriginalBirth": 80.0,
+      "actualOriginalOpenSpan": 11.627931002645205,
+      "actualOriginalPetioleLengthM": 0.0015445147890673062,
+      "actualOriginalScale": 0.04681881015547748,
+      "actualRootSeatXYZ": [
+        -0.29906743008143316,
+        0.6146433854900784,
+        0.7045316958795221
+      ]
+    }
+  ],
+  "actualStrictRows": [
+    {
+      "actor": [
+        "juvenile leaf",
+        1
+      ],
+      "actualAllActiveWoodTriangles": 23198,
+      "actualExactBroadphaseCount": 55,
+      "actualPriorHeldFacesStillPresent": [],
+      "actualPriorIntroducedHeldFaces": [
+        9622,
+        9623
+      ],
+      "actualTargetLeafPeerContacts": [],
+      "actualTargetWoodFaceContacts": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        15
+      ],
+      "actualAllActiveWoodTriangles": 23198,
+      "actualExactBroadphaseCount": 1128,
+      "actualPriorHeldFacesStillPresent": [],
+      "actualPriorIntroducedHeldFaces": [
+        16051
+      ],
+      "actualTargetLeafPeerContacts": [],
+      "actualTargetWoodFaceContacts": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        73
+      ],
+      "actualAllActiveWoodTriangles": 23198,
+      "actualExactBroadphaseCount": 29760,
+      "actualPriorHeldFacesStillPresent": [],
+      "actualPriorIntroducedHeldFaces": [
+        15845
+      ],
+      "actualTargetLeafPeerContacts": [],
+      "actualTargetWoodFaceContacts": [],
+      "fan": 0
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        1
+      ],
+      "actualAllActiveWoodTriangles": 23198,
+      "actualExactBroadphaseCount": 63,
+      "actualPriorHeldFacesStillPresent": [],
+      "actualPriorIntroducedHeldFaces": [
+        9622,
+        9623
+      ],
+      "actualTargetLeafPeerContacts": [],
+      "actualTargetWoodFaceContacts": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        15
+      ],
+      "actualAllActiveWoodTriangles": 23198,
+      "actualExactBroadphaseCount": 1175,
+      "actualPriorHeldFacesStillPresent": [],
+      "actualPriorIntroducedHeldFaces": [
+        16051
+      ],
+      "actualTargetLeafPeerContacts": [],
+      "actualTargetWoodFaceContacts": [],
+      "fan": 1
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        73
+      ],
+      "actualAllActiveWoodTriangles": 23198,
+      "actualExactBroadphaseCount": 29760,
+      "actualPriorHeldFacesStillPresent": [],
+      "actualPriorIntroducedHeldFaces": [
+        15845
+      ],
+      "actualTargetLeafPeerContacts": [],
+      "actualTargetWoodFaceContacts": [],
+      "fan": 1
+    }
+  ],
+  "artAccepted": false,
+  "kind": "Actual original three targeted held f82 actor source composition with original clock local folding and measured material outward extension at two mature leaf actors; strict body contacts vs full raw original active wood/40 living peers, no native",
+  "nativeStarted": false
+}

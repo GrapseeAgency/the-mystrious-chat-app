@@ -1,0 +1,1026 @@
+{
+  "actual_all30_existing_source_actor_rows": [
+    {
+      "actual_display_scale": 0.8878121856971128,
+      "actual_refined_donor_coords_sha256": "27dd3b909078b3f4d90ad909d2a72819c8462f58015e53e9083d4193fb553606",
+      "actual_refined_donor_faces": 6219,
+      "actual_refined_donor_vertices": 4524,
+      "actual_rest_matrix": [
+        [
+          0.5076182427426266,
+          0.8357255081627358,
+          0.20949127581124857
+        ],
+        [
+          -0.8614299891179608,
+          0.49686616928125243,
+          0.10517786683520401
+        ],
+        [
+          -0.016189301501853996,
+          -0.2338522713806958,
+          0.9721373471310376
+        ]
+      ],
+      "actual_source_birth": 0.09096,
+      "actual_source_host": 1549,
+      "actual_source_host_m": [
+        0.03577601537108421,
+        0.008791624568402767,
+        0.5666872262954712
+      ],
+      "actual_source_phase": 0.4098627569827584,
+      "actual_source_scale": 0.8878121856971128,
+      "source_id": 0
+    },
+    {
+      "actual_display_scale": 0.8048647542216413,
+      "actual_refined_donor_coords_sha256": "14fbe206932e03545091ceffce3c2fa4e87262891f74c722270964326a593166",
+      "actual_refined_donor_faces": 6132,
+      "actual_refined_donor_vertices": 4454,
+      "actual_rest_matrix": [
+        [
+          0.21969025370848907,
+          -0.9414521755749539,
+          0.2557420449020574
+        ],
+        [
+          0.8082710411020456,
+          0.32244503924142487,
+          0.49267344233722526
+        ],
+        [
+          -0.5462912378405085,
+          0.09847333534405234,
+          0.8317865625777462
+        ]
+      ],
+      "actual_source_birth": 0.093851,
+      "actual_source_host": 1732,
+      "actual_source_host_m": [
+        0.01209503784775734,
+        0.021126795560121536,
+        0.6240788102149963
+      ],
+      "actual_source_phase": 0.12867527213441454,
+      "actual_source_scale": 0.8048647542216413,
+      "source_id": 1
+    },
+    {
+      "actual_display_scale": 0.9431360267722014,
+      "actual_refined_donor_coords_sha256": "13a8b9a2d43b39c511f85df1b0332247624be894e58d6519783d6b05bc840255",
+      "actual_refined_donor_faces": 6037,
+      "actual_refined_donor_vertices": 4386,
+      "actual_rest_matrix": [
+        [
+          -0.7686847874029477,
+          0.3299261143157844,
+          0.5479712188680839
+        ],
+        [
+          -0.3293541565145883,
+          -0.9385625405272309,
+          0.10308344729215609
+        ],
+        [
+          0.548315180532009,
+          -0.10123792081803466,
+          0.8301212840221556
+        ]
+      ],
+      "actual_source_birth": 0.096742,
+      "actual_source_host": 1909,
+      "actual_source_host_m": [
+        0.019223473966121674,
+        -0.0011348612606525421,
+        0.6814707517623901
+      ],
+      "actual_source_phase": 0.17138647766168502,
+      "actual_source_scale": 0.9431360267722014,
+      "source_id": 2
+    },
+    {
+      "actual_display_scale": 0.7989516741805697,
+      "actual_refined_donor_coords_sha256": "d1bc4adca8d7f8e5881a9080112307ea55ee249c1e6bb9ee1fac92411cf1285d",
+      "actual_refined_donor_faces": 5906,
+      "actual_refined_donor_vertices": 4314,
+      "actual_rest_matrix": [
+        [
+          0.9915410806947564,
+          0.12889864555405228,
+          -0.015212641749720692
+        ],
+        [
+          -0.12962996856115705,
+          0.9775911513916817,
+          -0.1658662472340867
+        ],
+        [
+          -0.006508190647788688,
+          0.1664352123050184,
+          0.9860309140992869
+        ]
+      ],
+      "actual_source_birth": 0.099633,
+      "actual_source_host": 2053,
+      "actual_source_host_m": [
+        0.03034348599612713,
+        0.021511051803827286,
+        0.7383652925491333
+      ],
+      "actual_source_phase": 0.7293705322222954,
+      "actual_source_scale": 0.7989516741805697,
+      "source_id": 3
+    },
+    {
+      "actual_display_scale": 0.9078631632113073,
+      "actual_refined_donor_coords_sha256": "27dd3b909078b3f4d90ad909d2a72819c8462f58015e53e9083d4193fb553606",
+      "actual_refined_donor_faces": 6219,
+      "actual_refined_donor_vertices": 4524,
+      "actual_rest_matrix": [
+        [
+          -0.549784659882744,
+          -0.8351939601889585,
+          -0.013706809311409737
+        ],
+        [
+          0.8088453049974123,
+          -0.5363942223695478,
+          0.24093673607860389
+        ],
+        [
+          -0.20858116008225247,
+          0.12137663314020511,
+          0.9704440285695458
+        ]
+      ],
+      "actual_source_birth": 0.102524,
+      "actual_source_host": 2236,
+      "actual_source_host_m": [
+        0.015257044695317745,
+        0.013951417058706284,
+        0.7958550453186035
+      ],
+      "actual_source_phase": 0.8136472349413768,
+      "actual_source_scale": 0.9078631632113073,
+      "source_id": 4
+    },
+    {
+      "actual_display_scale": 0.7848874098640553,
+      "actual_refined_donor_coords_sha256": "14fbe206932e03545091ceffce3c2fa4e87262891f74c722270964326a593166",
+      "actual_refined_donor_faces": 6132,
+      "actual_refined_donor_vertices": 4454,
+      "actual_rest_matrix": [
+        [
+          -0.24347300562068175,
+          0.9402699224657198,
+          0.2379356392815949
+        ],
+        [
+          -0.8702122841351954,
+          -0.32010426665457137,
+          0.37451814243070436
+        ],
+        [
+          0.42831235806854523,
+          -0.11586945833932642,
+          0.8961711848469095
+        ]
+      ],
+      "actual_source_birth": 0.10541500000000001,
+      "actual_source_host": 2419,
+      "actual_source_host_m": [
+        0.032424136996269226,
+        0.007930653169751167,
+        0.8528493642807007
+      ],
+      "actual_source_phase": 0.5790170905030176,
+      "actual_source_scale": 0.7848874098640553,
+      "source_id": 5
+    },
+    {
+      "actual_display_scale": 1.0113869085816294,
+      "actual_refined_donor_coords_sha256": "13a8b9a2d43b39c511f85df1b0332247624be894e58d6519783d6b05bc840255",
+      "actual_refined_donor_faces": 6037,
+      "actual_refined_donor_vertices": 4386,
+      "actual_rest_matrix": [
+        [
+          0.675674355422987,
+          -0.7136969856542928,
+          -0.1846639599155905
+        ],
+        [
+          0.7011484113650762,
+          0.6995192746705081,
+          -0.1380713207175042
+        ],
+        [
+          0.22771708469932753,
+          -0.03618559150300026,
+          0.9730547427065022
+        ]
+      ],
+      "actual_source_birth": 0.108306,
+      "actual_source_host": 2647,
+      "actual_source_host_m": [
+        0.029479147866368294,
+        0.020115768536925316,
+        0.9388117790222168
+      ],
+      "actual_source_phase": 0.8541063199868965,
+      "actual_source_scale": 1.0113869085816294,
+      "source_id": 6
+    },
+    {
+      "actual_display_scale": 0.87160014411348,
+      "actual_refined_donor_coords_sha256": "979ad2d4e523c06ead4f14a8791a6897bab9370d4e84ab7633e1121489813ec2",
+      "actual_refined_donor_faces": 7395,
+      "actual_refined_donor_vertices": 5371,
+      "actual_rest_matrix": [
+        [
+          -0.9868929436970605,
+          -0.09734684156372203,
+          0.1287086248800688
+        ],
+        [
+          0.09692798313258441,
+          -0.9952457788833017,
+          -0.00952920252798485
+        ],
+        [
+          0.12902435338648316,
+          0.0030711646874650076,
+          0.9916366694413143
+        ]
+      ],
+      "actual_source_birth": 0.111197,
+      "actual_source_host": 2830,
+      "actual_source_host_m": [
+        0.03035411238670349,
+        0.007996005937457085,
+        0.995929479598999
+      ],
+      "actual_source_phase": 0.10331751604639472,
+      "actual_source_scale": 0.87160014411348,
+      "source_id": 7
+    },
+    {
+      "actual_display_scale": 0.8064705698236323,
+      "actual_refined_donor_coords_sha256": "af65b1404392f9b13be54cb65ee4d8ae05f0c34e5e777e402fc6b55d6f0cf15b",
+      "actual_refined_donor_faces": 7465,
+      "actual_refined_donor_vertices": 5404,
+      "actual_rest_matrix": [
+        [
+          0.16307686078016972,
+          0.8936780339054458,
+          0.41802572790796233
+        ],
+        [
+          -0.9462213060021115,
+          0.021675550433029614,
+          0.3227931389932
+        ],
+        [
+          0.27941220006603756,
+          -0.4481849419919436,
+          0.8491519771077111
+        ]
+      ],
+      "actual_source_birth": 0.114088,
+      "actual_source_host": 2971,
+      "actual_source_host_m": [
+        0.04001603648066521,
+        0.009480807930231094,
+        1.0530667304992676
+      ],
+      "actual_source_phase": 0.6087859220610203,
+      "actual_source_scale": 0.8064705698236323,
+      "source_id": 8
+    },
+    {
+      "actual_display_scale": 0.9151666731713206,
+      "actual_refined_donor_coords_sha256": "196e8c20461261938def5ae631db23d947930b5a34222d37591dc0b3aa1bdddb",
+      "actual_refined_donor_faces": 7270,
+      "actual_refined_donor_vertices": 5229,
+      "actual_rest_matrix": [
+        [
+          0.3131041365284703,
+          -0.8997843744864865,
+          0.3038978103223567
+        ],
+        [
+          0.733304610323681,
+          0.4323866419039537,
+          0.5246962362939686
+        ],
+        [
+          -0.6035148284564307,
+          0.05856510337209441,
+          0.7951980762679325
+        ]
+      ],
+      "actual_source_birth": 0.116979,
+      "actual_source_host": 3157,
+      "actual_source_host_m": [
+        0.03606845438480377,
+        0.007442394737154245,
+        1.110397219657898
+      ],
+      "actual_source_phase": 0.26415761809149174,
+      "actual_source_scale": 0.9151666731713206,
+      "source_id": 9
+    },
+    {
+      "actual_display_scale": 0.8829797475934261,
+      "actual_refined_donor_coords_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_refined_donor_faces": 7465,
+      "actual_refined_donor_vertices": 5404,
+      "actual_rest_matrix": [
+        [
+          0.990074344132029,
+          0.1372314911351856,
+          -0.03033662691114529
+        ],
+        [
+          -0.10186911900185838,
+          0.8494140350936635,
+          0.5178015832147346
+        ],
+        [
+          0.09682704005244487,
+          -0.5095716974349283,
+          0.8549626947931519
+        ]
+      ],
+      "actual_source_birth": 0.16529319999999997,
+      "actual_source_host": 5133,
+      "actual_source_host_m": [
+        0.23094657063484192,
+        0.023259734734892845,
+        0.3471609055995941
+      ],
+      "actual_source_phase": 0.9998440759975443,
+      "actual_source_scale": 0.8829797475934261,
+      "source_id": 50098
+    },
+    {
+      "actual_display_scale": 0.9221927241588065,
+      "actual_refined_donor_coords_sha256": "3962b0da40932f2885a7f72d021e529002c9c08e8f322284bc4d29d96942fd2b",
+      "actual_refined_donor_faces": 7270,
+      "actual_refined_donor_vertices": 5229,
+      "actual_rest_matrix": [
+        [
+          -0.6563958788105492,
+          -0.5308058263192715,
+          0.5360873296637799
+        ],
+        [
+          0.7384528285646318,
+          -0.3066566601620945,
+          0.6005406836868957
+        ],
+        [
+          -0.15437574377285246,
+          0.7900676347780264,
+          0.5932632318042587
+        ]
+      ],
+      "actual_source_birth": 0.1721372,
+      "actual_source_host": 5161,
+      "actual_source_host_m": [
+        0.25761598348617554,
+        0.02394057810306549,
+        0.3715355098247528
+      ],
+      "actual_source_phase": 0.044768911850604276,
+      "actual_source_scale": 0.9221927241588065,
+      "source_id": 50099
+    },
+    {
+      "actual_display_scale": 0.8126421423852471,
+      "actual_refined_donor_coords_sha256": "af5dcef9ea87b155c117910a4687d9c19be0a069001003ac8c7cdac3d76f6254",
+      "actual_refined_donor_faces": 7174,
+      "actual_refined_donor_vertices": 5153,
+      "actual_rest_matrix": [
+        [
+          -0.014958623980659176,
+          0.9243709966053225,
+          -0.3812013906106431
+        ],
+        [
+          -0.9976921505230705,
+          -0.03905168710247229,
+          -0.05554582359729336
+        ],
+        [
+          -0.06623150574504766,
+          0.3794907460918296,
+          0.9228218469874943
+        ]
+      ],
+      "actual_source_birth": 0.17898119999999998,
+      "actual_source_host": 5249,
+      "actual_source_host_m": [
+        0.3171394467353821,
+        0.04862305521965027,
+        0.38930755853652954
+      ],
+      "actual_source_phase": 0.1324887465172424,
+      "actual_source_scale": 0.8126421423852471,
+      "source_id": 50100
+    },
+    {
+      "actual_display_scale": 0.8656391030120858,
+      "actual_refined_donor_coords_sha256": "ded3c771e92ccd2b7859f57ab1c9a428be54052849013f6c44cbf8a3b74daf51",
+      "actual_refined_donor_faces": 7395,
+      "actual_refined_donor_vertices": 5371,
+      "actual_rest_matrix": [
+        [
+          0.6353890528700206,
+          -0.738297528784229,
+          0.22626866880776636
+        ],
+        [
+          0.6730519820005595,
+          0.385865729291231,
+          -0.6309585315087394
+        ],
+        [
+          0.37852579967296357,
+          0.5531947197412923,
+          0.7420874753236956
+        ]
+      ],
+      "actual_source_birth": 0.18582519999999997,
+      "actual_source_host": 5277,
+      "actual_source_host_m": [
+        0.33639588952064514,
+        0.06930482387542725,
+        0.4070426821708679
+      ],
+      "actual_source_phase": 0.9295640820512269,
+      "actual_source_scale": 0.8656391030120858,
+      "source_id": 50101
+    },
+    {
+      "actual_display_scale": 0.8967947411678412,
+      "actual_refined_donor_coords_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_refined_donor_faces": 7465,
+      "actual_refined_donor_vertices": 5404,
+      "actual_rest_matrix": [
+        [
+          -0.7082198427745349,
+          0.6627230309781343,
+          -0.243357429538464
+        ],
+        [
+          -0.701357379585589,
+          -0.6210178542759379,
+          0.3499066315052441
+        ],
+        [
+          0.08076187467641978,
+          0.4184913486341928,
+          0.9046228555133269
+        ]
+      ],
+      "actual_source_birth": 0.19266919999999998,
+      "actual_source_host": 5365,
+      "actual_source_host_m": [
+        0.37845128774642944,
+        0.11306515336036682,
+        0.43488943576812744
+      ],
+      "actual_source_phase": 0.4512707485130094,
+      "actual_source_scale": 0.8967947411678412,
+      "source_id": 50102
+    },
+    {
+      "actual_display_scale": 0.8420114213765443,
+      "actual_refined_donor_coords_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_refined_donor_faces": 7465,
+      "actual_refined_donor_vertices": 5404,
+      "actual_rest_matrix": [
+        [
+          -0.1290998827052006,
+          0.9810739425103769,
+          0.14431611002465847
+        ],
+        [
+          0.1050810602798195,
+          0.15824936043283974,
+          -0.9817917858146229
+        ],
+        [
+          -0.9860482701450132,
+          -0.11158431453274709,
+          -0.12352226396194575
+        ]
+      ],
+      "actual_source_birth": 0.18329319999999996,
+      "actual_source_host": 5703,
+      "actual_source_host_m": [
+        -0.1395903378725052,
+        0.12635231018066406,
+        0.4660847783088684
+      ],
+      "actual_source_phase": 0.037512866622812835,
+      "actual_source_scale": 0.8420114213765443,
+      "source_id": 50103
+    },
+    {
+      "actual_display_scale": 0.9604655241820164,
+      "actual_refined_donor_coords_sha256": "3962b0da40932f2885a7f72d021e529002c9c08e8f322284bc4d29d96942fd2b",
+      "actual_refined_donor_faces": 7270,
+      "actual_refined_donor_vertices": 5229,
+      "actual_rest_matrix": [
+        [
+          0.9894629249664283,
+          0.10408665417774826,
+          -0.10064337305040033
+        ],
+        [
+          -0.029241689058454076,
+          0.8244533080020834,
+          0.5651740143932934
+        ],
+        [
+          0.14180283402629484,
+          -0.5562757511760724,
+          0.8188096512105896
+        ]
+      ],
+      "actual_source_birth": 0.19013719999999998,
+      "actual_source_host": 5749,
+      "actual_source_host_m": [
+        -0.16593341529369354,
+        0.14731371402740479,
+        0.4756428003311157
+      ],
+      "actual_source_phase": 0.9044913037813374,
+      "actual_source_scale": 0.9604655241820164,
+      "source_id": 50104
+    },
+    {
+      "actual_display_scale": 0.8411984509156536,
+      "actual_refined_donor_coords_sha256": "af5dcef9ea87b155c117910a4687d9c19be0a069001003ac8c7cdac3d76f6254",
+      "actual_refined_donor_faces": 7174,
+      "actual_refined_donor_vertices": 5153,
+      "actual_rest_matrix": [
+        [
+          -0.4121522795006288,
+          -0.7758852609641665,
+          0.47763224380374736
+        ],
+        [
+          0.879743408241178,
+          -0.4752732920712662,
+          -0.012916404295967555
+        ],
+        [
+          0.23702749662988812,
+          0.4148702925762553,
+          0.8784649145976522
+        ]
+      ],
+      "actual_source_birth": 0.19698119999999997,
+      "actual_source_host": 5817,
+      "actual_source_host_m": [
+        -0.19357936084270477,
+        0.1879470944404602,
+        0.5217080116271973
+      ],
+      "actual_source_phase": 0.3049244738013015,
+      "actual_source_scale": 0.8411984509156536,
+      "source_id": 50105
+    },
+    {
+      "actual_display_scale": 0.7961505854449079,
+      "actual_refined_donor_coords_sha256": "ded3c771e92ccd2b7859f57ab1c9a428be54052849013f6c44cbf8a3b74daf51",
+      "actual_refined_donor_faces": 7395,
+      "actual_refined_donor_vertices": 5371,
+      "actual_rest_matrix": [
+        [
+          0.038884828805873385,
+          0.9824733686058537,
+          -0.1823020846534795
+        ],
+        [
+          -0.6070079684175989,
+          0.16814511145184147,
+          0.7767036421778821
+        ],
+        [
+          0.7937438480809017,
+          0.08045682988481641,
+          0.6029074573751831
+        ]
+      ],
+      "actual_source_birth": 0.20382519999999998,
+      "actual_source_host": 5865,
+      "actual_source_host_m": [
+        -0.19948656857013702,
+        0.21863053739070892,
+        0.5357745289802551
+      ],
+      "actual_source_phase": 0.10182941736641804,
+      "actual_source_scale": 0.7961505854449079,
+      "source_id": 50106
+    },
+    {
+      "actual_display_scale": 0.9152403882884782,
+      "actual_refined_donor_coords_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_refined_donor_faces": 7465,
+      "actual_refined_donor_vertices": 5404,
+      "actual_rest_matrix": [
+        [
+          0.1637037844444752,
+          -0.9712608835247925,
+          -0.17278126950915892
+        ],
+        [
+          -0.004624106783940001,
+          -0.1758975939346475,
+          0.9843976097514929
+        ],
+        [
+          -0.9864987017705635,
+          -0.16035065507394003,
+          -0.03328631584226194
+        ]
+      ],
+      "actual_source_birth": 0.21066919999999997,
+      "actual_source_host": 5953,
+      "actual_source_host_m": [
+        -0.2209329903125763,
+        0.26784881949424744,
+        0.5746731162071228
+      ],
+      "actual_source_phase": 0.5550265761270335,
+      "actual_source_scale": 0.9152403882884782,
+      "source_id": 50107
+    },
+    {
+      "actual_display_scale": 0.9250547567510401,
+      "actual_refined_donor_coords_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_refined_donor_faces": 7465,
+      "actual_refined_donor_vertices": 5404,
+      "actual_rest_matrix": [
+        [
+          0.30874964241420133,
+          0.9145014242093696,
+          0.2614589899547106
+        ],
+        [
+          -0.9141295880317553,
+          0.20936430133703923,
+          0.3471796157762531
+        ],
+        [
+          0.26275607432368925,
+          -0.3461989809989164,
+          0.9006139633390745
+        ]
+      ],
+      "actual_source_birth": 0.20129319999999998,
+      "actual_source_host": 6291,
+      "actual_source_host_m": [
+        0.08872683346271515,
+        -0.19022125005722046,
+        0.4430164694786072
+      ],
+      "actual_source_phase": 0.6563542210840674,
+      "actual_source_scale": 0.9250547567510401,
+      "source_id": 50108
+    },
+    {
+      "actual_display_scale": 0.9793494951930724,
+      "actual_refined_donor_coords_sha256": "3962b0da40932f2885a7f72d021e529002c9c08e8f322284bc4d29d96942fd2b",
+      "actual_refined_donor_faces": 7270,
+      "actual_refined_donor_vertices": 5229,
+      "actual_rest_matrix": [
+        [
+          0.558364847282551,
+          0.2609614389477925,
+          0.7874819519845714
+        ],
+        [
+          0.7007803964623956,
+          0.3596619481842222,
+          -0.6160763905250203
+        ],
+        [
+          -0.4439994743838566,
+          0.8958473142286175,
+          0.017945928123996605
+        ]
+      ],
+      "actual_source_birth": 0.2081372,
+      "actual_source_host": 6317,
+      "actual_source_host_m": [
+        0.09988042712211609,
+        -0.2145852893590927,
+        0.46072232723236084
+      ],
+      "actual_source_phase": 0.13712710330132094,
+      "actual_source_scale": 0.9793494951930724,
+      "source_id": 50109
+    },
+    {
+      "actual_display_scale": 0.8680402544802849,
+      "actual_refined_donor_coords_sha256": "af5dcef9ea87b155c117910a4687d9c19be0a069001003ac8c7cdac3d76f6254",
+      "actual_refined_donor_faces": 7174,
+      "actual_refined_donor_vertices": 5153,
+      "actual_rest_matrix": [
+        [
+          -0.33292453411173023,
+          -0.9329360172995245,
+          -0.13708261090229157
+        ],
+        [
+          0.8447182453591888,
+          -0.359679649843219,
+          0.39633525637514583
+        ],
+        [
+          -0.4190612610869449,
+          0.016153548030108388,
+          0.907814255419168
+        ]
+      ],
+      "actual_source_birth": 0.21498119999999998,
+      "actual_source_host": 6405,
+      "actual_source_host_m": [
+        0.11394929885864258,
+        -0.2724219560623169,
+        0.47910577058792114
+      ],
+      "actual_source_phase": 0.34668701079524855,
+      "actual_source_scale": 0.8680402544802849,
+      "source_id": 50110
+    },
+    {
+      "actual_display_scale": 0.8555543276716596,
+      "actual_refined_donor_coords_sha256": "ded3c771e92ccd2b7859f57ab1c9a428be54052849013f6c44cbf8a3b74daf51",
+      "actual_refined_donor_faces": 7395,
+      "actual_refined_donor_vertices": 5371,
+      "actual_rest_matrix": [
+        [
+          0.48949758920931186,
+          0.8058295131338324,
+          0.3332130038290258
+        ],
+        [
+          -0.6955830876311584,
+          0.1303824018035681,
+          0.7065158154644785
+        ],
+        [
+          0.5258861838456834,
+          -0.5776151184503601,
+          0.6243432522081107
+        ]
+      ],
+      "actual_source_birth": 0.2218252,
+      "actual_source_host": 6453,
+      "actual_source_host_m": [
+        0.12974508106708527,
+        -0.2976812422275543,
+        0.48834723234176636
+      ],
+      "actual_source_phase": 0.8676053356135305,
+      "actual_source_scale": 0.9281243298880767,
+      "source_id": 50111
+    },
+    {
+      "actual_display_scale": 0.3292143738368739,
+      "actual_refined_donor_coords_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_refined_donor_faces": 7465,
+      "actual_refined_donor_vertices": 5404,
+      "actual_rest_matrix": [
+        [
+          -0.35571728218963494,
+          -0.38323688618941115,
+          0.8524052464734506
+        ],
+        [
+          0.8758518708975601,
+          0.18155221432665317,
+          0.4471267087955414
+        ],
+        [
+          -0.3261115076118344,
+          0.9056314275338138,
+          0.2710774835101639
+        ]
+      ],
+      "actual_source_birth": 0.2286692,
+      "actual_source_host": 6521,
+      "actual_source_host_m": [
+        0.15499745309352875,
+        -0.3480398952960968,
+        0.5125742554664612
+      ],
+      "actual_source_phase": 0.42023921640126205,
+      "actual_source_scale": 0.836823975939511,
+      "source_id": 50112
+    },
+    {
+      "actual_display_scale": 0.9678340121122957,
+      "actual_refined_donor_coords_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_refined_donor_faces": 7465,
+      "actual_refined_donor_vertices": 5404,
+      "actual_rest_matrix": [
+        [
+          0.578851424540994,
+          -0.7924397080084572,
+          0.19227672110355132
+        ],
+        [
+          0.8150500833196229,
+          0.5550393078407851,
+          -0.16620688443111448
+        ],
+        [
+          0.024987796772376964,
+          0.25292424937734437,
+          0.9671633440579567
+        ]
+      ],
+      "actual_source_birth": 0.21929319999999997,
+      "actual_source_host": 6857,
+      "actual_source_host_m": [
+        0.12552928924560547,
+        0.19601422548294067,
+        0.5200533270835876
+      ],
+      "actual_source_phase": 0.41725460967197425,
+      "actual_source_scale": 0.9694236526090988,
+      "source_id": 50113
+    },
+    {
+      "actual_display_scale": 0.5434765878122828,
+      "actual_refined_donor_coords_sha256": "3962b0da40932f2885a7f72d021e529002c9c08e8f322284bc4d29d96942fd2b",
+      "actual_refined_donor_faces": 7270,
+      "actual_refined_donor_vertices": 5229,
+      "actual_rest_matrix": [
+        [
+          -0.8162502685244886,
+          0.5019344927557211,
+          0.2860022099840447
+        ],
+        [
+          -0.5672716502680761,
+          -0.790035760079723,
+          -0.2324787573035183
+        ],
+        [
+          0.10926286622560341,
+          -0.35200179371320195,
+          0.9296001093410297
+        ]
+      ],
+      "actual_source_birth": 0.22613719999999998,
+      "actual_source_host": 6905,
+      "actual_source_host_m": [
+        0.15169574320316315,
+        0.21794360876083374,
+        0.5288550853729248
+      ],
+      "actual_source_phase": 0.1670222867179656,
+      "actual_source_scale": 0.8854883788572747,
+      "source_id": 50114
+    },
+    {
+      "actual_display_scale": 0.0696451127132969,
+      "actual_refined_donor_coords_sha256": "af5dcef9ea87b155c117910a4687d9c19be0a069001003ac8c7cdac3d76f6254",
+      "actual_refined_donor_faces": 7174,
+      "actual_refined_donor_vertices": 5153,
+      "actual_rest_matrix": [
+        [
+          0.7768841633224557,
+          -0.3115215934295429,
+          -0.547179398009361
+        ],
+        [
+          0.39339414959570496,
+          0.9186837796771411,
+          0.035512758580464106
+        ],
+        [
+          0.49162184638463763,
+          -0.24284647369323853,
+          0.8362616518603008
+        ]
+      ],
+      "actual_source_birth": 0.23298119999999997,
+      "actual_source_host": 6993,
+      "actual_source_host_m": [
+        0.17523354291915894,
+        0.2761276960372925,
+        0.5512576699256897
+      ],
+      "actual_source_phase": 0.5580873178966653,
+      "actual_source_scale": 0.8451750294884259,
+      "source_id": 50115
+    },
+    {
+      "actual_display_scale": 0.9431360267722014,
+      "actual_refined_donor_coords_sha256": "bec620a10bdd2674d621c47afa1e255fd2f7e12271e46abfe908ce847af0b6db",
+      "actual_refined_donor_faces": 7174,
+      "actual_refined_donor_vertices": 5153,
+      "actual_rest_matrix": [
+        [
+          -0.6420933126957148,
+          0.6218493486408182,
+          0.4483520551825691
+        ],
+        [
+          -0.5579510488968394,
+          -0.7801386088253377,
+          0.2829741649956472
+        ],
+        [
+          0.5257440487788331,
+          -0.06846268045480924,
+          0.8478832800324483
+        ]
+      ],
+      "actual_source_birth": 0.12046,
+      "actual_source_host": 3301,
+      "actual_source_host_m": [
+        0.0409579873085022,
+        0.002342621563002467,
+        1.1531893014907837
+      ],
+      "actual_source_phase": 0.17138647766168502,
+      "actual_source_scale": 0.9431360267722014,
+      "source_id": 50133
+    },
+    {
+      "actual_display_scale": 0.87160014411348,
+      "actual_refined_donor_coords_sha256": "b5c848843db40bbc4b69a0036d646fbc7984bb3c3c3696031450c27e9fba468f",
+      "actual_refined_donor_faces": 7395,
+      "actual_refined_donor_vertices": 5371,
+      "actual_rest_matrix": [
+        [
+          0.9134685162597577,
+          -0.3633686741496675,
+          0.1831351316621393
+        ],
+        [
+          0.3699153487831117,
+          0.9290638879120017,
+          -0.0017108221718942923
+        ],
+        [
+          -0.16952257825099637,
+          0.06930727829418588,
+          0.9830862610364295
+        ]
+      ],
+      "actual_source_birth": 0.12223,
+      "actual_source_host": 3404,
+      "actual_source_host_m": [
+        0.040806520730257034,
+        0.001846020808443427,
+        1.1961649656295776
+      ],
+      "actual_source_phase": 0.10331751604639472,
+      "actual_source_scale": 0.87160014411348,
+      "source_id": 50134
+    }
+  ],
+  "actual_eight_donor_manifest_sha256": "ec43099490c3860fb5d824414643d621626311dde797dee96232783fb3d1b9a9",
+  "actual_lower_leader_source_clearance_sha256": "13a4e5bebd98a5d72f9c89cf93896772367faadd512aa59faa00ffa6388440c1",
+  "actual_source_key_sha256": "f1b083e445dbf60ec65c7b9a740658471c257583311165ee2c9174e11942c54d",
+  "actual_upper_three_heteroblasty_source_sha256": "42a1825c1204cf85608cc93e4c4719a94bd868786bbe38f292aab1f59b682198",
+  "actual_wood_explicit_triangle_source_sha256": "80961d4a7ffb0452cf0a384cf2cf02bee771b9ef0af5692deee11d83ea3eab38",
+  "held": false,
+  "rows": [
+    {
+      "actual_complete_peer_pair_count": 435,
+      "actual_held_leaf_peer_pairs": {},
+      "actual_held_leaf_wood_actors": {},
+      "actual_intentional_own_2mm_pairs": 214,
+      "actual_nonseparated_peer_narrow_count": 5,
+      "actual_refined_leaf_actor_count": 30,
+      "actual_refined_leaf_world_triangle_count": 203307,
+      "actual_source_wood_triangles": 23976,
+      "diag": 0
+    },
+    {
+      "actual_complete_peer_pair_count": 435,
+      "actual_held_leaf_peer_pairs": {},
+      "actual_held_leaf_wood_actors": {},
+      "actual_intentional_own_2mm_pairs": 215,
+      "actual_nonseparated_peer_narrow_count": 5,
+      "actual_refined_leaf_actor_count": 30,
+      "actual_refined_leaf_world_triangle_count": 203307,
+      "actual_source_wood_triangles": 23976,
+      "diag": 1
+    }
+  ],
+  "schema": "anuxeve.sweetgum.dec28.actual_complete_established_young_architecture_refined_donor_source_clearance",
+  "scope": "Actual all30 existing qualified source leaf sites and true corrected donor geometry, physically checked against actual complete wood explicit source triangulation and all peer actors. No new leaf sites or source density; native/continuous growth/wind/optic acceptance not claimed."
+}

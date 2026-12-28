@@ -1,0 +1,20 @@
+{
+  "members": [
+    {
+      "path": "floral_ap3_rhodo_ovary_inner_valve_source_dec28.py",
+      "sha256": "5b98655bf55d2bb6386fd887bb2d00ab6c71ff5ae0ad47741525f93ff1446db5",
+      "size_bytes": 1722
+    },
+    {
+      "path": "audit_floral_ap3_rhodo_ovary_inner_valve_source_dec28.py",
+      "sha256": "20b0c668e7a90d45e429e98d9359b3a8644f57d848d6211dd9dca953a9656034",
+      "size_bytes": 5784
+    },
+    {
+      "path": "floral-ap3-rhodo-ovary-inner-valve-source-dec28-proof.json",
+      "sha256": "29097976a86ef63e733a7055390b508e796481b0d8a0f60e53ba472a82e0288d",
+      "size_bytes": 128955
+    }
+  ],
+  "scope": "actual Rhodo variant0 original 45 closed valve inner source continuity and convex containment, three real clock dates local finite pass; no seed/style/native/full-life"
+}
