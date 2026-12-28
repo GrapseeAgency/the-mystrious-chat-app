@@ -1,0 +1,66 @@
+{
+  "absolute_prior_camera": {
+    "actual_input_point_count": 157108,
+    "lens_mm": 43.0,
+    "location": [
+      0.861125111579895,
+      -2.699949026107788,
+      0.9590566158294678
+    ],
+    "max_normalized_horizontal": 0.8373870361177608,
+    "max_normalized_vertical": 0.6041875506033285,
+    "resolution": [
+      384,
+      682
+    ],
+    "sensor_height_mm": 24.0,
+    "target": [
+      0.052897002547979355,
+      0.08035542070865631,
+      0.47411972284317017
+    ]
+  },
+  "all_original_resource_and_security_implementations_AST_identical": true,
+  "all_outer_candidate_and_engine_source_pins_verified": true,
+  "baseline_author_raw_sha256": "62f40d6c22055c6e668d2b9bffb8eb50a587cb5d3f07a6d99f76ff373c82dc51",
+  "changed_assignment_names": [
+    "NATIVE",
+    "NATIVE_SHA"
+  ],
+  "expected_new_faces_sha256": "6b24a792bf6beb2331dce9a38ded5b5522c1446f7a0704f3d056da7e5605a268",
+  "expected_new_raw_sha256": "dbca6865f7fbf5aaecd0a77792e4dfae14f8d84bb38d136963eaa4454dcc9f6a",
+  "installed_runtime_bytes": 94967000,
+  "installed_runtime_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "kind": "new Dec28 installed-runtime cold Cam guard independent ordinary source audit; no native launch or native compatibility proven",
+  "native_execution": false,
+  "new_supervisor_sha256": "ef2fbe083e137e25ee0ba791cdfc88244c0735a2d64cfac0eaac2f51ff749899",
+  "old_supervisor_sha256": "02e282fe77bd2e1321302e12dced1269819c5563d9867119e5cd8ca4dbed2b60",
+  "old_unrelated_cli_removed": true,
+  "original_historical_runtime_not_recovered": true,
+  "original_limits": {
+    "AS_bytes": 6442450944,
+    "author_wall_s": 240,
+    "blocked_network_syscalls": 21,
+    "cpu_count": 2,
+    "file_bytes": 100663296,
+    "host_launch_KiB": 6291456,
+    "host_watchdog_KiB": 4718592,
+    "nonblocking_shared_native_lock": true,
+    "process_RSS_KiB": 2867200,
+    "raw_log_bytes": 8388608,
+    "reopen_wall_s": 150,
+    "socket_EPERM_proofs": 3
+  },
+  "outer_guard_sha256": "2b6280669ea4bdf76af0e130330fccb32d787418dcbc4ba57a115c3d18251f87",
+  "unchanged_function_names": [
+    "host",
+    "need",
+    "no_net",
+    "pins",
+    "rss_kb",
+    "run",
+    "sha",
+    "stop",
+    "worker"
+  ]
+}
