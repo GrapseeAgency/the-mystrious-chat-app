@@ -1,0 +1,1164 @@
+{
+  "scope": "Fresh selected provisional Jac mature dry-bloom source stem wall development to matched physical donor cap radius1.9mm. Actual terminal axis centerline and first 3 source rings exact; no existing dry foliage/fruit axis changed. Original static pre-affine source separate; selected half/final strict wood contact checks both fans, no claim actual native, donor attachment, optical or continuous full life. New wood must persist and all later leaf seats updated, not shrink back.",
+  "source_hashes": {
+    "cerrado-jacaranda-study/v2-publish-source/cerrado-jacaranda-native-v2-dry-living-crown.author.json": "539a4c6aabd79b877c3fb2915fd41cd50673c32e545f7c31eb651651fd06abd3",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-static-canopy-seasonal-v3/fresh-jac-mature-static-canopy-seasonal-source.npz": "5a66fdd6077f9d450cd1822ebb696dd606e4640fb386d7162f9f9ef002d96c5c",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-actual-terminal-extension-seats-v1/fresh-jac-actual-terminal-extension-seats-receipt.json": "92fff587c08e55b052187449c6a67c881984b2b384e8497c71615f421f958bae",
+    "structural-realism/native-upper-cambium-source-study/native_changed_triangle_collision_kernel.py": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8"
+  },
+  "actual_source_subset_pass": true,
+  "actual_original_whole_coverage_hold_preserved": true,
+  "actual_target_terminal_donor_radius_m": 0.0019,
+  "actual_original_terminal_candidates": 66,
+  "actual_selected_dry_axis_count": 10,
+  "actual_rows": [
+    {
+      "axis": 189,
+      "actual_no_old_dry_foliage_fruit": true,
+      "actual_old_min_radii_m": [
+        0.006394686757603394,
+        0.005395830600303007,
+        0.004524133913489784,
+        0.003852449270681559,
+        0.0031644690541629094,
+        0.002464569310181489,
+        0.0017475248848577828,
+        0.0010178795274291847,
+        0.00028377019225876916
+      ],
+      "actual_new_min_radii_m": [
+        0.006394686757603394,
+        0.005395830600303007,
+        0.004524133913489784,
+        0.003972169997180909,
+        0.003583491596910636,
+        0.0032726842140521043,
+        0.002944732149851287,
+        0.002514388608671065,
+        0.0019
+      ],
+      "actual_protected_first_three_exact": true,
+      "actual_centerline_exact_f8": true,
+      "actual_neighbor_axis_count": 4,
+      "actual_checks": [
+        [
+          0,
+          0.5,
+          1532,
+          0,
+          0,
+          3.357925808145447e-07
+        ],
+        [
+          0,
+          1.0,
+          1496,
+          0,
+          0,
+          1.0167739762361712e-06
+        ],
+        [
+          1,
+          0.5,
+          1559,
+          0,
+          0,
+          3.5587289466296574e-07
+        ],
+        [
+          1,
+          1.0,
+          1525,
+          0,
+          0,
+          1.07757681025592e-06
+        ]
+      ]
+    },
+    {
+      "axis": 212,
+      "actual_no_old_dry_foliage_fruit": true,
+      "actual_old_min_radii_m": [
+        0.0067856157311120165,
+        0.005701797075790713,
+        0.004841327795798785,
+        0.00423905298256575,
+        0.0035743389398157754,
+        0.00281392108138613,
+        0.001995318086199068,
+        0.0011625416977644265,
+        0.00032401659763481755
+      ],
+      "actual_new_min_radii_m": [
+        0.0067856157311120165,
+        0.005701797075790713,
+        0.004841327795798785,
+        0.00435579249385206,
+        0.00398292722931786,
+        0.0036019127825687213,
+        0.003162713199062166,
+        0.002621785588843299,
+        0.0019
+      ],
+      "actual_protected_first_three_exact": true,
+      "actual_centerline_exact_f8": true,
+      "actual_neighbor_axis_count": 4,
+      "actual_checks": [
+        [
+          0,
+          0.5,
+          1923,
+          0,
+          0,
+          3.483455604160428e-07
+        ],
+        [
+          0,
+          1.0,
+          1923,
+          0,
+          0,
+          1.0169542721849836e-06
+        ],
+        [
+          1,
+          0.5,
+          1913,
+          0,
+          0,
+          3.6869054497987224e-07
+        ],
+        [
+          1,
+          1.0,
+          1913,
+          0,
+          0,
+          1.076349083892018e-06
+        ]
+      ]
+    },
+    {
+      "axis": 255,
+      "actual_no_old_dry_foliage_fruit": true,
+      "actual_old_min_radii_m": [
+        0.007105621136816155,
+        0.005958843582452272,
+        0.00532013704096449,
+        0.005205112649488729,
+        0.004737406364047087,
+        0.0037844707475661755,
+        0.002683325032228874,
+        0.0015630917853663574,
+        0.00043631281199434823
+      ],
+      "actual_new_min_radii_m": [
+        0.007105621136816155,
+        0.005958843582452272,
+        0.00532013704096449,
+        0.005313533922674332,
+        0.0051168808201967,
+        0.004516314341569001,
+        0.003767537764084912,
+        0.0029183577001864053,
+        0.0019
+      ],
+      "actual_protected_first_three_exact": true,
+      "actual_centerline_exact_f8": true,
+      "actual_neighbor_axis_count": 4,
+      "actual_checks": [
+        [
+          0,
+          0.5,
+          1907,
+          0,
+          0,
+          3.85137000132979e-07
+        ],
+        [
+          0,
+          1.0,
+          1907,
+          0,
+          0,
+          1.0188739424623189e-06
+        ],
+        [
+          1,
+          0.5,
+          1911,
+          0,
+          0,
+          4.042461630853494e-07
+        ],
+        [
+          1,
+          1.0,
+          1911,
+          0,
+          0,
+          1.0694269357786565e-06
+        ]
+      ]
+    },
+    {
+      "axis": 261,
+      "actual_no_old_dry_foliage_fruit": true,
+      "actual_old_min_radii_m": [
+        0.005977179269253839,
+        0.00495483492625286,
+        0.0043006783168772645,
+        0.003936586475883398,
+        0.003448697341333425,
+        0.0027474414830731355,
+        0.0019481657320163449,
+        0.0011350419607949937,
+        0.0003167870140421822
+      ],
+      "actual_new_min_radii_m": [
+        0.005977179269253839,
+        0.00495483492625286,
+        0.0043006783168772645,
+        0.004053861511880274,
+        0.003859159967322489,
+        0.0035390479760520443,
+        0.003120916091985099,
+        0.0026009799107559357,
+        0.0019
+      ],
+      "actual_protected_first_three_exact": true,
+      "actual_centerline_exact_f8": true,
+      "actual_neighbor_axis_count": 14,
+      "actual_checks": [
+        [
+          0,
+          0.5,
+          2702,
+          0,
+          0,
+          3.4710671604496966e-07
+        ],
+        [
+          0,
+          1.0,
+          2696,
+          0,
+          0,
+          1.019957962319099e-06
+        ],
+        [
+          1,
+          0.5,
+          2690,
+          0,
+          0,
+          3.662462001255113e-07
+        ],
+        [
+          1,
+          1.0,
+          2682,
+          0,
+          0,
+          1.0761985024163877e-06
+        ]
+      ]
+    },
+    {
+      "axis": 291,
+      "actual_no_old_dry_foliage_fruit": true,
+      "actual_old_min_radii_m": [
+        0.006293536755662526,
+        0.005270119903639465,
+        0.0046121218262944515,
+        0.0042785418177915665,
+        0.003776162820783821,
+        0.0030085506096186546,
+        0.002133440798634388,
+        0.0012426804072511928,
+        0.00034683722117831184
+      ],
+      "actual_new_min_radii_m": [
+        0.006293536755662526,
+        0.005270119903639465,
+        0.0046121218262944515,
+        0.004393590912519099,
+        0.004178834652330185,
+        0.0037851319990294986,
+        0.003283931745909713,
+        0.002680794091345348,
+        0.0019
+      ],
+      "actual_protected_first_three_exact": true,
+      "actual_centerline_exact_f8": true,
+      "actual_neighbor_axis_count": 8,
+      "actual_checks": [
+        [
+          0,
+          0.5,
+          2434,
+          0,
+          0,
+          3.557143666262502e-07
+        ],
+        [
+          0,
+          1.0,
+          2432,
+          0,
+          0,
+          1.0174788243397433e-06
+        ],
+        [
+          1,
+          0.5,
+          2424,
+          0,
+          0,
+          3.7349402329115844e-07
+        ],
+        [
+          1,
+          1.0,
+          2422,
+          0,
+          0,
+          1.068335426876058e-06
+        ]
+      ]
+    },
+    {
+      "axis": 351,
+      "actual_no_old_dry_foliage_fruit": true,
+      "actual_old_min_radii_m": [
+        0.00673862736577643,
+        0.005663341000622135,
+        0.004777545054601609,
+        0.0040735001900883685,
+        0.0033422859609421205,
+        0.0026012398275011574,
+        0.0018445692891827063,
+        0.001074590961633579,
+        0.0002999591326656712
+      ],
+      "actual_new_min_radii_m": [
+        0.00673862736577643,
+        0.005663341000622135,
+        0.004777545054601609,
+        0.004192021735816837,
+        0.0037571113709917612,
+        0.003401260261168322,
+        0.003029784746467394,
+        0.0025561102832394387,
+        0.0019
+      ],
+      "actual_protected_first_three_exact": true,
+      "actual_centerline_exact_f8": true,
+      "actual_neighbor_axis_count": 7,
+      "actual_checks": [
+        [
+          0,
+          0.5,
+          2171,
+          0,
+          0,
+          3.4138343425790906e-07
+        ],
+        [
+          0,
+          1.0,
+          2171,
+          0,
+          0,
+          1.0185454421538385e-06
+        ],
+        [
+          1,
+          0.5,
+          2194,
+          0,
+          0,
+          3.593339331733177e-07
+        ],
+        [
+          1,
+          1.0,
+          2194,
+          0,
+          0,
+          1.0721022261687198e-06
+        ]
+      ]
+    },
+    {
+      "axis": 354,
+      "actual_no_old_dry_foliage_fruit": true,
+      "actual_old_min_radii_m": [
+        0.005874659287616171,
+        0.004886768233448046,
+        0.004143011656614957,
+        0.003527320090064975,
+        0.002894006122803636,
+        0.002252569125020734,
+        0.001597237020822419,
+        0.0009305204849249177,
+        0.00025960906646039963
+      ],
+      "actual_new_min_radii_m": [
+        0.005874659287616171,
+        0.004886768233448046,
+        0.004143011656614957,
+        0.003648830529586427,
+        0.0033192926611287175,
+        0.0030727645917905345,
+        0.002812341416036938,
+        0.0024494009789430664,
+        0.0019
+      ],
+      "actual_protected_first_three_exact": true,
+      "actual_centerline_exact_f8": true,
+      "actual_neighbor_axis_count": 3,
+      "actual_checks": [
+        [
+          0,
+          0.5,
+          1909,
+          0,
+          0,
+          3.2878477557580434e-07
+        ],
+        [
+          0,
+          1.0,
+          1909,
+          0,
+          0,
+          1.0179550668162777e-06
+        ],
+        [
+          1,
+          0.5,
+          1923,
+          0,
+          0,
+          3.466886745677045e-07
+        ],
+        [
+          1,
+          1.0,
+          1923,
+          0,
+          0,
+          1.0733875747947973e-06
+        ]
+      ]
+    },
+    {
+      "axis": 410,
+      "actual_no_old_dry_foliage_fruit": true,
+      "actual_old_min_radii_m": [
+        0.008360036198510836,
+        0.006980819362812548,
+        0.006007582816442604,
+        0.005316481273632425,
+        0.004488624615796662,
+        0.0035161237988942983,
+        0.0024932871396168605,
+        0.001452447577793323,
+        0.00040519670233125926
+      ],
+      "actual_new_min_radii_m": [
+        0.008360036198510836,
+        0.006980819362812548,
+        0.006007582816442604,
+        0.00542720744383011,
+        0.004876166211488558,
+        0.004263525447728669,
+        0.0036005488415937056,
+        0.002836524705264379,
+        0.0019
+      ],
+      "actual_protected_first_three_exact": true,
+      "actual_centerline_exact_f8": true,
+      "actual_neighbor_axis_count": 3,
+      "actual_checks": [
+        [
+          0,
+          0.5,
+          1615,
+          0,
+          0,
+          3.7493394909452376e-07
+        ],
+        [
+          0,
+          1.0,
+          1615,
+          0,
+          0,
+          1.0188399835683381e-06
+        ],
+        [
+          1,
+          0.5,
+          1639,
+          0,
+          0,
+          3.9420933173852664e-07
+        ],
+        [
+          1,
+          1.0,
+          1639,
+          0,
+          0,
+          1.0712186240837502e-06
+        ]
+      ]
+    },
+    {
+      "axis": 437,
+      "actual_no_old_dry_foliage_fruit": true,
+      "actual_old_min_radii_m": [
+        0.005538723967493415,
+        0.0046753157479551884,
+        0.0040125911919234964,
+        0.003689850876844464,
+        0.003269933640974556,
+        0.0026398942536438067,
+        0.001872231072425911,
+        0.0010905975878249114,
+        0.00030428410569108695
+      ],
+      "actual_new_min_radii_m": [
+        0.005538723967493415,
+        0.0046753157479551884,
+        0.0040125911919234964,
+        0.0038080520542006797,
+        0.003683637761721311,
+        0.003437752200798263,
+        0.003054242845988069,
+        0.0025681123047776085,
+        0.0019
+      ],
+      "actual_protected_first_three_exact": true,
+      "actual_centerline_exact_f8": true,
+      "actual_neighbor_axis_count": 3,
+      "actual_checks": [
+        [
+          0,
+          0.5,
+          2000,
+          0,
+          0,
+          3.4239554653698595e-07
+        ],
+        [
+          0,
+          1.0,
+          1956,
+          0,
+          0,
+          1.0175603177606254e-06
+        ],
+        [
+          1,
+          0.5,
+          2014,
+          0,
+          0,
+          3.6149431398265517e-07
+        ],
+        [
+          1,
+          1.0,
+          1970,
+          0,
+          0,
+          1.0743196654451869e-06
+        ]
+      ]
+    },
+    {
+      "axis": 561,
+      "actual_no_old_dry_foliage_fruit": true,
+      "actual_old_min_radii_m": [
+        0.0057011166080287645,
+        0.004671155291190351,
+        0.004158306008239435,
+        0.0038804806537321686,
+        0.003370512297665478,
+        0.002641542744371373,
+        0.0018732317720737766,
+        0.0010910410184563194,
+        0.0003041744287287413
+      ],
+      "actual_new_min_radii_m": [
+        0.0057011166080287645,
+        0.004671155291190351,
+        0.004158306008239435,
+        0.003998689955307818,
+        0.003784244853180249,
+        0.0034394555300070024,
+        0.0030553247878302645,
+        0.002568657288151929,
+        0.0019
+      ],
+      "actual_protected_first_three_exact": true,
+      "actual_centerline_exact_f8": true,
+      "actual_neighbor_axis_count": 3,
+      "actual_checks": [
+        [
+          0,
+          0.5,
+          1815,
+          0,
+          0,
+          3.421671547952741e-07
+        ],
+        [
+          0,
+          1.0,
+          1793,
+          0,
+          0,
+          1.016982763710404e-06
+        ],
+        [
+          1,
+          0.5,
+          1825,
+          0,
+          0,
+          3.616415279071191e-07
+        ],
+        [
+          1,
+          1.0,
+          1807,
+          0,
+          0,
+          1.0748641281609851e-06
+        ]
+      ]
+    }
+  ],
+  "actual_held": [
+    [
+      39,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      59,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      69,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      98,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      111,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      117,
+      "actual mature taper cannot meet smooth monotone reproductive wall growth",
+      [
+        0.004496234344833754,
+        0.0037653134083210616,
+        0.003452439471672085,
+        0.003561945455281884,
+        0.0033743364351001347,
+        0.0027332544043108913,
+        0.0019381469100227216,
+        0.0011290327273556198,
+        0.000314926151591638
+      ],
+      [
+        0.004496234344833754,
+        0.0037653134083210616,
+        0.003452439471672085,
+        0.003679358332941763,
+        0.00378528150690971,
+        0.0035257913285150723,
+        0.003112275686621508,
+        0.002596693698104103,
+        0.0019
+      ]
+    ],
+    [
+      129,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      141,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      147,
+      "new exact wood strict contact or degenerate face",
+      [
+        [
+          0,
+          0.5,
+          2063,
+          0,
+          5,
+          3.63806849116681e-07
+        ],
+        [
+          0,
+          1.0,
+          2025,
+          0,
+          6,
+          1.018936803100017e-06
+        ],
+        [
+          1,
+          0.5,
+          2077,
+          0,
+          6,
+          3.824227572541839e-07
+        ],
+        [
+          1,
+          1.0,
+          2031,
+          0,
+          10,
+          1.071075551916179e-06
+        ]
+      ]
+    ],
+    [
+      161,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      165,
+      "actual protected proximal shaft radius cannot sustain donor cap"
+    ],
+    [
+      174,
+      "actual mature taper cannot meet smooth monotone reproductive wall growth",
+      [
+        0.003640237989419208,
+        0.003028032207803275,
+        0.0029123170189706378,
+        0.0034230579200158055,
+        0.003563450355397618,
+        0.0030071770602630938,
+        0.0021323971827099174,
+        0.0012422052327382195,
+        0.00034654787519226604
+      ],
+      [
+        0.003640237989419208,
+        0.003028032207803275,
+        0.0029123170189706378,
+        0.003538128447779341,
+        0.003966197202569993,
+        0.0037839031226669607,
+        0.0032831024603452758,
+        0.0026805868297824172,
+        0.0019
+      ]
+    ],
+    [
+      185,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      210,
+      "actual mature taper cannot meet smooth monotone reproductive wall growth",
+      [
+        0.003369001784849505,
+        0.0028004072730375344,
+        0.0030487263094460208,
+        0.0037182193435488222,
+        0.0036830967697166627,
+        0.002933063746850677,
+        0.0020797634019069735,
+        0.0012116372905412389,
+        0.0003379572425971154
+      ],
+      [
+        0.003369001784849505,
+        0.0028004072730375344,
+        0.0030487263094460208,
+        0.0038339262144675545,
+        0.0040880708179322255,
+        0.0037140851255521193,
+        0.0032368321110942955,
+        0.002657973177025391,
+        0.0019
+      ]
+    ],
+    [
+      213,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      230,
+      "actual mature taper cannot meet smooth monotone reproductive wall growth",
+      [
+        0.003871656628533947,
+        0.003263069521573761,
+        0.003089331626695065,
+        0.003619184537785137,
+        0.003787387962330728,
+        0.0032188732437384623,
+        0.0022823651351980617,
+        0.0013296517434390085,
+        0.0003710196434513595
+      ],
+      [
+        0.003871656628533947,
+        0.003263069521573761,
+        0.003089331626695065,
+        0.003732442341973925,
+        0.004183790276991487,
+        0.0039833634220127825,
+        0.0034149431770859433,
+        0.0027453742957988607,
+        0.0019
+      ]
+    ],
+    [
+      233,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      249,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      269,
+      "actual mature taper cannot meet smooth monotone reproductive wall growth",
+      [
+        0.0031804398458548087,
+        0.0026743650467111304,
+        0.0030140259800815372,
+        0.0042241754997740496,
+        0.004603264020596983,
+        0.003808205271662783,
+        0.0027004726481947624,
+        0.0015730615200878245,
+        0.0004389581001955659
+      ],
+      [
+        0.0031804398458548087,
+        0.0026743650467111304,
+        0.0030140259800815372,
+        0.004332400825685489,
+        0.004982052661287021,
+        0.004538726221565,
+        0.003782725907309158,
+        0.0029258780939808186,
+        0.0019
+      ]
+    ],
+    [
+      275,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      279,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      287,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      296,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      299,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      303,
+      "actual mature taper cannot meet smooth monotone reproductive wall growth",
+      [
+        0.0027702643541556147,
+        0.002323744926628248,
+        0.002221830217557293,
+        0.002761735289546321,
+        0.003064485382734833,
+        0.0027083917076036836,
+        0.001922729580544548,
+        0.001120287456091555,
+        0.0003121924134268408
+      ],
+      [
+        0.0027702643541556147,
+        0.002323744926628248,
+        0.002221830217557293,
+        0.0028793506663295177,
+        0.0034761392014760225,
+        0.003502295500890263,
+        0.0030988833483765175,
+        0.002590479665881517,
+        0.0019
+      ]
+    ],
+    [
+      321,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      357,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      363,
+      "actual protected proximal shaft radius cannot sustain donor cap"
+    ],
+    [
+      369,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      387,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      399,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      431,
+      "new exact wood strict contact or degenerate face",
+      [
+        [
+          0,
+          0.5,
+          2458,
+          0,
+          1,
+          3.3025947850078224e-07
+        ],
+        [
+          0,
+          1.0,
+          2464,
+          0,
+          1,
+          1.0193678313187533e-06
+        ],
+        [
+          1,
+          0.5,
+          2462,
+          0,
+          0,
+          3.468011846224843e-07
+        ],
+        [
+          1,
+          1.0,
+          2468,
+          0,
+          0,
+          1.0704249067188526e-06
+        ]
+      ]
+    ],
+    [
+      453,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      465,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      468,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      473,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      476,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      477,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      488,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      489,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      491,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      495,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      497,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      503,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      507,
+      "actual mature taper cannot meet smooth monotone reproductive wall growth",
+      [
+        0.005671113137370314,
+        0.004757792892915983,
+        0.004215957739115099,
+        0.004120611039002247,
+        0.0038288913457388807,
+        0.003131038723039245,
+        0.0022200771228907627,
+        0.0012934676657405508,
+        0.00036071060962808107
+      ],
+      [
+        0.005671113137370314,
+        0.004757792892915983,
+        0.004215957739115099,
+        0.004234632475326093,
+        0.004227966372872341,
+        0.0039006834182252043,
+        0.003360291486129221,
+        0.002718735619788624,
+        0.0019
+      ]
+    ],
+    [
+      509,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      513,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      521,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      527,
+      "actual protected proximal shaft radius cannot sustain donor cap"
+    ],
+    [
+      537,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      543,
+      "actual mature taper cannot meet smooth monotone reproductive wall growth",
+      [
+        0.0020679929416252303,
+        0.0017073184704539449,
+        0.0026024477099352585,
+        0.004424046348566952,
+        0.0049832318616546325,
+        0.004060779476388487,
+        0.0028794970628987946,
+        0.0016775347503980966,
+        0.00046807052867433137
+      ],
+      [
+        0.0020679929416252303,
+        0.0017073184704539449,
+        0.0026024477099352585,
+        0.004530115198294779,
+        0.005354472835702028,
+        0.004776744212051321,
+        0.003940185560177068,
+        0.0030033953719959374,
+        0.0019
+      ]
+    ],
+    [
+      549,
+      "actual mature taper cannot meet smooth monotone reproductive wall growth",
+      [
+        0.005355343951331256,
+        0.004471677119847265,
+        0.004264901585528687,
+        0.004469478977939005,
+        0.004129398270260366,
+        0.0032559115324869254,
+        0.0023088379918144485,
+        0.0013449418058931002,
+        0.00037506965548875985
+      ],
+      [
+        0.005355343951331256,
+        0.004471677119847265,
+        0.004264901585528687,
+        0.004582436781236134,
+        0.004524750581800316,
+        0.004018376704742545,
+        0.0034384160247857374,
+        0.002756914347107211,
+        0.0019
+      ]
+    ],
+    [
+      563,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      578,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      581,
+      "actual old dry attached leaf or fruit axis"
+    ],
+    [
+      582,
+      "actual protected proximal shaft radius cannot sustain donor cap"
+    ]
+  ],
+  "actual_simultaneous_checks": [],
+  "actual_simultaneous_held": [],
+  "actual_archive_sha256": "9c4e6c621a3f0fa0b5abea5f0964addd73cf61a4c50f818e88bffcd3a9f6d6af",
+  "actual_archive_bytes": 18665,
+  "actual_array_hashes": {
+    "axis_0189_old_rings": "ab10cbb0a2828b39405021e965820ce7e2fbf3522173280cc2f90d56ca95ce88",
+    "axis_0189_new_rings": "044474a6ce473c5b4acc9869ab3c4c7eb7c1e0c82719b5f7a5c2d8e99981bf63",
+    "axis_0212_old_rings": "316c1aec41f4ba958aded5edec02397785ba4f9792ce787b3d6ed36dafde0423",
+    "axis_0212_new_rings": "a0940c40f73a99b747211c3f94bdaa1fc00847b66e3b5f3d8901b46cf6ccbbda",
+    "axis_0255_old_rings": "0a614b4ba996ff527557f04ec2c3c32c8ad0846d6154c6763384df0d4dfe8933",
+    "axis_0255_new_rings": "85b67cd3c18bd28fc623781dc8fb3bca73fdabe65d8ecb15953a83bbc7d70bd1",
+    "axis_0261_old_rings": "7c7f3de3669e2d4b7991b50187c8b2411205936498a6de5b89c5ef7f28c88637",
+    "axis_0261_new_rings": "999ec7b69531215c8aaad010f3021a6052dbd41ce3dcd9e3168fa9578481b25a",
+    "axis_0291_old_rings": "c36101f356221499c46323526c7c9b28a50e3b9acf832701beabfe58efd195a2",
+    "axis_0291_new_rings": "36d5f69afff9c7d5d90a0af2cac53c7916b5d7982f85730de7966fedcc2b6542",
+    "axis_0351_old_rings": "ac9bbec39c299b134dc8687009a95a571876e610b9733c95537e3456dff32bab",
+    "axis_0351_new_rings": "a972fdeee02d3828425ff318ace9fe8d06875e9c716f02bc070f3d94b71ae019",
+    "axis_0354_old_rings": "b7cdc2c6755c82f05e205b99217683b5d334d8ab17c8a2775ab892bab12a555b",
+    "axis_0354_new_rings": "0e8c2e1fd3184d8ea73468c2193b34e5c20b869b132216c688d424e542757859",
+    "axis_0410_old_rings": "309760cef1d4ef5adbd0020078e45237c63539c4b156463c6629cdab77f549b6",
+    "axis_0410_new_rings": "57856cb67002a7f4e2d31e0f40f93fd29943d11c660192a6212f002a958d400d",
+    "axis_0437_old_rings": "f1dd4b4935564ac03bb8003a2a075ee623bc68cccaa30086c7c20017025c3a90",
+    "axis_0437_new_rings": "07d1e050682b160f7e97dc188feb55d8a84243d9a854507f36adeab8dd9e7d0d",
+    "axis_0561_old_rings": "0a33dafa7f2d0af0e336658af2fedf6c790c8bec4935e2223795719cb7f3f1c9",
+    "axis_0561_new_rings": "07a6fca0c65044bb5288e648f5064dd47b0c6d1116cc8d1f1d0cc1a4b36b6c09"
+  }
+}

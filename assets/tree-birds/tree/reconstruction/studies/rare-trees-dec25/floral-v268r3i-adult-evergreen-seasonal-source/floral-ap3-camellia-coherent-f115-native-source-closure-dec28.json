@@ -1,0 +1,30 @@
+{
+  "scope": "Distinct root-coordinated source-only native candidate; prior root23 exact immutable. No native execution by specialist.",
+  "files": [
+    {
+      "path": "floral_ap3_camellia_coherent_f115_native_world_adapter_dec28.py",
+      "bytes": 4667,
+      "sha256": "d22398e3862b2196f8829908e0b2c450dd26a54f69783cc1936aba73da98c1a1"
+    },
+    {
+      "path": "ap3_dec28_camellia_coherent_f115_world_artist.py",
+      "bytes": 7346,
+      "sha256": "ed80367e31a69ba030f833887e6a7f230bb226bfe05bf9fc030e0613342c8520"
+    },
+    {
+      "path": "ap3-dec28-camellia-coherent-f115-world-source-contract.json",
+      "bytes": 7186,
+      "sha256": "6ba9f07dea580deb159f0d898794fbabfc7cd4e2060b0a84691880d82bdd060b"
+    },
+    {
+      "path": "guard_floral_dec28_cam_coherent_f115_world_cold_native.py",
+      "bytes": 9699,
+      "sha256": "2d9e60467cf124121e771e6114f502d28b4f4a024ad87ac493650423fbbcfef1"
+    },
+    {
+      "path": "floral-ap3-camellia-coherent-f115-native-source-static-review-dec28.json",
+      "bytes": 912,
+      "sha256": "8888d8bf992788e6b43dde656d643c6c6efd58034153317d18e64779c7249568"
+    }
+  ]
+}
