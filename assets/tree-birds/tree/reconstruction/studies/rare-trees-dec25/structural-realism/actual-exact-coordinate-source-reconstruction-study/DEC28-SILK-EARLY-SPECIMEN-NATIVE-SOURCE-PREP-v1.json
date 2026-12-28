@@ -1,0 +1,50 @@
+{
+  "status": "ORDINARY_SOURCE_COMPOSITION_READY_NATIVE_EXECUTION_HELD_COORDINATION",
+  "scope": "Bounded early specimen f1\u201322 only, 13 source poses; source-active five original root0 leaf carriers, actual corrected rooted geometry, exact original terrain/pressure, source original camera recipe and lights/materials. Historical old native master and native action arrays not recovered. No full lifecycle or final art/production claim.",
+  "ordinary_source": [
+    {
+      "path": "compose_dec28_silk_early_specimen_native_input_v1.py",
+      "bytes": 11328,
+      "sha256": "265075f4d7d7a503c6313d66d4b1e9b5e8cbd836347bbb1d0b5e6b9371173555"
+    },
+    {
+      "path": "dec28-silk-early-specimen-source-input-v1/early-specimen-source-composition-receipt.json",
+      "bytes": 41545,
+      "sha256": "15ac5c40482aeb2c34614cac9d7569d6f89cac73618141dda3946e70cc4200d0"
+    },
+    {
+      "path": "native_dec28_silk_early_specimen_author_stock_v1.py",
+      "bytes": 19336,
+      "sha256": "2158bb4745ce1302060261023a3c8d4ecbc92e21cc3aac5170934ab2473fb5a9"
+    },
+    {
+      "path": "no_network_dec28_system_silk_early_specimen_exec_v1.py",
+      "bytes": 4175,
+      "sha256": "d958719ac2dd4f931780dab46cd6cac4af662e372fe20f1209af055d347c3d7a"
+    },
+    {
+      "path": "run_dec28_system_silk_early_specimen_guarded_v1.sh",
+      "bytes": 2663,
+      "sha256": "3173219301f43ef0b0dccec721ab143c80637caeaa5adaf37c5857179c399663"
+    }
+  ],
+  "local_reproducible_numeric_input": {
+    "path": "dec28-silk-early-specimen-source-input-v1/early-specimen-native-source-input.npz",
+    "bytes": 1153289,
+    "sha256": "8ee623ef47b38602e76794d40366772aee10fb93acf4a77f8dbdfe8199ce64d4"
+  },
+  "actual_nonroot_old_wood_active_through_f22": 0,
+  "actual_sampled_active_root0_actor_count": 5,
+  "actual_companion_source_contact_pass": true,
+  "actual_original_carrier_replay_no_clock_change": true,
+  "actual_kernel_seccomp_rlimit_closerange_ast_parity_count": 23,
+  "root_author_command": "bash run_dec28_system_silk_early_specimen_guarded_v1.sh author $(printf \"%064d\" 0) $(printf \"%064d\" 0) ROOT_COORDINATED_DEC28_SILK_EARLY_SPECIMEN_AUTHOR_ONLY",
+  "root_stock_command": "bash run_dec28_system_silk_early_specimen_guarded_v1.sh stock ACTUAL_FRESH_MASTER_SHA ACTUAL_AUTHOR_RECEIPT_SHA ROOT_COORDINATED_DEC28_SILK_EARLY_SPECIMEN_STOCK_ONLY",
+  "native_guard": "Installed runtime exact current pins, original no-network seccomp and hard resource limits, one thread, 175s watchdog, shared nonblocking lock, 6.5GiB floor. Root coordination only, no render and no native execution performed.",
+  "held": [
+    "Independent author/reopen actual native source data gates not run",
+    "Historical old native source action array receipt absent",
+    "Full-life f43.5+ branches and foliage, grade changes, original later reproductive actors and root ecology still require reconstruction",
+    "Only selected early shape poses are sampled; continuous interstitial collision and artist optic acceptance remain held"
+  ]
+}

@@ -1,0 +1,20 @@
+<unknown>:128: SyntaxWarning: invalid decimal literal
+<unknown>:128: SyntaxWarning: invalid decimal literal
+<unknown>:128: SyntaxWarning: invalid decimal literal
+<unknown>:128: SyntaxWarning: invalid decimal literal
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/native_dec28_silk_early_specimen_author_stock_v1.py", line 205, in <module>
+    mode,opath,mastersha,authorsha,permit=sys.argv[sys.argv.index('--')+1:];main(mode,Path(opath).resolve(),mastersha,authorsha,permit)
+                                                                            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/native_dec28_silk_early_specimen_author_stock_v1.py", line 194, in main
+    camera,old=build(J,Z);rows=verify(J,Z,old)
+                               ~~~~~~^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/native_dec28_silk_early_specimen_author_stock_v1.py", line 184, in verify
+    error=float(np.max(np.abs(world(o)-want)));assert error<3e-6,(f,o.name,error);companions.append(dict(actor=o.name,source_adapter_world_error_m=error))
+                                                      ^^^^^^^^^^
+AssertionError: (1.0, 'Leaf 0004 • 000 axis actual station', 0.12868661060929298)
+
+Error: script failed, file: '/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/native_dec28_silk_early_specimen_author_stock_v1.py', exiting.
+Blender 4.3.2
+
+Blender quit
