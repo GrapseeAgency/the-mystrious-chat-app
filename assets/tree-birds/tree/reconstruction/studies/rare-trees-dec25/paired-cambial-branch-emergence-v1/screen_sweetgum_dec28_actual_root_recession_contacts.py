@@ -1,0 +1,39 @@
+"""Focused actual root recession contact comparison, each quad diagonal.
+No full tree, leaf, continuous age, native or optic claim."""
+import argparse,json
+from pathlib import Path
+import numpy as np
+from screen_sweetgum_dec28_actual_age0236_taper_and_root_grade import pairs
+from derive_sweetgum_dec28_actual_established_shoot_and_root_grade_source import sha,need,BASE,KEY
+CAND='921cfbb5fa28242bc8245bc6b0dc55b011ad1441aecd9f09d4ed264e450dab5d'
+PROOF='58321a4671f88b72bc05323754aa605960455180e8b9fc64ef9229505f2200b0'
+def main():
+ p=argparse.ArgumentParser()
+ for n in ('cache','old','new','out'):p.add_argument('--'+n,type=Path,required=True)
+ a=p.parse_args();mf=a.cache/'Reconstructed-Cambial-Source-Cache.json';need(not a.out.exists() and sha(mf)==BASE and sha(a.old)==KEY and sha(a.new)==CAND and sha(Path(__file__).resolve().parent/'Sweetgum-Dec28-Actual-Established-Shoot-And-Root-Grade-Source-Candidate.json')==PROOF,'exact actual source candidate');j=json.loads(mf.read_bytes())
+ def read(n,dt=None):
+  p=a.cache/n;need(sha(p)==j['members'][n]['sha256'],'exact cache member');return np.fromfile(p,dtype=dt) if dt else json.loads(p.read_bytes())
+ m=read('Source-Geometry-Metadata.json');d=read('Dense-Vertex-Map.i32le','<i4');o=read('Face-Offsets.i32le','<i4');f=read('Face-Indices.i32le','<i4')
+ V=np.fromfile(a.old,dtype='<f4').reshape(-1,3);W=np.fromfile(a.new,dtype='<f4').reshape(-1,3);nv=len(V)
+ root=np.zeros(nv,bool);local=np.zeros(nv,bool)
+ for q in m['axes'][:8]:
+  i=q['id'];r=q['rings'] if i else 13;idx=d[m['offset'][i]:m['offset'][i]+r*q['sides']];local[idx[idx>=0]]=True
+  if i:
+   root[idx[idx>=0]]=True
+   for c in m['collar_offsets'][i]:
+    z=d[c:c+q['sides']];root[z[z>=0]]=True;local[z[z>=0]]=True
+ delta=root&np.any(V!=W,axis=1);fi=np.repeat(np.arange(len(o)-1,dtype=np.int32),np.diff(o));af=np.unique(fi[delta[f]]);lf=np.unique(fi[local[f]])
+ lf=np.asarray([i for i in lf if np.all(local[f[o[i]:o[i+1]]])],np.int32);need(set(af)<=set(lf),'complete actual touched root local source')
+ rows=[]
+ for diag in (0,1):
+  tri=[];role=[];ids=[]
+  for i in lf:
+   v=f[o[i]:o[i+1]]
+   if diag and len(v)==4:v=np.roll(v,-1)
+   for k in range(1,len(v)-1):tri.append(v[[0,k,k+1]]);role.append(2 if i in af else 1);ids.append(i)
+  T=np.asarray(tri);R=np.asarray(role);F=np.asarray(ids);old=pairs(V,T,R,F);new=pairs(W,T,R,F)
+  rows.append({'diag':diag,'actual_local_triangles':len(T),'old_strict_face_pairs':len(old),'new_strict_face_pairs':len(new),'new_face_pair_ids':sorted(new-old),'removed_face_pair_ids':sorted(old-new)})
+ proof={'schema':'anuxeve.sweetgum.dec28.actual_age0236_root_recession_local_source_clearance','old_sha256':KEY,'candidate_sha256':CAND,'actual_touched_root_vertices':int(delta.sum()),'actual_touched_root_faces':len(af),'rows':rows,'held_new_crossings':sum(len(r['new_face_pair_ids']) for r in rows),'scope':'Actual static local root/basal wood, both source quad diagonals, strict transverse only. No source crown or foliage clearance, native or continuous claim.'}
+ with a.out.open('x')as f:json.dump(proof,f,indent=2,sort_keys=True);f.write('\n')
+ print(sha(a.out),proof['held_new_crossings'],flush=True)
+if __name__=='__main__':main()

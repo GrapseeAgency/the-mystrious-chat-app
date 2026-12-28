@@ -1,0 +1,27 @@
+{
+  "actual_touched_root_faces": 616,
+  "actual_touched_root_vertices": 518,
+  "candidate_sha256": "921cfbb5fa28242bc8245bc6b0dc55b011ad1441aecd9f09d4ed264e450dab5d",
+  "held_new_crossings": 0,
+  "old_sha256": "8c9d2a0bf638e9a118428509cf1aa3ba7d41170c4458652642148d4c04536235",
+  "rows": [
+    {
+      "actual_local_triangles": 3954,
+      "diag": 0,
+      "new_face_pair_ids": [],
+      "new_strict_face_pairs": 0,
+      "old_strict_face_pairs": 0,
+      "removed_face_pair_ids": []
+    },
+    {
+      "actual_local_triangles": 3954,
+      "diag": 1,
+      "new_face_pair_ids": [],
+      "new_strict_face_pairs": 0,
+      "old_strict_face_pairs": 0,
+      "removed_face_pair_ids": []
+    }
+  ],
+  "schema": "anuxeve.sweetgum.dec28.actual_age0236_root_recession_local_source_clearance",
+  "scope": "Actual static local root/basal wood, both source quad diagonals, strict transverse only. No source crown or foliage clearance, native or continuous claim."
+}

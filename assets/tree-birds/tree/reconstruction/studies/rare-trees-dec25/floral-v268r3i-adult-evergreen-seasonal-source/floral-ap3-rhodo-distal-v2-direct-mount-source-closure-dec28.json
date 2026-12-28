@@ -1,0 +1,21 @@
+{
+  "members": [
+    {
+      "path": "floral_ap3_rhodo_juvenile_distal_internode_cogrowth_v2_dec28.py",
+      "sha256": "1f5104cabaf04c98e2d6972904e57f59b9183ebd8b9402a4e13c075e47e90f83",
+      "size_bytes": 3976
+    },
+    {
+      "path": "audit_floral_ap3_rhodo_distal_v2_direct_mount_continuity_dec28.py",
+      "sha256": "abc524667b480a14fc64d6c716aa606f949e6db1e29e77e8306f5c11c4103618",
+      "size_bytes": 9761
+    },
+    {
+      "path": "floral-ap3-rhodo-distal-v2-direct-mount-continuity-dec28-proof.json",
+      "sha256": "03e637e251c289e238853c00b91ee1936a6c97119f90947f981f2dc404e57a0c",
+      "size_bytes": 32741
+    }
+  ],
+  "previous_direct_hold_sha256": "f45e8c1deae41c25fec13b0d166e17f16b3b70750b787511c5b522d50c2fd6ad",
+  "scope": "actual V2 direct ring/cap/bud and exact leaf source coordinates pass; high-cost full nearby foliage audit still held; no native or art acceptance"
+}
