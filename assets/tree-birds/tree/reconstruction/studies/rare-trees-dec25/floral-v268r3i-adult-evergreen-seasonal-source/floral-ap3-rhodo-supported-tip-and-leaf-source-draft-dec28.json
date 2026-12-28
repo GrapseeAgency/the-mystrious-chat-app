@@ -1,0 +1,38 @@
+{
+  "actual_tip_pose_proof_sha256": "95d1abb9feb44d4090980ae44bb46969da07241c9f789ffe435597bfd1e14a42",
+  "independent_source_double_geometry_only": true,
+  "kind": "actual Rhodo AP3 new supported young tip ordinary source draft plus existing leaf contact orientation audit; no native/physical clearance acceptance yet",
+  "members": [
+    {
+      "bytes": 1486,
+      "path": "floral_ap3_source_vector_double_dec28.py",
+      "sha256": "d08e61bc90828589cbac55e9903d946c13499c2d8746333c00fa6c3f25a529de"
+    },
+    {
+      "bytes": 2800,
+      "path": "floral_ap3_rhodo_supported_living_tip_dec28.py",
+      "sha256": "62d1d44f01f33aa197ce93f0dfcf87177a0f82638f55891bcd68b616250a1b0b"
+    },
+    {
+      "bytes": 12132,
+      "path": "audit_floral_ap3_rhodo_supported_tip_and_leaf_dec28.py",
+      "sha256": "788cae8cc7fb9f2ad5558f30df645189d0e4108126ebf2507bf322424d2da2e7"
+    }
+  ],
+  "native_or_optical_acceptance": false,
+  "source_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "source_metric_donor_generation_preflight": [
+    {
+      "actual_primordial_scale": 0.4330909859837993,
+      "axis": 3448,
+      "faces": 3490,
+      "vertices": 3773
+    },
+    {
+      "actual_primordial_scale": 0.07018183386613108,
+      "axis": 3449,
+      "faces": 3462,
+      "vertices": 3741
+    }
+  ]
+}

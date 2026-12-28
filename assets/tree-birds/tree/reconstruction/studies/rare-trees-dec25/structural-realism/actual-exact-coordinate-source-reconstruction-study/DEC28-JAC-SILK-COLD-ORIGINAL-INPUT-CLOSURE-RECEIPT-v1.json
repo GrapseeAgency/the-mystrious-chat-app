@@ -1,0 +1,126 @@
+{
+  "scope": "Current readable original source closure preflight after cloud reset. All 13 historical inputs restored from GitHub main 9c34115ae2722fca7a66640d63c0547e462189b1 and actual digest/identity checked. No mathutils numeric archive, Blender scene, historical master or visual output reconstructed.",
+  "actual_source_input_binding_pass": true,
+  "actual_source_input_members": [
+    {
+      "path": "author_native_tree.py",
+      "sha256": "7fa6aea85a77d03c1e3a31a2ee1fb62489fa7381c3a58ddd4e65281a4c747837",
+      "bytes": 30845
+    },
+    {
+      "path": "cerrado-jacaranda-study/v2-additive-source/author_jacaranda_dry_crown_v2_reviewed.py",
+      "sha256": "ba9a30cdb3608ae7326e04d6a557226fe68ada3536e5058cc2b485ca0994a5f2",
+      "bytes": 20904
+    },
+    {
+      "path": "cerrado-jacaranda-study/v2-additive-source/existing_jacaranda_axis_recipe.py",
+      "sha256": "299ade3512f8feb4ea442fdfa70622acfec783b91bcda327a5cebd273f2834f5",
+      "bytes": 4920
+    },
+    {
+      "path": "cerrado-jacaranda-study/v2-publish-source/cerrado-jacaranda-native-v2-dry-living-crown.author.json",
+      "sha256": "539a4c6aabd79b877c3fb2915fd41cd50673c32e545f7c31eb651651fd06abd3",
+      "bytes": 1511183
+    },
+    {
+      "path": "cerrado-jacaranda-study/v3-structural-native-author-attempt1/cerrado-jacaranda-native-v3-living-junctions.author.json",
+      "sha256": "965c6144f57c91de20395476b50e6e3a07f470dcbe6ba601ec972a36c0ca1220",
+      "bytes": 1669600
+    },
+    {
+      "path": "persian-silk-tree/v3-1-fruit-binding-source/author_living_crown_v3_1.py",
+      "sha256": "6f0d0302f57f6b675b2390539594602a06234c1c8ab4dc1799d83aae2e8b034d",
+      "bytes": 19817
+    },
+    {
+      "path": "persian-silk-tree/v3-1-fruit-binding-source/existing_axis_recipe.py",
+      "sha256": "0999c0eec3a67692f1c2524d82e8e902e8b95a735484e32b2dd68ec3cfb2ea81",
+      "bytes": 4883
+    },
+    {
+      "path": "persian-silk-tree/v3-1-publish-source/persian-silk-tree-native-v3-1-living-crown.author.json",
+      "sha256": "cdfaf6f0f9ad16931fbb8b7934738618f596e28d642c6d51a2ea48b3c2204583",
+      "bytes": 806986
+    },
+    {
+      "path": "persian-silk-tree/v4-structural-clean-native-source/persian-silk-tree-native-v4-living-junctions.author.json",
+      "sha256": "0a3e26294e3e515e4f386295730d66b7a4dd160e7cdacc31755472db6c856dbe",
+      "bytes": 921974
+    },
+    {
+      "path": "structural-realism/jacaranda-v31-supported-emergence/jacaranda_v31_growth_ownership_receipt_path_correction.py",
+      "sha256": "44f51eb5928616b30caafd4b8ea46c127c931833ba62917a39463a3edae55638",
+      "bytes": 18507
+    },
+    {
+      "path": "structural-realism/persian-jacaranda-reviewed-v4-v3/jacaranda-v3-offline-precompute-attempt1/structural-precompute-receipt.json",
+      "sha256": "a6bc4f3fa039b6a07222d037288b82edcb20cbf16b9f4e4ffca3c9ed9a74acf9",
+      "bytes": 859863
+    },
+    {
+      "path": "structural-realism/persian-jacaranda-reviewed-v4-v3/persian-v4-offline-precompute-attempt1/structural-precompute-receipt.json",
+      "sha256": "820a36b788efb42574314b1ffb2bdcd46238b3643cdbbfa0e1be98dd165842b4",
+      "bytes": 619270
+    },
+    {
+      "path": "structural-realism/persian-v41-supported-emergence/pure_supported_emergence.py",
+      "sha256": "8bbb035f4c1185e6483649436643c65f6e41c13a88558d34d581ac685bcb0eb9",
+      "bytes": 14803
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/reconstruct_archived_prior_wood_key_coordinates_v1.py",
+      "sha256": "0bc1d5b3a13d8c5d160ed79b48a1edb6f841e25937f9e39c21791dc163c82635",
+      "bytes": 12954
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/reconstruct_archived_owner_curves_from_exact_ring_archive_v1.py",
+      "sha256": "b097e7627136a7cb9fe1174c113a34df57fd84fa9ac5ee28788e53f0e9e96b39",
+      "bytes": 7051
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/ACTUAL-JAC-SILK-EXACT-NUMERICAL-RECOVERY-AND-MERGE-SEAL-v1.json",
+      "sha256": "cbb96a6be61b6d0d9c13615211a841d519d9efcf00b5ea012e01f102918b37c8",
+      "bytes": 9124
+    }
+  ],
+  "actual_source_preflights": [
+    {
+      "species": "jac",
+      "actual_old_author_axes": 802,
+      "actual_old_precompute_stored_keys": 31427,
+      "expected_corrected_archive_sha256": "1a7a9cc556120b3955de5448dfd9f109b86901be4668e6556b785244cc0be849",
+      "expected_owner_archive_sha256": "92b3945a8f82474f5187d6588b6fa3a02508ec5be76fea6227a98fa5aace019b",
+      "actual_owner_preflight": {
+        "species": "jac",
+        "actual_archived_source_owner_count": 802,
+        "actual_source_pure_owner_block_bytes": 5719,
+        "actual_source_pure_owner_block_sha256": "a0d6251d4203a6eb90fa04ddd689a78ee7fc3086f3f1c1869b50396f9accc3fb",
+        "source_preflight_pass": true
+      }
+    },
+    {
+      "species": "silk",
+      "actual_old_author_axes": 576,
+      "actual_old_precompute_stored_keys": 22731,
+      "expected_corrected_archive_sha256": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a",
+      "expected_owner_archive_sha256": "8cfdbb5879cce2fa9d2d55a3e165937af240affd9842c1b57f25b83494267486",
+      "actual_owner_preflight": {
+        "species": "silk",
+        "actual_archived_source_owner_count": 576,
+        "actual_source_pure_owner_block_bytes": 5422,
+        "actual_source_pure_owner_block_sha256": "2b21bb722b8fe0a083a9f3420f026803ff44717018aa1f6da5b0c43a8903ce49",
+        "source_preflight_pass": true
+      }
+    }
+  ],
+  "observed_local_custody": {
+    "pinned_official_runtime_present": false,
+    "system_blender_present_not_approved_as_equivalent": true,
+    "silk_opened_finegrain_master_present": false,
+    "silk_opened_ecology_master_present": false,
+    "exact_silk_old_owner_archive_present": false,
+    "exact_jac_old_owner_archive_present": false
+  },
+  "actual_native_execution_performed": false,
+  "actual_old_archive_recovery_performed": false
+}
