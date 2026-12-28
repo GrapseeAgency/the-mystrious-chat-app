@@ -1,0 +1,267 @@
+{
+  "scope": "Actual both thin physical valves, corrected previous cross using measured row minimum/maximum and unchanged existing strict triangle kernel. Both basal valve rows unchanged; all selected static states. True seed reserve and eventual release trajectory/contact remain separate.",
+  "source_hashes": {
+    "dec28-silk-fresh-reproductive-continuity-source-v1/fresh-silk-reproductive-continuity-source.npz": "1f9eb1cf77f32b68d07219e9c7c387dbe3794cdca1c150bcf17972bf7929f478",
+    "DEC28-SILK-FRESH-PHYSICAL-POD-VALVE-CLEARANCE-v1.json": "f2759a47a69b6ab9b1fe0aed9ed85037669443820a660ff46e8b52f1e8a575cf"
+  },
+  "actual_source_pass": true,
+  "actual_held": [],
+  "rows": [
+    {
+      "donor": 0,
+      "selected_opening_stage": 0,
+      "actual_added_half_opening_max_m": 0.0,
+      "actual_each_valve_self_narrow_and_strict": [
+        [
+          40532,
+          0
+        ],
+        [
+          43196,
+          0
+        ]
+      ],
+      "actual_two_valves_cross_narrow": 2362,
+      "actual_two_valves_cross_strict": 0
+    },
+    {
+      "donor": 0,
+      "selected_opening_stage": 1,
+      "actual_added_half_opening_max_m": 0.0009208599434234202,
+      "actual_each_valve_self_narrow_and_strict": [
+        [
+          37442,
+          0
+        ],
+        [
+          37414,
+          0
+        ]
+      ],
+      "actual_two_valves_cross_narrow": 1018,
+      "actual_two_valves_cross_strict": 0
+    },
+    {
+      "donor": 0,
+      "selected_opening_stage": 2,
+      "actual_added_half_opening_max_m": 0.0017256285567302256,
+      "actual_each_valve_self_narrow_and_strict": [
+        [
+          36756,
+          0
+        ],
+        [
+          36600,
+          0
+        ]
+      ],
+      "actual_two_valves_cross_narrow": 712,
+      "actual_two_valves_cross_strict": 0
+    },
+    {
+      "donor": 1,
+      "selected_opening_stage": 0,
+      "actual_added_half_opening_max_m": 0.0,
+      "actual_each_valve_self_narrow_and_strict": [
+        [
+          40762,
+          0
+        ],
+        [
+          43718,
+          0
+        ]
+      ],
+      "actual_two_valves_cross_narrow": 2362,
+      "actual_two_valves_cross_strict": 0
+    },
+    {
+      "donor": 1,
+      "selected_opening_stage": 1,
+      "actual_added_half_opening_max_m": 0.0009705026962794364,
+      "actual_each_valve_self_narrow_and_strict": [
+        [
+          36742,
+          0
+        ],
+        [
+          37190,
+          0
+        ]
+      ],
+      "actual_two_valves_cross_narrow": 1018,
+      "actual_two_valves_cross_strict": 0
+    },
+    {
+      "donor": 1,
+      "selected_opening_stage": 2,
+      "actual_added_half_opening_max_m": 0.0018209459006786346,
+      "actual_each_valve_self_narrow_and_strict": [
+        [
+          36464,
+          0
+        ],
+        [
+          36512,
+          0
+        ]
+      ],
+      "actual_two_valves_cross_narrow": 741,
+      "actual_two_valves_cross_strict": 0
+    },
+    {
+      "donor": 2,
+      "selected_opening_stage": 0,
+      "actual_added_half_opening_max_m": 0.0,
+      "actual_each_valve_self_narrow_and_strict": [
+        [
+          40554,
+          0
+        ],
+        [
+          43504,
+          0
+        ]
+      ],
+      "actual_two_valves_cross_narrow": 2362,
+      "actual_two_valves_cross_strict": 0
+    },
+    {
+      "donor": 2,
+      "selected_opening_stage": 1,
+      "actual_added_half_opening_max_m": 0.00102014545641141,
+      "actual_each_valve_self_narrow_and_strict": [
+        [
+          36336,
+          0
+        ],
+        [
+          36922,
+          0
+        ]
+      ],
+      "actual_two_valves_cross_narrow": 1018,
+      "actual_two_valves_cross_strict": 0
+    },
+    {
+      "donor": 2,
+      "selected_opening_stage": 2,
+      "actual_added_half_opening_max_m": 0.0019162630991078912,
+      "actual_each_valve_self_narrow_and_strict": [
+        [
+          36052,
+          0
+        ],
+        [
+          36270,
+          0
+        ]
+      ],
+      "actual_two_valves_cross_narrow": 741,
+      "actual_two_valves_cross_strict": 0
+    },
+    {
+      "donor": 3,
+      "selected_opening_stage": 0,
+      "actual_added_half_opening_max_m": 0.0,
+      "actual_each_valve_self_narrow_and_strict": [
+        [
+          40488,
+          0
+        ],
+        [
+          43182,
+          0
+        ]
+      ],
+      "actual_two_valves_cross_narrow": 2362,
+      "actual_two_valves_cross_strict": 0
+    },
+    {
+      "donor": 3,
+      "selected_opening_stage": 1,
+      "actual_added_half_opening_max_m": 0.0010697882165433838,
+      "actual_each_valve_self_narrow_and_strict": [
+        [
+          37252,
+          0
+        ],
+        [
+          37362,
+          0
+        ]
+      ],
+      "actual_two_valves_cross_narrow": 1055,
+      "actual_two_valves_cross_strict": 0
+    },
+    {
+      "donor": 3,
+      "selected_opening_stage": 2,
+      "actual_added_half_opening_max_m": 0.0020115804139524698,
+      "actual_each_valve_self_narrow_and_strict": [
+        [
+          36750,
+          0
+        ],
+        [
+          36720,
+          0
+        ]
+      ],
+      "actual_two_valves_cross_narrow": 741,
+      "actual_two_valves_cross_strict": 0
+    }
+  ],
+  "actual_archive_sha256": "df3f46352261fbd6e8caa87aa22bcb82ea17ed63e9dc0337fafb9f33a4a46017",
+  "actual_archive_bytes": 271512,
+  "actual_array_hashes": {
+    "pod_0_valve_0_+1_vertices": "b071a299a265fae590fdf9a152629b3a710dae92b8a76536c2ad4f86b0996414",
+    "pod_0_valve_0_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_0_valve_0_-1_vertices": "b0f4ca6d48e53a691e32c40466986e9827226a27b963796a3214d13244d7d1fe",
+    "pod_0_valve_0_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621",
+    "pod_0_valve_1_+1_vertices": "dda9a0844ea2b8e1b74c4aa36099b2c760430fc43acfe08ce2028aaecf77f4e5",
+    "pod_0_valve_1_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_0_valve_1_-1_vertices": "bea4267a073c158eab81c2cb8466f4f45fc3903a3649fe05ce206a70cab540cb",
+    "pod_0_valve_1_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621",
+    "pod_0_valve_2_+1_vertices": "6e709247dcd44902ebbd295c0e19b65e95c3cc2e190e3429745f2f9e7f1dd004",
+    "pod_0_valve_2_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_0_valve_2_-1_vertices": "3f9a8cc642c0f616ed9c47b3fa5a3c13448af9e5618c5e6f446a5ad642ae0be4",
+    "pod_0_valve_2_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621",
+    "pod_1_valve_0_+1_vertices": "01c1fb4578e2334eae84ee29ab35004838c5aa3acfb02415285d43ebb6892221",
+    "pod_1_valve_0_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_1_valve_0_-1_vertices": "97b149e1dcf6f84ecde1afc5aa745fe345d1436c637b86676a73b2c04a209188",
+    "pod_1_valve_0_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621",
+    "pod_1_valve_1_+1_vertices": "0efcf1fb3750959a89e62b42d146f692175631df3cc017448582fac73d285997",
+    "pod_1_valve_1_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_1_valve_1_-1_vertices": "d12819019fe9db6793bcd264149c76026b33433683e990475fd8eed2b4c99f34",
+    "pod_1_valve_1_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621",
+    "pod_1_valve_2_+1_vertices": "1703a17f50a6bbee0a0363091a8340361b8f2fa321c572d0d9d967eaa0869791",
+    "pod_1_valve_2_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_1_valve_2_-1_vertices": "071c856d3dd87e90cc277deebb8c31082f9f330fd7cd37a811ced2cfba117a65",
+    "pod_1_valve_2_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621",
+    "pod_2_valve_0_+1_vertices": "0e4fb7295ba120f4c6ec0bb7c20d33e02a02d1e5598d4003be249a880e94c474",
+    "pod_2_valve_0_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_2_valve_0_-1_vertices": "339eecb8ba28be1288e0fd5be6655f4726e7d8b2ab2813f7db6daaa5638c96f7",
+    "pod_2_valve_0_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621",
+    "pod_2_valve_1_+1_vertices": "628daefdc62fa19b4334058699514450212230c847c064434cc4687204fe38d4",
+    "pod_2_valve_1_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_2_valve_1_-1_vertices": "573a6fbc269f79a1b17c7a4a67b988d7e70996960947bada87d363e106edae52",
+    "pod_2_valve_1_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621",
+    "pod_2_valve_2_+1_vertices": "ba96859790a93d6137309f75b1970d8d5107d9f2c5fa07debc4e0a6fd4a4b275",
+    "pod_2_valve_2_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_2_valve_2_-1_vertices": "f0208ae2177d4bc660d345d4ecae62a9899ab4b6d5b077617b5a59a3868b4a14",
+    "pod_2_valve_2_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621",
+    "pod_3_valve_0_+1_vertices": "15908dd8cba16eea83d14424bcf11e22733dc706a61ca319151d49b792668256",
+    "pod_3_valve_0_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_3_valve_0_-1_vertices": "ae24132a3a4ff0d58a0913de88b2b41ebec1554774427ed75dff00d8e6ec12de",
+    "pod_3_valve_0_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621",
+    "pod_3_valve_1_+1_vertices": "3a510f1f08fec4e70123ec929238f5d83b913db5ecc7df2d7d87eb127b345e02",
+    "pod_3_valve_1_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_3_valve_1_-1_vertices": "f1458ce490e284057193480016de16ff6236d4bf5329e638f3602296b0498e14",
+    "pod_3_valve_1_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621",
+    "pod_3_valve_2_+1_vertices": "62a041bbd5554d2365e80a0fad709021c717371c325567227f7919a8d0d23dc0",
+    "pod_3_valve_2_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_3_valve_2_-1_vertices": "3f41f12ab5228bef00bd8b13536410cff7f739b7a8d04442384edbb18deea748",
+    "pod_3_valve_2_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621"
+  }
+}

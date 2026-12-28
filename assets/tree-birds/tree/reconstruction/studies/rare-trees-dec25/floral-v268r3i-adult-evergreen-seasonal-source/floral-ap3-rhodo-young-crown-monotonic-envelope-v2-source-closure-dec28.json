@@ -1,0 +1,50 @@
+{
+  "files": [
+    {
+      "bytes": 4182,
+      "path": "audit_floral_ap3_rhodo_young_crown_temporal_arcs_v2_dec28.py",
+      "sha256": "ef25f211610ea165da65aaf536bfb037648d69e0c74f36528d0066d319f6d2d0"
+    },
+    {
+      "bytes": 251522,
+      "path": "floral-ap3-rhodo-young-crown-temporal-arcs-v2-dec28-proof.json",
+      "sha256": "9f37a930bc30e1d59b9443f1e6874e5b0d62a3628c43142ae94846fb59bec220"
+    },
+    {
+      "bytes": 1072,
+      "path": "floral-ap3-rhodo-young-crown-temporal-first-harness-held-dec28.log",
+      "sha256": "aca63eba345729394f08488846f697d34a173794aff6ed7e119d2e48f1e47bd1"
+    },
+    {
+      "bytes": 3780,
+      "path": "floral_ap3_rhodo_young_crown_monotonic_envelope_dec28.py",
+      "sha256": "5f0fc7be8849ac4cb4a37e6bf1462ba81560cb89c23eccbb0f45d3f207f70828"
+    },
+    {
+      "bytes": 3218,
+      "path": "audit_floral_ap3_rhodo_young_crown_monotonic_envelope_dec28.py",
+      "sha256": "a2a8665e94c177344dc7513940342d2318b5ad85d882b00b3c42a5b9a9171673"
+    },
+    {
+      "bytes": 614348,
+      "path": "floral-ap3-rhodo-young-crown-monotonic-envelope-dec28-proof.json",
+      "sha256": "078caaa771939a210e82f07d41ce007251952aa01f90c80d07227664d56a48af"
+    },
+    {
+      "bytes": 5054,
+      "path": "floral_ap3_rhodo_young_crown_monotonic_envelope_v2_dec28.py",
+      "sha256": "4518039a8531b7d197883bd59152963e200689126be5657550dd990482f758e9"
+    },
+    {
+      "bytes": 3229,
+      "path": "audit_floral_ap3_rhodo_young_crown_monotonic_envelope_v2_dec28.py",
+      "sha256": "053698884e14cf2abff61a6720e6cdcf0effb705c2e56b3b26d8d84140d8f742"
+    },
+    {
+      "bytes": 661790,
+      "path": "floral-ap3-rhodo-young-crown-monotonic-envelope-v2-dec28-proof.json",
+      "sha256": "811dabbf61fe866b1fc6671bb5cc6f64c81f1f584ec58785e2b9612f29d5c068"
+    }
+  ],
+  "scope": "Actual wider six-axis temporal source candidate: all84 original sample dates monotonic, cross-sections/parent collar and dormant exact; first held prior source and physical f107 factor-bound evidence retained; whole peer/native pending."
+}

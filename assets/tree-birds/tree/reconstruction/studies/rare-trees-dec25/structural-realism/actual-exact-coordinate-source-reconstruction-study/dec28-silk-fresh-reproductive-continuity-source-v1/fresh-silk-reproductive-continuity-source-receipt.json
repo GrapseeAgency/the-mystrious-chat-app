@@ -1,0 +1,382 @@
+{
+  "scope": "Fresh adult whole source reproductive continuity correction. Actual selected fertile floret display removed once its fruit develops (same head remaining visible), retained exact head support only when flower not visible; no duplicate head/pod. Fixed real pod stalk and actual early ovary growth into mature same closed shell, dry material shape, two selected thin valve opening shapes. Full cross-valve contacts/seed ejection physics, continuous bloom opening, native/optics remain held.",
+  "source_hashes": {
+    "dec28-silk-fresh-mature-reproductive-canopy-seating-v1/fresh-silk-mature-reproductive-canopy-source.npz": "2e7548542f96af86505965a4c49a8784f4e7e6a6d79f3aaaf6b8050b8fbbefad",
+    "dec28-silk-fresh-mature-reproductive-canopy-seating-v1/fresh-silk-mature-reproductive-canopy-source-receipt.json": "3f30ad487562f6869e58294026f8bafc3f162f93e550c865d38ced4a59c25c0e",
+    "dec28-silk-fresh-mature-reproductive-donors-v2/fresh-silk-mature-reproductive-donors.npz": "6163926b6f61d9a3f27aa5529999ff0f833f60af09cf6ee5d7131e9a8f9aaa52",
+    "dec28-silk-fresh-mature-reproductive-donors-v2/fresh-silk-mature-reproductive-donors-receipt.json": "4abc4324d2971da5b17cc02c821e47f3fca9062d68b41e3a973063d57df93ead"
+  },
+  "actual_source_visibility_and_single_shell_pass": true,
+  "actual_source_frame_rows": [
+    {
+      "source_frame": 451.0,
+      "actual_visible_fruit": 0,
+      "actual_visible_fruit_with_actual_senesced_floret_mask": 0,
+      "actual_removed_specific_floral_display_faces": 0,
+      "actual_retained_head_support_instances": 0,
+      "actual_duplicate_head_support_instances": 0
+    },
+    {
+      "source_frame": 553.0,
+      "actual_visible_fruit": 72,
+      "actual_visible_fruit_with_actual_senesced_floret_mask": 72,
+      "actual_removed_specific_floral_display_faces": 190116,
+      "actual_retained_head_support_instances": 0,
+      "actual_duplicate_head_support_instances": 0
+    },
+    {
+      "source_frame": 650.0,
+      "actual_visible_fruit": 98,
+      "actual_visible_fruit_with_actual_senesced_floret_mask": 0,
+      "actual_removed_specific_floral_display_faces": 0,
+      "actual_retained_head_support_instances": 98,
+      "actual_duplicate_head_support_instances": 0
+    },
+    {
+      "source_frame": 738.0,
+      "actual_visible_fruit": 98,
+      "actual_visible_fruit_with_actual_senesced_floret_mask": 0,
+      "actual_removed_specific_floral_display_faces": 0,
+      "actual_retained_head_support_instances": 98,
+      "actual_duplicate_head_support_instances": 0
+    },
+    {
+      "source_frame": 840.0,
+      "actual_visible_fruit": 0,
+      "actual_visible_fruit_with_actual_senesced_floret_mask": 0,
+      "actual_removed_specific_floral_display_faces": 0,
+      "actual_retained_head_support_instances": 0,
+      "actual_duplicate_head_support_instances": 0
+    }
+  ],
+  "actual_pod_source_rows": [
+    {
+      "donor": 0,
+      "stage": "new_fertilized_ovary",
+      "actual_exact_stalk_vertices": 20,
+      "actual_actual_body_length_m": 0.003800000064074993,
+      "actual_actual_body_width_m": 0.0017999999690800905,
+      "actual_single_shell_vertex_sha256": "47dcfad896b707662163889aa7eb02a3a3f54764860fdc93c4dfb9e5d34f3318"
+    },
+    {
+      "donor": 0,
+      "stage": "green_elongating",
+      "actual_exact_stalk_vertices": 20,
+      "actual_actual_body_length_m": 0.056079186499118805,
+      "actual_actual_body_width_m": 0.009279999881982803,
+      "actual_single_shell_vertex_sha256": "9e2fea752ec1f4e9a06a6b6044932460dea4d8f02f137b50fddb0991e1b9f1d4"
+    },
+    {
+      "donor": 0,
+      "stage": "green_full",
+      "actual_exact_stalk_vertices": 20,
+      "actual_actual_body_length_m": 0.1344979703426361,
+      "actual_actual_body_width_m": 0.020500000566244125,
+      "actual_single_shell_vertex_sha256": "b754aa2b1e3030a31605ddf6d6700eebbccd68f27581ffc9ab488444a8b964d9"
+    },
+    {
+      "donor": 0,
+      "stage": "dry_persistent",
+      "actual_exact_stalk_vertices": 20,
+      "actual_actual_body_length_m": 0.1344979703426361,
+      "actual_actual_body_width_m": 0.020500000566244125,
+      "actual_single_shell_vertex_sha256": "59b1b3e8ac8a9b7f78ded40b6fd02b8190b6c83a22305d1cd5987401e2da8650"
+    },
+    {
+      "donor": 0,
+      "stage": "two_valve_opening_selected_source",
+      "actual_source_valve_states": [
+        {
+          "actual_selected_opening_strength_not_clock": 0.0,
+          "actual_midpod_two_suture_gaps_m": [
+            6.300013046711683e-05,
+            6.300013046711683e-05
+          ],
+          "actual_basal_valve_points_unchanged": true
+        },
+        {
+          "actual_selected_opening_strength_not_clock": 0.4,
+          "actual_midpod_two_suture_gaps_m": [
+            0.005639749579131603,
+            0.0018268832936882973
+          ],
+          "actual_basal_valve_points_unchanged": true
+        },
+        {
+          "actual_selected_opening_strength_not_clock": 0.78,
+          "actual_midpod_two_suture_gaps_m": [
+            0.010852551087737083,
+            0.0034844453912228346
+          ],
+          "actual_basal_valve_points_unchanged": true
+        }
+      ],
+      "actual_seed_trajectory_and_full_valve_contact_held": true
+    },
+    {
+      "donor": 1,
+      "stage": "new_fertilized_ovary",
+      "actual_exact_stalk_vertices": 20,
+      "actual_actual_body_length_m": 0.003800000064074993,
+      "actual_actual_body_width_m": 0.0017999999690800905,
+      "actual_single_shell_vertex_sha256": "ec4e278d25ec2d0ef053536d205d093f1a8860d9776608145a832ca556bbfdd7"
+    },
+    {
+      "donor": 1,
+      "stage": "green_elongating",
+      "actual_exact_stalk_vertices": 20,
+      "actual_actual_body_length_m": 0.056125953793525696,
+      "actual_actual_body_width_m": 0.009499999694526196,
+      "actual_single_shell_vertex_sha256": "289da2864885ca41acd11c8631d001a6f8afa56ccefe7ccdffccd1c6dba91196"
+    },
+    {
+      "donor": 1,
+      "stage": "green_full",
+      "actual_exact_stalk_vertices": 20,
+      "actual_actual_body_length_m": 0.13461488485336304,
+      "actual_actual_body_width_m": 0.021049998700618744,
+      "actual_single_shell_vertex_sha256": "f4e553f679e5996cb8071ed01311bdeb709fa59ee62fafd38ec87a2550e0682f"
+    },
+    {
+      "donor": 1,
+      "stage": "dry_persistent",
+      "actual_exact_stalk_vertices": 20,
+      "actual_actual_body_length_m": 0.13461488485336304,
+      "actual_actual_body_width_m": 0.021049998700618744,
+      "actual_single_shell_vertex_sha256": "0a6f342624f8ed079dd370a8ecc861d8c8fc933805d3272215b978e5544afc22"
+    },
+    {
+      "donor": 1,
+      "stage": "two_valve_opening_selected_source",
+      "actual_source_valve_states": [
+        {
+          "actual_selected_opening_strength_not_clock": 0.0,
+          "actual_midpod_two_suture_gaps_m": [
+            6.300013046711683e-05,
+            6.300013046711683e-05
+          ],
+          "actual_basal_valve_points_unchanged": true
+        },
+        {
+          "actual_selected_opening_strength_not_clock": 0.4,
+          "actual_midpod_two_suture_gaps_m": [
+            0.005738761276006699,
+            0.0019236153457313776
+          ],
+          "actual_basal_valve_points_unchanged": true
+        },
+        {
+          "actual_selected_opening_strength_not_clock": 0.78,
+          "actual_midpod_two_suture_gaps_m": [
+            0.011042661033570766,
+            0.003670111997053027
+          ],
+          "actual_basal_valve_points_unchanged": true
+        }
+      ],
+      "actual_seed_trajectory_and_full_valve_contact_held": true
+    },
+    {
+      "donor": 2,
+      "stage": "new_fertilized_ovary",
+      "actual_exact_stalk_vertices": 20,
+      "actual_actual_body_length_m": 0.0037999998312443495,
+      "actual_actual_body_width_m": 0.0017999999690800905,
+      "actual_single_shell_vertex_sha256": "0556311241386689d640260c073d2892acbabde4a87ef4b4a408743bbdc55ec2"
+    },
+    {
+      "donor": 2,
+      "stage": "green_elongating",
+      "actual_exact_stalk_vertices": 20,
+      "actual_actual_body_length_m": 0.06292996555566788,
+      "actual_actual_body_width_m": 0.009719999507069588,
+      "actual_single_shell_vertex_sha256": "83c5ede014c406190eb228ec8d306e1edb89ebde3a7e1d3e93517a578c8e3ef8"
+    },
+    {
+      "donor": 2,
+      "stage": "green_full",
+      "actual_exact_stalk_vertices": 20,
+      "actual_actual_body_length_m": 0.1516249179840088,
+      "actual_actual_body_width_m": 0.02160000056028366,
+      "actual_single_shell_vertex_sha256": "034499780674072f19d4f9e9894eb00958f6c769ac8480229ff067938ce23f0a"
+    },
+    {
+      "donor": 2,
+      "stage": "dry_persistent",
+      "actual_exact_stalk_vertices": 20,
+      "actual_actual_body_length_m": 0.1516249179840088,
+      "actual_actual_body_width_m": 0.02160000056028366,
+      "actual_single_shell_vertex_sha256": "02348aaa389a89cce8bb6f64fb642d597db65ff41e5df396bd53a989dd2773a2"
+    },
+    {
+      "donor": 2,
+      "stage": "two_valve_opening_selected_source",
+      "actual_source_valve_states": [
+        {
+          "actual_selected_opening_strength_not_clock": 0.0,
+          "actual_midpod_two_suture_gaps_m": [
+            6.300013046711683e-05,
+            6.300013046711683e-05
+          ],
+          "actual_basal_valve_points_unchanged": true
+        },
+        {
+          "actual_selected_opening_strength_not_clock": 0.4,
+          "actual_midpod_two_suture_gaps_m": [
+            0.00583778228610754,
+            0.002020594896748662
+          ],
+          "actual_basal_valve_points_unchanged": true
+        },
+        {
+          "actual_selected_opening_strength_not_clock": 0.78,
+          "actual_midpod_two_suture_gaps_m": [
+            0.011232789605855942,
+            0.0038562635891139507
+          ],
+          "actual_basal_valve_points_unchanged": true
+        }
+      ],
+      "actual_seed_trajectory_and_full_valve_contact_held": true
+    },
+    {
+      "donor": 3,
+      "stage": "new_fertilized_ovary",
+      "actual_exact_stalk_vertices": 20,
+      "actual_actual_body_length_m": 0.003800000064074993,
+      "actual_actual_body_width_m": 0.0017999999690800905,
+      "actual_single_shell_vertex_sha256": "5a148c03c1d73a84345a49299f569e62a79cad516e440d19baa2a556cb1ea624"
+    },
+    {
+      "donor": 3,
+      "stage": "green_elongating",
+      "actual_exact_stalk_vertices": 20,
+      "actual_actual_body_length_m": 0.06297218799591064,
+      "actual_actual_body_width_m": 0.009940000250935555,
+      "actual_single_shell_vertex_sha256": "70e79eda73f1b42f60f06969ce69ff5c3032218b3e65f7e9a7286763ebd22698"
+    },
+    {
+      "donor": 3,
+      "stage": "green_full",
+      "actual_exact_stalk_vertices": 20,
+      "actual_actual_body_length_m": 0.1517304629087448,
+      "actual_actual_body_width_m": 0.02214999869465828,
+      "actual_single_shell_vertex_sha256": "a900041d068a5247d40340e5004d11a7382bf01754d7282d427b3a58f4d9e346"
+    },
+    {
+      "donor": 3,
+      "stage": "dry_persistent",
+      "actual_exact_stalk_vertices": 20,
+      "actual_actual_body_length_m": 0.1517304629087448,
+      "actual_actual_body_width_m": 0.02214999869465828,
+      "actual_single_shell_vertex_sha256": "f6db1b1a1db6672370928ddff9c036766fbbf887a0462ea02a97d92a4eea4bbd"
+    },
+    {
+      "donor": 3,
+      "stage": "two_valve_opening_selected_source",
+      "actual_source_valve_states": [
+        {
+          "actual_selected_opening_strength_not_clock": 0.0,
+          "actual_midpod_two_suture_gaps_m": [
+            6.300013046711683e-05,
+            6.300013046711683e-05
+          ],
+          "actual_basal_valve_points_unchanged": true
+        },
+        {
+          "actual_selected_opening_strength_not_clock": 0.4,
+          "actual_midpod_two_suture_gaps_m": [
+            0.005936811678111553,
+            0.0021177884191274643
+          ],
+          "actual_basal_valve_points_unchanged": true
+        },
+        {
+          "actual_selected_opening_strength_not_clock": 0.78,
+          "actual_midpod_two_suture_gaps_m": [
+            0.011422934010624886,
+            0.004042832180857658
+          ],
+          "actual_basal_valve_points_unchanged": true
+        }
+      ],
+      "actual_seed_trajectory_and_full_valve_contact_held": true
+    }
+  ],
+  "actual_archive_sha256": "1f9eb1cf77f32b68d07219e9c7c387dbe3794cdca1c150bcf17972bf7929f478",
+  "actual_archive_bytes": 348161,
+  "actual_array_hashes": {
+    "flower_0_actual_floret_face_role": "38b209c9dfbedb317493b22453e0ba52de1e85389bdbeaef30daeb356dcc629b",
+    "flower_1_actual_floret_face_role": "fecc3910036fcb7e2e4f48152b03ca0c020f4a373d91b74ff703e2a0a8421b33",
+    "flower_2_actual_floret_face_role": "616c5f8e38e67881d9e53928a0971de7bcd7e6bdd28f2525e397a1c0a218efc7",
+    "flower_3_actual_floret_face_role": "b4c0be49a5773d54a5f525f7418ba6a0bba30978e28611be7c5a04461cf02d8d",
+    "flower_4_actual_floret_face_role": "bc79b50bcaa08c58ee1b4a55c702758d65b513f00924cee9dbffc27adcd56648",
+    "flower_5_actual_floret_face_role": "3928678008ab12b37ea0ff7d3a89b580edc14cc5d5f2e478169cfd2765f695b7",
+    "source_flower_fertile_display_mask": "3dc853278d13b4ce766ae6a196b6125d79c25bab35dcae3f1e69f147dcdaed44",
+    "source_visible_independent_retained_head_support": "f7e5151a671e6b779789d65dc8c5b2f4f14a524e2bfd987c911d2da1dbfcce78",
+    "pod_0_new_fertilized_ovary_vertices": "47dcfad896b707662163889aa7eb02a3a3f54764860fdc93c4dfb9e5d34f3318",
+    "pod_0_green_elongating_vertices": "9e2fea752ec1f4e9a06a6b6044932460dea4d8f02f137b50fddb0991e1b9f1d4",
+    "pod_0_green_full_vertices": "b754aa2b1e3030a31605ddf6d6700eebbccd68f27581ffc9ab488444a8b964d9",
+    "pod_0_dry_persistent_vertices": "59b1b3e8ac8a9b7f78ded40b6fd02b8190b6c83a22305d1cd5987401e2da8650",
+    "pod_0_valve_0_+1_vertices": "b071a299a265fae590fdf9a152629b3a710dae92b8a76536c2ad4f86b0996414",
+    "pod_0_valve_0_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_0_valve_0_-1_vertices": "b0f4ca6d48e53a691e32c40466986e9827226a27b963796a3214d13244d7d1fe",
+    "pod_0_valve_0_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621",
+    "pod_0_valve_1_+1_vertices": "023a4a6c9fea71a5ce6f2d4e909126fc819ee32c689fd15cd338c032b14675c6",
+    "pod_0_valve_1_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_0_valve_1_-1_vertices": "c579967048d3c746032ee9ede13ec9524b9dd9e01469a294af46024885ef1fcd",
+    "pod_0_valve_1_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621",
+    "pod_0_valve_2_+1_vertices": "8def739d5721e211623bb710093c76c4dc96769185f1ba3e1e475f3a485c0293",
+    "pod_0_valve_2_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_0_valve_2_-1_vertices": "2e1124d08c731e07dcf998cc35d97b5bdad01758b8b72a786509580f2b70bacd",
+    "pod_0_valve_2_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621",
+    "pod_1_new_fertilized_ovary_vertices": "ec4e278d25ec2d0ef053536d205d093f1a8860d9776608145a832ca556bbfdd7",
+    "pod_1_green_elongating_vertices": "289da2864885ca41acd11c8631d001a6f8afa56ccefe7ccdffccd1c6dba91196",
+    "pod_1_green_full_vertices": "f4e553f679e5996cb8071ed01311bdeb709fa59ee62fafd38ec87a2550e0682f",
+    "pod_1_dry_persistent_vertices": "0a6f342624f8ed079dd370a8ecc861d8c8fc933805d3272215b978e5544afc22",
+    "pod_1_valve_0_+1_vertices": "01c1fb4578e2334eae84ee29ab35004838c5aa3acfb02415285d43ebb6892221",
+    "pod_1_valve_0_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_1_valve_0_-1_vertices": "97b149e1dcf6f84ecde1afc5aa745fe345d1436c637b86676a73b2c04a209188",
+    "pod_1_valve_0_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621",
+    "pod_1_valve_1_+1_vertices": "fe56b5303aa67fa6d1351829a7fa44126b4480811d9e5ec8a7bcd5e6cda93459",
+    "pod_1_valve_1_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_1_valve_1_-1_vertices": "69f4b85b6cd43caf26a15b5368c29c90e92cbc524b35c34096f58d34e4fedccf",
+    "pod_1_valve_1_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621",
+    "pod_1_valve_2_+1_vertices": "c400a23ef474c3af3173feac159992b65979361e963322bea9245fa0cd18cef1",
+    "pod_1_valve_2_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_1_valve_2_-1_vertices": "e3714342bc60829144f1468a6b8e81f792e6e9562cfbe4e2f0663d5759e4660c",
+    "pod_1_valve_2_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621",
+    "pod_2_new_fertilized_ovary_vertices": "0556311241386689d640260c073d2892acbabde4a87ef4b4a408743bbdc55ec2",
+    "pod_2_green_elongating_vertices": "83c5ede014c406190eb228ec8d306e1edb89ebde3a7e1d3e93517a578c8e3ef8",
+    "pod_2_green_full_vertices": "034499780674072f19d4f9e9894eb00958f6c769ac8480229ff067938ce23f0a",
+    "pod_2_dry_persistent_vertices": "02348aaa389a89cce8bb6f64fb642d597db65ff41e5df396bd53a989dd2773a2",
+    "pod_2_valve_0_+1_vertices": "0e4fb7295ba120f4c6ec0bb7c20d33e02a02d1e5598d4003be249a880e94c474",
+    "pod_2_valve_0_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_2_valve_0_-1_vertices": "339eecb8ba28be1288e0fd5be6655f4726e7d8b2ab2813f7db6daaa5638c96f7",
+    "pod_2_valve_0_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621",
+    "pod_2_valve_1_+1_vertices": "55cf79adcaf5e504fbf4f00c2ccda1241c46045d4a24ca6c0499d314b8b68e0d",
+    "pod_2_valve_1_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_2_valve_1_-1_vertices": "79bef0d62debdefbf88f44b12e566e2130661f4998b97dfd097d1e912d1cb165",
+    "pod_2_valve_1_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621",
+    "pod_2_valve_2_+1_vertices": "928764892332bc66326942c59eed4ee2d0bc72028727ac8872e1905b2fcbab40",
+    "pod_2_valve_2_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_2_valve_2_-1_vertices": "fa9771a6f3af721412bba0652507be93a5aa674fd9b0bd4a6e86067f588c7ec8",
+    "pod_2_valve_2_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621",
+    "pod_3_new_fertilized_ovary_vertices": "5a148c03c1d73a84345a49299f569e62a79cad516e440d19baa2a556cb1ea624",
+    "pod_3_green_elongating_vertices": "70e79eda73f1b42f60f06969ce69ff5c3032218b3e65f7e9a7286763ebd22698",
+    "pod_3_green_full_vertices": "a900041d068a5247d40340e5004d11a7382bf01754d7282d427b3a58f4d9e346",
+    "pod_3_dry_persistent_vertices": "f6db1b1a1db6672370928ddff9c036766fbbf887a0462ea02a97d92a4eea4bbd",
+    "pod_3_valve_0_+1_vertices": "15908dd8cba16eea83d14424bcf11e22733dc706a61ca319151d49b792668256",
+    "pod_3_valve_0_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_3_valve_0_-1_vertices": "ae24132a3a4ff0d58a0913de88b2b41ebec1554774427ed75dff00d8e6ec12de",
+    "pod_3_valve_0_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621",
+    "pod_3_valve_1_+1_vertices": "4305bbd63193417ebe8f4279d83a400c1b586951e77cc54a7a77b0a803167960",
+    "pod_3_valve_1_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_3_valve_1_-1_vertices": "b55a2889cfadec5d248d597fc6fb90e651802068657ee724c81dda3fffb4948b",
+    "pod_3_valve_1_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621",
+    "pod_3_valve_2_+1_vertices": "509bd748043104018905b1077752fd1906669a9965eec3602a3480006b200cfe",
+    "pod_3_valve_2_+1_triangles": "3b3dfd50c26431c4ee1b7911f59adbc4b95d7bab8bf4c9eec489f9471f89cb63",
+    "pod_3_valve_2_-1_vertices": "b92903052479db9c223070abbcaf9c56b097d175d2bbb188445eeede774aec2e",
+    "pod_3_valve_2_-1_triangles": "0301c4d5eb3e33d1c7fb5a79b597671c9f4cbc91cf2bcc9643a36b7ffb314621"
+  }
+}

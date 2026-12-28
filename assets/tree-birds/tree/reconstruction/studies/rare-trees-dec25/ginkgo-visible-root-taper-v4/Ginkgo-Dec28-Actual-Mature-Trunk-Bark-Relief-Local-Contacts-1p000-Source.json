@@ -1,0 +1,52 @@
+{
+  "actual_new_patch_self_pairs": [],
+  "actual_original_source_geometry_sha256": "496b9264080933d2a27aa567fe36f2644159570e59468beefb6eedc1036cc5e9",
+  "actual_patch_geometry_sha256": "fe66269cc68cae0025585c8954218550e24c2436939e6b221854d50eca27479b",
+  "actual_patch_triangle_count": 29820,
+  "actual_relief_patch_self_narrow_pairs": 2206,
+  "actual_relief_patch_self_pairs": [],
+  "actual_unrelieved_patch_self_narrow_pairs": 2048,
+  "actual_unrelieved_patch_self_pairs": [],
+  "actual_untouched_local_AABB_source_faces": 84,
+  "actual_untouched_source_checks": [
+    {
+      "actual_new_untouched_source_pairs": [],
+      "actual_state_rows": [
+        {
+          "actual_narrow_candidate_pairs": 2022,
+          "actual_strict_untouched_source_contacts": [],
+          "state": "unrelieved_actual_source_patch"
+        },
+        {
+          "actual_narrow_candidate_pairs": 2022,
+          "actual_strict_untouched_source_contacts": [],
+          "state": "candidate_actual_relief_patch"
+        }
+      ],
+      "actual_untouched_source_valid_triangles": 168,
+      "diag": 0
+    },
+    {
+      "actual_new_untouched_source_pairs": [],
+      "actual_state_rows": [
+        {
+          "actual_narrow_candidate_pairs": 2012,
+          "actual_strict_untouched_source_contacts": [],
+          "state": "unrelieved_actual_source_patch"
+        },
+        {
+          "actual_narrow_candidate_pairs": 2009,
+          "actual_strict_untouched_source_contacts": [],
+          "state": "candidate_actual_relief_patch"
+        }
+      ],
+      "actual_untouched_source_valid_triangles": 168,
+      "diag": 1
+    }
+  ],
+  "age": 1.0,
+  "held": false,
+  "schema": "anuxeve.rare_trees.dec28.actual_mature_trunk_bark_patch_local_contact_screen",
+  "scope": "Actual local patch explicit triangles self strict nonadjacent crossing and original AABB-overlapping untouched source faces both diagonals; compare unrelieved replacement vs actual relief patch. All previous actual full source contact holds remain. No full all-tree, lifecycle, native or art acceptance.",
+  "species": "ginkgo"
+}

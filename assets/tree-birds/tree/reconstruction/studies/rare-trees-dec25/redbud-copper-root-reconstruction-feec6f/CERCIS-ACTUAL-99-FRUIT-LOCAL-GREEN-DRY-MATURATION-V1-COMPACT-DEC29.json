@@ -1,0 +1,3021 @@
+{
+  "actualCheckedClockSamples": 29799,
+  "actualCompactOriginalFruitKeys": [
+    {
+      "actualLinkedOriginalFlower": [
+        1,
+        1114
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          393.7963282664786,
+          0.82
+        ],
+        [
+          453.27430627489673,
+          0.72
+        ],
+        [
+          486.5819739596109,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 486.5819739596109,
+      "actualOriginalFruitRow": 0
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        202
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          390.4139916325502,
+          0.82
+        ],
+        [
+          449.37853226976114,
+          0.72
+        ],
+        [
+          482.3986750265992,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 482.3986750265992,
+      "actualOriginalFruitRow": 1
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        1,
+        1247
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          394.5713236107447,
+          0.82
+        ],
+        [
+          443.49281458690695,
+          0.72
+        ],
+        [
+          470.88884953355785,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 470.88884953355785,
+      "actualOriginalFruitRow": 2
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        1,
+        294
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          398.5431511980735,
+          0.82
+        ],
+        [
+          451.444928501194,
+          0.72
+        ],
+        [
+          481.06992379094146,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 481.06992379094146,
+      "actualOriginalFruitRow": 3
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        1355
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          386.05084112345867,
+          0.82
+        ],
+        [
+          432.79911828542964,
+          0.72
+        ],
+        [
+          458.97815349613336,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 458.97815349613336,
+      "actualOriginalFruitRow": 4
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        1,
+        1412
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          399.7267490364408,
+          0.82
+        ],
+        [
+          454.78086923535443,
+          0.72
+        ],
+        [
+          485.61117654674604,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 485.61117654674604,
+      "actualOriginalFruitRow": 5
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        1467
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          385.8508133170359,
+          0.82
+        ],
+        [
+          438.0919803245247,
+          0.72
+        ],
+        [
+          467.3470338487184,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 467.3470338487184,
+      "actualOriginalFruitRow": 6
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        1,
+        434
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          399.5543116369494,
+          0.82
+        ],
+        [
+          447.9309293168949,
+          0.72
+        ],
+        [
+          475.0218352176644,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 475.0218352176644,
+      "actualOriginalFruitRow": 7
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        1569
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          392.3119106182115,
+          0.82
+        ],
+        [
+          440.22506532191073,
+          0.72
+        ],
+        [
+          467.0564319559823,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 467.0564319559823,
+      "actualOriginalFruitRow": 8
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        492
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          394.5510819640636,
+          0.82
+        ],
+        [
+          440.87425247210035,
+          0.72
+        ],
+        [
+          466.81522795660095,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 466.81522795660095,
+      "actualOriginalFruitRow": 9
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        1,
+        1670
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          392.68182692569576,
+          0.82
+        ],
+        [
+          441.0424043749924,
+          0.72
+        ],
+        [
+          468.1243277465985,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 468.1243277465985,
+      "actualOriginalFruitRow": 10
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        1475
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          392.52392228884634,
+          0.82
+        ],
+        [
+          449.389362104332,
+          0.72
+        ],
+        [
+          481.234008401004,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 481.234008401004,
+      "actualOriginalFruitRow": 11
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        1,
+        896
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          393.4709336465996,
+          0.82
+        ],
+        [
+          440.58195815653136,
+          0.72
+        ],
+        [
+          466.96413188209317,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 466.96413188209317,
+      "actualOriginalFruitRow": 12
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        1546
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          400.2921016687651,
+          0.82
+        ],
+        [
+          441.360535850954,
+          0.72
+        ],
+        [
+          464.35885899297983,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 464.35885899297983,
+      "actualOriginalFruitRow": 13
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        622
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          394.06134992489564,
+          0.82
+        ],
+        [
+          448.19667529562497,
+          0.72
+        ],
+        [
+          478.5124575032334,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 478.5124575032334,
+      "actualOriginalFruitRow": 14
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        1,
+        649
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          400.4829323219305,
+          0.82
+        ],
+        [
+          443.9202396568356,
+          0.72
+        ],
+        [
+          468.24513176438245,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 468.24513176438245,
+      "actualOriginalFruitRow": 15
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        1,
+        1858
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          399.3315387707478,
+          0.82
+        ],
+        [
+          447.09168162420366,
+          0.72
+        ],
+        [
+          473.837361622139,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 473.837361622139,
+      "actualOriginalFruitRow": 16
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        679
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          391.3778032714149,
+          0.82
+        ],
+        [
+          442.16985688891293,
+          0.72
+        ],
+        [
+          470.61340691471185,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 470.61340691471185,
+      "actualOriginalFruitRow": 17
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        693
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          396.5128622830324,
+          0.82
+        ],
+        [
+          440.2373839854048,
+          0.72
+        ],
+        [
+          464.72311613873336,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 464.72311613873336,
+      "actualOriginalFruitRow": 18
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        1682
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          400.7694752880412,
+          0.82
+        ],
+        [
+          452.46107665186304,
+          0.72
+        ],
+        [
+          481.40837341560325,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 481.40837341560325,
+      "actualOriginalFruitRow": 19
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        714
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          397.6230568382858,
+          0.82
+        ],
+        [
+          455.2536569307219,
+          0.72
+        ],
+        [
+          487.5267929824861,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 487.5267929824861,
+      "actualOriginalFruitRow": 20
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        721
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          401.85038509677304,
+          0.82
+        ],
+        [
+          454.35563964555405,
+          0.72
+        ],
+        [
+          483.7585821928714,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 483.7585821928714,
+      "actualOriginalFruitRow": 21
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        1761
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          392.28008012615373,
+          0.82
+        ],
+        [
+          450.6127053610688,
+          0.72
+        ],
+        [
+          483.2789754926212,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 483.2789754926212,
+      "actualOriginalFruitRow": 22
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        735
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          399.0069875231903,
+          0.82
+        ],
+        [
+          448.16562427520023,
+          0.72
+        ],
+        [
+          475.6944608563258,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 475.6944608563258,
+      "actualOriginalFruitRow": 23
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        742
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          401.56151602969527,
+          0.82
+        ],
+        [
+          448.0770793742074,
+          0.72
+        ],
+        [
+          474.1257948471342,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 474.1257948471342,
+      "actualOriginalFruitRow": 24
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        726
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          395.59183445543323,
+          0.82
+        ],
+        [
+          441.80061509766733,
+          0.72
+        ],
+        [
+          467.67753225731843,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 467.67753225731843,
+      "actualOriginalFruitRow": 25
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        1859
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          387.7133601127077,
+          0.82
+        ],
+        [
+          444.06451809198353,
+          0.72
+        ],
+        [
+          475.621166560378,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 475.621166560378,
+      "actualOriginalFruitRow": 26
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        2086
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          401.1489557534204,
+          0.82
+        ],
+        [
+          451.4722083432314,
+          0.72
+        ],
+        [
+          479.6532297935255,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 479.6532297935255,
+      "actualOriginalFruitRow": 27
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        770
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          400.82967490228117,
+          0.82
+        ],
+        [
+          441.9469292094123,
+          0.72
+        ],
+        [
+          464.97259162140574,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 464.97259162140574,
+      "actualOriginalFruitRow": 28
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        2115
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          392.0190384638326,
+          0.82
+        ],
+        [
+          443.72122243872064,
+          0.72
+        ],
+        [
+          472.67444546465794,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 472.67444546465794,
+      "actualOriginalFruitRow": 29
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        784
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          401.0897486425495,
+          0.82
+        ],
+        [
+          443.8925376942763,
+          0.72
+        ],
+        [
+          467.8620995632433,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 467.8620995632433,
+      "actualOriginalFruitRow": 30
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        2153
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          400.3810393056616,
+          0.82
+        ],
+        [
+          453.4803079587206,
+          0.72
+        ],
+        [
+          483.21589840443363,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 483.21589840443363,
+      "actualOriginalFruitRow": 31
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        2175
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          392.3759939198925,
+          0.82
+        ],
+        [
+          442.6287302510292,
+          0.72
+        ],
+        [
+          470.7702625964658,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 470.7702625964658,
+      "actualOriginalFruitRow": 32
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        805
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          401.163740198088,
+          0.82
+        ],
+        [
+          456.8352009908214,
+          0.72
+        ],
+        [
+          488.0112190347521,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 488.0112190347521,
+      "actualOriginalFruitRow": 33
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        812
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          395.7848949007457,
+          0.82
+        ],
+        [
+          445.5247455788779,
+          0.72
+        ],
+        [
+          473.37906195863195,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 473.37906195863195,
+      "actualOriginalFruitRow": 34
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        819
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          392.09790528308633,
+          0.82
+        ],
+        [
+          438.63345623345606,
+          0.72
+        ],
+        [
+          464.6933647656631,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 464.6933647656631,
+      "actualOriginalFruitRow": 35
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        826
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          392.500264447249,
+          0.82
+        ],
+        [
+          448.79232524079816,
+          0.72
+        ],
+        [
+          480.31587928518576,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 480.31587928518576,
+      "actualOriginalFruitRow": 36
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        1,
+        2288
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          401.20491993895405,
+          0.82
+        ],
+        [
+          444.61773858945594,
+          0.72
+        ],
+        [
+          468.92891703373704,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 468.92891703373704,
+      "actualOriginalFruitRow": 37
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        1,
+        2310
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          393.26602944492055,
+          0.82
+        ],
+        [
+          441.5480368648341,
+          0.72
+        ],
+        [
+          468.5859610199857,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 468.5859610199857,
+      "actualOriginalFruitRow": 38
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        2286
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          394.12125759646676,
+          0.82
+        ],
+        [
+          440.005711108507,
+          0.72
+        ],
+        [
+          465.7010050752495,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 465.7010050752495,
+      "actualOriginalFruitRow": 39
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        766
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          395.4572263993948,
+          0.82
+        ],
+        [
+          454.26848114535517,
+          0.72
+        ],
+        [
+          487.2027838030929,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 487.2027838030929,
+      "actualOriginalFruitRow": 40
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        861
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          389.5747426548092,
+          0.82
+        ],
+        [
+          444.5323794260099,
+          0.72
+        ],
+        [
+          475.3086560178823,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 475.3086560178823,
+      "actualOriginalFruitRow": 41
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        868
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          394.47713329707506,
+          0.82
+        ],
+        [
+          441.63093596558224,
+          0.72
+        ],
+        [
+          468.0370654599463,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 468.0370654599463,
+      "actualOriginalFruitRow": 42
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        875
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          398.9233080575264,
+          0.82
+        ],
+        [
+          447.0873397683324,
+          0.72
+        ],
+        [
+          474.05919752638374,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 474.05919752638374,
+      "actualOriginalFruitRow": 43
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        1,
+        2411
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          394.2321198231833,
+          0.82
+        ],
+        [
+          451.5868741999581,
+          0.72
+        ],
+        [
+          483.705536650952,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 483.705536650952,
+      "actualOriginalFruitRow": 44
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        889
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          389.93838088286896,
+          0.82
+        ],
+        [
+          434.56640235238154,
+          0.72
+        ],
+        [
+          459.5580943753086,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 459.5580943753086,
+      "actualOriginalFruitRow": 45
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        896
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          394.98706634521767,
+          0.82
+        ],
+        [
+          445.5868504366465,
+          0.72
+        ],
+        [
+          473.9227295278466,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 473.9227295278466,
+      "actualOriginalFruitRow": 46
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        903
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          401.4392616814911,
+          0.82
+        ],
+        [
+          447.0857864477576,
+          0.72
+        ],
+        [
+          472.6478403168668,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 472.6478403168668,
+      "actualOriginalFruitRow": 47
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        910
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          389.7782648440939,
+          0.82
+        ],
+        [
+          444.9837925908116,
+          0.72
+        ],
+        [
+          475.89888812897357,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 475.89888812897357,
+      "actualOriginalFruitRow": 48
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        917
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          397.74302799447867,
+          0.82
+        ],
+        [
+          446.97667600887144,
+          0.72
+        ],
+        [
+          474.54751889693136,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 474.54751889693136,
+      "actualOriginalFruitRow": 49
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        924
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          390.0458769205273,
+          0.82
+        ],
+        [
+          442.86783882976596,
+          0.72
+        ],
+        [
+          472.4481374989396,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 472.4481374989396,
+      "actualOriginalFruitRow": 50
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        931
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          393.72841052075523,
+          0.82
+        ],
+        [
+          450.63828037899714,
+          0.72
+        ],
+        [
+          482.5078074996126,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 482.5078074996126,
+      "actualOriginalFruitRow": 51
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        938
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          393.9355517962264,
+          0.82
+        ],
+        [
+          448.37782598279216,
+          0.72
+        ],
+        [
+          478.86549952726904,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 478.86549952726904,
+      "actualOriginalFruitRow": 52
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        945
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          388.07118647953183,
+          0.82
+        ],
+        [
+          446.1605413485239,
+          0.72
+        ],
+        [
+          478.69058007515946,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 478.69058007515946,
+      "actualOriginalFruitRow": 53
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        952
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          392.1838934100115,
+          0.82
+        ],
+        [
+          446.53028704083516,
+          0.72
+        ],
+        [
+          476.9642674740964,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 476.9642674740964,
+      "actualOriginalFruitRow": 54
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        959
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          399.8769613247179,
+          0.82
+        ],
+        [
+          453.89891405239075,
+          0.72
+        ],
+        [
+          484.15120757988757,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 484.15120757988757,
+      "actualOriginalFruitRow": 55
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        966
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          398.7767532893193,
+          0.82
+        ],
+        [
+          448.659657889775,
+          0.72
+        ],
+        [
+          476.59408446603027,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 476.59408446603027,
+      "actualOriginalFruitRow": 56
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        973
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          398.6693395313104,
+          0.82
+        ],
+        [
+          449.5618681789762,
+          0.72
+        ],
+        [
+          478.0616842216691,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 478.0616842216691,
+      "actualOriginalFruitRow": 57
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        980
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          388.12868065054784,
+          0.82
+        ],
+        [
+          443.06614304709734,
+          0.72
+        ],
+        [
+          473.83112198916507,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 473.83112198916507,
+      "actualOriginalFruitRow": 58
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        987
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          392.46049064776867,
+          0.82
+        ],
+        [
+          435.6626674255779,
+          0.72
+        ],
+        [
+          459.8558864211511,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 459.8558864211511,
+      "actualOriginalFruitRow": 59
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        994
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          395.1568219219483,
+          0.82
+        ],
+        [
+          449.70374067238726,
+          0.72
+        ],
+        [
+          480.2500151726331,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 480.2500151726331,
+      "actualOriginalFruitRow": 60
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        1,
+        1502
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          390.60794590113125,
+          0.82
+        ],
+        [
+          441.8519519082031,
+          0.72
+        ],
+        [
+          470.5485952721633,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 470.5485952721633,
+      "actualOriginalFruitRow": 61
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        1913
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          393.3685921210421,
+          0.82
+        ],
+        [
+          442.66734719585736,
+          0.72
+        ],
+        [
+          470.27465003775393,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 470.27465003775393,
+      "actualOriginalFruitRow": 62
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        719
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          391.5418250918533,
+          0.82
+        ],
+        [
+          451.574434663172,
+          0.72
+        ],
+        [
+          485.19269602311044,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 485.19269602311044,
+      "actualOriginalFruitRow": 63
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        1745
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          397.7254134542425,
+          0.82
+        ],
+        [
+          442.3784658592005,
+          0.72
+        ],
+        [
+          467.384175205977,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 467.384175205977,
+      "actualOriginalFruitRow": 64
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        2012
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          386.28779062457613,
+          0.82
+        ],
+        [
+          434.74234857687725,
+          0.72
+        ],
+        [
+          461.87690103016587,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 461.87690103016587,
+      "actualOriginalFruitRow": 65
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        1995
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          397.32119490716224,
+          0.82
+        ],
+        [
+          455.20397652810317,
+          0.72
+        ],
+        [
+          487.6183342358301,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 487.6183342358301,
+      "actualOriginalFruitRow": 66
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        1383
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          398.4206877135271,
+          0.82
+        ],
+        [
+          455.59897085488393,
+          0.72
+        ],
+        [
+          487.6188094140437,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 487.6188094140437,
+      "actualOriginalFruitRow": 67
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        725
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          397.1297734388035,
+          0.82
+        ],
+        [
+          445.96569489674505,
+          0.72
+        ],
+        [
+          473.31381091319236,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 473.31381091319236,
+      "actualOriginalFruitRow": 68
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        1968
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          392.1628345510604,
+          0.82
+        ],
+        [
+          443.72494660816426,
+          0.72
+        ],
+        [
+          472.59972936014236,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 472.59972936014236,
+      "actualOriginalFruitRow": 69
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        1873
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          392.4473389599133,
+          0.82
+        ],
+        [
+          449.3786584486962,
+          0.72
+        ],
+        [
+          481.2601973624147,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 481.2601973624147,
+      "actualOriginalFruitRow": 70
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        766
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          401.16007017285716,
+          0.82
+        ],
+        [
+          455.3234773424225,
+          0.72
+        ],
+        [
+          485.6549853573791,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 485.6549853573791,
+      "actualOriginalFruitRow": 71
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        1,
+        2116
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          387.36567471075904,
+          0.82
+        ],
+        [
+          439.17493418431195,
+          0.72
+        ],
+        [
+          468.18811948950156,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 468.18811948950156,
+      "actualOriginalFruitRow": 72
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        1,
+        2139
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          396.3713556366634,
+          0.82
+        ],
+        [
+          439.89414885438305,
+          0.72
+        ],
+        [
+          464.26691305630607,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 464.26691305630607,
+      "actualOriginalFruitRow": 73
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        1,
+        128
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          398.79281439776554,
+          0.82
+        ],
+        [
+          453.6899592498356,
+          0.72
+        ],
+        [
+          484.4323603669948,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 484.4323603669948,
+      "actualOriginalFruitRow": 74
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        1960
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          393.26657055074355,
+          0.82
+        ],
+        [
+          448.9899421109632,
+          0.72
+        ],
+        [
+          480.19503018468623,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 480.19503018468623,
+      "actualOriginalFruitRow": 75
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        797
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          396.62575453318334,
+          0.82
+        ],
+        [
+          438.0649693289701,
+          0.72
+        ],
+        [
+          461.27092961461074,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 461.27092961461074,
+      "actualOriginalFruitRow": 76
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        2185
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          398.4871783729483,
+          0.82
+        ],
+        [
+          438.255988503592,
+          0.72
+        ],
+        [
+          460.52652217675245,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 460.52652217675245,
+      "actualOriginalFruitRow": 77
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        2008
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          389.00811943556846,
+          0.82
+        ],
+        [
+          437.4096877340397,
+          0.72
+        ],
+        [
+          464.51456598118364,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 464.51456598118364,
+      "actualOriginalFruitRow": 78
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        2214
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          393.0231228319903,
+          0.82
+        ],
+        [
+          438.7456590071018,
+          0.72
+        ],
+        [
+          464.3502792651642,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 464.3502792651642,
+      "actualOriginalFruitRow": 79
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        2019
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          390.82787687303886,
+          0.82
+        ],
+        [
+          453.27061140020885,
+          0.72
+        ],
+        [
+          488.238542735424,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 488.238542735424,
+      "actualOriginalFruitRow": 80
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        1380
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          392.3781156249351,
+          0.82
+        ],
+        [
+          438.2898337311838,
+          0.72
+        ],
+        [
+          464.00039587068306,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 464.00039587068306,
+      "actualOriginalFruitRow": 81
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        2083
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          395.2016148131468,
+          0.82
+        ],
+        [
+          446.1672637325199,
+          0.72
+        ],
+        [
+          474.7080271273689,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 474.7080271273689,
+      "actualOriginalFruitRow": 82
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        1,
+        1637
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          390.6259021167173,
+          0.82
+        ],
+        [
+          449.3857141215035,
+          0.72
+        ],
+        [
+          482.2912088441837,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 482.2912088441837,
+      "actualOriginalFruitRow": 83
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        314
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          398.8271544596549,
+          0.82
+        ],
+        [
+          450.2730224478218,
+          0.72
+        ],
+        [
+          479.0827085211953,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 479.0827085211953,
+      "actualOriginalFruitRow": 84
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        2329
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          399.2955099367533,
+          0.82
+        ],
+        [
+          439.4404159863375,
+          0.72
+        ],
+        [
+          461.9215633741046,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 461.9215633741046,
+      "actualOriginalFruitRow": 85
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        1,
+        2363
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          400.2923914671729,
+          0.82
+        ],
+        [
+          443.98793879331924,
+          0.72
+        ],
+        [
+          468.4574452959612,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 468.4574452959612,
+      "actualOriginalFruitRow": 86
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        2334
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          387.9834168584595,
+          0.82
+        ],
+        [
+          443.4916434204291,
+          0.72
+        ],
+        [
+          474.5762502951321,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 474.5762502951321,
+      "actualOriginalFruitRow": 87
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        2170
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          391.2463725523432,
+          0.82
+        ],
+        [
+          434.86944597320957,
+          0.72
+        ],
+        [
+          459.29836708889474,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 459.29836708889474,
+      "actualOriginalFruitRow": 88
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        2186
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          386.4538521120908,
+          0.82
+        ],
+        [
+          433.4367261848336,
+          0.72
+        ],
+        [
+          459.7471356655696,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 459.7471356655696,
+      "actualOriginalFruitRow": 89
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        2374
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          395.6449693164761,
+          0.82
+        ],
+        [
+          446.2670858160584,
+          0.72
+        ],
+        [
+          474.61547105582446,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 474.61547105582446,
+      "actualOriginalFruitRow": 90
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        1514
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          386.15845384822273,
+          0.82
+        ],
+        [
+          443.06558169965865,
+          0.72
+        ],
+        [
+          474.9335732964628,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 474.9335732964628,
+      "actualOriginalFruitRow": 91
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        906
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          395.5354384370322,
+          0.82
+        ],
+        [
+          444.18602252369146,
+          0.72
+        ],
+        [
+          471.43034961222065,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 471.43034961222065,
+      "actualOriginalFruitRow": 92
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        1,
+        2482
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          397.9396427304643,
+          0.82
+        ],
+        [
+          443.8101338795019,
+          0.72
+        ],
+        [
+          469.49760892296297,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 469.49760892296297,
+      "actualOriginalFruitRow": 93
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        602
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          392.06157115087757,
+          0.82
+        ],
+        [
+          446.15952824370106,
+          0.72
+        ],
+        [
+          476.45438421568224,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 476.45438421568224,
+      "actualOriginalFruitRow": 94
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        1,
+        2512
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          401.7285852693976,
+          0.82
+        ],
+        [
+          448.61595510208224,
+          0.72
+        ],
+        [
+          474.8728822083856,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 474.8728822083856,
+      "actualOriginalFruitRow": 95
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        0,
+        1581
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          390.7812350193381,
+          0.82
+        ],
+        [
+          437.81453673416684,
+          0.72
+        ],
+        [
+          464.1531856944709,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 464.1531856944709,
+      "actualOriginalFruitRow": 96
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        1819
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          385.4676366195247,
+          0.82
+        ],
+        [
+          443.93790821990245,
+          0.72
+        ],
+        [
+          476.681260316114,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          634.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 476.681260316114,
+      "actualOriginalFruitRow": 97
+    },
+    {
+      "actualLinkedOriginalFlower": [
+        2,
+        1838
+      ],
+      "actualNewLocalPigmentKeys": [
+        [
+          398.12377458777434,
+          0.82
+        ],
+        [
+          436.7216792482533,
+          0.72
+        ],
+        [
+          458.33650585812154,
+          0.52
+        ],
+        [
+          522.0,
+          0.0
+        ],
+        [
+          706.0,
+          0.0
+        ]
+      ],
+      "actualOriginalFruitFull": 458.33650585812154,
+      "actualOriginalFruitRow": 98
+    }
+  ],
+  "actualFullReceiptBytes": 179525,
+  "actualFullReceiptSHA256": "2858f5ee2886fbc4ed0e3669b2e1f337dcd6d6b2493d9bf146d405a36b337dc0",
+  "actualNativeMaterialGraphAndPreviouslyHeldFruitContactsPending": true,
+  "actualNewLocalGreenWeightAtIndividualFull": 0.52,
+  "actualOldSharedGreenWeightAtIndividualFullRange": [
+    0.4486349261387825,
+    0.6773702084780959
+  ],
+  "actualOriginalActorHostScaleClockAndGeometryExact": true,
+  "actualOriginalArtistDrySwatch": "9e7956",
+  "actualOriginalArtistGreenSwatch": "849654",
+  "actualOriginalFruitCount": 99,
+  "actualOriginalFruitFullRange": [
+    458.33650585812154,
+    488.238542735424
+  ],
+  "actualOriginalFruitSourceSHA256": "f1ab0ac5dc6bc94fbb8d49ae0c13adfb9ece1e4ba39459d35b924fee852a9121",
+  "actualOriginalGlobalPigmentKeys": [
+    [
+      1,
+      0.82
+    ],
+    [
+      400,
+      0.82
+    ],
+    [
+      450,
+      0.72
+    ],
+    [
+      478,
+      0.52
+    ],
+    [
+      522,
+      0.0
+    ],
+    [
+      672,
+      0.0
+    ]
+  ],
+  "actualOriginalMaterialSourceSHA256": "a09ff08034c62ccfa022ec45d1b985fe483f9eb2aa96afecfd78054c418f2334",
+  "kind": "Actual 99 original paired Redbud fruit actor local green-to-dry seasonal maturation, no original geometry, pollination or drop/end changes; source-only pigment keys",
+  "nativeStarted": false
+}

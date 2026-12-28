@@ -1,0 +1,50 @@
+{
+  "files": [
+    {
+      "bytes": 2248,
+      "path": "floral_ap3_rhodo_true_pioneer_and_lateral_seats_dec28.py",
+      "sha256": "0358057e1347f16a93f45434f2b9228fd531a07942da0785e0972fe5d5657c61"
+    },
+    {
+      "bytes": 8441,
+      "path": "floral_ap3_rhodo_coherent_young_stage_source_v2_dec28.py",
+      "sha256": "a57d7035a0199101ca8aa89c69d499af8487f9d05fdacdf8271de04de2ff08c1"
+    },
+    {
+      "bytes": 4217,
+      "path": "audit_floral_ap3_rhodo_coherent_young_stage_v2_dec28.py",
+      "sha256": "d37589ef57b002f4f33617e5d84201da71f00dcb4178c41657c5a8e9f1980067"
+    },
+    {
+      "bytes": 23922,
+      "path": "floral-ap3-rhodo-coherent-young-stage-f85-v2-dec28-proof.json",
+      "sha256": "2810167bbb6b591622a42f8086276be6fda7a3cc02bd541754f87e14ea72dd56"
+    },
+    {
+      "bytes": 135518,
+      "path": "floral-ap3-rhodo-coherent-young-stage-f145-v2-dec28-proof.json",
+      "sha256": "982ff0056d2fab5966a18650ef013c79a103347e765349961b4cc64ad82bf791"
+    },
+    {
+      "bytes": 1043,
+      "path": "floral-ap3-rhodo-coherent-stage-f115-v2-full-held-dec28.log",
+      "sha256": "d8113446b68d3b77709060a6036b25b1b1abf37b8b3e7449875d7fa735db42ac"
+    },
+    {
+      "bytes": 9527,
+      "path": "floral_ap3_rhodo_coherent_young_stage_source_v3_dec28.py",
+      "sha256": "6b656ed69aac3ae42a839802726ef5d44d79cfe4e202077bc21d2939b839b8a3"
+    },
+    {
+      "bytes": 4285,
+      "path": "audit_floral_ap3_rhodo_coherent_young_stage_v3_dec28.py",
+      "sha256": "d9c7eaa3a0aaaab572900f5c9489509034d3691a064f60b8fd8fc1e3dcd04f72"
+    },
+    {
+      "bytes": 184764,
+      "path": "floral-ap3-rhodo-coherent-young-stage-f188-v3-dec28-proof.json",
+      "sha256": "9ff0427299fa585da536434d54b08c537a6accfb5cc2725b8db95cc279774e7f"
+    }
+  ],
+  "scope": "True original pioneer node source corrections qualify full f85 stage; later original juvenile woody spray and actual legacy native curve surfaces held explicitly (108 living source paths at f188). Exact original geometry/clock and previous holds preserved."
+}

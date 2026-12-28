@@ -1,0 +1,339 @@
+{
+  "actual_botanical_morphology_qualitative_references": [
+    "https://research.fs.usda.gov/feis/species-reviews/liqsty",
+    "https://ask.ifas.ufl.edu/publication/ST358",
+    "https://gardens.si.edu/collections/explore/object/ofeo-sg_2012-1401A"
+  ],
+  "actual_fields": {
+    "0p516-Birth.f32le": {
+      "bytes": 1161844,
+      "sha256": "f5f92ac826d7fc2cce72a8799c7879f55eb8e4ca1e029c57d82202056759d28a"
+    },
+    "0p516-FineMicrograinDistance.f32le": {
+      "bytes": 1161844,
+      "sha256": "48a6fc9cc268e0f2f98d30feac3235eb457d53501bf9a4e5da9783dd0bd1a950"
+    },
+    "0p516-GrainProjectorDiagonal.f32le": {
+      "bytes": 3485532,
+      "sha256": "eef22d413e512231ff211ae1ea2666ffad867e251d9fb275c97656c5927ffa40"
+    },
+    "0p516-GrainProjectorOffDiagonal.f32le": {
+      "bytes": 3485532,
+      "sha256": "d8dc25477e3855529a33f5bf1de86f22aaa3b767c9ec03479c892ef976e09211"
+    },
+    "0p516-GroundContact.f32le": {
+      "bytes": 1161844,
+      "sha256": "d45b04e8e4c2b7496ef4966d4bdbaa714ef82c995a07a50b14451283e8200ba7"
+    },
+    "0p516-MatureFactor.f32le": {
+      "bytes": 1161844,
+      "sha256": "383833494f42268d0959ebe19af150a878b282e1536bf1a35afdb8b02a5e6c08"
+    },
+    "0p516-Order.f32le": {
+      "bytes": 1161844,
+      "sha256": "e89c8a6f5d298d33d9be0d094226a261b869d40fcbbea5b51b6869e4daa407e9"
+    },
+    "0p516-Patch-Birth.f32le": {
+      "bytes": 59808,
+      "sha256": "25ccad1334dc084392dc8344059507e90786b0cf409efc541a981bf0a48987ac"
+    },
+    "0p516-Patch-FineMicrograinDistance.f32le": {
+      "bytes": 59808,
+      "sha256": "7af0f57f7ba52531952878debabf8e987d24c7b2b04cccc9177b75fc413493bb"
+    },
+    "0p516-Patch-GrainProjectorDiagonal.f32le": {
+      "bytes": 179424,
+      "sha256": "73ed7b10cd371c8bffae8a87d0c5a60fb89954acf0f0f9173997bf3e17527d2f"
+    },
+    "0p516-Patch-GrainProjectorOffDiagonal.f32le": {
+      "bytes": 179424,
+      "sha256": "76b5b8bb2d21242f1d750cff76930172d0d5b2250e5923f0914ca2a3609726ce"
+    },
+    "0p516-Patch-MatureFactor.f32le": {
+      "bytes": 59808,
+      "sha256": "f24e97d5ccd07683652a9025a97ef62e5406e04a3f6c976f2c8c08ea2bf2608b"
+    },
+    "0p516-Patch-PigmentLinear.f32le": {
+      "bytes": 179424,
+      "sha256": "993a774486689baec3bcf1a9c98872a994bd86360f7bbb587de14e23889bde47"
+    },
+    "0p516-Patch-Radius.f32le": {
+      "bytes": 59808,
+      "sha256": "804912f91aa93fd7192b9c542d920d0d05718982f150b58125160958d7ee7982"
+    },
+    "0p516-Patch-Roughness.f32le": {
+      "bytes": 59808,
+      "sha256": "243eecd6ba5bada12ce6ef413e75992de356061cc4851a701d67ed329bb17999"
+    },
+    "0p516-PhysicalRootSite.f32le": {
+      "bytes": 1161844,
+      "sha256": "ce3d110bb4520d952023a3e615c45aa71e0ea163239efd86c8d9b7c514127b06"
+    },
+    "0p516-PigmentLinear.f32le": {
+      "bytes": 3485532,
+      "sha256": "f3140f3851ef69ef6cc2f20c6a4d7b6f548fa481ad0cfc2e606f110a6abcc1fb"
+    },
+    "0p516-Radius.f32le": {
+      "bytes": 1161844,
+      "sha256": "53cd72a5801d36778f4c12f6739faac1888717e95508cf83a79877f4eeebffdc"
+    },
+    "0p516-Roughness.f32le": {
+      "bytes": 1161844,
+      "sha256": "687b604cd5d2a9e821cb7bd22a2011e04a33803097bf2b33fb12d2b35c18cf47"
+    },
+    "0p748-Birth.f32le": {
+      "bytes": 1161844,
+      "sha256": "29aa5c72f436bae5276bf54c7553784379f299552ccf7dd5cd708f3b40a66679"
+    },
+    "0p748-FineMicrograinDistance.f32le": {
+      "bytes": 1161844,
+      "sha256": "3c6b19df7ecd9754ec265ad17fb398bc78c6c5e6200c7d45a24bbfc22d8ca141"
+    },
+    "0p748-GrainProjectorDiagonal.f32le": {
+      "bytes": 3485532,
+      "sha256": "4acb7b17b15dd48ed664a6d488a0466f23fae19e19d1eabb55add2d8cf7a6bb6"
+    },
+    "0p748-GrainProjectorOffDiagonal.f32le": {
+      "bytes": 3485532,
+      "sha256": "a18585ce5b07aa05ada4e574328d026c8ed7adcfe7b2836d1b1f1075358beb73"
+    },
+    "0p748-GroundContact.f32le": {
+      "bytes": 1161844,
+      "sha256": "470faf80ed7f10cd8819b818514a8f365f519ef3d7bfe9993936c4142040bb73"
+    },
+    "0p748-MatureFactor.f32le": {
+      "bytes": 1161844,
+      "sha256": "a53e8d3b5ce07ab3e670275587465ccf9a431846bad916eb277bd616e582fe7a"
+    },
+    "0p748-Order.f32le": {
+      "bytes": 1161844,
+      "sha256": "1e66fe6b919cbeca52cb40d707198d8009ee9730cf959ad83d2baf4e34f74015"
+    },
+    "0p748-Patch-Birth.f32le": {
+      "bytes": 59808,
+      "sha256": "25ccad1334dc084392dc8344059507e90786b0cf409efc541a981bf0a48987ac"
+    },
+    "0p748-Patch-FineMicrograinDistance.f32le": {
+      "bytes": 59808,
+      "sha256": "e19f7ac1ea5293352acfdd9f07d835a2a39e0f0002d57649d5984ac0a2bf13de"
+    },
+    "0p748-Patch-GrainProjectorDiagonal.f32le": {
+      "bytes": 179424,
+      "sha256": "a32698dcbff6ba943594454bc254c1cd1f8946b6dced82446d58979119f38a29"
+    },
+    "0p748-Patch-GrainProjectorOffDiagonal.f32le": {
+      "bytes": 179424,
+      "sha256": "ccd315be3faa59bf16f6f7d22084efaccaaa5406db80bb4cefab327445f954ec"
+    },
+    "0p748-Patch-MatureFactor.f32le": {
+      "bytes": 59808,
+      "sha256": "5e8548bb5c147c57aea0c22766ca14583a9bb0aa0cd8102c94800065c117f479"
+    },
+    "0p748-Patch-PigmentLinear.f32le": {
+      "bytes": 179424,
+      "sha256": "ddfcf9c0184a8d41c8a6ac9bc9227c1ad21312a7dbd079459a485bbded50f880"
+    },
+    "0p748-Patch-Radius.f32le": {
+      "bytes": 59808,
+      "sha256": "34518b6bd164ec104ab26f20102afd3582fdf0032053f180374df2c9a0275f76"
+    },
+    "0p748-Patch-Roughness.f32le": {
+      "bytes": 59808,
+      "sha256": "90da858aa276643cd4355a617a4a3d44d6c0b1f01e27ce2f3e50ad199a25f73b"
+    },
+    "0p748-PhysicalRootSite.f32le": {
+      "bytes": 1161844,
+      "sha256": "ce3d110bb4520d952023a3e615c45aa71e0ea163239efd86c8d9b7c514127b06"
+    },
+    "0p748-PigmentLinear.f32le": {
+      "bytes": 3485532,
+      "sha256": "66c11b09c0eaf19e7f7be68e3959a9672d7c93b20e94984c2c4d6cab3f749dc6"
+    },
+    "0p748-Radius.f32le": {
+      "bytes": 1161844,
+      "sha256": "9d8e3f35b1ee62f1d9b239da2c6e1de39f4ee78c269a45bcb585e5b1fdfce9d7"
+    },
+    "0p748-Roughness.f32le": {
+      "bytes": 1161844,
+      "sha256": "a23a0dd6c7085e6a8bbbd45ed062acfb85b168d5ea243dd1e2f20661fd595336"
+    },
+    "1p000-Birth.f32le": {
+      "bytes": 1161844,
+      "sha256": "26682bd20c482f832a8afb0d42cd1d16989ee1d8c84609c0e63e21a990b5e92a"
+    },
+    "1p000-FineMicrograinDistance.f32le": {
+      "bytes": 1161844,
+      "sha256": "7ae2972358225004c5bf39645819c3643ba8b37290d80202a627a5d5f7c4d11f"
+    },
+    "1p000-GrainProjectorDiagonal.f32le": {
+      "bytes": 3485532,
+      "sha256": "5e777851ef7cdde63c72648151eed6a10a752aec293e737e0a365d36c2c635fc"
+    },
+    "1p000-GrainProjectorOffDiagonal.f32le": {
+      "bytes": 3485532,
+      "sha256": "db6f93cc1fcf3b1f4c5ced312c1a9f4ebbb7c278bbd8321d228b0b6c5b29809c"
+    },
+    "1p000-GroundContact.f32le": {
+      "bytes": 1161844,
+      "sha256": "3fabca49d2a37d866f132b178c8b36dd2b62bddf8234c80d8a28e58bf5c33481"
+    },
+    "1p000-MatureFactor.f32le": {
+      "bytes": 1161844,
+      "sha256": "393f789eae1126732b1068eb6c701e3ad05f609d281a24644b6923ce3232e19e"
+    },
+    "1p000-Order.f32le": {
+      "bytes": 1161844,
+      "sha256": "feeb7a697d4ab87652aa9f8383e6da66940fccad581ce83b832554df52377b90"
+    },
+    "1p000-Patch-Birth.f32le": {
+      "bytes": 59808,
+      "sha256": "25ccad1334dc084392dc8344059507e90786b0cf409efc541a981bf0a48987ac"
+    },
+    "1p000-Patch-FineMicrograinDistance.f32le": {
+      "bytes": 59808,
+      "sha256": "e19f7ac1ea5293352acfdd9f07d835a2a39e0f0002d57649d5984ac0a2bf13de"
+    },
+    "1p000-Patch-GrainProjectorDiagonal.f32le": {
+      "bytes": 179424,
+      "sha256": "c77ad01eb66916327cd9ed107681af5f16036d8229a8c5d0a9488d4a1cbe2b1f"
+    },
+    "1p000-Patch-GrainProjectorOffDiagonal.f32le": {
+      "bytes": 179424,
+      "sha256": "9b88853f33c5d0239cf88e8bd3b295e4a6b4bd3fef3253ecfb771c2dd9b4b34c"
+    },
+    "1p000-Patch-MatureFactor.f32le": {
+      "bytes": 59808,
+      "sha256": "5e8548bb5c147c57aea0c22766ca14583a9bb0aa0cd8102c94800065c117f479"
+    },
+    "1p000-Patch-PigmentLinear.f32le": {
+      "bytes": 179424,
+      "sha256": "e6e4694dc26afea6ea42d852110fc0fbf8e7aced33b7e358fed18187c296e51c"
+    },
+    "1p000-Patch-Radius.f32le": {
+      "bytes": 59808,
+      "sha256": "3dc83228524fa3e200b5ab65c59439d79cbfde8be08848627d387e4cf910f200"
+    },
+    "1p000-Patch-Roughness.f32le": {
+      "bytes": 59808,
+      "sha256": "90da858aa276643cd4355a617a4a3d44d6c0b1f01e27ce2f3e50ad199a25f73b"
+    },
+    "1p000-PhysicalRootSite.f32le": {
+      "bytes": 1161844,
+      "sha256": "ce3d110bb4520d952023a3e615c45aa71e0ea163239efd86c8d9b7c514127b06"
+    },
+    "1p000-PigmentLinear.f32le": {
+      "bytes": 3485532,
+      "sha256": "e19c769bde222b649eb9ec568f384604bf36f1d8effd4b2592ce3cdcdd2d09f5"
+    },
+    "1p000-Radius.f32le": {
+      "bytes": 1161844,
+      "sha256": "d1f3b09c1f6ccac6b1515286005a2d3c4c37395b3c0a5bac55ab0781edb73026"
+    },
+    "1p000-Roughness.f32le": {
+      "bytes": 1161844,
+      "sha256": "8344c0efc7ce0fa2223669a96426f3ef019eab51ef44c76ad8dedc105c8f910a"
+    }
+  },
+  "actual_stage_material_rows": [
+    {
+      "actual_fine_twig_visible_material_rows": 55955,
+      "actual_material_pigment_linear_visible_bounds": [
+        [
+          0.11846755049624363,
+          0.09277301475269617,
+          0.05156670182839185
+        ],
+        [
+          0.18767520031596896,
+          0.15804254974069554,
+          0.11571408427495815
+        ]
+      ],
+      "actual_mature_bark_visible_material_rows": 5531,
+      "actual_max_fine_micrograin_distance_m": 0.00019215702271999996,
+      "actual_original_geometry_sha256": "909aaab6da5eae47ec4c8e4578decbf38c38d3c59dcad22e86d2a447e3da0848",
+      "actual_original_patch_boundary_pigment_equal": true,
+      "actual_original_root_site_rows": 1621,
+      "actual_original_source_vids": 290461,
+      "actual_true_local_axis_material_grain_rows": 290461,
+      "actual_visible_source_faces": 76859,
+      "actual_visible_source_material_rows": 75064,
+      "age": 0.516
+    },
+    {
+      "actual_fine_twig_visible_material_rows": 140138,
+      "actual_material_pigment_linear_visible_bounds": [
+        [
+          0.11799461989537074,
+          0.092608939940515,
+          0.05156670182839185
+        ],
+        [
+          0.18782077230067787,
+          0.1589608350608804,
+          0.11697066775851084
+        ]
+      ],
+      "actual_mature_bark_visible_material_rows": 12355,
+      "actual_max_fine_micrograin_distance_m": 0.00019499999999999997,
+      "actual_original_geometry_sha256": "8c3700c4092734a68dfe0a3d33b22a085a40d5e9bad9ae1dac287977ebaa12f9",
+      "actual_original_patch_boundary_pigment_equal": true,
+      "actual_original_root_site_rows": 1621,
+      "actual_original_source_vids": 290461,
+      "actual_true_local_axis_material_grain_rows": 290461,
+      "actual_visible_source_faces": 189372,
+      "actual_visible_source_material_rows": 179558,
+      "age": 0.748
+    },
+    {
+      "actual_fine_twig_visible_material_rows": 241396,
+      "actual_material_pigment_linear_visible_bounds": [
+        [
+          0.11799461989537074,
+          0.092608939940515,
+          0.05156670182839185
+        ],
+        [
+          0.18782077230067787,
+          0.1589608350608804,
+          0.11697066775851084
+        ]
+      ],
+      "actual_mature_bark_visible_material_rows": 17093,
+      "actual_max_fine_micrograin_distance_m": 0.00019499999999999997,
+      "actual_original_geometry_sha256": "aeb9a6297cea2efb74dd9f022c685566c86ebed2f43dcb0149327a67b3d3d9a4",
+      "actual_original_patch_boundary_pigment_equal": true,
+      "actual_original_root_site_rows": 1621,
+      "actual_original_source_vids": 290461,
+      "actual_true_local_axis_material_grain_rows": 290461,
+      "actual_visible_source_faces": 308400,
+      "actual_visible_source_material_rows": 290461,
+      "age": 1.0
+    }
+  ],
+  "art_candidate_species_palette_srgb": {
+    "old": [
+      120,
+      111,
+      96
+    ],
+    "root": [
+      101,
+      87,
+      70
+    ],
+    "wet": [
+      76,
+      64,
+      50
+    ],
+    "young": [
+      118,
+      96,
+      69
+    ]
+  },
+  "schema": "anuxeve.rare_trees.dec28.actual_mature_wood_tissue_material_fields",
+  "scope": "Actual original source visible ring/collar material, real current local anatomy/axis onset/radius, actual local tangent projector and root grade only. Refined trunk actual material-space fields use physical recess/crest geometry; exact original source boundary colour. Chosen species palette art candidate, not measured spectral data; 0.516/.748/1 samples only. No native, full physical or artistic acceptance.",
+  "species": "sweetgum"
+}

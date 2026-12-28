@@ -1,0 +1,52 @@
+{
+  "actual_new_patch_self_pairs": [],
+  "actual_original_source_geometry_sha256": "8c3700c4092734a68dfe0a3d33b22a085a40d5e9bad9ae1dac287977ebaa12f9",
+  "actual_patch_geometry_sha256": "8f9cde3699af225ba467ffde30d6bc185cbf254c2a12a25d5379155396db3872",
+  "actual_patch_triangle_count": 29820,
+  "actual_relief_patch_self_narrow_pairs": 2795,
+  "actual_relief_patch_self_pairs": [],
+  "actual_unrelieved_patch_self_narrow_pairs": 2059,
+  "actual_unrelieved_patch_self_pairs": [],
+  "actual_untouched_local_AABB_source_faces": 84,
+  "actual_untouched_source_checks": [
+    {
+      "actual_new_untouched_source_pairs": [],
+      "actual_state_rows": [
+        {
+          "actual_narrow_candidate_pairs": 2009,
+          "actual_strict_untouched_source_contacts": [],
+          "state": "unrelieved_actual_source_patch"
+        },
+        {
+          "actual_narrow_candidate_pairs": 2011,
+          "actual_strict_untouched_source_contacts": [],
+          "state": "candidate_actual_relief_patch"
+        }
+      ],
+      "actual_untouched_source_valid_triangles": 168,
+      "diag": 0
+    },
+    {
+      "actual_new_untouched_source_pairs": [],
+      "actual_state_rows": [
+        {
+          "actual_narrow_candidate_pairs": 1994,
+          "actual_strict_untouched_source_contacts": [],
+          "state": "unrelieved_actual_source_patch"
+        },
+        {
+          "actual_narrow_candidate_pairs": 1995,
+          "actual_strict_untouched_source_contacts": [],
+          "state": "candidate_actual_relief_patch"
+        }
+      ],
+      "actual_untouched_source_valid_triangles": 168,
+      "diag": 1
+    }
+  ],
+  "age": 0.748,
+  "held": false,
+  "schema": "anuxeve.rare_trees.dec28.actual_mature_trunk_bark_patch_local_contact_screen",
+  "scope": "Actual local patch explicit triangles self strict nonadjacent crossing and original AABB-overlapping untouched source faces both diagonals; compare unrelieved replacement vs actual relief patch. All previous actual full source contact holds remain. No full all-tree, lifecycle, native or art acceptance.",
+  "species": "sweetgum"
+}
