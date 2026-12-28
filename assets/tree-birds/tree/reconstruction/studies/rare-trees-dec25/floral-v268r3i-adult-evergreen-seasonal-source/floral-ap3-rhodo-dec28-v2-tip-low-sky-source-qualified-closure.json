@@ -1,0 +1,89 @@
+{
+  "actual_qualified_existing_leaf_sites": [
+    4650,
+    4671,
+    4683
+  ],
+  "actual_root_grade_proof_sha256": "0554a628815576f75e6f8a684110d640745f926a11c27e6cf05249ee6d9476b6",
+  "actual_tips_pose_proof_sha256": "95d1abb9feb44d4090980ae44bb46969da07241c9f789ffe435597bfd1e14a42",
+  "actual_v2_both_tip_external_wood_and_existing_actor_double_source_clearance_pass": true,
+  "actual_v2_both_tip_internal_shell_contact_pass": true,
+  "kind": "actual Dec28 Rhodo f115 V2 true supported living terminal and three physically qualified existing low-sky leaves, source-only qualified; composition check pending",
+  "members": [
+    {
+      "bytes": 1486,
+      "path": "floral_ap3_source_vector_double_dec28.py",
+      "sha256": "d08e61bc90828589cbac55e9903d946c13499c2d8746333c00fa6c3f25a529de"
+    },
+    {
+      "bytes": 2800,
+      "path": "floral_ap3_rhodo_supported_living_tip_dec28.py",
+      "sha256": "62d1d44f01f33aa197ce93f0dfcf87177a0f82638f55891bcd68b616250a1b0b"
+    },
+    {
+      "bytes": 12132,
+      "path": "audit_floral_ap3_rhodo_supported_tip_and_leaf_dec28.py",
+      "sha256": "788cae8cc7fb9f2ad5558f30df645189d0e4108126ebf2507bf322424d2da2e7"
+    },
+    {
+      "bytes": 1337,
+      "path": "floral-ap3-rhodo-supported-tip-and-leaf-source-draft-dec28.json",
+      "sha256": "8b1e24b88e6c60b6c6452403f103f71c6b64f3ce51b3e93ab827089e574f048d"
+    },
+    {
+      "bytes": 17543,
+      "path": "floral-ap3-rhodo-supported-tip-and-leaf-dec28-source-proof.json",
+      "sha256": "8bd0834484bb8bf5d8e7392d8f9c10e457d09ff4e6c55c961bc64d3fe5241097"
+    },
+    {
+      "bytes": 3761,
+      "path": "audit_floral_ap3_rhodo_tip_primordia_contacts_dec28.py",
+      "sha256": "bd34146d9b31c87413f170b6b893535c29c14f093d9fd42a8fe7fa856be61c01"
+    },
+    {
+      "bytes": 12834,
+      "path": "floral-ap3-rhodo-tip-primordia-internal-contact-dec28-proof.json",
+      "sha256": "43b944a862dd3b1af8dc20f3ebf94e33c35aedea84d587c453bda0c17e275f22"
+    },
+    {
+      "bytes": 3891,
+      "path": "floral_ap3_rhodo_supported_living_tip_v2_dec28.py",
+      "sha256": "b464d4b3dfb751ce2789b34aa842373e66289b48a2b8e0ad9317387dd1e60bd2"
+    },
+    {
+      "bytes": 4058,
+      "path": "audit_floral_ap3_rhodo_tip_primordia_contacts_v2_dec28.py",
+      "sha256": "6ea205b3da45a40e8a90e3eab223dcfa3f7aadc3c65ef6e8c1f41d174149eb1f"
+    },
+    {
+      "bytes": 5309,
+      "path": "floral-ap3-rhodo-tip-primordia-internal-contact-v2-dec28-proof.json",
+      "sha256": "3cdc31e450a639c694c9c0ed06a268bca36d100961eea67b42aeab9460b272b5"
+    },
+    {
+      "bytes": 5077,
+      "path": "audit_floral_ap3_rhodo_actual_low_sky_leaf_orientation_dec28.py",
+      "sha256": "b0b407102da2ff739964b261b03793fd9c871934c8e048c8012c31a01a8b1be2"
+    },
+    {
+      "bytes": 27406,
+      "path": "floral-ap3-rhodo-v2-supported-tip-and-low-sky-leaf-dec28-proof.json",
+      "sha256": "a252793f20af46c0752d7c035375f4041d5d6a94d61067520f26caf82f044f02"
+    },
+    {
+      "bytes": 1277,
+      "path": "floral_ap3_rhodo_dec28_qualified_artist_candidate.py",
+      "sha256": "b7756a9b7e99d8af6441af920bde9e02d6bc1b0ce426fa0d74021d33a7102205"
+    },
+    {
+      "bytes": 4431,
+      "path": "audit_floral_ap3_rhodo_dec28_composed_artist_source.py",
+      "sha256": "efd2cc767c9c7d6298360a3995352beacc210ed0875368e9daff4b37af76b7ea"
+    }
+  ],
+  "native_or_continuous_acceptance": false,
+  "original_pivots_and_actor_clocks_unchanged": true,
+  "previous_old_high_sky_leaf_negative_preserved": true,
+  "previous_v1_internal_contact_negative_preserved": true,
+  "source_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d"
+}

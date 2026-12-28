@@ -1,0 +1,201 @@
+{
+  "actual_tip_pose_sha256": "95d1abb9feb44d4090980ae44bb46969da07241c9f789ffe435597bfd1e14a42",
+  "actual_wood_petiole_existing_actor_support_sha256": "8bd0834484bb8bf5d8e7392d8f9c10e457d09ff4e6c55c961bc64d3fe5241097",
+  "audit_source_sha256": "6ea205b3da45a40e8a90e3eab223dcfa3f7aadc3c65ef6e8c1f41d174149eb1f",
+  "conservative_margin_m": 3e-06,
+  "exact_prior_predicate_source_sha256": "788cae8cc7fb9f2ad5558f30df645189d0e4108126ebf2507bf322424d2da2e7",
+  "kind": "source double actual V2 tip primordial narrower petiole/thinner lamina internal contacts",
+  "native_or_continuous_clearance": false,
+  "new_candidate_source_sha256": "b464d4b3dfb751ce2789b34aa842373e66289b48a2b8e0ad9317387dd1e60bd2",
+  "pass_internal": true,
+  "rows": [
+    {
+      "axis": 3448,
+      "checks": [
+        {
+          "diagonal": 0,
+          "leaf_core": [
+            {
+              "actual_shell_faces": [],
+              "leaf": 0,
+              "near_core_pairs": 0,
+              "pair_tests": 66
+            },
+            {
+              "actual_shell_faces": [],
+              "leaf": 1,
+              "near_core_pairs": 0,
+              "pair_tests": 235
+            },
+            {
+              "actual_shell_faces": [],
+              "leaf": 2,
+              "near_core_pairs": 0,
+              "pair_tests": 341
+            }
+          ],
+          "leaf_leaf": [
+            {
+              "a": 1,
+              "b": 0,
+              "near_other_shell_pairs": 0,
+              "pair_tests": 0
+            },
+            {
+              "a": 2,
+              "b": 0,
+              "near_other_shell_pairs": 0,
+              "pair_tests": 0
+            },
+            {
+              "a": 2,
+              "b": 1,
+              "near_other_shell_pairs": 0,
+              "pair_tests": 0
+            }
+          ],
+          "pass_internal": true
+        },
+        {
+          "diagonal": 1,
+          "leaf_core": [
+            {
+              "actual_shell_faces": [],
+              "leaf": 0,
+              "near_core_pairs": 0,
+              "pair_tests": 64
+            },
+            {
+              "actual_shell_faces": [],
+              "leaf": 1,
+              "near_core_pairs": 0,
+              "pair_tests": 156
+            },
+            {
+              "actual_shell_faces": [],
+              "leaf": 2,
+              "near_core_pairs": 0,
+              "pair_tests": 403
+            }
+          ],
+          "leaf_leaf": [
+            {
+              "a": 1,
+              "b": 0,
+              "near_other_shell_pairs": 0,
+              "pair_tests": 0
+            },
+            {
+              "a": 2,
+              "b": 0,
+              "near_other_shell_pairs": 0,
+              "pair_tests": 0
+            },
+            {
+              "a": 2,
+              "b": 1,
+              "near_other_shell_pairs": 0,
+              "pair_tests": 0
+            }
+          ],
+          "pass_internal": true
+        }
+      ],
+      "prior_core_support_receipt_pass_new_petiole_support_pending": true
+    },
+    {
+      "axis": 3449,
+      "checks": [
+        {
+          "diagonal": 0,
+          "leaf_core": [
+            {
+              "actual_shell_faces": [],
+              "leaf": 0,
+              "near_core_pairs": 0,
+              "pair_tests": 0
+            },
+            {
+              "actual_shell_faces": [],
+              "leaf": 1,
+              "near_core_pairs": 0,
+              "pair_tests": 260
+            },
+            {
+              "actual_shell_faces": [],
+              "leaf": 2,
+              "near_core_pairs": 0,
+              "pair_tests": 197
+            }
+          ],
+          "leaf_leaf": [
+            {
+              "a": 1,
+              "b": 0,
+              "near_other_shell_pairs": 0,
+              "pair_tests": 0
+            },
+            {
+              "a": 2,
+              "b": 0,
+              "near_other_shell_pairs": 0,
+              "pair_tests": 0
+            },
+            {
+              "a": 2,
+              "b": 1,
+              "near_other_shell_pairs": 0,
+              "pair_tests": 0
+            }
+          ],
+          "pass_internal": true
+        },
+        {
+          "diagonal": 1,
+          "leaf_core": [
+            {
+              "actual_shell_faces": [],
+              "leaf": 0,
+              "near_core_pairs": 0,
+              "pair_tests": 0
+            },
+            {
+              "actual_shell_faces": [],
+              "leaf": 1,
+              "near_core_pairs": 0,
+              "pair_tests": 231
+            },
+            {
+              "actual_shell_faces": [],
+              "leaf": 2,
+              "near_core_pairs": 0,
+              "pair_tests": 194
+            }
+          ],
+          "leaf_leaf": [
+            {
+              "a": 1,
+              "b": 0,
+              "near_other_shell_pairs": 0,
+              "pair_tests": 0
+            },
+            {
+              "a": 2,
+              "b": 0,
+              "near_other_shell_pairs": 0,
+              "pair_tests": 0
+            },
+            {
+              "a": 2,
+              "b": 1,
+              "near_other_shell_pairs": 0,
+              "pair_tests": 0
+            }
+          ],
+          "pass_internal": true
+        }
+      ],
+      "prior_core_support_receipt_pass_new_petiole_support_pending": true
+    }
+  ]
+}
