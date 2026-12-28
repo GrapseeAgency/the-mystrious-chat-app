@@ -1,0 +1,307 @@
+{
+  "actualFactoryFaces": 205257,
+  "actualFactoryVertices": 221272,
+  "candidateSourceSHA256": "ffcb729f259e52c571af6e077a853664908df0cc55dc2daaa6535451bb712fd4",
+  "factorySourceSHA256": {
+    "apical_growth.py": "acef106c6b35e322754a8da2d14c2747bb9ef17792c1db36548dbb841bbeb08c",
+    "cambial_wood.py": "dbfef2c55b099894153bebb5cfe76841e896520ecd16c6bb5749ec11d3970a2d",
+    "juvenile_node_coverage.py": "484ddf3450f9f168099e371d2418e3fa247c5704df6b0c6dc15ab63e1b74c54f",
+    "plant_model.py": "cd436c7d069fe4904f4cbf76b64166db2062315f079d1ac4af9ad71f636d6c69",
+    "season_handoff.py": "98ef93a1fba0f090b97e29ef96bf9dd7913213443679a641af859204b0d900f5"
+  },
+  "fullSweptClearance": false,
+  "heldFrames": [
+    9
+  ],
+  "kind": "Recovered exact ordinary C2.9 factory geometry diagnostic, not prior native raw or full lifecycle proof",
+  "nativeStarted": false,
+  "nativeVisualAcceptance": false,
+  "records": [
+    {
+      "candidateSHA256": "827cdae1c90e2c48fc2997dd375f372561969bfcf9ee41f166f68bd7e2c6ae3c",
+      "capsAfterM": {
+        "root/00": -0.0008000000004347049,
+        "root/01": -0.0007999999929848484,
+        "root/02": -0.003043012112515755,
+        "root/03": -0.005534247253328178,
+        "root/04": -0.0008000000084997924,
+        "root/05": -0.0008000000260002313
+      },
+      "capsBeforeM": {
+        "root/00": -0.0001381948156438404,
+        "root/01": 0.0042458176480908525,
+        "root/02": -0.003043012112515755,
+        "root/03": -0.005534247253328178,
+        "root/04": 0.001244844257993081,
+        "root/05": 0.0021947297620423735
+      },
+      "changedRows": 6636,
+      "frame": 1,
+      "localOrientation": {
+        "minAreaRatio": 0.26973768496625206,
+        "minNormalDot": 0.3598420947392446,
+        "nonpositiveOrientation": 0,
+        "triangles": 6960
+      },
+      "moves": [
+        {
+          "axis": "root/00",
+          "cap_height_after_m": -0.0008000000004347049,
+          "cap_height_before_m": -0.0001381948156438404,
+          "depth_m": 0.0006618051843561596,
+          "last_pre_child_frame": 88.0,
+          "moved_rows": 1662,
+          "original_child_axes": [
+            "c1-buried-root/00/00",
+            "c2-buried-feeder/00",
+            "c1-buried-root/00/01",
+            "c1-buried-root/00/02"
+          ],
+          "station_count": 34
+        },
+        {
+          "axis": "root/01",
+          "cap_height_after_m": -0.0007999999929848484,
+          "cap_height_before_m": 0.0042458176480908525,
+          "depth_m": 0.005045817648090853,
+          "last_pre_child_frame": 88.0,
+          "moved_rows": 1654,
+          "original_child_axes": [
+            "c1-buried-root/01/00",
+            "c2-buried-feeder/01",
+            "c1-buried-root/01/01",
+            "c1-buried-root/01/02"
+          ],
+          "station_count": 34
+        },
+        {
+          "axis": "root/04",
+          "cap_height_after_m": -0.0008000000084997924,
+          "cap_height_before_m": 0.001244844257993081,
+          "depth_m": 0.002044844257993081,
+          "last_pre_child_frame": 88.0,
+          "moved_rows": 1658,
+          "original_child_axes": [
+            "c1-buried-root/04/00",
+            "c2-buried-feeder/04",
+            "c1-buried-root/04/01",
+            "c1-buried-root/04/02"
+          ],
+          "station_count": 34
+        },
+        {
+          "axis": "root/05",
+          "cap_height_after_m": -0.0008000000260002313,
+          "cap_height_before_m": 0.0021947297620423735,
+          "depth_m": 0.0029947297620423734,
+          "last_pre_child_frame": 88.0,
+          "moved_rows": 1662,
+          "original_child_axes": [
+            "c1-buried-root/05/00",
+            "c2-buried-feeder/05",
+            "c1-buried-root/05/01",
+            "c1-buried-root/05/02"
+          ],
+          "station_count": 34
+        }
+      ],
+      "oldSHA256": "9467a32e6a4ec39654e59c0318c370bb698fafa65c170b9b19aa5e8f1df818f9"
+    },
+    {
+      "candidateSHA256": "3cc902c783522152f465f784a2ad297793469b1186088671834d6a635ff7bc1a",
+      "capsAfterM": {
+        "root/00": -0.0007999999733810132,
+        "root/01": -0.000799999994347163,
+        "root/02": -0.0015066849897211148,
+        "root/03": -0.005571810802687022,
+        "root/04": -0.0008000000163972074,
+        "root/05": -0.0007999999881887084
+      },
+      "capsBeforeM": {
+        "root/00": 0.0011750949843618269,
+        "root/01": 0.007199497180403851,
+        "root/02": -0.0015066849897211148,
+        "root/03": -0.005571810802687022,
+        "root/04": 0.0027965929691620476,
+        "root/05": 0.004755666471069937
+      },
+      "changedRows": 6636,
+      "frame": 9,
+      "localOrientation": {
+        "minAreaRatio": 0.2653187074263195,
+        "minNormalDot": -0.09130913570553323,
+        "nonpositiveOrientation": 1,
+        "triangles": 6960
+      },
+      "moves": [
+        {
+          "axis": "root/00",
+          "cap_height_after_m": -0.0007999999733810132,
+          "cap_height_before_m": 0.0011750949843618269,
+          "depth_m": 0.001975094984361827,
+          "last_pre_child_frame": 88.0,
+          "moved_rows": 1662,
+          "original_child_axes": [
+            "c1-buried-root/00/00",
+            "c2-buried-feeder/00",
+            "c1-buried-root/00/01",
+            "c1-buried-root/00/02"
+          ],
+          "station_count": 34
+        },
+        {
+          "axis": "root/01",
+          "cap_height_after_m": -0.000799999994347163,
+          "cap_height_before_m": 0.007199497180403851,
+          "depth_m": 0.007999497180403851,
+          "last_pre_child_frame": 88.0,
+          "moved_rows": 1654,
+          "original_child_axes": [
+            "c1-buried-root/01/00",
+            "c2-buried-feeder/01",
+            "c1-buried-root/01/01",
+            "c1-buried-root/01/02"
+          ],
+          "station_count": 34
+        },
+        {
+          "axis": "root/04",
+          "cap_height_after_m": -0.0008000000163972074,
+          "cap_height_before_m": 0.0027965929691620476,
+          "depth_m": 0.0035965929691620475,
+          "last_pre_child_frame": 88.0,
+          "moved_rows": 1658,
+          "original_child_axes": [
+            "c1-buried-root/04/00",
+            "c2-buried-feeder/04",
+            "c1-buried-root/04/01",
+            "c1-buried-root/04/02"
+          ],
+          "station_count": 34
+        },
+        {
+          "axis": "root/05",
+          "cap_height_after_m": -0.0007999999881887084,
+          "cap_height_before_m": 0.004755666471069937,
+          "depth_m": 0.005555666471069937,
+          "last_pre_child_frame": 88.0,
+          "moved_rows": 1662,
+          "original_child_axes": [
+            "c1-buried-root/05/00",
+            "c2-buried-feeder/05",
+            "c1-buried-root/05/01",
+            "c1-buried-root/05/02"
+          ],
+          "station_count": 34
+        }
+      ],
+      "oldSHA256": "c452e064b3b1fe8a773bd88d944b492c83e13b9b79e4d4f64dcfb784152c1b39"
+    },
+    {
+      "candidateSHA256": "76a6eeadefbe5895c6b2aaabb6f570ddd356644f4fff8a72f1422f51fee86e35",
+      "capsAfterM": {
+        "root/00": -0.0019444115846919453,
+        "root/01": -0.000800000040746999,
+        "root/02": -0.017511492011931792,
+        "root/03": -0.028565783922403207,
+        "root/04": -0.0008000000925717122,
+        "root/05": -0.0007999999331025813
+      },
+      "capsBeforeM": {
+        "root/00": -0.0019444115846919453,
+        "root/01": 0.014936963792003918,
+        "root/02": -0.017511492011931792,
+        "root/03": -0.028565783922403207,
+        "root/04": 0.00025788211859937844,
+        "root/05": 0.006933434039941576
+      },
+      "changedRows": 4974,
+      "frame": 48,
+      "localOrientation": {
+        "minAreaRatio": 0.5399768380831106,
+        "minNormalDot": 0.252308104612111,
+        "nonpositiveOrientation": 0,
+        "triangles": 5220
+      },
+      "moves": [
+        {
+          "axis": "root/01",
+          "cap_height_after_m": -0.000800000040746999,
+          "cap_height_before_m": 0.014936963792003918,
+          "depth_m": 0.015736963792003917,
+          "last_pre_child_frame": 88.0,
+          "moved_rows": 1654,
+          "original_child_axes": [
+            "c1-buried-root/01/00",
+            "c2-buried-feeder/01",
+            "c1-buried-root/01/01",
+            "c1-buried-root/01/02"
+          ],
+          "station_count": 34
+        },
+        {
+          "axis": "root/04",
+          "cap_height_after_m": -0.0008000000925717122,
+          "cap_height_before_m": 0.00025788211859937844,
+          "depth_m": 0.0010578821185993786,
+          "last_pre_child_frame": 88.0,
+          "moved_rows": 1658,
+          "original_child_axes": [
+            "c1-buried-root/04/00",
+            "c2-buried-feeder/04",
+            "c1-buried-root/04/01",
+            "c1-buried-root/04/02"
+          ],
+          "station_count": 34
+        },
+        {
+          "axis": "root/05",
+          "cap_height_after_m": -0.0007999999331025813,
+          "cap_height_before_m": 0.006933434039941576,
+          "depth_m": 0.007733434039941576,
+          "last_pre_child_frame": 88.0,
+          "moved_rows": 1662,
+          "original_child_axes": [
+            "c1-buried-root/05/00",
+            "c2-buried-feeder/05",
+            "c1-buried-root/05/01",
+            "c1-buried-root/05/02"
+          ],
+          "station_count": 34
+        }
+      ],
+      "oldSHA256": "20915edec67225894d82352b4f1d54aa831ba7fd37fd3ad2d56ce1e262c72fa2"
+    },
+    {
+      "candidateSHA256": "c157144fffd993fc424ee7cd849e96f68e5e17054632004c21c3e49dab5cf4ab",
+      "capsAfterM": {
+        "root/00": -0.0199610524848236,
+        "root/01": -0.021292734340836606,
+        "root/02": -0.03603551597816059,
+        "root/03": -0.038663294251437566,
+        "root/04": -0.029722301679518077,
+        "root/05": -0.006897092908547021
+      },
+      "capsBeforeM": {
+        "root/00": -0.0199610524848236,
+        "root/01": -0.021292734340836606,
+        "root/02": -0.03603551597816059,
+        "root/03": -0.038663294251437566,
+        "root/04": -0.029722301679518077,
+        "root/05": -0.006897092908547021
+      },
+      "changedRows": 0,
+      "frame": 82,
+      "localOrientation": {
+        "minAreaRatio": null,
+        "minNormalDot": null,
+        "nonpositiveOrientation": 0,
+        "triangles": 0
+      },
+      "moves": [],
+      "oldSHA256": "c157144fffd993fc424ee7cd849e96f68e5e17054632004c21c3e49dab5cf4ab"
+    }
+  ],
+  "terrainSHA256": "3845335b016dd01e0aeef48670ff278ca9a95146629a506d7fc66cee6abadfc2",
+  "terrainSourceSHA256": "263bc9ba5541989aacb380140718a5f5b10ad4e5483653dae443c4895abc0f6a"
+}
