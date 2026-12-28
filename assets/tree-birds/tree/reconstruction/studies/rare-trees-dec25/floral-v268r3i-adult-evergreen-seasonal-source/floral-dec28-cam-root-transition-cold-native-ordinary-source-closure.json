@@ -1,0 +1,63 @@
+{
+  "historical_guard_path": "../floral-pair-engine-v2.3-root-ribs/guard_native_author.py",
+  "historical_guard_sha256": "02e282fe77bd2e1321302e12dced1269819c5563d9867119e5cd8ca4dbed2b60",
+  "immutable_parent_git_head": "9c34115ae2722fca7a66640d63c0547e462189b1",
+  "installed_distinct_runtime_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "kind": "Dec28 actual Cam root grade source candidate with new installed-runtime exact guarded author/reopen recipe; not historical native recovery",
+  "members": [
+    {
+      "bytes": 8531,
+      "path": "floral_dec28_cold_native_supervisor.py",
+      "sha256": "ef2fbe083e137e25ee0ba791cdfc88244c0735a2d64cfac0eaac2f51ff749899"
+    },
+    {
+      "bytes": 8469,
+      "path": "guard_floral_dec28_cam_root_transition_cold_native.py",
+      "sha256": "2b6280669ea4bdf76af0e130330fccb32d787418dcbc4ba57a115c3d18251f87"
+    },
+    {
+      "bytes": 3306,
+      "path": "audit_floral_dec28_cold_native_guard_source.py",
+      "sha256": "751b6fb14b888244d8f61127432e4d2528ea2a17a1c4d7dd2536afe45bb07852"
+    },
+    {
+      "bytes": 2206,
+      "path": "floral-dec28-cold-native-guard-source-audit.json",
+      "sha256": "15ad35a5dd3c07a777632e186d68dc41007725ae2e88d20ecae8f68ef3de8120"
+    },
+    {
+      "bytes": 15694,
+      "path": "ap3_dec28_camellia_root_transition_artist_author.py",
+      "sha256": "77da61907483af444eefa955934ef0aa9d294e889cd65e2ee1c50f7c4f39e76c"
+    },
+    {
+      "bytes": 9827,
+      "path": "ap3_dec28_camellia_root_transition_artist_reopen.py",
+      "sha256": "4285d78b5942c57892930daa211eb5518618814fa21ee0e597fea757f7afa384"
+    },
+    {
+      "bytes": 4664,
+      "path": "prepare_floral_ap3_root_transition_author_dec28.py",
+      "sha256": "973a40ab655455dacd5a3b2fc8f5a6a750d2d047266b215a9576af8463841787"
+    },
+    {
+      "bytes": 3496,
+      "path": "prepare_floral_ap3_root_transition_reopen_dec28.py",
+      "sha256": "ce9c0ac235e64e5138b56f216f01bdea62a092d3ffa4b37cd7203dbd65d963fc"
+    },
+    {
+      "bytes": 1709,
+      "path": "ap3-dec28-camellia-root-transition-candidate-source-contract.json",
+      "sha256": "6f437c3e5f23482c2ceb2620fb77048aac96d02a8cb42b24eb94b4d367cb99d1"
+    },
+    {
+      "bytes": 3474,
+      "path": "floral-ap3-dec28-cam-rhodo-qualified-root-source-closure.json",
+      "sha256": "a9b02d56a488ed4e972cffe14a422a8cc1939370f2385d1099f2964762910058"
+    }
+  ],
+  "native_execution": false,
+  "no_art_acceptance": true,
+  "source_author_and_reopen_ready_for_root_review": true,
+  "unchanged_resource_and_security_AST_proof": true
+}
