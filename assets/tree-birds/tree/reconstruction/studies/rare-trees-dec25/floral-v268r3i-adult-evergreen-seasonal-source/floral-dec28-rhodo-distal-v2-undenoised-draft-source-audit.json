@@ -1,0 +1,35 @@
+{
+  "actual_camera": {
+    "actual_input_point_count": 289761,
+    "lens_mm": 43.0,
+    "location": [
+      1.0699567794799805,
+      -3.410613775253296,
+      1.337092399597168
+    ],
+    "max_normalized_horizontal": 0.8378274907607751,
+    "max_normalized_vertical": 0.7285766324955236,
+    "resolution": [
+      384,
+      682
+    ],
+    "sensor_height_mm": 24.0,
+    "target": [
+      0.01563059166073799,
+      0.21626803278923035,
+      0.7044966220855713
+    ]
+  },
+  "actual_verified_17_actor_world_rows": 17,
+  "denoising": false,
+  "draft_samples": 24,
+  "native_author_guard_sha256": "24cb995906d9261106f09b2daee0bc9cc24962dcc6fac5544ba0dacd991b6ab9",
+  "native_author_receipt_sha256": "4559620365e6b65461c83493da4dbc270543068c172ec8892c6e680cc0d546a1",
+  "native_input_sha256": "b2e46008224fa07f04d21eb6ade5b2bbcaf427b57941805f2df83aa32103e260",
+  "native_render_executed": false,
+  "native_stock_guard_sha256": "dd667b73e62f18b2142c489c4dea590ad51e374635f54c760375e0f668051be3",
+  "native_stock_receipt_sha256": "68d888f010dab14fef57aeb71dc4a4e87b01cb669cbcea830235f808b09eddfb",
+  "old_draft_unchanged": true,
+  "same_original_security_resource_run_ast_except_marker": true,
+  "scope": "distinct actual juvenile Rhodo V2 matched-camera un-denoised draft source custody only; no execution"
+}

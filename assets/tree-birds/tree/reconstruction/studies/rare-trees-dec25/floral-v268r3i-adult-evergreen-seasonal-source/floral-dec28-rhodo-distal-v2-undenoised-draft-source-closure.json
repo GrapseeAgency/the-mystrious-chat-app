@@ -1,0 +1,20 @@
+{
+  "members": [
+    {
+      "path": "guard_floral_dec28_rhodo_distal_v2_undenoised_draft.py",
+      "sha256": "76b7c057220eeafb85a3d52f61fd06672fb7d0eb0f922d477ee7cd0d17328ea1",
+      "size_bytes": 12429
+    },
+    {
+      "path": "render_floral_dec28_rhodo_distal_v2_undenoised_draft.py",
+      "sha256": "54534cb2373c228f309cb9571d55c563e7fdba304370344678569f94b2010588",
+      "size_bytes": 3726
+    },
+    {
+      "path": "floral-dec28-rhodo-distal-v2-undenoised-draft-source-audit.json",
+      "sha256": "3ddcaf0b647426b0bef394e47ac4622f8d3684cad7350bf23bb4820a91c746aa",
+      "size_bytes": 1305
+    }
+  ],
+  "scope": "distinct actual V2 Rhodo un-denoised draft native optical recipe, no execution"
+}
