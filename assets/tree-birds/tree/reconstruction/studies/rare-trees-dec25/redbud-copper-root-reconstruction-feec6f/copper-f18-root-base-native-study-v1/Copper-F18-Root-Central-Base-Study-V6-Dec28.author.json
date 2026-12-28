@@ -1,0 +1,26 @@
+{
+  "actualIndependentReopen": false,
+  "actualNativeAuthor": true,
+  "actualSourceFrame": 18,
+  "artAccepted": false,
+  "blenderVersion": "4.3.2",
+  "executedBeautyFrames": 0,
+  "kind": "Distinct native Copper f18 root-base author",
+  "nativeSceneBytes": 887836,
+  "nativeSceneSHA256": "6066584193c7ef0ceeb16bf64fcb1b6618f40a4b07ed5ad5b5ac1165792dcdac",
+  "sourceBundleSHA256": "06bc16d7b594ce3dcd46b0fe5c251f4f9bda23f121edc2e9d6a062e9fefd7e02",
+  "sourceReceiptSHA256": "b5b432d75ef5c399bd2664fab71cffb787508358ad642ef5cf9111fcf68b7419",
+  "terrain": {
+    "actualPolygons": 14742,
+    "actualSourceGeometryExact": true,
+    "actualVertices": 14743,
+    "actualXYZSHA256": "3845335b016dd01e0aeef48670ff278ca9a95146629a506d7fc66cee6abadfc2"
+  },
+  "wholeMaster": false,
+  "wood": {
+    "actualPolygons": 11090,
+    "actualSourceGeometryExact": true,
+    "actualVertices": 11094,
+    "actualXYZSHA256": "030bb1000a26982be4c6a374eca11dc3b2dc7a0b2cb324c7791b0572bb46bad9"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "held_reason": null,
+  "master_sha256": "a8f11002bb9153684fe28527f6d9cee75e6c9f79acf6adf534eb12ae21f02e86",
+  "mode": "reopen",
+  "native_log_sha256": "25915eeeb4ef5e82beed53886fa7a19671d68bdd88b6c8d431db3cca0987393c",
+  "receipt_sha256": "e1db4a1da493af8f8c9c7d212467212994d90e84b90be63363ca6bdf1779fd1e",
+  "result": "success",
+  "sampled_peak_rss_kib": 334452,
+  "schema": "anuxeve.sweetgum.dec28.native-static-specimen-v3-guard",
+  "wall_s": 8.551
+}
