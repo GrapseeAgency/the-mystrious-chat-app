@@ -1,0 +1,42 @@
+{
+  "actual_local_checks": 630,
+  "actual_original_style_count": 63,
+  "files": {
+    "audit_floral_ap3_rhodo_remaining_style_common_surface_dec28.py": {
+      "bytes": 5626,
+      "sha256": "09a15750c50205cc4f0719c9a901003cdcf2da320ecd3e8e7424ca0873c13d57"
+    },
+    "floral-ap3-rhodo-style-common-surface-variant1-source-dec28-proof.json": {
+      "bytes": 32244,
+      "sha256": "b9cb8887cd4458935678aca04c9fade1ea3f50c741737eb33c9c06a7ddba0342"
+    },
+    "floral-ap3-rhodo-style-common-surface-variant2-source-dec28-proof.json": {
+      "bytes": 32312,
+      "sha256": "2e79d52380ca8fe4420f77e15053861ed1a52937721f11360334eefe64e47fa7"
+    },
+    "floral-ap3-rhodo-style-common-surface-variant3-source-dec28-proof.json": {
+      "bytes": 32288,
+      "sha256": "10c806801ce168c7dc3b2cc053008f865a3663ef5f69456434e4f78d179cb012"
+    },
+    "floral-ap3-rhodo-style-common-surface-variant4-source-dec28-proof.json": {
+      "bytes": 32207,
+      "sha256": "5f7e55d700fdedcb964b0cbbe5a731b1a39645dd2509a8bf05c875d275c96070"
+    },
+    "floral-ap3-rhodo-style-common-surface-variant5-source-dec28-proof.json": {
+      "bytes": 32326,
+      "sha256": "1f39a7a9bf3730c2c244bb02df1b159fef8a41afdfe53f67c28a1ddee13efad3"
+    },
+    "floral-ap3-rhodo-style-common-surface-variant6-source-dec28-proof.json": {
+      "bytes": 32191,
+      "sha256": "5b97b50b94109238fd55e18638370d5a659c1418f870c9de4b943c8943ee2bba"
+    },
+    "floral-ap3-rhodo-style-common-surface-variant7-source-dec28-proof.json": {
+      "bytes": 32246,
+      "sha256": "4b522e1f57515804674d25cd8262bf52b0408651f5430e487bee323c0f0c487d"
+    }
+  },
+  "max_surface_area_error_m2": 6.776263578034403e-20,
+  "native_acceptance": false,
+  "prior_variant0_style_sha256": "bb38c7f332715639c3f9e1ec5c400853db61d2f0bf6a363cad65ab7ac60e1d11",
+  "scope": "All remaining seven original attached Rhodo style donors, exact closed triangle overlay and unchanged fruit clock. No native/full life."
+}

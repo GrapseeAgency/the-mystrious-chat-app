@@ -1,0 +1,512 @@
+{
+  "scope": "Fresh distinct Jac f15 four early juvenile odd-pinnate true leaf donor source candidates on actual fresh grounded root3. Existing first exact qualified geometry preserved. Conservative authentic Jac seedling Fig4G five-leaflet stage on real original actor stations, original scale/rotation clocks and original donor relative rachis lengths, no extra actors or arbitrary density. Original native old location/neighbor donor archive not claimed. Old inherited apex held; no native/continuous/lifecycle claim.",
+  "source_hashes": {
+    "corrected-coordinate-reconstruction-candidate.npz": "1a7a9cc556120b3955de5448dfd9f109b86901be4668e6556b785244cc0be849",
+    "DEC28-JAC-f15-FRESH-GROUNDED-ACTUAL-ROOT-AXES-v3.json": "996d397c6a543fc00f4c3363b095782355d551c969b0a5d3c05f33a24826bac1",
+    "DEC28-JAC-FIRST-LEAF-ORIGINAL-CLOCK-SOURCE-v1.json": "d87681f05baf55533872eb4321985108312e93db2b51d1e0437c93fab680700c",
+    "DEC28-JAC-FIRST-IMPARIPINNATE-LOCAL-SOURCE-v3.json": "d20b043894cf213aeed22154516c69bf191179784d2e7d1c57d8065db0fa5058",
+    "actual-jac-early-original-leaf-source-actions-receipt-v3.json": "644d7c4c55d1a67097029245471ebcb75096f28bbef365e0bfa5e2927aeb1a83",
+    "author_native_tree.py": "7fa6aea85a77d03c1e3a31a2ee1fb62489fa7381c3a58ddd4e65281a4c747837",
+    "specimen.json": "03dfda00ed5fc1269b7255455e7bd1b78a3453370a2580f85f0e4a139c2620b3",
+    "cerrado-jacaranda-native-v2-dry-living-crown.author.json": "539a4c6aabd79b877c3fb2915fd41cd50673c32e545f7c31eb651651fd06abd3",
+    "jac.json": "b7f990f6f12a238de26e41ed4e2d59b9a95fa7883f81292a1084762fa604c352",
+    "DEC28-JAC-f15-FIRST-TRUE-LEAF-FRESH-ROOTED-SOURCE-v1.json": "e2a760663e93ebf22c1d9905a3da592cd4598d0398297a08902f553881c33df2"
+  },
+  "actual_source_f15_growth": 0.1599999964237213,
+  "actual_source_fixed_plane_m": -0.012000000104308128,
+  "actual_source_ground_pressure": 0.0016346722634666957,
+  "actual_all_four_joint_source_pass": false,
+  "actual_held": [
+    [
+      1,
+      "actual source direct station exit axial greater than radial"
+    ]
+  ],
+  "actual_source_checks": [
+    {
+      "actor": 0,
+      "actual_original_source_actor": {
+        "axis": 0,
+        "station": 0.07,
+        "first": 1,
+        "name": "Leaf 0000 \u2022 000 axis actual station"
+      },
+      "actual_original_source_variant": 0,
+      "actual_old_source_variant_rachis_ratio": 1.0,
+      "actual_original_source_q": 0.40851228789850497,
+      "actual_old_native_location_hash_matches": [
+        false,
+        false,
+        false
+      ],
+      "actual_both_host_exits_m": [
+        [
+          0.0016596703016545037
+        ],
+        [
+          0.0016131726534900394
+        ]
+      ],
+      "actual_petiole_radius_m": 0.00016009711405886307,
+      "actual_world_pivot_m": [
+        -0.0028039490702355704,
+        0.01042072011885191,
+        0.029919733796356644
+      ],
+      "actual_local_pose_sha256": "c836d4a86a088ae4f94db61b5904d1f9a8d5f95bdc73944f2fc8ccf813363b54",
+      "actual_world_extent_m": [
+        0.006437699962220199,
+        0.017284771236654308,
+        0.0015956854101934204
+      ],
+      "actual_leaflet_count": 5
+    },
+    {
+      "actor": 0,
+      "host_fan": 0,
+      "actual_narrow_pairs": 216,
+      "actual_finite_petiole_contacts": 18,
+      "actual_distal_contacts": 0
+    },
+    {
+      "actor": 0,
+      "host_fan": 1,
+      "actual_narrow_pairs": 184,
+      "actual_finite_petiole_contacts": 18,
+      "actual_distal_contacts": 0
+    },
+    {
+      "actor": 0,
+      "ground_fan": 0,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 0,
+      "ground_fan": 1,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 0,
+      "root_fan": 0,
+      "root_axis": 1,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 0,
+      "root_fan": 0,
+      "root_axis": 2,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 0,
+      "root_fan": 0,
+      "root_axis": 3,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 0,
+      "root_fan": 0,
+      "root_axis": 4,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 0,
+      "root_fan": 0,
+      "root_axis": 5,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 0,
+      "root_fan": 0,
+      "root_axis": 6,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 0,
+      "root_fan": 1,
+      "root_axis": 1,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 0,
+      "root_fan": 1,
+      "root_axis": 2,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 0,
+      "root_fan": 1,
+      "root_axis": 3,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 0,
+      "root_fan": 1,
+      "root_axis": 4,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 0,
+      "root_fan": 1,
+      "root_axis": 5,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 0,
+      "root_fan": 1,
+      "root_axis": 6,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 0,
+      "actual_own_lamina_narrow_pairs": 0,
+      "actual_own_lamina_contacts": []
+    },
+    {
+      "actor": 1,
+      "actual_direct_exit_axial_m": 0.0010208622495656715,
+      "actual_direct_exit_radial_m": 0.0007407729100833596
+    },
+    {
+      "actor": 2,
+      "actual_original_source_actor": {
+        "axis": 0,
+        "station": 0.119,
+        "first": 1,
+        "name": "Leaf 0002 \u2022 000 axis actual station"
+      },
+      "actual_original_source_variant": 0,
+      "actual_old_source_variant_rachis_ratio": 1.0,
+      "actual_original_source_q": 0.32414683707439645,
+      "actual_old_native_location_hash_matches": [
+        false,
+        false,
+        false
+      ],
+      "actual_both_host_exits_m": [
+        [
+          0.0009438065862245174
+        ],
+        [
+          0.0009439712287364752
+        ]
+      ],
+      "actual_petiole_radius_m": 0.00014066594486878656,
+      "actual_world_pivot_m": [
+        0.01562723377025029,
+        0.028104352347118458,
+        0.05739418469344024
+      ],
+      "actual_local_pose_sha256": "3a3c2bc1d1e11ea596e1f89b4385a35d98006cd6bd2f08c7356609df3829ea6f",
+      "actual_world_extent_m": [
+        0.016609039827846207,
+        0.004822186194659763,
+        0.0015755425473509
+      ],
+      "actual_leaflet_count": 5
+    },
+    {
+      "actor": 2,
+      "host_fan": 0,
+      "actual_narrow_pairs": 97064,
+      "actual_finite_petiole_contacts": 22,
+      "actual_distal_contacts": 0
+    },
+    {
+      "actor": 2,
+      "host_fan": 1,
+      "actual_narrow_pairs": 97064,
+      "actual_finite_petiole_contacts": 22,
+      "actual_distal_contacts": 0
+    },
+    {
+      "actor": 2,
+      "ground_fan": 0,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 2,
+      "ground_fan": 1,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 2,
+      "root_fan": 0,
+      "root_axis": 1,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 2,
+      "root_fan": 0,
+      "root_axis": 2,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 2,
+      "root_fan": 0,
+      "root_axis": 3,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 2,
+      "root_fan": 0,
+      "root_axis": 4,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 2,
+      "root_fan": 0,
+      "root_axis": 5,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 2,
+      "root_fan": 0,
+      "root_axis": 6,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 2,
+      "root_fan": 1,
+      "root_axis": 1,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 2,
+      "root_fan": 1,
+      "root_axis": 2,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 2,
+      "root_fan": 1,
+      "root_axis": 3,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 2,
+      "root_fan": 1,
+      "root_axis": 4,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 2,
+      "root_fan": 1,
+      "root_axis": 5,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 2,
+      "root_fan": 1,
+      "root_axis": 6,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 2,
+      "actual_own_lamina_narrow_pairs": 0,
+      "actual_own_lamina_contacts": []
+    },
+    {
+      "actor": 3,
+      "actual_original_source_actor": {
+        "axis": 0,
+        "station": 0.151,
+        "first": 9,
+        "name": "Leaf 0003 \u2022 000 axis actual station"
+      },
+      "actual_original_source_variant": 1,
+      "actual_old_source_variant_rachis_ratio": 0.9077025366816525,
+      "actual_original_source_q": 0.08493392123178657,
+      "actual_old_native_location_hash_matches": [
+        false,
+        false,
+        false
+      ],
+      "actual_both_host_exits_m": [
+        [
+          0.000305168410365369
+        ],
+        [
+          0.00030512089934392163
+        ]
+      ],
+      "actual_petiole_radius_m": 2.1583477119331894e-05,
+      "actual_world_pivot_m": [
+        0.031000875722801618,
+        0.04402501069992823,
+        0.07448157042011211
+      ],
+      "actual_local_pose_sha256": "6741990d2d6f9b80842e5d3534b3ada9bff48bc9790f0c2eaae2ff504e202d44",
+      "actual_world_extent_m": [
+        0.0020757613044322144,
+        0.0021073367365874937,
+        4.838904901041663e-05
+      ],
+      "actual_leaflet_count": 5
+    },
+    {
+      "actor": 3,
+      "host_fan": 0,
+      "actual_narrow_pairs": 97064,
+      "actual_finite_petiole_contacts": 22,
+      "actual_distal_contacts": 0
+    },
+    {
+      "actor": 3,
+      "host_fan": 1,
+      "actual_narrow_pairs": 97064,
+      "actual_finite_petiole_contacts": 22,
+      "actual_distal_contacts": 0
+    },
+    {
+      "actor": 3,
+      "ground_fan": 0,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 3,
+      "ground_fan": 1,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 3,
+      "root_fan": 0,
+      "root_axis": 1,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 3,
+      "root_fan": 0,
+      "root_axis": 2,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 3,
+      "root_fan": 0,
+      "root_axis": 3,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 3,
+      "root_fan": 0,
+      "root_axis": 4,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 3,
+      "root_fan": 0,
+      "root_axis": 5,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 3,
+      "root_fan": 0,
+      "root_axis": 6,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 3,
+      "root_fan": 1,
+      "root_axis": 1,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 3,
+      "root_fan": 1,
+      "root_axis": 2,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 3,
+      "root_fan": 1,
+      "root_axis": 3,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 3,
+      "root_fan": 1,
+      "root_axis": 4,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 3,
+      "root_fan": 1,
+      "root_axis": 5,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 3,
+      "root_fan": 1,
+      "root_axis": 6,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0
+    },
+    {
+      "actor": 3,
+      "actual_own_lamina_narrow_pairs": 0,
+      "actual_own_lamina_contacts": []
+    },
+    {
+      "actor": 0,
+      "neighbor": 2,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0,
+      "witness": []
+    },
+    {
+      "actor": 0,
+      "neighbor": 3,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0,
+      "witness": []
+    },
+    {
+      "actor": 2,
+      "neighbor": 3,
+      "actual_narrow_pairs": 0,
+      "actual_contacts": 0,
+      "witness": []
+    }
+  ]
+}

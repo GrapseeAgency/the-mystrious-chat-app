@@ -1,0 +1,19 @@
+{
+  "actual_local_checks": 74,
+  "files": {
+    "audit_floral_ap3_rhodo_style_retained_stigma_dec28.py": {
+      "bytes": 5665,
+      "sha256": "355d849d1ae2383634cd5ba75d7085e86fa3c12607b96eaa25448fb5c59770d7"
+    },
+    "floral-ap3-rhodo-style-retained-stigma-source-dec28-proof.json": {
+      "bytes": 16452,
+      "sha256": "cb784a43e798038489869c31cffef02269bbfd6dc4dc1c1bf841ab9ef30ea813"
+    },
+    "floral_ap3_rhodo_style_retained_stigma_dec28.py": {
+      "bytes": 452,
+      "sha256": "567d3b62cee53fd88474e61a7245a56514b68e21c5b2993708402a105248ccab"
+    }
+  },
+  "native_acceptance": false,
+  "scope": "Actual original Rhodo style stigma physical desiccation candidate following exact original cap, original fruit scalar artist timing, no new geometry or native."
+}

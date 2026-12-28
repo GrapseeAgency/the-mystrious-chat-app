@@ -1,0 +1,20 @@
+{
+  "actual_local_checks": 10,
+  "files": {
+    "audit_floral_ap3_camellia_active_2614_alternate_unfold_dec28.py": {
+      "bytes": 3581,
+      "sha256": "67b77c06759e0efbbdf0548b68a901cb568c5e3e312724ef665fe4333c8985b8"
+    },
+    "floral-ap3-camellia-active-2614-alternate-unfold-dec28-proof.json": {
+      "bytes": 7001,
+      "sha256": "211c68bfb2ddad9bce2376e23934adbc38f1c9908ffa617ff898eace85f1fa69"
+    },
+    "floral_ap3_camellia_active_2614_alternate_unfold_dec28.py": {
+      "bytes": 1094,
+      "sha256": "5977d4848d09362a2eae14f8e386e36ce022bab289293884e716eab7b5f1c61c"
+    }
+  },
+  "native_acceptance": false,
+  "prior_sha256": "bc46191abf567c377483cd4b04b6e34bed9ce7aeca879533df2dc9283e4fb8a7",
+  "scope": "Actual Cam compact-crown secondary active original axis2614 five already unfolding alternate leaves. Exact current 56 source actor and unchanged original clocks. Local contacts only."
+}

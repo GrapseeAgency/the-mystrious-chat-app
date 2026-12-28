@@ -1,0 +1,28 @@
+{
+  "actualActivePolygons": 11591,
+  "actualArraySHA256": {
+    "bark_current_axial": "4dfc6916f059434ccf5a70c79d1d7aac7003b6e1b3305ec516830236170b5a9d",
+    "bark_root": "5c833bdece5a331e9250dea51b984d65fe6b5108a0c28f5062e53c967eb23247",
+    "bark_span": "833d47e7b0f593471a5b9b69819f8c1eb8b1852ae8ab4facebecea829a30f08c",
+    "bark_start": "e423acb15f720540279da1e44a256830d63b1af71289c4ffb9988223e7c8ccfc",
+    "terrain_offsets": "3fe656d50da84f44a23d8d5e33f790b2b10d29c30eca6ca160bb71b7a376d890",
+    "terrain_vertices": "c14e509882664a34a15439e716d766c4d39654f6d7ebb00d1f83666a608f8ddb",
+    "terrain_xyz": "543f0799fe2ef141b49f39a1a0871ebe2848c7b387d5f40b8c224189a7d9849b",
+    "wood_face_ids": "db9b6c52e8ccccefaa3bc20991466e0bafd88a7282747e531ab237fdc4e9503f",
+    "wood_material": "7138e3d254049c2bfbfc82999e19e86f972b53e4ccf759b7133fc5bfe59e3def",
+    "wood_offsets": "55ae9014b4ea7694f83dcbf3d441aaad7bcdb37ffe1735b976e2ba00b7567a22",
+    "wood_original_ids": "0902e8f3276a3133146a085411b7be37ba6dabbc6a9baa4933b91cf6a5f35244",
+    "wood_poly_vertices": "8fc43cbbee868239a0a8dcd303efefb93a9867e657ca47f2a7b67af3d6455c89",
+    "wood_xyz": "3ff4827a5f6cb7bf61c71c9889e441059c4c772441423bcf36d1c3729b1e2111"
+  },
+  "actualBundleSHA256": "75db38ab9f87cea53e12948ab8f8614519d8ff1b5b470e3fafe71393b5048c26",
+  "actualCurrentBarkGrainNotOriginalMature": true,
+  "actualSelectedAxes": 50,
+  "actualSourceNPZSHA256": "abf450e99935c39fd10853e5daf1cf465152721534427125b00915088b205880",
+  "actualTerrainFaces": 14742,
+  "actualTerrainRows": 14743,
+  "actualWoodRows": 19990,
+  "artAccepted": false,
+  "kind": "Actual fixed f82 raw source material and terrain closure; original bark station emergence and current raw physical axial grain, not old mature grain; no native",
+  "nativeStarted": false
+}
