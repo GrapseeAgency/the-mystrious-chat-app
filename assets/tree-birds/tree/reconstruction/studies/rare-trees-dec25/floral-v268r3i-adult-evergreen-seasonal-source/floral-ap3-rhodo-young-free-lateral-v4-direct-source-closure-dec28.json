@@ -1,0 +1,20 @@
+{
+  "members": [
+    {
+      "path": "floral_ap3_rhodo_young_free_lateral_internodes_v4_dec28.py",
+      "sha256": "9552d06fbdb80b22efdad98ee2ac0239ac6ec341598c8ebb751da1277fb9bf0a",
+      "size_bytes": 2641
+    },
+    {
+      "path": "audit_floral_ap3_rhodo_young_free_lateral_v4_direct_dec28.py",
+      "sha256": "10ca81b89d9939948bce058fc9d2ecbe559df386069b4716f9ec72e7fc3c684b",
+      "size_bytes": 6256
+    },
+    {
+      "path": "floral-ap3-rhodo-young-free-lateral-v4-direct-dec28-proof.json",
+      "sha256": "086805bddbbe80ff6f6618cbd2c904f86bd32c0f8109449c90adcba476f57a94",
+      "size_bytes": 10024
+    }
+  ],
+  "scope": "actual two young lateral free-shaft V4 direct ring/collar/mount local geometry pass; broad source moved-leaf and native acceptance pending"
+}

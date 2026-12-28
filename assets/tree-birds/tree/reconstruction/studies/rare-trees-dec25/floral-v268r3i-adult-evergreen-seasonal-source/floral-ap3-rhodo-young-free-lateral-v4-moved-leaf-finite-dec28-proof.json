@@ -1,0 +1,817 @@
+{
+  "actual_direct_source_proof_sha256": "086805bddbbe80ff6f6618cbd2c904f86bd32c0f8109449c90adcba476f57a94",
+  "audit_sha256": "d4c4eb6e8e2a3cd7e8b62a16a465189e82446656b5384d6e63ea8453ec8df4b1",
+  "bvh_source_sha256": "fbc9a09b53c8f730c1c74ca47cd1a908338615fd615c093d852fb55ecd5abb35",
+  "checks": [
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 24358,
+      "axis": 3447,
+      "diagonal": 0,
+      "immediate_checked_neighbors": [
+        2288,
+        4622,
+        4651,
+        4685
+      ],
+      "neighbor_results": {
+        "2288": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "4622": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "4651": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "4685": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 1740
+        }
+      },
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 16,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 45,
+      "pass_finite": true,
+      "site": 4623
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 28216,
+      "axis": 3447,
+      "diagonal": 0,
+      "immediate_checked_neighbors": [],
+      "neighbor_results": {},
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 0,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 0,
+      "pass_finite": true,
+      "site": 4624
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 1024,
+      "axis": 3447,
+      "diagonal": 0,
+      "immediate_checked_neighbors": [
+        2287,
+        2288,
+        4622,
+        4684
+      ],
+      "neighbor_results": {
+        "2287": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "2288": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "4622": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "4684": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        }
+      },
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 8,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4650
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 416,
+      "axis": 3447,
+      "diagonal": 0,
+      "immediate_checked_neighbors": [
+        2288,
+        4623,
+        4685
+      ],
+      "neighbor_results": {
+        "2288": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "4623": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "4685": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        }
+      },
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 12,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 10,
+      "pass_finite": true,
+      "site": 4651
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 3805,
+      "axis": 3447,
+      "diagonal": 0,
+      "immediate_checked_neighbors": [],
+      "neighbor_results": {},
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 12,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 12,
+      "pass_finite": true,
+      "site": 4652
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 300,
+      "axis": 3452,
+      "diagonal": 0,
+      "immediate_checked_neighbors": [
+        2288
+      ],
+      "neighbor_results": {
+        "2288": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 631
+        }
+      },
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 10,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 10,
+      "pass_finite": true,
+      "site": 4672
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 1569,
+      "axis": 3452,
+      "diagonal": 0,
+      "immediate_checked_neighbors": [
+        2288
+      ],
+      "neighbor_results": {
+        "2288": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        }
+      },
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 8,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4673
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 1156,
+      "axis": 3452,
+      "diagonal": 0,
+      "immediate_checked_neighbors": [
+        2288,
+        4636
+      ],
+      "neighbor_results": {
+        "2288": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "4636": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 166,
+          "new_pair_count": 166,
+          "old_face_pairs": 0,
+          "tests": 3785
+        }
+      },
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 8,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": false,
+      "site": 4674
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 694,
+      "axis": 3452,
+      "diagonal": 0,
+      "immediate_checked_neighbors": [],
+      "neighbor_results": {},
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 8,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4675
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 9938,
+      "axis": 3452,
+      "diagonal": 0,
+      "immediate_checked_neighbors": [],
+      "neighbor_results": {},
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 8,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4676
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 328,
+      "axis": 3447,
+      "diagonal": 0,
+      "immediate_checked_neighbors": [
+        2287,
+        2288,
+        4622,
+        4650
+      ],
+      "neighbor_results": {
+        "2287": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "2288": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 28,
+          "new_pair_count": 20,
+          "old_face_pairs": 26,
+          "tests": 944
+        },
+        "4622": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "4650": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        }
+      },
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 8,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": false,
+      "site": 4684
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 2050,
+      "axis": 3447,
+      "diagonal": 0,
+      "immediate_checked_neighbors": [
+        2288,
+        4623,
+        4651
+      ],
+      "neighbor_results": {
+        "2288": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "4623": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 1740
+        },
+        "4651": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        }
+      },
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 10,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 10,
+      "pass_finite": true,
+      "site": 4685
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 4592,
+      "axis": 3447,
+      "diagonal": 0,
+      "immediate_checked_neighbors": [],
+      "neighbor_results": {},
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 11,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 11,
+      "pass_finite": true,
+      "site": 4686
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 24250,
+      "axis": 3447,
+      "diagonal": 1,
+      "immediate_checked_neighbors": [
+        2288,
+        4622,
+        4651,
+        4685
+      ],
+      "neighbor_results": {
+        "2288": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "4622": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "4651": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "4685": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 1836
+        }
+      },
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 16,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 45,
+      "pass_finite": true,
+      "site": 4623
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 27533,
+      "axis": 3447,
+      "diagonal": 1,
+      "immediate_checked_neighbors": [],
+      "neighbor_results": {},
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 0,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 0,
+      "pass_finite": true,
+      "site": 4624
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 1007,
+      "axis": 3447,
+      "diagonal": 1,
+      "immediate_checked_neighbors": [
+        2287,
+        2288,
+        4622,
+        4684
+      ],
+      "neighbor_results": {
+        "2287": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "2288": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "4622": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "4684": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        }
+      },
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 8,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4650
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 396,
+      "axis": 3447,
+      "diagonal": 1,
+      "immediate_checked_neighbors": [
+        2288,
+        4623,
+        4685
+      ],
+      "neighbor_results": {
+        "2288": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "4623": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "4685": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        }
+      },
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 12,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 10,
+      "pass_finite": true,
+      "site": 4651
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 3805,
+      "axis": 3447,
+      "diagonal": 1,
+      "immediate_checked_neighbors": [],
+      "neighbor_results": {},
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 12,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 12,
+      "pass_finite": true,
+      "site": 4652
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 288,
+      "axis": 3452,
+      "diagonal": 1,
+      "immediate_checked_neighbors": [
+        2288
+      ],
+      "neighbor_results": {
+        "2288": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 512
+        }
+      },
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 10,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 10,
+      "pass_finite": true,
+      "site": 4672
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 1684,
+      "axis": 3452,
+      "diagonal": 1,
+      "immediate_checked_neighbors": [
+        2288
+      ],
+      "neighbor_results": {
+        "2288": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        }
+      },
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 8,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4673
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 1156,
+      "axis": 3452,
+      "diagonal": 1,
+      "immediate_checked_neighbors": [
+        2288,
+        4636
+      ],
+      "neighbor_results": {
+        "2288": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "4636": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 166,
+          "new_pair_count": 166,
+          "old_face_pairs": 0,
+          "tests": 3823
+        }
+      },
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 8,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": false,
+      "site": 4674
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 694,
+      "axis": 3452,
+      "diagonal": 1,
+      "immediate_checked_neighbors": [],
+      "neighbor_results": {},
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 8,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4675
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 9941,
+      "axis": 3452,
+      "diagonal": 1,
+      "immediate_checked_neighbors": [],
+      "neighbor_results": {},
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 8,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": true,
+      "site": 4676
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 322,
+      "axis": 3447,
+      "diagonal": 1,
+      "immediate_checked_neighbors": [
+        2287,
+        2288,
+        4622,
+        4650
+      ],
+      "neighbor_results": {
+        "2287": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "2288": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 28,
+          "new_pair_count": 20,
+          "old_face_pairs": 26,
+          "tests": 971
+        },
+        "4622": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "4650": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        }
+      },
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 8,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 8,
+      "pass_finite": false,
+      "site": 4684
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 2050,
+      "axis": 3447,
+      "diagonal": 1,
+      "immediate_checked_neighbors": [
+        2288,
+        4623,
+        4651
+      ],
+      "neighbor_results": {
+        "2288": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        },
+        "4623": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 1836
+        },
+        "4651": {
+          "borderline_scalar": 0,
+          "new_face_pairs": 0,
+          "new_pair_count": 0,
+          "old_face_pairs": 0,
+          "tests": 0
+        }
+      },
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 10,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 10,
+      "pass_finite": true,
+      "site": 4685
+    },
+    {
+      "actual_wood_borderline_scalar": 0,
+      "actual_wood_narrow_tests": 4594,
+      "axis": 3447,
+      "diagonal": 1,
+      "immediate_checked_neighbors": [],
+      "neighbor_results": {},
+      "new_foreign_face_ids": [],
+      "new_foreign_pair_count": 0,
+      "new_foreign_pairs": 0,
+      "new_own_pairs": 11,
+      "old_foreign_pairs": 0,
+      "old_own_pairs": 11,
+      "pass_finite": true,
+      "site": 4686
+    }
+  ],
+  "native_acceptance": false,
+  "pass_finite": false,
+  "previous_150s_broad_audit_held": true,
+  "scalar_vector_comparison_actual_pairs": 1024,
+  "scalar_vector_gap_max_difference_m": 2.220446049250313e-16,
+  "scope": "actual V4 changed existing young lateral f115 leaf actors, prior V3 leaf expansion preserved, immediate source neighbors exact candidate grade wood; no native or whole tree acceptance",
+  "seed_and_leader_meristem_not_in_checked_neighbor_roster": true,
+  "source_margin_m": 3e-06,
+  "source_sha256": "9552d06fbdb80b22efdad98ee2ac0239ac6ec341598c8ebb751da1277fb9bf0a",
+  "whole_wood_self_clearance_unverified": true
+}

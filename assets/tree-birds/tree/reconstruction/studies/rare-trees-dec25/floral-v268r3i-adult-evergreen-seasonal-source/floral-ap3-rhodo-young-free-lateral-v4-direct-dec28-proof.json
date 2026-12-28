@@ -1,0 +1,360 @@
+{
+  "actual_axis_rows": [
+    {
+      "actual_cap_displacement_m": 0.18952690890342572,
+      "actual_dormant_common_error_m": 0.0,
+      "actual_local_neighbor_faces": 385,
+      "actual_nonrigid_changed_faces": 336,
+      "axis": 3447,
+      "checks": [
+        {
+          "actual_pair_tests": 68084,
+          "diagonal": 0,
+          "new_collapses": 0,
+          "new_normal_reversals": 0,
+          "new_pair_ids": [],
+          "new_self_pairs": 0,
+          "old_self_pairs": 0,
+          "pass_local": true
+        },
+        {
+          "actual_pair_tests": 68090,
+          "diagonal": 1,
+          "new_collapses": 0,
+          "new_normal_reversals": 0,
+          "new_pair_ids": [],
+          "new_self_pairs": 0,
+          "old_self_pairs": 0,
+          "pass_local": true
+        }
+      ],
+      "minimum_forward_ratio": 0.49665604634822336,
+      "new_current_arc_length_m": 0.3728265812209596,
+      "old_current_arc_length_m": 0.5644938026542257,
+      "original_proximal_two_rings_exact": true,
+      "pass_axis": true
+    },
+    {
+      "actual_cap_displacement_m": 0.07304023357130313,
+      "actual_dormant_common_error_m": 3.469446951953614e-18,
+      "actual_local_neighbor_faces": 385,
+      "actual_nonrigid_changed_faces": 336,
+      "axis": 3452,
+      "checks": [
+        {
+          "actual_pair_tests": 57429,
+          "diagonal": 0,
+          "new_collapses": 0,
+          "new_normal_reversals": 0,
+          "new_pair_ids": [],
+          "new_self_pairs": 0,
+          "old_self_pairs": 0,
+          "pass_local": true
+        },
+        {
+          "actual_pair_tests": 57458,
+          "diagonal": 1,
+          "new_collapses": 0,
+          "new_normal_reversals": 0,
+          "new_pair_ids": [],
+          "new_self_pairs": 0,
+          "old_self_pairs": 0,
+          "pass_local": true
+        }
+      ],
+      "minimum_forward_ratio": 0.5288294284799153,
+      "new_current_arc_length_m": 0.1895421491450579,
+      "old_current_arc_length_m": 0.26324221167188344,
+      "original_proximal_two_rings_exact": true,
+      "pass_axis": true
+    }
+  ],
+  "actual_existing_mounts": [
+    {
+      "actual_complete_ring_error_m": 0.0,
+      "actual_mount_displacement_m": 0.0,
+      "axis": 3447,
+      "new_owner": [
+        0.0017814971506595612,
+        -0.0010487503604963422,
+        0.8275254964828491
+      ],
+      "old_owner": [
+        0.0017814971506595612,
+        -0.0010487503604963422,
+        0.8275254964828491
+      ],
+      "original_native_scale": 0.6041955555555556,
+      "pass_mount": true,
+      "site": 4622
+    },
+    {
+      "actual_complete_ring_error_m": 4.3885418357208765e-17,
+      "actual_mount_displacement_m": 0.054161273137090314,
+      "axis": 3447,
+      "new_owner": [
+        -0.07580836814460232,
+        -0.05611822100075511,
+        0.8813544245095414
+      ],
+      "old_owner": [
+        -0.11302845925092697,
+        -0.0875602588057518,
+        0.9050083160400391
+      ],
+      "original_native_scale": 0.5026666666666667,
+      "pass_mount": true,
+      "site": 4623
+    },
+    {
+      "actual_complete_ring_error_m": 1.3877787807814457e-17,
+      "actual_mount_displacement_m": 0.13297851431224536,
+      "axis": 3447,
+      "new_owner": [
+        -0.15202341434637973,
+        -0.09002214627433092,
+        0.9415609186170723
+      ],
+      "old_owner": [
+        -0.2473892867565155,
+        -0.15399201214313507,
+        1.0086168050765991
+      ],
+      "original_native_scale": 0.294962962962963,
+      "pass_mount": true,
+      "site": 4624
+    },
+    {
+      "actual_complete_ring_error_m": 1.7690777709386487e-17,
+      "actual_mount_displacement_m": 0.026727775511668994,
+      "axis": 3447,
+      "new_owner": [
+        0.005928198861970855,
+        -2.4061547411712014e-05,
+        0.8244759273012899
+      ],
+      "old_owner": [
+        -0.012178339064121246,
+        -0.016299601644277573,
+        0.8355047106742859
+      ],
+      "original_native_scale": 1.0,
+      "pass_mount": true,
+      "site": 4650
+    },
+    {
+      "actual_complete_ring_error_m": 2.7755575615628914e-17,
+      "actual_mount_displacement_m": 0.09781692698221493,
+      "axis": 3447,
+      "new_owner": [
+        -0.08137807430769008,
+        -0.05918717690377743,
+        0.8955560565156833
+      ],
+      "old_owner": [
+        -0.15034571290016174,
+        -0.11067596077919006,
+        0.9420374631881714
+      ],
+      "original_native_scale": 0.8536734693877551,
+      "pass_mount": true,
+      "site": 4651
+    },
+    {
+      "actual_complete_ring_error_m": 3.3993498887762956e-17,
+      "actual_mount_displacement_m": 0.1652883389677621,
+      "axis": 3447,
+      "new_owner": [
+        -0.17429431840495746,
+        -0.09695158764307735,
+        0.9651732197552084
+      ],
+      "old_owner": [
+        -0.2938684821128845,
+        -0.1703680455684662,
+        1.052536129951477
+      ],
+      "original_native_scale": 0.5318518518518518,
+      "pass_mount": true,
+      "site": 4652
+    },
+    {
+      "actual_complete_ring_error_m": 4.485763654404616e-18,
+      "actual_mount_displacement_m": 6.77381987130232e-05,
+      "axis": 3452,
+      "new_owner": [
+        0.08537296159116853,
+        0.1656064311187202,
+        0.9342820727305527
+      ],
+      "old_owner": [
+        0.08534316718578339,
+        0.16565783321857452,
+        0.9343146085739136
+      ],
+      "original_native_scale": 0.6837037037037037,
+      "pass_mount": true,
+      "site": 4672
+    },
+    {
+      "actual_complete_ring_error_m": 4.181367333348073e-17,
+      "actual_mount_displacement_m": 0.01605185661654813,
+      "axis": 3452,
+      "new_owner": [
+        0.07127904199527772,
+        0.1875093213836239,
+        0.9571725893900827
+      ],
+      "old_owner": [
+        0.06484448164701462,
+        0.19968852400779724,
+        0.96541428565979
+      ],
+      "original_native_scale": 0.6077777777777778,
+      "pass_mount": true,
+      "site": 4673
+    },
+    {
+      "actual_complete_ring_error_m": 1.2981481815797576e-17,
+      "actual_mount_displacement_m": 0.03104522455195524,
+      "axis": 3452,
+      "new_owner": [
+        0.06385899799097389,
+        0.2166404489971298,
+        0.9755217650591023
+      ],
+      "old_owner": [
+        0.05284103751182556,
+        0.24020667374134064,
+        0.9924641251564026
+      ],
+      "original_native_scale": 0.45592592592592596,
+      "pass_mount": true,
+      "site": 4674
+    },
+    {
+      "actual_complete_ring_error_m": 1.5222136723669557e-17,
+      "actual_mount_displacement_m": 0.04595711331208481,
+      "axis": 3452,
+      "new_owner": [
+        0.05344065988117575,
+        0.24229480280969284,
+        0.9974899376738675
+      ],
+      "old_owner": [
+        0.03922353684902191,
+        0.2771180272102356,
+        1.0238958597183228
+      ],
+      "original_native_scale": 0.3,
+      "pass_mount": true,
+      "site": 4675
+    },
+    {
+      "actual_complete_ring_error_m": 1.2018516789897274e-17,
+      "actual_mount_displacement_m": 0.062026127711721835,
+      "axis": 3452,
+      "new_owner": [
+        0.04942284431800375,
+        0.26957175833179037,
+        1.0237321490817801
+      ],
+      "old_owner": [
+        0.03295791521668434,
+        0.31627047061920166,
+        1.061086893081665
+      ],
+      "original_native_scale": 0.14,
+      "pass_mount": true,
+      "site": 4676
+    },
+    {
+      "actual_complete_ring_error_m": 5.0473657801070875e-18,
+      "actual_mount_displacement_m": 0.0012301097501019158,
+      "axis": 3447,
+      "new_owner": [
+        0.029072730369365574,
+        0.022556244834446158,
+        0.8086115933379365
+      ],
+      "old_owner": [
+        0.028244178742170334,
+        0.02178725227713585,
+        0.8090966939926147
+      ],
+      "original_native_scale": 1.0,
+      "pass_mount": true,
+      "site": 4684
+    },
+    {
+      "actual_complete_ring_error_m": 2.0816681711721685e-17,
+      "actual_mount_displacement_m": 0.0733005603134246,
+      "axis": 3447,
+      "new_owner": [
+        -0.04921704094127462,
+        -0.03991228157847626,
+        0.8725998887592753
+      ],
+      "old_owner": [
+        -0.10017384588718414,
+        -0.08074472099542618,
+        0.9059028625488281
+      ],
+      "original_native_scale": 0.9173469387755102,
+      "pass_mount": true,
+      "site": 4685
+    },
+    {
+      "actual_complete_ring_error_m": 4.8074067159589095e-17,
+      "actual_mount_displacement_m": 0.18008794430878977,
+      "axis": 3447,
+      "new_owner": [
+        -0.19339926580585826,
+        -0.10401394304354945,
+        0.9827236762900129
+      ],
+      "old_owner": [
+        -0.3239491879940033,
+        -0.18134082853794098,
+        1.0797233581542969
+      ],
+      "original_native_scale": 0.38,
+      "pass_mount": true,
+      "site": 4686
+    }
+  ],
+  "audit_sha256": "10ca81b89d9939948bce058fc9d2ecbe559df386069b4716f9ec72e7fc3c684b",
+  "metadata": {
+    "actual_target_rows": [
+      {
+        "actual_proximal_station": 0.3027597674,
+        "age_fraction": 1.0,
+        "axis": 3447,
+        "protected_rings": [
+          0,
+          1
+        ],
+        "shortening_factor": 0.36
+      },
+      {
+        "actual_proximal_station": 0.362,
+        "age_fraction": 1.0,
+        "axis": 3452,
+        "protected_rings": [
+          0,
+          1
+        ],
+        "shortening_factor": 0.3
+      }
+    ],
+    "old_clocks_untouched": true,
+    "prior_v2_unchanged_outside_new_two_free_shafts": true
+  },
+  "native_acceptance": false,
+  "new_raw_sha256": "f2098c671421b558f407900cee7cbc229eeb3d1b6ea7f99b3c5c5397476737f6",
+  "pass_direct": true,
+  "previous_actual_V3_author_receipt_sha256": "a4eb060c2a91665753aaf283bd4914183b4838abd056092669587bd89fd126bb",
+  "previous_raw_sha256": "0007b76552874b0bf371f63b15d8a2b1baeab912a4650e0b131ce2c140a528a2",
+  "scope": "actual two existing young Rhodo free-lateral V4 local geometry; V2/V3 source outside target axes exact; no broad source contacts/native/full-life acceptance",
+  "source_sha256": "9552d06fbdb80b22efdad98ee2ac0239ac6ec341598c8ebb751da1277fb9bf0a"
+}

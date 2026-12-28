@@ -1,0 +1,15 @@
+{
+  "members": [
+    {
+      "path": "audit_floral_ap3_rhodo_young_free_lateral_v4_moved_leaf_finite_dec28.py",
+      "sha256": "d4c4eb6e8e2a3cd7e8b62a16a465189e82446656b5384d6e63ea8453ec8df4b1",
+      "size_bytes": 6828
+    },
+    {
+      "path": "floral-ap3-rhodo-young-free-lateral-v4-moved-leaf-finite-dec28-proof.json",
+      "sha256": "0c89a30f0387497832fc13744a795e9604f605fde302575d27d30886bdd5eb57",
+      "size_bytes": 20885
+    }
+  ],
+  "scope": "actual V4 local branch compression direct pass, but moved leaf contact held on two actual source pairs; no native acceptance"
+}

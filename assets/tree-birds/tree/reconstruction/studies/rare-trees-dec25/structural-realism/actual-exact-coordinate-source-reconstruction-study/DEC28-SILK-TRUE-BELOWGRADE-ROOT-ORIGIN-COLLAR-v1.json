@@ -1,0 +1,139 @@
+{
+  "scope": "Distinct true original belowgrade root-origin section and narrow continuous hypocotyl to fixed .070 fan. Actual original six roots remain; artificial roof dermal skin below genuine grade, same outer/under. Selected only, no organ support/native acceptance.",
+  "source_archive_sha256": "94d32be475493a7f8841ba9da00185bd8b504ce5ba7a1992f7dbcea505585d8a",
+  "actual_selected_source_pass": true,
+  "rows": [
+    {
+      "frame": 1.0,
+      "actual_changed_vertex_count": 3828,
+      "old_sha": "fb366262b500128ef5f5c318c0246a4dd51bfe893e29d24e2252aeefe95ac6ec",
+      "candidate_sha": "2c73c729566927a06f874cc9513313c59591e47cd9d887bd62bbb65433aa202d",
+      "actual_root0_section_ray_radius_m": [
+        0.002467738037421076,
+        0.0029167909496731585
+      ],
+      "actual_min_ordered_root_origin_angular_step_rad": 0.04728472106006798,
+      "actual_min_roof_radial_step_m": 1.963192414694212e-06,
+      "actual_min_true_roof_burial_m": 0.002073281918396992,
+      "actual_exact_outer_and_under_and_new_material_fan": true,
+      "actual_strict_screens": [
+        {
+          "actual_narrow_pairs": 23910,
+          "actual_new_pairs": 0,
+          "actual_existing_pairs": 0,
+          "witness": [],
+          "actual_min_changed_area_m2": 1.1909152444812393e-10,
+          "actual_min_roof_xy_signed_double_area_m2": 2.3743724235149174e-10
+        },
+        {
+          "actual_narrow_pairs": 22964,
+          "actual_new_pairs": 0,
+          "actual_existing_pairs": 0,
+          "witness": [],
+          "actual_min_changed_area_m2": 1.1918874619907796e-10,
+          "actual_min_roof_xy_signed_double_area_m2": 2.3763125279722304e-10
+        }
+      ],
+      "held": false
+    },
+    {
+      "frame": 2.0,
+      "actual_changed_vertex_count": 3828,
+      "old_sha": "98b337586369560b1ca1648f0e4ae993d34fa4b6df8744268b06db235087be57",
+      "candidate_sha": "16f1ba012d7d674efb0441439bf1c898f459abd3c780104d22dba8e7e9ca7b3c",
+      "actual_root0_section_ray_radius_m": [
+        0.0025302821208281483,
+        0.0029907373165237528
+      ],
+      "actual_min_ordered_root_origin_angular_step_rad": 0.04728447427697802,
+      "actual_min_roof_radial_step_m": 2.0183035558435543e-06,
+      "actual_min_true_roof_burial_m": 0.002076100450676986,
+      "actual_exact_outer_and_under_and_new_material_fan": true,
+      "actual_strict_screens": [
+        {
+          "actual_narrow_pairs": 22881,
+          "actual_new_pairs": 0,
+          "actual_existing_pairs": 0,
+          "witness": [],
+          "actual_min_changed_area_m2": 1.255458552210983e-10,
+          "actual_min_roof_xy_signed_double_area_m2": 2.502115158981634e-10
+        },
+        {
+          "actual_narrow_pairs": 22035,
+          "actual_new_pairs": 0,
+          "actual_existing_pairs": 0,
+          "witness": [],
+          "actual_min_changed_area_m2": 1.2564858500928537e-10,
+          "actual_min_roof_xy_signed_double_area_m2": 2.50416445392952e-10
+        }
+      ],
+      "held": false
+    },
+    {
+      "frame": 15.0,
+      "actual_changed_vertex_count": 3828,
+      "old_sha": "e49f8f5aec6610d50df151b45313304115432efbfc49b56012ca5d71e354ef4c",
+      "candidate_sha": "7f6e097c88c59aba0d5902c4cc324cc5c0e6d9dad0dc31ac0d5721e281641a96",
+      "actual_root0_section_ray_radius_m": [
+        0.0033433552523017378,
+        0.003952040314747138
+      ],
+      "actual_min_ordered_root_origin_angular_step_rad": 0.04728204565776917,
+      "actual_min_roof_radial_step_m": 2.734730394499986e-06,
+      "actual_min_true_roof_burial_m": 0.0021184010729126124,
+      "actual_exact_outer_and_under_and_new_material_fan": true,
+      "actual_strict_screens": [
+        {
+          "actual_narrow_pairs": 19684,
+          "actual_new_pairs": 0,
+          "actual_existing_pairs": 0,
+          "witness": [],
+          "actual_min_changed_area_m2": 2.254580580083812e-10,
+          "actual_min_roof_xy_signed_double_area_m2": 4.466374105995693e-10
+        },
+        {
+          "actual_narrow_pairs": 18993,
+          "actual_new_pairs": 0,
+          "actual_existing_pairs": 0,
+          "witness": [],
+          "actual_min_changed_area_m2": 2.2564666699238276e-10,
+          "actual_min_roof_xy_signed_double_area_m2": 4.470129210568898e-10
+        }
+      ],
+      "held": false
+    },
+    {
+      "frame": 22.0,
+      "actual_changed_vertex_count": 3828,
+      "old_sha": "b05d99f0327ab4da90ff72be616e9e0f85fe1e7060c77a26dcff8e62a362a5a3",
+      "candidate_sha": "4a3163fe7e0221371a43d4a459e06e3cf5a9f3d901b22ad37b4ddfadfefef43c",
+      "actual_root0_section_ray_radius_m": [
+        0.0037971573760161303,
+        0.004482045067479659
+      ],
+      "actual_min_ordered_root_origin_angular_step_rad": 0.04728076689510852,
+      "actual_min_roof_radial_step_m": 3.0227494042306055e-06,
+      "actual_min_true_roof_burial_m": 0.0020895398240406635,
+      "actual_exact_outer_and_under_and_new_material_fan": true,
+      "actual_strict_screens": [
+        {
+          "actual_narrow_pairs": 39790,
+          "actual_new_pairs": 0,
+          "actual_existing_pairs": 0,
+          "witness": [],
+          "actual_min_changed_area_m2": 2.840337203441955e-10,
+          "actual_min_roof_xy_signed_double_area_m2": 5.604192262188975e-10
+        },
+        {
+          "actual_narrow_pairs": 40385,
+          "actual_new_pairs": 0,
+          "actual_existing_pairs": 0,
+          "witness": [],
+          "actual_min_changed_area_m2": 2.842646995288212e-10,
+          "actual_min_roof_xy_signed_double_area_m2": 5.608776278274228e-10
+        }
+      ],
+      "held": false
+    }
+  ]
+}
