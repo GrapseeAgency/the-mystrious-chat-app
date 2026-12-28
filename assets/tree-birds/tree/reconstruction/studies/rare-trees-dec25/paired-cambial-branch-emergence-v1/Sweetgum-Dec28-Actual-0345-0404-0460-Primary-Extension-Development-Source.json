@@ -1,0 +1,3413 @@
+{
+  "actual_continuous_source_field_sha256": "136adb7b77d83fbfcad125218ef9e537f88640b94090697f307da878a5c62b31",
+  "actual_existing_source_axis_birth_roster": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    25
+  ],
+  "actual_geometry_keys": {
+    "0.345": "97146e8b2d8eb19a1b89e6a7d2bbedd933a0c46073de69162fd4eb57bdfa41a2",
+    "0.404": "d493e5b365a96f9da605b500c0d0cc99578150e8c551384f73d55a96ed71f504",
+    "0.46": "b517b0390bc2f99a96884b8c9f8212b7e0971a337277533fef20abb579de6dab"
+  },
+  "actual_later_physical_contacts_held_not_evaluated": true,
+  "actual_original_node_spacing_formula": ".36 + .58*(station+.30)/5; birth = actual axis.start+.022+t*.059; display duration 2.5 times real node clock gap",
+  "actual_prior_v6_physically_qualified_source_sha256": "ff155aa9b480885c9d244cab41799327718c9b156a988b3593831621d915d2cd",
+  "actual_proposed_source_actor_rows": [
+    {
+      "actual_first_sample_visible_age": 0.345,
+      "actual_fixed_source_rest_matrix": [
+        [
+          -0.5128587750479229,
+          -0.7857849570588498,
+          0.3457135781486831
+        ],
+        [
+          -0.4536844004900378,
+          -0.09379140082101166,
+          -0.8862130883055311
+        ],
+        [
+          0.7287978743165617,
+          -0.6113470163434628,
+          -0.30839663422224156
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_material_host_m": [
+            -0.011456344276666641,
+            -0.07829920202493668,
+            1.5317888259887695
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8829797475934261,
+          "actual_world_aabb_m": [
+            [
+              -0.15434118853728698,
+              -0.11488568033193039,
+              1.4039638424361887
+            ],
+            [
+              -0.010868861708842999,
+              -0.06081368720161998,
+              1.532481504203382
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "08227ff4415adc3ee299d561d683375543f6f97e7c1c5074d966314d55245c74",
+          "age": 0.345
+        },
+        {
+          "actual_material_host_m": [
+            -0.07188788801431656,
+            -0.197529137134552,
+            2.2194268703460693
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8829797475934261,
+          "actual_world_aabb_m": [
+            [
+              -0.2147727322749369,
+              -0.23411561544154572,
+              2.0916018867934882
+            ],
+            [
+              -0.07130040544649292,
+              -0.1800436223112353,
+              2.2201195485606817
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "ba8e2ccc1128dc6ad19ba66d50858599e23ee94260d003957c11f1b18fbe9838",
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            -0.1438784897327423,
+            -0.3362896144390106,
+            2.9467971324920654
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8829797475934261,
+          "actual_world_aabb_m": [
+            [
+              -0.2867633339933626,
+              -0.37287609274600436,
+              2.8189721489394843
+            ],
+            [
+              -0.14329100716491866,
+              -0.31880409961569395,
+              2.947489810706678
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "6c9b28ad2ca2d849d9c43927437e153021f85e4d3b233485f9f254a586f8e863",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.31972119479898214,
+        "branch": 15,
+        "host": 9168,
+        "index": 50135,
+        "kind": "leaf",
+        "phase": 0.9998440759975443,
+        "roll": -0.09697898189318441,
+        "scale": 0.8829797475934261,
+        "source_station": 0,
+        "source_template_actor": 50098,
+        "spin": 16.659442434874435,
+        "spur": 0,
+        "tilt": -0.5374851564255836,
+        "variant": 0
+      },
+      "actual_source_material_ring": 11,
+      "actual_source_material_side": 13
+    },
+    {
+      "actual_first_sample_visible_age": 0.345,
+      "actual_fixed_source_rest_matrix": [
+        [
+          0.0012699138176740163,
+          0.8512794920004129,
+          -0.5247109812252975
+        ],
+        [
+          0.10220255404409738,
+          -0.5220742922565763,
+          -0.846754433889577
+        ],
+        [
+          -0.9947627984930675,
+          -0.052551497260436654,
+          -0.08766592764539292
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_material_host_m": [
+            -0.012044018134474754,
+            -0.09967324882745743,
+            1.5520350933074951
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.9221927241588065,
+          "actual_world_aabb_m": [
+            [
+              -0.01258203065051081,
+              -0.2015070595871371,
+              1.4833871289782212
+            ],
+            [
+              0.1346392916852285,
+              -0.09877026946462328,
+              1.610519616475874
+            ]
+          ],
+          "actual_world_vertex_count": 5229,
+          "actual_world_vertex_sha256": "b8b62035bc832c43bfd77243ce7b2f98fc7aba0a4c1143c104419ff7f55a5ccd",
+          "age": 0.345
+        },
+        {
+          "actual_material_host_m": [
+            -0.07598601281642914,
+            -0.2521311044692993,
+            2.270625114440918
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.9221927241588065,
+          "actual_world_aabb_m": [
+            [
+              -0.07652402533246519,
+              -0.353964915228979,
+              2.201977150111644
+            ],
+            [
+              0.07069729700327412,
+              -0.2512281251064652,
+              2.329109637609297
+            ]
+          ],
+          "actual_world_vertex_count": 5229,
+          "actual_world_vertex_sha256": "92faae02fc6fefd94a7dad5ed99a992513970b226b330657469e7bcc55089c66",
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            -0.1533481776714325,
+            -0.4295397400856018,
+            3.0336906909942627
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.9221927241588065,
+          "actual_world_aabb_m": [
+            [
+              -0.15388619018746855,
+              -0.5313735508452815,
+              2.9650427266649886
+            ],
+            [
+              -0.006664867851729234,
+              -0.4286367607227677,
+              3.0921752141626415
+            ]
+          ],
+          "actual_world_vertex_count": 5229,
+          "actual_world_vertex_sha256": "e1e3f732a66446f51d3f1edd8fceec6ee85bc821fdbb1b153a9d4cfd169947c0",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.3265651947989821,
+        "branch": 15,
+        "host": 9215,
+        "index": 50136,
+        "kind": "leaf",
+        "phase": 0.044768911850604276,
+        "roll": 0.15499559163364474,
+        "scale": 0.9221927241588065,
+        "source_station": 1,
+        "source_template_actor": 50099,
+        "spin": 19.059405664603087,
+        "spur": 0,
+        "tilt": 0.9267182973910417,
+        "variant": 1
+      },
+      "actual_source_material_ring": 14,
+      "actual_source_material_side": 0
+    },
+    {
+      "actual_first_sample_visible_age": 0.345,
+      "actual_fixed_source_rest_matrix": [
+        [
+          -0.025149875531270755,
+          -0.4767908266443134,
+          0.8786569247371776
+        ],
+        [
+          0.560665807090493,
+          0.7209622765594588,
+          0.40726803034091513
+        ],
+        [
+          -0.8276601576252949,
+          0.50287563413436,
+          0.24918820211566545
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_material_host_m": [
+            -0.03273054212331772,
+            -0.11910472810268402,
+            1.5761120319366455
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.6135219133821697,
+          "actual_world_aabb_m": [
+            [
+              -0.09153286645611924,
+              -0.11965687680171552,
+              1.5754525681239846
+            ],
+            [
+              -0.03207090262262715,
+              -0.0017178316842333952,
+              1.6764694272365424
+            ]
+          ],
+          "actual_world_vertex_count": 5153,
+          "actual_world_vertex_sha256": "794be72f7eb2d0a032e0208cee6a4a494433b82b549d45ff6277c85706414c32",
+          "age": 0.345
+        },
+        {
+          "actual_material_host_m": [
+            -0.12769395112991333,
+            -0.30373328924179077,
+            2.332139730453491
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8126421423852471,
+          "actual_world_aabb_m": [
+            [
+              -0.20558073199420823,
+              -0.3044646393238484,
+              2.3312662358417144
+            ],
+            [
+              -0.12682022381007235,
+              -0.1482481518526995,
+              2.465068395170818
+            ]
+          ],
+          "actual_world_vertex_count": 5153,
+          "actual_world_vertex_sha256": "7543d0339070eb5f09a0026ab616d5535f043b5312f705767d122a4aa229dd5c",
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            -0.2405564934015274,
+            -0.5195343494415283,
+            3.1387035846710205
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8126421423852471,
+          "actual_world_aabb_m": [
+            [
+              -0.3184432742658223,
+              -0.5202656995235859,
+              3.1378300900592437
+            ],
+            [
+              -0.23968276608168643,
+              -0.364049212052437,
+              3.271632249388347
+            ]
+          ],
+          "actual_world_vertex_count": 5153,
+          "actual_world_vertex_sha256": "39b2ebf1dc8b7b500e42afbaf9d96beb1340c20e2e952b0cfb24582272a40494",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.3334091947989821,
+        "branch": 15,
+        "host": 9303,
+        "index": 50137,
+        "kind": "leaf",
+        "phase": 0.1324887465172424,
+        "roll": 0.0662800235694099,
+        "scale": 0.8126421423852471,
+        "source_station": 2,
+        "source_template_actor": 50100,
+        "spin": 21.459368894331742,
+        "spur": 0,
+        "tilt": 0.39014857998525004,
+        "variant": 2
+      },
+      "actual_source_material_ring": 18,
+      "actual_source_material_side": 8
+    },
+    {
+      "actual_first_sample_visible_age": 0.345,
+      "actual_fixed_source_rest_matrix": [
+        [
+          0.018774707878214707,
+          -0.36346893061612184,
+          0.9314171175262242
+        ],
+        [
+          -0.8375568572741362,
+          -0.5144762067648749,
+          -0.18388241760945329
+        ],
+        [
+          0.5460274912283808,
+          -0.7766624550920417,
+          -0.31408503573593266
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_material_host_m": [
+            -0.04199168086051941,
+            -0.14158648252487183,
+            1.5889618396759033
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.16290854148792042,
+          "actual_world_aabb_m": [
+            [
+              -0.051728343070290755,
+              -0.16318956536172347,
+              1.5629519014108677
+            ],
+            [
+              -0.0418421268557569,
+              -0.14136945104499798,
+              1.589053425213361
+            ]
+          ],
+          "actual_world_vertex_count": 5371,
+          "actual_world_vertex_sha256": "85406b1c0d890d3daa14987aa9ba15ea58a55d89a9e4eef9432c2b3e528eefc9",
+          "age": 0.345
+        },
+        {
+          "actual_material_host_m": [
+            -0.15182456374168396,
+            -0.3606022298336029,
+            2.3663840293884277
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8656391030120858,
+          "actual_world_aabb_m": [
+            [
+              -0.20356178675416242,
+              -0.47539346839229246,
+              2.2281762999256074
+            ],
+            [
+              -0.1510298859835255,
+              -0.3594490003353367,
+              2.366870682953487
+            ]
+          ],
+          "actual_world_vertex_count": 5371,
+          "actual_world_vertex_sha256": "2911237fb1c517f37600d5e015f95bcdc43f21fd79754a613b79ae3c0582452f",
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            -0.2822193503379822,
+            -0.6160406470298767,
+            3.1985771656036377
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8656391030120858,
+          "actual_world_aabb_m": [
+            [
+              -0.33395657335046064,
+              -0.7308318855885663,
+              3.0603694361408174
+            ],
+            [
+              -0.28142467257982373,
+              -0.6148874175316106,
+              3.199063819168697
+            ]
+          ],
+          "actual_world_vertex_count": 5371,
+          "actual_world_vertex_sha256": "990b60c8a17ce2606c51e943fc9c6b86e179cea3cc787fede736a641a4af4a2e",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.34025319479898214,
+        "branch": 15,
+        "host": 9370,
+        "index": 50138,
+        "kind": "leaf",
+        "phase": 0.9295640820512269,
+        "roll": -0.38820306383987996,
+        "scale": 0.8656391030120858,
+        "source_station": 3,
+        "source_template_actor": 50101,
+        "spin": 23.859332124060394,
+        "spur": 0,
+        "tilt": 0.6405876038301999,
+        "variant": 3
+      },
+      "actual_source_material_ring": 21,
+      "actual_source_material_side": 15
+    },
+    {
+      "actual_first_sample_visible_age": 0.404,
+      "actual_fixed_source_rest_matrix": [
+        [
+          0.3665794865724486,
+          0.8282930404743426,
+          0.4237335473219573
+        ],
+        [
+          0.5324671241659094,
+          0.18670243698180444,
+          -0.8256033925000197
+        ],
+        [
+          -0.7629536301157275,
+          0.528273451090271,
+          -0.3725975297373956
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_material_host_m": [
+            -0.16772082448005676,
+            -0.4067140519618988,
+            2.416353464126587
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8967947411678412,
+          "actual_world_aabb_m": [
+            [
+              -0.16824752974636814,
+              -0.4158118127946929,
+              2.4156169774651763
+            ],
+            [
+              -0.02165906238314108,
+              -0.35417524503056863,
+              2.5314535240959715
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "ac5d01a51669adf77804801f2aa26669ccaa97de1a53b4147bd5beea582fce6c",
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            -0.3101104497909546,
+            -0.6956509351730347,
+            3.2835865020751953
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8967947411678412,
+          "actual_world_aabb_m": [
+            [
+              -0.31063715505726597,
+              -0.7047486960058288,
+              3.2828500154137847
+            ],
+            [
+              -0.1640486876940389,
+              -0.6431121282417045,
+              3.39868656204458
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "5f746c732473f3b67c8f690caa4cc93ffb5b27e6b8d497c9a71ba965755427e2",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.34709719479898216,
+        "branch": 15,
+        "host": 9418,
+        "index": 50139,
+        "kind": "leaf",
+        "phase": 0.4512707485130094,
+        "roll": -0.3892037464403425,
+        "scale": 0.8967947411678412,
+        "source_station": 4,
+        "source_template_actor": 50102,
+        "spin": 26.25929535378905,
+        "spur": 0,
+        "tilt": 0.6952484121288115,
+        "variant": 0
+      },
+      "actual_source_material_ring": 24,
+      "actual_source_material_side": 3
+    },
+    {
+      "actual_first_sample_visible_age": 0.345,
+      "actual_fixed_source_rest_matrix": [
+        [
+          0.8705996614815965,
+          -0.48784403660374454,
+          0.06375284604073363
+        ],
+        [
+          0.4860966625405476,
+          0.8329152041447425,
+          -0.26450387023910016
+        ],
+        [
+          0.07593592097992984,
+          0.2612670255785949,
+          0.9622750528046768
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_material_host_m": [
+            0.2137182503938675,
+            0.0940188392996788,
+            1.6712210178375244
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8382092800404775,
+          "actual_world_aabb_m": [
+            [
+              0.10574234349277317,
+              0.09352374675140955,
+              1.6704164716272139
+            ],
+            [
+              0.21450374760558216,
+              0.23542661017577016,
+              1.716559511559455
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "942ac4c30820ff04aff5bd6ea3b2c4684a617d3d87f7462d55c28a3e53c754a3",
+          "age": 0.345
+        },
+        {
+          "actual_material_host_m": [
+            0.4886190891265869,
+            0.2105778008699417,
+            2.4554882049560547
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8829797475934261,
+          "actual_world_aabb_m": [
+            [
+              0.3748759687723294,
+              0.21005626441870479,
+              2.4546406862914165
+            ],
+            [
+              0.4894465413467552,
+              0.3595384492534703,
+              2.5032483201159863
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "b382092423ccf7e944d1fd71f0e5c9df90631e25931ee52ba142bfbe90f64183",
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            0.8067903518676758,
+            0.33878955245018005,
+            3.2895636558532715
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8829797475934261,
+          "actual_world_aabb_m": [
+            [
+              0.6930472315134183,
+              0.33826801599894313,
+              3.2887161371886333
+            ],
+            [
+              0.807617804087844,
+              0.4877502008337086,
+              3.337323771013203
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "476567c511fae727ac20186f0f80c424b377a5080e3ecf13685e6baf75a539b2",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.3302229419699719,
+        "branch": 16,
+        "host": 9736,
+        "index": 50140,
+        "kind": "leaf",
+        "phase": 0.9998440759975443,
+        "roll": -0.09697898189318441,
+        "scale": 0.8829797475934261,
+        "source_station": 0,
+        "source_template_actor": 50098,
+        "spin": 19.205484785757356,
+        "spur": 0,
+        "tilt": -0.5374851564255836,
+        "variant": 0
+      },
+      "actual_source_material_ring": 11,
+      "actual_source_material_side": 1
+    },
+    {
+      "actual_first_sample_visible_age": 0.345,
+      "actual_fixed_source_rest_matrix": [
+        [
+          -0.9841660553881281,
+          0.06053874520541784,
+          0.16659002296273748
+        ],
+        [
+          0.04023137526571834,
+          -0.8390389679727008,
+          0.5425818340743946
+        ],
+        [
+          0.1726227443473218,
+          0.5406927690955915,
+          0.823318114450144
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_material_host_m": [
+            0.24870900809764862,
+            0.09733663499355316,
+            1.6910371780395508
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.4109029149039003,
+          "actual_world_aabb_m": [
+            [
+              0.22401887484051933,
+              0.03296125784261328,
+              1.6906863803288348
+            ],
+            [
+              0.2798553833342762,
+              0.09759069464526726,
+              1.7387627318834085
+            ]
+          ],
+          "actual_world_vertex_count": 5229,
+          "actual_world_vertex_sha256": "55cb4204d2c062d5c91591bd355be35dfbedb415c5e933259b99ecf8c89c562b",
+          "age": 0.345
+        },
+        {
+          "actual_material_host_m": [
+            0.5899370908737183,
+            0.22401130199432373,
+            2.513120412826538
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.9221927241588065,
+          "actual_world_aabb_m": [
+            [
+              0.5345248257804879,
+              0.07953312413213909,
+              2.5123331146966392
+            ],
+            [
+              0.6598391518845426,
+              0.22458149011861062,
+              2.6202312580283746
+            ]
+          ],
+          "actual_world_vertex_count": 5229,
+          "actual_world_vertex_sha256": "ac92164828d68247b9460c32d4690a93e8be27e1f810105d6b2ec3bd932a6069",
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            0.9845412373542786,
+            0.37465691566467285,
+            3.3915677070617676
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.9221927241588065,
+          "actual_world_aabb_m": [
+            [
+              0.9291289722610482,
+              0.2301787378024882,
+              3.3907804089318687
+            ],
+            [
+              1.0544432983651029,
+              0.37522710378895974,
+              3.498678552263604
+            ]
+          ],
+          "actual_world_vertex_count": 5229,
+          "actual_world_vertex_sha256": "83a5da95c18fbaecd96aa35d85cf7a0046abea5229ec1c3487b2d859e4f2efa1",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.33706694196997183,
+        "branch": 16,
+        "host": 9803,
+        "index": 50141,
+        "kind": "leaf",
+        "phase": 0.044768911850604276,
+        "roll": 0.15499559163364474,
+        "scale": 0.9221927241588065,
+        "source_station": 1,
+        "source_template_actor": 50099,
+        "spin": 21.605448015486008,
+        "spur": 0,
+        "tilt": 0.9267182973910417,
+        "variant": 1
+      },
+      "actual_source_material_ring": 14,
+      "actual_source_material_side": 8
+    },
+    {
+      "actual_first_sample_visible_age": 0.404,
+      "actual_fixed_source_rest_matrix": [
+        [
+          0.6498661306953623,
+          0.326764545426205,
+          0.686220769160657
+        ],
+        [
+          -0.7448481607819883,
+          0.45347161283918336,
+          0.48945348474468825
+        ],
+        [
+          -0.15124559350515798,
+          -0.8292095200861088,
+          0.5380858130854568
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.00945783043538177,
+          "age": 0.345
+        },
+        {
+          "actual_material_host_m": [
+            0.7076326012611389,
+            0.29658907651901245,
+            2.569505214691162
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8126421423852471,
+          "actual_world_aabb_m": [
+            [
+              0.6992222616578566,
+              0.29580297989585064,
+              2.423136202373126
+            ],
+            [
+              0.802607914972126,
+              0.41781359417964736,
+              2.5699959788797626
+            ]
+          ],
+          "actual_world_vertex_count": 5153,
+          "actual_world_vertex_sha256": "c482b399bef4f9000f7af448e01de0f926b677fc67ee43fc445e5353e2e5fc6d",
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            1.194698452949524,
+            0.4974827170372009,
+            3.5000734329223633
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8126421423852471,
+          "actual_world_aabb_m": [
+            [
+              1.1862881133462417,
+              0.4966966204140391,
+              3.3537044206043274
+            ],
+            [
+              1.2896737666605111,
+              0.6187072346978358,
+              3.500564197110964
+            ]
+          ],
+          "actual_world_vertex_count": 5153,
+          "actual_world_vertex_sha256": "15ca5b74f0cd62af49887e695379bf4a0ea47464ce84ed07ed0062b80f998f66",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.34391094196997185,
+        "branch": 16,
+        "host": 9891,
+        "index": 50142,
+        "kind": "leaf",
+        "phase": 0.1324887465172424,
+        "roll": 0.0662800235694099,
+        "scale": 0.8126421423852471,
+        "source_station": 2,
+        "source_template_actor": 50100,
+        "spin": 24.005411245214663,
+        "spur": 0,
+        "tilt": 0.39014857998525004,
+        "variant": 2
+      },
+      "actual_source_material_ring": 18,
+      "actual_source_material_side": 16
+    },
+    {
+      "actual_first_sample_visible_age": 0.404,
+      "actual_fixed_source_rest_matrix": [
+        [
+          0.4377062164184646,
+          -0.6016561171119766,
+          0.6681490738228794
+        ],
+        [
+          0.8710290522325805,
+          0.09945167880091256,
+          -0.481058991965115
+        ],
+        [
+          0.22298353812657243,
+          0.7925397657691501,
+          0.5675905755023914
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_material_host_m": [
+            0.7808366417884827,
+            0.32969310879707336,
+            2.6391730308532715
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8656391030120858,
+          "actual_world_aabb_m": [
+            [
+              0.6742241801799186,
+              0.2902322560475217,
+              2.638714905382103
+            ],
+            [
+              0.7815235429445041,
+              0.3894950700292383,
+              2.765044825144158
+            ]
+          ],
+          "actual_world_vertex_count": 5371,
+          "actual_world_vertex_sha256": "427f0ecd16358f0ac620e0abdf413ea97f27adb62b207133b4decab888c146c8",
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            1.3295550346374512,
+            0.5586802959442139,
+            3.618757963180542
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8656391030120858,
+          "actual_world_aabb_m": [
+            [
+              1.2229425730288872,
+              0.5192194431946622,
+              3.6182998377093734
+            ],
+            [
+              1.3302419357934725,
+              0.6184822571763787,
+              3.7446297574714285
+            ]
+          ],
+          "actual_world_vertex_count": 5371,
+          "actual_world_vertex_sha256": "72db3c1efce8320decaab99939d2bf2388acdd606897ab1da14f89596bc34adc",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.35075494196997187,
+        "branch": 16,
+        "host": 9939,
+        "index": 50143,
+        "kind": "leaf",
+        "phase": 0.9295640820512269,
+        "roll": -0.38820306383987996,
+        "scale": 0.8656391030120858,
+        "source_station": 3,
+        "source_template_actor": 50101,
+        "spin": 26.405374474943315,
+        "spur": 0,
+        "tilt": 0.6405876038301999,
+        "variant": 3
+      },
+      "actual_source_material_ring": 21,
+      "actual_source_material_side": 4
+    },
+    {
+      "actual_first_sample_visible_age": 0.404,
+      "actual_fixed_source_rest_matrix": [
+        [
+          -0.746437223348616,
+          0.4485447170707698,
+          0.49156800993098765
+        ],
+        [
+          -0.5363279272634373,
+          -0.8427889099776995,
+          -0.04537849331904362
+        ],
+        [
+          0.3939337838227557,
+          -0.29751384842811,
+          0.8696560722242915
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_material_host_m": [
+            0.8644868731498718,
+            0.3519703149795532,
+            2.688992738723755
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8967947411678412,
+          "actual_world_aabb_m": [
+            [
+              0.8637663299387555,
+              0.19631079918278618,
+              2.629272498181648
+            ],
+            [
+              0.9710318260086935,
+              0.3524149089161391,
+              2.6899086481833736
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "ac63cf08641176b9f2765d048f5a04f740aba01539ba16eae516213ce02957c4",
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            1.4769487380981445,
+            0.600550651550293,
+            3.7112960815429688
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8967947411678412,
+          "actual_world_aabb_m": [
+            [
+              1.4762281948870282,
+              0.4448911357535259,
+              3.651575841000862
+            ],
+            [
+              1.5834936909569663,
+              0.6009952454868789,
+              3.7122119910025875
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "9dd23e95353775c1886ebb94e3046b7268c28b45d8a5528ffd24e60c86420a42",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.3575989419699719,
+        "branch": 16,
+        "host": 10006,
+        "index": 50144,
+        "kind": "leaf",
+        "phase": 0.4512707485130094,
+        "roll": -0.3892037464403425,
+        "scale": 0.8967947411678412,
+        "source_station": 4,
+        "source_template_actor": 50102,
+        "spin": 28.80533770467197,
+        "spur": 0,
+        "tilt": 0.6952484121288115,
+        "variant": 0
+      },
+      "actual_source_material_ring": 24,
+      "actual_source_material_side": 11
+    },
+    {
+      "actual_first_sample_visible_age": 0.345,
+      "actual_fixed_source_rest_matrix": [
+        [
+          0.09891828436176539,
+          0.4977086228669213,
+          0.8616851511676629
+        ],
+        [
+          0.20441390660519104,
+          0.8373016174791585,
+          -0.5070906784325556
+        ],
+        [
+          -0.9738737740617772,
+          0.22630096794025872,
+          -0.018914124456947633
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_material_host_m": [
+            -0.06943892687559128,
+            0.07643643766641617,
+            1.6485540866851807
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8829797475934261,
+          "actual_world_aabb_m": [
+            [
+              -0.07018877019249797,
+              0.07599597102369159,
+              1.6192966214701927
+            ],
+            [
+              0.014543185853882395,
+              0.21270272936389942,
+              1.7276529913626717
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "fa6612e814045ca5692dacdcdf7c74802835f793761e9a59dc5112c1e80673ff",
+          "age": 0.345
+        },
+        {
+          "actual_material_host_m": [
+            -0.19598548114299774,
+            0.14640288054943085,
+            2.3438329696655273
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8829797475934261,
+          "actual_world_aabb_m": [
+            [
+              -0.19673532445990444,
+              0.14596241390670628,
+              2.314575504450539
+            ],
+            [
+              -0.11200336841352407,
+              0.2826691722469141,
+              2.422931874343018
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "88e4ef382fa1e56eeb8460ca6023ae337ba680a6b4856aa92050ef5e6020066f",
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            -0.34283992648124695,
+            0.22446903586387634,
+            3.0711326599121094
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8829797475934261,
+          "actual_world_aabb_m": [
+            [
+              -0.34358976979815364,
+              0.22402856922115177,
+              3.041875194697121
+            ],
+            [
+              -0.2588578137517733,
+              0.3607353275613596,
+              3.1502315645896
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "ff37a327771a33035f58ff64953803eaee85637dd74684ad4cd6cbdd5c07ca4c",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.31256366039976724,
+        "branch": 17,
+        "host": 10324,
+        "index": 50145,
+        "kind": "leaf",
+        "phase": 0.9998440759975443,
+        "roll": -0.09697898189318441,
+        "scale": 0.8829797475934261,
+        "source_station": 0,
+        "source_template_actor": 50098,
+        "spin": 21.79854137935756,
+        "spur": 0,
+        "tilt": -0.5374851564255836,
+        "variant": 0
+      },
+      "actual_source_material_ring": 11,
+      "actual_source_material_side": 9
+    },
+    {
+      "actual_first_sample_visible_age": 0.345,
+      "actual_fixed_source_rest_matrix": [
+        [
+          0.5032223233981812,
+          -0.5443286432801553,
+          -0.6711733169148799
+        ],
+        [
+          0.5078301452222728,
+          -0.442143219600192,
+          0.7393361325980911
+        ],
+        [
+          -0.6991965652356009,
+          -0.712892489416435,
+          0.05393015572364321
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_material_host_m": [
+            -0.09881923347711563,
+            0.08603228628635406,
+            1.652566909790039
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.9221927241588065,
+          "actual_world_aabb_m": [
+            [
+              -0.2245072043728777,
+              -0.014048925551581201,
+              1.490647324585559
+            ],
+            [
+              -0.09796272045528336,
+              0.08696028140320948,
+              1.6532114419663972
+            ]
+          ],
+          "actual_world_vertex_count": 5229,
+          "actual_world_vertex_sha256": "d300ba6830e91fca133eaca546c4ea468fed6c889648a73761ec42c543f10dbd",
+          "age": 0.345
+        },
+        {
+          "actual_material_host_m": [
+            -0.2654784023761749,
+            0.17079591751098633,
+            2.354370355606079
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.9221927241588065,
+          "actual_world_aabb_m": [
+            [
+              -0.391166373271937,
+              0.07071470567305106,
+              2.192450770401599
+            ],
+            [
+              -0.26462188935434267,
+              0.17172391262784173,
+              2.355014887782437
+            ]
+          ],
+          "actual_world_vertex_count": 5229,
+          "actual_world_vertex_sha256": "a27b1d7db7505ae119a898ebb998e6117275bf7314744fc584a24a400cfcf6d7",
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            -0.4578941762447357,
+            0.26656636595726013,
+            3.0896356105804443
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.9221927241588065,
+          "actual_world_aabb_m": [
+            [
+              -0.5835821471404978,
+              0.16648515411932485,
+              2.927716025375964
+            ],
+            [
+              -0.45703766322290346,
+              0.26749436107411556,
+              3.0902801427568023
+            ]
+          ],
+          "actual_world_vertex_count": 5229,
+          "actual_world_vertex_sha256": "f5219722fd3312e6a34af02e082c302702423299a861d28c3403e249f028e29f",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.3194076603997672,
+        "branch": 17,
+        "host": 10392,
+        "index": 50146,
+        "kind": "leaf",
+        "phase": 0.044768911850604276,
+        "roll": 0.15499559163364474,
+        "scale": 0.9221927241588065,
+        "source_station": 1,
+        "source_template_actor": 50099,
+        "spin": 24.19850460908621,
+        "spur": 0,
+        "tilt": 0.9267182973910417,
+        "variant": 1
+      },
+      "actual_source_material_ring": 14,
+      "actual_source_material_side": 17
+    },
+    {
+      "actual_first_sample_visible_age": 0.345,
+      "actual_fixed_source_rest_matrix": [
+        [
+          -0.12666944950152242,
+          0.07197971588711316,
+          0.9893299606621603
+        ],
+        [
+          0.945901596153953,
+          -0.2915723151247699,
+          0.1423227158474215
+        ],
+        [
+          0.29870557570354334,
+          0.9538367289812194,
+          -0.03115242350158931
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_material_host_m": [
+            -0.12550875544548035,
+            0.11235449463129044,
+            1.6678571701049805
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8126421423852471,
+          "actual_world_aabb_m": [
+            [
+              -0.12942814692137314,
+              0.010929402254411802,
+              1.6675828046383092
+            ],
+            [
+              -0.10084386723482384,
+              0.14024939462350688,
+              1.8460898528637713
+            ]
+          ],
+          "actual_world_vertex_count": 5153,
+          "actual_world_vertex_sha256": "15984d3e3db0570fca5d8bf18fb82c57f69279208d2fac53aec581f255f59bfc",
+          "age": 0.345
+        },
+        {
+          "actual_material_host_m": [
+            -0.330106258392334,
+            0.23378616571426392,
+            2.389840841293335
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8126421423852471,
+          "actual_world_aabb_m": [
+            [
+              -0.33402564986822675,
+              0.13236107333738528,
+              2.3895664758266637
+            ],
+            [
+              -0.3054413701816775,
+              0.26168106570648036,
+              2.5680735240521257
+            ]
+          ],
+          "actual_world_vertex_count": 5153,
+          "actual_world_vertex_sha256": "9842c61d7f93f4f457148070ce1e0edf590e1846462139cc263be1cde7182edc",
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            -0.5664099454879761,
+            0.3715941607952118,
+            3.1476476192474365
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8126421423852471,
+          "actual_world_aabb_m": [
+            [
+              -0.5703293369638689,
+              0.27016906841833316,
+              3.1473732537807653
+            ],
+            [
+              -0.5417450572773196,
+              0.39948906078742824,
+              3.3258803020062273
+            ]
+          ],
+          "actual_world_vertex_count": 5153,
+          "actual_world_vertex_sha256": "63b8c0c104d3de749844829d0ff7bce38bb30497188f65177691484a3484d97a",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.3262516603997672,
+        "branch": 17,
+        "host": 10459,
+        "index": 50147,
+        "kind": "leaf",
+        "phase": 0.1324887465172424,
+        "roll": 0.0662800235694099,
+        "scale": 0.8126421423852471,
+        "source_station": 2,
+        "source_template_actor": 50100,
+        "spin": 26.598467838814866,
+        "spur": 0,
+        "tilt": 0.39014857998525004,
+        "variant": 2
+      },
+      "actual_source_material_ring": 18,
+      "actual_source_material_side": 4
+    },
+    {
+      "actual_first_sample_visible_age": 0.345,
+      "actual_fixed_source_rest_matrix": [
+        [
+          0.8844918095959888,
+          0.4156346885526318,
+          0.21194821166825087
+        ],
+        [
+          -0.4362816103380718,
+          0.5758501533672019,
+          0.6914151844932166
+        ],
+        [
+          0.1653257246723321,
+          -0.7040201748094486,
+          0.6906685154419893
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_material_host_m": [
+            -0.14284563064575195,
+            0.1356666535139084,
+            1.6722779273986816
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.6740105986306378,
+          "actual_world_aabb_m": [
+            [
+              -0.153066450326002,
+              0.13511676318581267,
+              1.5882346458576513
+            ],
+            [
+              -0.06254127903529673,
+              0.21710840110845508,
+              1.6727692195656492
+            ]
+          ],
+          "actual_world_vertex_count": 5371,
+          "actual_world_vertex_sha256": "7880750c181445f58ffeb9457ba7f683646161b1e3b095dc84f450a325e37d62",
+          "age": 0.345
+        },
+        {
+          "actual_material_host_m": [
+            -0.37186095118522644,
+            0.2893480062484741,
+            2.401341676712036
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8656391030120858,
+          "actual_world_aabb_m": [
+            [
+              -0.38498766046551836,
+              0.288641776151596,
+              2.2934039810805795
+            ],
+            [
+              -0.2687252037099318,
+              0.39394452369005534,
+              2.4019726485566846
+            ]
+          ],
+          "actual_world_vertex_count": 5371,
+          "actual_world_vertex_sha256": "a64ed4fc1aa9e4a79fcbebf56f2f53eb77827ccaa42024249d2e96793474538f",
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            -0.6362922787666321,
+            0.46401017904281616,
+            3.1677486896514893
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8656391030120858,
+          "actual_world_aabb_m": [
+            [
+              -0.649418988046924,
+              0.463303948945938,
+              3.0598109940200326
+            ],
+            [
+              -0.5331565312913374,
+              0.5686066964843974,
+              3.1683796614961377
+            ]
+          ],
+          "actual_world_vertex_count": 5371,
+          "actual_world_vertex_sha256": "1e589336d40cb67796635374befbb66bdaa64f13e37cb893d506b28143fc6a53",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.33309566039976723,
+        "branch": 17,
+        "host": 10527,
+        "index": 50148,
+        "kind": "leaf",
+        "phase": 0.9295640820512269,
+        "roll": -0.38820306383987996,
+        "scale": 0.8656391030120858,
+        "source_station": 3,
+        "source_template_actor": 50101,
+        "spin": 28.998431068543518,
+        "spur": 0,
+        "tilt": 0.6405876038301999,
+        "variant": 3
+      },
+      "actual_source_material_ring": 21,
+      "actual_source_material_side": 12
+    },
+    {
+      "actual_first_sample_visible_age": 0.345,
+      "actual_fixed_source_rest_matrix": [
+        [
+          -0.2726473163966225,
+          -0.8304523400062008,
+          0.4858110248233826
+        ],
+        [
+          0.23757886322372024,
+          -0.5474169530921841,
+          -0.802428167013468
+        ],
+        [
+          0.9323195399706286,
+          -0.10336145531819312,
+          0.3465496861107513
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_material_host_m": [
+            -0.15987209975719452,
+            0.155759796500206,
+            1.6817913055419922
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.18892864408245696,
+          "actual_world_aabb_m": [
+            [
+              -0.18948540693281762,
+              0.13478761150308088,
+              1.6685974859770636
+            ],
+            [
+              -0.1597691719771917,
+              0.15592992380167797,
+              1.6899433271599194
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "1999f62cbe3aae9565cbd6239699539ad05bd499438e621a004c82e1c5b17a99",
+          "age": 0.345
+        },
+        {
+          "actual_material_host_m": [
+            -0.412391722202301,
+            0.33795416355133057,
+            2.4239230155944824
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8967947411678412,
+          "actual_world_aabb_m": [
+            [
+              -0.5529583275080375,
+              0.2384046997441783,
+              2.361295413204126
+            ],
+            [
+              -0.4119031510156772,
+              0.3387617132483609,
+              2.4626185249617807
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "35467a90e6ff10260f7466530c59b7109dcc15f1726f03c39b2a69b5026974f2",
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            -0.7036604285240173,
+            0.5455703735351562,
+            3.205218553543091
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8967947411678412,
+          "actual_world_aabb_m": [
+            [
+              -0.8442270338297538,
+              0.446020909728004,
+              3.1425909511527346
+            ],
+            [
+              -0.7031718573373935,
+              0.5463779232321866,
+              3.243914062910389
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "40022498bd856e4233837c4b4a3f3856dc9de4d8f507c573156ff3f749844b3e",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.3399396603997672,
+        "branch": 17,
+        "host": 10594,
+        "index": 50149,
+        "kind": "leaf",
+        "phase": 0.4512707485130094,
+        "roll": -0.3892037464403425,
+        "scale": 0.8967947411678412,
+        "source_station": 4,
+        "source_template_actor": 50102,
+        "spin": 31.398394298272173,
+        "spur": 0,
+        "tilt": 0.6952484121288115,
+        "variant": 0
+      },
+      "actual_source_material_ring": 24,
+      "actual_source_material_side": 19
+    },
+    {
+      "actual_first_sample_visible_age": 0.404,
+      "actual_fixed_source_rest_matrix": [
+        [
+          0.15226619353773574,
+          0.8647179626689772,
+          0.47862078030852606
+        ],
+        [
+          -0.8792823113197735,
+          -0.10261100078409163,
+          0.4651167590167486
+        ],
+        [
+          0.45130657352368103,
+          -0.49166434440144297,
+          0.7447070223508127
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_material_host_m": [
+            0.16946084797382355,
+            -0.04767480120062828,
+            2.4845147132873535
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.043446702662867244,
+          "actual_world_aabb_m": [
+            [
+              0.16944176076582385,
+              -0.050568252602037796,
+              2.4800121507704294
+            ],
+            [
+              0.176328229559299,
+              -0.04586094516488361,
+              2.4845543577807288
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "c489fbed24af261c792c5458e9f6ea4fa0469c26a86c7917857ba0d41e375f8f",
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            0.32483458518981934,
+            -0.2113085389137268,
+            3.363281011581421
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8829797475934261,
+          "actual_world_aabb_m": [
+            [
+              0.3244466704098965,
+              -0.2701129781807368,
+              3.2717741475147197
+            ],
+            [
+              0.46440234263331803,
+              -0.17444502462035122,
+              3.364086717943661
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "a87810e1647de33938a27fda57eb4d8c64158a3cda60a2b219577ec34437f71d",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.4017036046128213,
+        "branch": 18,
+        "host": 10912,
+        "index": 50150,
+        "kind": "leaf",
+        "phase": 0.9998440759975443,
+        "roll": -0.09697898189318441,
+        "scale": 0.8829797475934261,
+        "source_station": 0,
+        "source_template_actor": 50098,
+        "spin": 24.327679127738396,
+        "spur": 0,
+        "tilt": -0.5374851564255836,
+        "variant": 0
+      },
+      "actual_source_material_ring": 11,
+      "actual_source_material_side": 17
+    },
+    {
+      "actual_first_sample_visible_age": 0.46,
+      "actual_fixed_source_rest_matrix": [
+        [
+          0.18556906524110955,
+          -0.4522414567636002,
+          0.8723770898011234
+        ],
+        [
+          0.8688832867422237,
+          0.490146844781833,
+          0.06926690819175065
+        ],
+        [
+          -0.45891824549212634,
+          0.7451400776597311,
+          0.4839011351708922
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            0.3321801424026489,
+            -0.2784039378166199,
+            3.4334864616394043
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.9221927241588065,
+          "actual_world_aabb_m": [
+            [
+              0.248709967743026,
+              -0.2795991125937572,
+              3.4328368911140887
+            ],
+            [
+              0.33313721058868645,
+              -0.1454156812284391,
+              3.5904771957549246
+            ]
+          ],
+          "actual_world_vertex_count": 5229,
+          "actual_world_vertex_sha256": "f6ba011b8774cd5028a0fd37c38dd2b80f21f0e37f77de232e77752a65060848",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.40854760461282125,
+        "branch": 18,
+        "host": 10960,
+        "index": 50151,
+        "kind": "leaf",
+        "phase": 0.044768911850604276,
+        "roll": 0.15499559163364474,
+        "scale": 0.9221927241588065,
+        "source_station": 1,
+        "source_template_actor": 50099,
+        "spin": 26.727642357467047,
+        "spur": 0,
+        "tilt": 0.9267182973910417,
+        "variant": 1
+      },
+      "actual_source_material_ring": 14,
+      "actual_source_material_side": 5
+    },
+    {
+      "actual_first_sample_visible_age": 0.46,
+      "actual_fixed_source_rest_matrix": [
+        [
+          -0.8821883799956477,
+          -0.44451765958182576,
+          -0.15539534266042374
+        ],
+        [
+          0.4204943194109195,
+          -0.5950930883950912,
+          -0.6848713335273564
+        ],
+        [
+          0.21196270790825958,
+          -0.6695283910815789,
+          0.711901358329867
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            0.3510811924934387,
+            -0.38416630029678345,
+            3.502185344696045
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8126421423852471,
+          "actual_world_aabb_m": [
+            [
+              0.22586292071496133,
+              -0.5125137600582939,
+              3.38035772495713
+            ],
+            [
+              0.3603417814415058,
+              -0.38334174244174474,
+              3.5029690248657652
+            ]
+          ],
+          "actual_world_vertex_count": 5153,
+          "actual_world_vertex_sha256": "26eda142529e15d1a378df3c9c68a4cd46a679d381b85b0c210225c7c94927e5",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.41539160461282126,
+        "branch": 18,
+        "host": 11047,
+        "index": 50152,
+        "kind": "leaf",
+        "phase": 0.1324887465172424,
+        "roll": 0.0662800235694099,
+        "scale": 0.8126421423852471,
+        "source_station": 2,
+        "source_template_actor": 50100,
+        "spin": 29.127605587195703,
+        "spur": 0,
+        "tilt": 0.39014857998525004,
+        "variant": 2
+      },
+      "actual_source_material_ring": 18,
+      "actual_source_material_side": 12
+    },
+    {
+      "actual_first_sample_visible_age": 0.46,
+      "actual_fixed_source_rest_matrix": [
+        [
+          0.44644229291908866,
+          0.8841237966045531,
+          -0.13789268062771656
+        ],
+        [
+          -0.8286378092866177,
+          0.35032813024379067,
+          -0.43661147738070827
+        ],
+        [
+          -0.3377109120443426,
+          0.3091849178686445,
+          0.8890196996966591
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            0.36564502120018005,
+            -0.4537869989871979,
+            3.5659148693084717
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8656391030120858,
+          "actual_world_aabb_m": [
+            [
+              0.36525087778542,
+              -0.4667567491787999,
+              3.565068289470981
+            ],
+            [
+              0.5126376570566749,
+              -0.36376327139036235,
+              3.6277902737709753
+            ]
+          ],
+          "actual_world_vertex_count": 5371,
+          "actual_world_vertex_sha256": "33b0d511c31fcba9489e429981c811420bcf29fa987fcafcfb9db9e43a3a6a98",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.4222356046128213,
+        "branch": 18,
+        "host": 11095,
+        "index": 50153,
+        "kind": "leaf",
+        "phase": 0.9295640820512269,
+        "roll": -0.38820306383987996,
+        "scale": 0.8656391030120858,
+        "source_station": 3,
+        "source_template_actor": 50101,
+        "spin": 31.527568816924354,
+        "spur": 0,
+        "tilt": 0.6405876038301999,
+        "variant": 3
+      },
+      "actual_source_material_ring": 21,
+      "actual_source_material_side": 0
+    },
+    {
+      "actual_first_sample_visible_age": 0.46,
+      "actual_fixed_source_rest_matrix": [
+        [
+          0.11803869338640051,
+          -0.893817535144371,
+          0.43261655161594603
+        ],
+        [
+          0.9306831536461163,
+          0.2514935180057245,
+          0.265668737190555
+        ],
+        [
+          -0.3462596343539788,
+          0.3712697459658483,
+          0.8615468886529064
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            0.36804938316345215,
+            -0.5282014012336731,
+            3.6257588863372803
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8967947411678412,
+          "actual_world_aabb_m": [
+            [
+              0.22719819475302386,
+              -0.5553228820290922,
+              3.624864642692031
+            ],
+            [
+              0.36848176355166146,
+              -0.4452681070419253,
+              3.703593118152814
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "38de2cb3e48f63e80d9d006845554f463d29c44cb24393d3f95be23b20d6ef2b",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.42907960461282124,
+        "branch": 18,
+        "host": 11162,
+        "index": 50154,
+        "kind": "leaf",
+        "phase": 0.4512707485130094,
+        "roll": -0.3892037464403425,
+        "scale": 0.8967947411678412,
+        "source_station": 4,
+        "source_template_actor": 50102,
+        "spin": 33.927532046653006,
+        "spur": 0,
+        "tilt": 0.6952484121288115,
+        "variant": 0
+      },
+      "actual_source_material_ring": 24,
+      "actual_source_material_side": 7
+    },
+    {
+      "actual_first_sample_visible_age": 0.404,
+      "actual_fixed_source_rest_matrix": [
+        [
+          -0.569895693170899,
+          0.08231839344038094,
+          0.8175833786267028
+        ],
+        [
+          0.7793042269648438,
+          -0.2613810329518889,
+          0.5695304008108173
+        ],
+        [
+          0.2605836156399457,
+          0.9617191054119688,
+          0.08480885299079842
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_material_host_m": [
+            0.06832001358270645,
+            0.16185884177684784,
+            2.6015825271606445
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.74660990229933,
+          "actual_world_aabb_m": [
+            [
+              0.04703832174840804,
+              0.10044800828796151,
+              2.6013730427223227
+            ],
+            [
+              0.10462196184475553,
+              0.17315815654561487,
+              2.7358040750360115
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "a79604d95b8ca2f12426fd67c57f7b3e713aeb48e8e9a1bf198e79d2ba3ea47b",
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            0.0574752576649189,
+            0.329479843378067,
+            3.419304609298706
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8829797475934261,
+          "actual_world_aabb_m": [
+            [
+              0.03230642073101482,
+              0.2568521939368745,
+              3.4190568620937674
+            ],
+            [
+              0.10040783197830203,
+              0.3428430013964355,
+              3.578042000940045
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "73b2537d6d27645bab08bc9e47683ad7138d50a8be7091e96a1b3337239927e4",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.3911399549114063,
+        "branch": 19,
+        "host": 11480,
+        "index": 50155,
+        "kind": "leaf",
+        "phase": 0.9998440759975443,
+        "roll": -0.09697898189318441,
+        "scale": 0.8829797475934261,
+        "source_station": 0,
+        "source_template_actor": 50098,
+        "spin": 27.007033481570282,
+        "spur": 0,
+        "tilt": -0.5374851564255836,
+        "variant": 0
+      },
+      "actual_source_material_ring": 11,
+      "actual_source_material_side": 5
+    },
+    {
+      "actual_first_sample_visible_age": 0.404,
+      "actual_fixed_source_rest_matrix": [
+        [
+          0.4974751139337482,
+          0.4875242079745588,
+          0.7175225833765676
+        ],
+        [
+          -0.8564785169504823,
+          0.4073390864508627,
+          0.3170479753155333
+        ],
+        [
+          -0.13770643056483114,
+          -0.7722661557314004,
+          0.6201950690653204
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_material_host_m": [
+            0.06362485140562057,
+            0.18269503116607666,
+            2.599698781967163
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.2618564522561853,
+          "actual_world_aabb_m": [
+            [
+              0.06337233496280475,
+              0.18042399197566822,
+              2.5602057781100047
+            ],
+            [
+              0.09631568619185348,
+              0.2165375602270806,
+              2.599866455386762
+            ]
+          ],
+          "actual_world_vertex_count": 5229,
+          "actual_world_vertex_sha256": "5536652525e55dd64cea2bbb2f825fd51fef04f01fde91e28b24179e87cea14a",
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            0.04321964457631111,
+            0.38918280601501465,
+            3.4166393280029297
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.9221927241588065,
+          "actual_world_aabb_m": [
+            [
+              0.04233034502196068,
+              0.3811847757979658,
+              3.2775548773489662
+            ],
+            [
+              0.15834856245016685,
+              0.5083677021605463,
+              3.4172298317169183
+            ]
+          ],
+          "actual_world_vertex_count": 5229,
+          "actual_world_vertex_sha256": "fc769fe3fabe1afa30db26deca7db0e838a84c07cd7be4db8efa2769f001dec0",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.39798395491140626,
+        "branch": 19,
+        "host": 11548,
+        "index": 50156,
+        "kind": "leaf",
+        "phase": 0.044768911850604276,
+        "roll": 0.15499559163364474,
+        "scale": 0.9221927241588065,
+        "source_station": 1,
+        "source_template_actor": 50099,
+        "spin": 29.406996711298934,
+        "spur": 0,
+        "tilt": 0.9267182973910417,
+        "variant": 1
+      },
+      "actual_source_material_ring": 14,
+      "actual_source_material_side": 13
+    },
+    {
+      "actual_first_sample_visible_age": 0.46,
+      "actual_fixed_source_rest_matrix": [
+        [
+          -0.18026402513413683,
+          -0.8745442399028996,
+          0.4501969054703712
+        ],
+        [
+          0.8169149775935678,
+          -0.38804179398067706,
+          -0.42670069780533343
+        ],
+        [
+          0.5478638522714743,
+          0.29085380963108753,
+          0.7843782638480895
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            0.007103634532541037,
+            0.45213910937309265,
+            3.4473328590393066
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8126421423852471,
+          "actual_world_aabb_m": [
+            [
+              -0.14900611318282148,
+              0.33838068815565003,
+              3.441397297952073
+            ],
+            [
+              0.007536820656960034,
+              0.46320693913461136,
+              3.5310354028055873
+            ]
+          ],
+          "actual_world_vertex_count": 5153,
+          "actual_world_vertex_sha256": "f12e116f1b781e28360c5f94245a35db35869e5c672f15f35ec882510cb7ecbb",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.4048279549114063,
+        "branch": 19,
+        "host": 11616,
+        "index": 50157,
+        "kind": "leaf",
+        "phase": 0.1324887465172424,
+        "roll": 0.0662800235694099,
+        "scale": 0.8126421423852471,
+        "source_station": 2,
+        "source_template_actor": 50100,
+        "spin": 31.80695994102759,
+        "spur": 0,
+        "tilt": 0.39014857998525004,
+        "variant": 2
+      },
+      "actual_source_material_ring": 18,
+      "actual_source_material_side": 1
+    },
+    {
+      "actual_first_sample_visible_age": 0.46,
+      "actual_fixed_source_rest_matrix": [
+        [
+          -0.5448700750192623,
+          0.8379019327393259,
+          -0.032201746229131877
+        ],
+        [
+          -0.01887544052776791,
+          0.026137120078574015,
+          0.9994801492270272
+        ],
+        [
+          0.8383080096798466,
+          0.5451946460354321,
+          0.0015744335215228324
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            0.0016854568384587765,
+            0.5078316926956177,
+            3.4642789363861084
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8656391030120858,
+          "actual_world_aabb_m": [
+            [
+              0.0011998348345082393,
+              0.5025629633136166,
+              3.463673652847984
+            ],
+            [
+              0.1481560004230315,
+              0.5186939693520659,
+              3.5827490843011778
+            ]
+          ],
+          "actual_world_vertex_count": 5371,
+          "actual_world_vertex_sha256": "ec0fc7b10d555144793fbf6e144dfc4d805dc4d186a387b3aa8be91e3517a7dd",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.4116719549114063,
+        "branch": 19,
+        "host": 11683,
+        "index": 50158,
+        "kind": "leaf",
+        "phase": 0.9295640820512269,
+        "roll": -0.38820306383987996,
+        "scale": 0.8656391030120858,
+        "source_station": 3,
+        "source_template_actor": 50101,
+        "spin": 34.20692317075624,
+        "spur": 0,
+        "tilt": 0.6405876038301999,
+        "variant": 3
+      },
+      "actual_source_material_ring": 21,
+      "actual_source_material_side": 8
+    },
+    {
+      "actual_first_sample_visible_age": 0.46,
+      "actual_fixed_source_rest_matrix": [
+        [
+          0.7432400893231854,
+          -0.39324444219306687,
+          -0.5412513079033866
+        ],
+        [
+          0.6530668898550357,
+          0.2508029533561513,
+          0.7145638641597422
+        ],
+        [
+          -0.1452508416427713,
+          -0.8845658185076424,
+          0.4432217342707493
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            -0.011967947706580162,
+            0.563088595867157,
+            3.476411819458008
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8967947411678412,
+          "actual_world_aabb_m": [
+            [
+              -0.11010980470958646,
+              0.5502668790037438,
+              3.3333664440686586
+            ],
+            [
+              -0.009553680967734355,
+              0.6336211810756115,
+              3.4767767351563275
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "66ee45871a335e8dc0a75c577e959125fbef6ecdfd8dd3b2ae839d32cdbdf335",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.41851595491140625,
+        "branch": 19,
+        "host": 11751,
+        "index": 50159,
+        "kind": "leaf",
+        "phase": 0.4512707485130094,
+        "roll": -0.3892037464403425,
+        "scale": 0.8967947411678412,
+        "source_station": 4,
+        "source_template_actor": 50102,
+        "spin": 36.606886400484896,
+        "spur": 0,
+        "tilt": 0.6952484121288115,
+        "variant": 0
+      },
+      "actual_source_material_ring": 24,
+      "actual_source_material_side": 16
+    },
+    {
+      "actual_first_sample_visible_age": 0.46,
+      "actual_fixed_source_rest_matrix": [
+        [
+          -0.6013256085982185,
+          -0.7972080053206931,
+          -0.053543521518332596
+        ],
+        [
+          -0.4493448783881625,
+          0.39282548404848117,
+          -0.802357351401733
+        ],
+        [
+          0.6606789634234692,
+          -0.45841851547977275,
+          -0.5944373574692391
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            -0.04513932764530182,
+            -0.07034429162740707,
+            3.4622435569763184
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8829797475934261,
+          "actual_world_aabb_m": [
+            [
+              -0.19446260521183334,
+              -0.07120153321281794,
+              3.3592713422004246
+            ],
+            [
+              -0.0446470430634612,
+              0.005798847787085337,
+              3.4629749244192363
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "8448dab5d9d70a8476a7e2713edeafce5c6b86129ec8f255fcc7faeafc32c918",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.4096540778886512,
+        "branch": 20,
+        "host": 12067,
+        "index": 50160,
+        "kind": "leaf",
+        "phase": 0.9998440759975443,
+        "roll": -0.09697898189318441,
+        "scale": 0.8829797475934261,
+        "source_station": 0,
+        "source_template_actor": 50098,
+        "spin": 28.95612931737251,
+        "spur": 0,
+        "tilt": -0.5374851564255836,
+        "variant": 0
+      },
+      "actual_source_material_ring": 11,
+      "actual_source_material_side": 12
+    },
+    {
+      "actual_first_sample_visible_age": 0.46,
+      "actual_fixed_source_rest_matrix": [
+        [
+          -0.07180780745264964,
+          0.5030511740580048,
+          -0.8612683409180357
+        ],
+        [
+          0.2955873619699134,
+          -0.8139751657624636,
+          -0.5000725357042083
+        ],
+        [
+          -0.952613116764886,
+          -0.2904891491963722,
+          -0.09024579750136379
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            -0.06686162203550339,
+            -0.1118585616350174,
+            3.4956793785095215
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.9221927241588065,
+          "actual_world_aabb_m": [
+            [
+              -0.06776936077187685,
+              -0.27195628575959774,
+              3.392752347922364
+            ],
+            [
+              0.01926833547340827,
+              -0.11124685427756334,
+              3.5247394025780037
+            ]
+          ],
+          "actual_world_vertex_count": 5229,
+          "actual_world_vertex_sha256": "e60344ee6900e73f37b840a70b4e921233a5511ad4cafdb7234d104d0cc385aa",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.4164980778886512,
+        "branch": 20,
+        "host": 12134,
+        "index": 50161,
+        "kind": "leaf",
+        "phase": 0.044768911850604276,
+        "roll": 0.15499559163364474,
+        "scale": 0.9221927241588065,
+        "source_station": 1,
+        "source_template_actor": 50099,
+        "spin": 31.356092547101163,
+        "spur": 0,
+        "tilt": 0.9267182973910417,
+        "variant": 1
+      },
+      "actual_source_material_ring": 14,
+      "actual_source_material_side": 19
+    },
+    {
+      "actual_first_sample_visible_age": 0.46,
+      "actual_fixed_source_rest_matrix": [
+        [
+          -0.256881432953817,
+          -0.014723075722717744,
+          0.9663307717571952
+        ],
+        [
+          0.6415029149316106,
+          0.7452458118285878,
+          0.18188647581993397
+        ],
+        [
+          -0.722831888849572,
+          0.666627265413898,
+          -0.18199491605247614
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            -0.11442992091178894,
+            -0.14211927354335785,
+            3.5428478717803955
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8126421423852471,
+          "actual_world_aabb_m": [
+            [
+              -0.13624970316608181,
+              -0.1427798316320159,
+              3.542085010653986
+            ],
+            [
+              -0.09740158740073718,
+              0.020855583065599703,
+              3.695465269183665
+            ]
+          ],
+          "actual_world_vertex_count": 5153,
+          "actual_world_vertex_sha256": "ebdb5ee25710901c7000b264d979264b1868fd9d431ea46f190eab35dff08068",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.4233420778886512,
+        "branch": 20,
+        "host": 12202,
+        "index": 50162,
+        "kind": "leaf",
+        "phase": 0.1324887465172424,
+        "roll": 0.0662800235694099,
+        "scale": 0.8126421423852471,
+        "source_station": 2,
+        "source_template_actor": 50100,
+        "spin": 33.75605577682982,
+        "spur": 0,
+        "tilt": 0.39014857998525004,
+        "variant": 2
+      },
+      "actual_source_material_ring": 18,
+      "actual_source_material_side": 7
+    },
+    {
+      "actual_first_sample_visible_age": 0.46,
+      "actual_fixed_source_rest_matrix": [
+        [
+          -0.12656661676125552,
+          -0.47017383777513716,
+          0.8734514604678437
+        ],
+        [
+          -0.8615988997242167,
+          -0.3842339178704083,
+          -0.3316800150023753
+        ],
+        [
+          0.4915569422921714,
+          -0.7945444346477772,
+          -0.35647007427639066
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            -0.14887134730815887,
+            -0.1749364584684372,
+            3.5675649642944336
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8656391030120858,
+          "actual_world_aabb_m": [
+            [
+              -0.21844042681706244,
+              -0.27296595156884257,
+              3.429402457812356
+            ],
+            [
+              -0.1481658327885871,
+              -0.15982856591163194,
+              3.568003070327993
+            ]
+          ],
+          "actual_world_vertex_count": 5371,
+          "actual_world_vertex_sha256": "a690556caac75174e5805afdef1bddebd0e98abebac93cca32b02dc6b96fad90",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.4301860778886512,
+        "branch": 20,
+        "host": 12270,
+        "index": 50163,
+        "kind": "leaf",
+        "phase": 0.9295640820512269,
+        "roll": -0.38820306383987996,
+        "scale": 0.8656391030120858,
+        "source_station": 3,
+        "source_template_actor": 50101,
+        "spin": 36.156019006558466,
+        "spur": 0,
+        "tilt": 0.6405876038301999,
+        "variant": 3
+      },
+      "actual_source_material_ring": 21,
+      "actual_source_material_side": 15
+    },
+    {
+      "actual_first_sample_visible_age": 0.46,
+      "actual_fixed_source_rest_matrix": [
+        [
+          0.552026878925451,
+          0.8131220625350456,
+          0.1846587023743506
+        ],
+        [
+          0.7442884537310845,
+          -0.3806770776699903,
+          -0.5487437108334154
+        ],
+        [
+          -0.3759002827698011,
+          0.4403606180795344,
+          -0.8153413416834656
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            -0.17640170454978943,
+            -0.19987505674362183,
+            3.6036717891693115
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8967947411678412,
+          "actual_world_aabb_m": [
+            [
+              -0.17693758549553024,
+              -0.29617063346062134,
+              3.6028111234630678
+            ],
+            [
+              -0.024380709261003303,
+              -0.19610293153980723,
+              3.6848159361367956
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "2ff685705cafc80dcf1e472c1b425d6ea6f35a47dfdf60f147462f1becf4b1dc",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.4370300778886512,
+        "branch": 20,
+        "host": 12317,
+        "index": 50164,
+        "kind": "leaf",
+        "phase": 0.4512707485130094,
+        "roll": -0.3892037464403425,
+        "scale": 0.8967947411678412,
+        "source_station": 4,
+        "source_template_actor": 50102,
+        "spin": 38.55598223628712,
+        "spur": 0,
+        "tilt": 0.6952484121288115,
+        "variant": 0
+      },
+      "actual_source_material_ring": 24,
+      "actual_source_material_side": 2
+    },
+    {
+      "actual_first_sample_visible_age": 0.46,
+      "actual_fixed_source_rest_matrix": [
+        [
+          0.9648991315611122,
+          0.23275542462766208,
+          -0.12163296518217477
+        ],
+        [
+          -0.19770188436897018,
+          0.9486420576473602,
+          0.24696601259999443
+        ],
+        [
+          0.17286882549948024,
+          -0.2142502246649441,
+          0.9613600836322731
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            0.43894943594932556,
+            0.08568622916936874,
+            3.7552549839019775
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8829797475934261,
+          "actual_world_aabb_m": [
+            [
+              0.4093948828315084,
+              0.08540492583544128,
+              3.719734258298386
+            ],
+            [
+              0.5187266227929495,
+              0.2398251877830431,
+              3.756174749939674
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "6eef7c8726757e2b2313381ab06e16212007a2591fd40eb4a0a5c953b5353527",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.4157152350401708,
+        "branch": 21,
+        "host": 12654,
+        "index": 50165,
+        "kind": "leaf",
+        "phase": 0.9998440759975443,
+        "roll": -0.09697898189318441,
+        "scale": 0.8829797475934261,
+        "source_station": 0,
+        "source_template_actor": 50098,
+        "spin": 31.408047116784278,
+        "spur": 0,
+        "tilt": -0.5374851564255836,
+        "variant": 0
+      },
+      "actual_source_material_ring": 11,
+      "actual_source_material_side": 19
+    },
+    {
+      "actual_first_sample_visible_age": 0.46,
+      "actual_fixed_source_rest_matrix": [
+        [
+          -0.7629555700195392,
+          -0.5654215247464746,
+          0.3133644803252789
+        ],
+        [
+          0.6381760309255611,
+          -0.5814685665953168,
+          0.5046044585749172
+        ],
+        [
+          -0.10310262716467264,
+          0.5849724826134644,
+          0.8044731461377582
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            0.49620306491851807,
+            0.06523886322975159,
+            3.817944288253784
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.9221927241588065,
+          "actual_world_aabb_m": [
+            [
+              0.35760097515420236,
+              -0.0674609787894003,
+              3.8170843960358214
+            ],
+            [
+              0.49706778566936566,
+              0.06596944651131108,
+              3.9305803446273107
+            ]
+          ],
+          "actual_world_vertex_count": 5229,
+          "actual_world_vertex_sha256": "b7c2f8eaac5eb4002b24b8278dbef394cf59c7a004ccbae9a14c0d18439cd44a",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.4225592350401708,
+        "branch": 21,
+        "host": 12702,
+        "index": 50166,
+        "kind": "leaf",
+        "phase": 0.044768911850604276,
+        "roll": 0.15499559163364474,
+        "scale": 0.9221927241588065,
+        "source_station": 1,
+        "source_template_actor": 50099,
+        "spin": 33.80801034651293,
+        "spur": 0,
+        "tilt": 0.9267182973910417,
+        "variant": 1
+      },
+      "actual_source_material_ring": 14,
+      "actual_source_material_side": 7
+    },
+    {
+      "actual_first_sample_visible_age": 0.46,
+      "actual_fixed_source_rest_matrix": [
+        [
+          -0.053150691524770484,
+          0.6877957913418083,
+          0.7239557675734991
+        ],
+        [
+          -0.9978728286415098,
+          -0.009177964452080217,
+          -0.06454132650874395
+        ],
+        [
+          -0.03774681244066356,
+          -0.7258462057357686,
+          0.6868205469913938
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            0.5864312648773193,
+            0.061507053673267365,
+            3.882882833480835
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8126421423852471,
+          "actual_world_aabb_m": [
+            [
+              0.5856872787406289,
+              -0.0033930410038911923,
+              3.7610971363904717
+            ],
+            [
+              0.7139419196542404,
+              0.1262321137787728,
+              3.883559901699456
+            ]
+          ],
+          "actual_world_vertex_count": 5153,
+          "actual_world_vertex_sha256": "c9a0924fd3f4ec12d8a1800efbf27b3baae39dd6d0dfc9ace596dc48487e3664",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.4294032350401708,
+        "branch": 21,
+        "host": 12790,
+        "index": 50167,
+        "kind": "leaf",
+        "phase": 0.1324887465172424,
+        "roll": 0.0662800235694099,
+        "scale": 0.8126421423852471,
+        "source_station": 2,
+        "source_template_actor": 50100,
+        "spin": 36.207973576241585,
+        "spur": 0,
+        "tilt": 0.39014857998525004,
+        "variant": 2
+      },
+      "actual_source_material_ring": 18,
+      "actual_source_material_side": 15
+    },
+    {
+      "actual_first_sample_visible_age": 0.46,
+      "actual_fixed_source_rest_matrix": [
+        [
+          0.9048531583612702,
+          -0.41920871840497925,
+          0.07419442173700659
+        ],
+        [
+          0.4112662262336422,
+          0.8157149023496615,
+          -0.4067791652041938
+        ],
+        [
+          0.11000387703700543,
+          0.3985890722259417,
+          0.9105085933361039
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            0.6374220252037048,
+            0.06146718189120293,
+            3.9442198276519775
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8656391030120858,
+          "actual_world_aabb_m": [
+            [
+              0.5333546263016957,
+              0.06095754029963096,
+              3.9434783403750395
+            ],
+            [
+              0.6493914502206202,
+              0.19594077112387076,
+              4.009911776909561
+            ]
+          ],
+          "actual_world_vertex_count": 5371,
+          "actual_world_vertex_sha256": "f7d6ea0db54d52b18d456610a8f4978369e53a2f366707bbcd224a914c76444e",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.4362472350401708,
+        "branch": 21,
+        "host": 12837,
+        "index": 50168,
+        "kind": "leaf",
+        "phase": 0.9295640820512269,
+        "roll": -0.38820306383987996,
+        "scale": 0.8656391030120858,
+        "source_station": 3,
+        "source_template_actor": 50101,
+        "spin": 38.60793680597024,
+        "spur": 0,
+        "tilt": 0.6405876038301999,
+        "variant": 3
+      },
+      "actual_source_material_ring": 21,
+      "actual_source_material_side": 2
+    },
+    {
+      "actual_first_sample_visible_age": 0.46,
+      "actual_fixed_source_rest_matrix": [
+        [
+          -0.9431779014503686,
+          0.06621242177364162,
+          0.32562457127579947
+        ],
+        [
+          -0.03223811996290261,
+          -0.9935570425820012,
+          0.10865130812358088
+        ],
+        [
+          0.33072065226855174,
+          0.09197998879417855,
+          0.9392356103898992
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            0.6904181241989136,
+            0.060979846864938736,
+            3.999737024307251
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.8964255061805749,
+          "actual_world_aabb_m": [
+            [
+              0.6448777600652652,
+              -0.09584468292825132,
+              3.988490099151685
+            ],
+            [
+              0.7484435944545383,
+              0.06106994209538185,
+              4.0309280227039475
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "b4417b99f409ac9b26dd8fb9a99d93a8da9973d134000832b6fd264f478284b2",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.4430912350401708,
+        "branch": 21,
+        "host": 12905,
+        "index": 50169,
+        "kind": "leaf",
+        "phase": 0.4512707485130094,
+        "roll": -0.3892037464403425,
+        "scale": 0.8967947411678412,
+        "source_station": 4,
+        "source_template_actor": 50102,
+        "spin": 41.00790003569889,
+        "spur": 0,
+        "tilt": 0.6952484121288115,
+        "variant": 0
+      },
+      "actual_source_material_ring": 24,
+      "actual_source_material_side": 10
+    },
+    {
+      "actual_first_sample_visible_age": 0.46,
+      "actual_fixed_source_rest_matrix": [
+        [
+          -0.6636763808518334,
+          -0.7479945813683238,
+          0.006145546602136174
+        ],
+        [
+          -0.500346040911445,
+          0.4378069819306631,
+          -0.7469798430459869
+        ],
+        [
+          0.5560463117795633,
+          -0.49882777871364664,
+          -0.6648182806902607
+        ]
+      ],
+      "actual_geometry_states": [
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.345
+        },
+        {
+          "actual_original_birth_clock_held": true,
+          "actual_source_visible": false,
+          "actual_weight": 0.0,
+          "age": 0.404
+        },
+        {
+          "actual_material_host_m": [
+            0.06561823189258575,
+            0.01866566762328148,
+            3.7882773876190186
+          ],
+          "actual_source_visible": true,
+          "actual_source_weight": 0.40522065040983757,
+          "actual_world_aabb_m": [
+            [
+              -0.0007440778730036096,
+              0.018288356874442354,
+              3.7402593263824597
+            ],
+            [
+              0.06585400337487272,
+              0.057947050205841726,
+              3.7886281228406813
+            ]
+          ],
+          "actual_world_vertex_count": 5404,
+          "actual_world_vertex_sha256": "135ca9a55d1b57632ad8c6378ee87d4c951abb339f70b0def62d0b044428cd94",
+          "age": 0.46
+        }
+      ],
+      "actual_previous345_physically_qualified_actor": false,
+      "actual_source_actor": {
+        "age": 0.4519140094350839,
+        "branch": 23,
+        "host": 13807,
+        "index": 50175,
+        "kind": "leaf",
+        "phase": 0.9998440759975443,
+        "roll": -0.09697898189318441,
+        "scale": 0.8829797475934261,
+        "source_station": 0,
+        "source_template_actor": 50098,
+        "spin": 35.23104212356194,
+        "spur": 0,
+        "tilt": -0.5374851564255836,
+        "variant": 0
+      },
+      "actual_source_material_ring": 11,
+      "actual_source_material_side": 12
+    }
+  ],
+  "actual_refined_v6_donor_manifest_sha256": "ec43099490c3860fb5d824414643d621626311dde797dee96232783fb3d1b9a9",
+  "actual_true_not_yet_visible_rows": [
+    {
+      "actual_source_axis": 22,
+      "actual_source_id": 50170,
+      "actual_station": 0,
+      "actual_true_birth": 0.4786143371247641
+    },
+    {
+      "actual_source_axis": 22,
+      "actual_source_id": 50171,
+      "actual_station": 1,
+      "actual_true_birth": 0.48545833712476405
+    },
+    {
+      "actual_source_axis": 22,
+      "actual_source_id": 50172,
+      "actual_station": 2,
+      "actual_true_birth": 0.49230233712476407
+    },
+    {
+      "actual_source_axis": 22,
+      "actual_source_id": 50173,
+      "actual_station": 3,
+      "actual_true_birth": 0.4991463371247641
+    },
+    {
+      "actual_source_axis": 22,
+      "actual_source_id": 50174,
+      "actual_station": 4,
+      "actual_true_birth": 0.505990337124764
+    },
+    {
+      "actual_source_axis": 23,
+      "actual_source_id": 50176,
+      "actual_station": 1,
+      "actual_true_birth": 0.4587580094350839
+    },
+    {
+      "actual_source_axis": 23,
+      "actual_source_id": 50177,
+      "actual_station": 2,
+      "actual_true_birth": 0.4656020094350839
+    },
+    {
+      "actual_source_axis": 23,
+      "actual_source_id": 50178,
+      "actual_station": 3,
+      "actual_true_birth": 0.4724460094350839
+    },
+    {
+      "actual_source_axis": 23,
+      "actual_source_id": 50179,
+      "actual_station": 4,
+      "actual_true_birth": 0.47929000943508393
+    },
+    {
+      "actual_source_axis": 25,
+      "actual_source_id": 50185,
+      "actual_station": 0,
+      "actual_true_birth": 0.4673076859735629
+    },
+    {
+      "actual_source_axis": 25,
+      "actual_source_id": 50186,
+      "actual_station": 1,
+      "actual_true_birth": 0.4741516859735629
+    },
+    {
+      "actual_source_axis": 25,
+      "actual_source_id": 50187,
+      "actual_station": 2,
+      "actual_true_birth": 0.4809956859735629
+    },
+    {
+      "actual_source_axis": 25,
+      "actual_source_id": 50188,
+      "actual_station": 3,
+      "actual_true_birth": 0.4878396859735629
+    },
+    {
+      "actual_source_axis": 25,
+      "actual_source_id": 50189,
+      "actual_station": 4,
+      "actual_true_birth": 0.49468368597356294
+    }
+  ],
+  "actual_visible_source_counts": {
+    "0.345": 11,
+    "0.404": 18,
+    "0.46": 36
+  },
+  "schema": "anuxeve.sweetgum.dec28.actual_0345_0404_0460_primary_extension_development",
+  "scope": "Actual later recurring Sweetgum primary extension source sites and fixed actual refined V6 adult palmate donor anatomy, stable actual source host and birth/size. Real donor world geometry SHA and bounds at exact .345/.404/.460 source positions, no physical later contacts yet, no native, no continuous between-samples source acceptance."
+}
