@@ -1,0 +1,217 @@
+{
+  "exact_cache_manifest_sha256": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a",
+  "native_or_visual_accepted": false,
+  "new_3d_candidates": [
+    {
+      "actual_material_station": [
+        14,
+        6
+      ],
+      "actual_rigid_angle_degrees": 31.023548695771872,
+      "branch": 8,
+      "candidate_angles": [
+        -0.05258095123642071,
+        0.5388284717461219,
+        2.37420537071011
+      ],
+      "dates": [
+        0.18,
+        0.236,
+        0.29,
+        0.345
+      ],
+      "index": 59649,
+      "new_petiole_radial_dot": [
+        0.35000000000000003,
+        0.350034035379987,
+        0.3500598151523359,
+        0.35008284327852796
+      ],
+      "old_petiole_radial_dot": [
+        -0.1828572944274176,
+        -0.18282157351831513,
+        -0.18279451629927201,
+        -0.1827703464985958
+      ],
+      "original_angles": [
+        -0.6611744586006079,
+        0.46430538630142304,
+        2.1472814509026263
+      ],
+      "original_birth": 0.1721372,
+      "original_host": 5132,
+      "original_phase": 0.5413637279318813,
+      "original_scale": 0.8328069873596499,
+      "original_spur": 0,
+      "original_variant": 1
+    },
+    {
+      "actual_material_station": [
+        18,
+        14
+      ],
+      "actual_rigid_angle_degrees": 46.95208348404656,
+      "branch": 8,
+      "candidate_angles": [
+        0.21846975095695204,
+        0.2992823284756239,
+        -2.038887421628205
+      ],
+      "dates": [
+        0.236,
+        0.29,
+        0.345
+      ],
+      "index": 59650,
+      "new_petiole_radial_dot": [
+        0.3500000000000001,
+        0.35000377513667136,
+        0.35000245355548265
+      ],
+      "old_petiole_radial_dot": [
+        -0.4456474265227702,
+        -0.44564381879646553,
+        -0.4456450817750184
+      ],
+      "original_angles": [
+        1.0150853723952293,
+        0.08642968729539637,
+        4.547244680631279
+      ],
+      "original_birth": 0.17898119999999998,
+      "original_host": 5212,
+      "original_phase": 0.6455274372286705,
+      "original_scale": 0.8226753184848191,
+      "original_spur": 0,
+      "original_variant": 2
+    },
+    {
+      "actual_material_station": [
+        20,
+        10
+      ],
+      "actual_rigid_angle_degrees": 24.968299980901495,
+      "branch": 9,
+      "candidate_angles": [
+        0.9698212530594291,
+        -0.6568146717857501,
+        -2.647637940305135
+      ],
+      "dates": [
+        0.236,
+        0.29,
+        0.345
+      ],
+      "index": 59656,
+      "new_petiole_radial_dot": [
+        0.3500033153278759,
+        0.35000000000000003,
+        0.3500013674265273
+      ],
+      "old_petiole_radial_dot": [
+        -0.07812470941816732,
+        -0.07812823778528247,
+        -0.07812678249009489
+      ],
+      "original_angles": [
+        1.0391459229570625,
+        -0.2893080907329832,
+        9.659195152471947
+      ],
+      "original_birth": 0.20382519999999998,
+      "original_host": 5828,
+      "original_phase": 0.38329627197399296,
+      "original_scale": 0.962243226113884,
+      "original_spur": 0,
+      "original_variant": 3
+    },
+    {
+      "actual_material_station": [
+        20,
+        14
+      ],
+      "actual_rigid_angle_degrees": 85.10677437208047,
+      "branch": 10,
+      "candidate_angles": [
+        -0.8576378807739831,
+        0.06369193418205246,
+        -1.5078802513393845
+      ],
+      "dates": [
+        0.236,
+        0.29,
+        0.345
+      ],
+      "index": 59661,
+      "new_petiole_radial_dot": [
+        0.3500000000000001,
+        0.3500072730476531,
+        0.3500158290895484
+      ],
+      "old_petiole_radial_dot": [
+        -0.9034809191347403,
+        -0.9034775912302387,
+        -0.9034736760904439
+      ],
+      "original_angles": [
+        0.6312472454019378,
+        0.08851004047179498,
+        11.276563148890727
+      ],
+      "original_birth": 0.2218252,
+      "original_host": 6412,
+      "original_phase": 0.09372782046821981,
+      "original_scale": 0.9038470218483045,
+      "original_spur": 0,
+      "original_variant": 3
+    },
+    {
+      "actual_material_station": [
+        24,
+        2
+      ],
+      "actual_rigid_angle_degrees": 82.03346612270023,
+      "branch": 10,
+      "candidate_angles": [
+        -2.4506774056208536,
+        -0.4286112415052976,
+        1.180040092434853
+      ],
+      "dates": [
+        0.236,
+        0.29,
+        0.345
+      ],
+      "index": 59662,
+      "new_petiole_radial_dot": [
+        0.35000000000000003,
+        0.35001979861905896,
+        0.350014449024463
+      ],
+      "old_petiole_radial_dot": [
+        -0.8792011725841815,
+        -0.8791911024591789,
+        -0.8791938234842408
+      ],
+      "original_angles": [
+        -1.0462987686103133,
+        -0.04802118558745774,
+        13.67652637861938
+      ],
+      "original_birth": 0.2286692,
+      "original_host": 6480,
+      "original_phase": 0.045943023144753625,
+      "original_scale": 0.8592823728322276,
+      "original_spur": 0,
+      "original_variant": 0
+    }
+  ],
+  "new_held_inward_date_rows": 0,
+  "prior_11_spin_only_candidates_preserved": true,
+  "prior_held_inward_date_rows": 16,
+  "prior_spin_only_source_sha256": "a19d5a81b2f3e7ddb8a9746eef7cea99d2f512ebb8d400e1f0d7044edcfd0123",
+  "remaining_held": [],
+  "schema": "anuxeve.ginkgo.dec28-actual-juvenile-minimal-3d-rest-candidate",
+  "scope": "Actual shortest rigid donor arc to satisfy all original source material dates; no camera, no new leaf or timing change. All physical leaf/wood/leaf and continuous wind collision checks remain separate.",
+  "source_only": true
+}
