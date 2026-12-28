@@ -1,0 +1,66 @@
+{
+  "all_grid_segment_error_max_m": 3.47e-18,
+  "day": 203,
+  "held": [
+    {
+      "amplitude": 0.7,
+      "id": 1001875,
+      "orientation": 5,
+      "roll": 54.763057818929234,
+      "stretch": 0
+    },
+    {
+      "amplitude": 0.7,
+      "id": 1002483,
+      "orientation": 1,
+      "roll": 53.57743145218626,
+      "stretch": 0
+    },
+    {
+      "amplitude": 0.7,
+      "id": 1001761,
+      "orientation": 8,
+      "roll": 63.60893250877439,
+      "stretch": 0
+    }
+  ],
+  "host_other_paper_continuous_native_held": true,
+  "kind": "V701 current-day actual row-strip source worker reported pilot; exact inline code handed back and root preserved; independent rerun not performed",
+  "not_historical_v69_recovery": true,
+  "pass": [
+    {
+      "amp": 1,
+      "area": [
+        0.9729550896547036,
+        1.05059855087323
+      ],
+      "edge": [
+        0.9041400145100634,
+        1.0472400734389293
+      ],
+      "id": 1004161,
+      "pair_dot": 0.3237297369796184,
+      "roll": 60.92447374958733,
+      "sha": "18d0494f7d9b113b60a89052c4666c08c9136ed242121958d655ec6d517a2dfb",
+      "thickerr": 1.4539151133030614e-16
+    },
+    {
+      "amp": 0.85,
+      "area": [
+        0.9935145692835187,
+        1.1853770500082963
+      ],
+      "edge": [
+        0.8779588601339833,
+        1.339068913835667
+      ],
+      "id": 1000884,
+      "pair_dot": 0.4263515003033348,
+      "roll": 50.86118057550971,
+      "sha": "873c7a009b7db9609d2907cbfb47a93d57a53e2b2efaef72049c0ae86f1d356e",
+      "thickerr": 6.364266752489911e-17
+    }
+  ],
+  "source_sha256": "a717c09c38a96de7f51b039bc07ec88f8f41b17b36aadf90625a68e80ef9ce56",
+  "worker_reported_exit_code": 0
+}

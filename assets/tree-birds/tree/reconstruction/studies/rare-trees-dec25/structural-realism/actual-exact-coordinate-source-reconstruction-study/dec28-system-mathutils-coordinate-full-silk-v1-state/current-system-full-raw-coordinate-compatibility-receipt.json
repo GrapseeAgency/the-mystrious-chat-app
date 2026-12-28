@@ -1,0 +1,15 @@
+{
+  "scope": "Actual original RAW coordinate archive from distinct compatible current mathutils; full current/historical row identity and entire historical ZIP SHA verified; not corrected array archive, owner curves, native or optical acceptance.",
+  "species": "silk",
+  "actual_current_probe_compatibility_sha256": "e65bc680596696e15e61e69c8977ef0f64832dd220191582b753e7e14bcfc339",
+  "actual_current_full_receipt_sha256": "e20b738a6ad50b2891e7373ddcc3815d408c54055dca9b582daa64b17e0fc403",
+  "actual_current_runtime_observation_sha256": "170172300ca1cabf92e8ca2a343e8dffa41783fd40619c4955056c31a5875bd6",
+  "actual_current_guard_log_sha256": "0c709e585dc4057b65e4bc6c4056260879c8afc78f3b7922e3b6c040f37f361d",
+  "actual_raw_archive_sha256": "f3e25d88fd66e76d753cca04336eff43d95bcac31f1ca0cfdda62ac93cd531f5",
+  "actual_raw_archive_bytes": 19016638,
+  "actual_independent_exact_axis_count": 576,
+  "actual_independent_exact_source_key_count": 22731,
+  "actual_all_original_raw_coordinate_archive_exact": true,
+  "actual_corrected_and_owner_archives_held": true,
+  "actual_native_or_visual_held": true
+}
