@@ -1,0 +1,20 @@
+{
+  "AP_engine_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "absolute_prior_camera_preserved": true,
+  "actual_candidate_proof_sha256": "8699fdfbcfd6bef34b121f322581930baf3737b06278e55ec95544a0f5a0b041",
+  "baseline_native_author_receipt_sha256": "4640f7eebc0e1e71f2a1789efcf7f0a24426363fe19196f15827ccb456915682",
+  "compact_source_sha256": {
+    "ap3_dec28_camellia_root_transition_artist_author.py": "77da61907483af444eefa955934ef0aa9d294e889cd65e2ee1c50f7c4f39e76c",
+    "ap3_dec28_camellia_root_transition_artist_reopen.py": "4285d78b5942c57892930daa211eb5518618814fa21ee0e597fea757f7afa384",
+    "audit_floral_ap3_juvenile_root_transition_dec28.py": "28ddba0803fc8eec27664d7d8c4f8fd72c440661aebd19c7ba08df785ce1a8b6",
+    "floral-ap3-camellia-root-transition-dec28-source-proof.json": "8699fdfbcfd6bef34b121f322581930baf3737b06278e55ec95544a0f5a0b041",
+    "floral_ap3_juvenile_root_transition_dec28.py": "1f80612079c87501af56d2eade47ace3d864e857bf56a5b678f17458d61680cb",
+    "floral_ap3_root_transition_native_attribute_adapter_dec28.py": "a0f0e16cae1872dbb60b7ae83becf8dd4e0a16632999e406290259246c47b499",
+    "prepare_floral_ap3_root_transition_author_dec28.py": "973a40ab655455dacd5a3b2fc8f5a6a750d2d047266b215a9576af8463841787",
+    "prepare_floral_ap3_root_transition_reopen_dec28.py": "ce9c0ac235e64e5138b56f216f01bdea62a092d3ffa4b37cd7203dbd65d963fc",
+    "render_ap3_rooted_f115_artist_specimen.py": "5d1071d295002fc6ecd1c819f6b28ae0ce6cbc0c790ca4174333132444d6c6ac"
+  },
+  "kind": "fresh Cam AP3 compact Dec28 grade source candidate, no native execution or authorization",
+  "native_optical_acceptance": false,
+  "root_author_guard_pending": true
+}
