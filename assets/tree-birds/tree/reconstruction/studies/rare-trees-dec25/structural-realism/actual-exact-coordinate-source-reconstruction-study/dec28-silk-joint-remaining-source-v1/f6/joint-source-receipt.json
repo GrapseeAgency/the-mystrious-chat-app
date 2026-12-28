@@ -1,0 +1,145 @@
+{
+  "scope": "Joint actual selected belowgrade root and four juvenile leaf source candidates, all original source transform/visibility clocks. Fifth unchanged and screened. No native/full-lifecycle art acceptance.",
+  "source_inputs": {
+    "dec28-silk-early-green-one-pair-source-input-v1/early-specimen-green-one-pair-source-input.npz": "94d32be475493a7f8841ba9da00185bd8b504ce5ba7a1992f7dbcea505585d8a",
+    "dec28-silk-early-green-one-pair-source-input-v1/early-specimen-green-one-pair-source-receipt.json": "2c447e68adb3578e376321e159211ba9798160d8a235972202f8261ce413672d",
+    "DEC28-SILK-TRUE-BELOWGRADE-ROOT-ORIGIN-COLLAR-v1.json": "159e408e7af1c431fea5f492f9a40cbbca3c34ce59833774e308f21723c5b82b",
+    "DEC28-SILK-BELOWGRADE-COLLAR-FIRST-PINNATE-DIRECT-SOCKET-v1.json": "255900bc556c7dffac4e111ae793de88be9eaad13e6a62938c6d8b11751a7061",
+    "DEC28-SILK-JUVENILE-THIRD-FOURTH-ACTUAL-SOURCE-v3.json": "cb484aadf6b47b0a33ecb728d8c4cc989015ac8dcf8ff70630e452da21383da1",
+    "dec28-silk-joint-true-root-four-juvenile-selected-v1/joint-source-receipt.json": "134cf82cbcd6e7de5cb99de0f12bb1d65abbe55d9238079f4a589488bd6e3fdd"
+  },
+  "mode": "6",
+  "actual_joint_source_pass": true,
+  "rows": [
+    {
+      "frame": 6.0,
+      "root_pose_sha256": "ed95518ce8f994eb128a598d47216829a6844d25058a39287f01a35abcbd0f57",
+      "actual_root_checks": [
+        {
+          "actual_narrow_pairs": 20914,
+          "actual_new_pairs": 0,
+          "actual_existing_pairs": 0,
+          "witness": [],
+          "actual_min_roof_xy_signed_double_area_m2": 3.0466155905581674e-10,
+          "actual_roof_ground_narrow_pairs": 0,
+          "actual_roof_ground_contacts": 0
+        },
+        {
+          "actual_narrow_pairs": 20083,
+          "actual_new_pairs": 0,
+          "actual_existing_pairs": 0,
+          "witness": [],
+          "actual_min_roof_xy_signed_double_area_m2": 3.049131987750784e-10,
+          "actual_roof_ground_narrow_pairs": 0,
+          "actual_roof_ground_contacts": 0
+        }
+      ],
+      "actual_organ_checks": [
+        {
+          "actor": 0,
+          "fan": 0,
+          "actual_narrow_pairs": 5424,
+          "finite_petiole_contacts": 18,
+          "held_root_contacts": 0
+        },
+        {
+          "actor": 0,
+          "fan": 1,
+          "actual_narrow_pairs": 5886,
+          "finite_petiole_contacts": 20,
+          "held_root_contacts": 0
+        },
+        {
+          "actor": 0,
+          "adjacent_actor": 2,
+          "actual_narrow_pairs": 0,
+          "actual_contacts": 0
+        },
+        {
+          "actor": 0,
+          "adjacent_actor": 3,
+          "actual_narrow_pairs": 0,
+          "actual_contacts": 0
+        },
+        {
+          "actor": 0,
+          "adjacent_actor": 1,
+          "actual_narrow_pairs": 0,
+          "actual_contacts": 0
+        },
+        {
+          "actor": 2,
+          "fan": 0,
+          "actual_narrow_pairs": 310992,
+          "finite_petiole_contacts": 18,
+          "held_root_contacts": 0
+        },
+        {
+          "actor": 2,
+          "fan": 1,
+          "actual_narrow_pairs": 310992,
+          "finite_petiole_contacts": 18,
+          "held_root_contacts": 0
+        },
+        {
+          "actor": 2,
+          "actual_own_lamina_narrow_pairs": 0,
+          "actual_own_lamina_contact_rows": []
+        },
+        {
+          "actor": 2,
+          "adjacent_actor": 3,
+          "actual_narrow_pairs": 0,
+          "actual_contacts": 0
+        },
+        {
+          "actor": 3,
+          "fan": 0,
+          "actual_narrow_pairs": 310992,
+          "finite_petiole_contacts": 20,
+          "held_root_contacts": 0
+        },
+        {
+          "actor": 3,
+          "fan": 1,
+          "actual_narrow_pairs": 310992,
+          "finite_petiole_contacts": 18,
+          "held_root_contacts": 0
+        },
+        {
+          "actor": 3,
+          "actual_own_lamina_narrow_pairs": 0,
+          "actual_own_lamina_contact_rows": []
+        },
+        {
+          "actor": 1,
+          "fan": 0,
+          "actual_narrow_pairs": 1386,
+          "finite_petiole_contacts": 22,
+          "held_root_contacts": 0
+        },
+        {
+          "actor": 1,
+          "fan": 1,
+          "actual_narrow_pairs": 1386,
+          "finite_petiole_contacts": 22,
+          "held_root_contacts": 0
+        },
+        {
+          "actor": 1,
+          "adjacent_actor": 2,
+          "actual_narrow_pairs": 0,
+          "actual_contacts": 0
+        },
+        {
+          "actor": 1,
+          "adjacent_actor": 3,
+          "actual_narrow_pairs": 0,
+          "actual_contacts": 0
+        }
+      ],
+      "actual_living_cortex_mask_sha256": "6272e5145f3ac4fe93840b0752246d3544093b46a9ba47232221f2ee3ae819a9",
+      "held": []
+    }
+  ]
+}
