@@ -1,0 +1,57 @@
+[
+  {
+    "bytes": 626,
+    "path": "COPPER-F166-ACTUAL-JUVENILE-WOODY-TIP-MATERIAL-INTEGRATED-V1-HOLD-DEC29.json",
+    "sha256": "269f4fdd3764b8dc0e18c9525f1aec0801dcf5bf64d6b5414de2f017be068f47"
+  },
+  {
+    "bytes": 3256,
+    "path": "REDBUD-ACTUAL-FOUR-AGE-COMMON-SKIN-LINEAR-INTERVALS-V1-DEC29.json",
+    "sha256": "b49063066f16b4d6a58a6856eb11e92e6f8e37ff863e638ab449f4a1f51c33d6"
+  },
+  {
+    "bytes": 1554,
+    "path": "REDBUD-F166-ACTUAL-QUALIFIED-TERMINAL-CROWN-COMPOSITION-V1-DEC29.json",
+    "sha256": "c4cb23a5eaf025ae7b8b87665857f012285935472b2bf52a431323a6970aa65d"
+  },
+  {
+    "bytes": 6130,
+    "path": "REDBUD-F166-ACTUAL-TERMINAL-CAP-MATERIAL-INTEGRATED-V1-DEC29.json",
+    "sha256": "a9ae078ec7fd0d31c71f2a0d114b4cf44210ff5335f4c71f3c7f32747c4867a8"
+  },
+  {
+    "bytes": 14753,
+    "path": "REDBUD-F166-ACTUAL-TERMINAL-LEAF98-FLOAT32-SOURCE-V1-DEC29.json",
+    "sha256": "f244037ab5db7877682a19803b6e3d8f339f92ac9c5b13f1945b4e8cb290cb2a"
+  },
+  {
+    "bytes": 1762,
+    "path": "REDBUD-F166-ACTUAL-TERMINAL-LEAF98-SOURCE-OVERRIDE-V1-DEC29.json",
+    "sha256": "d96e5adeaab5bdb6c699e1316d387ed112579d3909befc2618473064d6f71fad"
+  },
+  {
+    "bytes": 15674,
+    "path": "REDBUD-F166-TERMINAL-CAP-ACTUAL-LEAF-JOINT-CONTACTS-V1-DEC29.json",
+    "sha256": "3e53045fd90eff7c5d64ffdeb827c1d0c5044fa2509600b57bbdf77c5dcbac0e"
+  },
+  {
+    "bytes": 14321,
+    "path": "REDBUD-F166-TERMINAL-LEAF98-HOST-MEASURED-PETIOLE-V1-DEC29.json",
+    "sha256": "1514637c216f644f25a81a6f86ed8e05b728308e17ffc96dc06b51ecefd02f8b"
+  },
+  {
+    "bytes": 3998,
+    "path": "f166_actual_source_leaf_instance_material_bridge_dec29_v1.py",
+    "sha256": "8fc4e8f2c493b38014c5efba813b4714b4705b4c8f3a516bb6e50c1ddc93b7a5"
+  },
+  {
+    "bytes": 14959,
+    "path": "native_redbud_f166_qualified_terminal_crown_specimen_dec29_v1.py",
+    "sha256": "4024e7093ac45421c97bab441dc070dbcc115094d124c688043c2132eab6a2ea"
+  },
+  {
+    "bytes": 2109,
+    "path": "redbud_f166_actual_qualified_terminal_crown_leaf_allocator_dec29_v1.py",
+    "sha256": "2982708f9f7fe3ca714592c81c04f0a177069fe8bdac4c06273f056810b521eb"
+  }
+]

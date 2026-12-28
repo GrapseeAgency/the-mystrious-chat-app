@@ -1,0 +1,590 @@
+{
+  "scope": "Coherent one adult whole-tree seasonal source assembly graph; 576 exact old mature wood axes, same2690 physically sourced leaves, 1183 real adult heads and98 persistent fruit identities, same five selected frames and one physical whole-adult comparison camera. Exact old ground pressure; separate prior integrated root V5 candidate available, full old root/soil/branch contact/optics still HOLD. No historical native reconstruction, no fresh juvenile\u2192adult continuous interpolation, no final visual acceptance. Full donor instances and masks source references, not replicated giant meshes.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-whole-canopy-common-subset-v4/fresh-silk-mature-whole-canopy-common-subset-source.npz": "f2d0528b4d8a043c7b444ec685b51db640dbe19988fef5e5bc54d1d13c15a90a",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-whole-canopy-common-subset-v4/fresh-silk-mature-whole-canopy-common-subset-source-receipt.json": "d12a11b7bd570bd9f8d64f70e6c7928e7ad8147eaf1c74a89df52702b9429f8b",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-bipinnate-leaf-donors-v5/fresh-silk-mature-bipinnate-leaf-donors.npz": "43cd810e756e7b5c5f3bad2173a645c23fb18a4465e082d4bf8e337295f76f85",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-bipinnate-leaf-donors-v5/fresh-silk-mature-bipinnate-leaf-donors-receipt.json": "aedc3f1b96f3d290b3d577efc7a2ad41c37408ca33d3745a17f73acdbfe86aab",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-leaf-instancing-partition-v1/fresh-silk-mature-leaf-instancing-partition-source.npz": "0cf2581967b60fd42c3dcbe01844de931ae2411f63897e6aed592a231093b83a",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-leaf-instancing-partition-v1/fresh-silk-mature-leaf-instancing-partition-source-receipt.json": "2b82011bd0c59ac2f67d4372d609584a3f5b69bb89b084febb2a492bb1ff8ef5",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-reproductive-canopy-seating-v1/fresh-silk-mature-reproductive-canopy-source.npz": "2e7548542f96af86505965a4c49a8784f4e7e6a6d79f3aaaf6b8050b8fbbefad",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-reproductive-canopy-seating-v1/fresh-silk-mature-reproductive-canopy-source-receipt.json": "3f30ad487562f6869e58294026f8bafc3f162f93e550c865d38ced4a59c25c0e",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-reproductive-donors-v2/fresh-silk-mature-reproductive-donors.npz": "6163926b6f61d9a3f27aa5529999ff0f833f60af09cf6ee5d7131e9a8f9aaa52",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-reproductive-donors-v2/fresh-silk-mature-reproductive-donors-receipt.json": "4abc4324d2971da5b17cc02c821e47f3fca9062d68b41e3a973063d57df93ead",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-reproductive-continuity-source-v1/fresh-silk-reproductive-continuity-source.npz": "1f9eb1cf77f32b68d07219e9c7c387dbe3794cdca1c150bcf17972bf7929f478",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-reproductive-continuity-source-v1/fresh-silk-reproductive-continuity-source-receipt.json": "5d2eb0b8f6c9ce3783ad59426b3ba4087700f9f4085bf3be8e04762c66e48d7c",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-physical-pod-seam-clearance-v3/fresh-silk-physical-pod-seam-clearance-source.npz": "df3f46352261fbd6e8caa87aa22bcb82ea17ed63e9dc0337fafb9f33a4a46017",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-physical-pod-seam-clearance-v3/fresh-silk-physical-pod-seam-clearance-source-receipt.json": "e9eca2d0e962964e01a04c8a0b039c1558cfe8a9fe2b4a5216d2b36b1d03af03",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-integrated-root-crown-all-age-source-v5/actual-silk-integrated-root-crown-all-age-arrays-v5.npz": "9fe76871b10e261839c0bcd5a2178e01e88bed0674906506da89b7d8be37179a",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-integrated-root-crown-all-age-source-v5/actual-silk-integrated-root-crown-all-age-source-v5.json": "d35ffec0f47c0c803891813e83abcd9fbd14dbdc898f2f4976471bfc55edb79a",
+    "structural-realism/actual-welded-lateral-root-emergence-source-study/exact-original-ground-payload-attempt1/silk.json": "20448fd302cd2aa0de44dceb1103298c34cbc2f42b66f2b8ee54135adeb516aa",
+    "structural-realism/jacaranda-v33-opaque-continued-bed-study/opaque_continued_bed_kernel.py": "1356b46e9c5c16e626597416cba23632ad068fe4fe7eb33a91ea9a92af449798",
+    "persian-silk-tree/v4-structural-clean-native-source/persian-silk-tree-native-v4-living-junctions.author.json": "0a3e26294e3e515e4f386295730d66b7a4dd160e7cdacc31755472db6c856dbe"
+  },
+  "selected_source_rows": [
+    {
+      "source_frame": 451.0,
+      "actual_exact_source_root_key": true,
+      "actual_mature_root_candidate_full_contact_held": true,
+      "actual_current_original_ground_pressure": 1.0,
+      "actual_whole_source_wood_and_visible_organ_conservative_bounds_m": [
+        [
+          -4.255269385995992,
+          -3.0439310315521046,
+          -0.5450433492660522
+        ],
+        [
+          3.7883776204541006,
+          4.709489520110573,
+          6.4640781670447405
+        ]
+      ],
+      "actual_leaf_count": 2690,
+      "actual_flower_head_count": 0,
+      "actual_single_visible_pods": 0,
+      "actual_no_duplicate_head_support": true
+    },
+    {
+      "source_frame": 553.0,
+      "actual_exact_source_root_key": false,
+      "actual_mature_root_candidate_full_contact_held": true,
+      "actual_current_original_ground_pressure": 1.0,
+      "actual_whole_source_wood_and_visible_organ_conservative_bounds_m": [
+        [
+          -4.256616783411699,
+          -3.047858981299119,
+          -0.5450417399406433
+        ],
+        [
+          3.790861460783347,
+          4.708408143657138,
+          6.463528560094602
+        ]
+      ],
+      "actual_leaf_count": 2690,
+      "actual_flower_head_count": 1183,
+      "actual_single_visible_pods": 72,
+      "actual_no_duplicate_head_support": true
+    },
+    {
+      "source_frame": 650.0,
+      "actual_exact_source_root_key": false,
+      "actual_mature_root_candidate_full_contact_held": true,
+      "actual_current_original_ground_pressure": 1.0,
+      "actual_whole_source_wood_and_visible_organ_conservative_bounds_m": [
+        [
+          -4.256431765330449,
+          -3.0472562845251447,
+          -0.5450417399406433
+        ],
+        [
+          3.790825473845674,
+          4.710253567088733,
+          6.4633524350324585
+        ]
+      ],
+      "actual_leaf_count": 1734,
+      "actual_flower_head_count": 0,
+      "actual_single_visible_pods": 98,
+      "actual_no_duplicate_head_support": true
+    },
+    {
+      "source_frame": 738.0,
+      "actual_exact_source_root_key": true,
+      "actual_mature_root_candidate_full_contact_held": true,
+      "actual_current_original_ground_pressure": 1.0,
+      "actual_whole_source_wood_and_visible_organ_conservative_bounds_m": [
+        [
+          -4.12151575088501,
+          -2.9790897369384766,
+          -0.5450447797775269
+        ],
+        [
+          3.5981459617614746,
+          4.51963472366333,
+          6.218000888824463
+        ]
+      ],
+      "actual_leaf_count": 0,
+      "actual_flower_head_count": 0,
+      "actual_single_visible_pods": 98,
+      "actual_no_duplicate_head_support": true
+    },
+    {
+      "source_frame": 840.0,
+      "actual_exact_source_root_key": true,
+      "actual_mature_root_candidate_full_contact_held": true,
+      "actual_current_original_ground_pressure": 1.0,
+      "actual_whole_source_wood_and_visible_organ_conservative_bounds_m": [
+        [
+          -4.254816085084772,
+          -3.0559623329131784,
+          -0.5450434684753418
+        ],
+        [
+          3.788270751388408,
+          4.701668441269465,
+          6.4631230464610425
+        ]
+      ],
+      "actual_leaf_count": 2690,
+      "actual_flower_head_count": 1183,
+      "actual_single_visible_pods": 0,
+      "actual_no_duplicate_head_support": true
+    }
+  ],
+  "fresh_whole_adult_diagnostic_camera": {
+    "matrix_world": [
+      [
+        0.9975589671416267,
+        0.011006078384492805,
+        -0.06895631453264654,
+        -1.658081490195755
+      ],
+      [
+        -0.06982912769991387,
+        0.15722969120704006,
+        -0.9850902076092363,
+        -19.296426054832395
+      ],
+      [
+        0.0,
+        0.987500729337216,
+        0.1576144332174778,
+        6.21873401748849
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ortho_scale_m": 15.904712090786715,
+    "whole_source_conservative_bounds_m": [
+      [
+        -4.256616783411699,
+        -3.0559623329131784,
+        -0.5450447797775269
+      ],
+      [
+        3.790861460783347,
+        4.710253567088733,
+        6.4640781670447405
+      ]
+    ]
+  },
+  "exact_original_camera_source_rows": [
+    {
+      "frame": 1,
+      "age": 0.032,
+      "max_tip_z_m": 0.4078804552555084,
+      "actual_x_span_m": 0.018898768350481987,
+      "ortho_scale_m": 1.1699999570846558
+    },
+    {
+      "frame": 15,
+      "age": 0.045404255319148934,
+      "max_tip_z_m": 0.5377463698387146,
+      "actual_x_span_m": 0.024987176060676575,
+      "ortho_scale_m": 1.1699999570846558
+    },
+    {
+      "frame": 30,
+      "age": 0.059765957446808515,
+      "max_tip_z_m": 0.6681240200996399,
+      "actual_x_span_m": 0.03138643130660057,
+      "ortho_scale_m": 1.1843801736831665
+    },
+    {
+      "frame": 48,
+      "age": 0.077,
+      "max_tip_z_m": 0.8162004947662354,
+      "actual_x_span_m": 0.0815807655453682,
+      "ortho_scale_m": 1.3517065048217773
+    },
+    {
+      "frame": 70,
+      "age": 0.10266666666666666,
+      "max_tip_z_m": 1.0244988203048706,
+      "actual_x_span_m": 0.19754738360643387,
+      "ortho_scale_m": 1.5870836973190308
+    },
+    {
+      "frame": 90,
+      "age": 0.126,
+      "max_tip_z_m": 1.2043113708496094,
+      "actual_x_span_m": 0.3239510655403137,
+      "ortho_scale_m": 1.7902718782424927
+    },
+    {
+      "frame": 108,
+      "age": 0.147,
+      "max_tip_z_m": 1.3603880405426025,
+      "actual_x_span_m": 0.42651693522930145,
+      "ortho_scale_m": 1.966638445854187
+    },
+    {
+      "frame": 132,
+      "age": 0.1821044776119403,
+      "max_tip_z_m": 1.6111763715744019,
+      "actual_x_span_m": 0.5835728198289871,
+      "ortho_scale_m": 2.2500293254852295
+    },
+    {
+      "frame": 154,
+      "age": 0.21428358208955223,
+      "max_tip_z_m": 1.831984281539917,
+      "actual_x_span_m": 0.730519562959671,
+      "ortho_scale_m": 2.499542236328125
+    },
+    {
+      "frame": 175,
+      "age": 0.245,
+      "max_tip_z_m": 2.036576509475708,
+      "actual_x_span_m": 0.8433244824409485,
+      "ortho_scale_m": 3.6573314666748047
+    },
+    {
+      "frame": 198,
+      "age": 0.3061142857142857,
+      "max_tip_z_m": 2.7518422603607178,
+      "actual_x_span_m": 0.934699684381485,
+      "ortho_scale_m": 4.465581893920898
+    },
+    {
+      "frame": 220,
+      "age": 0.36457142857142855,
+      "max_tip_z_m": 3.5102574825286865,
+      "actual_x_span_m": 1.0420839190483093,
+      "ortho_scale_m": 5.3225908279418945
+    },
+    {
+      "frame": 245,
+      "age": 0.431,
+      "max_tip_z_m": 4.1961188316345215,
+      "actual_x_span_m": 1.5483633875846863,
+      "ortho_scale_m": 6.097614288330078
+    },
+    {
+      "frame": 270,
+      "age": 0.5027857142857143,
+      "max_tip_z_m": 4.540022373199463,
+      "actual_x_span_m": 2.346556782722473,
+      "ortho_scale_m": 6.486225128173828
+    },
+    {
+      "frame": 290,
+      "age": 0.5602142857142858,
+      "max_tip_z_m": 5.030333518981934,
+      "actual_x_span_m": 3.201770782470703,
+      "ortho_scale_m": 7.040277004241943
+    },
+    {
+      "frame": 315,
+      "age": 0.632,
+      "max_tip_z_m": 5.416136741638184,
+      "actual_x_span_m": 4.43923282623291,
+      "ortho_scale_m": 9.119483947753906
+    },
+    {
+      "frame": 338,
+      "age": 0.7151538461538461,
+      "max_tip_z_m": 5.641452789306641,
+      "actual_x_span_m": 5.887665271759033,
+      "ortho_scale_m": 11.883308410644531
+    },
+    {
+      "frame": 362,
+      "age": 0.801923076923077,
+      "max_tip_z_m": 5.897838592529297,
+      "actual_x_span_m": 6.7501726150512695,
+      "ortho_scale_m": 13.529099464416504
+    },
+    {
+      "frame": 380,
+      "age": 0.867,
+      "max_tip_z_m": 6.0995707511901855,
+      "actual_x_span_m": 7.0367865562438965,
+      "ortho_scale_m": 14.076001167297363
+    },
+    {
+      "frame": 401,
+      "age": 0.9063380281690141,
+      "max_tip_z_m": 6.201136112213135,
+      "actual_x_span_m": 7.358150482177734,
+      "ortho_scale_m": 14.68921184539795
+    },
+    {
+      "frame": 425,
+      "age": 0.9512957746478873,
+      "max_tip_z_m": 6.248189926147461,
+      "actual_x_span_m": 7.5710060596466064,
+      "ortho_scale_m": 15.09537124633789
+    },
+    {
+      "frame": 451,
+      "age": 1.0,
+      "max_tip_z_m": 6.256708145141602,
+      "actual_x_span_m": 7.695560455322266,
+      "ortho_scale_m": 15.333040237426758
+    },
+    {
+      "frame": 462,
+      "age": 1.0,
+      "max_tip_z_m": 6.256369590759277,
+      "actual_x_span_m": 7.7057716846466064,
+      "ortho_scale_m": 15.352524757385254
+    },
+    {
+      "frame": 474,
+      "age": 1.0,
+      "max_tip_z_m": 6.25541353225708,
+      "actual_x_span_m": 7.710571765899658,
+      "ortho_scale_m": 15.36168384552002
+    },
+    {
+      "frame": 486,
+      "age": 1.0,
+      "max_tip_z_m": 6.2570295333862305,
+      "actual_x_span_m": 7.700109004974365,
+      "ortho_scale_m": 15.341718673706055
+    },
+    {
+      "frame": 498,
+      "age": 1.0,
+      "max_tip_z_m": 6.255575180053711,
+      "actual_x_span_m": 7.694836854934692,
+      "ortho_scale_m": 15.331659317016602
+    },
+    {
+      "frame": 510,
+      "age": 1.0,
+      "max_tip_z_m": 6.2561259269714355,
+      "actual_x_span_m": 7.70505428314209,
+      "ortho_scale_m": 15.351155281066895
+    },
+    {
+      "frame": 522,
+      "age": 1.0,
+      "max_tip_z_m": 6.256759166717529,
+      "actual_x_span_m": 7.7107932567596436,
+      "ortho_scale_m": 15.362106323242188
+    },
+    {
+      "frame": 534,
+      "age": 1.0,
+      "max_tip_z_m": 6.255266189575195,
+      "actual_x_span_m": 7.700836658477783,
+      "ortho_scale_m": 15.343107223510742
+    },
+    {
+      "frame": 546,
+      "age": 1.0,
+      "max_tip_z_m": 6.256859302520752,
+      "actual_x_span_m": 7.694637298583984,
+      "ortho_scale_m": 15.331277847290039
+    },
+    {
+      "frame": 558,
+      "age": 1.0,
+      "max_tip_z_m": 6.25597620010376,
+      "actual_x_span_m": 7.704317808151245,
+      "ortho_scale_m": 15.349750518798828
+    },
+    {
+      "frame": 570,
+      "age": 1.0,
+      "max_tip_z_m": 6.2556986808776855,
+      "actual_x_span_m": 7.710958003997803,
+      "ortho_scale_m": 15.362421035766602
+    },
+    {
+      "frame": 582,
+      "age": 1.0,
+      "max_tip_z_m": 6.256996154785156,
+      "actual_x_span_m": 7.70158052444458,
+      "ortho_scale_m": 15.344527244567871
+    },
+    {
+      "frame": 594,
+      "age": 1.0,
+      "max_tip_z_m": 6.255340099334717,
+      "actual_x_span_m": 7.694518566131592,
+      "ortho_scale_m": 15.33105182647705
+    },
+    {
+      "frame": 606,
+      "age": 1.0,
+      "max_tip_z_m": 6.256511688232422,
+      "actual_x_span_m": 7.703567981719971,
+      "ortho_scale_m": 15.348319053649902
+    },
+    {
+      "frame": 618,
+      "age": 1.0,
+      "max_tip_z_m": 6.256420135498047,
+      "actual_x_span_m": 7.711042165756226,
+      "ortho_scale_m": 15.362581253051758
+    },
+    {
+      "frame": 630,
+      "age": 1.0,
+      "max_tip_z_m": 6.255385398864746,
+      "actual_x_span_m": 7.702334880828857,
+      "ortho_scale_m": 15.345966339111328
+    },
+    {
+      "frame": 642,
+      "age": 1.0,
+      "max_tip_z_m": 6.257021427154541,
+      "actual_x_span_m": 7.694458246231079,
+      "ortho_scale_m": 15.330936431884766
+    },
+    {
+      "frame": 654,
+      "age": 1.0,
+      "max_tip_z_m": 6.255618095397949,
+      "actual_x_span_m": 7.702813148498535,
+      "ortho_scale_m": 15.346879005432129
+    },
+    {
+      "frame": 666,
+      "age": 1.0,
+      "max_tip_z_m": 6.256072521209717,
+      "actual_x_span_m": 7.711071252822876,
+      "ortho_scale_m": 15.36263656616211
+    },
+    {
+      "frame": 678,
+      "age": 1.0,
+      "max_tip_z_m": 6.256796836853027,
+      "actual_x_span_m": 7.70309042930603,
+      "ortho_scale_m": 15.347408294677734
+    },
+    {
+      "frame": 690,
+      "age": 1.0,
+      "max_tip_z_m": 6.255263328552246,
+      "actual_x_span_m": 7.694473505020142,
+      "ortho_scale_m": 15.330965995788574
+    },
+    {
+      "frame": 702,
+      "age": 1.0,
+      "max_tip_z_m": 6.256825923919678,
+      "actual_x_span_m": 7.702054977416992,
+      "ortho_scale_m": 15.34543228149414
+    },
+    {
+      "frame": 714,
+      "age": 1.0,
+      "max_tip_z_m": 6.256028175354004,
+      "actual_x_span_m": 7.711015701293945,
+      "ortho_scale_m": 15.362530708312988
+    },
+    {
+      "frame": 726,
+      "age": 1.0,
+      "max_tip_z_m": 6.255654811859131,
+      "actual_x_span_m": 7.703846216201782,
+      "ortho_scale_m": 15.34885025024414
+    },
+    {
+      "frame": 738,
+      "age": 1.0,
+      "max_tip_z_m": 6.2570109367370605,
+      "actual_x_span_m": 7.69455361366272,
+      "ortho_scale_m": 15.3311185836792
+    },
+    {
+      "frame": 750,
+      "age": 1.0,
+      "max_tip_z_m": 6.255363464355469,
+      "actual_x_span_m": 7.701305866241455,
+      "ortho_scale_m": 15.344002723693848
+    },
+    {
+      "frame": 762,
+      "age": 1.0,
+      "max_tip_z_m": 6.256462574005127,
+      "actual_x_span_m": 7.710907697677612,
+      "ortho_scale_m": 15.362324714660645
+    },
+    {
+      "frame": 774,
+      "age": 1.0,
+      "max_tip_z_m": 6.256470680236816,
+      "actual_x_span_m": 7.704589128494263,
+      "ortho_scale_m": 15.35026741027832
+    },
+    {
+      "frame": 786,
+      "age": 1.0,
+      "max_tip_z_m": 6.255360126495361,
+      "actual_x_span_m": 7.6947033405303955,
+      "ortho_scale_m": 15.331404685974121
+    },
+    {
+      "frame": 798,
+      "age": 1.0,
+      "max_tip_z_m": 6.257007598876953,
+      "actual_x_span_m": 7.700565814971924,
+      "ortho_scale_m": 15.34259033203125
+    },
+    {
+      "frame": 810,
+      "age": 1.0,
+      "max_tip_z_m": 6.2556610107421875,
+      "actual_x_span_m": 7.71071720123291,
+      "ortho_scale_m": 15.361961364746094
+    },
+    {
+      "frame": 822,
+      "age": 1.0,
+      "max_tip_z_m": 6.256020545959473,
+      "actual_x_span_m": 7.705323219299316,
+      "ortho_scale_m": 15.351668357849121
+    },
+    {
+      "frame": 834,
+      "age": 1.0,
+      "max_tip_z_m": 6.256832599639893,
+      "actual_x_span_m": 7.6949217319488525,
+      "ortho_scale_m": 15.33182144165039
+    },
+    {
+      "frame": 840,
+      "age": 1.0,
+      "max_tip_z_m": 6.255862236022949,
+      "actual_x_span_m": 7.695244789123535,
+      "ortho_scale_m": 15.332437515258789
+    }
+  ],
+  "actual_wood_axis_count": 576,
+  "actual_leaf_material_actor_count": 2690,
+  "actual_leaf_internal_material_parent_supports_qualified": true,
+  "actual_fresh_leaf_distal_shared_instance_partition": true,
+  "actual_flower_material_actor_count": 1183,
+  "actual_fruit_persistent_actor_count": 98,
+  "actual_native_and_complete_lifecycle_held": true,
+  "actual_source_archive_sha256": "2e07498581d99240b83be56bc81f0987ebae4f6ad33a14f9aeee4972164aff32",
+  "actual_source_archive_bytes": 480806,
+  "actual_array_hashes": {
+    "source_frames": "3b844822047a0c5fc07c4e9347c9b5e3e4e2d75b07b1a214e8bf4d9a820ecb80",
+    "exact_original_ground_basis": "4ff49f43424f395fadb17106f3936a550aaba219cd6acb8f110b66617adb41b7",
+    "exact_original_ground_pressure": "747d510cbfa7af06e7ec84f872e01e3479ab8f2b6143cdcdd4f3e28a4fb0baa0",
+    "exact_original_ground_face_corners": "85f8b3a2b622ef99b23fd6b9e01b65a684b1c76220586e1cb84ea9130fb265e6",
+    "exact_original_ground_face_offsets": "c4bad8c171119baeab00f3c5c56862ebf471afff61d8dac8d76d7501d901f345",
+    "exact_original_ground_selected_weights": "f603f94b1d517d5138cdeae0c125779455d596b548a58e5cb4d941f97a1a242a",
+    "exact_original_ground_selected_world": "6bcbfdf69d5e5bb9cf1a0f0685af8c222546eeee3979e23b4e0766f68912cc83",
+    "separate_old_integrated_root_candidate_world": "8e561465537867bf3754eadc2c3d058500fa4b3c404e03ec07bbc659f7f9f280",
+    "separate_old_integrated_root_candidate_faces": "639ef202733e5c81c51249e1cade78e644c1ac238583753dea6f911e97695c00",
+    "separate_old_integrated_root_candidate_offsets": "dcbec51848e5360bcf475ec193f809e3b2cacf1a901c3231533740eab1792a6a",
+    "fresh_whole_adult_compare_camera_world": "6a50e95cd6875e24bb03abb6659a57ea437412e03b95dfe4823b4d3126a6d39b",
+    "source_actor_leaf_indices": "c41d78b309af95bcfaaa5dbe246ac703143e534904b769c7984593bcb885ad32",
+    "source_actor_flower_indices": "18f61af22539a355f40a04cafb3c509cd840d74eff5f74ca5b9636e049c4b29b",
+    "source_actor_fertile_floret_mask": "3dc853278d13b4ce766ae6a196b6125d79c25bab35dcae3f1e69f147dcdaed44",
+    "source_actor_retained_head_support_mask": "f7e5151a671e6b779789d65dc8c5b2f4f14a524e2bfd987c911d2da1dbfcce78"
+  }
+}

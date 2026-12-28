@@ -1,0 +1,2120 @@
+{
+  "actual_corrected_mature_source_material_host_sha256": "5188ec147ea11156f57416201aadba29014b0d54b709495b4e3a3cab8fb0ad6b",
+  "actual_current_source_positive_actor_count": 49203,
+  "actual_direct_source_annual_release_seat_rows": [
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.29698814977581334,
+      "actual_earlier_exact_summer_world_sha256": "a95673083b7007148302ecc7dcba9a0618986ed193dc4b7eafcc599956f069b8",
+      "actual_material_host": 9168,
+      "actual_original_fall_color_finish": 0.713,
+      "actual_original_fall_color_start": 0.609,
+      "actual_original_landing_phase": 0.9689770230389982,
+      "actual_original_release_phase": 0.9049794180316759,
+      "actual_release_size": 0.8829797475934261,
+      "actual_same_donor_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_source_release_pose_origin_m": [
+        -0.5592492818832397,
+        -1.196517825126648,
+        8.321798324584961
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.5128587750479229,
+          -0.7857849570588498,
+          0.3457135781486831
+        ],
+        [
+          -0.4536844004900378,
+          -0.09379140082101166,
+          -0.8862130883055311
+        ],
+        [
+          0.7287978743165617,
+          -0.6113470163434628,
+          -0.30839663422224156
+        ]
+      ],
+      "source_birth": 0.31972119479898214,
+      "source_id": 50135,
+      "source_variant": 0
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.22440243730064593,
+      "actual_earlier_exact_summer_world_sha256": "02ccd3e81d081eb3d5d26dd9a4b556cb52a5294239a489afe996d6a40bab5aa8",
+      "actual_material_host": 9215,
+      "actual_original_fall_color_finish": 0.726,
+      "actual_original_fall_color_start": 0.622,
+      "actual_original_landing_phase": 0.828237146850305,
+      "actual_original_release_phase": 0.7789094963642798,
+      "actual_release_size": 0.9221927241588065,
+      "actual_same_donor_sha256": "3962b0da40932f2885a7f72d021e529002c9c08e8f322284bc4d29d96942fd2b",
+      "actual_source_release_pose_origin_m": [
+        -0.6244012117385864,
+        -1.5315473079681396,
+        8.627439498901367
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.0012699138176740163,
+          0.8512794920004129,
+          -0.5247109812252975
+        ],
+        [
+          0.10220255404409738,
+          -0.5220742922565763,
+          -0.846754433889577
+        ],
+        [
+          -0.9947627984930675,
+          -0.052551497260436654,
+          -0.08766592764539292
+        ]
+      ],
+      "source_birth": 0.3265651947989821,
+      "source_id": 50136,
+      "source_variant": 1
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.23106914473531043,
+      "actual_earlier_exact_summer_world_sha256": "5dff507296526c6afb3d1af2549644c23da4ccf322f020fdf2f2b4ee00d806ea",
+      "actual_material_host": 9303,
+      "actual_original_fall_color_finish": 0.739,
+      "actual_original_fall_color_start": 0.635,
+      "actual_original_landing_phase": 0.8411635416867809,
+      "actual_original_release_phase": 0.790488514540276,
+      "actual_release_size": 0.8126421423852471,
+      "actual_same_donor_sha256": "af5dcef9ea87b155c117910a4687d9c19be0a069001003ac8c7cdac3d76f6254",
+      "actual_source_release_pose_origin_m": [
+        -0.923987090587616,
+        -1.8784074783325195,
+        9.004518508911133
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.025149875531270755,
+          -0.4767908266443134,
+          0.8786569247371776
+        ],
+        [
+          0.560665807090493,
+          0.7209622765594588,
+          0.40726803034091513
+        ],
+        [
+          -0.8276601576252949,
+          0.50287563413436,
+          0.24918820211566545
+        ]
+      ],
+      "source_birth": 0.3334091947989821,
+      "source_id": 50137,
+      "source_variant": 2
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.29164687023589325,
+      "actual_earlier_exact_summer_world_sha256": "bab09ecfd79b6ecd94f6a0eaa77a9f2d51c9e6fbe1345f1b4a414b5122e7b24c",
+      "actual_material_host": 9370,
+      "actual_original_fall_color_finish": 0.752,
+      "actual_original_fall_color_start": 0.648,
+      "actual_original_landing_phase": 0.9586205631310688,
+      "actual_original_release_phase": 0.8957024588307619,
+      "actual_release_size": 0.8656391030120858,
+      "actual_same_donor_sha256": "ded3c771e92ccd2b7859f57ab1c9a428be54052849013f6c44cbf8a3b74daf51",
+      "actual_source_release_pose_origin_m": [
+        -1.0793510675430298,
+        -2.2179114818573,
+        9.2368745803833
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.018774707878214707,
+          -0.36346893061612184,
+          0.9314171175262242
+        ],
+        [
+          -0.8375568572741362,
+          -0.5144762067648749,
+          -0.18388241760945329
+        ],
+        [
+          0.5460274912283808,
+          -0.7766624550920417,
+          -0.31408503573593266
+        ]
+      ],
+      "source_birth": 0.34025319479898214,
+      "source_id": 50138,
+      "source_variant": 3
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.2552965768869887,
+      "actual_earlier_exact_summer_world_sha256": "1f270796b8605eb5687153a19cc8a3a74c27beea3c036ec4bdc72313929f428b",
+      "actual_material_host": 9418,
+      "actual_original_fall_color_finish": 0.713,
+      "actual_original_fall_color_start": 0.609,
+      "actual_original_landing_phase": 0.8881392575008771,
+      "actual_original_release_phase": 0.8325677388037173,
+      "actual_release_size": 0.8967947411678412,
+      "actual_same_donor_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_source_release_pose_origin_m": [
+        -1.1887625455856323,
+        -2.514739513397217,
+        9.538531303405762
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.3665794865724486,
+          0.8282930404743426,
+          0.4237335473219573
+        ],
+        [
+          0.5324671241659094,
+          0.18670243698180444,
+          -0.8256033925000197
+        ],
+        [
+          -0.7629536301157275,
+          0.528273451090271,
+          -0.3725975297373956
+        ]
+      ],
+      "source_birth": 0.34709719479898216,
+      "source_id": 50139,
+      "source_variant": 0
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.29698814977581334,
+      "actual_earlier_exact_summer_world_sha256": "71ea2ea5083e4188865cf482e9f53bd3159de3621f0f56ff72006ef9b478d610",
+      "actual_material_host": 9736,
+      "actual_original_fall_color_finish": 0.713,
+      "actual_original_fall_color_start": 0.609,
+      "actual_original_landing_phase": 0.9689770230389982,
+      "actual_original_release_phase": 0.9049794180316759,
+      "actual_release_size": 0.8829797475934261,
+      "actual_same_donor_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_source_release_pose_origin_m": [
+        2.9887239933013916,
+        1.2292327880859375,
+        9.467844009399414
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.8705996614815965,
+          -0.48784403660374454,
+          0.06375284604073363
+        ],
+        [
+          0.4860966625405476,
+          0.8329152041447425,
+          -0.26450387023910016
+        ],
+        [
+          0.07593592097992984,
+          0.2612670255785949,
+          0.9622750528046768
+        ]
+      ],
+      "source_birth": 0.3302229419699719,
+      "source_id": 50140,
+      "source_variant": 0
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.22440243730064593,
+      "actual_earlier_exact_summer_world_sha256": "3ddc7d3b0be290c88ef0a20ecb21047dde096c39c325fad3badf8b4df1ab06c3",
+      "actual_material_host": 9803,
+      "actual_original_fall_color_finish": 0.726,
+      "actual_original_fall_color_start": 0.622,
+      "actual_original_landing_phase": 0.828237146850305,
+      "actual_original_release_phase": 0.7789094963642798,
+      "actual_release_size": 0.9221927241588065,
+      "actual_same_donor_sha256": "3962b0da40932f2885a7f72d021e529002c9c08e8f322284bc4d29d96942fd2b",
+      "actual_source_release_pose_origin_m": [
+        3.6820895671844482,
+        1.4117377996444702,
+        9.868522644042969
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.9841660553881281,
+          0.06053874520541784,
+          0.16659002296273748
+        ],
+        [
+          0.04023137526571834,
+          -0.8390389679727008,
+          0.5425818340743946
+        ],
+        [
+          0.1726227443473218,
+          0.5406927690955915,
+          0.823318114450144
+        ]
+      ],
+      "source_birth": 0.33706694196997183,
+      "source_id": 50141,
+      "source_variant": 1
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.23106914473531043,
+      "actual_earlier_exact_summer_world_sha256": "3f9dfc25463d2305d5a8dfa9a5391ccc7a471680c78e1503c70e102107caaa0d",
+      "actual_material_host": 9891,
+      "actual_original_fall_color_finish": 0.739,
+      "actual_original_fall_color_start": 0.635,
+      "actual_original_landing_phase": 0.8411635416867809,
+      "actual_original_release_phase": 0.790488514540276,
+      "actual_release_size": 0.8126421423852471,
+      "actual_same_donor_sha256": "af5dcef9ea87b155c117910a4687d9c19be0a069001003ac8c7cdac3d76f6254",
+      "actual_source_release_pose_origin_m": [
+        4.514455318450928,
+        1.8748594522476196,
+        10.325129508972168
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.6498661306953623,
+          0.326764545426205,
+          0.686220769160657
+        ],
+        [
+          -0.7448481607819883,
+          0.45347161283918336,
+          0.48945348474468825
+        ],
+        [
+          -0.15124559350515798,
+          -0.8292095200861088,
+          0.5380858130854568
+        ]
+      ],
+      "source_birth": 0.34391094196997185,
+      "source_id": 50142,
+      "source_variant": 2
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.29164687023589325,
+      "actual_earlier_exact_summer_world_sha256": "e92c2d0cae46ac2e401726d9ae44226717cbd4c340c63958078369609d864529",
+      "actual_material_host": 9939,
+      "actual_original_fall_color_finish": 0.752,
+      "actual_original_fall_color_start": 0.648,
+      "actual_original_landing_phase": 0.9586205631310688,
+      "actual_original_release_phase": 0.8957024588307619,
+      "actual_release_size": 0.8656391030120858,
+      "actual_same_donor_sha256": "ded3c771e92ccd2b7859f57ab1c9a428be54052849013f6c44cbf8a3b74daf51",
+      "actual_source_release_pose_origin_m": [
+        5.0626912117004395,
+        2.124323844909668,
+        10.775726318359375
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.4377062164184646,
+          -0.6016561171119766,
+          0.6681490738228794
+        ],
+        [
+          0.8710290522325805,
+          0.09945167880091256,
+          -0.481058991965115
+        ],
+        [
+          0.22298353812657243,
+          0.7925397657691501,
+          0.5675905755023914
+        ]
+      ],
+      "source_birth": 0.35075494196997187,
+      "source_id": 50143,
+      "source_variant": 3
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.2552965768869887,
+      "actual_earlier_exact_summer_world_sha256": "2a26e1086d820f29adb8e313d595cb9a156d00a36c4730d62065711facb25fa2",
+      "actual_material_host": 10006,
+      "actual_original_fall_color_finish": 0.713,
+      "actual_original_fall_color_start": 0.609,
+      "actual_original_landing_phase": 0.8881392575008771,
+      "actual_original_release_phase": 0.8325677388037173,
+      "actual_release_size": 0.8967947411678412,
+      "actual_same_donor_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_source_release_pose_origin_m": [
+        5.639590263366699,
+        2.297497510910034,
+        11.154550552368164
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.746437223348616,
+          0.4485447170707698,
+          0.49156800993098765
+        ],
+        [
+          -0.5363279272634373,
+          -0.8427889099776995,
+          -0.04537849331904362
+        ],
+        [
+          0.3939337838227557,
+          -0.29751384842811,
+          0.8696560722242915
+        ]
+      ],
+      "source_birth": 0.3575989419699719,
+      "source_id": 50144,
+      "source_variant": 0
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.29698814977581334,
+      "actual_earlier_exact_summer_world_sha256": "c4103fe1438bf9bc08691ed1b00a46bc8453009a5cba7ea76e7dc83b093cc0cb",
+      "actual_material_host": 10324,
+      "actual_original_fall_color_finish": 0.713,
+      "actual_original_fall_color_start": 0.609,
+      "actual_original_landing_phase": 0.9689770230389982,
+      "actual_original_release_phase": 0.9049794180316759,
+      "actual_release_size": 0.8829797475934261,
+      "actual_same_donor_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_source_release_pose_origin_m": [
+        -1.2105989456176758,
+        0.7245912551879883,
+        8.504507064819336
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.09891828436176539,
+          0.4977086228669213,
+          0.8616851511676629
+        ],
+        [
+          0.20441390660519104,
+          0.8373016174791585,
+          -0.5070906784325556
+        ],
+        [
+          -0.9738737740617772,
+          0.22630096794025872,
+          -0.018914124456947633
+        ]
+      ],
+      "source_birth": 0.31256366039976724,
+      "source_id": 50145,
+      "source_variant": 0
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.22440243730064593,
+      "actual_earlier_exact_summer_world_sha256": "cab95fbbcd488fba74e1e9152e252ce828ccb9c9390ce63a01a2163577fc785d",
+      "actual_material_host": 10392,
+      "actual_original_fall_color_finish": 0.726,
+      "actual_original_fall_color_start": 0.622,
+      "actual_original_landing_phase": 0.828237146850305,
+      "actual_original_release_phase": 0.7789094963642798,
+      "actual_release_size": 0.9221927241588065,
+      "actual_same_donor_sha256": "3962b0da40932f2885a7f72d021e529002c9c08e8f322284bc4d29d96942fd2b",
+      "actual_source_release_pose_origin_m": [
+        -1.5971190929412842,
+        0.8866446614265442,
+        8.579379081726074
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.5032223233981812,
+          -0.5443286432801553,
+          -0.6711733169148799
+        ],
+        [
+          0.5078301452222728,
+          -0.442143219600192,
+          0.7393361325980911
+        ],
+        [
+          -0.6991965652356009,
+          -0.712892489416435,
+          0.05393015572364321
+        ]
+      ],
+      "source_birth": 0.3194076603997672,
+      "source_id": 50146,
+      "source_variant": 1
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.23106914473531043,
+      "actual_earlier_exact_summer_world_sha256": "8f881f7c4c1dbc86837a393b28f52d9b58fc990d12f3c8914c63bfe243167a15",
+      "actual_material_host": 10459,
+      "actual_original_fall_color_finish": 0.739,
+      "actual_original_fall_color_start": 0.635,
+      "actual_original_landing_phase": 0.8411635416867809,
+      "actual_original_release_phase": 0.790488514540276,
+      "actual_release_size": 0.8126421423852471,
+      "actual_same_donor_sha256": "af5dcef9ea87b155c117910a4687d9c19be0a069001003ac8c7cdac3d76f6254",
+      "actual_source_release_pose_origin_m": [
+        -1.9799253940582275,
+        1.248378038406372,
+        8.765734672546387
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.12666944950152242,
+          0.07197971588711316,
+          0.9893299606621603
+        ],
+        [
+          0.945901596153953,
+          -0.2915723151247699,
+          0.1423227158474215
+        ],
+        [
+          0.29870557570354334,
+          0.9538367289812194,
+          -0.03115242350158931
+        ]
+      ],
+      "source_birth": 0.3262516603997672,
+      "source_id": 50147,
+      "source_variant": 2
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.29164687023589325,
+      "actual_earlier_exact_summer_world_sha256": "b7c576b714a2847cff5d13968b94e583388033e954c824e736c6cf0a53c2a9ec",
+      "actual_material_host": 10527,
+      "actual_original_fall_color_finish": 0.752,
+      "actual_original_fall_color_start": 0.648,
+      "actual_original_landing_phase": 0.9586205631310688,
+      "actual_original_release_phase": 0.8957024588307619,
+      "actual_release_size": 0.8656391030120858,
+      "actual_same_donor_sha256": "ded3c771e92ccd2b7859f57ab1c9a428be54052849013f6c44cbf8a3b74daf51",
+      "actual_source_release_pose_origin_m": [
+        -2.2237768173217773,
+        1.5639787912368774,
+        8.845989227294922
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.8844918095959888,
+          0.4156346885526318,
+          0.21194821166825087
+        ],
+        [
+          -0.4362816103380718,
+          0.5758501533672019,
+          0.6914151844932166
+        ],
+        [
+          0.1653257246723321,
+          -0.7040201748094486,
+          0.6906685154419893
+        ]
+      ],
+      "source_birth": 0.33309566039976723,
+      "source_id": 50148,
+      "source_variant": 3
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.2552965768869887,
+      "actual_earlier_exact_summer_world_sha256": "f6e5004bca27b1c7f555aeaba2853c15582392edbdb66005a948d5571a86c6c1",
+      "actual_material_host": 10594,
+      "actual_original_fall_color_finish": 0.713,
+      "actual_original_fall_color_start": 0.609,
+      "actual_original_landing_phase": 0.8881392575008771,
+      "actual_original_release_phase": 0.8325677388037173,
+      "actual_release_size": 0.8967947411678412,
+      "actual_same_donor_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_source_release_pose_origin_m": [
+        -2.4532551765441895,
+        1.8510960340499878,
+        8.972844123840332
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.2726473163966225,
+          -0.8304523400062008,
+          0.4858110248233826
+        ],
+        [
+          0.23757886322372024,
+          -0.5474169530921841,
+          -0.802428167013468
+        ],
+        [
+          0.9323195399706286,
+          -0.10336145531819312,
+          0.3465496861107513
+        ]
+      ],
+      "source_birth": 0.3399396603997672,
+      "source_id": 50149,
+      "source_variant": 0
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.29698814977581334,
+      "actual_earlier_exact_summer_world_sha256": "daf2e8579ad20ee8b4ccf35b933f6f95fb5370a8455464ae105f620dfad96756",
+      "actual_material_host": 10912,
+      "actual_original_fall_color_finish": 0.713,
+      "actual_original_fall_color_start": 0.609,
+      "actual_original_landing_phase": 0.9689770230389982,
+      "actual_original_release_phase": 0.9049794180316759,
+      "actual_release_size": 0.8829797475934261,
+      "actual_same_donor_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_source_release_pose_origin_m": [
+        1.808226227760315,
+        -1.9591584205627441,
+        10.525842666625977
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.15226619353773574,
+          0.8647179626689772,
+          0.47862078030852606
+        ],
+        [
+          -0.8792823113197735,
+          -0.10261100078409163,
+          0.4651167590167486
+        ],
+        [
+          0.45130657352368103,
+          -0.49166434440144297,
+          0.7447070223508127
+        ]
+      ],
+      "source_birth": 0.4017036046128213,
+      "source_id": 50150,
+      "source_variant": 0
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.22440243730064593,
+      "actual_earlier_exact_summer_world_sha256": "f80a65382c1268e4c2e54b9194d30fd24a96e7cd045634c8af0571d5395361b6",
+      "actual_material_host": 10960,
+      "actual_original_fall_color_finish": 0.726,
+      "actual_original_fall_color_start": 0.622,
+      "actual_original_landing_phase": 0.828237146850305,
+      "actual_original_release_phase": 0.7789094963642798,
+      "actual_release_size": 0.9221927241588065,
+      "actual_same_donor_sha256": "3962b0da40932f2885a7f72d021e529002c9c08e8f322284bc4d29d96942fd2b",
+      "actual_source_release_pose_origin_m": [
+        1.9229176044464111,
+        -2.5652496814727783,
+        11.094629287719727
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.18556906524110955,
+          -0.4522414567636002,
+          0.8723770898011234
+        ],
+        [
+          0.8688832867422237,
+          0.490146844781833,
+          0.06926690819175065
+        ],
+        [
+          -0.45891824549212634,
+          0.7451400776597311,
+          0.4839011351708922
+        ]
+      ],
+      "source_birth": 0.40854760461282125,
+      "source_id": 50151,
+      "source_variant": 1
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.23106914473531043,
+      "actual_earlier_exact_summer_world_sha256": "645ca9c06706c381d7f8a8760e4d4ddb33d264755c174fb53ab7a3d63a8274e0",
+      "actual_material_host": 11047,
+      "actual_original_fall_color_finish": 0.739,
+      "actual_original_fall_color_start": 0.635,
+      "actual_original_landing_phase": 0.8411635416867809,
+      "actual_original_release_phase": 0.790488514540276,
+      "actual_release_size": 0.8126421423852471,
+      "actual_same_donor_sha256": "af5dcef9ea87b155c117910a4687d9c19be0a069001003ac8c7cdac3d76f6254",
+      "actual_source_release_pose_origin_m": [
+        2.08282208442688,
+        -3.46065354347229,
+        11.73287296295166
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.8821883799956477,
+          -0.44451765958182576,
+          -0.15539534266042374
+        ],
+        [
+          0.4204943194109195,
+          -0.5950930883950912,
+          -0.6848713335273564
+        ],
+        [
+          0.21196270790825958,
+          -0.6695283910815789,
+          0.711901358329867
+        ]
+      ],
+      "source_birth": 0.41539160461282126,
+      "source_id": 50152,
+      "source_variant": 2
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.29164687023589325,
+      "actual_earlier_exact_summer_world_sha256": "b0fb5749781f4f81c1cfbbf7e92fab76688f9a6dd8353c867a889dea85391987",
+      "actual_material_host": 11095,
+      "actual_original_fall_color_finish": 0.752,
+      "actual_original_fall_color_start": 0.648,
+      "actual_original_landing_phase": 0.9586205631310688,
+      "actual_original_release_phase": 0.8957024588307619,
+      "actual_release_size": 0.8656391030120858,
+      "actual_same_donor_sha256": "ded3c771e92ccd2b7859f57ab1c9a428be54052849013f6c44cbf8a3b74daf51",
+      "actual_source_release_pose_origin_m": [
+        2.1886990070343018,
+        -4.086059093475342,
+        12.271202087402344
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.44644229291908866,
+          0.8841237966045531,
+          -0.13789268062771656
+        ],
+        [
+          -0.8286378092866177,
+          0.35032813024379067,
+          -0.43661147738070827
+        ],
+        [
+          -0.3377109120443426,
+          0.3091849178686445,
+          0.8890196996966591
+        ]
+      ],
+      "source_birth": 0.4222356046128213,
+      "source_id": 50153,
+      "source_variant": 3
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.2552965768869887,
+      "actual_earlier_exact_summer_world_sha256": "e4085c658aab277dc9b57d7970d68dcdd6d83be0152fe916e5783621540bbe30",
+      "actual_material_host": 11162,
+      "actual_original_fall_color_finish": 0.713,
+      "actual_original_fall_color_start": 0.609,
+      "actual_original_landing_phase": 0.8881392575008771,
+      "actual_original_release_phase": 0.8325677388037173,
+      "actual_release_size": 0.8967947411678412,
+      "actual_same_donor_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_source_release_pose_origin_m": [
+        2.2274248600006104,
+        -4.732944488525391,
+        12.795668601989746
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.11803869338640051,
+          -0.893817535144371,
+          0.43261655161594603
+        ],
+        [
+          0.9306831536461163,
+          0.2514935180057245,
+          0.265668737190555
+        ],
+        [
+          -0.3462596343539788,
+          0.3712697459658483,
+          0.8615468886529064
+        ]
+      ],
+      "source_birth": 0.42907960461282124,
+      "source_id": 50154,
+      "source_variant": 0
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.29698814977581334,
+      "actual_earlier_exact_summer_world_sha256": "b12bf160ce3a4ce82009ea75d12b905e48c07b2b66cd071bf10f182c8b06b8ec",
+      "actual_material_host": 11480,
+      "actual_original_fall_color_finish": 0.713,
+      "actual_original_fall_color_start": 0.609,
+      "actual_original_landing_phase": 0.9689770230389982,
+      "actual_original_release_phase": 0.9049794180316759,
+      "actual_release_size": 0.8829797475934261,
+      "actual_same_donor_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_source_release_pose_origin_m": [
+        -0.10352355986833572,
+        1.8883721828460693,
+        9.692299842834473
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.569895693170899,
+          0.08231839344038094,
+          0.8175833786267028
+        ],
+        [
+          0.7793042269648438,
+          -0.2613810329518889,
+          0.5695304008108173
+        ],
+        [
+          0.2605836156399457,
+          0.9617191054119688,
+          0.08480885299079842
+        ]
+      ],
+      "source_birth": 0.3911399549114063,
+      "source_id": 50155,
+      "source_variant": 0
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.22440243730064593,
+      "actual_earlier_exact_summer_world_sha256": "94eb66d24a37e10bbccf5b96b06f1b44b117131ad70ec909a4317f60a311adeb",
+      "actual_material_host": 11548,
+      "actual_original_fall_color_finish": 0.726,
+      "actual_original_fall_color_start": 0.622,
+      "actual_original_landing_phase": 0.828237146850305,
+      "actual_original_release_phase": 0.7789094963642798,
+      "actual_release_size": 0.9221927241588065,
+      "actual_same_donor_sha256": "3962b0da40932f2885a7f72d021e529002c9c08e8f322284bc4d29d96942fd2b",
+      "actual_source_release_pose_origin_m": [
+        -0.22255994379520416,
+        2.3156304359436035,
+        9.73089599609375
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.4974751139337482,
+          0.4875242079745588,
+          0.7175225833765676
+        ],
+        [
+          -0.8564785169504823,
+          0.4073390864508627,
+          0.3170479753155333
+        ],
+        [
+          -0.13770643056483114,
+          -0.7722661557314004,
+          0.6201950690653204
+        ]
+      ],
+      "source_birth": 0.39798395491140626,
+      "source_id": 50156,
+      "source_variant": 1
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.23106914473531043,
+      "actual_earlier_exact_summer_world_sha256": "52bc9784aa492d67abea0e44981ecee9c4b3e1f78d46d363094843a1b88186be",
+      "actual_material_host": 11616,
+      "actual_original_fall_color_finish": 0.739,
+      "actual_original_fall_color_start": 0.635,
+      "actual_original_landing_phase": 0.8411635416867809,
+      "actual_original_release_phase": 0.790488514540276,
+      "actual_release_size": 0.8126421423852471,
+      "actual_same_donor_sha256": "af5dcef9ea87b155c117910a4687d9c19be0a069001003ac8c7cdac3d76f6254",
+      "actual_source_release_pose_origin_m": [
+        -0.4606739580631256,
+        2.8100202083587646,
+        9.93211841583252
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.18026402513413683,
+          -0.8745442399028996,
+          0.4501969054703712
+        ],
+        [
+          0.8169149775935678,
+          -0.38804179398067706,
+          -0.42670069780533343
+        ],
+        [
+          0.5478638522714743,
+          0.29085380963108753,
+          0.7843782638480895
+        ]
+      ],
+      "source_birth": 0.4048279549114063,
+      "source_id": 50157,
+      "source_variant": 2
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.29164687023589325,
+      "actual_earlier_exact_summer_world_sha256": "688e4924bdcba393f8b7a5be45fa7aaaa9b94a94e1d28ebebb185d1c0320217a",
+      "actual_material_host": 11683,
+      "actual_original_fall_color_finish": 0.752,
+      "actual_original_fall_color_start": 0.648,
+      "actual_original_landing_phase": 0.9586205631310688,
+      "actual_original_release_phase": 0.8957024588307619,
+      "actual_release_size": 0.8656391030120858,
+      "actual_same_donor_sha256": "ded3c771e92ccd2b7859f57ab1c9a428be54052849013f6c44cbf8a3b74daf51",
+      "actual_source_release_pose_origin_m": [
+        -0.5327292680740356,
+        3.2203023433685303,
+        10.057759284973145
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.5448700750192623,
+          0.8379019327393259,
+          -0.032201746229131877
+        ],
+        [
+          -0.01887544052776791,
+          0.026137120078574015,
+          0.9994801492270272
+        ],
+        [
+          0.8383080096798466,
+          0.5451946460354321,
+          0.0015744335215228324
+        ]
+      ],
+      "source_birth": 0.4116719549114063,
+      "source_id": 50158,
+      "source_variant": 3
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.2552965768869887,
+      "actual_earlier_exact_summer_world_sha256": "cd20e457cf0d9b7b20991bd1cc5ec71f5e14d005023e6e0100bd90d31645c9e9",
+      "actual_material_host": 11751,
+      "actual_original_fall_color_finish": 0.713,
+      "actual_original_fall_color_start": 0.609,
+      "actual_original_landing_phase": 0.8881392575008771,
+      "actual_original_release_phase": 0.8325677388037173,
+      "actual_release_size": 0.8967947411678412,
+      "actual_same_donor_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_source_release_pose_origin_m": [
+        -0.6197109222412109,
+        3.634345293045044,
+        10.164525032043457
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.7432400893231854,
+          -0.39324444219306687,
+          -0.5412513079033866
+        ],
+        [
+          0.6530668898550357,
+          0.2508029533561513,
+          0.7145638641597422
+        ],
+        [
+          -0.1452508416427713,
+          -0.8845658185076424,
+          0.4432217342707493
+        ]
+      ],
+      "source_birth": 0.41851595491140625,
+      "source_id": 50159,
+      "source_variant": 0
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.29698814977581334,
+      "actual_earlier_exact_summer_world_sha256": "cbb09912dad2d9886f32d429edce9a7252173fc86a8a3e85f221ac27503d59fc",
+      "actual_material_host": 12067,
+      "actual_original_fall_color_finish": 0.713,
+      "actual_original_fall_color_start": 0.609,
+      "actual_original_landing_phase": 0.9689770230389982,
+      "actual_original_release_phase": 0.9049794180316759,
+      "actual_release_size": 0.8829797475934261,
+      "actual_same_donor_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_source_release_pose_origin_m": [
+        -1.0697295665740967,
+        -0.9875891208648682,
+        10.320334434509277
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.6013256085982185,
+          -0.7972080053206931,
+          -0.053543521518332596
+        ],
+        [
+          -0.4493448783881625,
+          0.39282548404848117,
+          -0.802357351401733
+        ],
+        [
+          0.6606789634234692,
+          -0.45841851547977275,
+          -0.5944373574692391
+        ]
+      ],
+      "source_birth": 0.4096540778886512,
+      "source_id": 50160,
+      "source_variant": 0
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.22440243730064593,
+      "actual_earlier_exact_summer_world_sha256": "a0ffe8a9e3f015b285882d697509b1ba03f5d5dc5dd886bcec073e0a0ccc3868",
+      "actual_material_host": 12134,
+      "actual_original_fall_color_finish": 0.726,
+      "actual_original_fall_color_start": 0.622,
+      "actual_original_landing_phase": 0.828237146850305,
+      "actual_original_release_phase": 0.7789094963642798,
+      "actual_release_size": 0.9221927241588065,
+      "actual_same_donor_sha256": "3962b0da40932f2885a7f72d021e529002c9c08e8f322284bc4d29d96942fd2b",
+      "actual_source_release_pose_origin_m": [
+        -1.3220523595809937,
+        -1.3641400337219238,
+        10.644787788391113
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.07180780745264964,
+          0.5030511740580048,
+          -0.8612683409180357
+        ],
+        [
+          0.2955873619699134,
+          -0.8139751657624636,
+          -0.5000725357042083
+        ],
+        [
+          -0.952613116764886,
+          -0.2904891491963722,
+          -0.09024579750136379
+        ]
+      ],
+      "source_birth": 0.4164980778886512,
+      "source_id": 50161,
+      "source_variant": 1
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.23106914473531043,
+      "actual_earlier_exact_summer_world_sha256": "dfad5812afd15407305f1ac6f1733e7ffa605626dc064dcccb645282fc571954",
+      "actual_material_host": 12202,
+      "actual_original_fall_color_finish": 0.739,
+      "actual_original_fall_color_start": 0.635,
+      "actual_original_landing_phase": 0.8411635416867809,
+      "actual_original_release_phase": 0.790488514540276,
+      "actual_release_size": 0.8126421423852471,
+      "actual_same_donor_sha256": "af5dcef9ea87b155c117910a4687d9c19be0a069001003ac8c7cdac3d76f6254",
+      "actual_source_release_pose_origin_m": [
+        -1.778408408164978,
+        -1.69905686378479,
+        11.090733528137207
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.256881432953817,
+          -0.014723075722717744,
+          0.9663307717571952
+        ],
+        [
+          0.6415029149316106,
+          0.7452458118285878,
+          0.18188647581993397
+        ],
+        [
+          -0.722831888849572,
+          0.666627265413898,
+          -0.18199491605247614
+        ]
+      ],
+      "source_birth": 0.4233420778886512,
+      "source_id": 50162,
+      "source_variant": 2
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.29164687023589325,
+      "actual_earlier_exact_summer_world_sha256": "5c2008c541533941f75217d9e3c97acb8f7608bbb33eef83bf41919039ea455f",
+      "actual_material_host": 12270,
+      "actual_original_fall_color_finish": 0.752,
+      "actual_original_fall_color_start": 0.648,
+      "actual_original_landing_phase": 0.9586205631310688,
+      "actual_original_release_phase": 0.8957024588307619,
+      "actual_release_size": 0.8656391030120858,
+      "actual_same_donor_sha256": "ded3c771e92ccd2b7859f57ab1c9a428be54052849013f6c44cbf8a3b74daf51",
+      "actual_source_release_pose_origin_m": [
+        -2.1127161979675293,
+        -2.004298686981201,
+        11.358268737792969
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.12656661676125552,
+          -0.47017383777513716,
+          0.8734514604678437
+        ],
+        [
+          -0.8615988997242167,
+          -0.3842339178704083,
+          -0.3316800150023753
+        ],
+        [
+          0.4915569422921714,
+          -0.7945444346477772,
+          -0.35647007427639066
+        ]
+      ],
+      "source_birth": 0.4301860778886512,
+      "source_id": 50163,
+      "source_variant": 3
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.2552965768869887,
+      "actual_earlier_exact_summer_world_sha256": "42efa5ca51c8c8a4c342794a8daaa704dea129f34b2f06d9cb798eb4320e5b2a",
+      "actual_material_host": 12317,
+      "actual_original_fall_color_finish": 0.713,
+      "actual_original_fall_color_start": 0.609,
+      "actual_original_landing_phase": 0.8881392575008771,
+      "actual_original_release_phase": 0.8325677388037173,
+      "actual_release_size": 0.8967947411678412,
+      "actual_same_donor_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_source_release_pose_origin_m": [
+        -2.3978404998779297,
+        -2.252919912338257,
+        11.700759887695312
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.552026878925451,
+          0.8131220625350456,
+          0.1846587023743506
+        ],
+        [
+          0.7442884537310845,
+          -0.3806770776699903,
+          -0.5487437108334154
+        ],
+        [
+          -0.3759002827698011,
+          0.4403606180795344,
+          -0.8153413416834656
+        ]
+      ],
+      "source_birth": 0.4370300778886512,
+      "source_id": 50164,
+      "source_variant": 0
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.29698814977581334,
+      "actual_earlier_exact_summer_world_sha256": "b21abdeede94cf977f0b4c1cee45b914ef19f792aae2ae7227821e46f4a15a05",
+      "actual_material_host": 12654,
+      "actual_original_fall_color_finish": 0.713,
+      "actual_original_fall_color_start": 0.609,
+      "actual_original_landing_phase": 0.9689770230389982,
+      "actual_original_release_phase": 0.9049794180316759,
+      "actual_release_size": 0.8829797475934261,
+      "actual_same_donor_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_source_release_pose_origin_m": [
+        3.178058624267578,
+        0.23547127842903137,
+        11.987576484680176
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.9648991315611122,
+          0.23275542462766208,
+          -0.12163296518217477
+        ],
+        [
+          -0.19770188436897018,
+          0.9486420576473602,
+          0.24696601259999443
+        ],
+        [
+          0.17286882549948024,
+          -0.2142502246649441,
+          0.9613600836322731
+        ]
+      ],
+      "source_birth": 0.4157152350401708,
+      "source_id": 50165,
+      "source_variant": 0
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.22440243730064593,
+      "actual_earlier_exact_summer_world_sha256": "1a1e7db97f11bcb99508cbec38e9c96790228241ab8310db4aac9130f7ccb4c4",
+      "actual_material_host": 12702,
+      "actual_original_fall_color_finish": 0.726,
+      "actual_original_fall_color_start": 0.622,
+      "actual_original_landing_phase": 0.828237146850305,
+      "actual_original_release_phase": 0.7789094963642798,
+      "actual_release_size": 0.9221927241588065,
+      "actual_same_donor_sha256": "3962b0da40932f2885a7f72d021e529002c9c08e8f322284bc4d29d96942fd2b",
+      "actual_source_release_pose_origin_m": [
+        3.8577187061309814,
+        0.12296426296234131,
+        12.62099838256836
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.7629555700195392,
+          -0.5654215247464746,
+          0.3133644803252789
+        ],
+        [
+          0.6381760309255611,
+          -0.5814685665953168,
+          0.5046044585749172
+        ],
+        [
+          -0.10310262716467264,
+          0.5849724826134644,
+          0.8044731461377582
+        ]
+      ],
+      "source_birth": 0.4225592350401708,
+      "source_id": 50166,
+      "source_variant": 1
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.23106914473531043,
+      "actual_earlier_exact_summer_world_sha256": "83dad9265baca96ee0f1d3126d30dac80f75d42c965048b6bb9e0005dd33fdc4",
+      "actual_material_host": 12790,
+      "actual_original_fall_color_finish": 0.739,
+      "actual_original_fall_color_start": 0.635,
+      "actual_original_landing_phase": 0.8411635416867809,
+      "actual_original_release_phase": 0.790488514540276,
+      "actual_release_size": 0.8126421423852471,
+      "actual_same_donor_sha256": "af5dcef9ea87b155c117910a4687d9c19be0a069001003ac8c7cdac3d76f6254",
+      "actual_source_release_pose_origin_m": [
+        4.783309459686279,
+        0.04709477350115776,
+        13.39643669128418
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.053150691524770484,
+          0.6877957913418083,
+          0.7239557675734991
+        ],
+        [
+          -0.9978728286415098,
+          -0.009177964452080217,
+          -0.06454132650874395
+        ],
+        [
+          -0.03774681244066356,
+          -0.7258462057357686,
+          0.6868205469913938
+        ]
+      ],
+      "source_birth": 0.4294032350401708,
+      "source_id": 50167,
+      "source_variant": 2
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.29164687023589325,
+      "actual_earlier_exact_summer_world_sha256": "87c4a10157881ee000e10bf64dc8cc63e5e03594fc1b23e1b877099da7ccf0c5",
+      "actual_material_host": 12837,
+      "actual_original_fall_color_finish": 0.752,
+      "actual_original_fall_color_start": 0.648,
+      "actual_original_landing_phase": 0.9586205631310688,
+      "actual_original_release_phase": 0.8957024588307619,
+      "actual_release_size": 0.8656391030120858,
+      "actual_same_donor_sha256": "ded3c771e92ccd2b7859f57ab1c9a428be54052849013f6c44cbf8a3b74daf51",
+      "actual_source_release_pose_origin_m": [
+        5.3798980712890625,
+        0.024928033351898193,
+        14.028291702270508
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.9048531583612702,
+          -0.41920871840497925,
+          0.07419442173700659
+        ],
+        [
+          0.4112662262336422,
+          0.8157149023496615,
+          -0.4067791652041938
+        ],
+        [
+          0.11000387703700543,
+          0.3985890722259417,
+          0.9105085933361039
+        ]
+      ],
+      "source_birth": 0.4362472350401708,
+      "source_id": 50168,
+      "source_variant": 3
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.2552965768869887,
+      "actual_earlier_exact_summer_world_sha256": "04c0c0ac4cc041035b799d32ca71df4064b460a5a35d04d8de2ec91adac7305b",
+      "actual_material_host": 12905,
+      "actual_original_fall_color_finish": 0.713,
+      "actual_original_fall_color_start": 0.609,
+      "actual_original_landing_phase": 0.8881392575008771,
+      "actual_original_release_phase": 0.8325677388037173,
+      "actual_release_size": 0.8967947411678412,
+      "actual_same_donor_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_source_release_pose_origin_m": [
+        5.9480814933776855,
+        0.05408062785863876,
+        14.645161628723145
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.9431779014503686,
+          0.06621242177364162,
+          0.32562457127579947
+        ],
+        [
+          -0.03223811996290261,
+          -0.9935570425820012,
+          0.10865130812358088
+        ],
+        [
+          0.33072065226855174,
+          0.09197998879417855,
+          0.9392356103898992
+        ]
+      ],
+      "source_birth": 0.4430912350401708,
+      "source_id": 50169,
+      "source_variant": 0
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.29698814977581334,
+      "actual_earlier_exact_summer_world_sha256": "d5dd843ae3dde810569ec3f88c06d669035d8ea85b5320437569625f53aacb35",
+      "actual_material_host": 13221,
+      "actual_original_fall_color_finish": 0.713,
+      "actual_original_fall_color_start": 0.609,
+      "actual_original_landing_phase": 0.9689770230389982,
+      "actual_original_release_phase": 0.9049794180316759,
+      "actual_release_size": 0.8829797475934261,
+      "actual_same_donor_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_source_release_pose_origin_m": [
+        -0.41161948442459106,
+        1.9847079515457153,
+        11.350349426269531
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.8537996136385931,
+          0.5013992062823004,
+          0.140089456027457
+        ],
+        [
+          -0.006308124683962822,
+          -0.2790355123578278,
+          0.9602600639442299
+        ],
+        [
+          0.5205635670247786,
+          0.8189859698326244,
+          0.24140330135222904
+        ]
+      ],
+      "source_birth": 0.4786143371247641,
+      "source_id": 50170,
+      "source_variant": 0
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.22440243730064593,
+      "actual_earlier_exact_summer_world_sha256": "773dc49231e97fc916c8ff78c8aa7d87d27f1793004dcea871efee2e5f9f2a46",
+      "actual_material_host": 13289,
+      "actual_original_fall_color_finish": 0.726,
+      "actual_original_fall_color_start": 0.622,
+      "actual_original_landing_phase": 0.828237146850305,
+      "actual_original_release_phase": 0.7789094963642798,
+      "actual_release_size": 0.9221927241588065,
+      "actual_same_donor_sha256": "3962b0da40932f2885a7f72d021e529002c9c08e8f322284bc4d29d96942fd2b",
+      "actual_source_release_pose_origin_m": [
+        -0.6234200596809387,
+        2.4569637775421143,
+        11.568048477172852
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.8462522572671615,
+          0.05891423228127553,
+          0.5295150897802079
+        ],
+        [
+          -0.4735681725065831,
+          0.5385489383861959,
+          0.696920531303158
+        ],
+        [
+          -0.24411125139781792,
+          -0.8405320661329995,
+          0.48364816007422384
+        ]
+      ],
+      "source_birth": 0.48545833712476405,
+      "source_id": 50171,
+      "source_variant": 1
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.23106914473531043,
+      "actual_earlier_exact_summer_world_sha256": "19983e309eb8845e2096c079bc84680d2565c49f6ac232a4e3758a991369dee3",
+      "actual_material_host": 13356,
+      "actual_original_fall_color_finish": 0.739,
+      "actual_original_fall_color_start": 0.635,
+      "actual_original_landing_phase": 0.8411635416867809,
+      "actual_original_release_phase": 0.790488514540276,
+      "actual_release_size": 0.8126421423852471,
+      "actual_same_donor_sha256": "af5dcef9ea87b155c117910a4687d9c19be0a069001003ac8c7cdac3d76f6254",
+      "actual_source_release_pose_origin_m": [
+        -0.91574627161026,
+        3.0134077072143555,
+        11.958358764648438
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.35595322703679644,
+          -0.7718993567571907,
+          0.5267529622127681
+        ],
+        [
+          0.7518906509615766,
+          -0.5712894151639816,
+          -0.32907271706747826
+        ],
+        [
+          0.5549394103491546,
+          0.27892613208416145,
+          0.7837362207285696
+        ]
+      ],
+      "source_birth": 0.49230233712476407,
+      "source_id": 50172,
+      "source_variant": 2
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.29164687023589325,
+      "actual_earlier_exact_summer_world_sha256": "d9b3d688c4b49b10382eedfb9e3f9542031d4891c74d0eccdb5c3cdee2e80381",
+      "actual_material_host": 13424,
+      "actual_original_fall_color_finish": 0.752,
+      "actual_original_fall_color_start": 0.648,
+      "actual_original_landing_phase": 0.9586205631310688,
+      "actual_original_release_phase": 0.8957024588307619,
+      "actual_release_size": 0.8656391030120858,
+      "actual_same_donor_sha256": "ded3c771e92ccd2b7859f57ab1c9a428be54052849013f6c44cbf8a3b74daf51",
+      "actual_source_release_pose_origin_m": [
+        -1.111897587776184,
+        3.4489831924438477,
+        12.232002258300781
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.20075364066151105,
+          0.9138683102551951,
+          -0.3529060601243103
+        ],
+        [
+          -0.21968886480823424,
+          0.3090676225040089,
+          0.9253183276035273
+        ],
+        [
+          0.9546909334650759,
+          0.2632905547698851,
+          0.13872024123590576
+        ]
+      ],
+      "source_birth": 0.4991463371247641,
+      "source_id": 50173,
+      "source_variant": 3
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.2552965768869887,
+      "actual_earlier_exact_summer_world_sha256": "81fd37c56f2c7e57c6f71a0f3530bc23b28cc3b4423187ce917efd560cca4eb2",
+      "actual_material_host": 13492,
+      "actual_original_fall_color_finish": 0.713,
+      "actual_original_fall_color_start": 0.609,
+      "actual_original_landing_phase": 0.8881392575008771,
+      "actual_original_release_phase": 0.8325677388037173,
+      "actual_release_size": 0.8967947411678412,
+      "actual_same_donor_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_source_release_pose_origin_m": [
+        -1.338117241859436,
+        3.8629369735717773,
+        12.507104873657227
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.032817052937049604,
+          -0.7330555892042302,
+          -0.679376584946056
+        ],
+        [
+          0.9759931825440405,
+          0.12293284791481836,
+          -0.17979105242226928
+        ],
+        [
+          0.21531453426111746,
+          -0.6689671277723527,
+          0.7114229637114107
+        ]
+      ],
+      "source_birth": 0.505990337124764,
+      "source_id": 50174,
+      "source_variant": 0
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.29698814977581334,
+      "actual_earlier_exact_summer_world_sha256": "512db6b3262cba97d46a84d11f41687b9b21c1175c71256f617647d077dcc386",
+      "actual_material_host": 13807,
+      "actual_original_fall_color_finish": 0.713,
+      "actual_original_fall_color_start": 0.609,
+      "actual_original_landing_phase": 0.9689770230389982,
+      "actual_original_release_phase": 0.9049794180316759,
+      "actual_release_size": 0.8829797475934261,
+      "actual_same_donor_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_source_release_pose_origin_m": [
+        -0.9562495946884155,
+        -0.8259798288345337,
+        11.274296760559082
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.6636763808518334,
+          -0.7479945813683238,
+          0.006145546602136174
+        ],
+        [
+          -0.500346040911445,
+          0.4378069819306631,
+          -0.7469798430459869
+        ],
+        [
+          0.5560463117795633,
+          -0.49882777871364664,
+          -0.6648182806902607
+        ]
+      ],
+      "source_birth": 0.4519140094350839,
+      "source_id": 50175,
+      "source_variant": 0
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.22440243730064593,
+      "actual_earlier_exact_summer_world_sha256": "8b8feb0b3590254aa77e55904bf9ee3976007972dfad4b48dcd05d2774e388fe",
+      "actual_material_host": 13874,
+      "actual_original_fall_color_finish": 0.726,
+      "actual_original_fall_color_start": 0.622,
+      "actual_original_landing_phase": 0.828237146850305,
+      "actual_original_release_phase": 0.7789094963642798,
+      "actual_release_size": 0.9221927241588065,
+      "actual_same_donor_sha256": "3962b0da40932f2885a7f72d021e529002c9c08e8f322284bc4d29d96942fd2b",
+      "actual_source_release_pose_origin_m": [
+        -1.2404729127883911,
+        -1.1462891101837158,
+        11.551253318786621
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.0021818846943514225,
+          0.4766814673792365,
+          -0.8790733860357499
+        ],
+        [
+          0.30965777017022805,
+          -0.836189082621134,
+          -0.45265868320228714
+        ],
+        [
+          -0.950845573556707,
+          -0.2712242554831781,
+          -0.14943258843108137
+        ]
+      ],
+      "source_birth": 0.4587580094350839,
+      "source_id": 50176,
+      "source_variant": 1
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.23106914473531043,
+      "actual_earlier_exact_summer_world_sha256": "fa13360ae3bb0461e822f386e203de6cb84eb96844f76d4476234eb4c0346ce3",
+      "actual_material_host": 13942,
+      "actual_original_fall_color_finish": 0.739,
+      "actual_original_fall_color_start": 0.635,
+      "actual_original_landing_phase": 0.8411635416867809,
+      "actual_original_release_phase": 0.790488514540276,
+      "actual_release_size": 0.8126421423852471,
+      "actual_same_donor_sha256": "af5dcef9ea87b155c117910a4687d9c19be0a069001003ac8c7cdac3d76f6254",
+      "actual_source_release_pose_origin_m": [
+        -1.6894655227661133,
+        -1.44850492477417,
+        11.930547714233398
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.2511962763542985,
+          -0.011351449306512197,
+          0.9678696065815771
+        ],
+        [
+          0.6448542235618284,
+          0.7437452610697782,
+          0.17608525489295998
+        ],
+        [
+          -0.7218472560730604,
+          0.6683667640112642,
+          -0.17950601010803144
+        ]
+      ],
+      "source_birth": 0.4656020094350839,
+      "source_id": 50177,
+      "source_variant": 2
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.29164687023589325,
+      "actual_earlier_exact_summer_world_sha256": "3377dd226bc2b003c2171e465300f3b1ad31f34fe6907e6e625afc535ef53f26",
+      "actual_material_host": 14010,
+      "actual_original_fall_color_finish": 0.752,
+      "actual_original_fall_color_start": 0.648,
+      "actual_original_landing_phase": 0.9586205631310688,
+      "actual_original_release_phase": 0.8957024588307619,
+      "actual_release_size": 0.8656391030120858,
+      "actual_same_donor_sha256": "ded3c771e92ccd2b7859f57ab1c9a428be54052849013f6c44cbf8a3b74daf51",
+      "actual_source_release_pose_origin_m": [
+        -2.0229740142822266,
+        -1.6999261379241943,
+        12.166772842407227
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.035076405210865705,
+          -0.4523617446511307,
+          0.8911444875965223
+        ],
+        [
+          -0.9073110227123595,
+          -0.35943031898040595,
+          -0.21816634447662966
+        ],
+        [
+          0.41899445564605625,
+          -0.816197707527918,
+          -0.3978252736617372
+        ]
+      ],
+      "source_birth": 0.4724460094350839,
+      "source_id": 50178,
+      "source_variant": 3
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.2552965768869887,
+      "actual_earlier_exact_summer_world_sha256": "b6ecff132f0878a3dd9298d4b4545abaa63919ee9f1babeefa9cc31de6b4cd78",
+      "actual_material_host": 14057,
+      "actual_original_fall_color_finish": 0.713,
+      "actual_original_fall_color_start": 0.609,
+      "actual_original_landing_phase": 0.8881392575008771,
+      "actual_original_release_phase": 0.8325677388037173,
+      "actual_release_size": 0.8967947411678412,
+      "actual_same_donor_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_source_release_pose_origin_m": [
+        -2.331310749053955,
+        -1.8837733268737793,
+        12.462198257446289
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.6252343681747059,
+          0.7089781164914061,
+          0.32623919934531925
+        ],
+        [
+          0.7616124919963354,
+          -0.46302788319271626,
+          -0.45337797853579576
+        ],
+        [
+          -0.17037721939363978,
+          0.5319353435544314,
+          -0.8294675360671573
+        ]
+      ],
+      "source_birth": 0.47929000943508393,
+      "source_id": 50179,
+      "source_variant": 0
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.29698814977581334,
+      "actual_earlier_exact_summer_world_sha256": "f42102db3f748bf91f3d0635a2d3e446bc7e3006f7cbf085160b70c95b5b8849",
+      "actual_material_host": 14964,
+      "actual_original_fall_color_finish": 0.713,
+      "actual_original_fall_color_start": 0.609,
+      "actual_original_landing_phase": 0.9689770230389982,
+      "actual_original_release_phase": 0.9049794180316759,
+      "actual_release_size": 0.8829797475934261,
+      "actual_same_donor_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_source_release_pose_origin_m": [
+        -1.1811175346374512,
+        0.39959925413131714,
+        12.274136543273926
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.3719334097558121,
+          0.2454125288352057,
+          0.8952308246469872
+        ],
+        [
+          0.2907497223124797,
+          0.9466891261865011,
+          -0.13872381675637183
+        ],
+        [
+          -0.8815498498001297,
+          0.20869209149114593,
+          -0.42345893929213513
+        ]
+      ],
+      "source_birth": 0.4673076859735629,
+      "source_id": 50185,
+      "source_variant": 0
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.22440243730064593,
+      "actual_earlier_exact_summer_world_sha256": "3b71b322255870641d29d34ca0ccb4db91f8c997cdc746bff52376402dbd83f2",
+      "actual_material_host": 15032,
+      "actual_original_fall_color_finish": 0.726,
+      "actual_original_fall_color_start": 0.622,
+      "actual_original_landing_phase": 0.828237146850305,
+      "actual_original_release_phase": 0.7789094963642798,
+      "actual_release_size": 0.9221927241588065,
+      "actual_same_donor_sha256": "3962b0da40932f2885a7f72d021e529002c9c08e8f322284bc4d29d96942fd2b",
+      "actual_source_release_pose_origin_m": [
+        -1.625980019569397,
+        0.3917711675167084,
+        12.525106430053711
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.699661557545054,
+          -0.491466153664185,
+          -0.5185891675461033
+        ],
+        [
+          0.17626966374321038,
+          -0.5846597362232757,
+          0.7918977197108128
+        ],
+        [
+          -0.692389132307465,
+          -0.645471930173467,
+          -0.3224333680323027
+        ]
+      ],
+      "source_birth": 0.4741516859735629,
+      "source_id": 50186,
+      "source_variant": 1
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.23106914473531043,
+      "actual_earlier_exact_summer_world_sha256": "9cf3f626fe44698cfa4e5e89f848bf21d00e8d9f6fa9c704d43ce300d3cd5722",
+      "actual_material_host": 15100,
+      "actual_original_fall_color_finish": 0.739,
+      "actual_original_fall_color_start": 0.635,
+      "actual_original_landing_phase": 0.8411635416867809,
+      "actual_original_release_phase": 0.790488514540276,
+      "actual_release_size": 0.8126421423852471,
+      "actual_same_donor_sha256": "af5dcef9ea87b155c117910a4687d9c19be0a069001003ac8c7cdac3d76f6254",
+      "actual_source_release_pose_origin_m": [
+        -2.132406711578369,
+        0.46558552980422974,
+        12.93183422088623
+      ],
+      "actual_source_rest_matrix": [
+        [
+          -0.12963650143944452,
+          0.5896720414998444,
+          0.7971707853201513
+        ],
+        [
+          0.9863574493754591,
+          -0.005571403065345919,
+          0.1645233768478572
+        ],
+        [
+          0.10145619525726111,
+          0.8076235775045756,
+          -0.5809051536203059
+        ]
+      ],
+      "source_birth": 0.4809956859735629,
+      "source_id": 50187,
+      "source_variant": 2
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.29164687023589325,
+      "actual_earlier_exact_summer_world_sha256": "f3659589b07f35f22c3bd88ce9fbf69002c7394917985c00c1166e0edcc28dfe",
+      "actual_material_host": 15167,
+      "actual_original_fall_color_finish": 0.752,
+      "actual_original_fall_color_start": 0.648,
+      "actual_original_landing_phase": 0.9586205631310688,
+      "actual_original_release_phase": 0.8957024588307619,
+      "actual_release_size": 0.8656391030120858,
+      "actual_same_donor_sha256": "ded3c771e92ccd2b7859f57ab1c9a428be54052849013f6c44cbf8a3b74daf51",
+      "actual_source_release_pose_origin_m": [
+        -2.51364803314209,
+        0.5428364872932434,
+        13.187520980834961
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.7704868748446794,
+          -0.2438116705946918,
+          -0.5889871348118771
+        ],
+        [
+          0.502988977473525,
+          0.8001399020042181,
+          0.32676937702425135
+        ],
+        [
+          0.39160192061865123,
+          -0.5480255527824458,
+          0.7391318754222942
+        ]
+      ],
+      "source_birth": 0.4878396859735629,
+      "source_id": 50188,
+      "source_variant": 3
+    },
+    {
+      "actual_annual_release_path_held": true,
+      "actual_bud_phase": 0.2552965768869887,
+      "actual_earlier_exact_summer_world_sha256": "9ea6be963ea70a00e04e798171101ebbc8bca94145812ce5b024a42f395656aa",
+      "actual_material_host": 15215,
+      "actual_original_fall_color_finish": 0.713,
+      "actual_original_fall_color_start": 0.609,
+      "actual_original_landing_phase": 0.8881392575008771,
+      "actual_original_release_phase": 0.8325677388037173,
+      "actual_release_size": 0.8967947411678412,
+      "actual_same_donor_sha256": "7dcab2edbfe23eb3bf4427439bbd3dccc51a6e60f09c60e8614560b541dc66af",
+      "actual_source_release_pose_origin_m": [
+        -2.837035894393921,
+        0.6460604667663574,
+        13.483797073364258
+      ],
+      "actual_source_rest_matrix": [
+        [
+          0.5514824703606145,
+          -0.2756787686934613,
+          0.787317154250186
+        ],
+        [
+          0.03390649513341354,
+          -0.9356265230813862,
+          -0.3513593017046863
+        ],
+        [
+          0.8334971112563749,
+          0.22046366094731767,
+          -0.5066343254547448
+        ]
+      ],
+      "source_birth": 0.49468368597356294,
+      "source_id": 50189,
+      "source_variant": 0
+    }
+  ],
+  "actual_mature_corrected_geometry_sha256": "aeb9a6297cea2efb74dd9f022c685566c86ebed2f43dcb0149327a67b3d3d9a4",
+  "actual_new_direct_source_count": 50,
+  "actual_original_adult_summer_source_visible_count": 48985,
+  "actual_original_annual_release_size_sha256": "66ef5abfaec8ecb88b00ebb45f31f8345bd2cdaf6b71d5b38f1604c948c83454",
+  "actual_original_source_organ_identity_pair_year1_sha256": "c28ff749f657f209ed362f1ce6fc9cfcdd34ef0aaf4871b11d55af1cc0997d37",
+  "actual_original_source_organ_identity_pair_year2_sha256": "caa7ec3a0cdaabee3fab2eee4bdd3b1e1b56a35cceae78bb955ba180275d53d4",
+  "actual_original_species_gold_or_multicolor_variant_offset": 0.013,
+  "actual_season_source_rows": [
+    {
+      "actual_actual_3role_source_pigment_sha256": "802182dc1cc509c8583ecff7573385414acb91fa5d5a72a4df18f9253798200b",
+      "actual_attached_visible": 0,
+      "actual_current_source_size_sha256": "7460f08e466e97eecd7d69cc3d4d13bfd55409ebb433cb0a9344b3fa6dae744b",
+      "actual_current_source_stage_sha256": "cf0decfb984fffe374ef094c724f298bf451a9720826c437b84e592cdb15c15e",
+      "actual_current_source_travel_sha256": "7460f08e466e97eecd7d69cc3d4d13bfd55409ebb433cb0a9344b3fa6dae744b",
+      "actual_distinct_prior_year_litter_opacity": 1.0,
+      "actual_flying_visible": 0,
+      "actual_landed_visible": 0,
+      "actual_same_current_source_organ_count": 49203,
+      "season": 0.0
+    },
+    {
+      "actual_actual_3role_source_pigment_sha256": "802182dc1cc509c8583ecff7573385414acb91fa5d5a72a4df18f9253798200b",
+      "actual_attached_visible": 0,
+      "actual_current_source_size_sha256": "7460f08e466e97eecd7d69cc3d4d13bfd55409ebb433cb0a9344b3fa6dae744b",
+      "actual_current_source_stage_sha256": "cf0decfb984fffe374ef094c724f298bf451a9720826c437b84e592cdb15c15e",
+      "actual_current_source_travel_sha256": "7460f08e466e97eecd7d69cc3d4d13bfd55409ebb433cb0a9344b3fa6dae744b",
+      "actual_distinct_prior_year_litter_opacity": 1.0,
+      "actual_flying_visible": 0,
+      "actual_landed_visible": 0,
+      "actual_same_current_source_organ_count": 49203,
+      "season": 0.1
+    },
+    {
+      "actual_actual_3role_source_pigment_sha256": "802182dc1cc509c8583ecff7573385414acb91fa5d5a72a4df18f9253798200b",
+      "actual_attached_visible": 0,
+      "actual_current_source_size_sha256": "7460f08e466e97eecd7d69cc3d4d13bfd55409ebb433cb0a9344b3fa6dae744b",
+      "actual_current_source_stage_sha256": "cf0decfb984fffe374ef094c724f298bf451a9720826c437b84e592cdb15c15e",
+      "actual_current_source_travel_sha256": "7460f08e466e97eecd7d69cc3d4d13bfd55409ebb433cb0a9344b3fa6dae744b",
+      "actual_distinct_prior_year_litter_opacity": 0.6788344224428959,
+      "actual_flying_visible": 0,
+      "actual_landed_visible": 0,
+      "actual_same_current_source_organ_count": 49203,
+      "season": 0.205
+    },
+    {
+      "actual_actual_3role_source_pigment_sha256": "8e280d223489a17d04171738554d3d99e03b927d857b7f57ef4e982519130739",
+      "actual_attached_visible": 2245,
+      "actual_current_source_size_sha256": "2c05f13d89936f58583dc542eb572d5d72ad206beaf982721936d18cab55f1ca",
+      "actual_current_source_stage_sha256": "cf0decfb984fffe374ef094c724f298bf451a9720826c437b84e592cdb15c15e",
+      "actual_current_source_travel_sha256": "7460f08e466e97eecd7d69cc3d4d13bfd55409ebb433cb0a9344b3fa6dae744b",
+      "actual_distinct_prior_year_litter_opacity": 0.4797346652715536,
+      "actual_flying_visible": 0,
+      "actual_landed_visible": 0,
+      "actual_same_current_source_organ_count": 49203,
+      "season": 0.23
+    },
+    {
+      "actual_actual_3role_source_pigment_sha256": "a76fe9d9cef7dbdbc26c0eace91231b8a0c3464a330d917add5312a4d335ac83",
+      "actual_attached_visible": 21394,
+      "actual_current_source_size_sha256": "9e701ff094cfa3a4c04c4a74f4e543096d285b6f5eda1a6f530edbaf9a4e3468",
+      "actual_current_source_stage_sha256": "cf0decfb984fffe374ef094c724f298bf451a9720826c437b84e592cdb15c15e",
+      "actual_current_source_travel_sha256": "7460f08e466e97eecd7d69cc3d4d13bfd55409ebb433cb0a9344b3fa6dae744b",
+      "actual_distinct_prior_year_litter_opacity": 0.24732987187333433,
+      "actual_flying_visible": 0,
+      "actual_landed_visible": 0,
+      "actual_same_current_source_organ_count": 49203,
+      "season": 0.26
+    },
+    {
+      "actual_actual_3role_source_pigment_sha256": "f5daae4dda5fc0a8e7598ea309bf1b67de2a6f521d626e53b77bb33142d70dcd",
+      "actual_attached_visible": 47298,
+      "actual_current_source_size_sha256": "42aa73da29baba297b0539a7da53f32d53ee788d79ae9f63fde6c5b4931a7b90",
+      "actual_current_source_stage_sha256": "cf0decfb984fffe374ef094c724f298bf451a9720826c437b84e592cdb15c15e",
+      "actual_current_source_travel_sha256": "7460f08e466e97eecd7d69cc3d4d13bfd55409ebb433cb0a9344b3fa6dae744b",
+      "actual_distinct_prior_year_litter_opacity": 0.032535091702367125,
+      "actual_flying_visible": 0,
+      "actual_landed_visible": 0,
+      "actual_same_current_source_organ_count": 49203,
+      "season": 0.3
+    },
+    {
+      "actual_actual_3role_source_pigment_sha256": "8a85a2b46931eae41b122f1dffa1ff1dfa1181c29970bf8a6de008cda117fd39",
+      "actual_attached_visible": 49035,
+      "actual_current_source_size_sha256": "66ef5abfaec8ecb88b00ebb45f31f8345bd2cdaf6b71d5b38f1604c948c83454",
+      "actual_current_source_stage_sha256": "cf0decfb984fffe374ef094c724f298bf451a9720826c437b84e592cdb15c15e",
+      "actual_current_source_travel_sha256": "7460f08e466e97eecd7d69cc3d4d13bfd55409ebb433cb0a9344b3fa6dae744b",
+      "actual_distinct_prior_year_litter_opacity": 0.0,
+      "actual_flying_visible": 0,
+      "actual_landed_visible": 0,
+      "actual_same_current_source_organ_count": 49203,
+      "season": 0.45
+    },
+    {
+      "actual_actual_3role_source_pigment_sha256": "8a85a2b46931eae41b122f1dffa1ff1dfa1181c29970bf8a6de008cda117fd39",
+      "actual_attached_visible": 49035,
+      "actual_current_source_size_sha256": "66ef5abfaec8ecb88b00ebb45f31f8345bd2cdaf6b71d5b38f1604c948c83454",
+      "actual_current_source_stage_sha256": "cf0decfb984fffe374ef094c724f298bf451a9720826c437b84e592cdb15c15e",
+      "actual_current_source_travel_sha256": "7460f08e466e97eecd7d69cc3d4d13bfd55409ebb433cb0a9344b3fa6dae744b",
+      "actual_distinct_prior_year_litter_opacity": 0.0,
+      "actual_flying_visible": 0,
+      "actual_landed_visible": 0,
+      "actual_same_current_source_organ_count": 49203,
+      "season": 0.5
+    },
+    {
+      "actual_actual_3role_source_pigment_sha256": "58deeb497061f011ce12e6fc5eaac241842fe3d8d678712e042d1cf230f92741",
+      "actual_attached_visible": 49035,
+      "actual_current_source_size_sha256": "66ef5abfaec8ecb88b00ebb45f31f8345bd2cdaf6b71d5b38f1604c948c83454",
+      "actual_current_source_stage_sha256": "cf0decfb984fffe374ef094c724f298bf451a9720826c437b84e592cdb15c15e",
+      "actual_current_source_travel_sha256": "7460f08e466e97eecd7d69cc3d4d13bfd55409ebb433cb0a9344b3fa6dae744b",
+      "actual_distinct_prior_year_litter_opacity": 0.0,
+      "actual_flying_visible": 0,
+      "actual_landed_visible": 0,
+      "actual_same_current_source_organ_count": 49203,
+      "season": 0.638
+    },
+    {
+      "actual_actual_3role_source_pigment_sha256": "ada7dcb1207776a9c448a5067d750d196f06e465c8618a016968d717285fa252",
+      "actual_attached_visible": 49035,
+      "actual_current_source_size_sha256": "66ef5abfaec8ecb88b00ebb45f31f8345bd2cdaf6b71d5b38f1604c948c83454",
+      "actual_current_source_stage_sha256": "cf0decfb984fffe374ef094c724f298bf451a9720826c437b84e592cdb15c15e",
+      "actual_current_source_travel_sha256": "7460f08e466e97eecd7d69cc3d4d13bfd55409ebb433cb0a9344b3fa6dae744b",
+      "actual_distinct_prior_year_litter_opacity": 0.0,
+      "actual_flying_visible": 0,
+      "actual_landed_visible": 0,
+      "actual_same_current_source_organ_count": 49203,
+      "season": 0.67
+    },
+    {
+      "actual_actual_3role_source_pigment_sha256": "42896cae5e39d5fcf6fae32f7f2fd73b03a0d10063e1aec754e5a2667987fd35",
+      "actual_attached_visible": 49035,
+      "actual_current_source_size_sha256": "66ef5abfaec8ecb88b00ebb45f31f8345bd2cdaf6b71d5b38f1604c948c83454",
+      "actual_current_source_stage_sha256": "cf0decfb984fffe374ef094c724f298bf451a9720826c437b84e592cdb15c15e",
+      "actual_current_source_travel_sha256": "7460f08e466e97eecd7d69cc3d4d13bfd55409ebb433cb0a9344b3fa6dae744b",
+      "actual_distinct_prior_year_litter_opacity": 0.0,
+      "actual_flying_visible": 0,
+      "actual_landed_visible": 0,
+      "actual_same_current_source_organ_count": 49203,
+      "season": 0.71
+    },
+    {
+      "actual_actual_3role_source_pigment_sha256": "0e17e2a2f8ea99e9117e5f095abe49c03d031fb9e1e922b5b8f046977c338ad6",
+      "actual_attached_visible": 49035,
+      "actual_current_source_size_sha256": "66ef5abfaec8ecb88b00ebb45f31f8345bd2cdaf6b71d5b38f1604c948c83454",
+      "actual_current_source_stage_sha256": "cf0decfb984fffe374ef094c724f298bf451a9720826c437b84e592cdb15c15e",
+      "actual_current_source_travel_sha256": "7460f08e466e97eecd7d69cc3d4d13bfd55409ebb433cb0a9344b3fa6dae744b",
+      "actual_distinct_prior_year_litter_opacity": 0.0,
+      "actual_flying_visible": 0,
+      "actual_landed_visible": 0,
+      "actual_same_current_source_organ_count": 49203,
+      "season": 0.74
+    },
+    {
+      "actual_actual_3role_source_pigment_sha256": "1deef07f8c4c46ba7112c2a41a7a7fbc35192656811690c4dab1a4a7fcf6cf73",
+      "actual_attached_visible": 42719,
+      "actual_current_source_size_sha256": "66ef5abfaec8ecb88b00ebb45f31f8345bd2cdaf6b71d5b38f1604c948c83454",
+      "actual_current_source_stage_sha256": "2f529ede2e081130289f32e444a40158baa077216841148689ea28726d83d0a4",
+      "actual_current_source_travel_sha256": "d453e1bd19611afbc1997fc073571e6f421004c43c5373d59bcb066ea1e7fc24",
+      "actual_distinct_prior_year_litter_opacity": 0.0,
+      "actual_flying_visible": 6316,
+      "actual_landed_visible": 0,
+      "actual_same_current_source_organ_count": 49203,
+      "season": 0.79
+    },
+    {
+      "actual_actual_3role_source_pigment_sha256": "1deef07f8c4c46ba7112c2a41a7a7fbc35192656811690c4dab1a4a7fcf6cf73",
+      "actual_attached_visible": 34992,
+      "actual_current_source_size_sha256": "66ef5abfaec8ecb88b00ebb45f31f8345bd2cdaf6b71d5b38f1604c948c83454",
+      "actual_current_source_stage_sha256": "bd91ad0628ac88ddafc3ca2cc9151b7ebee7218e8042c8f393fdb763bfd8b7dd",
+      "actual_current_source_travel_sha256": "8802d173aa3a773b910d8841cb4475def03bec81445555ac2b82c54b7a10287b",
+      "actual_distinct_prior_year_litter_opacity": 0.0,
+      "actual_flying_visible": 14043,
+      "actual_landed_visible": 0,
+      "actual_same_current_source_organ_count": 49203,
+      "season": 0.811
+    },
+    {
+      "actual_actual_3role_source_pigment_sha256": "99794d3b7619112032655b891b1236fbd00dacf1b0b12c28bdc19a4dd85aaf5d",
+      "actual_attached_visible": 27994,
+      "actual_current_source_size_sha256": "66ef5abfaec8ecb88b00ebb45f31f8345bd2cdaf6b71d5b38f1604c948c83454",
+      "actual_current_source_stage_sha256": "0b1a6417818c55aa61fea707e27713dc6e789761ede8240563c762a17109d928",
+      "actual_current_source_travel_sha256": "1c29bd357572b9d0d36587338659cd6116b77f80d17f0e5798e81c0f787d4992",
+      "actual_distinct_prior_year_litter_opacity": 0.0,
+      "actual_flying_visible": 18248,
+      "actual_landed_visible": 2793,
+      "actual_same_current_source_organ_count": 49203,
+      "season": 0.83
+    },
+    {
+      "actual_actual_3role_source_pigment_sha256": "ca6e36512b4e54d5e9c7ef3c759dab543e27132f5a760e30f3fe24887a68f7d5",
+      "actual_attached_visible": 20470,
+      "actual_current_source_size_sha256": "66ef5abfaec8ecb88b00ebb45f31f8345bd2cdaf6b71d5b38f1604c948c83454",
+      "actual_current_source_stage_sha256": "b951e5b9b81810dbfb3f0a26e74420aee2ce3121514af55095323121cf4c7d53",
+      "actual_current_source_travel_sha256": "170228b8af258de794568e82a1be98ff23fae5dea2bcceba3b8b0b3640ebb16c",
+      "actual_distinct_prior_year_litter_opacity": 0.0,
+      "actual_flying_visible": 19194,
+      "actual_landed_visible": 9371,
+      "actual_same_current_source_organ_count": 49203,
+      "season": 0.85
+    },
+    {
+      "actual_actual_3role_source_pigment_sha256": "6d0ec34dc2982782b03d2ab9bf80b24f34ccf006d351eaf99d58d2b0cae08c64",
+      "actual_attached_visible": 13160,
+      "actual_current_source_size_sha256": "66ef5abfaec8ecb88b00ebb45f31f8345bd2cdaf6b71d5b38f1604c948c83454",
+      "actual_current_source_stage_sha256": "b739354364a2286e7058b79b2cbfc4fc7d8c6c9bffdff1f06cdeb4e9d7fc7de8",
+      "actual_current_source_travel_sha256": "9552eaf8a64ad8b23b2ee41fdec31a1529fcb2b3c7db5a6208d8dd525cc30660",
+      "actual_distinct_prior_year_litter_opacity": 0.0,
+      "actual_flying_visible": 19746,
+      "actual_landed_visible": 16129,
+      "actual_same_current_source_organ_count": 49203,
+      "season": 0.87
+    },
+    {
+      "actual_actual_3role_source_pigment_sha256": "ac7e915896516cd48a3e9d41a8a9a7049719881d2105dcd2833b1cad8de8dbfd",
+      "actual_attached_visible": 1861,
+      "actual_current_source_size_sha256": "66ef5abfaec8ecb88b00ebb45f31f8345bd2cdaf6b71d5b38f1604c948c83454",
+      "actual_current_source_stage_sha256": "cf73208b4c3d448ac62b91cfd8ecc720fecfcc7fd1defc49c44b3693f75810a1",
+      "actual_current_source_travel_sha256": "bada8ff761444e261b1a46af421c7765a70ee8a38af6144528c5cb9987d97773",
+      "actual_distinct_prior_year_litter_opacity": 0.0,
+      "actual_flying_visible": 21175,
+      "actual_landed_visible": 25999,
+      "actual_same_current_source_organ_count": 49203,
+      "season": 0.9
+    },
+    {
+      "actual_actual_3role_source_pigment_sha256": "6c8d769c917383f16f692d73927f3470ec1aec51de5d90c49ddd03df735a6139",
+      "actual_attached_visible": 0,
+      "actual_current_source_size_sha256": "66ef5abfaec8ecb88b00ebb45f31f8345bd2cdaf6b71d5b38f1604c948c83454",
+      "actual_current_source_stage_sha256": "5e7f4e8bf80ccea72c069f1ed428e71364c2b2929b5727f3122fa72c8ebbb5b7",
+      "actual_current_source_travel_sha256": "317f44179e5558834a567f75ad836dcb4158bc411b9fb22bbfa5da5040cd73a0",
+      "actual_distinct_prior_year_litter_opacity": 0.0,
+      "actual_flying_visible": 9881,
+      "actual_landed_visible": 39154,
+      "actual_same_current_source_organ_count": 49203,
+      "season": 0.94
+    },
+    {
+      "actual_actual_3role_source_pigment_sha256": "82b07b593ac8f3e41045df46d6c7c5c15016d6bc4b84122671ee6d1c841e6163",
+      "actual_attached_visible": 0,
+      "actual_current_source_size_sha256": "66ef5abfaec8ecb88b00ebb45f31f8345bd2cdaf6b71d5b38f1604c948c83454",
+      "actual_current_source_stage_sha256": "a07bce9d69b92092fd6512fea8f090bff5e2c4decb4596348b5bd30797c28946",
+      "actual_current_source_travel_sha256": "d9d5e7e5033114ba80507b8263dd44cd45fffb4af1e2defe258c75eab27f78b3",
+      "actual_distinct_prior_year_litter_opacity": 0.0,
+      "actual_flying_visible": 0,
+      "actual_landed_visible": 49035,
+      "actual_same_current_source_organ_count": 49203,
+      "season": 0.97
+    },
+    {
+      "actual_actual_3role_source_pigment_sha256": "02081e599a15afb4c67b144819d36a25c227d84e689b071db8d740dd73f87312",
+      "actual_attached_visible": 0,
+      "actual_current_source_size_sha256": "66ef5abfaec8ecb88b00ebb45f31f8345bd2cdaf6b71d5b38f1604c948c83454",
+      "actual_current_source_stage_sha256": "a07bce9d69b92092fd6512fea8f090bff5e2c4decb4596348b5bd30797c28946",
+      "actual_current_source_travel_sha256": "d9d5e7e5033114ba80507b8263dd44cd45fffb4af1e2defe258c75eab27f78b3",
+      "actual_distinct_prior_year_litter_opacity": 0.0,
+      "actual_flying_visible": 0,
+      "actual_landed_visible": 49035,
+      "actual_same_current_source_organ_count": 49203,
+      "season": 0.99
+    }
+  ],
+  "schema": "anuxeve.rare_trees.dec28.actual_mature_canopy_annual_season_binding",
+  "scope": "Actual new mature material geometry and original+50 previously recorded direct source organs, exact summer roster/seat weights and original species annual bud/autumn/release/landing palette clocks, single same sized physical organ after release. Real mature source release origins for direct50, distinct prior-year litter identity. No physical flight/wood contact, wind or native/artistic acceptance.",
+  "species": "sweetgum"
+}

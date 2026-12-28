@@ -1,0 +1,50 @@
+{
+  "files": [
+    {
+      "bytes": 12106,
+      "path": "prepare_floral_ap3_camellia_root23_peer_periderm_native_candidate_dec28.py",
+      "sha256": "9281a275cdcdaf7eec886e3bbfc289665ea17b1ed25bc6936cbd1f25123d6802"
+    },
+    {
+      "bytes": 20259,
+      "path": "ap3_dec28_camellia_peer_crown_root23_periderm_artist_author.py",
+      "sha256": "825c1c38ff460984e370243f61c89070ddc3925fb361f86902e4c518477d9934"
+    },
+    {
+      "bytes": 15832,
+      "path": "ap3_dec28_camellia_peer_crown_root23_periderm_artist_reopen.py",
+      "sha256": "c3448639ef5cf9aead6396f820f1fd998e6457a83e581800521d9c7ef4dedfda"
+    },
+    {
+      "bytes": 12216,
+      "path": "ap3-dec28-camellia-peer-crown-root23-periderm-candidate-source-contract.json",
+      "sha256": "5e905b7e9269b3674b106cd9845cd4fc9acf19c5224b17591c151192c8d267fb"
+    },
+    {
+      "bytes": 24665,
+      "path": "guard_floral_dec28_cam_peer_crown_root23_periderm_cold_native.py",
+      "sha256": "ad6b27a207f3c043e8b4daff40e1d49718942bcc6b378c5684d118382d31e9ec"
+    },
+    {
+      "bytes": 1139,
+      "path": "floral-ap3-camellia-peer-crown-root23-periderm-native-source-audit-dec28.json",
+      "sha256": "e38a787640cf78c89040d1965adba4adc7aac59aac410756e26e82f900486811"
+    },
+    {
+      "bytes": 1896,
+      "path": "floral_ap3_camellia_living_periderm_native_readback_dec28.py",
+      "sha256": "59bda19da14a7e318ae4beb0be1a2fa7e7eaba72dadb1f2c94e511d673c94ddf"
+    },
+    {
+      "bytes": 2262,
+      "path": "audit_floral_ap3_camellia_root23_attribute_source_dec28.py",
+      "sha256": "c0ff9869cac4ad98a3fcf34f9121de92b6783083b99f7d3416bad9d9e876e559"
+    },
+    {
+      "bytes": 3445,
+      "path": "floral-ap3-camellia-root23-attribute-source-dec28-proof.json",
+      "sha256": "b46c4c5b36a8b0dbdff90ec0ec57b3c17130bc647c1e37ac20b810bc55929fe7"
+    }
+  ],
+  "scope": "New native candidate source only, exact actual original peer-crown 56 actors, actual new local root geometry+attributes, independently verified nominal periderm source; prior actual peer native and rejected optic custody passed static. No launch."
+}
