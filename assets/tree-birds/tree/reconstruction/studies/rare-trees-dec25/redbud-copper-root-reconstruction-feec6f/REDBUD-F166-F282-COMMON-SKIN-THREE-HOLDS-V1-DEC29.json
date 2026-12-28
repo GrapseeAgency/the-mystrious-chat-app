@@ -1,0 +1,93 @@
+{
+  "actualIntermediateOriginalSourcesStillPending": true,
+  "actualRows": [
+    {
+      "actualCommonSkinTriangle": 289,
+      "actualMaterialChartOrientationHeld": false,
+      "actualMaterialChartSignedMinimumAreaM_Rad": 9.913082838443527e-09,
+      "actualOriginalParentFacetRows": [
+        {
+          "actualParentFacetLinearProjectedMinimumAreaM2": 0.00020620575548251522,
+          "originalRawParentFacetIDs": [
+            19051,
+            19052,
+            19063
+          ],
+          "parentFacetHeld": false
+        }
+      ],
+      "actualOriginalSourceIDs": [
+        99517,
+        99658,
+        99643
+      ],
+      "actualPriorSkinMinimumProjectedAreaM2": -1.3665794050902235e-09
+    },
+    {
+      "actualCommonSkinTriangle": 290,
+      "actualMaterialChartOrientationHeld": false,
+      "actualMaterialChartSignedMinimumAreaM_Rad": 1.553146786905605e-06,
+      "actualOriginalParentFacetRows": [
+        {
+          "actualParentFacetLinearProjectedMinimumAreaM2": 0.00019737410378310385,
+          "originalRawParentFacetIDs": [
+            19040,
+            19053,
+            19052
+          ],
+          "parentFacetHeld": false
+        },
+        {
+          "actualParentFacetLinearProjectedMinimumAreaM2": 0.00020620575548251522,
+          "originalRawParentFacetIDs": [
+            19051,
+            19052,
+            19063
+          ],
+          "parentFacetHeld": false
+        }
+      ],
+      "actualOriginalSourceIDs": [
+        99657,
+        99518,
+        99529
+      ],
+      "actualPriorSkinMinimumProjectedAreaM2": -2.4847092293202567e-07
+    },
+    {
+      "actualCommonSkinTriangle": 291,
+      "actualMaterialChartOrientationHeld": false,
+      "actualMaterialChartSignedMinimumAreaM_Rad": 2.405350998039776e-07,
+      "actualOriginalParentFacetRows": [
+        {
+          "actualParentFacetLinearProjectedMinimumAreaM2": 0.00019737410378310385,
+          "originalRawParentFacetIDs": [
+            19040,
+            19053,
+            19052
+          ],
+          "parentFacetHeld": false
+        },
+        {
+          "actualParentFacetLinearProjectedMinimumAreaM2": 0.00020620575548251522,
+          "originalRawParentFacetIDs": [
+            19051,
+            19052,
+            19063
+          ],
+          "parentFacetHeld": false
+        }
+      ],
+      "actualOriginalSourceIDs": [
+        99657,
+        99529,
+        99644
+      ],
+      "actualPriorSkinMinimumProjectedAreaM2": -5.465909368696292e-09
+    }
+  ],
+  "kind": "Actual prior3 held common skin triangles: exact old parent facet evolution and actual persistent material chart diagnosis only",
+  "noGateChanged": true,
+  "noNewVariant": true,
+  "priorHeldReceiptSHA256": "8c8cdfe5770884427b4e543dd7b66e8490058b01edc59f9a206a440329bcbe51"
+}

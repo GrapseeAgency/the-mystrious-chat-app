@@ -1,0 +1,169 @@
+{
+  "scope": "Fresh reference-stage Jac lower bulb correction. Exact six existing root source axes and actual root-root proximal intersection envelope support entirely preserved. New narrow cylindrical abovegrade collar; all larger radius physically under true grade. Exact prior upper stem, four new biological organs and old source clock custody unchanged. Source geometry both fans only, not historical/full lifecycle/native visual acceptance.",
+  "source_hashes": {
+    "dec28-jac-fresh-opposite-cotyledon-protophyll-stage-v1/fresh-jac-cotyledon-protophyll-stage-source.npz": "c87730e037cb440aa64a38714d6e42d95673fc314388a90f523db7e99b080e65",
+    "dec28-jac-fresh-opposite-cotyledon-protophyll-stage-v1/fresh-jac-cotyledon-protophyll-stage-source-receipt.json": "be27efef34a6369cb58e07f62c85e9307351c9efb4d8f991f7a202c7715d42c0",
+    "dec28-jac-f15-four-juvenile-fresh-rooted-source-v2/fresh-jac-four-juvenile-rooted-f15-source.npz": "f17be1ac18a3af19eb3b663999b3897597ec5738955c068522e739e8797c5d23",
+    "dec28-jac-f15-four-juvenile-apex-source-v1/fresh-jac-f15-four-juvenile-apex-source-receipt.json": "cba3b28d0177be0a2ef864e0ed4050ee8809ecb3160f1b0cb915afc32adff13b",
+    "dec28-jac-fresh-cotyledon-native-source-input-v1/fresh-jac-cotyledon-native-source-input-receipt.json": "289e1a45df69b8e07e65a57d38c9a4339ba35b6b79558465f64b9c94cd08a462",
+    "dec28-jac-fresh-buried-tapered-root-collar-source-v1/fresh-jac-buried-tapered-root-collar-source-receipt.json": "bf8d2584679f19a1463054d69e2a5e441a8438a414b12acfa63be69a629a20d2"
+  },
+  "actual_root_pair_exact_witness_points": 4332,
+  "actual_root_proximal_ring_witness_points": 66,
+  "actual_root_pair_SAT_only_max_nearest_gap_m": 1.889524431970724e-07,
+  "actual_new_source_pass": true,
+  "actual_held": [],
+  "actual_both_source_fans": [
+    {
+      "fan": 0,
+      "actual_old_upper_exact_triangles": 2200,
+      "actual_new_collar_self_narrow_pairs": 59642,
+      "actual_new_collar_nonadjacent_self_pairs": 0,
+      "actual_new_self_witness": [],
+      "actual_buried_horizontal_material_sections": true,
+      "actual_root_pair_plus_proximal_vertices_inside_count": 4398,
+      "actual_all_root_material_minimum_containment_margin_m": 0.0005063262832412511,
+      "actual_measured_root_envelope_radius_with_support_m": 0.002120820077184355,
+      "actual_existing_living_stem_radius_m": 0.0008541567288380492,
+      "actual_new_true_grade_collar_radius_m": 0.0009224892671450931,
+      "actual_new_support_low_m": -0.015271881729548934,
+      "actual_new_support_high_m": -0.013106154143625733,
+      "actual_measured_root_support_bound_margin_m": 0.0005111743579223687,
+      "actual_new_root_support_material_contact_witnesses": [
+        {
+          "axis": 1,
+          "actual_new_root_host_narrow_pairs": 6437,
+          "actual_physical_proximal_contacts": 46,
+          "actual_distal_contacts": 0,
+          "actual_min_true_contact_burial_m": 0.0016488180756277764
+        },
+        {
+          "axis": 2,
+          "actual_new_root_host_narrow_pairs": 6622,
+          "actual_physical_proximal_contacts": 52,
+          "actual_distal_contacts": 0,
+          "actual_min_true_contact_burial_m": 0.0015879481949499733
+        },
+        {
+          "axis": 3,
+          "actual_new_root_host_narrow_pairs": 6712,
+          "actual_physical_proximal_contacts": 48,
+          "actual_distal_contacts": 0,
+          "actual_min_true_contact_burial_m": 0.0015424555403551945
+        },
+        {
+          "axis": 4,
+          "actual_new_root_host_narrow_pairs": 6190,
+          "actual_physical_proximal_contacts": 56,
+          "actual_distal_contacts": 0,
+          "actual_min_true_contact_burial_m": 0.0014780155809184774
+        },
+        {
+          "axis": 5,
+          "actual_new_root_host_narrow_pairs": 6017,
+          "actual_physical_proximal_contacts": 50,
+          "actual_distal_contacts": 0,
+          "actual_min_true_contact_burial_m": 0.001571343922510236
+        },
+        {
+          "axis": 6,
+          "actual_new_root_host_narrow_pairs": 5286,
+          "actual_physical_proximal_contacts": 64,
+          "actual_distal_contacts": 0,
+          "actual_min_true_contact_burial_m": 0.0014613139102640643
+        }
+      ],
+      "actual_candidate_world_sha256": "6b75c8efa7734f7145a670d482a4661a42635b211e8784f502cd4813c946aea1",
+      "actual_candidate_triangles_sha256": "1531ff91733350ad84f9c80a62f846d4c0798682f90618d6a1cb6a6dcd23242b",
+      "actual_new_vertices": 3016,
+      "actual_new_triangles": 6028
+    },
+    {
+      "fan": 1,
+      "actual_old_upper_exact_triangles": 2200,
+      "actual_new_collar_self_narrow_pairs": 59320,
+      "actual_new_collar_nonadjacent_self_pairs": 0,
+      "actual_new_self_witness": [],
+      "actual_buried_horizontal_material_sections": true,
+      "actual_root_pair_plus_proximal_vertices_inside_count": 4398,
+      "actual_all_root_material_minimum_containment_margin_m": 0.0005098063549826982,
+      "actual_measured_root_envelope_radius_with_support_m": 0.002120820077184355,
+      "actual_existing_living_stem_radius_m": 0.0008541567288380492,
+      "actual_new_true_grade_collar_radius_m": 0.0009224892671450931,
+      "actual_new_support_low_m": -0.015271881729548934,
+      "actual_new_support_high_m": -0.013106154143625733,
+      "actual_measured_root_support_bound_margin_m": 0.0005111743579223687,
+      "actual_new_root_support_material_contact_witnesses": [
+        {
+          "axis": 1,
+          "actual_new_root_host_narrow_pairs": 6434,
+          "actual_physical_proximal_contacts": 48,
+          "actual_distal_contacts": 0,
+          "actual_min_true_contact_burial_m": 0.001648741885635371
+        },
+        {
+          "axis": 2,
+          "actual_new_root_host_narrow_pairs": 6574,
+          "actual_physical_proximal_contacts": 54,
+          "actual_distal_contacts": 0,
+          "actual_min_true_contact_burial_m": 0.0015879391568996565
+        },
+        {
+          "axis": 3,
+          "actual_new_root_host_narrow_pairs": 6688,
+          "actual_physical_proximal_contacts": 50,
+          "actual_distal_contacts": 0,
+          "actual_min_true_contact_burial_m": 0.0015425195616928632
+        },
+        {
+          "axis": 4,
+          "actual_new_root_host_narrow_pairs": 6131,
+          "actual_physical_proximal_contacts": 54,
+          "actual_distal_contacts": 0,
+          "actual_min_true_contact_burial_m": 0.001478110383021312
+        },
+        {
+          "axis": 5,
+          "actual_new_root_host_narrow_pairs": 5986,
+          "actual_physical_proximal_contacts": 54,
+          "actual_distal_contacts": 0,
+          "actual_min_true_contact_burial_m": 0.0015714056344188192
+        },
+        {
+          "axis": 6,
+          "actual_new_root_host_narrow_pairs": 5301,
+          "actual_physical_proximal_contacts": 66,
+          "actual_distal_contacts": 0,
+          "actual_min_true_contact_burial_m": 0.0014612777598171818
+        }
+      ],
+      "actual_candidate_world_sha256": "4425376b4791a2f5d3129696de8bc2d0ac39d64e2d05861aafd969da25af0e6d",
+      "actual_candidate_triangles_sha256": "3070a269bb39087f7e50c176f818903234ec45321eb565132886593fede6cd26",
+      "actual_new_vertices": 3016,
+      "actual_new_triangles": 6028
+    }
+  ],
+  "actual_source_archive_sha256": "3aa9158018e1ebf516d2c9fba1566842e5a7853cb233fdc1eb0f50046d267da8",
+  "actual_source_archive_bytes": 231973,
+  "actual_source_array_hashes": {
+    "fresh_organ_0_world": "5136dcdf85af5d30423c222df8227791aaf180366a2285d023561f34d4a7f7b7",
+    "fresh_organ_0_triangles": "8e5c0951864d43a1eda4eadbe6eb5dbfa8cbf8de268a846e94b192149f9dc051",
+    "fresh_organ_0_material_indices": "9f51a257aaf92da32d39f8daf48c8f7e455d17fa9f315f253e09399aae8a8dcb",
+    "fresh_organ_1_world": "9014e707a572a79e1a4ea6d475a46c157b86e914da07a8535bf3f7e0ca763dd9",
+    "fresh_organ_1_triangles": "8e5c0951864d43a1eda4eadbe6eb5dbfa8cbf8de268a846e94b192149f9dc051",
+    "fresh_organ_1_material_indices": "9f51a257aaf92da32d39f8daf48c8f7e455d17fa9f315f253e09399aae8a8dcb",
+    "fresh_organ_2_world": "7b4f54476e48739f9d9103d1181256081bba81aef3796b6c21d7005e350b37b5",
+    "fresh_organ_2_triangles": "bf34370a4dbdcf45ab7dd389e68b926a2e03581f725e9b07f7920de5a74c75be",
+    "fresh_organ_2_material_indices": "f97f6aa82263346b6e858567f79859505945ef40a9fc55b375ef901527795496",
+    "fresh_organ_3_world": "1c3675c136388df534f4c1a2807fdc1d97ebed4e5b2bc6d61d7d77a0f6c4bd08",
+    "fresh_organ_3_triangles": "bf34370a4dbdcf45ab7dd389e68b926a2e03581f725e9b07f7920de5a74c75be",
+    "fresh_organ_3_material_indices": "f97f6aa82263346b6e858567f79859505945ef40a9fc55b375ef901527795496",
+    "fresh_rooted_stem_world": "6b75c8efa7734f7145a670d482a4661a42635b211e8784f502cd4813c946aea1",
+    "fresh_rooted_stem_triangles": "1531ff91733350ad84f9c80a62f846d4c0798682f90618d6a1cb6a6dcd23242b",
+    "six_actual_roots_world": "e9878e70f9b7eac96f96005293b38a9519fb0f9af59d49f65530c60f4007ae63",
+    "original_ground_basis": "4ff49f43424f395fadb17106f3936a550aaba219cd6acb8f110b66617adb41b7",
+    "original_ground_pressure": "812a60fbb9e1d6cbfd99c8395fc649464b2793728eb3a53a43609782f4351b1f",
+    "original_ground_corners": "85f8b3a2b622ef99b23fd6b9e01b65a684b1c76220586e1cb84ea9130fb265e6",
+    "original_ground_offsets": "c4bad8c171119baeab00f3c5c56862ebf471afff61d8dac8d76d7501d901f345"
+  }
+}
