@@ -1,0 +1,357 @@
+{
+  "scope": "Selected actual early roof source correction; any new contact held, not native or accepted. All old clocks/ground/upper stem/.070 fan/distal material exact.",
+  "rows": [
+    {
+      "frame": 1.0,
+      "changed": 3168,
+      "old_sha": "fb366262b500128ef5f5c318c0246a4dd51bfe893e29d24e2252aeefe95ac6ec",
+      "candidate_sha": "e681125c9ba2f2e809a0cb9b83254bfd664dbbaad4876768d207297dbcdcba10",
+      "screens": [
+        {
+          "narrow_pairs": 43534,
+          "candidate_contacts": 649,
+          "new_pairs": 649,
+          "examples": [
+            [
+              1866,
+              6304
+            ],
+            [
+              1867,
+              6304
+            ],
+            [
+              1868,
+              6304
+            ],
+            [
+              1869,
+              6304
+            ],
+            [
+              1870,
+              6304
+            ],
+            [
+              1870,
+              6305
+            ],
+            [
+              1871,
+              6305
+            ],
+            [
+              1872,
+              6305
+            ]
+          ],
+          "min_changed_area": 4.145221757524461e-09
+        },
+        {
+          "narrow_pairs": 43183,
+          "candidate_contacts": 652,
+          "new_pairs": 652,
+          "examples": [
+            [
+              1866,
+              6304
+            ],
+            [
+              1868,
+              6304
+            ],
+            [
+              1869,
+              6304
+            ],
+            [
+              1870,
+              6304
+            ],
+            [
+              1871,
+              6304
+            ],
+            [
+              1872,
+              6304
+            ],
+            [
+              1872,
+              6305
+            ],
+            [
+              1873,
+              6304
+            ]
+          ],
+          "min_changed_area": 4.137265033510873e-09
+        }
+      ]
+    },
+    {
+      "frame": 2.0,
+      "changed": 3168,
+      "old_sha": "98b337586369560b1ca1648f0e4ae993d34fa4b6df8744268b06db235087be57",
+      "candidate_sha": "2caf965984cf398b45f9f15969edbbd70258d10c56df51db69eea28f3ae4d8b4",
+      "screens": [
+        {
+          "narrow_pairs": 42637,
+          "candidate_contacts": 638,
+          "new_pairs": 638,
+          "examples": [
+            [
+              1864,
+              6305
+            ],
+            [
+              1865,
+              6305
+            ],
+            [
+              1866,
+              6305
+            ],
+            [
+              1867,
+              6305
+            ],
+            [
+              1868,
+              6305
+            ],
+            [
+              1869,
+              6305
+            ],
+            [
+              1870,
+              6305
+            ],
+            [
+              1871,
+              6305
+            ]
+          ],
+          "min_changed_area": 4.296311017246145e-09
+        },
+        {
+          "narrow_pairs": 42270,
+          "candidate_contacts": 637,
+          "new_pairs": 637,
+          "examples": [
+            [
+              1864,
+              6304
+            ],
+            [
+              1866,
+              6304
+            ],
+            [
+              1867,
+              6304
+            ],
+            [
+              1868,
+              6304
+            ],
+            [
+              1869,
+              6304
+            ],
+            [
+              1870,
+              6304
+            ],
+            [
+              1871,
+              6304
+            ],
+            [
+              1872,
+              6304
+            ]
+          ],
+          "min_changed_area": 4.296311039689007e-09
+        }
+      ]
+    },
+    {
+      "frame": 15.0,
+      "changed": 3168,
+      "old_sha": "e49f8f5aec6610d50df151b45313304115432efbfc49b56012ca5d71e354ef4c",
+      "candidate_sha": "4075b817598ba9945ed05095b628eb9c18cb8a071e5485337a9a54d91d20c4e6",
+      "screens": [
+        {
+          "narrow_pairs": 35182,
+          "candidate_contacts": 484,
+          "new_pairs": 484,
+          "examples": [
+            [
+              1736,
+              5474
+            ],
+            [
+              1737,
+              5474
+            ],
+            [
+              1738,
+              5474
+            ],
+            [
+              1738,
+              5475
+            ],
+            [
+              1739,
+              5475
+            ],
+            [
+              1740,
+              5475
+            ],
+            [
+              1778,
+              6281
+            ],
+            [
+              1778,
+              6282
+            ]
+          ],
+          "min_changed_area": 7.163682488808908e-09
+        },
+        {
+          "narrow_pairs": 35783,
+          "candidate_contacts": 475,
+          "new_pairs": 475,
+          "examples": [
+            [
+              1736,
+              5475
+            ],
+            [
+              1737,
+              5475
+            ],
+            [
+              1738,
+              5475
+            ],
+            [
+              1739,
+              5475
+            ],
+            [
+              1740,
+              5475
+            ],
+            [
+              1741,
+              5475
+            ],
+            [
+              1778,
+              6280
+            ],
+            [
+              1778,
+              6281
+            ]
+          ],
+          "min_changed_area": 7.163699758618016e-09
+        }
+      ]
+    },
+    {
+      "frame": 22.0,
+      "changed": 3168,
+      "old_sha": "b05d99f0327ab4da90ff72be616e9e0f85fe1e7060c77a26dcff8e62a362a5a3",
+      "candidate_sha": "5cbc5d6acd4c030eb52cefa2ba192d3ef71c4b6b34aac17b5990015a4e073630",
+      "screens": [
+        {
+          "narrow_pairs": 56039,
+          "candidate_contacts": 499,
+          "new_pairs": 499,
+          "examples": [
+            [
+              1736,
+              5992
+            ],
+            [
+              1737,
+              5992
+            ],
+            [
+              1738,
+              5992
+            ],
+            [
+              1739,
+              5992
+            ],
+            [
+              1740,
+              5992
+            ],
+            [
+              1740,
+              6257
+            ],
+            [
+              1740,
+              6258
+            ],
+            [
+              1741,
+              6258
+            ]
+          ],
+          "min_changed_area": 1.0331833475843407e-08
+        },
+        {
+          "narrow_pairs": 56141,
+          "candidate_contacts": 478,
+          "new_pairs": 478,
+          "examples": [
+            [
+              1736,
+              5992
+            ],
+            [
+              1736,
+              5993
+            ],
+            [
+              1737,
+              5993
+            ],
+            [
+              1738,
+              5992
+            ],
+            [
+              1739,
+              5992
+            ],
+            [
+              1740,
+              5992
+            ],
+            [
+              1740,
+              6256
+            ],
+            [
+              1740,
+              6257
+            ]
+          ],
+          "min_changed_area": 1.0331855811195636e-08
+        }
+      ]
+    }
+  ]
+}

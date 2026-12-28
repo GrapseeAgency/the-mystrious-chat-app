@@ -1,0 +1,213 @@
+{
+  "actual_dormant_primary_axes": [
+    34,
+    35
+  ],
+  "actual_leader_tip_z_m": 1.5580251216888428,
+  "corrected_wood_key_sha256": "921cfbb5fa28242bc8245bc6b0dc55b011ad1441aecd9f09d4ed264e450dab5d",
+  "full_source_actor_count_if_qualified": 30,
+  "held_axes": [],
+  "original_leader_last_leaf_ring": 76,
+  "original_leader_last_leaf_z_m": 1.4150727987289429,
+  "previous_all28_qualified_sha256": "6d4af0cc6a6e3d442d45f336c5c3ec1c9382dfa136d71f22328062ba7fd1611e",
+  "previous_distal_axillary_held_sha256": "ceb2b73dee9f87ce04ffc04d07934250b81ce3a94d704df66f8a8c0d9bd8e889",
+  "qualified_new_actor_count": 2,
+  "references": [
+    "https://research.fs.usda.gov/feis/species-reviews/liqsty",
+    "https://ask.ifas.ufl.edu/publication/ST358",
+    "https://landscapeplants.oregonstate.edu/plants/liquidambar-styraciflua",
+    "https://www.ibiblio.org/openkey/intkey/web/LIST2.htm"
+  ],
+  "schema": "anuxeve.sweetgum.dec28.actual_distal_axillary_leaf_foot_source_candidate",
+  "scope": "Two source-backed newly proposed leaf actors on existing latent distal primary parent material sites. Original 28 qualified poses/clock/scale untouched. New actors retain exact blade, vein and distal petiole source geometry; only five proximal petiole root foot vertices narrowed by measured qualified existing foot/host ratio; source-based main-leaf birth unchanged. Static strict source contacts only; no native, stage animation, biological proof of exact specimen, or optical acceptance.",
+  "source_candidate_rows": [
+    {
+      "actual_candidate_euler": [
+        -0.08057060833172325,
+        -0.5535895669240869,
+        -2.4261958865748303
+      ],
+      "actual_candidate_matrix": [
+        [
+          -0.6420933126957148,
+          0.6218493486408182,
+          0.4483520551825691
+        ],
+        [
+          -0.5579510488968394,
+          -0.7801386088253377,
+          0.2829741649956472
+        ],
+        [
+          0.5257440487788331,
+          -0.06846268045480924,
+          0.8478832800324483
+        ]
+      ],
+      "actual_candidate_radial_dot": 1.0000000000000002,
+      "actual_existing_foot_to_host_ratio": 0.2966989259414765,
+      "actual_existing_reference_actor": 2,
+      "actual_leaf_birth_clock_formula": "original seed(main,t): .065 + t*.059",
+      "actual_material_leaf_ring": 79,
+      "actual_material_leaf_side": 36,
+      "actual_native_source_host_m": [
+        0.0409579873085022,
+        0.002342621563002467,
+        1.4578648805618286
+      ],
+      "actual_new_donor_foot_radius_m": 0.0005181282998831774,
+      "actual_new_host_radius_m": 0.0017463099950195894,
+      "actual_original_bud_start": 0.6294786555389291,
+      "actual_parent_aperture_material_rings": [
+        80,
+        81
+      ],
+      "actual_parent_aperture_sides": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "actual_prior_donor_foot_radius_m": 0.0012248507579690582,
+      "actual_qualified_existing_foot_actor": 9,
+      "actual_source_blade_length_m": 0.13373176159586508,
+      "actual_source_blade_width_m": 0.15084331048570865,
+      "actual_source_dormant_branch_axis": 34,
+      "actual_source_foot_scale": 0.4230134132768085,
+      "actual_source_foot_vertices": [
+        361,
+        362,
+        363,
+        364,
+        365
+      ],
+      "actual_source_new_actor": {
+        "age": 0.12046,
+        "branch": 0,
+        "host": 3301,
+        "index": 50133,
+        "kind": "leaf",
+        "phase": 0.17138647766168502,
+        "scale": 0.9431360267722014,
+        "source_parent_latent_axis": 34,
+        "spur": 0,
+        "variant": 2
+      },
+      "actual_wood_peer_source_checks": [
+        {
+          "all_existing_peers_checked": 28,
+          "diag": 0,
+          "intentional_2mm_proximal_hits": 5,
+          "peer_contacts": {},
+          "wood_contacts": []
+        },
+        {
+          "all_existing_peers_checked": 28,
+          "diag": 1,
+          "intentional_2mm_proximal_hits": 5,
+          "peer_contacts": {},
+          "wood_contacts": []
+        }
+      ],
+      "held": false
+    },
+    {
+      "actual_candidate_euler": [
+        0.07038323941197044,
+        0.1703452156356675,
+        0.38477222125916805
+      ],
+      "actual_candidate_matrix": [
+        [
+          0.9134685162597577,
+          -0.3633686741496675,
+          0.1831351316621393
+        ],
+        [
+          0.3699153487831117,
+          0.9290638879120017,
+          -0.0017108221718942923
+        ],
+        [
+          -0.16952257825099637,
+          0.06930727829418588,
+          0.9830862610364295
+        ]
+      ],
+      "actual_candidate_radial_dot": 0.9999999999999996,
+      "actual_existing_foot_to_host_ratio": 0.2966989259414765,
+      "actual_existing_reference_actor": 7,
+      "actual_leaf_birth_clock_formula": "original seed(main,t): .065 + t*.059",
+      "actual_material_leaf_ring": 82,
+      "actual_material_leaf_side": 13,
+      "actual_native_source_host_m": [
+        0.040806520730257034,
+        0.001846020808443427,
+        1.5008405447006226
+      ],
+      "actual_new_donor_foot_radius_m": 0.00027380602776302807,
+      "actual_new_host_radius_m": 0.0009228413176562559,
+      "actual_original_bud_start": 0.690038806004845,
+      "actual_parent_aperture_material_rings": [
+        83,
+        84
+      ],
+      "actual_parent_aperture_sides": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "actual_prior_donor_foot_radius_m": 0.0008973995083792391,
+      "actual_qualified_existing_foot_actor": 9,
+      "actual_source_blade_length_m": 0.09708378023856985,
+      "actual_source_blade_width_m": 0.11489280269848225,
+      "actual_source_dormant_branch_axis": 35,
+      "actual_source_foot_scale": 0.3051105167837001,
+      "actual_source_foot_vertices": [
+        361,
+        362,
+        363,
+        364,
+        365
+      ],
+      "actual_source_new_actor": {
+        "age": 0.12223,
+        "branch": 0,
+        "host": 3404,
+        "index": 50134,
+        "kind": "leaf",
+        "phase": 0.10331751604639472,
+        "scale": 0.87160014411348,
+        "source_parent_latent_axis": 35,
+        "spur": 0,
+        "variant": 3
+      },
+      "actual_wood_peer_source_checks": [
+        {
+          "all_existing_peers_checked": 29,
+          "diag": 0,
+          "intentional_2mm_proximal_hits": 5,
+          "peer_contacts": {},
+          "wood_contacts": []
+        },
+        {
+          "all_existing_peers_checked": 29,
+          "diag": 1,
+          "intentional_2mm_proximal_hits": 5,
+          "peer_contacts": {},
+          "wood_contacts": []
+        }
+      ],
+      "held": false
+    }
+  ]
+}
