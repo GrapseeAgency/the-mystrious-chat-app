@@ -1,0 +1,74 @@
+{
+  "donor_native_or_contact_claim": false,
+  "kind": "fresh actual original Rhodo AP3 terminal cap pose witness, source only",
+  "root_audit_receipt_sha256": "0554a628815576f75e6f8a684110d640745f926a11c27e6cf05249ee6d9476b6",
+  "rows": [
+    {
+      "actual_original_raw_sha256": "c1db3e3f28bea4c51340de62cb9dad7bef85e95e570bb9941d6c6443f47880a2",
+      "frame": 105,
+      "poses": []
+    },
+    {
+      "actual_original_raw_sha256": "b906784d772b6c700a1474d1583cef8214777fc37c2495bd307d9245f533d44c",
+      "frame": 115,
+      "poses": [
+        {
+          "axis": 3448,
+          "cap_center": [
+            0.38206172694894924,
+            0.061254957912730834,
+            1.1824780460765163
+          ],
+          "cap_radius_m": 7.002651881629804e-05,
+          "center": [
+            0.38201764661853255,
+            0.06127196235874928,
+            1.1824410626574482
+          ],
+          "donor_seed": 43094540,
+          "live_radius_m": 0.0015158184509432976,
+          "scale": 0.4330909859837993,
+          "seat_inset_m": 6e-05,
+          "stage_front": 0.5005,
+          "tangent": [
+            0.7346721736117048,
+            -0.2834074336407653,
+            0.6163903178001812
+          ]
+        },
+        {
+          "axis": 3449,
+          "cap_center": [
+            -0.03279785063895529,
+            0.13477846115849915,
+            1.2837393243231054
+          ],
+          "cap_radius_m": 4.1531092496729744e-05,
+          "center": [
+            -0.03276284312585777,
+            0.1347692288151769,
+            1.2836914783424644
+          ],
+          "donor_seed": 43106947,
+          "live_radius_m": 0.00022458186837161947,
+          "scale": 0.18,
+          "seat_inset_m": 6e-05,
+          "stage_front": 0.6931195509549496,
+          "tangent": [
+            -0.5834585516252805,
+            0.1538723887044241,
+            0.7974330106847373
+          ]
+        }
+      ]
+    },
+    {
+      "actual_original_raw_sha256": "35d8016bdc9eea61faf2c2c99d9a83cbf4e56d6c1971a6bf0fdb6a930946fde1",
+      "frame": 129,
+      "poses": []
+    }
+  ],
+  "source_audit_sha256": "dddca2fbd1c108d706630c1a1c8f4b81366589934cfb875c453005bd43e113fc",
+  "source_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "tip_candidate_source_sha256": "da45dd7123b5c46ad99d5f37c89c78d5670dd41a7ab27d54b537fe1d47e22658"
+}
