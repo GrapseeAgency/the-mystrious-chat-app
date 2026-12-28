@@ -1,0 +1,1071 @@
+{
+  "actualActorPlacements": [
+    {
+      "actor": [
+        "juvenile leaf",
+        0
+      ],
+      "actualCandidateLaminaWidthM": 0.09812163339111338,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        0.007340108245996248,
+        -0.02080592431224723,
+        0.09821819366578106
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.006262781895114009,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.014257623732264623,
+      "actualOriginalLaminaWidthM": 0.09764171256891166,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.7135107690247899
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        1
+      ],
+      "actualCandidateLaminaWidthM": 0.09616433670336245,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        -0.0004665981835366467,
+        0.014335912854377146,
+        -0.01010809961828061
+      ],
+      "actualMeasuredHost": [
+        0.02489296424964066,
+        0.015524344887469958,
+        0.15496144618696317
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.020611237306126025,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.016328675555066247,
+      "actualOriginalLaminaWidthM": 0.09569398917711204,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.6992779009342215
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        2
+      ],
+      "actualCandidateLaminaWidthM": 0.10111169965498987,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        -0.0025918832611540425,
+        -0.0020513657138919216,
+        0.22137723280695062
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.007884357236691508,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.016265193166097106,
+      "actualOriginalLaminaWidthM": 0.1006171541775495,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.7352536243528263
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        3
+      ],
+      "actualCandidateLaminaWidthM": 0.0946275413504259,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        0.035580871800458436,
+        -0.008481194423561607,
+        0.28742379448161226
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.006748471961836585,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.014466528889520247,
+      "actualOriginalLaminaWidthM": 0.09416471041418574,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.6881027910607775
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        4
+      ],
+      "actualCandidateLaminaWidthM": 0.06858140327655966,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        0.01837904563111007,
+        0.01457019194239843,
+        0.35856990864904464
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.005780894233050732,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.011487257297116409,
+      "actualOriginalLaminaWidthM": 0.06824596610220036,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.49870317178279994
+    },
+    {
+      "actor": [
+        "juvenile leaf",
+        5
+      ],
+      "actualCandidateLaminaWidthM": 0.020478681843307943,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        0.031117515642272418,
+        -0.009883582727293866,
+        0.4289426763999053
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.0015495289617043196,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.0032328924997046937,
+      "actualOriginalLaminaWidthM": 0.020378518958853373,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.1489147655378921
+    },
+    {
+      "actor": [
+        "young heart",
+        0
+      ],
+      "actualCandidateLaminaWidthM": 0.08923616153982541,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        -0.5474166779965034,
+        0.5388923284107561,
+        0.8192097335961295
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.0037376103791911535,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.011672175197933217,
+      "actualOriginalLaminaWidthM": 0.08879970027704137,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.6488983116629174
+    },
+    {
+      "actor": [
+        "young heart",
+        2
+      ],
+      "actualCandidateLaminaWidthM": 0.04290839959197365,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        -0.7933564341163368,
+        0.5134619781641875,
+        1.0991730059400333
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": -0.001528012095741873,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.002044649545991528,
+      "actualOriginalLaminaWidthM": 0.04269853114910481,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.31201687265496414
+    },
+    {
+      "actor": [
+        "young heart",
+        4
+      ],
+      "actualCandidateLaminaWidthM": 0.0019245342780279619,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        -1.0641940921096895,
+        0.37767745275062786,
+        1.3540028754112035
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.00018199850936300395,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.0003379375217976775,
+      "actualOriginalLaminaWidthM": 0.0019151212256648298,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.01399462978013027
+    },
+    {
+      "actor": [
+        "young heart",
+        12
+      ],
+      "actualCandidateLaminaWidthM": 0.016276228182827167,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        0.6608178199852971,
+        0.03052235392925575,
+        0.9410950129752558
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.0010105834481954846,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.002480176098714462,
+      "actualOriginalLaminaWidthM": 0.016196619838144306,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.11835579663927359
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        6
+      ],
+      "actualCandidateLaminaWidthM": 0.06902701869590538,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        -0.043610933984219724,
+        0.05564912791415127,
+        0.13636499446859313
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.0041959588708430605,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.010868859375812846,
+      "actualOriginalLaminaWidthM": 0.0686894019805922,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.5019435520084258
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        7
+      ],
+      "actualCandidateLaminaWidthM": 0.078689015068403,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        -0.05886238071581421,
+        0.1271555368199285,
+        0.20113659527139174
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": -0.0005501512637487118,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.006709489744763269,
+      "actualOriginalLaminaWidthM": 0.07830414074961396,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.5722026602580431
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        8
+      ],
+      "actualCandidateLaminaWidthM": 0.07274500620278024,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        -0.11942706792779552,
+        0.2123934187067384,
+        0.2427402946461362
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.005910364413784939,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.012478268849199926,
+      "actualOriginalLaminaWidthM": 0.07238920451072371,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.5289796299208334
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        9
+      ],
+      "actualCandidateLaminaWidthM": 0.07426834005486509,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        -0.17106310913871137,
+        0.27019630684358703,
+        0.32869755251515614
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.004712913042586163,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.012083965511958783,
+      "actualOriginalLaminaWidthM": 0.07390508761408462,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.5400568518414073
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        10
+      ],
+      "actualCandidateLaminaWidthM": 0.08080837708779583,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        -0.22161601080463048,
+        0.3697027597734774,
+        0.4078434830323982
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": -0.0003814843392184253,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.006796138005777195,
+      "actualOriginalLaminaWidthM": 0.08041313679844823,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.5876140183045538
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        11
+      ],
+      "actualCandidateLaminaWidthM": 0.08255018589655194,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        -0.2955510118071479,
+        0.41526949171442795,
+        0.4770753834180776
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.007172826885043582,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.014927380134011788,
+      "actualOriginalLaminaWidthM": 0.08214642627984782,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.6002799238717382
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        12
+      ],
+      "actualCandidateLaminaWidthM": 0.08273811546397256,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        -0.3459223927198374,
+        0.4683650018678341,
+        0.5795102383984772
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.007051525463978675,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.014851537840488689,
+      "actualOriginalLaminaWidthM": 0.08233343666859809,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.6016464907086181
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        13
+      ],
+      "actualCandidateLaminaWidthM": 0.0756966862119628,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        -0.4170130885239448,
+        0.5195427811994421,
+        0.647532383474945
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.002825701540434342,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.009456512758882615,
+      "actualOriginalLaminaWidthM": 0.07532644761493511,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.5504433520428673
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        14
+      ],
+      "actualCandidateLaminaWidthM": 0.0753071760740619,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        -0.490115151297753,
+        0.5298350189013026,
+        0.747962691623847
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.005616098460107988,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.012838591240126996,
+      "actualOriginalLaminaWidthM": 0.0749388426025318,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.5476109524136354
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        15
+      ],
+      "actualCandidateLaminaWidthM": 0.07722670844237489,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        -0.0021909194933334474,
+        0.030030143878022345,
+        -0.016335219304298067
+      ],
+      "actualMeasuredHost": [
+        -0.649354901561505,
+        0.5406078881472077,
+        0.9265096576233187
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.028103369849953264,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.015575537217851538,
+      "actualOriginalLaminaWidthM": 0.07684898638322545,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.5615692098228218
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        16
+      ],
+      "actualCandidateLaminaWidthM": 0.08264656606142216,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        -0.7219935269875994,
+        0.523821441702147,
+        1.0294430533016528
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.007529597649952394,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.015662051358646543,
+      "actualOriginalLaminaWidthM": 0.08224233504155881,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.600980771209666
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        17
+      ],
+      "actualCandidateLaminaWidthM": 0.06766892285528642,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        -0.8853594847293205,
+        0.46568929444385987,
+        1.1889333931607708
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.004951926140530585,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.011385000245021091,
+      "actualOriginalLaminaWidthM": 0.06733794869625703,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.49206789080956553
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        18
+      ],
+      "actualCandidateLaminaWidthM": 0.02377322081538817,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        -0.9716060534428171,
+        0.4304320130674418,
+        1.2787646708196179
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.0003221433986932869,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.0025063051622258243,
+      "actualOriginalLaminaWidthM": 0.023656944075124108,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.1728716540884653
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        19
+      ],
+      "actualCandidateLaminaWidthM": 0.0022376036766365488,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        -1.1218673080584105,
+        0.34647654838023534,
+        1.4143149537399884
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.0001408629004670055,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.00036197304189424466,
+      "actualOriginalLaminaWidthM": 0.00222665937659649,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.01627117552890469
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        25
+      ],
+      "actualCandidateLaminaWidthM": 0.08194703284168374,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        0.07157187991994222,
+        -0.0008836701475318457,
+        0.19217980253721242
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.005396610555923413,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.013277339694904047,
+      "actualOriginalLaminaWidthM": 0.0815462232952139,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.5958939777236216
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        26
+      ],
+      "actualCandidateLaminaWidthM": 0.08312501661125955,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        0.14875074636581712,
+        -0.042356328763894516,
+        0.2867806929783503
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.0001485730457718654,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.0077071588945233,
+      "actualOriginalLaminaWidthM": 0.082718445451171,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.6044599185491122
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        27
+      ],
+      "actualCandidateLaminaWidthM": 0.07724388865563743,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        0.2507617733279882,
+        -0.05333517147172736,
+        0.35706309598000324
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.0076848577734742055,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.014620551027641582,
+      "actualOriginalLaminaWidthM": 0.07686608256667937,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.5616941391248861
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        28
+      ],
+      "actualCandidateLaminaWidthM": 0.07382094065471106,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        0.32005165567827404,
+        -0.05578267395534137,
+        0.4604385387588315
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.00623264458989192,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.01344873497347956,
+      "actualOriginalLaminaWidthM": 0.07345987648047848,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.5368034990482194
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        29
+      ],
+      "actualCandidateLaminaWidthM": 0.07902690797405681,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        0.3942643000778522,
+        -0.07198969268557925,
+        0.5333459710914259
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.0008076342843097152,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.007764253461071767,
+      "actualOriginalLaminaWidthM": 0.07864038099381594,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.5746597150239385
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        30
+      ],
+      "actualCandidateLaminaWidthM": 0.08064637258769197,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        0.4751828815225185,
+        -0.047351744585673004,
+        0.6359832653666213
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.007254194756400069,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.014829474042605094,
+      "actualOriginalLaminaWidthM": 0.08025192467541968,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.5864359706971131
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        31
+      ],
+      "actualCandidateLaminaWidthM": 0.07145770857017779,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        0.5310514269808704,
+        -0.04302786893823001,
+        0.7331329483873463
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.004752014784090383,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.011333140899285119,
+      "actualOriginalLaminaWidthM": 0.07110820315465995,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.5196187918257232
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        32
+      ],
+      "actualCandidateLaminaWidthM": 0.07611061709537117,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        0.5957473110695466,
+        -0.019201023244881398,
+        0.8069777826104945
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.00418958664761148,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.01087753797895263,
+      "actualOriginalLaminaWidthM": 0.07573835392901015,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.5534533319294289
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        33
+      ],
+      "actualCandidateLaminaWidthM": 0.023178599695307934,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        0.704055009465014,
+        0.06107518647344061,
+        1.0107952225555867
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.00026967857497116636,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.002329695320059648,
+      "actualOriginalLaminaWidthM": 0.02306523129489702,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.16854774958337318
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        34
+      ],
+      "actualCandidateLaminaWidthM": 0.0025877305894494115,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        0.7524900345727925,
+        0.12730357866592218,
+        1.1112140389719647
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.0003002687928266004,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.0005259520320920544,
+      "actualOriginalLaminaWidthM": 0.0025750737904418485,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.018817192285694704
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        72
+      ],
+      "actualCandidateLaminaWidthM": 0.038323000954055136,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        -0.3567778948270981,
+        0.5578174067576616,
+        0.6702593097156905
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.0019881718400716047,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.005791683224442006,
+      "actualOriginalLaminaWidthM": 0.03813556006572629,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.2786732439835444
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        73
+      ],
+      "actualCandidateLaminaWidthM": 0.003531527086840933,
+      "actualLocalAgeFold": 0.9214251996794212,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        -0.29906743008143316,
+        0.6146433854900784,
+        0.7045316958795221
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.000201580532744574,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.0004971692033969811,
+      "actualOriginalLaminaWidthM": 0.006407007437698176,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.04681881015547748
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        0
+      ],
+      "actualCandidateLaminaWidthM": 0.039518283453122076,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        0.020946914891751177,
+        0.0184461992243774,
+        0.1277133732852013
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.003968349466812074,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.007479375829850776,
+      "actualOriginalLaminaWidthM": 0.039324996341693494,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.28736497592518134
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        1
+      ],
+      "actualCandidateLaminaWidthM": 0.04467310826672986,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        -0.005137892065853614,
+        -0.004883143818708629,
+        0.19512920503347847
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.003968726685675924,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.008003449172801482,
+      "actualOriginalLaminaWidthM": 0.04445460849141306,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.3248492991048082
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        2
+      ],
+      "actualCandidateLaminaWidthM": 0.05303528419020518,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        0.03499882574564745,
+        -0.007940784278544714,
+        0.25100054138509
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.004545409638196441,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.009291104502190268,
+      "actualOriginalLaminaWidthM": 0.05277588433805626,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.38565650713503885
+    },
+    {
+      "actor": [
+        "leader juvenile leaf",
+        3
+      ],
+      "actualCandidateLaminaWidthM": 0.06796739095945611,
+      "actualLocalAgeFold": 0.0,
+      "actualLocalDonorExtensionXYZ": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actualMeasuredHost": [
+        0.019488132109856816,
+        0.0125458153099933,
+        0.5573120552278505
+      ],
+      "actualNewLaminaMinimumOutwardTravelM": 0.0055415525436606685,
+      "actualOriginalLaminaMinimumOutwardTravelM": 0.01159025854243575,
+      "actualOriginalLaminaWidthM": 0.06763495696885845,
+      "actualSameOriginalHostSeatAttitudeScale": true,
+      "actualSourceScale": 0.49423826037207197
+    }
+  ],
+  "actualActorRowsTotal": 42,
+  "actualNoNewWoodActorFaceOrLeafActorPairs": true,
+  "actualOriginalDonorVariant": 1,
+  "actualOriginalNonTargetGlobalFoldAtF82Preserved": true,
+  "actualPositiveScaleActorCount": 40,
+  "actualSameSourceHostSeatScaleAttitudePreserved": true,
+  "actualStrictContactRows": [
+    {
+      "actualAllActiveWoodTriangles": 23198,
+      "actualBroadphasePairCounts": [
+        97749,
+        443492
+      ],
+      "actualCandidateWoodActorFaceContactCount": 0,
+      "actualNewLeafActorPairCount": 0,
+      "actualNewLeafActorPairs": [],
+      "actualNewWoodActorFaceContacts": [],
+      "actualOriginalLeafActorPairCount": 0,
+      "actualOriginalWoodActorFaceContactCount": 6,
+      "actualRemovedLeafActorPairs": [],
+      "actualRemovedWoodActorFaceContacts": [
+        {
+          "actor": [
+            "juvenile node leaf",
+            15
+          ],
+          "originalWoodFaceID": 16049
+        },
+        {
+          "actor": [
+            "juvenile node leaf",
+            15
+          ],
+          "originalWoodFaceID": 16050
+        },
+        {
+          "actor": [
+            "juvenile node leaf",
+            15
+          ],
+          "originalWoodFaceID": 16057
+        },
+        {
+          "actor": [
+            "juvenile node leaf",
+            15
+          ],
+          "originalWoodFaceID": 16058
+        },
+        {
+          "actor": [
+            "juvenile node leaf",
+            15
+          ],
+          "originalWoodFaceID": 16059
+        },
+        {
+          "actor": [
+            "juvenile node leaf",
+            15
+          ],
+          "originalWoodFaceID": 16060
+        }
+      ],
+      "fan": 0
+    },
+    {
+      "actualAllActiveWoodTriangles": 23198,
+      "actualBroadphasePairCounts": [
+        98263,
+        443987
+      ],
+      "actualCandidateWoodActorFaceContactCount": 0,
+      "actualNewLeafActorPairCount": 0,
+      "actualNewLeafActorPairs": [],
+      "actualNewWoodActorFaceContacts": [],
+      "actualOriginalLeafActorPairCount": 0,
+      "actualOriginalWoodActorFaceContactCount": 6,
+      "actualRemovedLeafActorPairs": [],
+      "actualRemovedWoodActorFaceContacts": [
+        {
+          "actor": [
+            "juvenile node leaf",
+            15
+          ],
+          "originalWoodFaceID": 16049
+        },
+        {
+          "actor": [
+            "juvenile node leaf",
+            15
+          ],
+          "originalWoodFaceID": 16050
+        },
+        {
+          "actor": [
+            "juvenile node leaf",
+            15
+          ],
+          "originalWoodFaceID": 16057
+        },
+        {
+          "actor": [
+            "juvenile node leaf",
+            15
+          ],
+          "originalWoodFaceID": 16058
+        },
+        {
+          "actor": [
+            "juvenile node leaf",
+            15
+          ],
+          "originalWoodFaceID": 16059
+        },
+        {
+          "actor": [
+            "juvenile node leaf",
+            15
+          ],
+          "originalWoodFaceID": 16060
+        }
+      ],
+      "fan": 1
+    }
+  ],
+  "actualThreeSourceCorrectionSHA256": "731ccfc79ed5cc375603fa01c6b077a12eb646bf9285f345f81ff78ce0c040ec",
+  "actualZeroScaleActorRows": [
+    [
+      "juvenile node leaf",
+      20
+    ],
+    [
+      "leader juvenile leaf",
+      4
+    ]
+  ],
+  "artAccepted": false,
+  "candidateDonorReceiptSHA256": "4eec08aaf3c12ef407b942305686e38c8749a282dc2e3aeadae0b23572db1e56",
+  "donorPetioleVeinCiliaContactsNotChecked": true,
+  "kind": "Actual source-rest f82 complete young lamina with original non-target clock preserved and actual three targeted material petiole corrections on actual measured living source hosts, strict all active wood/selected leaf contacts; not native",
+  "nativeStarted": false,
+  "originalActorReceiptSHA256": "fd2d27d6aca8e5c0d51403771798c68b8deb564fe772c542ef9411a4990c7020",
+  "otherDonorAndReleaseInteractionsNotChecked": true,
+  "sourceNPZSHA256": "abf450e99935c39fd10853e5daf1cf465152721534427125b00915088b205880",
+  "sourceNativeAttitudeAndWindNotProven": true,
+  "wholeChronologyNotChecked": true
+}

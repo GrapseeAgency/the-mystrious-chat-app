@@ -1,0 +1,61 @@
+{
+  "actualActorCount": 40,
+  "actualActorIdentityMatrixSHA256": "e0c6db0f46c3e96dc5a329c6836600d8ac266444322f0d3b6a1b1e130f555924",
+  "actualNativeOrWindNotChecked": true,
+  "actualRawActivePolygons": 11591,
+  "actualRawWoodComputedRows": 19990,
+  "actualSampledTargetAndHeldNonTargetDonorChecks": [
+    {
+      "actualFaces": 2607,
+      "actualFoldSHA256": "6b5bff4248ad19f821f54393c176bc30166dcde6b8e4e57b3c1a29789a6f7088",
+      "actualOpenSHA256": "8d44efa19b6f49ed3a607fe6b252dedbf8bade9dbc903d42f7a78e3796dab392",
+      "actualOriginalColorRows": 2039,
+      "actualSourceKeyValueF82": 0.0,
+      "actualVertices": 2039,
+      "identity": [
+        "juvenile leaf",
+        1
+      ]
+    },
+    {
+      "actualFaces": 2607,
+      "actualFoldSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualOpenSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualOriginalColorRows": 2039,
+      "actualSourceKeyValueF82": 0.0,
+      "actualVertices": 2039,
+      "identity": [
+        "young heart",
+        12
+      ]
+    },
+    {
+      "actualFaces": 2607,
+      "actualFoldSHA256": "0409a59f07d7ca6f1b2f4917ec9a7200eac1bab24bfdad8db25b9a4b051e5d09",
+      "actualOpenSHA256": "edb7445df69bc268891fbb94647a5a7db92d216f545f62e536c88fcf4dc96e0b",
+      "actualOriginalColorRows": 2039,
+      "actualSourceKeyValueF82": 0.0,
+      "actualVertices": 2039,
+      "identity": [
+        "juvenile node leaf",
+        15
+      ]
+    },
+    {
+      "actualFaces": 2607,
+      "actualFoldSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualOpenSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualOriginalColorRows": 2039,
+      "actualSourceKeyValueF82": 0.9214251996794212,
+      "actualVertices": 2039,
+      "identity": [
+        "juvenile node leaf",
+        73
+      ]
+    }
+  ],
+  "actualSourceOnlyNotWholeChronology": true,
+  "artAccepted": false,
+  "kind": "Concrete bounded f82 source scene adapter. Actual raw source wood payload, all40 original source actor rest transforms and target composed donor exact vertex hashes. Minimal recorder only, Blender author not executed.",
+  "nativeStarted": false
+}

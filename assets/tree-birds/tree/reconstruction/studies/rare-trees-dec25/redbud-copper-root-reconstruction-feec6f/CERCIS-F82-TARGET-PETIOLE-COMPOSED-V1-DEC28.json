@@ -1,0 +1,119 @@
+{
+  "actualNativeAttitudeAndWindNotChecked": true,
+  "actualRibWoodAndAllPeersNotChecked": true,
+  "actualSourceRows": [
+    {
+      "actor": [
+        "juvenile leaf",
+        1
+      ],
+      "actualFans": [
+        {
+          "actualCandidatePetioleOwnBladeStrictTriangleContacts": 15,
+          "actualCandidatePetioleWoodFaceContacts": [
+            1065,
+            1066
+          ],
+          "actualNewPetioleWoodFaceContacts": [],
+          "actualOriginalPetioleWoodFaceContacts": [
+            1065,
+            1066
+          ],
+          "actualRemovedPetioleWoodFaceContacts": [],
+          "fan": 0
+        },
+        {
+          "actualCandidatePetioleOwnBladeStrictTriangleContacts": 16,
+          "actualCandidatePetioleWoodFaceContacts": [
+            1065,
+            1066
+          ],
+          "actualNewPetioleWoodFaceContacts": [],
+          "actualOriginalPetioleWoodFaceContacts": [
+            1065,
+            1066
+          ],
+          "actualRemovedPetioleWoodFaceContacts": [],
+          "fan": 1
+        }
+      ],
+      "actualLocalAgeFold": 0.0,
+      "actualNewFoldedVertexSHA256": "6b5bff4248ad19f821f54393c176bc30166dcde6b8e4e57b3c1a29789a6f7088",
+      "actualNewOpenVertexSHA256": "8d44efa19b6f49ed3a607fe6b252dedbf8bade9dbc903d42f7a78e3796dab392",
+      "actualWholeNativeGeometryNotClaimed": true,
+      "actualWholeNewDonorFaces": 2607,
+      "actualWholeNewDonorVertices": 2039
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        15
+      ],
+      "actualFans": [
+        {
+          "actualCandidatePetioleOwnBladeStrictTriangleContacts": 15,
+          "actualCandidatePetioleWoodFaceContacts": [],
+          "actualNewPetioleWoodFaceContacts": [],
+          "actualOriginalPetioleWoodFaceContacts": [],
+          "actualRemovedPetioleWoodFaceContacts": [],
+          "fan": 0
+        },
+        {
+          "actualCandidatePetioleOwnBladeStrictTriangleContacts": 16,
+          "actualCandidatePetioleWoodFaceContacts": [],
+          "actualNewPetioleWoodFaceContacts": [],
+          "actualOriginalPetioleWoodFaceContacts": [],
+          "actualRemovedPetioleWoodFaceContacts": [],
+          "fan": 1
+        }
+      ],
+      "actualLocalAgeFold": 0.0,
+      "actualNewFoldedVertexSHA256": "0409a59f07d7ca6f1b2f4917ec9a7200eac1bab24bfdad8db25b9a4b051e5d09",
+      "actualNewOpenVertexSHA256": "edb7445df69bc268891fbb94647a5a7db92d216f545f62e536c88fcf4dc96e0b",
+      "actualWholeNativeGeometryNotClaimed": true,
+      "actualWholeNewDonorFaces": 2607,
+      "actualWholeNewDonorVertices": 2039
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        73
+      ],
+      "actualFans": [
+        {
+          "actualCandidatePetioleOwnBladeStrictTriangleContacts": 24,
+          "actualCandidatePetioleWoodFaceContacts": [
+            15845
+          ],
+          "actualNewPetioleWoodFaceContacts": [],
+          "actualOriginalPetioleWoodFaceContacts": [
+            15845
+          ],
+          "actualRemovedPetioleWoodFaceContacts": [],
+          "fan": 0
+        },
+        {
+          "actualCandidatePetioleOwnBladeStrictTriangleContacts": 25,
+          "actualCandidatePetioleWoodFaceContacts": [
+            15845
+          ],
+          "actualNewPetioleWoodFaceContacts": [],
+          "actualOriginalPetioleWoodFaceContacts": [
+            15845
+          ],
+          "actualRemovedPetioleWoodFaceContacts": [],
+          "fan": 1
+        }
+      ],
+      "actualLocalAgeFold": 0.9214251996794212,
+      "actualNewFoldedVertexSHA256": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+      "actualNewOpenVertexSHA256": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+      "actualWholeNativeGeometryNotClaimed": true,
+      "actualWholeNewDonorFaces": 2607,
+      "actualWholeNewDonorVertices": 2039
+    }
+  ],
+  "artAccepted": false,
+  "kind": "Actual three existing target actors composed donor source; exact original and candidate petiole tube face contacts with computed original active wood and own candidate lamina, preserved source clock",
+  "nativeStarted": false
+}

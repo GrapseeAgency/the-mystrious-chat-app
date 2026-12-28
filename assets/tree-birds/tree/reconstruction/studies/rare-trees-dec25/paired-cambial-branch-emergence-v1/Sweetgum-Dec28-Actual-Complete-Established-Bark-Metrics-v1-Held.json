@@ -1,0 +1,12 @@
+{
+  "actual_dormant_direct_skin_inherited_rows": 1237,
+  "actual_exception": "RuntimeError: actual visible source material rows without native geometry binding; held",
+  "actual_generator_sha256": "7f91a063d8fd0482ed0d026efb8f8aaba674d848fee7861525fc8b4f8004cdf4",
+  "actual_output_directory_exists": false,
+  "actual_raw_unbound_dormant_visible_rows": 3672,
+  "actual_remaining_source_hierarchy_rows": 2435,
+  "actual_visible_source_rows": 15872,
+  "held": true,
+  "schema": "anuxeve.sweetgum.dec28.actual_complete_established_bark_metrics_v1_held",
+  "scope": "Actual visible original dormant descendant fragments need true parent material hierarchy; earlier direct skin binding alone held. V2 traverses actual parent axes and finite local geometry, not generic nearest unrelated organ."
+}

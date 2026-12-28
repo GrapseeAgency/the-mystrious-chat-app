@@ -1,0 +1,57 @@
+{
+  "files": {
+    "audit_floral_ap3_rhodo_remaining_inner_valve_source_dec28.py": {
+      "bytes": 6000,
+      "sha256": "f1a514ad2451cb08b3e466ca0c49814737b700031586a43afd0ffd326a99a981"
+    },
+    "audit_floral_ap3_rhodo_young_seed_source_dec28.py": {
+      "bytes": 3601,
+      "sha256": "78bae6734dedd144ed67d1191d045afc02841c34d2fbb43ca7af6a4aa6f1dbd4"
+    },
+    "floral-ap3-rhodo-ovary-inner-valve-variant1-source-dec28-proof.json": {
+      "bytes": 128997,
+      "sha256": "ade116900fab219dcc8d13e482b92a331b158c873317b7878263c07ac9d5deb1"
+    },
+    "floral-ap3-rhodo-ovary-inner-valve-variant2-source-dec28-proof.json": {
+      "bytes": 129021,
+      "sha256": "b138a0c0d02a906d91f8b59caa0778afc1a7fb90d3da2386bdf5f9f5f18ff380"
+    },
+    "floral-ap3-rhodo-ovary-inner-valve-variant3-source-dec28-proof.json": {
+      "bytes": 129076,
+      "sha256": "b36b533a9e0a018a53aadba108d539c2ea60d8301750906ba97864a9d5a2cbe4"
+    },
+    "floral-ap3-rhodo-ovary-inner-valve-variant4-source-dec28-proof.json": {
+      "bytes": 128984,
+      "sha256": "dbb6ea4490b619d71e36939fe0070d4f83f9ac6137386dcd6540ddb4b508da18"
+    },
+    "floral-ap3-rhodo-ovary-inner-valve-variant5-source-dec28-proof.json": {
+      "bytes": 128982,
+      "sha256": "c1afd8a8607a3ac2bd3e96d3d19598665f82eebb5bb6ba571756eacd587c3a22"
+    },
+    "floral-ap3-rhodo-ovary-inner-valve-variant6-source-dec28-proof.json": {
+      "bytes": 128985,
+      "sha256": "18368b64d4c1e9dcff9705c98f8ad021fe30ded6abf42efc60df789108291e36"
+    },
+    "floral-ap3-rhodo-ovary-inner-valve-variant7-source-dec28-proof.json": {
+      "bytes": 129039,
+      "sha256": "c2ea2dd944b1d946d41fa1c13c1be67ecf6ff6bed9b32ee6c978c3cba97daa23"
+    },
+    "floral-ap3-rhodo-young-seed-source-dec28-proof.json": {
+      "bytes": 308180,
+      "sha256": "c4fbe61cb2bdc066be9177e0e2aec8b0cfc1b0251376d8aee52809e471d69aee"
+    },
+    "floral_ap3_rhodo_young_seed_source_dec28.py": {
+      "bytes": 1469,
+      "sha256": "8c4cc50969510046cf6c7e5048fac3341e94e58ed7c72d9e06cb2811000f81ee"
+    }
+  },
+  "first_seed_count": 135,
+  "first_seed_scopes": 810,
+  "native_acceptance": false,
+  "prior_variant0_inner_sha256": "29097976a86ef63e733a7055390b508e796481b0d8a0f60e53ba472a82e0288d",
+  "remaining_inner_pair_tests": 4826804,
+  "remaining_inner_scopes": 1890,
+  "scope": "All seven remaining original inner valve donors, variant6 corrected true axial seating; first representative seed donor candidate. Local finite source checks only.",
+  "young_inner_margin_min_m": 9.875098716673817e-05,
+  "young_wall_min_m": 0.0001082943982657941
+}

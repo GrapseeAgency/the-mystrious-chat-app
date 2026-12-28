@@ -1,0 +1,8 @@
+{
+  "actualExitCode": 1,
+  "actualExpectedPriorActiveSourcePolygons": 11591,
+  "actualSourceSHA256": "f8f2715394bee6c3f937be1985434c95ce660f2c8abfc3fcb7e9ed450c01eec6",
+  "artAccepted": false,
+  "kind": "Initial bounded source scene adapter stopped on mistaken polygon count 11646; exact prior original receipt states actual11591, no geometry change or native run",
+  "nativeStarted": false
+}

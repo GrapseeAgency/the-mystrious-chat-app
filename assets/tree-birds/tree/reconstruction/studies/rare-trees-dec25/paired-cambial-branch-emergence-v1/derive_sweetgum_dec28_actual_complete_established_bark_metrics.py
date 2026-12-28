@@ -1,0 +1,117 @@
+"""Actual Sweetgum complete established source bark metric binding.
+Derive visible live ring/loft longitudinal skin direction from the final
+young source geometry, retain exact protected root/base material and
+original source Birth field. Compact sign-invariant Q=u*u^T attributes
+avoid vector cancellation under interpolated grain lines. No native."""
+import argparse,hashlib,json
+from pathlib import Path
+import numpy as np
+from derive_sweetgum_dec28_actual_established_shoot_and_root_grade_source import sha,need,BASE
+KEY='f1b083e445dbf60ec65c7b9a740658471c257583311165ee2c9174e11942c54d'
+BARK='608278db77b4e19b77473f2577f994232822e31ecf044a4c2229ae3256fa7240'
+CLEAR='ff155aa9b480885c9d244cab41799327718c9b156a988b3593831621d915d2cd'
+AGE=.236
+def unit(v):
+ n=np.linalg.norm(v,axis=-1,keepdims=True);return v/np.maximum(n,1e-12)
+def center(V,row):
+ n=len(row);p=[(V[int(row[i])].astype(float)+V[int(row[i+n//2])].astype(float))*.5 for i in range(n//2)if row[i]>=0 and row[i+n//2]>=0]if n%2==0 else []
+ return np.mean(p,axis=0)if len(p)>=2 else V[row[row>=0]].astype(float).mean(0)
+def main():
+ p=argparse.ArgumentParser()
+ for n in ('cold','key','outdir','out'):p.add_argument('--'+n,type=Path,required=True)
+ a=p.parse_args();D=Path(__file__).resolve().parent;g=a.cold/'geometry';b=a.cold/'bark';mf=g/'Reconstructed-Cambial-Source-Cache.json';bf=b/'Reconstructed-Living-Bark-Source.json';cp=D/'Sweetgum-Dec28-Actual-Complete-Established-Young-Refined-Donor-Source-Clearance.json'
+ need(not a.out.exists()and not a.outdir.exists()and sha(mf)==BASE and sha(bf)==BARK and sha(a.key)==KEY and sha(cp)==CLEAR,'actual final qualified source geometry and original material field')
+ need(not json.loads(cp.read_bytes())['held'],'actual all30 source physical qualification')
+ j=json.loads(mf.read_bytes());bak=json.loads(bf.read_bytes())
+ def read(n,t=None):
+  p=g/n;need(sha(p)==j['members'][n]['sha256'],'actual original material topology');return np.fromfile(p,dtype=t)if t else json.loads(p.read_bytes())
+ def bark(n):
+  p=b/n;need(sha(p)==bak['members'][n]['sha256'],'exact original source bark field');return np.fromfile(p,'<f4')
+ V=np.fromfile(a.key,'<f4').reshape(-1,3);m=read('Source-Geometry-Metadata.json');d=read('Dense-Vertex-Map.i32le','<i4');o=read('Face-Offsets.i32le','<i4');f=read('Face-Indices.i32le','<i4');axes=m['axes'];nv=len(V);old=bark('Flow.f32le').reshape(-1,3);birth=bark('Birth.f32le');flow=old.copy()
+ lo=np.minimum.reduceat(V[f],o[:-1],axis=0);hi=np.maximum.reduceat(V[f],o[:-1],axis=0);live=np.sum(hi-lo>1e-9,axis=1)>=2;vf=np.zeros(nv,bool);vf[f[np.repeat(live,np.diff(o))]]=True
+ def rr(q):
+  k=m['offset'][q['id']];return d[k:k+q['rings']*q['sides']].reshape(q['rings'],q['sides'])
+ def cs(q):return [d[k:k+q['sides']]for k in m['collar_offsets'][q['id']]]
+ protected=np.zeros(nv,bool)
+ for q in axes[1:8]:
+  i=np.r_[rr(q).ravel(),*cs(q)];protected[i[i>=0]]=True
+ i=rr(axes[0])[:6].ravel();protected[i[i>=0]]=True
+ known=np.zeros(nv,bool);centers={};tangent={};rings={};collars={}
+ active=[q for q in axes if q['start']<=AGE];counts=[]
+ for q in active:
+  i=q['id'];r=rr(q);rings[i]=r;c=np.asarray([center(V,row)for row in r]);v=np.zeros_like(c);v[0]=c[1]-c[0];v[-1]=c[-1]-c[-2];v[1:-1]=c[2:]-c[:-2];fallback=np.array((0.,0.,1.))if i==0 else unit(np.asarray((np.cos(q['angle']),np.sin(q['angle']),q['rise'])));v[np.linalg.norm(v,axis=1)<1e-10]=fallback;v=unit(v);centers[i]=c;tangent[i]=v
+  for k,row in enumerate(r):
+   ix=row[row>=0];known[ix]=True;change=ix[vf[ix]&~protected[ix]];flow[change]=v[k].astype(np.float32)
+  counts.append({'axis':i,'source_birth':q['start'],'actual_shaft_reach_m':float(np.linalg.norm(np.diff(c,axis=0),axis=1).sum()),'actual_visible_ring_material_rows':int(vf[r[r>=0]].sum())})
+ for q in axes[1:]:
+  i=q['id'];pa=q['parent']
+  if pa not in centers:continue
+  rr0=rr(q)[0];r=rr0[rr0>=0];c=V[r].astype(float).mean(0);pi=int(np.argmin(np.linalg.norm(centers[pa]-c,axis=1)));pv=tangent[pa][pi];cv=tangent[i][0]if i in tangent else pv
+  c0=cs(q);collars[i]=c0
+  for k,row in enumerate(c0):
+   ix=row[row>=0];known[ix]=True;t=(.16,.64)[k]if len(c0)==2 else .5;direction=unit((1.-t)*pv+t*cv)
+   change=ix[vf[ix]&~protected[ix]];flow[change]=direction.astype(np.float32)
+ fi=np.repeat(np.arange(len(o)-1,dtype=np.int32),np.diff(o))
+ def edges(a,b):
+  A=set(map(int,a[a>=0]));B=set(map(int,b[b>=0]));adj={i:set()for i in A};ff=np.unique(fi[np.isin(f,np.asarray(sorted(A),np.int32))])
+  for z in ff:
+   face=f[o[z]:o[z+1]]
+   for x,y in zip(face,np.roll(face,-1)):
+    x=int(x);y=int(y)
+    if x in A and y in B:adj[x].add(y)
+    if y in A and x in B:adj[y].add(x)
+  return{k:next(iter(v))for k,v in adj.items()if len(v)==1}
+ skin=[]
+ # Four widened actual primaries plus living smaller original laterals.
+ # Use actual source edge phase in real wood skin, not generic species
+ # bark direction. Root and base remain exact source material.
+ for q in active:
+  i=q['id']
+  if q['order']<=0:continue
+  r=rings[i];sets=[*collars[i],*r];maps=[edges(a0,b0)for a0,b0 in zip(sets,sets[1:])];back=[{v:k for k,v in x.items()}for x in maps];n=0
+  for k,row in enumerate(sets[:-1]):
+   for z in row[row>=0]:
+    z=int(z)
+    if not vf[z]or protected[z]or z not in maps[k]:continue
+    u=V[maps[k][z]].astype(float)-V[z].astype(float)
+    if np.linalg.norm(u)<1e-9:continue
+    u=unit(u)
+    if k and z in back[k-1]:
+     w=V[z].astype(float)-V[back[k-1][z]].astype(float)
+     if np.linalg.norm(w)>1e-9:
+      vv=unit(w)+u
+      if np.linalg.norm(vv)>1e-8:u=unit(vv)
+    if float(u@old[z])<0:u=-u
+    flow[z]=u.astype(np.float32);n+=1
+  skin.append({'axis':i,'actual_skin_longitudinal_material_rows':n})
+ # Visible dormant ring fragments remain the same exact old material
+ # rows. Their own direct phase-matched collar1 is the actual physical
+ # surface attachment. Preserve biological Birth, using a known current
+ # tangent from that original collar instead of new virtual anatomy.
+ inherited=[]
+ for i,c0 in collars.items():
+  if i in tangent:continue
+  r0=rr(axes[i])[0];mp=edges(r0,c0[-1])
+  for z in r0[r0>=0]:
+   z=int(z)
+   if vf[z]and not known[z]and z in mp and known[mp[z]]:
+    flow[z]=flow[mp[z]];known[z]=True;inherited.append((z,int(mp[z])))
+ remain=np.flatnonzero(vf&~known)
+ # These rows already have exact original full material field; prove
+ # whether any currently visible dormant rows need direct source chart
+ # extension rather than silently declaring full geometric source.
+ need(len(remain)==0,'actual visible source material rows without native geometry binding; held')
+ need(np.array_equal(flow[protected],old[protected])and np.isfinite(flow).all() and np.max(np.abs(np.linalg.norm(flow,axis=1)-1.))<2e-6,'actual root/base protected flow exact and complete normalized field')
+ a.outdir.mkdir(mode=0o700);u=unit(flow.astype(float));x,y,z=u.T;diag=np.column_stack((x*x,y*y,z*z)).astype('<f4');off=np.column_stack((x*y,x*z,y*z)).astype('<f4')
+ # Actual sign-invariant projector field after native interpolation.
+ qv=np.column_stack((diag[:,0]*x+off[:,0]*y+off[:,1]*z,off[:,0]*x+diag[:,1]*y+off[:,2]*z,off[:,1]*x+off[:,2]*y+diag[:,2]*z));fit=float(np.max(np.abs(qv-u)));tr=float(np.max(np.abs(diag.astype(float).sum(1)-1.)));need(fit<1e-6 and tr<1e-6,'actual full projector field source law')
+ members={}
+ for n,A in (('Flow.f32le',flow),('Birth.f32le',birth),('GrainProjectorDiagonal.f32le',diag),('GrainProjectorOffDiagonal.f32le',off)):
+  Z=np.ascontiguousarray(A,dtype='<f4').tobytes();p=a.outdir/n
+  with p.open('xb')as fp:fp.write(Z)
+  need(sha(p)==hashlib.sha256(Z).hexdigest(),'actual generated source field readback');members[n]={'bytes':len(Z),'sha256':sha(p)}
+ need(members['Birth.f32le']['sha256']==bak['members']['Birth.f32le']['sha256'],'actual source biological birth field unchanged')
+ r={'schema':'anuxeve.sweetgum.dec28.actual_complete_established_bark_metrics','actual_source_key_sha256':KEY,'actual_complete_source_clearance_sha256':CLEAR,'actual_original_bark_source_sha256':BARK,'actual_protected_root_base_flow_rows':int(protected.sum()),'actual_visible_material_rows':int(vf.sum()),'actual_visible_source_faces':int(live.sum()),'actual_bound_visible_material_rows':int((vf&known).sum()),'actual_inherited_dormant_direct_source_rows':len(inherited),'actual_rebound_flow_rows':int(np.any(flow!=old,axis=1).sum()),'actual_unchanged_prior_flow_rows':int(np.all(flow==old,axis=1).sum()),'actual_live_axis_source_rows':counts,'actual_primary_skin_edge_rows':skin,'actual_projector_fit_projection_max_error':fit,'actual_projector_trace_max_error':tr,'actual_native_projector_attribute_contract':{'source_grain_projector_diag':['xx','yy','zz'],'source_grain_projector_offdiag':['xy','xz','yz']},'members':members,'scope':'Actual current established young Sweetgum source native metric grain lines from true material ring/loft geometry; original root/base flow and source birth exact. Symmetric sign-invariant compact projector fields. No native graph, visual or continuous-age acceptance yet.'}
+ with a.out.open('x')as fp:json.dump(r,fp,indent=2,sort_keys=True);fp.write('\n')
+ print(sha(a.out),r['actual_rebound_flow_rows'],r['actual_visible_material_rows'],len(inherited),flush=True)
+if __name__=='__main__':main()

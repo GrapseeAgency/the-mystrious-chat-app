@@ -1,0 +1,36 @@
+{
+  "actual_mature_length_m": [
+    0.005999999999999991,
+    0.0060000000000000105
+  ],
+  "actual_old_length_range_m": [
+    0.027773137333768096,
+    0.03266840464682681
+  ],
+  "actual_pose_checks": 90,
+  "files": {
+    "audit_floral_ap3_rhodo_style_common_surface_dec28.py": {
+      "bytes": 5391,
+      "sha256": "bab918b1330b9ea19950f2619bb5860e62fece99200162261eeceee4f46cc4ff"
+    },
+    "audit_floral_ap3_rhodo_style_common_surface_serialization_v1_dec28.py": {
+      "bytes": 5385,
+      "sha256": "303d90b0f4c6d294d610fccad246dfd286d323457b9badeb1de9b91f9db00dba"
+    },
+    "floral-ap3-rhodo-style-common-surface-serialization-v1-held-dec28.log": {
+      "bytes": 3817,
+      "sha256": "6f7882aa2fcb579438034310a4d88d3b497dda22c2776a83e457ecc061b4d0d7"
+    },
+    "floral-ap3-rhodo-style-common-surface-source-dec28-proof.json": {
+      "bytes": 32197,
+      "sha256": "bb38c7f332715639c3f9e1ec5c400853db61d2f0bf6a363cad65ab7ac60e1d11"
+    },
+    "floral_ap3_rhodo_style_common_surface_dec28.py": {
+      "bytes": 2473,
+      "sha256": "f8b6c886b93b3d4178da643e8d0800acb12003c1503627bfc0301de55b065a0c"
+    }
+  },
+  "max_original_surface_area_error_m2": 2.710505431213761e-20,
+  "native_acceptance": false,
+  "scope": "Actual original Rhodo variant0 attached style source, exact donor triangle overlay, finite local continuity. Serialization-only first harness hold retained. Stigma and native separate."
+}

@@ -1,0 +1,32 @@
+{
+  "actual_author_sha256": "3f4a95b99282fda39dfd5aa38c1e390d275e11d5b0fd453ece476dbe98a5cac5",
+  "actual_independent_stock_sha256": "000b0906f1e7c21586bbea675a7d82b9716501a14b2332b67148e3ce7a0e85a6",
+  "actual_native_camera_name": "Whole juvenile",
+  "age": 0.236,
+  "camera": "whole",
+  "camera_lens_mm": 52.0,
+  "camera_location_m": [
+    2.799999952316284,
+    -3.5999999046325684,
+    1.3600000143051147
+  ],
+  "camera_rotation_euler": [
+    1.4616001844406128,
+    8.879908364178846e-09,
+    0.6610432863235474
+  ],
+  "denoising": false,
+  "dimensions": [
+    360,
+    540
+  ],
+  "image_bytes": 248374,
+  "image_sha256": "717a0687127201a2b7011a129cf5e54e028cb6352403053833ea0a1f1188d78f",
+  "master_sha256": "ffd4c0a6978f4b1b839b0d5c3a0d6ec43a952ef32c9eb4335de542df1ee513f3",
+  "render_engine": "CYCLES CPU",
+  "samples": 16,
+  "schema": "anuxeve.ginkgo.dec28.independent-stock-matched-v3-native-static-draft-camera",
+  "scope": "Actual corrected Ginkgo V3 wider/shorter source scene with all28 existing physical fans and actual native projector graph. Authored initial whole/root/primary cameras preserved; optional corrected primary collar camera separately named. Prior initial whole image/master untouched. No full lifecycle, native previous master recovery, photoreal acceptance, or app claim.",
+  "season": 0.5,
+  "source_master_untouched": true
+}

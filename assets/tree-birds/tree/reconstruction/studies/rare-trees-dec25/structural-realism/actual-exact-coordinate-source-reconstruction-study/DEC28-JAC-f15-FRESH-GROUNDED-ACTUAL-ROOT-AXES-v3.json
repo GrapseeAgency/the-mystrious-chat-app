@@ -1,0 +1,967 @@
+{
+  "scope": "Fresh distinct provisional Jac f15 V3 grounded six active original corrected-root axes and true new basal collar and actual stem source under prior witnessed f15 physical growth. Original historical merged host archive and integrated crown missing; not recovered. Exact old root horizontal routes/radial cross-sections and proximal root rings, closed separate roots with actual finite basal contacts. New distal roots wholly buried in true terrain. No welded/native/continuous/full lifecycle or upper apex claim.",
+  "exact_sources": {
+    "corrected-coordinate-reconstruction-candidate.npz": "1a7a9cc556120b3955de5448dfd9f109b86901be4668e6556b785244cc0be849",
+    "owner-curve-archive-reconstruction-candidate.npz": "92b3945a8f82474f5187d6588b6fa3a02508ec5be76fea6227a98fa5aace019b",
+    "dec28-owner-archive-compatibility-receipt.json": "2ad373fac8e92514c2279405bfea43d692dcc94b9081948f01f35c792743c36f",
+    "DEC28-JAC-FIRST-IMPARIPINNATE-GROUNDED-SEAT-PREFLIGHT-v2.json": "e2aad82c23edc00030d0a4a42e61540c145ab3fc787f893c917c7e759d7cf7e7",
+    "actual-jac-early-apical-bud-local-delta-source-v1.json": "9024037ee7625d062ffd20c78df608b8d45f3ea8c009a4d195cf90d8c9f7e251",
+    "jac.json": "b7f990f6f12a238de26e41ed4e2d59b9a95fa7883f81292a1084762fa604c352",
+    "opaque_continued_bed_kernel.py": "1356b46e9c5c16e626597416cba23632ad068fe4fe7eb33a91ea9a92af449798",
+    "DEC28-JAC-PROVISIONAL-SEEDLING-REFERENCE-AND-CLOCK-CONSTRAINT-v1.json": "2e23f9bf0e1838c99f4aeb8e6d559f5c87dc789b2b31b0c3446d197d51539bea",
+    "DEC28-JAC-f15-FRESH-GROUNDED-ACTUAL-ROOT-AXES-v1.json": "fe5865c0b533bbedbe028326871d78f5701368a7650923477d9c19ea1e80cc35"
+  },
+  "actual_f15_original_source_factor": 0.1599999964237213,
+  "actual_fixed_initial_original_terrain_plane_m": -0.012000000104308128,
+  "actual_f15_pressure": 0.0016346722634666957,
+  "actual_first_nonroot_owner_source_date": 31.0,
+  "actual_source_stem_height_m": 0.09489194862544537,
+  "actual_source_stem_geometry_sha256": "d01c7415de7dbbd947435d588a629846ab9b0ccbc5616506008353c2317594b8",
+  "actual_original_missing_historical_merged_source_sha256": "c5f01ca1edaa8ab45ee2048b7539ad94f272a30abd8a2b501252f1e419c990c3",
+  "actual_original_missing_historical_integrated_crown_sha256": "e1b932ef7afed49ea677aded877215fba1f7e519010b79728a43fde6e99c7f0e",
+  "actual_new_grounded_source_pass": true,
+  "actual_held": [],
+  "actual_six_root_rows": [
+    {
+      "axis": 1,
+      "actual_original_complete_source_geometry_sha256": "9c13e2bbfbd071760bf3f6fe7656d27f2dfaa31ef2a768e23b3c67a9d9e89ef0",
+      "actual_active_tip_ring": 2,
+      "actual_source_latent_ring_count_excluded": 10,
+      "actual_source_max_latent_segment_length_m": 3.516424372826246e-05,
+      "actual_new_root_geometry_sha256": "4a290bf01bd5bcde756983203521d4618e66c64f7407847700d5cea294144b25",
+      "actual_source_ring_radius_m": [
+        0.0004637209638416993,
+        0.00018221878828549455,
+        1.6092285256874417e-05
+      ],
+      "actual_ground_vertical_lowering_m": [
+        0.0,
+        0.01710720940822143,
+        0.01710720940822143
+      ],
+      "actual_max_ring_cross_section_offset_change_m": 3.8099559921886406e-10,
+      "actual_old_max_exposure_m": 0.01687462143867569,
+      "actual_new_min_true_ground_burial_m": 0.00023258821771187863,
+      "actual_proximal_original_ring_exact": true,
+      "checks": [
+        {
+          "root_fan": 0,
+          "ground_fan": 0,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 0,
+          "ground_fan": 1,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 0,
+          "actual_self_narrow_pairs": 1860,
+          "actual_active_root_nonadjacent_self_pairs": 0,
+          "witness": []
+        },
+        {
+          "root_fan": 1,
+          "ground_fan": 0,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 1,
+          "ground_fan": 1,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 1,
+          "actual_self_narrow_pairs": 1846,
+          "actual_active_root_nonadjacent_self_pairs": 0,
+          "witness": []
+        }
+      ],
+      "actual_conservative_segment_ground_bounds": [
+        {
+          "segment": 0,
+          "conservative_ground_lower_bound_m": -0.011994012106920058,
+          "measured_section_clearance_m": 0.00023186048192084965
+        },
+        {
+          "segment": 1,
+          "conservative_ground_lower_bound_m": -0.011994012106920058,
+          "measured_section_clearance_m": 0.0001
+        }
+      ]
+    },
+    {
+      "axis": 2,
+      "actual_original_complete_source_geometry_sha256": "a3c5a325439d8b48eb0305a45021be46f317872d609738c553d872273c0ac82c",
+      "actual_active_tip_ring": 2,
+      "actual_source_latent_ring_count_excluded": 10,
+      "actual_source_max_latent_segment_length_m": 4.2116182641254105e-05,
+      "actual_new_root_geometry_sha256": "4b478623f3185331b316683620b2809e7cb858ff2648da8a475280f9ee08ae27",
+      "actual_source_ring_radius_m": [
+        0.0005494692777253115,
+        0.00020919275640431188,
+        1.60921550388311e-05
+      ],
+      "actual_ground_vertical_lowering_m": [
+        0.0,
+        0.016827275519269328,
+        0.016827275519269328
+      ],
+      "actual_max_ring_cross_section_offset_change_m": 3.3866275322286254e-10,
+      "actual_old_max_exposure_m": 0.01655177814900281,
+      "actual_new_min_true_ground_burial_m": 0.0002754978275358484,
+      "actual_proximal_original_ring_exact": true,
+      "checks": [
+        {
+          "root_fan": 0,
+          "ground_fan": 0,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 0,
+          "ground_fan": 1,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 0,
+          "actual_self_narrow_pairs": 1834,
+          "actual_active_root_nonadjacent_self_pairs": 0,
+          "witness": []
+        },
+        {
+          "root_fan": 1,
+          "ground_fan": 0,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 1,
+          "ground_fan": 1,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 1,
+          "actual_self_narrow_pairs": 1776,
+          "actual_active_root_nonadjacent_self_pairs": 0,
+          "witness": []
+        }
+      ],
+      "actual_conservative_segment_ground_bounds": [
+        {
+          "segment": 0,
+          "conservative_ground_lower_bound_m": -0.011994012106920058,
+          "measured_section_clearance_m": 0.00027473463886265576
+        },
+        {
+          "segment": 1,
+          "conservative_ground_lower_bound_m": -0.011994012106920058,
+          "measured_section_clearance_m": 0.00010459637820215594
+        }
+      ]
+    },
+    {
+      "axis": 3,
+      "actual_original_complete_source_geometry_sha256": "2117f66c21a373a26cd1a6a22270b5ea7bc971e6932c381bc3147353c32ed208",
+      "actual_active_tip_ring": 2,
+      "actual_source_latent_ring_count_excluded": 10,
+      "actual_source_max_latent_segment_length_m": 4.3407390159848676e-05,
+      "actual_new_root_geometry_sha256": "e2184f22017dfcfd3e6ecdb29ed5376bb430d9c00bbe73501a6595a9ea4935ab",
+      "actual_source_ring_radius_m": [
+        0.0005477387920546827,
+        0.00020778377855252688,
+        1.609216852366192e-05
+      ],
+      "actual_ground_vertical_lowering_m": [
+        0.0,
+        0.019450738990298103,
+        0.019450738990298103
+      ],
+      "actual_max_ring_cross_section_offset_change_m": 2.963299093952654e-10,
+      "actual_old_max_exposure_m": 0.019176277147944367,
+      "actual_new_min_true_ground_burial_m": 0.0002744614124639867,
+      "actual_proximal_original_ring_exact": true,
+      "checks": [
+        {
+          "root_fan": 0,
+          "ground_fan": 0,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 0,
+          "ground_fan": 1,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 0,
+          "actual_self_narrow_pairs": 1810,
+          "actual_active_root_nonadjacent_self_pairs": 0,
+          "witness": []
+        },
+        {
+          "root_fan": 1,
+          "ground_fan": 0,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 1,
+          "ground_fan": 1,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 1,
+          "actual_self_narrow_pairs": 1760,
+          "actual_active_root_nonadjacent_self_pairs": 0,
+          "witness": []
+        }
+      ],
+      "actual_conservative_segment_ground_bounds": [
+        {
+          "segment": 0,
+          "conservative_ground_lower_bound_m": -0.011994012106920058,
+          "measured_section_clearance_m": 0.00027386939602734134
+        },
+        {
+          "segment": 1,
+          "conservative_ground_lower_bound_m": -0.011994012106920058,
+          "measured_section_clearance_m": 0.00010389188927626344
+        }
+      ]
+    },
+    {
+      "axis": 4,
+      "actual_original_complete_source_geometry_sha256": "59714457eca062560960d82302acd342bca69baece07af09c8b5261e1fe6f0e9",
+      "actual_active_tip_ring": 2,
+      "actual_source_latent_ring_count_excluded": 10,
+      "actual_source_max_latent_segment_length_m": 4.5532113186074564e-05,
+      "actual_new_root_geometry_sha256": "4301e3f98e0669fe145a9353bb383c3ffc91acccea13fdb7fa6106991b7cf502",
+      "actual_source_ring_radius_m": [
+        0.0006395961593293407,
+        0.0002849009647064746,
+        1.609192662734658e-05
+      ],
+      "actual_ground_vertical_lowering_m": [
+        0.0,
+        0.016960288407405155,
+        0.016960288407405155
+      ],
+      "actual_max_ring_cross_section_offset_change_m": 4.233284430464612e-10,
+      "actual_old_max_exposure_m": 0.016639846010011505,
+      "actual_new_min_true_ground_burial_m": 0.00032044238795630835,
+      "actual_proximal_original_ring_exact": true,
+      "checks": [
+        {
+          "root_fan": 0,
+          "ground_fan": 0,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 0,
+          "ground_fan": 1,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 0,
+          "actual_self_narrow_pairs": 1876,
+          "actual_active_root_nonadjacent_self_pairs": 0,
+          "witness": []
+        },
+        {
+          "root_fan": 1,
+          "ground_fan": 0,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 1,
+          "ground_fan": 1,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 1,
+          "actual_self_narrow_pairs": 1896,
+          "actual_active_root_nonadjacent_self_pairs": 0,
+          "witness": []
+        }
+      ],
+      "actual_conservative_segment_ground_bounds": [
+        {
+          "segment": 0,
+          "conservative_ground_lower_bound_m": -0.011994012106920058,
+          "measured_section_clearance_m": 0.00031979807966467036
+        },
+        {
+          "segment": 1,
+          "conservative_ground_lower_bound_m": -0.011994012106920058,
+          "measured_section_clearance_m": 0.0001424504823532373
+        }
+      ]
+    },
+    {
+      "axis": 5,
+      "actual_original_complete_source_geometry_sha256": "9f619f5e82a1d60ec6aca1348cf14e5c3d014c3b446e75f97bdda33320f5ec8e",
+      "actual_active_tip_ring": 2,
+      "actual_source_latent_ring_count_excluded": 10,
+      "actual_source_max_latent_segment_length_m": 4.23357022875785e-05,
+      "actual_new_root_geometry_sha256": "56267fd69588a4d748be63181e007947673203af961e4a9e1aefe1043289984b",
+      "actual_source_ring_radius_m": [
+        0.0005824844049016703,
+        0.00021880062423591597,
+        1.609216045865946e-05
+      ],
+      "actual_ground_vertical_lowering_m": [
+        0.0,
+        0.01638096977998294,
+        0.01638096977998294
+      ],
+      "actual_max_ring_cross_section_offset_change_m": 4.4449486582762154e-10,
+      "actual_old_max_exposure_m": 0.01612345207101578,
+      "actual_new_min_true_ground_burial_m": 0.0002575178296220851,
+      "actual_proximal_original_ring_exact": true,
+      "checks": [
+        {
+          "root_fan": 0,
+          "ground_fan": 0,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 0,
+          "ground_fan": 1,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 0,
+          "actual_self_narrow_pairs": 1760,
+          "actual_active_root_nonadjacent_self_pairs": 0,
+          "witness": []
+        },
+        {
+          "root_fan": 1,
+          "ground_fan": 0,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 1,
+          "ground_fan": 1,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 1,
+          "actual_self_narrow_pairs": 1692,
+          "actual_active_root_nonadjacent_self_pairs": 0,
+          "witness": []
+        }
+      ],
+      "actual_conservative_segment_ground_bounds": [
+        {
+          "segment": 0,
+          "conservative_ground_lower_bound_m": -0.011994012106920058,
+          "measured_section_clearance_m": 0.00029124220245083516
+        },
+        {
+          "segment": 1,
+          "conservative_ground_lower_bound_m": -0.011994012106920058,
+          "measured_section_clearance_m": 0.00010940031211795799
+        }
+      ]
+    },
+    {
+      "axis": 6,
+      "actual_original_complete_source_geometry_sha256": "cf8f70df5aa760d92710f3f388f92de54a8f3839e89e817ec4f43f453941428a",
+      "actual_active_tip_ring": 2,
+      "actual_source_latent_ring_count_excluded": 10,
+      "actual_source_max_latent_segment_length_m": 5.103415077609797e-05,
+      "actual_new_root_geometry_sha256": "5b58861c3744ba33e08ba368094adf9fb15329fe405435964fc8331dce97137c",
+      "actual_source_ring_radius_m": [
+        0.0007208735165396753,
+        0.00029327469659867316,
+        1.6090866968773302e-05
+      ],
+      "actual_ground_vertical_lowering_m": [
+        0.0,
+        0.015266313767611868,
+        0.015266313767611868
+      ],
+      "actual_max_ring_cross_section_offset_change_m": 3.5982917730506547e-10,
+      "actual_old_max_exposure_m": 0.015118592801776585,
+      "actual_new_min_true_ground_burial_m": 0.00014772088146502126,
+      "actual_proximal_original_ring_exact": true,
+      "checks": [
+        {
+          "root_fan": 0,
+          "ground_fan": 0,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 0,
+          "ground_fan": 1,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 0,
+          "actual_self_narrow_pairs": 1732,
+          "actual_active_root_nonadjacent_self_pairs": 0,
+          "witness": []
+        },
+        {
+          "root_fan": 1,
+          "ground_fan": 0,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 1,
+          "ground_fan": 1,
+          "actual_narrow": 0,
+          "actual_ground_contact_pairs": 0
+        },
+        {
+          "root_fan": 1,
+          "actual_self_narrow_pairs": 1668,
+          "actual_active_root_nonadjacent_self_pairs": 0,
+          "witness": []
+        }
+      ],
+      "actual_conservative_segment_ground_bounds": [
+        {
+          "segment": 0,
+          "conservative_ground_lower_bound_m": -0.011994012106920058,
+          "measured_section_clearance_m": 0.00036043675826983766
+        },
+        {
+          "segment": 1,
+          "conservative_ground_lower_bound_m": -0.011994012106920058,
+          "measured_section_clearance_m": 0.00014663734829933658
+        }
+      ]
+    }
+  ],
+  "actual_root0_and_root_pair_checks": [
+    {
+      "actor": 0,
+      "fan": 0,
+      "actual_new_basal_collar_self_narrow_pairs": 786,
+      "actual_new_basal_collar_nonadjacent_self_pairs": 0,
+      "witness": []
+    },
+    {
+      "actor": 0,
+      "fan": 0,
+      "ground_fan": 0,
+      "actual_narrow": 1176,
+      "actual_collar_contacts": 118,
+      "actual_noncollar_contacts": 0
+    },
+    {
+      "actor": 0,
+      "fan": 0,
+      "ground_fan": 1,
+      "actual_narrow": 1176,
+      "actual_collar_contacts": 118,
+      "actual_noncollar_contacts": 0
+    },
+    {
+      "axis": 1,
+      "fan": 0,
+      "other_axis": 0,
+      "actual_narrow": 467,
+      "actual_proximal_finite_contacts": 24,
+      "actual_distal_contacts": 0
+    },
+    {
+      "axis": 1,
+      "other_axis": 2,
+      "fan": 0,
+      "actual_narrow": 603,
+      "actual_proximal_contacts": 88,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 1,
+      "other_axis": 3,
+      "fan": 0,
+      "actual_narrow": 631,
+      "actual_proximal_contacts": 72,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 1,
+      "other_axis": 4,
+      "fan": 0,
+      "actual_narrow": 667,
+      "actual_proximal_contacts": 63,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 1,
+      "other_axis": 5,
+      "fan": 0,
+      "actual_narrow": 752,
+      "actual_proximal_contacts": 67,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 1,
+      "other_axis": 6,
+      "fan": 0,
+      "actual_narrow": 664,
+      "actual_proximal_contacts": 66,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 2,
+      "fan": 0,
+      "other_axis": 0,
+      "actual_narrow": 424,
+      "actual_proximal_finite_contacts": 24,
+      "actual_distal_contacts": 0
+    },
+    {
+      "axis": 2,
+      "other_axis": 3,
+      "fan": 0,
+      "actual_narrow": 678,
+      "actual_proximal_contacts": 76,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 2,
+      "other_axis": 4,
+      "fan": 0,
+      "actual_narrow": 669,
+      "actual_proximal_contacts": 74,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 2,
+      "other_axis": 5,
+      "fan": 0,
+      "actual_narrow": 758,
+      "actual_proximal_contacts": 82,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 2,
+      "other_axis": 6,
+      "fan": 0,
+      "actual_narrow": 698,
+      "actual_proximal_contacts": 68,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 3,
+      "fan": 0,
+      "other_axis": 0,
+      "actual_narrow": 587,
+      "actual_proximal_finite_contacts": 28,
+      "actual_distal_contacts": 0
+    },
+    {
+      "axis": 3,
+      "other_axis": 4,
+      "fan": 0,
+      "actual_narrow": 612,
+      "actual_proximal_contacts": 101,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 3,
+      "other_axis": 5,
+      "fan": 0,
+      "actual_narrow": 682,
+      "actual_proximal_contacts": 78,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 3,
+      "other_axis": 6,
+      "fan": 0,
+      "actual_narrow": 748,
+      "actual_proximal_contacts": 34,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 4,
+      "fan": 0,
+      "other_axis": 0,
+      "actual_narrow": 593,
+      "actual_proximal_finite_contacts": 28,
+      "actual_distal_contacts": 0
+    },
+    {
+      "axis": 4,
+      "other_axis": 5,
+      "fan": 0,
+      "actual_narrow": 657,
+      "actual_proximal_contacts": 74,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 4,
+      "other_axis": 6,
+      "fan": 0,
+      "actual_narrow": 740,
+      "actual_proximal_contacts": 78,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 5,
+      "fan": 0,
+      "other_axis": 0,
+      "actual_narrow": 445,
+      "actual_proximal_finite_contacts": 30,
+      "actual_distal_contacts": 0
+    },
+    {
+      "axis": 5,
+      "other_axis": 6,
+      "fan": 0,
+      "actual_narrow": 672,
+      "actual_proximal_contacts": 68,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 6,
+      "fan": 0,
+      "other_axis": 0,
+      "actual_narrow": 332,
+      "actual_proximal_finite_contacts": 28,
+      "actual_distal_contacts": 0
+    },
+    {
+      "actor": 0,
+      "fan": 1,
+      "actual_new_basal_collar_self_narrow_pairs": 808,
+      "actual_new_basal_collar_nonadjacent_self_pairs": 0,
+      "witness": []
+    },
+    {
+      "actor": 0,
+      "fan": 1,
+      "ground_fan": 0,
+      "actual_narrow": 1176,
+      "actual_collar_contacts": 118,
+      "actual_noncollar_contacts": 0
+    },
+    {
+      "actor": 0,
+      "fan": 1,
+      "ground_fan": 1,
+      "actual_narrow": 1176,
+      "actual_collar_contacts": 118,
+      "actual_noncollar_contacts": 0
+    },
+    {
+      "axis": 1,
+      "fan": 1,
+      "other_axis": 0,
+      "actual_narrow": 480,
+      "actual_proximal_finite_contacts": 24,
+      "actual_distal_contacts": 0
+    },
+    {
+      "axis": 1,
+      "other_axis": 2,
+      "fan": 1,
+      "actual_narrow": 583,
+      "actual_proximal_contacts": 86,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 1,
+      "other_axis": 3,
+      "fan": 1,
+      "actual_narrow": 632,
+      "actual_proximal_contacts": 72,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 1,
+      "other_axis": 4,
+      "fan": 1,
+      "actual_narrow": 670,
+      "actual_proximal_contacts": 62,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 1,
+      "other_axis": 5,
+      "fan": 1,
+      "actual_narrow": 754,
+      "actual_proximal_contacts": 68,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 1,
+      "other_axis": 6,
+      "fan": 1,
+      "actual_narrow": 681,
+      "actual_proximal_contacts": 65,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 2,
+      "fan": 1,
+      "other_axis": 0,
+      "actual_narrow": 433,
+      "actual_proximal_finite_contacts": 24,
+      "actual_distal_contacts": 0
+    },
+    {
+      "axis": 2,
+      "other_axis": 3,
+      "fan": 1,
+      "actual_narrow": 669,
+      "actual_proximal_contacts": 76,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 2,
+      "other_axis": 4,
+      "fan": 1,
+      "actual_narrow": 678,
+      "actual_proximal_contacts": 73,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 2,
+      "other_axis": 5,
+      "fan": 1,
+      "actual_narrow": 762,
+      "actual_proximal_contacts": 72,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 2,
+      "other_axis": 6,
+      "fan": 1,
+      "actual_narrow": 678,
+      "actual_proximal_contacts": 68,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 3,
+      "fan": 1,
+      "other_axis": 0,
+      "actual_narrow": 592,
+      "actual_proximal_finite_contacts": 28,
+      "actual_distal_contacts": 0
+    },
+    {
+      "axis": 3,
+      "other_axis": 4,
+      "fan": 1,
+      "actual_narrow": 622,
+      "actual_proximal_contacts": 93,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 3,
+      "other_axis": 5,
+      "fan": 1,
+      "actual_narrow": 664,
+      "actual_proximal_contacts": 76,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 3,
+      "other_axis": 6,
+      "fan": 1,
+      "actual_narrow": 753,
+      "actual_proximal_contacts": 32,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 4,
+      "fan": 1,
+      "other_axis": 0,
+      "actual_narrow": 598,
+      "actual_proximal_finite_contacts": 30,
+      "actual_distal_contacts": 0
+    },
+    {
+      "axis": 4,
+      "other_axis": 5,
+      "fan": 1,
+      "actual_narrow": 663,
+      "actual_proximal_contacts": 74,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 4,
+      "other_axis": 6,
+      "fan": 1,
+      "actual_narrow": 742,
+      "actual_proximal_contacts": 81,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 5,
+      "fan": 1,
+      "other_axis": 0,
+      "actual_narrow": 450,
+      "actual_proximal_finite_contacts": 31,
+      "actual_distal_contacts": 0
+    },
+    {
+      "axis": 5,
+      "other_axis": 6,
+      "fan": 1,
+      "actual_narrow": 659,
+      "actual_proximal_contacts": 68,
+      "actual_distal_contacts": 0,
+      "actual_contact_points_outside_new_basal_volume": 0,
+      "actual_proximal_unclassified_pairs": 0
+    },
+    {
+      "axis": 6,
+      "fan": 1,
+      "other_axis": 0,
+      "actual_narrow": 339,
+      "actual_proximal_finite_contacts": 28,
+      "actual_distal_contacts": 0
+    }
+  ],
+  "actual_new_basal_collar": {
+    "actual_all_proximal_root_root_intersection_witness_points": 4332,
+    "actual_sat_only_nearest_pair_rows": [
+      {
+        "fan": 0,
+        "axes": [
+          3,
+          5
+        ],
+        "triangles": [
+          17,
+          19
+        ],
+        "actual_nearest_distance_m": 3.907947466558493e-08,
+        "actual_both_nearest_points_m": [
+          [
+            0.00015688226353305357,
+            -8.421313120461627e-06,
+            -0.014608737532041352
+          ],
+          [
+            0.00015688002957892219,
+            -8.421279505116852e-06,
+            -0.014608776547597981
+          ]
+        ]
+      },
+      {
+        "fan": 1,
+        "axes": [
+          3,
+          4
+        ],
+        "triangles": [
+          20,
+          20
+        ],
+        "actual_nearest_distance_m": 1.889524431970724e-07,
+        "actual_both_nearest_points_m": [
+          [
+            -0.00022001686430964812,
+            -0.0005330862605196704,
+            -0.014079479674327182
+          ],
+          [
+            -0.0002200218684588896,
+            -0.0005330830492646242,
+            -0.014079668533195444
+          ]
+        ]
+      }
+    ],
+    "actual_witness_min_z_m": -0.014727453462720332,
+    "actual_witness_max_z_m": -0.013513868093756326,
+    "actual_witness_max_radius_m": 0.0016492062841850065,
+    "actual_original_root0_basal_min_radius_m": 0.0029340403801067744,
+    "actual_measurement_derived_collar_extension_m": 0.001281374868433039,
+    "actual_new_terminal_taper_depth_m": 0.0031852862644866126,
+    "actual_original_aboveground_and_basal_ring_vertices_exact": true,
+    "actual_new_host_vertex_sha256": "b83c3d04bb1edd99234ff79de413fb693087386fc3ac7b802974920283b83883",
+    "actual_new_host_face_sha256": "21d008eef57b81f39be17c46a7d757fa4e4e72529534cdaeb68ad099dec73300",
+    "actual_new_host_vertices": 165,
+    "actual_new_host_faces": 156
+  },
+  "actual_new_root_pose_array_sha256": "e9878e70f9b7eac96f96005293b38a9519fb0f9af59d49f65530c60f4007ae63"
+}

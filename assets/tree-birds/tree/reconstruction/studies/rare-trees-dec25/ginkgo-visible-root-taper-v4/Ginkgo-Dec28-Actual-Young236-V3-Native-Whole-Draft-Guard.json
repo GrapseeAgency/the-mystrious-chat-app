@@ -1,0 +1,14 @@
+{
+  "camera": "whole",
+  "exit": 0,
+  "held_reason": null,
+  "image_bytes": 248374,
+  "image_sha256": "717a0687127201a2b7011a129cf5e54e028cb6352403053833ea0a1f1188d78f",
+  "master_unchanged": true,
+  "native_log_sha256": "55e94d3db03680b270e529d0153b1b15255a8e261757bd244c4be9dd1d1a7fae",
+  "receipt_sha256": "7c74112b29c158c8f362a2b724a2f5194073160bdcefab70beb14a3b1de5bcb3",
+  "result": "success",
+  "sampled_peak_rss_kib": 543232,
+  "schema": "anuxeve.ginkgo.dec28.v3-native-static-draft-optic-guard",
+  "wall_s": 29.95
+}

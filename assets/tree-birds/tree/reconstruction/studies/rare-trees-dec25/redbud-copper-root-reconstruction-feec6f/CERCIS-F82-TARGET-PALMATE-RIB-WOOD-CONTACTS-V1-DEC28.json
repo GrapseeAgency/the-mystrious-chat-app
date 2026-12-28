@@ -1,0 +1,126 @@
+{
+  "actualNoNewRibWoodContacts": true,
+  "actualRows": [
+    {
+      "actor": [
+        "juvenile leaf",
+        1
+      ],
+      "actualFans": [
+        {
+          "actualCandidateRibWoodContactPairs": [],
+          "actualNewRibWoodContactPairs": [],
+          "actualOriginalRibWoodContactPairs": [],
+          "actualRemovedRibWoodContactPairs": [],
+          "fan": 0
+        },
+        {
+          "actualCandidateRibWoodContactPairs": [],
+          "actualNewRibWoodContactPairs": [],
+          "actualOriginalRibWoodContactPairs": [],
+          "actualRemovedRibWoodContactPairs": [],
+          "fan": 1
+        }
+      ]
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        15
+      ],
+      "actualFans": [
+        {
+          "actualCandidateRibWoodContactPairs": [],
+          "actualNewRibWoodContactPairs": [],
+          "actualOriginalRibWoodContactPairs": [
+            [
+              "palmate-1--1",
+              16058
+            ],
+            [
+              "palmate-1--1",
+              16059
+            ],
+            [
+              "palmate-1--1",
+              16060
+            ]
+          ],
+          "actualRemovedRibWoodContactPairs": [
+            [
+              "palmate-1--1",
+              16058
+            ],
+            [
+              "palmate-1--1",
+              16059
+            ],
+            [
+              "palmate-1--1",
+              16060
+            ]
+          ],
+          "fan": 0
+        },
+        {
+          "actualCandidateRibWoodContactPairs": [],
+          "actualNewRibWoodContactPairs": [],
+          "actualOriginalRibWoodContactPairs": [
+            [
+              "palmate-1--1",
+              16058
+            ],
+            [
+              "palmate-1--1",
+              16059
+            ],
+            [
+              "palmate-1--1",
+              16060
+            ]
+          ],
+          "actualRemovedRibWoodContactPairs": [
+            [
+              "palmate-1--1",
+              16058
+            ],
+            [
+              "palmate-1--1",
+              16059
+            ],
+            [
+              "palmate-1--1",
+              16060
+            ]
+          ],
+          "fan": 1
+        }
+      ]
+    },
+    {
+      "actor": [
+        "juvenile node leaf",
+        73
+      ],
+      "actualFans": [
+        {
+          "actualCandidateRibWoodContactPairs": [],
+          "actualNewRibWoodContactPairs": [],
+          "actualOriginalRibWoodContactPairs": [],
+          "actualRemovedRibWoodContactPairs": [],
+          "fan": 0
+        },
+        {
+          "actualCandidateRibWoodContactPairs": [],
+          "actualNewRibWoodContactPairs": [],
+          "actualOriginalRibWoodContactPairs": [],
+          "actualRemovedRibWoodContactPairs": [],
+          "fan": 1
+        }
+      ]
+    }
+  ],
+  "artAccepted": false,
+  "kind": "Actual 3 target source juvenile rib tubes old/new strict original active raw wood contact faces, exact original clock/host preserved. No native, wind or rib-peer claim",
+  "nativeStarted": false
+}
