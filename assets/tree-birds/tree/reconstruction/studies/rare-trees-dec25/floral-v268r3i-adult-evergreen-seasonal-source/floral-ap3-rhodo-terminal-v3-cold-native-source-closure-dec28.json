@@ -1,0 +1,45 @@
+{
+  "members": [
+    {
+      "path": "ap3_dec28_rhodo_terminal_v3_artist_author.py",
+      "sha256": "c128298e22f61fc3a995380b01697d130fb9a4018228e36bbb1cd898c269d2b1",
+      "size_bytes": 18350
+    },
+    {
+      "path": "ap3_dec28_rhodo_terminal_v3_artist_reopen.py",
+      "sha256": "b3f784155d3767dd82f7cc5257c040798fa1de27aa5f36cd93bf210f33341fd7",
+      "size_bytes": 12845
+    },
+    {
+      "path": "ap3-dec28-rhodo-terminal-v3-candidate-source-contract.json",
+      "sha256": "43709aa9dfd070d34eb83cc743123eb472952076261504fad48e2c093a4c367b",
+      "size_bytes": 6864
+    },
+    {
+      "path": "guard_floral_dec28_rhodo_terminal_v3_cold_native.py",
+      "sha256": "483476e6d9f6b96261f3ae202d0d6940ab4f8573b7f3bd420e925b7fcd5efad9",
+      "size_bytes": 12709
+    },
+    {
+      "path": "floral-ap3-rhodo-terminal-v3-native-composed-source-dec28-proof.json",
+      "sha256": "c0fd8e74b178c890ec99df1daf2a4dd9ef903cbca0c9bbf71c4342f5ae4a0f77",
+      "size_bytes": 46616
+    },
+    {
+      "path": "floral_ap3_rhodo_terminal_v3_native_f115_source_dec28.py",
+      "sha256": "abaa8901416006b7ed27df38f06e4b04c556d0b8230ed09dc0efe2ec6e988379",
+      "size_bytes": 7444
+    },
+    {
+      "path": "audit_floral_ap3_rhodo_terminal_v3_native_compose_dec28.py",
+      "sha256": "1b26cbf4e0863c2d95903f3cceca47257bf074e943d70766606c9e8cfa9baa73",
+      "size_bytes": 6591
+    },
+    {
+      "path": "prepare_floral_ap3_rhodo_terminal_v3_native_candidate_dec28.py",
+      "sha256": "af299c949368cf153b0ed43eb1009489173b53e7b3a1805076a1689851d7ab5e",
+      "size_bytes": 7038
+    }
+  ],
+  "scope": "distinct actual V3 preformed existing terminal foliage source and exact previous V2 matched camera, prior 17+3 actor checks; no native or full optical/lifecycle acceptance"
+}

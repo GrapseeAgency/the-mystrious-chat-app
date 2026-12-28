@@ -1,0 +1,32 @@
+{
+  "Cam_installed_runtime_prerequisite": {
+    "cam_author_guard_sha256": "81e16bf718c61d5750ff5c1ad3f8f6a4853e4e9608a3bea19a77e81968d60ded",
+    "cam_native_reopen_receipt_sha256": "f39ea59ee6f6f49731ab0dc9ef63498bd08220e54075846f9555ef3e5f49da56",
+    "cam_native_sha256": "2d7e1faa6427c98f8f7b5e9d210e7621b583635d47c8b181f86e02e38abbbdcb",
+    "cam_reopen_guard_sha256": "36c0c18239cb7264eb5370a9e667d237f9787685dda102b91c2ec67a5ab513aa"
+  },
+  "artist_source_contract_sha256": "43709aa9dfd070d34eb83cc743123eb472952076261504fad48e2c093a4c367b",
+  "composed_source_proof_sha256": "c0fd8e74b178c890ec99df1daf2a4dd9ef903cbca0c9bbf71c4342f5ae4a0f77",
+  "guard_proof": {
+    "guard": {
+      "as_bytes": 6442450944,
+      "blocked_syscalls": 21,
+      "cpus": [
+        0,
+        1
+      ],
+      "file_bytes": 100663296,
+      "socket_eperm_proofs": 3
+    },
+    "min_host_kib": 8594120,
+    "peak_rss_kib": 911184,
+    "rc": 0,
+    "seconds": 79.491
+  },
+  "native_receipt_sha256": "a4eb060c2a91665753aaf283bd4914183b4838abd056092669587bd89fd126bb",
+  "native_runtime_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "native_sha256": "ea1a70399bf5eca97a7b03e53dac3292bea31572de9492723ad4eba97808520f",
+  "scope": "distinct Dec28 Rhodo terminal V3 preformed compact author; no lifecycle master",
+  "source_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "species": "rhododendron-arboreum"
+}

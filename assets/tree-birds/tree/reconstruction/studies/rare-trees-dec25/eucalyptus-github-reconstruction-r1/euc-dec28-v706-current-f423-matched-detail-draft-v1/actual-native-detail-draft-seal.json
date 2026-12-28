@@ -1,0 +1,11 @@
+{
+  "actual_draft_log_sha256": "daffa059d8a8ee494bf730e382d6a0f1fe1e2ff979439f2f855363462ef27128",
+  "actual_draft_png_bytes": 691564,
+  "actual_draft_png_sha256": "52c4e8e3666caeab94c17afbef0401e144b8d3294efc548d830c43ce53ea6431",
+  "actual_draft_receipt_sha256": "d4c7501b64a22d62dafbb4d270a16572c8e10a9786a8426186264e896ae8a250",
+  "actual_independent_reopen_seal_sha256": "9688bf42c2fa60a34fe0b7e0f72126fbd65b23c5a05194b8cddbadff41a2acb7",
+  "actual_native_matched_detail_draft_pass": true,
+  "actual_specimen_sha256": "b0518c7d3d228be82b297a6001de210b63179c93359f362f3852938b82843cda",
+  "art_accepted": false,
+  "continuous_lifecycle_qualified": false
+}

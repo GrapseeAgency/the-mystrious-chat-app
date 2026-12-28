@@ -1,0 +1,55 @@
+{
+  "actual_author_seal_sha256": "83a037041be94ebb10782d4e40cadbb66e3a7a47e4b460b7cbde5fdcee89307b",
+  "actual_baseline_stock_seal_sha256": "53540dbbd6bdce9e5f9c0597ea418cb330d531ac9cdb15ca8745d14bf6f1d70e",
+  "actual_camera_matrix": [
+    [
+      0.9682143330574036,
+      -0.049456316977739334,
+      0.2451837956905365,
+      1.0499999523162842
+    ],
+    [
+      0.2501220107078552,
+      0.1914438009262085,
+      -0.9490986466407776,
+      -3.5999999046325684
+    ],
+    [
+      5.758952426049291e-09,
+      0.9802567958831787,
+      0.1977287381887436,
+      4.449999809265137
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "actual_camera_name": "Detail \u00b7 trunk sheets and fine dry lips",
+  "actual_clock": {
+    "Day": 203.0,
+    "Wind": 0.58,
+    "Years": 27.5
+  },
+  "actual_denoising": false,
+  "actual_device": "CPU",
+  "actual_exposure": 0.4000000059604645,
+  "actual_frame": 423,
+  "actual_image_bytes": 691564,
+  "actual_image_sha256": "52c4e8e3666caeab94c17afbef0401e144b8d3294efc548d830c43ce53ea6431",
+  "actual_independent_reopen_seal_sha256": "9688bf42c2fa60a34fe0b7e0f72126fbd65b23c5a05194b8cddbadff41a2acb7",
+  "actual_native_render_completed": true,
+  "actual_ortho_scale": 2.8399999141693115,
+  "actual_render_engine": "CYCLES",
+  "actual_render_size": [
+    432,
+    832
+  ],
+  "actual_samples": 8,
+  "actual_seed": 579,
+  "actual_specimen_sha256": "b0518c7d3d228be82b297a6001de210b63179c93359f362f3852938b82843cda",
+  "art_accepted": false,
+  "scope": "Actual native installed432 current-date bark detail draft, original matched camera; no OIDN, no lifecycle or final art acceptance"
+}

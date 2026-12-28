@@ -1,0 +1,1128 @@
+{
+  "actual_f115_artist_portrait_fit": {
+    "actual_input_point_count": 289761,
+    "lens_mm": 43.0,
+    "location": [
+      1.0699567794799805,
+      -3.410613775253296,
+      1.337092399597168
+    ],
+    "max_normalized_horizontal": 0.8378274907607751,
+    "max_normalized_vertical": 0.7285766324955236,
+    "resolution": [
+      384,
+      682
+    ],
+    "sensor_height_mm": 24.0,
+    "target": [
+      0.01563059166073799,
+      0.21626803278923035,
+      0.7044966220855713
+    ]
+  },
+  "actual_native_objects": 122,
+  "actual_prototype_count": 37,
+  "actual_qualified_new_actor_native_source_readback": [
+    {
+      "actual_face_count": 3490,
+      "actual_max_native_source_world_error_m": 6.133651937489557e-08,
+      "actual_native_faces_sha256": "e82cd232d880526403c9082db8cd56ba1b4c42cfdb225595dd8b040e5501816f",
+      "actual_native_world_f32_sha256": "509fabb65270442f75c028dbbf283dab95f2a62ea08021d91eb57719c0138f1c",
+      "actual_vertex_count": 3773,
+      "independent_source_world_f32_sha256": "d9f4797c1eedf67b41a006e0fac4abea0be429cf381bd5f69c5b9218d4b5f6ab",
+      "name": "tip-3448"
+    },
+    {
+      "actual_face_count": 3462,
+      "actual_max_native_source_world_error_m": 5.995984215528286e-08,
+      "actual_native_faces_sha256": "55b18364f815c3abec978f8043da32712bf7c885bd2f298a9e443c302eb76f2e",
+      "actual_native_world_f32_sha256": "85c36226b79cdffcc2cd6b2c224fc73881d242816191408ea552fe303c796afd",
+      "actual_vertex_count": 3741,
+      "independent_source_world_f32_sha256": "79126bbcbd70f8ef0d1ba00c1b63e3978b810a2583f34da9c01a0488ac99ca7f",
+      "name": "tip-3449"
+    },
+    {
+      "actual_face_count": 23824,
+      "actual_max_native_source_world_error_m": 1.6369579585756168e-07,
+      "actual_native_faces_sha256": "91a95684479f6eff24e1e44bf09045ee42588df93681ebe03f85bcf1f22bfb90",
+      "actual_native_world_f32_sha256": "528d6dba399b855c398eac91b7f05f75bfccff1a081063023e9c1225cb00abd6",
+      "actual_vertex_count": 25729,
+      "independent_source_world_f32_sha256": "51b752472c22cc1fe24b1ea5a17231ad6a93468556e36eb919dab7c7386fb0f8",
+      "name": "leaf-2290"
+    },
+    {
+      "actual_face_count": 1068,
+      "actual_max_native_source_world_error_m": 2.043824371867636e-07,
+      "actual_native_faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "actual_native_world_f32_sha256": "7793c7388466e23ddfbc09077b3d80d4ba1496b86f950594f98a0c1dff0bcbb7",
+      "actual_vertex_count": 1149,
+      "independent_source_world_f32_sha256": "fcfbf90ecf92070971c06f85252b79c2fe752039209b1a270faef7d30c3921e6",
+      "name": "leaf-4637"
+    },
+    {
+      "actual_face_count": 1124,
+      "actual_max_native_source_world_error_m": 2.017087780968893e-07,
+      "actual_native_faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "actual_native_world_f32_sha256": "1dcd696bdeabd28b836843e8e83c4a921bc19b39a7237d66a77785e8270d15ec",
+      "actual_vertex_count": 1213,
+      "independent_source_world_f32_sha256": "ab0ee60fe36aed587aa840c45eea7e2f9e329731a1acb5abbc5a4e571378a4d8",
+      "name": "leaf-4638"
+    },
+    {
+      "actual_face_count": 1068,
+      "actual_max_native_source_world_error_m": 1.1661435915024785e-07,
+      "actual_native_faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "actual_native_world_f32_sha256": "496633f8457666f09b8f5dbc2b7abc435c5322c2ac8febc88f53163a5b531489",
+      "actual_vertex_count": 1149,
+      "independent_source_world_f32_sha256": "63167dce34a11d3f296fa89f1a5b53c6f699ad7dab3106c20ff8e00af727f76b",
+      "name": "leaf-4639"
+    },
+    {
+      "actual_face_count": 1124,
+      "actual_max_native_source_world_error_m": 1.0872753430842305e-07,
+      "actual_native_faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "actual_native_world_f32_sha256": "eeda3309b4fb75a759b42f25362dc25b37547517c8031cfd780a18ca28fd285b",
+      "actual_vertex_count": 1213,
+      "independent_source_world_f32_sha256": "a8ae074d741a965f147fadade2c4de41a18ede2e6f73fe7276249923a58ec196",
+      "name": "leaf-4640"
+    },
+    {
+      "actual_face_count": 1068,
+      "actual_max_native_source_world_error_m": 4.726500907847329e-08,
+      "actual_native_faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "actual_native_world_f32_sha256": "365cb043eea3963ff6140eab3234ea6c160324be9bbec568ecd1c286a8d57848",
+      "actual_vertex_count": 1149,
+      "independent_source_world_f32_sha256": "da3a15b2e81f280cddcdba128396104a79830b352ab7189a9cb9e07033655d9b",
+      "name": "leaf-4650"
+    },
+    {
+      "actual_face_count": 1124,
+      "actual_max_native_source_world_error_m": 6.98626288397154e-08,
+      "actual_native_faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "actual_native_world_f32_sha256": "44a2f7e854f881aaa71fbf192b237b3e6d68c74f37dd95374540308403729c8f",
+      "actual_vertex_count": 1213,
+      "independent_source_world_f32_sha256": "62f8ba506ec60219dec484f9d4bfcb0e05ddc8181fdf135f98966d903fb1d3a5",
+      "name": "leaf-4653"
+    },
+    {
+      "actual_face_count": 1124,
+      "actual_max_native_source_world_error_m": 1.5509380915171185e-07,
+      "actual_native_faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "actual_native_world_f32_sha256": "f6839cfe6f1ddbdc7f2f55529f2c7b661db9debfb9a361f11ef2f342e3fe2e9b",
+      "actual_vertex_count": 1213,
+      "independent_source_world_f32_sha256": "b9d79bdc3ad3a9b9e299dd50ed6f1899bc22a4850ff027b233baf5f89ec84188",
+      "name": "leaf-4656"
+    },
+    {
+      "actual_face_count": 1096,
+      "actual_max_native_source_world_error_m": 1.0858585270701739e-07,
+      "actual_native_faces_sha256": "f6e8bd8786c9d1f9cee50f73a3a1f660e0f92305af1a0ce6395e0125bd3361ae",
+      "actual_native_world_f32_sha256": "cf3f7e9b97bec0c34d176843a83fb9958e10165497d98c3d5c4ceb6da87ec4dd",
+      "actual_vertex_count": 1181,
+      "independent_source_world_f32_sha256": "e504f9a60914a43e3a8953c389c1bbeafa6d077ec364bb35f6bb78c718c5e00a",
+      "name": "leaf-4657"
+    },
+    {
+      "actual_face_count": 1096,
+      "actual_max_native_source_world_error_m": 1.0032563957844985e-07,
+      "actual_native_faces_sha256": "f6e8bd8786c9d1f9cee50f73a3a1f660e0f92305af1a0ce6395e0125bd3361ae",
+      "actual_native_world_f32_sha256": "7932195c1f8891d49c5ba0174f7684e3a13c1993868cbb936725f64bd0e9f441",
+      "actual_vertex_count": 1181,
+      "independent_source_world_f32_sha256": "2112c4d0ffc87b1e35ce7d1767c3d359ab62d6b9c660b0f3d2ed9730d895a1fa",
+      "name": "leaf-4671"
+    },
+    {
+      "actual_face_count": 1068,
+      "actual_max_native_source_world_error_m": 8.750348343625584e-08,
+      "actual_native_faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "actual_native_world_f32_sha256": "cc911c0d7705289738fb94a04b8422a1d5ce919517a8ec62303f6756224aa1a5",
+      "actual_vertex_count": 1149,
+      "independent_source_world_f32_sha256": "b0fe7f7a2c9917fd66ccef6dfebc95b450e54e8ed846fd0d2165f218e4b93a8d",
+      "name": "leaf-4675"
+    },
+    {
+      "actual_face_count": 1096,
+      "actual_max_native_source_world_error_m": 1.4256420744536213e-07,
+      "actual_native_faces_sha256": "f6e8bd8786c9d1f9cee50f73a3a1f660e0f92305af1a0ce6395e0125bd3361ae",
+      "actual_native_world_f32_sha256": "5d068ea5bdcac493543ec47c5fc8cb503f2f59eef9f62c695bdb649ce8674eeb",
+      "actual_vertex_count": 1181,
+      "independent_source_world_f32_sha256": "0a90f912d65c1e04a0542f08ee52a9d46173aed38a7a3f5a93b1a1441ab74337",
+      "name": "leaf-4676"
+    },
+    {
+      "actual_face_count": 1124,
+      "actual_max_native_source_world_error_m": 1.212408691325804e-07,
+      "actual_native_faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "actual_native_world_f32_sha256": "65ef8a7141f1f7299d968982fda3d75c14695dd8b5ccb1bb3ddb3dfe3203ce30",
+      "actual_vertex_count": 1213,
+      "independent_source_world_f32_sha256": "d6c313b06b6d0d3f758945ae8edcf5065bff9d48f97d67b5ea6a08ca2851fc37",
+      "name": "leaf-4678"
+    },
+    {
+      "actual_face_count": 1068,
+      "actual_max_native_source_world_error_m": 9.585597426673051e-08,
+      "actual_native_faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "actual_native_world_f32_sha256": "421a15716893523fa9199c18f8c0773c753abe06f0a0bce80d0d7980cd002a0e",
+      "actual_vertex_count": 1149,
+      "independent_source_world_f32_sha256": "2a7003ffc0f524dfd9f36a8c9492a055d44fa75aa3c328ddc02f0ccdb7d1441a",
+      "name": "leaf-4679"
+    },
+    {
+      "actual_face_count": 1124,
+      "actual_max_native_source_world_error_m": 1.4894356741238218e-07,
+      "actual_native_faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "actual_native_world_f32_sha256": "58d37a92edc3e56a82c1c67aa25288b520840cee7694bdf33a91860a35d33847",
+      "actual_vertex_count": 1213,
+      "independent_source_world_f32_sha256": "5886140c81cbd996fa911863c88887e8ced84b2aa512b7a5a4253e5ec50253af",
+      "name": "leaf-4680"
+    },
+    {
+      "actual_face_count": 1180,
+      "actual_max_native_source_world_error_m": 6.761402262694198e-08,
+      "actual_native_faces_sha256": "2ef246201ba386ffafcda64e70898b686fc21012eb4a70975797ef5ecfcee843",
+      "actual_native_world_f32_sha256": "bc6a4b95819e17382eaaea46878312f79117a10f656a50aef29e1d32cefb2a88",
+      "actual_vertex_count": 1277,
+      "independent_source_world_f32_sha256": "48bbed4b74b45589fe3ee9c9e0cd5e4174f6ab92728bdae9a5e2c801824f5b35",
+      "name": "leaf-4683"
+    },
+    {
+      "actual_face_count": 3472,
+      "actual_max_native_source_world_error_m": 9.990865746956076e-09,
+      "actual_native_faces_sha256": "1f2150d9229daa31a5507ba132871e58681d729288291fda3f5ddd5a19a87e85",
+      "actual_native_world_f32_sha256": "e465ae55579c74d085f1d2d8fc6d81921609c23fa071e689e250a5e6310a1673",
+      "actual_vertex_count": 3756,
+      "independent_source_world_f32_sha256": "a8a3b2b562ee126bb5dae2f5247313ae8706bd2106c696e22ac49080286055af",
+      "name": "seed"
+    },
+    {
+      "actual_face_count": 3414,
+      "actual_max_native_source_world_error_m": 1.379656737966665e-07,
+      "actual_native_faces_sha256": "c689d73c8cf3c5882a2d2f0f8cdd516667f6d8f80d0599e5522bad3ab18156d8",
+      "actual_native_world_f32_sha256": "b91cd4688d9435e7cd29991444c627cd16bc93124581bb25a77dd9ac0c9fab66",
+      "actual_vertex_count": 3669,
+      "independent_source_world_f32_sha256": "3da0cb09a38694635602a6e603f96a64dd1b197d74169a79c1d0f380ee2bdf08",
+      "name": "main-meristem"
+    }
+  ],
+  "actual_raw_faces_sha256": "6a22d11a42f32ecfc8b0d0eab00c2a223338dde5523056d495653d96aedf2315",
+  "actual_raw_wood_sha256": "1cfd9197f0d29f6759a408cd713df9108db7559aebecbf6840eadee14238bd99",
+  "actual_static_floor_grass_blades": 5614,
+  "actual_static_forest_litter_shells": 314,
+  "actual_static_moss_cushions": 60,
+  "actual_upper_count": 41,
+  "actual_visible_source_actors": [
+    {
+      "axis": 0,
+      "faces_sha256": "848dc3dd7e7f11eb5b39a1774d53c6ca6af8baf7a815453e32a2cf06927f1bd5",
+      "kind": "foliage",
+      "location": [
+        0.04662520810961723,
+        0.04182203859090805,
+        0.3304431736469269
+      ],
+      "mesh_sha256": "3da9dcdf2304c683f89285b68d143e2271bf7a876b5dac7b3d60c7598f84f7f4",
+      "roll": 0.0,
+      "scale": 1.0,
+      "site": 2286,
+      "source_flex": false,
+      "variant": 7
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "ff683aefedf2c45ea2ac4d4a31ed20c9bc48c9307f0079600f154440b870b64d",
+      "kind": "foliage",
+      "location": [
+        0.0757550373673439,
+        0.0696205273270607,
+        0.5510156750679016
+      ],
+      "mesh_sha256": "ef9df830f128384d8963c7b3f9a2a2f7c6e4c13c5b078a67405ea60aef3943ba",
+      "roll": 0.0,
+      "scale": 1.0,
+      "site": 2287,
+      "source_flex": true,
+      "variant": 1
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "f5aef8b97db058d4bf47b4c39f50c3f33456511a338f9aaec481e36fb8ba2f90",
+      "kind": "foliage",
+      "location": [
+        0.1030559167265892,
+        0.09605914354324341,
+        0.7719886302947998
+      ],
+      "mesh_sha256": "c87f98ba83c515779fdd5f254423013a475a46383255e0e91023719f62a095e2",
+      "roll": 0.0,
+      "scale": 1.0,
+      "site": 2288,
+      "source_flex": false,
+      "variant": 3
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "b1a6a27e976deda59ac75152353496a7ff112988632165569c0732daca61f7e6",
+      "kind": "foliage",
+      "location": [
+        0.13671061396598816,
+        0.1269717663526535,
+        1.0674266815185547
+      ],
+      "mesh_sha256": "7c8832b64e6af3c561d283b4a62cf68ff14f6a3c8cd6d749af96e315f9299b46",
+      "roll": 0.0,
+      "scale": 0.37330666666666673,
+      "site": 2289,
+      "source_flex": false,
+      "variant": 4
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "91a95684479f6eff24e1e44bf09045ee42588df93681ebe03f85bcf1f22bfb90",
+      "kind": "foliage",
+      "location": [
+        0.1562877595424652,
+        0.141886904835701,
+        1.254958987236023
+      ],
+      "mesh_sha256": "8f3c5ce9af26a75655207d064e3274d736d4d69cbbaf9f0d892545b832bce50a",
+      "roll": 0.0,
+      "scale": 0.03188296296296296,
+      "site": 2290,
+      "source_flex": false,
+      "variant": 6
+    },
+    {
+      "axis": 3446,
+      "faces_sha256": "4216a7dd799e73aa793e84193d6e39d2bec3557d8c5c910da9ed228724b481f4",
+      "kind": "pioneer",
+      "location": [
+        0.08154764026403427,
+        0.179622620344162,
+        0.5273144841194153
+      ],
+      "mesh_sha256": "2ace6a056a28541520edca4a91704656a884ce6281da22c825a327b2ae4565a9",
+      "roll": 0.0,
+      "scale": 1.0,
+      "site": 4618,
+      "source_flex": false,
+      "variant": 0
+    },
+    {
+      "axis": 3446,
+      "faces_sha256": "d7ef677d82c17c2199fb49d4715a5caebd8bf374d9af7e2f3695326814b03991",
+      "kind": "pioneer",
+      "location": [
+        0.10937657207250595,
+        0.300097793340683,
+        0.5771809220314026
+      ],
+      "mesh_sha256": "3557d5ca5f130c0021319d754094df26b8f660416f87326c340b09bd972877ff",
+      "roll": 0.0,
+      "scale": 1.0,
+      "site": 4619,
+      "source_flex": false,
+      "variant": 2
+    },
+    {
+      "axis": 3446,
+      "faces_sha256": "7bc641c06cbef8f8315c29a77796fd6aa5ce6110d560c488f04e878298990960",
+      "kind": "pioneer",
+      "location": [
+        0.16261079907417297,
+        0.42085227370262146,
+        0.6457459926605225
+      ],
+      "mesh_sha256": "e22eb2722d0b682d1a187503c42445ea7a27f35f1403e4d1edb3f960568f48df",
+      "roll": 0.0,
+      "scale": 1.0,
+      "site": 4620,
+      "source_flex": false,
+      "variant": 4
+    },
+    {
+      "axis": 3446,
+      "faces_sha256": "ff683aefedf2c45ea2ac4d4a31ed20c9bc48c9307f0079600f154440b870b64d",
+      "kind": "foliage",
+      "location": [
+        0.20883063971996307,
+        0.500271201133728,
+        0.7021615505218506
+      ],
+      "mesh_sha256": "b289eeb22641013fc33bb4423b31f8b7e133826f6682f67e1f574a277c5ab1b6",
+      "roll": -0.52,
+      "scale": 0.9376000000000001,
+      "site": 4621,
+      "source_flex": false,
+      "variant": 1
+    },
+    {
+      "axis": 3447,
+      "faces_sha256": "c52d0bc324fe166851d9da3587902da556cffbbdc806e31e2d72c8e098ecda28",
+      "kind": "pioneer",
+      "location": [
+        0.0017814971506595612,
+        -0.0010487503604963422,
+        0.8275254964828491
+      ],
+      "mesh_sha256": "5887e7772806543c47486720d3f5de54f4f2f62103a0f17445f22d0d122e1489",
+      "roll": 0.0,
+      "scale": 0.6041955555555556,
+      "site": 4622,
+      "source_flex": false,
+      "variant": 3
+    },
+    {
+      "axis": 3447,
+      "faces_sha256": "d3d8066768424b9452d7ef21e18ccb69885840fe592cb3ffe8e72a98e1be4637",
+      "kind": "pioneer",
+      "location": [
+        -0.11302845925092697,
+        -0.0875602588057518,
+        0.9050083160400391
+      ],
+      "mesh_sha256": "cf1a1ea216598e16e834f836db354f56b151b6c764219b6fcc5ed7ce836de07c",
+      "roll": 0.0,
+      "scale": 0.5026666666666667,
+      "site": 4623,
+      "source_flex": false,
+      "variant": 5
+    },
+    {
+      "axis": 3447,
+      "faces_sha256": "4340c88bd82440917aebe506163f724ac0f495a00ec333098ec5f1704d834ffc",
+      "kind": "pioneer",
+      "location": [
+        -0.2473892867565155,
+        -0.15399201214313507,
+        1.0086168050765991
+      ],
+      "mesh_sha256": "630d0b6bd7ed8058798b6887ee1bcfea134dac687ce76ad9138060b0651ccfef",
+      "roll": 0.0,
+      "scale": 0.294962962962963,
+      "site": 4624,
+      "source_flex": false,
+      "variant": 7
+    },
+    {
+      "axis": 3448,
+      "faces_sha256": "6b82131f2eb04de237af652a2d3965240b38a34f01d5d0c33e91c67905a57f8b",
+      "kind": "pioneer",
+      "location": [
+        0.2574830949306488,
+        0.09828738123178482,
+        1.075448751449585
+      ],
+      "mesh_sha256": "bb8158ed82841111782ef4dcfcc6c6d17b6bcb31b72575a315727b4e89f05cd4",
+      "roll": 0.0,
+      "scale": 0.08577777777777779,
+      "site": 4626,
+      "source_flex": false,
+      "variant": 6
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "kind": "upper",
+      "location": [
+        0.06883776932954788,
+        0.038345254957675934,
+        0.25936758518218994
+      ],
+      "mesh_sha256": "a54076d052b4597a4ba10651ff792fae5f22f4feba0690107cfbf9a7b6b1815a",
+      "roll": 0.15807977686069924,
+      "scale": 1.0,
+      "site": 4630,
+      "source_flex": false,
+      "variant": 0
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "kind": "upper",
+      "location": [
+        0.03554009646177292,
+        0.07097910344600677,
+        0.3814294934272766
+      ],
+      "mesh_sha256": "99d76be8bc5ea15ef0eb6df203a9ca5130863789a61cf632c3875a944f2398bd",
+      "roll": 2.2416075799141786,
+      "scale": 1.0,
+      "site": 4631,
+      "source_flex": false,
+      "variant": 4
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "kind": "upper",
+      "location": [
+        0.07448717206716537,
+        0.03565659373998642,
+        0.49146756529808044
+      ],
+      "mesh_sha256": "a54076d052b4597a4ba10651ff792fae5f22f4feba0690107cfbf9a7b6b1815a",
+      "roll": 4.958536701108736,
+      "scale": 1.0,
+      "site": 4632,
+      "source_flex": false,
+      "variant": 0
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "kind": "upper",
+      "location": [
+        0.10636883229017258,
+        0.09897947311401367,
+        0.6294803023338318
+      ],
+      "mesh_sha256": "99d76be8bc5ea15ef0eb6df203a9ca5130863789a61cf632c3875a944f2398bd",
+      "roll": 0.757860863848923,
+      "scale": 1.0,
+      "site": 4633,
+      "source_flex": false,
+      "variant": 4
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "kind": "upper",
+      "location": [
+        0.07066808640956879,
+        0.08152899146080017,
+        0.7292269468307495
+      ],
+      "mesh_sha256": "a54076d052b4597a4ba10651ff792fae5f22f4feba0690107cfbf9a7b6b1815a",
+      "roll": 3.4757230597179696,
+      "scale": 1.0,
+      "site": 4634,
+      "source_flex": false,
+      "variant": 0
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "kind": "upper",
+      "location": [
+        0.13576513528823853,
+        0.09059182554483414,
+        0.8817707896232605
+      ],
+      "mesh_sha256": "99d76be8bc5ea15ef0eb6df203a9ca5130863789a61cf632c3875a944f2398bd",
+      "roll": 5.557384838816615,
+      "scale": 1.0,
+      "site": 4635,
+      "source_flex": false,
+      "variant": 4
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "kind": "upper",
+      "location": [
+        0.11530227214097977,
+        0.14089728891849518,
+        0.969373345375061
+      ],
+      "mesh_sha256": "a54076d052b4597a4ba10651ff792fae5f22f4feba0690107cfbf9a7b6b1815a",
+      "roll": 1.9928239205542742,
+      "scale": 1.0,
+      "site": 4636,
+      "source_flex": false,
+      "variant": 0
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "kind": "upper",
+      "location": [
+        0.13194407522678375,
+        0.1166779100894928,
+        1.1391950845718384
+      ],
+      "mesh_sha256": "f68c253332c878bcbc8f7daaba479eb345e10aa11312ee143bd8aab3faa9bc02",
+      "roll": 4.0738091068066495,
+      "scale": 0.8855102040816327,
+      "site": 4637,
+      "source_flex": true,
+      "variant": 4
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "kind": "upper",
+      "location": [
+        0.16154766082763672,
+        0.14353688061237335,
+        1.1683498620986938
+      ],
+      "mesh_sha256": "690327532c214c8dc25d33cafca482c66621c14c980e71f20b634db7a7fa7afb",
+      "roll": 0.5098390902625098,
+      "scale": 0.8218367346938775,
+      "site": 4638,
+      "source_flex": true,
+      "variant": 0
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "kind": "upper",
+      "location": [
+        0.14140969514846802,
+        0.14445044100284576,
+        1.204930067062378
+      ],
+      "mesh_sha256": "8be62505aa05bac43338ad5d533a6554ed30bedf4f1e83bfb002f9a9e61ff543",
+      "roll": 2.590319145336398,
+      "scale": 0.7368518518518519,
+      "site": 4639,
+      "source_flex": true,
+      "variant": 4
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "kind": "upper",
+      "location": [
+        0.15839706361293793,
+        0.13600584864616394,
+        1.2413862943649292
+      ],
+      "mesh_sha256": "64e33892c6be6af86751e317a0751bc38879318788de12fa5f0a09c82e9e7d31",
+      "roll": 5.309953728727095,
+      "scale": 0.45592592592592596,
+      "site": 4640,
+      "source_flex": true,
+      "variant": 0
+    },
+    {
+      "axis": 3446,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "kind": "upper",
+      "location": [
+        0.0748543068766594,
+        0.1795455366373062,
+        0.5382501482963562
+      ],
+      "mesh_sha256": "bfee218aa315afa74d6525b07bfb65c9cfa749e3ecdbf5cd143c502a3ed0fe37",
+      "roll": 2.940404103857084,
+      "scale": 1.0,
+      "site": 4647,
+      "source_flex": false,
+      "variant": 3
+    },
+    {
+      "axis": 3446,
+      "faces_sha256": "f6e8bd8786c9d1f9cee50f73a3a1f660e0f92305af1a0ce6395e0125bd3361ae",
+      "kind": "upper",
+      "location": [
+        0.12479238212108612,
+        0.3280111849308014,
+        0.6042465567588806
+      ],
+      "mesh_sha256": "7f4a9c0bcfcf099ad97547c13a2829a862b7a4f5d8bebe336a2bbf615456d3ff",
+      "roll": 5.6599966468530525,
+      "scale": 1.0,
+      "site": 4648,
+      "source_flex": false,
+      "variant": 7
+    },
+    {
+      "axis": 3446,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "kind": "upper",
+      "location": [
+        0.18460558354854584,
+        0.4594954252243042,
+        0.6817646622657776
+      ],
+      "mesh_sha256": "bfee218aa315afa74d6525b07bfb65c9cfa749e3ecdbf5cd143c502a3ed0fe37",
+      "roll": 1.4573439346471275,
+      "scale": 1.0,
+      "site": 4649,
+      "source_flex": false,
+      "variant": 3
+    },
+    {
+      "axis": 3447,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "kind": "upper",
+      "location": [
+        -0.012178339064121246,
+        -0.016299601644277573,
+        0.8355047106742859
+      ],
+      "mesh_sha256": "9856bedb24fb94483d4d09721492aee63edbdb3f08a244b6ae4bbd58de33836c",
+      "roll": 4.176496192938394,
+      "scale": 1.0,
+      "site": 4650,
+      "source_flex": true,
+      "variant": 4
+    },
+    {
+      "axis": 3447,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "kind": "upper",
+      "location": [
+        -0.15034571290016174,
+        -0.11067596077919006,
+        0.9420374631881714
+      ],
+      "mesh_sha256": "a54076d052b4597a4ba10651ff792fae5f22f4feba0690107cfbf9a7b6b1815a",
+      "roll": 6.257554895507269,
+      "scale": 0.8536734693877551,
+      "site": 4651,
+      "source_flex": false,
+      "variant": 0
+    },
+    {
+      "axis": 3447,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "kind": "upper",
+      "location": [
+        -0.2938684821128845,
+        -0.1703680455684662,
+        1.052536129951477
+      ],
+      "mesh_sha256": "99d76be8bc5ea15ef0eb6df203a9ca5130863789a61cf632c3875a944f2398bd",
+      "roll": 2.6929099868359216,
+      "scale": 0.5318518518518518,
+      "site": 4652,
+      "source_flex": false,
+      "variant": 4
+    },
+    {
+      "axis": 3448,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "kind": "upper",
+      "location": [
+        0.28349465131759644,
+        0.09017807245254517,
+        1.1054390668869019
+      ],
+      "mesh_sha256": "7583471f52e47803c34f7ea679e498ae5005d221cfa124fdb242e3c9c44ad95b",
+      "roll": 4.774666219149452,
+      "scale": 0.14,
+      "site": 4653,
+      "source_flex": true,
+      "variant": 5
+    },
+    {
+      "axis": 3449,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "kind": "upper",
+      "location": [
+        0.08712530136108398,
+        0.12549874186515808,
+        1.152224063873291
+      ],
+      "mesh_sha256": "89768a327646ad5011889258eeb8120a308c33dffd897fbb9954ddfee787234e",
+      "roll": 3.147271404356993,
+      "scale": 0.3,
+      "site": 4656,
+      "source_flex": true,
+      "variant": 0
+    },
+    {
+      "axis": 3449,
+      "faces_sha256": "f6e8bd8786c9d1f9cee50f73a3a1f660e0f92305af1a0ce6395e0125bd3361ae",
+      "kind": "upper",
+      "location": [
+        0.04222328960895538,
+        0.12292040139436722,
+        1.1977659463882446
+      ],
+      "mesh_sha256": "f9960cd4592b14bc31a2cd0ddb9e9bff9dcb2e5eb3dd077a3f24637d7799b0a8",
+      "roll": 5.383974858744393,
+      "scale": 0.14,
+      "site": 4657,
+      "source_flex": true,
+      "variant": 2
+    },
+    {
+      "axis": 3451,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "kind": "upper",
+      "location": [
+        0.1052364706993103,
+        0.010727237910032272,
+        0.6433070302009583
+      ],
+      "mesh_sha256": "2a3de876e14b1ff7ab6cc121986e7007afd77d1de1e73f519070e460edcf4202",
+      "roll": 5.090706665730129,
+      "scale": 1.0,
+      "site": 4666,
+      "source_flex": true,
+      "variant": 0
+    },
+    {
+      "axis": 3451,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "kind": "upper",
+      "location": [
+        0.10993698984384537,
+        -0.0024834144860506058,
+        0.6579990386962891
+      ],
+      "mesh_sha256": "bfee218aa315afa74d6525b07bfb65c9cfa749e3ecdbf5cd143c502a3ed0fe37",
+      "roll": 0.8718862648041537,
+      "scale": 1.0,
+      "site": 4667,
+      "source_flex": false,
+      "variant": 3
+    },
+    {
+      "axis": 3451,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "kind": "upper",
+      "location": [
+        0.11009957641363144,
+        -0.03720509633421898,
+        0.6754617094993591
+      ],
+      "mesh_sha256": "29af15d9d70cddb8154170885c17a1bbb0c9ed5fd99c49b91e519d2b92ae6843",
+      "roll": 3.4333679665805583,
+      "scale": 1.0,
+      "site": 4668,
+      "source_flex": false,
+      "variant": 6
+    },
+    {
+      "axis": 3451,
+      "faces_sha256": "2ef246201ba386ffafcda64e70898b686fc21012eb4a70975797ef5ecfcee843",
+      "kind": "upper",
+      "location": [
+        0.11405112594366074,
+        -0.06910641491413116,
+        0.6974074840545654
+      ],
+      "mesh_sha256": "14279ab494f01d891775617742e313e1bb21639fc0f6d7e68a306d9e16fec27c",
+      "roll": 5.626880817785185,
+      "scale": 1.0,
+      "site": 4669,
+      "source_flex": false,
+      "variant": 1
+    },
+    {
+      "axis": 3451,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "kind": "upper",
+      "location": [
+        0.11091800779104233,
+        -0.10136982053518295,
+        0.7240132093429565
+      ],
+      "mesh_sha256": "99d76be8bc5ea15ef0eb6df203a9ca5130863789a61cf632c3875a944f2398bd",
+      "roll": 1.9554323401513969,
+      "scale": 1.0,
+      "site": 4670,
+      "source_flex": false,
+      "variant": 4
+    },
+    {
+      "axis": 3451,
+      "faces_sha256": "f6e8bd8786c9d1f9cee50f73a3a1f660e0f92305af1a0ce6395e0125bd3361ae",
+      "kind": "upper",
+      "location": [
+        0.10754857957363129,
+        -0.1325419843196869,
+        0.7493933439254761
+      ],
+      "mesh_sha256": "0bca345747a2a57eb0992f363fa23fe6819dccfe3be35a49c28cf9b9ca29e466",
+      "roll": 4.178928724385376,
+      "scale": 1.0,
+      "site": 4671,
+      "source_flex": true,
+      "variant": 7
+    },
+    {
+      "axis": 3452,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "kind": "upper",
+      "location": [
+        0.08534316718578339,
+        0.16565783321857452,
+        0.9343146085739136
+      ],
+      "mesh_sha256": "bfee218aa315afa74d6525b07bfb65c9cfa749e3ecdbf5cd143c502a3ed0fe37",
+      "roll": 1.9627871082868662,
+      "scale": 0.6837037037037037,
+      "site": 4672,
+      "source_flex": false,
+      "variant": 3
+    },
+    {
+      "axis": 3452,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "kind": "upper",
+      "location": [
+        0.06484448164701462,
+        0.19968852400779724,
+        0.96541428565979
+      ],
+      "mesh_sha256": "29af15d9d70cddb8154170885c17a1bbb0c9ed5fd99c49b91e519d2b92ae6843",
+      "roll": 4.345196217188465,
+      "scale": 0.6077777777777778,
+      "site": 4673,
+      "source_flex": false,
+      "variant": 6
+    },
+    {
+      "axis": 3452,
+      "faces_sha256": "2ef246201ba386ffafcda64e70898b686fc21012eb4a70975797ef5ecfcee843",
+      "kind": "upper",
+      "location": [
+        0.05284103751182556,
+        0.24020667374134064,
+        0.9924641251564026
+      ],
+      "mesh_sha256": "14279ab494f01d891775617742e313e1bb21639fc0f6d7e68a306d9e16fec27c",
+      "roll": 0.38641060478663114,
+      "scale": 0.45592592592592596,
+      "site": 4674,
+      "source_flex": false,
+      "variant": 1
+    },
+    {
+      "axis": 3452,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "kind": "upper",
+      "location": [
+        0.03922353684902191,
+        0.2771180272102356,
+        1.0238958597183228
+      ],
+      "mesh_sha256": "f7c0717b2a6bf42cdff84865218a20ca184abcf63e25504e877882f12762944c",
+      "roll": 2.9405577291452207,
+      "scale": 0.3,
+      "site": 4675,
+      "source_flex": true,
+      "variant": 4
+    },
+    {
+      "axis": 3452,
+      "faces_sha256": "f6e8bd8786c9d1f9cee50f73a3a1f660e0f92305af1a0ce6395e0125bd3361ae",
+      "kind": "upper",
+      "location": [
+        0.03295791521668434,
+        0.31627047061920166,
+        1.061086893081665
+      ],
+      "mesh_sha256": "12c61796cab2e789cf9140c63619aa30822e7f8346af0a87911a719aa7aa952c",
+      "roll": 5.1372977660595325,
+      "scale": 0.14,
+      "site": 4676,
+      "source_flex": true,
+      "variant": 7
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "kind": "upper",
+      "location": [
+        0.15028321743011475,
+        0.14732149243354797,
+        1.226843237876892
+      ],
+      "mesh_sha256": "5d2b69d2964f20f7a6d9dbf26fe4d0008f2711a0cc4001c2ffd59b1fb89aa520",
+      "roll": 1.9935575054582557,
+      "scale": 0.6077777777777778,
+      "site": 4678,
+      "source_flex": true,
+      "variant": 0
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "kind": "upper",
+      "location": [
+        0.15594229102134705,
+        0.13769814372062683,
+        1.2552326917648315
+      ],
+      "mesh_sha256": "f7c0717b2a6bf42cdff84865218a20ca184abcf63e25504e877882f12762944c",
+      "roll": 4.627066759631262,
+      "scale": 0.3,
+      "site": 4679,
+      "source_flex": true,
+      "variant": 4
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "kind": "upper",
+      "location": [
+        0.1598871797323227,
+        0.1441061794757843,
+        1.263633370399475
+      ],
+      "mesh_sha256": "a54076d052b4597a4ba10651ff792fae5f22f4feba0690107cfbf9a7b6b1815a",
+      "roll": 0.5568092014734063,
+      "scale": 0.06,
+      "site": 4680,
+      "source_flex": false,
+      "variant": 0
+    },
+    {
+      "axis": 3446,
+      "faces_sha256": "2ef246201ba386ffafcda64e70898b686fc21012eb4a70975797ef5ecfcee843",
+      "kind": "upper",
+      "location": [
+        0.06713460385799408,
+        0.12987950444221497,
+        0.5219542980194092
+      ],
+      "mesh_sha256": "14279ab494f01d891775617742e313e1bb21639fc0f6d7e68a306d9e16fec27c",
+      "roll": 2.9724609186016053,
+      "scale": 1.0,
+      "site": 4681,
+      "source_flex": false,
+      "variant": 1
+    },
+    {
+      "axis": 3446,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "kind": "upper",
+      "location": [
+        0.10776882618665695,
+        0.27712392807006836,
+        0.5801037549972534
+      ],
+      "mesh_sha256": "b00fa3e5d5c79c069707ce975231df955e2ed0e12a3617e5a0786ea204bd1fb5",
+      "roll": 5.538553903108529,
+      "scale": 1.0,
+      "site": 4682,
+      "source_flex": false,
+      "variant": 5
+    },
+    {
+      "axis": 3446,
+      "faces_sha256": "2ef246201ba386ffafcda64e70898b686fc21012eb4a70975797ef5ecfcee843",
+      "kind": "upper",
+      "location": [
+        0.2003396600484848,
+        0.48546645045280457,
+        0.7013246417045593
+      ],
+      "mesh_sha256": "ee4c94fe954c8da07ac364daa03821508dc9338ea71cdc505aa46417314d0225",
+      "roll": 1.4182667941978053,
+      "scale": 1.0,
+      "site": 4683,
+      "source_flex": true,
+      "variant": 1
+    },
+    {
+      "axis": 3447,
+      "faces_sha256": "f6e8bd8786c9d1f9cee50f73a3a1f660e0f92305af1a0ce6395e0125bd3361ae",
+      "kind": "upper",
+      "location": [
+        0.028244178742170334,
+        0.02178725227713585,
+        0.8090966939926147
+      ],
+      "mesh_sha256": "daa8f85f017680bdcf6694a88f34f5e1d11f4725fed6e04570f5729630708ece",
+      "roll": 3.9680017610414495,
+      "scale": 1.0,
+      "site": 4684,
+      "source_flex": false,
+      "variant": 2
+    },
+    {
+      "axis": 3447,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "kind": "upper",
+      "location": [
+        -0.10017384588718414,
+        -0.08074472099542618,
+        0.9059028625488281
+      ],
+      "mesh_sha256": "dee41fb8709b0afdfd86ad813f7cd81d9cb453290e52d2656deb7f88b9d570ae",
+      "roll": 0.12226608083987145,
+      "scale": 0.9173469387755102,
+      "site": 4685,
+      "source_flex": true,
+      "variant": 6
+    },
+    {
+      "axis": 3447,
+      "faces_sha256": "f6e8bd8786c9d1f9cee50f73a3a1f660e0f92305af1a0ce6395e0125bd3361ae",
+      "kind": "upper",
+      "location": [
+        -0.3239491879940033,
+        -0.18134082853794098,
+        1.0797233581542969
+      ],
+      "mesh_sha256": "daa8f85f017680bdcf6694a88f34f5e1d11f4725fed6e04570f5729630708ece",
+      "roll": 2.3225049982313877,
+      "scale": 0.38,
+      "site": 4686,
+      "source_flex": false,
+      "variant": 2
+    },
+    {
+      "axis": 3448,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "kind": "upper",
+      "location": [
+        0.19879880547523499,
+        0.10702619701623917,
+        1.0542868375778198
+      ],
+      "mesh_sha256": "bfee218aa315afa74d6525b07bfb65c9cfa749e3ecdbf5cd143c502a3ed0fe37",
+      "roll": 4.951124871060905,
+      "scale": 0.22,
+      "site": 4687,
+      "source_flex": false,
+      "variant": 3
+    }
+  ],
+  "actual_visible_source_site_count": 54,
+  "artist_source_contract_sha256": "43709aa9dfd070d34eb83cc743123eb472952076261504fad48e2c093a4c367b",
+  "composed_source_proof_sha256": "c0fd8e74b178c890ec99df1daf2a4dd9ef903cbca0c9bbf71c4342f5ae4a0f77",
+  "exact_previous_matched_camera_preserved": true,
+  "file": "rhododendron-arboreum-AP3-dec28-terminal-v3-f115-artist-specimen.blend",
+  "historical_native_recovery_claim": false,
+  "not_animated_lifecycle": true,
+  "not_whole_tree_master": true,
+  "scope": "distinct real juvenile terminal V3 preformed leaf unfolding plus V2 co-growth in exact prior matched camera; native author only",
+  "sha256": "ea1a70399bf5eca97a7b03e53dac3292bea31572de9492723ad4eba97808520f",
+  "size_bytes": 16565944,
+  "source_frame": 115,
+  "source_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "source_sha256": {
+    "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "author.py": "28beab2cde6f9bcaba75434310eb836d8b4cdd8dbf02c562da1ceaa9cc0da472",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "camellia_crown_orientation.py": "6046cede33f7bb55e4908e59921563fff1f2032ffdeeac88f910c04d9295ebc9",
+    "camellia_flower_surface.py": "bd8f17c10837fd26985b9481b0cc531b4cc96f4143fb3f3522c8eb1f478deb77",
+    "camellia_forest_floor.py": "28db9906bd2d5f466fcab14add591df3b9bb7d9a13e5c813148a4180593627dc",
+    "camellia_grade_contact.py": "966e6202a6ee371604abdf338c0a94da45967de2b85e83756c560b7137b93d58",
+    "camellia_leaf_surface.py": "623fc677633b612988db1b9579bbe5af73d682b5b81ee3eafe87ebf7e2376338",
+    "camellia_wood_surface.py": "ff3d38a1127b70e10c6af9f729c10d4911b3393af5c62c2fe8973b738a7c0cf2",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "juvenile_arrangement.py": "1a9530564ef85752ceaa2f762c5fb309dfb08f76c38bb5752767f53c4496f968",
+    "juvenile_artist_camera.py": "b3bbc7a171e7f6c3e87f0af717ef01d046601cb40dfa7d5481f568389e7db869",
+    "juvenile_emergence_surface.py": "62ac7bb23c008ab6f938503b96c81c6d5833366668f72c887e405693f2e89489",
+    "juvenile_foliage_spacing.py": "6377b7e7f425bedb5546804818de70d767bfa625b89bfd1a7af6e1fb1bb259de",
+    "juvenile_photosynthetic_blade.py": "d6f5d7d18e7f9350033afb413d571e7f2f9bfa7ad30a23a8341ba7a3b4c3af80",
+    "leafy_shoot_transition.py": "ecaab5e34afa6d7b83ba8dca0b9a445d25b3242925feac8ce32a41103ef4e0f0",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "c3f72af5fec30cf7d59d9b4e6dce9faac63cfad4502f72618d8f1207c913e2a9",
+    "native_metric_source_cache.py": "5774e76cfefe0239ef2a7f55e633a9e35b6d962914255739f18e8c2b7be5671d",
+    "organs.py": "44847b84c143e6d3a0ef01118e4a80dd732290ce6b9ed07475a9a7cd802cf847",
+    "physical_bark_flakes.py": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517",
+    "plant_graph.py": "58d6ca0a49842916c7cec78d2389edd64375ce29ff664c54fd6b776fe0614686",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "rhododendron_crown_orientation.py": "f2f2f72e244974dab17506114502e6e53b554f3665bc9870ea7f4ad51931b714",
+    "rhododendron_flower_surface.py": "66e72209439633e35cab005ddfef8ba45cad338d8b27335da2a716941f7ac9d3",
+    "rhododendron_forest_floor.py": "309b7857a3fe22cab8c0649e724ee1f76b8a8d4e8c0bbc38ea3ad2b6b489cec7",
+    "rhododendron_grade_contact.py": "e757063b6ac84f1fa1726403dc7a67a26e2950d0c4e5118c299bdbaf46d634fa",
+    "rhododendron_mature_surface.py": "8ce89da519cee18ec3d65b25d47081cb968058464993d7f92ef6284b868e4ff3",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "seasonal_tip_renewal.py": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "3ef18c09a4ca868dea7a85df2baeadb7446fccf97e11886f276168311979cc4f"
+  },
+  "species": "rhododendron-arboreum"
+}
