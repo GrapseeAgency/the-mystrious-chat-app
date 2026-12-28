@@ -1,0 +1,38 @@
+{
+  "actual_3d_rigid_candidates": 5,
+  "actual_initial_inward_date_rows": 57,
+  "actual_local_physical_contact_screen_executed": false,
+  "actual_original_juvenile_cohort": 30,
+  "actual_remaining_inward_date_rows": 0,
+  "actual_spin_only_candidates": 11,
+  "exact_cold_source_manifest_sha256": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a",
+  "files": [
+    {
+      "bytes": 6176,
+      "path": "derive_ginkgo_dec28_juvenile_radial_leaf_display_source.py",
+      "sha256": "1ac754b73a41087b4d9996d4171858957fd8ede680e3da62a47511ee9a5c4662"
+    },
+    {
+      "bytes": 27471,
+      "path": "Ginkgo-Dec28-Actual-Juvenile-Radial-Leaf-Display-Source-Candidate.json",
+      "sha256": "a19d5a81b2f3e7ddb8a9746eef7cea99d2f512ebb8d400e1f0d7044edcfd0123"
+    },
+    {
+      "bytes": 5570,
+      "path": "derive_ginkgo_dec28_juvenile_leaf_minimal_3d_rest_candidate.py",
+      "sha256": "8a3602705b73d343fc85bb6b911df1aac1be5fe0596259853682322be3461f22"
+    },
+    {
+      "bytes": 5580,
+      "path": "Ginkgo-Dec28-Actual-Juvenile-Leaf-Minimal-3D-Rest-Source-Candidate.json",
+      "sha256": "5ba0035291733ff455e9b44820d86dc8e49d7a2172835fe16c204ddae4e9e8ae"
+    },
+    {
+      "bytes": 8252,
+      "path": "screen_ginkgo_dec28_juvenile_leaf_candidate_actual_source_contacts.py",
+      "sha256": "04a1791a1464c051e1e3008f4bb3c902a4b52fe432450fddd143dca191fa97aa"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.dec28-juvenile-radial-rest-source-ordinary-closure",
+  "scope": "Actual source regenerated after reset, 30 leaf restorations assessed, 16 candidate rest-angle changes and no remaining inward material-date rows. Physical contact source draft unrun; full native/optical/lifecycle acceptance held."
+}
