@@ -1,0 +1,10 @@
+{
+  "status": "EXACT_HISTORICAL_NUMERIC_STAGE_REPLAY_PASS",
+  "unchanged_generator": "derive_actual_silk_early_apical_bud_source_v1.py",
+  "archive": "actual-silk-early-apical-bud-arrays-v1.npz",
+  "sha256": "1b85c9380e4d9cc53d3ad313f84198f090a4c215b34b6c8a46bdec7a66283b53",
+  "bytes": 2686386,
+  "receipt": "actual-silk-early-apical-bud-source-receipt.json",
+  "receipt_sha256": "3ad10825e72b14d48b8dae2d6f4da242f5aedf33830156122226aa7abfea2660",
+  "native_and_art_held": true
+}

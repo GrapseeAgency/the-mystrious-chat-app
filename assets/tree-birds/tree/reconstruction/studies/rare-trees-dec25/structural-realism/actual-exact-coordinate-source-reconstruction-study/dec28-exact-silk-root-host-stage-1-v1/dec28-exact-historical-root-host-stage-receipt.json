@@ -1,0 +1,10 @@
+{
+  "status": "EXACT_HISTORICAL_NUMERIC_STAGE_REPLAY_PASS",
+  "unchanged_generator": "derive_actual_silk_integrated_root_crown_all_age_v5.py",
+  "archive": "actual-silk-integrated-root-crown-all-age-arrays-v5.npz",
+  "sha256": "9fe76871b10e261839c0bcd5a2178e01e88bed0674906506da89b7d8be37179a",
+  "bytes": 2683693,
+  "receipt": "actual-silk-integrated-root-crown-all-age-source-v5.json",
+  "receipt_sha256": "d35ffec0f47c0c803891813e83abcd9fbd14dbdc898f2f4976471bfc55edb79a",
+  "native_and_art_held": true
+}
