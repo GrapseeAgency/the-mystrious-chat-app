@@ -1,0 +1,46 @@
+{
+  "actual_all_age_raw_native_contact_not_run": true,
+  "actual_original_halfdates": 1439,
+  "kind": "future actual Rhodo continuous tip and original leaf clock source qualification, f115 compact candidate untouched",
+  "members": [
+    {
+      "bytes": 3909,
+      "path": "floral_ap3_rhodo_continuous_young_terminal_pose_source_dec28.py",
+      "sha256": "7763df62006b666bedeb313d647e3cb66556effe49e3f97186dd0f32d799ff32"
+    },
+    {
+      "bytes": 3224,
+      "path": "audit_floral_ap3_rhodo_continuous_tip_leaf_clocks_dec28.py",
+      "sha256": "81b3199ebae826ceaeb690ff4b123f83125d31caa72515945dfbd1e63e00e717"
+    },
+    {
+      "bytes": 2484,
+      "path": "floral-ap3-rhodo-continuous-tip-leaf-clock-dec28-source-proof.json",
+      "sha256": "7c16609d7c63dc59249761252e2ab30927407dce00ca75b13575e2ceaeefecbb"
+    },
+    {
+      "bytes": 4375,
+      "path": "floral_ap3_rhodo_continuous_young_terminal_pose_v31_source_dec28.py",
+      "sha256": "6422dca49cad039d7f287f6cd278d2b38e45115bb03d5d3538930f1bbac9fbf5"
+    },
+    {
+      "bytes": 3418,
+      "path": "audit_floral_ap3_rhodo_continuous_tip_leaf_clocks_v31_dec28.py",
+      "sha256": "44cec8a8b10e9641f7f1ece14b44d1abb4bd599f27411a3d00cdb439aaa1f5b9"
+    },
+    {
+      "bytes": 2602,
+      "path": "floral-ap3-rhodo-continuous-tip-leaf-clock-v31-dec28-source-proof.json",
+      "sha256": "f8c0782b085489ae5cbed31da5ce5ab86b5d5e08d1939851ea5b3f813a7a25f7"
+    }
+  ],
+  "native_acceptance": false,
+  "original_clock_birth_end_fade_unchanged": true,
+  "previous_sharp_activation_measured_witness_preserved": true,
+  "qualified_original_compact_leaf_exact_f115_pitch_preserved": true,
+  "source_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "source_v31_tip_halfdate_maximum_weight_steps": [
+    0.09663705986088776,
+    0.14772386955754183
+  ]
+}

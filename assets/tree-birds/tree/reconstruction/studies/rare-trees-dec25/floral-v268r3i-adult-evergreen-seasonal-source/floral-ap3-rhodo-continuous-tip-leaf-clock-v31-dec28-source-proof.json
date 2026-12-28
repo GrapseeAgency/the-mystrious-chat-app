@@ -1,0 +1,71 @@
+{
+  "actual_all_age_geometry_and_contact_not_run": true,
+  "actual_original_halfdates": 1439,
+  "audit_source_sha256": "44cec8a8b10e9641f7f1ece14b44d1abb4bd599f27411a3d00cdb439aaa1f5b9",
+  "continuous_source_sha256": "6422dca49cad039d7f287f6cd278d2b38e45115bb03d5d3538930f1bbac9fbf5",
+  "kind": "future full young-age source clock audit only, compact f115 source unchanged",
+  "leaves": [
+    {
+      "actual_f115_pitch_rad": 0.26239999999999997,
+      "actual_first_flex_halfdate": 100.0,
+      "actual_last_flex_halfdate": 453.5,
+      "actual_max_single_halfdate_pitch_delta": 0.026959416468025132,
+      "exact_f115_compact_dose": true,
+      "original_birth": 98,
+      "original_fade_end": 567,
+      "original_fade_start": 518,
+      "site": 4650,
+      "variant": 4
+    },
+    {
+      "actual_f115_pitch_rad": 0.26239999999999997,
+      "actual_first_flex_halfdate": 94.0,
+      "actual_last_flex_halfdate": 451.5,
+      "actual_max_single_halfdate_pitch_delta": 0.026959416468025132,
+      "exact_f115_compact_dose": true,
+      "original_birth": 92,
+      "original_fade_end": 566,
+      "original_fade_start": 517,
+      "site": 4671,
+      "variant": 7
+    },
+    {
+      "actual_f115_pitch_rad": 0.26239999999999997,
+      "actual_first_flex_halfdate": 85.0,
+      "actual_last_flex_halfdate": 438.5,
+      "actual_max_single_halfdate_pitch_delta": 0.026959416468025132,
+      "exact_f115_compact_dose": true,
+      "original_birth": 83,
+      "original_fade_end": 552,
+      "original_fade_start": 503,
+      "site": 4683,
+      "variant": 1
+    }
+  ],
+  "native_or_optical_acceptance": false,
+  "original_graph_birth_and_season_clocks_not_changed": true,
+  "prior_sharp_activation_clock_witness_sha256": "7c16609d7c63dc59249761252e2ab30927407dce00ca75b13575e2ceaeefecbb",
+  "source_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "tips": [
+    {
+      "actual_first_visible_clock_halfdate": 101.0,
+      "actual_last_visible_clock_halfdate": 129.5,
+      "actual_max_single_halfdate_weight_delta": 0.09663705986088776,
+      "all_original_front_monotonic": true,
+      "axis": 3448,
+      "clock_weight_f115": 1.0,
+      "original_birth": 100,
+      "original_length_completion": 130
+    },
+    {
+      "actual_first_visible_clock_halfdate": 103.5,
+      "actual_last_visible_clock_halfdate": 121.5,
+      "actual_max_single_halfdate_weight_delta": 0.14772386955754183,
+      "all_original_front_monotonic": true,
+      "axis": 3449,
+      "clock_weight_f115": 1.0,
+      "original_birth": 103,
+      "original_length_completion": 122
+    }
+  ]
+}
