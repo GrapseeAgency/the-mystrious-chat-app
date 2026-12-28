@@ -1,0 +1,249 @@
+{
+  "actualAllHalfdates": [
+    {
+      "actualAllSixCapXYZAndGradeExactV2": true,
+      "actualMinAreaRatio": 0.29860051660864867,
+      "actualMinNormalDot": 0.2627924326932042,
+      "actualOriginalTriangleCount": 13920,
+      "frame": 18.0,
+      "newFaults": [],
+      "priorFaults": 0
+    },
+    {
+      "actualAllSixCapXYZAndGradeExactV2": true,
+      "actualMinAreaRatio": 0.3095239216993733,
+      "actualMinNormalDot": 0.25892392497352273,
+      "actualOriginalTriangleCount": 13920,
+      "frame": 18.5,
+      "newFaults": [],
+      "priorFaults": 0
+    },
+    {
+      "actualAllSixCapXYZAndGradeExactV2": true,
+      "actualMinAreaRatio": 0.32477077881713656,
+      "actualMinNormalDot": 0.25736990393413456,
+      "actualOriginalTriangleCount": 13920,
+      "frame": 19.0,
+      "newFaults": [],
+      "priorFaults": 0
+    },
+    {
+      "actualAllSixCapXYZAndGradeExactV2": true,
+      "actualMinAreaRatio": 0.34427726261475117,
+      "actualMinNormalDot": 0.24730695185524923,
+      "actualOriginalTriangleCount": 13920,
+      "frame": 19.5,
+      "newFaults": [],
+      "priorFaults": 0
+    },
+    {
+      "actualAllSixCapXYZAndGradeExactV2": true,
+      "actualMinAreaRatio": 0.35016131268237993,
+      "actualMinNormalDot": 0.2088760339961499,
+      "actualOriginalTriangleCount": 13920,
+      "frame": 20.0,
+      "newFaults": [],
+      "priorFaults": 1
+    },
+    {
+      "actualAllSixCapXYZAndGradeExactV2": true,
+      "actualMinAreaRatio": 0.34499610066020453,
+      "actualMinNormalDot": 0.16435860378395922,
+      "actualOriginalTriangleCount": 13920,
+      "frame": 20.5,
+      "newFaults": [],
+      "priorFaults": 1
+    },
+    {
+      "actualAllSixCapXYZAndGradeExactV2": true,
+      "actualMinAreaRatio": 0.34354777162119116,
+      "actualMinNormalDot": 0.1292065310105639,
+      "actualOriginalTriangleCount": 13920,
+      "frame": 21.0,
+      "newFaults": [],
+      "priorFaults": 1
+    },
+    {
+      "actualAllSixCapXYZAndGradeExactV2": true,
+      "actualMinAreaRatio": 0.3466092188792933,
+      "actualMinNormalDot": 0.10271883452181069,
+      "actualOriginalTriangleCount": 13920,
+      "frame": 21.5,
+      "newFaults": [],
+      "priorFaults": 5
+    },
+    {
+      "actualAllSixCapXYZAndGradeExactV2": true,
+      "actualMinAreaRatio": 0.35488958813789223,
+      "actualMinNormalDot": 0.08408086430706248,
+      "actualOriginalTriangleCount": 13920,
+      "frame": 22.0,
+      "newFaults": [],
+      "priorFaults": 7
+    },
+    {
+      "actualAllSixCapXYZAndGradeExactV2": true,
+      "actualMinAreaRatio": 0.3689237997968581,
+      "actualMinNormalDot": 0.07247123946060073,
+      "actualOriginalTriangleCount": 13920,
+      "frame": 22.5,
+      "newFaults": [],
+      "priorFaults": 11
+    },
+    {
+      "actualAllSixCapXYZAndGradeExactV2": true,
+      "actualMinAreaRatio": 0.3747492698782261,
+      "actualMinNormalDot": 0.0671246209590251,
+      "actualOriginalTriangleCount": 13920,
+      "frame": 23.0,
+      "newFaults": [],
+      "priorFaults": 15
+    },
+    {
+      "actualAllSixCapXYZAndGradeExactV2": true,
+      "actualMinAreaRatio": 0.36497797641313195,
+      "actualMinNormalDot": 0.0673408759054175,
+      "actualOriginalTriangleCount": 13920,
+      "frame": 23.5,
+      "newFaults": [],
+      "priorFaults": 14
+    },
+    {
+      "actualAllSixCapXYZAndGradeExactV2": true,
+      "actualMinAreaRatio": 0.3484514830330515,
+      "actualMinNormalDot": 0.07249194054787936,
+      "actualOriginalTriangleCount": 13920,
+      "frame": 24.0,
+      "newFaults": [],
+      "priorFaults": 16
+    },
+    {
+      "actualAllSixCapXYZAndGradeExactV2": true,
+      "actualMinAreaRatio": 0.3307133218121833,
+      "actualMinNormalDot": 0.08201580642516229,
+      "actualOriginalTriangleCount": 13920,
+      "frame": 24.5,
+      "newFaults": [],
+      "priorFaults": 16
+    },
+    {
+      "actualAllSixCapXYZAndGradeExactV2": true,
+      "actualMinAreaRatio": 0.31588959274533646,
+      "actualMinNormalDot": 0.08827646095793712,
+      "actualOriginalTriangleCount": 13920,
+      "frame": 25.0,
+      "newFaults": [],
+      "priorFaults": 16
+    },
+    {
+      "actualAllSixCapXYZAndGradeExactV2": true,
+      "actualMinAreaRatio": 0.30566379682871136,
+      "actualMinNormalDot": 0.09735300342777704,
+      "actualOriginalTriangleCount": 13920,
+      "frame": 25.5,
+      "newFaults": [],
+      "priorFaults": 17
+    },
+    {
+      "actualAllSixCapXYZAndGradeExactV2": true,
+      "actualMinAreaRatio": 0.30208842299681626,
+      "actualMinNormalDot": 0.11004457715390037,
+      "actualOriginalTriangleCount": 13920,
+      "frame": 26.0,
+      "newFaults": [],
+      "priorFaults": 18
+    },
+    {
+      "actualAllSixCapXYZAndGradeExactV2": true,
+      "actualMinAreaRatio": 0.30732950473479786,
+      "actualMinNormalDot": 0.12593277331679997,
+      "actualOriginalTriangleCount": 13920,
+      "frame": 26.5,
+      "newFaults": [],
+      "priorFaults": 18
+    },
+    {
+      "actualAllSixCapXYZAndGradeExactV2": true,
+      "actualMinAreaRatio": 0.3207343032168034,
+      "actualMinNormalDot": 0.14461689217184065,
+      "actualOriginalTriangleCount": 13920,
+      "frame": 27.0,
+      "newFaults": [],
+      "priorFaults": 18
+    },
+    {
+      "actualAllSixCapXYZAndGradeExactV2": true,
+      "actualMinAreaRatio": 0.31163844310982225,
+      "actualMinNormalDot": 0.16572482462642624,
+      "actualOriginalTriangleCount": 13920,
+      "frame": 27.5,
+      "newFaults": [],
+      "priorFaults": 18
+    },
+    {
+      "actualAllSixCapXYZAndGradeExactV2": true,
+      "actualMinAreaRatio": 0.30801166121081797,
+      "actualMinNormalDot": 0.188896174222247,
+      "actualOriginalTriangleCount": 13920,
+      "frame": 28.0,
+      "newFaults": [],
+      "priorFaults": 19
+    }
+  ],
+  "actualEndpointGeometrySHA256": [
+    "b526af422278383e8ad7efe8e2c80f69436b6edae5a65d433c4fed780c495783",
+    "97748d370500ab78ffea15434b42de35386c0299b49f9fdb45a31781d5f54fe9"
+  ],
+  "actualEndpointSource": [
+    {
+      "actualChangedRowsVersusPrior": 92,
+      "actualMaxProximalDeltaM": 0.010766548104584217,
+      "actualOriginalBridgeAndFirstShaftExact": true,
+      "actualOriginalDistalV2RowsExact": 15894,
+      "actualOriginalRoot01DepthM": 0.010766547954214426,
+      "actualOriginalRoot01ProximalArclengthM": [
+        0.0,
+        0.028321487710381052,
+        0.03456392245375789
+      ],
+      "actualOriginalRoot01ShaftTotalArclengthM": 0.04146925813573871,
+      "actualProximalDescentWeights": [
+        0.0,
+        0.9139270593775238,
+        1.0
+      ]
+    },
+    {
+      "actualChangedRowsVersusPrior": 92,
+      "actualMaxProximalDeltaM": 0.013806380331516266,
+      "actualOriginalBridgeAndFirstShaftExact": true,
+      "actualOriginalDistalV2RowsExact": 15894,
+      "actualOriginalRoot01DepthM": 0.013806380263607329,
+      "actualOriginalRoot01ProximalArclengthM": [
+        0.0,
+        0.0240235766444437,
+        0.05832351661225066
+      ],
+      "actualOriginalRoot01ShaftTotalArclengthM": 0.07032646322861627,
+      "actualProximalDescentWeights": [
+        0.0,
+        0.36922058988564727,
+        1.0
+      ]
+    }
+  ],
+  "actualF28Held": false,
+  "actualFullOriginalApertureAndCapGradePreserved": true,
+  "actualNewHeld": [],
+  "actualNewHeldPriorSpanCount": 0,
+  "actualPrevious16HeldReproduced": true,
+  "fullOriginalRowParityPending": true,
+  "held": false,
+  "kind": "Actual exact cached root01 proximal arclength descent on original f18/f28 source endpoints; unchanged grade and two-fan orientation predicate",
+  "nativeStarted": false,
+  "npzSHA256": "2dd3f6d074163e2e1cf62afdfee2b18cd063b256e37f1573779051275c957bc4",
+  "priorFullReceiptSHA256": "017ab68299d09ec831fc94da01bf067193e9ba9ae3663dea1363db42cdb9417d",
+  "sourceSHA256": "ea72fb96db7765d08e6c5c93bfb33cb8eae8565251ca6153718f7c7826c9c7df",
+  "visualAcceptance": false,
+  "wholeTreeSweptContactsNotChecked": true
+}
