@@ -1,0 +1,552 @@
+{
+  "scope": "Actual original Leaf0001 .094 material seat; distinct source candidate juvenile one-pair bipinnate morphology from primary species photograph. No actor replacement, clock or cotyledon change. Five selected source pose gates only; any additional old/own/host contact held, old native bytes unclaimed.",
+  "source_input_sha256": "8ee623ef47b38602e76794d40366772aee10fb93acf4a77f8dbdfe8199ce64d4",
+  "source_actor": {
+    "axis": 0,
+    "station": 0.094,
+    "first": 1,
+    "name": "Leaf 0001 \u2022 000 axis actual station"
+  },
+  "source_reference": "Kanagawa printed p31 Albizia julibrissin photographed juvenile forms, https://www.agri-kanagawa.jp/tebiki/mishou-zukan2011.pdf#page=34",
+  "source_morphology": "One pair pinnae for early subsequent leaf; six broad paired leaflet groups on each provisional, not calibrated node count. Existing V3 donor anatomy and lengths; retains original actor transform/development keys.",
+  "actual_selected_source_pass": false,
+  "rows": [
+    {
+      "frame": 2.0,
+      "source_q": 0.03884024346255966,
+      "old_actor_world_extent_m": [
+        0.005277353117468976,
+        0.005258134203672757,
+        0.00023157159687995504
+      ],
+      "candidate_world_extent_m": [
+        0.0015866737903368396,
+        0.0017371249966678902,
+        0.00013632385062390534
+      ],
+      "candidate_actual_skin_socket_m": [
+        0.002579345193083806,
+        0.018665561585951042,
+        0.0327682193900071
+      ],
+      "candidate_actual_min_radial_exit_m": 0.0005549407954731425,
+      "original_scale_xyz": [
+        0.024393920387540544,
+        0.03379101199763162,
+        0.0285051486321858
+      ],
+      "original_euler_rad": [
+        -0.3752225711941719,
+        -0.08631539930190359,
+        2.3814089468547275
+      ],
+      "local_positive_duplicate_pitch_relief_rad": -0.0,
+      "host": [
+        {
+          "fan": 0,
+          "narrow_pairs": 250178,
+          "finite_petiole_contact_pairs": 20,
+          "distal_contact_pairs": 0,
+          "distal_witnesses": []
+        },
+        {
+          "fan": 1,
+          "narrow_pairs": 250178,
+          "finite_petiole_contact_pairs": 20,
+          "distal_contact_pairs": 0,
+          "distal_witnesses": []
+        }
+      ],
+      "other_foliage": [
+        {
+          "actor": "Leaf 0000 \u2022 000 axis actual station",
+          "narrow_pairs": 0,
+          "contact_pairs": 0,
+          "witnesses": []
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "narrow_pairs": 0,
+          "contact_pairs": 0,
+          "witnesses": []
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "narrow_pairs": 0,
+          "contact_pairs": 0,
+          "witnesses": []
+        }
+      ],
+      "own_lamina_narrow_pairs": 0,
+      "own_lamina_contacts": [],
+      "held": false
+    },
+    {
+      "frame": 5.0,
+      "source_q": 0.15536097385023864,
+      "old_actor_world_extent_m": [
+        0.02114182548081143,
+        0.021349515096221842,
+        0.0008115731089914785
+      ],
+      "candidate_world_extent_m": [
+        0.006310810173153785,
+        0.006960714128411361,
+        0.0006186177345967395
+      ],
+      "candidate_actual_skin_socket_m": [
+        0.002447363742916227,
+        0.01873732945778592,
+        0.036686447669122706
+      ],
+      "candidate_actual_min_radial_exit_m": 0.0007195754104074082,
+      "original_scale_xyz": [
+        0.09757568155016218,
+        0.13516404799052648,
+        0.1140205945287432
+      ],
+      "original_euler_rad": [
+        -0.328639954328537,
+        -0.08437539743525642,
+        2.385418721607753
+      ],
+      "local_positive_duplicate_pitch_relief_rad": -0.0,
+      "host": [
+        {
+          "fan": 0,
+          "narrow_pairs": 1549,
+          "finite_petiole_contact_pairs": 22,
+          "distal_contact_pairs": 0,
+          "distal_witnesses": []
+        },
+        {
+          "fan": 1,
+          "narrow_pairs": 1549,
+          "finite_petiole_contact_pairs": 22,
+          "distal_contact_pairs": 0,
+          "distal_witnesses": []
+        }
+      ],
+      "other_foliage": [
+        {
+          "actor": "Leaf 0000 \u2022 000 axis actual station",
+          "narrow_pairs": 0,
+          "contact_pairs": 0,
+          "witnesses": []
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "narrow_pairs": 0,
+          "contact_pairs": 0,
+          "witnesses": []
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "narrow_pairs": 0,
+          "contact_pairs": 0,
+          "witnesses": []
+        }
+      ],
+      "own_lamina_narrow_pairs": 8903,
+      "own_lamina_contacts": [
+        {
+          "a": "pinna_-1_leaflet_0_-1_lamina",
+          "b": "pinna_-1_leaflet_0_+1_lamina",
+          "contact_pairs": 36,
+          "witnesses": [
+            [
+              62,
+              33
+            ],
+            [
+              62,
+              460
+            ]
+          ]
+        },
+        {
+          "a": "pinna_-1_leaflet_1_-1_lamina",
+          "b": "pinna_-1_leaflet_1_+1_lamina",
+          "contact_pairs": 44,
+          "witnesses": [
+            [
+              62,
+              33
+            ],
+            [
+              62,
+              460
+            ]
+          ]
+        },
+        {
+          "a": "pinna_-1_leaflet_2_-1_lamina",
+          "b": "pinna_-1_leaflet_2_+1_lamina",
+          "contact_pairs": 46,
+          "witnesses": [
+            [
+              62,
+              33
+            ],
+            [
+              62,
+              460
+            ]
+          ]
+        },
+        {
+          "a": "pinna_-1_leaflet_3_-1_lamina",
+          "b": "pinna_-1_leaflet_3_+1_lamina",
+          "contact_pairs": 41,
+          "witnesses": [
+            [
+              62,
+              33
+            ],
+            [
+              62,
+              460
+            ]
+          ]
+        },
+        {
+          "a": "pinna_-1_leaflet_4_-1_lamina",
+          "b": "pinna_-1_leaflet_4_+1_lamina",
+          "contact_pairs": 39,
+          "witnesses": [
+            [
+              62,
+              33
+            ],
+            [
+              62,
+              460
+            ]
+          ]
+        },
+        {
+          "a": "pinna_-1_leaflet_5_-1_lamina",
+          "b": "pinna_-1_leaflet_5_+1_lamina",
+          "contact_pairs": 23,
+          "witnesses": [
+            [
+              94,
+              64
+            ],
+            [
+              94,
+              65
+            ]
+          ]
+        },
+        {
+          "a": "pinna_+1_leaflet_0_-1_lamina",
+          "b": "pinna_+1_leaflet_0_+1_lamina",
+          "contact_pairs": 35,
+          "witnesses": [
+            [
+              62,
+              33
+            ],
+            [
+              62,
+              460
+            ]
+          ]
+        },
+        {
+          "a": "pinna_+1_leaflet_1_-1_lamina",
+          "b": "pinna_+1_leaflet_1_+1_lamina",
+          "contact_pairs": 44,
+          "witnesses": [
+            [
+              62,
+              33
+            ],
+            [
+              62,
+              460
+            ]
+          ]
+        },
+        {
+          "a": "pinna_+1_leaflet_2_-1_lamina",
+          "b": "pinna_+1_leaflet_2_+1_lamina",
+          "contact_pairs": 44,
+          "witnesses": [
+            [
+              62,
+              33
+            ],
+            [
+              62,
+              460
+            ]
+          ]
+        },
+        {
+          "a": "pinna_+1_leaflet_3_-1_lamina",
+          "b": "pinna_+1_leaflet_3_+1_lamina",
+          "contact_pairs": 39,
+          "witnesses": [
+            [
+              62,
+              33
+            ],
+            [
+              62,
+              460
+            ]
+          ]
+        },
+        {
+          "a": "pinna_+1_leaflet_4_-1_lamina",
+          "b": "pinna_+1_leaflet_4_+1_lamina",
+          "contact_pairs": 35,
+          "witnesses": [
+            [
+              62,
+              33
+            ],
+            [
+              62,
+              460
+            ]
+          ]
+        },
+        {
+          "a": "pinna_+1_leaflet_5_-1_lamina",
+          "b": "pinna_+1_leaflet_5_+1_lamina",
+          "contact_pairs": 22,
+          "witnesses": [
+            [
+              94,
+              64
+            ],
+            [
+              94,
+              65
+            ]
+          ]
+        }
+      ],
+      "held": true
+    },
+    {
+      "frame": 12.0,
+      "source_q": 0.4272426780881563,
+      "old_actor_world_extent_m": [
+        0.05794316591348739,
+        0.060282630819960506,
+        0.0015929442537937558
+      ],
+      "candidate_world_extent_m": [
+        0.018846691634345446,
+        0.020584182402599117,
+        0.001763831186856267
+      ],
+      "candidate_actual_skin_socket_m": [
+        0.002112137925252667,
+        0.018880024575873643,
+        0.04611364971255658
+      ],
+      "candidate_actual_min_radial_exit_m": 0.0011309238769083457,
+      "original_scale_xyz": [
+        0.268333124262946,
+        0.37170113197394783,
+        0.3135566349540438
+      ],
+      "original_euler_rad": [
+        -0.2199471816420555,
+        -0.07984872641307968,
+        2.394774862698146
+      ],
+      "local_positive_duplicate_pitch_relief_rad": -0.0,
+      "host": [
+        {
+          "fan": 0,
+          "narrow_pairs": 956,
+          "finite_petiole_contact_pairs": 22,
+          "distal_contact_pairs": 0,
+          "distal_witnesses": []
+        },
+        {
+          "fan": 1,
+          "narrow_pairs": 956,
+          "finite_petiole_contact_pairs": 22,
+          "distal_contact_pairs": 0,
+          "distal_witnesses": []
+        }
+      ],
+      "other_foliage": [
+        {
+          "actor": "Leaf 0000 \u2022 000 axis actual station",
+          "narrow_pairs": 0,
+          "contact_pairs": 0,
+          "witnesses": []
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "narrow_pairs": 0,
+          "contact_pairs": 0,
+          "witnesses": []
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "narrow_pairs": 0,
+          "contact_pairs": 0,
+          "witnesses": []
+        }
+      ],
+      "own_lamina_narrow_pairs": 36,
+      "own_lamina_contacts": [],
+      "held": false
+    },
+    {
+      "frame": 15.0,
+      "source_q": 0.5437634084758353,
+      "old_actor_world_extent_m": [
+        0.0734217042592171,
+        0.07733483128320306,
+        0.001590612989015923
+      ],
+      "candidate_world_extent_m": [
+        0.024852660421246054,
+        0.027023296170023595,
+        0.0020646172417744177
+      ],
+      "candidate_actual_skin_socket_m": [
+        0.0019632869388152615,
+        0.01893512333933937,
+        0.050271968280373454
+      ],
+      "candidate_actual_min_radial_exit_m": 0.0013110732067752443,
+      "original_scale_xyz": [
+        0.3415148854255676,
+        0.47307416796684265,
+        0.3990720808506012
+      ],
+      "original_euler_rad": [
+        -0.1733645647764206,
+        -0.0779087245464325,
+        2.398784637451172
+      ],
+      "local_positive_duplicate_pitch_relief_rad": -0.0,
+      "host": [
+        {
+          "fan": 0,
+          "narrow_pairs": 846,
+          "finite_petiole_contact_pairs": 22,
+          "distal_contact_pairs": 0,
+          "distal_witnesses": []
+        },
+        {
+          "fan": 1,
+          "narrow_pairs": 846,
+          "finite_petiole_contact_pairs": 22,
+          "distal_contact_pairs": 0,
+          "distal_witnesses": []
+        }
+      ],
+      "other_foliage": [
+        {
+          "actor": "Leaf 0000 \u2022 000 axis actual station",
+          "narrow_pairs": 0,
+          "contact_pairs": 0,
+          "witnesses": []
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "narrow_pairs": 0,
+          "contact_pairs": 0,
+          "witnesses": []
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "narrow_pairs": 0,
+          "contact_pairs": 0,
+          "witnesses": []
+        }
+      ],
+      "own_lamina_narrow_pairs": 25,
+      "own_lamina_contacts": [],
+      "held": false
+    },
+    {
+      "frame": 22.0,
+      "source_q": 0.7566738178537789,
+      "old_actor_world_extent_m": [
+        0.10771071009168125,
+        0.10973556284478045,
+        0.002561520864575853
+      ],
+      "candidate_world_extent_m": [
+        0.03849230579126269,
+        0.03983942741480222,
+        0.0024389041893201208
+      ],
+      "candidate_actual_skin_socket_m": [
+        0.007512092450116528,
+        0.020239663335443726,
+        0.06717239598410198
+      ],
+      "candidate_actual_min_radial_exit_m": 0.0017856639288495956,
+      "original_scale_xyz": [
+        0.5881412744522094,
+        0.6583062251408895,
+        0.6188384453455607
+      ],
+      "original_euler_rad": [
+        -0.15965442955493928,
+        -0.091822716097037,
+        2.3738200028737384
+      ],
+      "local_positive_duplicate_pitch_relief_rad": -0.0,
+      "host": [
+        {
+          "fan": 0,
+          "narrow_pairs": 459,
+          "finite_petiole_contact_pairs": 22,
+          "distal_contact_pairs": 0,
+          "distal_witnesses": []
+        },
+        {
+          "fan": 1,
+          "narrow_pairs": 459,
+          "finite_petiole_contact_pairs": 22,
+          "distal_contact_pairs": 0,
+          "distal_witnesses": []
+        }
+      ],
+      "other_foliage": [
+        {
+          "actor": "Leaf 0000 \u2022 000 axis actual station",
+          "narrow_pairs": 0,
+          "contact_pairs": 0,
+          "witnesses": []
+        },
+        {
+          "actor": "Leaf 0002 \u2022 000 axis actual station",
+          "narrow_pairs": 0,
+          "contact_pairs": 0,
+          "witnesses": []
+        },
+        {
+          "actor": "Leaf 0003 \u2022 000 axis actual station",
+          "narrow_pairs": 0,
+          "contact_pairs": 0,
+          "witnesses": []
+        },
+        {
+          "actor": "Leaf 0004 \u2022 000 axis actual station",
+          "narrow_pairs": 0,
+          "contact_pairs": 0,
+          "witnesses": []
+        }
+      ],
+      "own_lamina_narrow_pairs": 68,
+      "own_lamina_contacts": [],
+      "held": false
+    }
+  ]
+}
