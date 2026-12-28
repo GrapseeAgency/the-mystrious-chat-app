@@ -1,0 +1,37 @@
+{
+  "actual_held_checks": 72,
+  "actual_local_checks": 432,
+  "files": {
+    "floral-ap3-rhodo-remaining-opening-source-timeout-held-dec28.log": {
+      "bytes": 120,
+      "sha256": "0de301273acbe3dd16b5fa68b5db511929e0ed7ee87852bfc49bd9bf0f8f034e"
+    },
+    "floral-ap3-rhodo-true-fruit-opening-variant1-dec28-proof.json": {
+      "bytes": 24195,
+      "sha256": "37b57ba1dcf187a28ef8f2ca529c214440b5fab22224af7fb94fdf5496dfc886"
+    },
+    "floral-ap3-rhodo-true-fruit-opening-variant2-dec28-proof.json": {
+      "bytes": 24023,
+      "sha256": "eda31a3622ae587e480d76da2969636637af7ce3cb1aec7f8c6f83b3b8a13223"
+    },
+    "floral-ap3-rhodo-true-fruit-opening-variant3-dec28-proof.json": {
+      "bytes": 24817,
+      "sha256": "a780e99024063cbcc89410351f87806d9af79d56a8679045414fa50253867021"
+    },
+    "floral-ap3-rhodo-true-fruit-opening-variant4-dec28-proof.json": {
+      "bytes": 24356,
+      "sha256": "a95490de8d581a5eb6207e80468c750b2aff844001d5b2986e974a00e241cb8f"
+    },
+    "floral-ap3-rhodo-true-fruit-opening-variant5-dec28-proof.json": {
+      "bytes": 24187,
+      "sha256": "65d2a39ce3b91eb8a28de7eb5387eade307f258583e78e434daba9b5d447efbc"
+    },
+    "floral-ap3-rhodo-true-fruit-opening-variant6-dec28-proof.json": {
+      "bytes": 23867,
+      "sha256": "4daeeab038c980ab81af653ca211d755050ab61439eaf8ea0c75be9d13c00df4"
+    }
+  },
+  "native_acceptance": false,
+  "scope": "Six actual remaining Rhodo true fruit opening holds and seventh bounded run timeout, no native or corrections in this closure.",
+  "variant7_unconfirmed": true
+}

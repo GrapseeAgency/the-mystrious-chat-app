@@ -1,0 +1,40 @@
+{
+  "actual_corrected_anchor_sha256": "0e9bfb6030ec4e283d5c54b03c2485c66700fd9365781bed650c19ad7697ac12",
+  "actual_dormant_structure_held": false,
+  "actual_exact_regenerated_topology": true,
+  "actual_midpoint_contact_not_run": true,
+  "actual_midpoint_rows": [
+    {
+      "actual_corrected_height_m": 1.461905598640442,
+      "actual_corrected_key": "Actual-Transported-Age-0p263.f32le",
+      "actual_corrected_key_sha256": "a602a5f6942afa7ec40a6189b7014d6a02eafc3eaeba6d9484c95ae2512823dd",
+      "actual_dormant_source_axes": 19077,
+      "actual_excess_dormant_source_axis_ids": [],
+      "actual_living_or_root_source_axes": 15,
+      "actual_original_height_m": 1.9952144622802734,
+      "actual_original_key": "Actual-Original-Age-0p263.f32le",
+      "actual_original_key_sha256": "8122a0f0a4803a40a27c813ad6a2776bdb36a0d015f0b17f8e24d36bf8829404",
+      "actual_orthogonal_correction_error_m": 5.960464477539063e-08,
+      "age": 0.263
+    },
+    {
+      "actual_corrected_height_m": 2.2142882347106934,
+      "actual_corrected_key": "Actual-Transported-Age-0p3175.f32le",
+      "actual_corrected_key_sha256": "2082ea9a9c3ea2a698b68b81a92769d04efb94015c91031007d19015232731b0",
+      "actual_dormant_source_axes": 19066,
+      "actual_excess_dormant_source_axis_ids": [],
+      "actual_living_or_root_source_axes": 26,
+      "actual_original_height_m": 2.7475969791412354,
+      "actual_original_key": "Actual-Original-Age-0p3175.f32le",
+      "actual_original_key_sha256": "4f4a5c87bfc55e37621ddc48640c1b412b3e960694ce6dd124114853b39d91d3",
+      "actual_orthogonal_correction_error_m": 1.1920928955078125e-07,
+      "age": 0.3175
+    }
+  ],
+  "actual_regenerated_exact_original_anchor_sha256": "4a0e81e01f3f1d07ce92de9946fa4903121340ea625f646786f7ede04659ce96",
+  "actual_source_cache_sha256": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a",
+  "actual_source_transport_sha256": "a574b1cc42ba7009e581083eb62273d433969e933e7fe284d942ed39416c6385",
+  "actual_wall_s": 84.715,
+  "schema": "anuxeve.ginkgo.dec28.actual_direct_midpoint_evaluation_and_transport",
+  "scope": "Actual source evaluator positions at .263/.3175, not interpolation. Exact .236 old source and topology replay proven; transported source and actual dormant/velocity scope only. No midpoint physical root/wood/leaf contact, native or optical acceptance."
+}

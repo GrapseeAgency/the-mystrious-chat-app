@@ -1,0 +1,3291 @@
+{
+  "actualContinuousOutwardHoldRows": [],
+  "actualHeldBristleIndicesPerValve": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+  ],
+  "actualRows": [
+    {
+      "analyticMinimumAxisM3": 2.9370042485568203e-09,
+      "analyticMinimumRadialM3": 2.196838778384191e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 0,
+      "materialEdge": [
+        1,
+        3,
+        0.5000000000000002
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.004415751436208457,
+      "oldBaseToTrueAnchorOpenM": 0.004458157108087088,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 2.9161260935279254e-09,
+      "analyticMinimumRadialM3": 2.196838778384191e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 1,
+      "materialEdge": [
+        1,
+        3,
+        0.911428885968037
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.003327940796901586,
+      "oldBaseToTrueAnchorOpenM": 0.003331030563074392,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 2.839806806477005e-09,
+      "analyticMinimumRadialM3": 2.1968387783841913e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 2,
+      "materialEdge": [
+        1,
+        4,
+        0.38830143411389906
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0023194961081590276,
+      "oldBaseToTrueAnchorOpenM": 0.0022591354643910207,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 2.936533044016853e-09,
+      "analyticMinimumRadialM3": 2.196838778384191e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 3,
+      "materialEdge": [
+        1,
+        3,
+        0.4235529826472922
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0015764382919811809,
+      "oldBaseToTrueAnchorOpenM": 0.001449743680393917,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 2.5893043825819986e-09,
+      "analyticMinimumRadialM3": 2.1968387783841907e-08,
+      "anchorErrorM": 2.168404344971009e-19,
+      "bristle": 4,
+      "materialEdge": [
+        1,
+        1,
+        0.7859355001484346
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0014898935626998895,
+      "oldBaseToTrueAnchorOpenM": 0.0014201464984977877,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 2.594640045567076e-09,
+      "analyticMinimumRadialM3": 2.196838778384191e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 5,
+      "materialEdge": [
+        1,
+        1,
+        0.5575209765271288
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.00210801356394061,
+      "oldBaseToTrueAnchorOpenM": 0.002192020659791223,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 8.410576983322413e-09,
+      "analyticMinimumRadialM3": 5.027936004520977e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 6,
+      "materialEdge": [
+        2,
+        3,
+        0.6863892218845801
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.001956289722626703,
+      "oldBaseToTrueAnchorOpenM": 0.0016837152061564646,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 7.723644794861305e-09,
+      "analyticMinimumRadialM3": 5.027936004520975e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 7,
+      "materialEdge": [
+        2,
+        5,
+        0.45949658854468106
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.001545012423482363,
+      "oldBaseToTrueAnchorOpenM": 0.0011542254222092557,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 7.719516024479094e-09,
+      "analyticMinimumRadialM3": 5.027936004520974e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 8,
+      "materialEdge": [
+        2,
+        5,
+        0.37296442534016755
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.001718794079779299,
+      "oldBaseToTrueAnchorOpenM": 0.0015420293192907036,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 8.368380285217544e-09,
+      "analyticMinimumRadialM3": 5.027936004520977e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 9,
+      "materialEdge": [
+        2,
+        3,
+        0.04303238339909449
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0022645960541120983,
+      "oldBaseToTrueAnchorOpenM": 0.0023630201635395512,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 1.7565962201362652e-08,
+      "analyticMinimumRadialM3": 7.334117984362692e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 10,
+      "materialEdge": [
+        3,
+        1,
+        0.3073242941210441
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0018988725477686263,
+      "oldBaseToTrueAnchorOpenM": 0.0011092453356451736,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 1.7581435393401193e-08,
+      "analyticMinimumRadialM3": 7.334117984362692e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 11,
+      "materialEdge": [
+        3,
+        1,
+        0.622756505592437
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.001760145498198359,
+      "oldBaseToTrueAnchorOpenM": 0.0010257434780466704,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 1.8250883042356625e-08,
+      "analyticMinimumRadialM3": 7.334117984362688e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 12,
+      "materialEdge": [
+        3,
+        3,
+        1.0
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.001873664774384715,
+      "oldBaseToTrueAnchorOpenM": 0.0015521725918186539,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 1.6851907283830495e-08,
+      "analyticMinimumRadialM3": 7.334117984362688e-08,
+      "anchorErrorM": 1.734723475976807e-18,
+      "bristle": 13,
+      "materialEdge": [
+        3,
+        6,
+        0.033671136470203596
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.002280545525115077,
+      "oldBaseToTrueAnchorOpenM": 0.0023502833519947175,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 2.9647533100887496e-08,
+      "analyticMinimumRadialM3": 7.646353145141596e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 14,
+      "materialEdge": [
+        4,
+        5,
+        0.388854114686921
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.002211654963745219,
+      "oldBaseToTrueAnchorOpenM": 0.0006878905838001955,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 2.9737881776677176e-08,
+      "analyticMinimumRadialM3": 7.646353145141604e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 15,
+      "materialEdge": [
+        4,
+        2,
+        0.8804143850608894
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.002031746637529606,
+      "oldBaseToTrueAnchorOpenM": 0.0009847592618601147,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 2.929955645156649e-08,
+      "analyticMinimumRadialM3": 7.646353145141607e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 16,
+      "materialEdge": [
+        4,
+        0,
+        0.9260187257530705
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0020232838641485017,
+      "oldBaseToTrueAnchorOpenM": 0.0015607759567862565,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 2.9645498388607098e-08,
+      "analyticMinimumRadialM3": 7.646353145141597e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 17,
+      "materialEdge": [
+        4,
+        1,
+        0.625485852842478
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0022120444121480802,
+      "oldBaseToTrueAnchorOpenM": 0.0022317525126148777,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 2.981155806357305e-08,
+      "analyticMinimumRadialM3": 7.646353145141609e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 18,
+      "materialEdge": [
+        4,
+        4,
+        0.2771325103315118
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.002427038023592175,
+      "oldBaseToTrueAnchorOpenM": 0.0027787267569556132,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 1.9256259516966016e-08,
+      "analyticMinimumRadialM3": 5.540680492005536e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 19,
+      "materialEdge": [
+        5,
+        6,
+        0.1422117371467975
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.002289745600789249,
+      "oldBaseToTrueAnchorOpenM": 0.0010106663081638572,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 1.9946328682111322e-08,
+      "analyticMinimumRadialM3": 5.5406804920055265e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 20,
+      "materialEdge": [
+        5,
+        5,
+        0.23770810160518133
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0020566440754908855,
+      "oldBaseToTrueAnchorOpenM": 0.0014695802134274444,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 2.0507477517889387e-08,
+      "analyticMinimumRadialM3": 5.540680492005536e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 21,
+      "materialEdge": [
+        5,
+        2,
+        0.6135057038458455
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.001955191452124848,
+      "oldBaseToTrueAnchorOpenM": 0.0018878160615409952,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 1.9205997604734867e-08,
+      "analyticMinimumRadialM3": 5.540680492005537e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 22,
+      "materialEdge": [
+        5,
+        0,
+        1.0
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0019655074225588998,
+      "oldBaseToTrueAnchorOpenM": 0.0021176363731274144,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 1.9870995641182694e-08,
+      "analyticMinimumRadialM3": 5.5406804920055305e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 23,
+      "materialEdge": [
+        5,
+        1,
+        1.0
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0022793817731015316,
+      "oldBaseToTrueAnchorOpenM": 0.0024145133903701248,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 3.83261022825914e-09,
+      "analyticMinimumRadialM3": 1.9353173903737548e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 24,
+      "materialEdge": [
+        6,
+        4,
+        0.4959222029870895
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.001932522471430462,
+      "oldBaseToTrueAnchorOpenM": 0.0013055417395399275,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 2.3097820916481796e-09,
+      "analyticMinimumRadialM3": 1.935317390373756e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 25,
+      "materialEdge": [
+        6,
+        5,
+        0.9171736095603227
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0016297555704351708,
+      "oldBaseToTrueAnchorOpenM": 0.001470768529934782,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 3.7954214062780764e-09,
+      "analyticMinimumRadialM3": 1.9353173903737535e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 26,
+      "materialEdge": [
+        6,
+        4,
+        0.7868376486327198
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0018035639421561788,
+      "oldBaseToTrueAnchorOpenM": 0.0016667177405053878,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 3.85296847315153e-09,
+      "analyticMinimumRadialM3": 1.9353173903737588e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 27,
+      "materialEdge": [
+        6,
+        2,
+        0.6290652583572104
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0023540718575936815,
+      "oldBaseToTrueAnchorOpenM": 0.0018240723999195633,
+      "priorHeld": false,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 4.9262321249410275e-09,
+      "analyticMinimumRadialM3": 1.9353173903737575e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 28,
+      "materialEdge": [
+        6,
+        1,
+        0.7052170646350412
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0031362267437674064,
+      "oldBaseToTrueAnchorOpenM": 0.001922804023288555,
+      "priorHeld": true,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 6.088108632699773e-09,
+      "analyticMinimumRadialM3": 1.93531739037376e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 29,
+      "materialEdge": [
+        6,
+        2,
+        0.6498116434430466
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.00404608401242172,
+      "oldBaseToTrueAnchorOpenM": 0.002008252255363193,
+      "priorHeld": true,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 6.148798986900506e-09,
+      "analyticMinimumRadialM3": 1.9353173903737548e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 30,
+      "materialEdge": [
+        6,
+        4,
+        0.19160647685855892
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.005052075675597465,
+      "oldBaseToTrueAnchorOpenM": 0.0020671862624364956,
+      "priorHeld": true,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 6.0218241655831715e-09,
+      "analyticMinimumRadialM3": 1.935317390373756e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 31,
+      "materialEdge": [
+        6,
+        4,
+        0.5307266444424523
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.006085351346391113,
+      "oldBaseToTrueAnchorOpenM": 0.002103741715300249,
+      "priorHeld": true,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 6.874832520109133e-09,
+      "analyticMinimumRadialM3": 1.9353173903737575e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 32,
+      "materialEdge": [
+        6,
+        3,
+        0.7609078158857113
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.007193123628591661,
+      "oldBaseToTrueAnchorOpenM": 0.0021823577453761243,
+      "priorHeld": true,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 6.874832520109133e-09,
+      "analyticMinimumRadialM3": 1.9353173903737575e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 33,
+      "materialEdge": [
+        6,
+        3,
+        0.33914966026848137
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.00830519214204524,
+      "oldBaseToTrueAnchorOpenM": 0.0021801052439933436,
+      "priorHeld": true,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 6.8748325201091196e-09,
+      "analyticMinimumRadialM3": 1.9353173903737575e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 34,
+      "materialEdge": [
+        6,
+        3,
+        0.37785615630838826
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.009445241532669832,
+      "oldBaseToTrueAnchorOpenM": 0.002187388159773555,
+      "priorHeld": true,
+      "valve": 0
+    },
+    {
+      "analyticMinimumAxisM3": 2.9370042485568186e-09,
+      "analyticMinimumRadialM3": 2.1968387783841883e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 0,
+      "materialEdge": [
+        1,
+        3,
+        0.5000000000000001
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.004415751436208457,
+      "oldBaseToTrueAnchorOpenM": 0.004458157108087088,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 2.9161260935279238e-09,
+      "analyticMinimumRadialM3": 2.1968387783841883e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 1,
+      "materialEdge": [
+        1,
+        3,
+        0.911428885968037
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.003327940796901586,
+      "oldBaseToTrueAnchorOpenM": 0.003331030563074392,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 2.83980680647701e-09,
+      "analyticMinimumRadialM3": 2.196838778384193e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 2,
+      "materialEdge": [
+        1,
+        4,
+        0.3883014341138983
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0023194961081590276,
+      "oldBaseToTrueAnchorOpenM": 0.0022591354643910207,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 2.9365330440168564e-09,
+      "analyticMinimumRadialM3": 2.1968387783841887e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 3,
+      "materialEdge": [
+        1,
+        3,
+        0.42355298264729196
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0015764382919811807,
+      "oldBaseToTrueAnchorOpenM": 0.001449743680393917,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 2.589304382582002e-09,
+      "analyticMinimumRadialM3": 2.196838778384188e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 4,
+      "materialEdge": [
+        1,
+        1,
+        0.7859355001484357
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0014898935626998895,
+      "oldBaseToTrueAnchorOpenM": 0.0014201464984977877,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 2.594640045567076e-09,
+      "analyticMinimumRadialM3": 2.196838778384188e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 5,
+      "materialEdge": [
+        1,
+        1,
+        0.5575209765271281
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.00210801356394061,
+      "oldBaseToTrueAnchorOpenM": 0.002192020659791225,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 8.41057698332241e-09,
+      "analyticMinimumRadialM3": 5.027936004520973e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 6,
+      "materialEdge": [
+        2,
+        3,
+        0.6863892218845795
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.001956289722626703,
+      "oldBaseToTrueAnchorOpenM": 0.001683715206156462,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 7.723644794861292e-09,
+      "analyticMinimumRadialM3": 5.027936004520974e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 7,
+      "materialEdge": [
+        2,
+        5,
+        0.45949658854468006
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0015450124234823667,
+      "oldBaseToTrueAnchorOpenM": 0.0011542254222092591,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 7.7195160244791e-09,
+      "analyticMinimumRadialM3": 5.027936004520974e-08,
+      "anchorErrorM": 1.734723475976807e-18,
+      "bristle": 8,
+      "materialEdge": [
+        2,
+        5,
+        0.37296442534016755
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.001718794079779299,
+      "oldBaseToTrueAnchorOpenM": 0.0015420293192907036,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 8.368380285217548e-09,
+      "analyticMinimumRadialM3": 5.027936004520973e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 9,
+      "materialEdge": [
+        2,
+        3,
+        0.0430323833990945
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0022645960541121,
+      "oldBaseToTrueAnchorOpenM": 0.002363020163539553,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 1.7565962201362685e-08,
+      "analyticMinimumRadialM3": 7.334117984362693e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 10,
+      "materialEdge": [
+        3,
+        1,
+        0.30732429412104484
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0018988725477686273,
+      "oldBaseToTrueAnchorOpenM": 0.0011092453356451738,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 1.7581435393401223e-08,
+      "analyticMinimumRadialM3": 7.334117984362692e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 11,
+      "materialEdge": [
+        3,
+        1,
+        0.6227565055924378
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.001760145498198359,
+      "oldBaseToTrueAnchorOpenM": 0.001025743478046671,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 1.8250883042356615e-08,
+      "analyticMinimumRadialM3": 7.334117984362685e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 12,
+      "materialEdge": [
+        3,
+        3,
+        1.0
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0018736647743847151,
+      "oldBaseToTrueAnchorOpenM": 0.001552172591818654,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 1.685190728383044e-08,
+      "analyticMinimumRadialM3": 7.334117984362677e-08,
+      "anchorErrorM": 1.734723475976807e-18,
+      "bristle": 13,
+      "materialEdge": [
+        3,
+        6,
+        0.033671136470203346
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.002280545525115077,
+      "oldBaseToTrueAnchorOpenM": 0.0023502833519947162,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 2.964753310088749e-08,
+      "analyticMinimumRadialM3": 7.646353145141593e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 14,
+      "materialEdge": [
+        4,
+        5,
+        0.388854114686922
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0022116549637452173,
+      "oldBaseToTrueAnchorOpenM": 0.0006878905838001966,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 2.9737881776677146e-08,
+      "analyticMinimumRadialM3": 7.646353145141605e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 15,
+      "materialEdge": [
+        4,
+        2,
+        0.8804143850608903
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.002031746637529606,
+      "oldBaseToTrueAnchorOpenM": 0.0009847592618601147,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 2.9299556451566468e-08,
+      "analyticMinimumRadialM3": 7.646353145141599e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 16,
+      "materialEdge": [
+        4,
+        0,
+        0.9260187257530713
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0020232838641485004,
+      "oldBaseToTrueAnchorOpenM": 0.0015607759567862556,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 2.964549838860713e-08,
+      "analyticMinimumRadialM3": 7.64635314514161e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 17,
+      "materialEdge": [
+        4,
+        1,
+        0.625485852842478
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0022120444121480802,
+      "oldBaseToTrueAnchorOpenM": 0.0022317525126148777,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 2.9811558063573046e-08,
+      "analyticMinimumRadialM3": 7.646353145141605e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 18,
+      "materialEdge": [
+        4,
+        4,
+        0.2771325103315129
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.002427038023592175,
+      "oldBaseToTrueAnchorOpenM": 0.0027787267569556137,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 1.9256259516965996e-08,
+      "analyticMinimumRadialM3": 5.540680492005537e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 19,
+      "materialEdge": [
+        5,
+        6,
+        0.14221173714679694
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.002289745600789248,
+      "oldBaseToTrueAnchorOpenM": 0.0010106663081638572,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 1.9946328682111335e-08,
+      "analyticMinimumRadialM3": 5.540680492005525e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 20,
+      "materialEdge": [
+        5,
+        5,
+        0.2377081016051816
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0020566440754908872,
+      "oldBaseToTrueAnchorOpenM": 0.0014695802134274444,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 2.0507477517889393e-08,
+      "analyticMinimumRadialM3": 5.5406804920055305e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 21,
+      "materialEdge": [
+        5,
+        2,
+        0.6135057038458451
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.001955191452124848,
+      "oldBaseToTrueAnchorOpenM": 0.0018878160615409983,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 1.9205997604734874e-08,
+      "analyticMinimumRadialM3": 5.540680492005537e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 22,
+      "materialEdge": [
+        5,
+        0,
+        1.0
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0019655074225589,
+      "oldBaseToTrueAnchorOpenM": 0.0021176363731274152,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 1.98709956411827e-08,
+      "analyticMinimumRadialM3": 5.5406804920055305e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 23,
+      "materialEdge": [
+        5,
+        1,
+        1.0
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.002279381773101532,
+      "oldBaseToTrueAnchorOpenM": 0.0024145133903701256,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 3.83261022825912e-09,
+      "analyticMinimumRadialM3": 1.935317390373756e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 24,
+      "materialEdge": [
+        6,
+        4,
+        0.4959222029870894
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0019325224714304605,
+      "oldBaseToTrueAnchorOpenM": 0.0013055417395399253,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 2.3097820916481663e-09,
+      "analyticMinimumRadialM3": 1.935317390373756e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 25,
+      "materialEdge": [
+        6,
+        5,
+        0.9171736095603212
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0016297555704351708,
+      "oldBaseToTrueAnchorOpenM": 0.0014707685299347824,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 3.795421406278083e-09,
+      "analyticMinimumRadialM3": 1.9353173903737575e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 26,
+      "materialEdge": [
+        6,
+        4,
+        0.7868376486327192
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0018035639421561782,
+      "oldBaseToTrueAnchorOpenM": 0.0016667177405053875,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 3.852968473151524e-09,
+      "analyticMinimumRadialM3": 1.9353173903737548e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 27,
+      "materialEdge": [
+        6,
+        2,
+        0.6290652583572104
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0023540718575936815,
+      "oldBaseToTrueAnchorOpenM": 0.0018240723999195633,
+      "priorHeld": false,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 4.926232124941008e-09,
+      "analyticMinimumRadialM3": 1.935317390373756e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 28,
+      "materialEdge": [
+        6,
+        1,
+        0.7052170646350412
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0031362267437674064,
+      "oldBaseToTrueAnchorOpenM": 0.001922804023288554,
+      "priorHeld": true,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 6.088108632699773e-09,
+      "analyticMinimumRadialM3": 1.935317390373756e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 29,
+      "materialEdge": [
+        6,
+        2,
+        0.6498116434430466
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.00404608401242172,
+      "oldBaseToTrueAnchorOpenM": 0.002008252255363193,
+      "priorHeld": true,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 6.148798986900506e-09,
+      "analyticMinimumRadialM3": 1.9353173903737575e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 30,
+      "materialEdge": [
+        6,
+        4,
+        0.19160647685855892
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.005052075675597465,
+      "oldBaseToTrueAnchorOpenM": 0.0020671862624364956,
+      "priorHeld": true,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 6.0218241655831715e-09,
+      "analyticMinimumRadialM3": 1.935317390373756e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 31,
+      "materialEdge": [
+        6,
+        4,
+        0.5307266444424523
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.006085351346391113,
+      "oldBaseToTrueAnchorOpenM": 0.0021037417153002484,
+      "priorHeld": true,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 6.874832520109133e-09,
+      "analyticMinimumRadialM3": 1.9353173903737575e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 32,
+      "materialEdge": [
+        6,
+        3,
+        0.7609078158857113
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.007193123628591661,
+      "oldBaseToTrueAnchorOpenM": 0.0021823577453761243,
+      "priorHeld": true,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 6.874832520109133e-09,
+      "analyticMinimumRadialM3": 1.9353173903737575e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 33,
+      "materialEdge": [
+        6,
+        3,
+        0.33914966026848137
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.00830519214204524,
+      "oldBaseToTrueAnchorOpenM": 0.0021801052439933436,
+      "priorHeld": true,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 6.874832520109133e-09,
+      "analyticMinimumRadialM3": 1.9353173903737575e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 34,
+      "materialEdge": [
+        6,
+        3,
+        0.37785615630838826
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.009445241532669832,
+      "oldBaseToTrueAnchorOpenM": 0.0021873881597735544,
+      "priorHeld": true,
+      "valve": 1
+    },
+    {
+      "analyticMinimumAxisM3": 2.93700424855683e-09,
+      "analyticMinimumRadialM3": 2.196838778384197e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 0,
+      "materialEdge": [
+        1,
+        3,
+        0.5000000000000003
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.004415751436208457,
+      "oldBaseToTrueAnchorOpenM": 0.004458157108087088,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 2.9161260935279353e-09,
+      "analyticMinimumRadialM3": 2.196838778384197e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 1,
+      "materialEdge": [
+        1,
+        3,
+        0.9114288859680353
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.003327940796901586,
+      "oldBaseToTrueAnchorOpenM": 0.003331030563074392,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 2.839806806477e-09,
+      "analyticMinimumRadialM3": 2.196838778384189e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 2,
+      "materialEdge": [
+        1,
+        4,
+        0.3883014341138971
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0023194961081590268,
+      "oldBaseToTrueAnchorOpenM": 0.0022591354643910207,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 2.936533044016863e-09,
+      "analyticMinimumRadialM3": 2.196838778384197e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 3,
+      "materialEdge": [
+        1,
+        3,
+        0.4235529826472922
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0015764382919811809,
+      "oldBaseToTrueAnchorOpenM": 0.001449743680393917,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 2.589304382581992e-09,
+      "analyticMinimumRadialM3": 2.1968387783841877e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 4,
+      "materialEdge": [
+        1,
+        1,
+        0.785935500148436
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0014898935626998895,
+      "oldBaseToTrueAnchorOpenM": 0.0014201464984977877,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 2.5946400455670693e-09,
+      "analyticMinimumRadialM3": 2.196838778384188e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 5,
+      "materialEdge": [
+        1,
+        1,
+        0.5575209765271306
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.00210801356394061,
+      "oldBaseToTrueAnchorOpenM": 0.002192020659791223,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 8.41057698332243e-09,
+      "analyticMinimumRadialM3": 5.027936004520987e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 6,
+      "materialEdge": [
+        2,
+        3,
+        0.6863892218845791
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.001956289722626705,
+      "oldBaseToTrueAnchorOpenM": 0.0016837152061564646,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 7.723644794861286e-09,
+      "analyticMinimumRadialM3": 5.027936004520974e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 7,
+      "materialEdge": [
+        2,
+        5,
+        0.45949658854468006
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0015450124234823667,
+      "oldBaseToTrueAnchorOpenM": 0.0011542254222092591,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 7.719516024479074e-09,
+      "analyticMinimumRadialM3": 5.027936004520973e-08,
+      "anchorErrorM": 1.734723475976807e-18,
+      "bristle": 8,
+      "materialEdge": [
+        2,
+        5,
+        0.37296442534016616
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0017187940797792982,
+      "oldBaseToTrueAnchorOpenM": 0.0015420293192907042,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 8.368380285217567e-09,
+      "analyticMinimumRadialM3": 5.027936004520986e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 9,
+      "materialEdge": [
+        2,
+        3,
+        0.043032383399095486
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0022645960541121,
+      "oldBaseToTrueAnchorOpenM": 0.002363020163539553,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 1.7565962201362682e-08,
+      "analyticMinimumRadialM3": 7.334117984362686e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 10,
+      "materialEdge": [
+        3,
+        1,
+        0.3073242941210438
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0018988725477686263,
+      "oldBaseToTrueAnchorOpenM": 0.0011092453356451736,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 1.7581435393401223e-08,
+      "analyticMinimumRadialM3": 7.334117984362689e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 11,
+      "materialEdge": [
+        3,
+        1,
+        0.6227565055924363
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0017601454981983598,
+      "oldBaseToTrueAnchorOpenM": 0.0010257434780466708,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 1.8250883042356595e-08,
+      "analyticMinimumRadialM3": 7.334117984362677e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 12,
+      "materialEdge": [
+        3,
+        3,
+        1.0
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0018736647743847156,
+      "oldBaseToTrueAnchorOpenM": 0.0015521725918186547,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 1.6851907283830445e-08,
+      "analyticMinimumRadialM3": 7.33411798436268e-08,
+      "anchorErrorM": 1.734723475976807e-18,
+      "bristle": 13,
+      "materialEdge": [
+        3,
+        6,
+        0.033671136470202936
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0022805455251150766,
+      "oldBaseToTrueAnchorOpenM": 0.0023502833519947184,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 2.9647533100887496e-08,
+      "analyticMinimumRadialM3": 7.646353145141592e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 14,
+      "materialEdge": [
+        4,
+        5,
+        0.38885411468692227
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0022116549637452173,
+      "oldBaseToTrueAnchorOpenM": 0.0006878905838001966,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 2.97378817766772e-08,
+      "analyticMinimumRadialM3": 7.646353145141605e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 15,
+      "materialEdge": [
+        4,
+        2,
+        0.8804143850608892
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.002031746637529606,
+      "oldBaseToTrueAnchorOpenM": 0.0009847592618601145,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 2.9299556451566517e-08,
+      "analyticMinimumRadialM3": 7.646353145141608e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 16,
+      "materialEdge": [
+        4,
+        0,
+        0.9260187257530708
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0020232838641485004,
+      "oldBaseToTrueAnchorOpenM": 0.0015607759567862578,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 2.9645498388607114e-08,
+      "analyticMinimumRadialM3": 7.646353145141605e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 17,
+      "materialEdge": [
+        4,
+        1,
+        0.625485852842478
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0022120444121480807,
+      "oldBaseToTrueAnchorOpenM": 0.0022317525126148785,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 2.9811558063573086e-08,
+      "analyticMinimumRadialM3": 7.64635314514161e-08,
+      "anchorErrorM": 1.734723475976807e-18,
+      "bristle": 18,
+      "materialEdge": [
+        4,
+        4,
+        0.2771325103315116
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.002427038023592178,
+      "oldBaseToTrueAnchorOpenM": 0.0027787267569556167,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 1.925625951696601e-08,
+      "analyticMinimumRadialM3": 5.540680492005532e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 19,
+      "materialEdge": [
+        5,
+        6,
+        0.14221173714679705
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0022897456007892466,
+      "oldBaseToTrueAnchorOpenM": 0.0010106663081638572,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 1.9946328682111315e-08,
+      "analyticMinimumRadialM3": 5.5406804920055226e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 20,
+      "materialEdge": [
+        5,
+        5,
+        0.2377081016051808
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0020566440754908838,
+      "oldBaseToTrueAnchorOpenM": 0.0014695802134274427,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 2.0507477517889387e-08,
+      "analyticMinimumRadialM3": 5.540680492005536e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 21,
+      "materialEdge": [
+        5,
+        2,
+        0.6135057038458466
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.001955191452124848,
+      "oldBaseToTrueAnchorOpenM": 0.0018878160615409987,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 1.9205997604734913e-08,
+      "analyticMinimumRadialM3": 5.540680492005536e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 22,
+      "materialEdge": [
+        5,
+        0,
+        1.0
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0019655074225589006,
+      "oldBaseToTrueAnchorOpenM": 0.002117636373127417,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 1.987099564118268e-08,
+      "analyticMinimumRadialM3": 5.5406804920055226e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 23,
+      "materialEdge": [
+        5,
+        1,
+        1.0
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0022793817731015325,
+      "oldBaseToTrueAnchorOpenM": 0.002414513390370128,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 3.83261022825914e-09,
+      "analyticMinimumRadialM3": 1.9353173903737575e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 24,
+      "materialEdge": [
+        6,
+        4,
+        0.49592220298708867
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.00193252247143046,
+      "oldBaseToTrueAnchorOpenM": 0.0013055417395399249,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 2.3097820916481134e-09,
+      "analyticMinimumRadialM3": 1.935317390373756e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 25,
+      "materialEdge": [
+        6,
+        5,
+        0.9171736095603209
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0016297555704351725,
+      "oldBaseToTrueAnchorOpenM": 0.0014707685299347804,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 3.795421406278096e-09,
+      "analyticMinimumRadialM3": 1.9353173903737548e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 26,
+      "materialEdge": [
+        6,
+        4,
+        0.7868376486327208
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0018035639421561775,
+      "oldBaseToTrueAnchorOpenM": 0.0016667177405053828,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 3.85296847315155e-09,
+      "analyticMinimumRadialM3": 1.9353173903737548e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 27,
+      "materialEdge": [
+        6,
+        2,
+        0.6290652583572102
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0023540718575936815,
+      "oldBaseToTrueAnchorOpenM": 0.0018240723999195631,
+      "priorHeld": false,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 4.926232124941014e-09,
+      "analyticMinimumRadialM3": 1.9353173903737548e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 28,
+      "materialEdge": [
+        6,
+        1,
+        0.7052170646350412
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0031362267437674064,
+      "oldBaseToTrueAnchorOpenM": 0.0019228040232885544,
+      "priorHeld": true,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 6.088108632699766e-09,
+      "analyticMinimumRadialM3": 1.9353173903737548e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 29,
+      "materialEdge": [
+        6,
+        2,
+        0.6498116434430466
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.00404608401242172,
+      "oldBaseToTrueAnchorOpenM": 0.002008252255363193,
+      "priorHeld": true,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 6.1487989869005e-09,
+      "analyticMinimumRadialM3": 1.9353173903737575e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 30,
+      "materialEdge": [
+        6,
+        4,
+        0.19160647685855892
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.005052075675597466,
+      "oldBaseToTrueAnchorOpenM": 0.0020671862624364956,
+      "priorHeld": true,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 6.021824165583178e-09,
+      "analyticMinimumRadialM3": 1.9353173903737575e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 31,
+      "materialEdge": [
+        6,
+        4,
+        0.5307266444424523
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.006085351346391113,
+      "oldBaseToTrueAnchorOpenM": 0.002103741715300246,
+      "priorHeld": true,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 6.874832520109146e-09,
+      "analyticMinimumRadialM3": 1.935317390373756e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 32,
+      "materialEdge": [
+        6,
+        3,
+        0.7609078158857113
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.007193123628591661,
+      "oldBaseToTrueAnchorOpenM": 0.0021823577453761226,
+      "priorHeld": true,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 6.874832520109146e-09,
+      "analyticMinimumRadialM3": 1.935317390373756e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 33,
+      "materialEdge": [
+        6,
+        3,
+        0.33914966026848137
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.00830519214204524,
+      "oldBaseToTrueAnchorOpenM": 0.0021801052439933436,
+      "priorHeld": true,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 6.874832520109133e-09,
+      "analyticMinimumRadialM3": 1.935317390373756e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 34,
+      "materialEdge": [
+        6,
+        3,
+        0.37785615630838826
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.009445241532669832,
+      "oldBaseToTrueAnchorOpenM": 0.0021873881597735544,
+      "priorHeld": true,
+      "valve": 2
+    },
+    {
+      "analyticMinimumAxisM3": 2.937004248556807e-09,
+      "analyticMinimumRadialM3": 2.19683877838418e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 0,
+      "materialEdge": [
+        1,
+        3,
+        0.5000000000000003
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.004415751436208457,
+      "oldBaseToTrueAnchorOpenM": 0.004458157108087088,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 2.9161260935279056e-09,
+      "analyticMinimumRadialM3": 2.19683877838418e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 1,
+      "materialEdge": [
+        1,
+        3,
+        0.9114288859680384
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.003327940796901586,
+      "oldBaseToTrueAnchorOpenM": 0.003331030563074392,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 2.839806806477015e-09,
+      "analyticMinimumRadialM3": 2.1968387783841973e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 2,
+      "materialEdge": [
+        1,
+        4,
+        0.3883014341138991
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0023194961081590268,
+      "oldBaseToTrueAnchorOpenM": 0.00225913546439102,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 2.9365330440168448e-09,
+      "analyticMinimumRadialM3": 2.19683877838418e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 3,
+      "materialEdge": [
+        1,
+        3,
+        0.4235529826472915
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0015764382919811807,
+      "oldBaseToTrueAnchorOpenM": 0.001449743680393917,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 2.5893043825820052e-09,
+      "analyticMinimumRadialM3": 2.196838778384197e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 4,
+      "materialEdge": [
+        1,
+        1,
+        0.7859355001484393
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0014898935626998899,
+      "oldBaseToTrueAnchorOpenM": 0.0014201464984977868,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 2.594640045567079e-09,
+      "analyticMinimumRadialM3": 2.196838778384197e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 5,
+      "materialEdge": [
+        1,
+        1,
+        0.5575209765271316
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0021080135639406114,
+      "oldBaseToTrueAnchorOpenM": 0.0021920206597912262,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 8.410576983322394e-09,
+      "analyticMinimumRadialM3": 5.0279360045209595e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 6,
+      "materialEdge": [
+        2,
+        3,
+        0.6863892218845826
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0019562897226267015,
+      "oldBaseToTrueAnchorOpenM": 0.0016837152061564631,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 7.723644794861266e-09,
+      "analyticMinimumRadialM3": 5.0279360045209595e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 7,
+      "materialEdge": [
+        2,
+        5,
+        0.4594965885446814
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0015450124234823667,
+      "oldBaseToTrueAnchorOpenM": 0.0011542254222092591,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 7.719516024479074e-09,
+      "analyticMinimumRadialM3": 5.0279360045209595e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 8,
+      "materialEdge": [
+        2,
+        5,
+        0.37296442534016727
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0017187940797793004,
+      "oldBaseToTrueAnchorOpenM": 0.0015420293192907044,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 8.368380285217515e-09,
+      "analyticMinimumRadialM3": 5.0279360045209595e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 9,
+      "materialEdge": [
+        2,
+        3,
+        0.04303238339909081
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0022645960541120983,
+      "oldBaseToTrueAnchorOpenM": 0.0023630201635395495,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 1.7565962201362738e-08,
+      "analyticMinimumRadialM3": 7.334117984362708e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 10,
+      "materialEdge": [
+        3,
+        1,
+        0.307324294121045
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0018988725477686263,
+      "oldBaseToTrueAnchorOpenM": 0.0011092453356451738,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 1.7581435393401266e-08,
+      "analyticMinimumRadialM3": 7.334117984362706e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 11,
+      "materialEdge": [
+        3,
+        1,
+        0.6227565055924368
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0017601454981983583,
+      "oldBaseToTrueAnchorOpenM": 0.0010257434780466732,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 1.82508830423566e-08,
+      "analyticMinimumRadialM3": 7.334117984362677e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 12,
+      "materialEdge": [
+        3,
+        3,
+        1.0
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0018736647743847145,
+      "oldBaseToTrueAnchorOpenM": 0.0015521725918186534,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 1.6851907283830435e-08,
+      "analyticMinimumRadialM3": 7.334117984362675e-08,
+      "anchorErrorM": 1.734723475976807e-18,
+      "bristle": 13,
+      "materialEdge": [
+        3,
+        6,
+        0.03367113647020304
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.002280545525115077,
+      "oldBaseToTrueAnchorOpenM": 0.0023502833519947175,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 2.9647533100887472e-08,
+      "analyticMinimumRadialM3": 7.646353145141591e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 14,
+      "materialEdge": [
+        4,
+        5,
+        0.388854114686922
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0022116549637452173,
+      "oldBaseToTrueAnchorOpenM": 0.000687890583800197,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 2.9737881776677153e-08,
+      "analyticMinimumRadialM3": 7.646353145141595e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 15,
+      "materialEdge": [
+        4,
+        2,
+        0.8804143850608884
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0020317466375296056,
+      "oldBaseToTrueAnchorOpenM": 0.0009847592618601137,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 2.9299556451566587e-08,
+      "analyticMinimumRadialM3": 7.646353145141621e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 16,
+      "materialEdge": [
+        4,
+        0,
+        0.9260187257530693
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0020232838641485017,
+      "oldBaseToTrueAnchorOpenM": 0.001560775956786259,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 2.9645498388607084e-08,
+      "analyticMinimumRadialM3": 7.64635314514159e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 17,
+      "materialEdge": [
+        4,
+        1,
+        0.625485852842475
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0022120444121480802,
+      "oldBaseToTrueAnchorOpenM": 0.0022317525126148777,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 2.981155806357298e-08,
+      "analyticMinimumRadialM3": 7.646353145141595e-08,
+      "anchorErrorM": 1.734723475976807e-18,
+      "bristle": 18,
+      "materialEdge": [
+        4,
+        4,
+        0.2771325103315123
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0024270380235921736,
+      "oldBaseToTrueAnchorOpenM": 0.0027787267569556132,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 1.9256259516966003e-08,
+      "analyticMinimumRadialM3": 5.540680492005532e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 19,
+      "materialEdge": [
+        5,
+        6,
+        0.14221173714679736
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.002289745600789248,
+      "oldBaseToTrueAnchorOpenM": 0.0010106663081638572,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 1.9946328682111395e-08,
+      "analyticMinimumRadialM3": 5.5406804920055384e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 20,
+      "materialEdge": [
+        5,
+        5,
+        0.23770810160518258
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.002056644075490885,
+      "oldBaseToTrueAnchorOpenM": 0.0014695802134274466,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 2.0507477517889407e-08,
+      "analyticMinimumRadialM3": 5.540680492005537e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 21,
+      "materialEdge": [
+        5,
+        2,
+        0.6135057038458444
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.001955191452124848,
+      "oldBaseToTrueAnchorOpenM": 0.0018878160615409985,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 1.9205997604734887e-08,
+      "analyticMinimumRadialM3": 5.540680492005537e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 22,
+      "materialEdge": [
+        5,
+        0,
+        1.0
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0019655074225589006,
+      "oldBaseToTrueAnchorOpenM": 0.002117636373127415,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 1.9870995641182753e-08,
+      "analyticMinimumRadialM3": 5.540680492005536e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 23,
+      "materialEdge": [
+        5,
+        1,
+        1.0
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0022793817731015316,
+      "oldBaseToTrueAnchorOpenM": 0.002414513390370128,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 3.832610228259127e-09,
+      "analyticMinimumRadialM3": 1.9353173903737588e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 24,
+      "materialEdge": [
+        6,
+        4,
+        0.49592220298708833
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0019325224714304586,
+      "oldBaseToTrueAnchorOpenM": 0.0013055417395399225,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 2.3097820916481266e-09,
+      "analyticMinimumRadialM3": 1.935317390373756e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 25,
+      "materialEdge": [
+        6,
+        5,
+        0.9171736095603209
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0016297555704351725,
+      "oldBaseToTrueAnchorOpenM": 0.0014707685299347806,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 3.7954214062780764e-09,
+      "analyticMinimumRadialM3": 1.93531739037376e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 26,
+      "materialEdge": [
+        6,
+        4,
+        0.7868376486327204
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0018035639421561784,
+      "oldBaseToTrueAnchorOpenM": 0.0016667177405053854,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 3.852968473151537e-09,
+      "analyticMinimumRadialM3": 1.9353173903737548e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 27,
+      "materialEdge": [
+        6,
+        2,
+        0.6290652583572102
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0023540718575936815,
+      "oldBaseToTrueAnchorOpenM": 0.0018240723999195631,
+      "priorHeld": false,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 4.926232124941008e-09,
+      "analyticMinimumRadialM3": 1.935317390373756e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 28,
+      "materialEdge": [
+        6,
+        1,
+        0.7052170646350412
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.003136226743767406,
+      "oldBaseToTrueAnchorOpenM": 0.001922804023288552,
+      "priorHeld": true,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 6.088108632699773e-09,
+      "analyticMinimumRadialM3": 1.9353173903737535e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 29,
+      "materialEdge": [
+        6,
+        2,
+        0.6498116434430466
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.004046084012421721,
+      "oldBaseToTrueAnchorOpenM": 0.0020082522553631914,
+      "priorHeld": true,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 6.148798986900513e-09,
+      "analyticMinimumRadialM3": 1.9353173903737588e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 30,
+      "materialEdge": [
+        6,
+        4,
+        0.19160647685855892
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.0050520756755974665,
+      "oldBaseToTrueAnchorOpenM": 0.0020671862624364987,
+      "priorHeld": true,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 6.021824165583152e-09,
+      "analyticMinimumRadialM3": 1.9353173903737588e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 31,
+      "materialEdge": [
+        6,
+        4,
+        0.5307266444424523
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.006085351346391113,
+      "oldBaseToTrueAnchorOpenM": 0.0021037417153002475,
+      "priorHeld": true,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 6.874832520109126e-09,
+      "analyticMinimumRadialM3": 1.935317390373756e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 32,
+      "materialEdge": [
+        6,
+        3,
+        0.7609078158857113
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.007193123628591662,
+      "oldBaseToTrueAnchorOpenM": 0.002182357745376126,
+      "priorHeld": true,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 6.874832520109133e-09,
+      "analyticMinimumRadialM3": 1.935317390373756e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 33,
+      "materialEdge": [
+        6,
+        3,
+        0.33914966026848137
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.00830519214204524,
+      "oldBaseToTrueAnchorOpenM": 0.002180105243993344,
+      "priorHeld": true,
+      "valve": 3
+    },
+    {
+      "analyticMinimumAxisM3": 6.874832520109126e-09,
+      "analyticMinimumRadialM3": 1.9353173903737548e-08,
+      "anchorErrorM": 0.0,
+      "bristle": 34,
+      "materialEdge": [
+        6,
+        3,
+        0.37785615630838826
+      ],
+      "oldBaseToTrueAnchorClosedM": 0.009445241532669834,
+      "oldBaseToTrueAnchorOpenM": 0.002187388159773557,
+      "priorHeld": true,
+      "valve": 3
+    }
+  ],
+  "artAccepted": false,
+  "held": true,
+  "introducedRootCenterProximityRows": [
+    [
+      0,
+      23,
+      28,
+      0.0012578125143396332
+    ],
+    [
+      0,
+      21,
+      29,
+      0.0013610478668063064
+    ],
+    [
+      0,
+      24,
+      30,
+      0.0008492704742270592
+    ],
+    [
+      1,
+      23,
+      28,
+      0.001257812514339634
+    ],
+    [
+      1,
+      21,
+      29,
+      0.001361047866806308
+    ],
+    [
+      1,
+      24,
+      30,
+      0.0008492704742270584
+    ],
+    [
+      2,
+      23,
+      28,
+      0.001257812514339633
+    ],
+    [
+      2,
+      21,
+      29,
+      0.0013610478668063064
+    ],
+    [
+      2,
+      24,
+      30,
+      0.0008492704742270567
+    ],
+    [
+      3,
+      23,
+      28,
+      0.0012578125143396358
+    ],
+    [
+      3,
+      21,
+      29,
+      0.001361047866806307
+    ],
+    [
+      3,
+      24,
+      30,
+      0.0008492704742270555
+    ]
+  ],
+  "kind": "Original held 28 Fagus bristles nearest true compatible material station, unchanged other112; analytical both adjacent fans, full shape interval, not native",
+  "nativeStarted": false,
+  "newRootCenterProximityRows": [
+    [
+      0,
+      0,
+      1,
+      0.00045947748168145565
+    ],
+    [
+      0,
+      0,
+      2,
+      0.000993999158000041
+    ],
+    [
+      0,
+      1,
+      2,
+      0.0005356339821989833
+    ],
+    [
+      0,
+      0,
+      3,
+      8.570723229561314e-05
+    ],
+    [
+      0,
+      1,
+      3,
+      0.0005451846984992402
+    ],
+    [
+      0,
+      2,
+      3,
+      0.0010796061822543272
+    ],
+    [
+      0,
+      4,
+      5,
+      0.0002563648144276994
+    ],
+    [
+      0,
+      7,
+      8,
+      0.00018860666611883434
+    ],
+    [
+      0,
+      6,
+      9,
+      0.0014018067523793103
+    ],
+    [
+      0,
+      10,
+      11,
+      0.0009668118912885388
+    ],
+    [
+      0,
+      24,
+      26,
+      0.0008020409109570866
+    ],
+    [
+      0,
+      21,
+      27,
+      0.00134519485047611
+    ],
+    [
+      0,
+      23,
+      28,
+      0.0012578125143396332
+    ],
+    [
+      0,
+      21,
+      29,
+      0.0013610478668063064
+    ],
+    [
+      0,
+      27,
+      29,
+      7.212746539597081e-05
+    ],
+    [
+      0,
+      24,
+      30,
+      0.0008492704742270592
+    ],
+    [
+      0,
+      24,
+      31,
+      0.00010345162296422236
+    ],
+    [
+      0,
+      26,
+      31,
+      0.00070605591868884
+    ],
+    [
+      0,
+      30,
+      31,
+      0.0009453521902344581
+    ],
+    [
+      0,
+      30,
+      32,
+      0.0011669943706243597
+    ],
+    [
+      0,
+      32,
+      33,
+      0.0011757178820358666
+    ],
+    [
+      0,
+      32,
+      34,
+      0.001067817373322598
+    ],
+    [
+      0,
+      33,
+      34,
+      0.00010790050871326836
+    ],
+    [
+      1,
+      0,
+      1,
+      0.0004594774816814553
+    ],
+    [
+      1,
+      0,
+      2,
+      0.0009939991580000399
+    ],
+    [
+      1,
+      1,
+      2,
+      0.0005356339821989826
+    ],
+    [
+      1,
+      0,
+      3,
+      8.570723229561319e-05
+    ],
+    [
+      1,
+      1,
+      3,
+      0.0005451846984992399
+    ],
+    [
+      1,
+      2,
+      3,
+      0.001079606182254326
+    ],
+    [
+      1,
+      4,
+      5,
+      0.0002563648144277011
+    ],
+    [
+      1,
+      7,
+      8,
+      0.00018860666611883272
+    ],
+    [
+      1,
+      6,
+      9,
+      0.0014018067523793084
+    ],
+    [
+      1,
+      10,
+      11,
+      0.0009668118912885374
+    ],
+    [
+      1,
+      24,
+      26,
+      0.0008020409109570858
+    ],
+    [
+      1,
+      21,
+      27,
+      0.0013451948504761115
+    ],
+    [
+      1,
+      23,
+      28,
+      0.001257812514339634
+    ],
+    [
+      1,
+      21,
+      29,
+      0.001361047866806308
+    ],
+    [
+      1,
+      27,
+      29,
+      7.212746539597081e-05
+    ],
+    [
+      1,
+      24,
+      30,
+      0.0008492704742270584
+    ],
+    [
+      1,
+      24,
+      31,
+      0.00010345162296422277
+    ],
+    [
+      1,
+      26,
+      31,
+      0.0007060559186888384
+    ],
+    [
+      1,
+      30,
+      31,
+      0.0009453521902344581
+    ],
+    [
+      1,
+      30,
+      32,
+      0.0011669943706243602
+    ],
+    [
+      1,
+      32,
+      33,
+      0.0011757178820358666
+    ],
+    [
+      1,
+      32,
+      34,
+      0.001067817373322598
+    ],
+    [
+      1,
+      33,
+      34,
+      0.00010790050871326847
+    ],
+    [
+      2,
+      0,
+      1,
+      0.00045947748168145494
+    ],
+    [
+      2,
+      0,
+      2,
+      0.0009939991580000395
+    ],
+    [
+      2,
+      1,
+      2,
+      0.0005356339821989826
+    ],
+    [
+      2,
+      0,
+      3,
+      8.570723229561361e-05
+    ],
+    [
+      2,
+      1,
+      3,
+      0.0005451846984992399
+    ],
+    [
+      2,
+      2,
+      3,
+      0.0010796061822543263
+    ],
+    [
+      2,
+      4,
+      5,
+      0.000256364814427699
+    ],
+    [
+      2,
+      7,
+      8,
+      0.00018860666611883632
+    ],
+    [
+      2,
+      6,
+      9,
+      0.0014018067523793084
+    ],
+    [
+      2,
+      10,
+      11,
+      0.0009668118912885365
+    ],
+    [
+      2,
+      24,
+      26,
+      0.0008020409109570917
+    ],
+    [
+      2,
+      21,
+      27,
+      0.0013451948504761098
+    ],
+    [
+      2,
+      23,
+      28,
+      0.001257812514339633
+    ],
+    [
+      2,
+      21,
+      29,
+      0.0013610478668063064
+    ],
+    [
+      2,
+      27,
+      29,
+      7.21274653959715e-05
+    ],
+    [
+      2,
+      24,
+      30,
+      0.0008492704742270567
+    ],
+    [
+      2,
+      24,
+      31,
+      0.00010345162296422525
+    ],
+    [
+      2,
+      26,
+      31,
+      0.0007060559186888417
+    ],
+    [
+      2,
+      30,
+      31,
+      0.0009453521902344588
+    ],
+    [
+      2,
+      30,
+      32,
+      0.0011669943706243597
+    ],
+    [
+      2,
+      32,
+      33,
+      0.0011757178820358666
+    ],
+    [
+      2,
+      32,
+      34,
+      0.001067817373322598
+    ],
+    [
+      2,
+      33,
+      34,
+      0.00010790050871326842
+    ],
+    [
+      3,
+      0,
+      1,
+      0.0004594774816814547
+    ],
+    [
+      3,
+      0,
+      2,
+      0.0009939991580000392
+    ],
+    [
+      3,
+      1,
+      2,
+      0.0005356339821989824
+    ],
+    [
+      3,
+      0,
+      3,
+      8.570723229561368e-05
+    ],
+    [
+      3,
+      1,
+      3,
+      0.0005451846984992399
+    ],
+    [
+      3,
+      2,
+      3,
+      0.001079606182254326
+    ],
+    [
+      3,
+      4,
+      5,
+      0.00025636481442770217
+    ],
+    [
+      3,
+      7,
+      8,
+      0.00018860666611883573
+    ],
+    [
+      3,
+      6,
+      9,
+      0.0014018067523793192
+    ],
+    [
+      3,
+      10,
+      11,
+      0.0009668118912885373
+    ],
+    [
+      3,
+      24,
+      26,
+      0.000802040910957092
+    ],
+    [
+      3,
+      21,
+      27,
+      0.00134519485047611
+    ],
+    [
+      3,
+      23,
+      28,
+      0.0012578125143396358
+    ],
+    [
+      3,
+      21,
+      29,
+      0.001361047866806307
+    ],
+    [
+      3,
+      27,
+      29,
+      7.212746539597116e-05
+    ],
+    [
+      3,
+      24,
+      30,
+      0.0008492704742270555
+    ],
+    [
+      3,
+      24,
+      31,
+      0.00010345162296422567
+    ],
+    [
+      3,
+      26,
+      31,
+      0.0007060559186888416
+    ],
+    [
+      3,
+      30,
+      31,
+      0.0009453521902344581
+    ],
+    [
+      3,
+      30,
+      32,
+      0.00116699437062436
+    ],
+    [
+      3,
+      32,
+      33,
+      0.0011757178820358668
+    ],
+    [
+      3,
+      32,
+      34,
+      0.001067817373322598
+    ],
+    [
+      3,
+      33,
+      34,
+      0.00010790050871326852
+    ]
+  ],
+  "oldRootCenterProximityRows": [
+    [
+      0,
+      0,
+      1,
+      0.00045947748168145565
+    ],
+    [
+      0,
+      0,
+      2,
+      0.000993999158000041
+    ],
+    [
+      0,
+      1,
+      2,
+      0.0005356339821989833
+    ],
+    [
+      0,
+      0,
+      3,
+      8.570723229561314e-05
+    ],
+    [
+      0,
+      1,
+      3,
+      0.0005451846984992402
+    ],
+    [
+      0,
+      2,
+      3,
+      0.0010796061822543272
+    ],
+    [
+      0,
+      4,
+      5,
+      0.0002563648144276994
+    ],
+    [
+      0,
+      7,
+      8,
+      0.00018860666611883434
+    ],
+    [
+      0,
+      6,
+      9,
+      0.0014018067523793103
+    ],
+    [
+      0,
+      10,
+      11,
+      0.0009668118912885388
+    ],
+    [
+      0,
+      24,
+      26,
+      0.0008020409109570866
+    ],
+    [
+      0,
+      21,
+      27,
+      0.00134519485047611
+    ],
+    [
+      0,
+      27,
+      29,
+      0.0007057743083501291
+    ],
+    [
+      0,
+      24,
+      31,
+      0.0007052880352867299
+    ],
+    [
+      0,
+      26,
+      31,
+      0.0013464878564637464
+    ],
+    [
+      0,
+      30,
+      31,
+      0.0008926718018258576
+    ],
+    [
+      0,
+      30,
+      32,
+      0.0006997308744988459
+    ],
+    [
+      0,
+      29,
+      33,
+      0.0014468919660894715
+    ],
+    [
+      0,
+      32,
+      33,
+      0.0011551644944035073
+    ],
+    [
+      0,
+      32,
+      34,
+      0.0010484755023004316
+    ],
+    [
+      0,
+      33,
+      34,
+      0.00010668902509981172
+    ],
+    [
+      1,
+      0,
+      1,
+      0.0004594774816814553
+    ],
+    [
+      1,
+      0,
+      2,
+      0.0009939991580000399
+    ],
+    [
+      1,
+      1,
+      2,
+      0.0005356339821989826
+    ],
+    [
+      1,
+      0,
+      3,
+      8.570723229561319e-05
+    ],
+    [
+      1,
+      1,
+      3,
+      0.0005451846984992399
+    ],
+    [
+      1,
+      2,
+      3,
+      0.001079606182254326
+    ],
+    [
+      1,
+      4,
+      5,
+      0.0002563648144277011
+    ],
+    [
+      1,
+      7,
+      8,
+      0.00018860666611883272
+    ],
+    [
+      1,
+      6,
+      9,
+      0.0014018067523793084
+    ],
+    [
+      1,
+      10,
+      11,
+      0.0009668118912885374
+    ],
+    [
+      1,
+      24,
+      26,
+      0.0008020409109570858
+    ],
+    [
+      1,
+      21,
+      27,
+      0.0013451948504761115
+    ],
+    [
+      1,
+      27,
+      29,
+      0.0007057743083501277
+    ],
+    [
+      1,
+      24,
+      31,
+      0.0007052880352867268
+    ],
+    [
+      1,
+      26,
+      31,
+      0.0013464878564637454
+    ],
+    [
+      1,
+      30,
+      31,
+      0.0008926718018258562
+    ],
+    [
+      1,
+      30,
+      32,
+      0.0006997308744988459
+    ],
+    [
+      1,
+      29,
+      33,
+      0.0014468919660894698
+    ],
+    [
+      1,
+      32,
+      33,
+      0.001155164494403508
+    ],
+    [
+      1,
+      32,
+      34,
+      0.0010484755023004316
+    ],
+    [
+      1,
+      33,
+      34,
+      0.00010668902509981243
+    ],
+    [
+      2,
+      0,
+      1,
+      0.00045947748168145494
+    ],
+    [
+      2,
+      0,
+      2,
+      0.0009939991580000395
+    ],
+    [
+      2,
+      1,
+      2,
+      0.0005356339821989826
+    ],
+    [
+      2,
+      0,
+      3,
+      8.570723229561361e-05
+    ],
+    [
+      2,
+      1,
+      3,
+      0.0005451846984992399
+    ],
+    [
+      2,
+      2,
+      3,
+      0.0010796061822543263
+    ],
+    [
+      2,
+      4,
+      5,
+      0.000256364814427699
+    ],
+    [
+      2,
+      7,
+      8,
+      0.00018860666611883632
+    ],
+    [
+      2,
+      6,
+      9,
+      0.0014018067523793084
+    ],
+    [
+      2,
+      10,
+      11,
+      0.0009668118912885365
+    ],
+    [
+      2,
+      24,
+      26,
+      0.0008020409109570917
+    ],
+    [
+      2,
+      21,
+      27,
+      0.0013451948504761098
+    ],
+    [
+      2,
+      27,
+      29,
+      0.0007057743083501298
+    ],
+    [
+      2,
+      24,
+      31,
+      0.0007052880352867264
+    ],
+    [
+      2,
+      26,
+      31,
+      0.0013464878564637532
+    ],
+    [
+      2,
+      30,
+      31,
+      0.0008926718018258546
+    ],
+    [
+      2,
+      30,
+      32,
+      0.0006997308744988482
+    ],
+    [
+      2,
+      29,
+      33,
+      0.0014468919660894709
+    ],
+    [
+      2,
+      32,
+      33,
+      0.0011551644944035055
+    ],
+    [
+      2,
+      32,
+      34,
+      0.001048475502300429
+    ],
+    [
+      2,
+      33,
+      34,
+      0.00010668902509981259
+    ],
+    [
+      3,
+      0,
+      1,
+      0.0004594774816814547
+    ],
+    [
+      3,
+      0,
+      2,
+      0.0009939991580000392
+    ],
+    [
+      3,
+      1,
+      2,
+      0.0005356339821989824
+    ],
+    [
+      3,
+      0,
+      3,
+      8.570723229561368e-05
+    ],
+    [
+      3,
+      1,
+      3,
+      0.0005451846984992399
+    ],
+    [
+      3,
+      2,
+      3,
+      0.001079606182254326
+    ],
+    [
+      3,
+      4,
+      5,
+      0.00025636481442770217
+    ],
+    [
+      3,
+      7,
+      8,
+      0.00018860666611883573
+    ],
+    [
+      3,
+      6,
+      9,
+      0.0014018067523793192
+    ],
+    [
+      3,
+      10,
+      11,
+      0.0009668118912885373
+    ],
+    [
+      3,
+      24,
+      26,
+      0.000802040910957092
+    ],
+    [
+      3,
+      21,
+      27,
+      0.00134519485047611
+    ],
+    [
+      3,
+      27,
+      29,
+      0.0007057743083501258
+    ],
+    [
+      3,
+      24,
+      31,
+      0.0007052880352867267
+    ],
+    [
+      3,
+      26,
+      31,
+      0.0013464878564637525
+    ],
+    [
+      3,
+      30,
+      31,
+      0.0008926718018258587
+    ],
+    [
+      3,
+      30,
+      32,
+      0.0006997308744988393
+    ],
+    [
+      3,
+      29,
+      33,
+      0.0014468919660894771
+    ],
+    [
+      3,
+      32,
+      33,
+      0.0011551644944035094
+    ],
+    [
+      3,
+      32,
+      34,
+      0.0010484755023004364
+    ],
+    [
+      3,
+      33,
+      34,
+      0.00010668902509980923
+    ]
+  ],
+  "originalSourceMaterialStations": {
+    "28": [
+      6,
+      1,
+      0.7052170646350412
+    ],
+    "29": [
+      6,
+      2,
+      0.6498116434430466
+    ],
+    "30": [
+      6,
+      4,
+      0.19160647685855892
+    ],
+    "31": [
+      6,
+      4,
+      0.5307266444424523
+    ],
+    "32": [
+      6,
+      3,
+      0.7609078158857113
+    ],
+    "33": [
+      6,
+      3,
+      0.33914966026848137
+    ],
+    "34": [
+      6,
+      3,
+      0.37785615630838826
+    ]
+  },
+  "priorHeldReceiptSHA256": "d6c0f5136eae152b913828611a54cfe057b1f70369814aa66069bb3939a61900",
+  "wholeTubeClearancePending": true
+}

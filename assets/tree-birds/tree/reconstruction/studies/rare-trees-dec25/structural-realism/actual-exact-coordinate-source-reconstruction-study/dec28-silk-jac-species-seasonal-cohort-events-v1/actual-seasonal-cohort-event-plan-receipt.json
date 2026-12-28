@@ -1,0 +1,925 @@
+{
+  "scope": "Actual existing species mature leaf identities and original artist seasonal frame envelopes -> prospective stable abscission/new leaf event source. No re-timing young growth, no new leaf count or actual native event path. Existing full leaf must retain actual f451 donor scale and actual actor local anatomical role; new generation expands only after physical emergence. Source actors with near-zero old mature action must remain protected even if listed. Old mature exact source scale, per-organ branch material seat, petiole release/fall/terrain, native movement and final render still required. Provisional Jac identity explicit. Frame coordinate is artistic, not biological days/month equivalence.",
+  "source_biological_refs": {
+    "silk": [
+      "https://landscapeplants.oregonstate.edu/plants/albizia-julibrissin (late spring foliage, green frost drop, summer flowers)",
+      "https://woodyplants.cals.cornell.edu/plant/318 (no fall color, green leaves killed by frost)",
+      "https://www.srs.fs.usda.gov/pubs/gtr/gtr_srs119.pdf#page=27 (mature legume pod winters, seed release)"
+    ],
+    "jac": [
+      "https://revistas.ufpr.br/revsbau/article/view/90109 (2023 field monitoring 20 Cuiaba plants; bud Sep-Oct, anthesis Sep-Nov, new leaf peak Nov, old fruits year-round; climate-linked)",
+      "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1164063/1/Potencial-uso-arvores-nativas-2024.pdf#page=50 (Cerrado flowering Sep-Oct, ripening and seeds Aug-Sep following year; no universal calendar)"
+    ]
+  },
+  "separate_fruit_requirement": "Silk same fruit shell rises green then dry; prior single shell source retained. Jac prior retained capsules may coexist with new green cohort on actual separate existing seats. Field observation old capsules throughout year; prevent duplicate same-site overlapping shells or compressed new fruit ripeness at bloom. No native fruit clock changes yet.",
+  "species": {
+    "silk": {
+      "species": "Albizia julibrissin Durazz.",
+      "scope": "Confirmed request and specimen concept. Straight green-leaved species treatment; not a named cultivar.",
+      "source_hashes": {
+        "persian-silk-tree/v4-structural-clean-native-source/persian-silk-tree-native-v4-living-junctions.author.json": "0a3e26294e3e515e4f386295730d66b7a4dd160e7cdacc31755472db6c856dbe",
+        "persian-silk-tree/v3-1-fruit-binding-source/author_living_crown_v3_1.py": "6f0d0302f57f6b675b2390539594602a06234c1c8ab4dc1799d83aae2e8b034d",
+        "persian-silk-tree/specimen.json": "33ab9d24ab8fcbfc092c5dd90f73427e82f6cca03d02cd85b7dd24c75d473b67",
+        "author_native_tree.py": "7fa6aea85a77d03c1e3a31a2ee1fb62489fa7381c3a58ddd4e65281a4c747837"
+      },
+      "source_original_actor_count": 3081,
+      "admitted_actual_adult_actor_count": 3030,
+      "source_protected_juvenile_or_early_axis_count": 51,
+      "stable_first_dry_retained_count": 0,
+      "source_existing_leaf_actors_added": 0,
+      "actual_source_event_sha256": "26e5f3e5b84e36a04ffdb3f66e9a1e276bc2d82cb0a86e0d00df4625d7efeb34",
+      "actual_source_actor_indices_sha256": "6cd330668a22bf58f0418a395501e0f5ac6ccd6b3547af1d33d0ebf11720d243",
+      "actual_source_event_file_sha256": "f162654c5cda69b50ff4cb320effb3c57533ae57e6de9146aafdc0a401f3aa16",
+      "quarter_frame_max_attached_shedding_count": 33,
+      "actual_old_age_and_clock_keys_preserved": [
+        1,
+        15,
+        30,
+        48,
+        70,
+        90,
+        108,
+        132,
+        154,
+        175,
+        198,
+        220,
+        245,
+        270,
+        290,
+        315,
+        338,
+        362,
+        380,
+        401,
+        425,
+        451,
+        462,
+        474,
+        486,
+        498,
+        510,
+        522,
+        534,
+        546,
+        558,
+        570,
+        582,
+        594,
+        606,
+        618,
+        630,
+        642,
+        654,
+        666,
+        678,
+        690,
+        702,
+        714,
+        726,
+        738,
+        750,
+        762,
+        774,
+        786,
+        798,
+        810,
+        822,
+        834,
+        840
+      ],
+      "source_quarter_frame_aggregate_rows": [
+        {
+          "frame": 451.0,
+          "actual_attached_count": 3030,
+          "original_attached": 3030,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 462.0,
+          "actual_attached_count": 3030,
+          "original_attached": 3030,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 474.0,
+          "actual_attached_count": 3030,
+          "original_attached": 3030,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 476.0,
+          "actual_attached_count": 3030,
+          "original_attached": 3030,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 486.0,
+          "actual_attached_count": 3030,
+          "original_attached": 3030,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 493.0,
+          "actual_attached_count": 3030,
+          "original_attached": 3030,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 498.0,
+          "actual_attached_count": 3030,
+          "original_attached": 3030,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 510.0,
+          "actual_attached_count": 3030,
+          "original_attached": 3030,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 520.0,
+          "actual_attached_count": 3030,
+          "original_attached": 3030,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 522.0,
+          "actual_attached_count": 3030,
+          "original_attached": 3030,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 534.0,
+          "actual_attached_count": 3030,
+          "original_attached": 3030,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 546.0,
+          "actual_attached_count": 3030,
+          "original_attached": 3030,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 550.0,
+          "actual_attached_count": 3030,
+          "original_attached": 3030,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 558.0,
+          "actual_attached_count": 3030,
+          "original_attached": 3030,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 570.0,
+          "actual_attached_count": 3030,
+          "original_attached": 3030,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 582.0,
+          "actual_attached_count": 3030,
+          "original_attached": 3030,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 594.0,
+          "actual_attached_count": 3030,
+          "original_attached": 3030,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 600.0,
+          "actual_attached_count": 3030,
+          "original_attached": 3030,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 606.0,
+          "actual_attached_count": 3030,
+          "original_attached": 3030,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 618.0,
+          "actual_attached_count": 3030,
+          "original_attached": 3030,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 630.0,
+          "actual_attached_count": 3018,
+          "original_attached": 3018,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.996039603960396,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 642.0,
+          "actual_attached_count": 2554,
+          "original_attached": 2554,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.8429042904290429,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 650.0,
+          "actual_attached_count": 1933,
+          "original_attached": 1933,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.637953795379538,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 654.0,
+          "actual_attached_count": 1622,
+          "original_attached": 1622,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.5353135313531353,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 666.0,
+          "actual_attached_count": 671,
+          "original_attached": 671,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.22145214521452145,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 674.0,
+          "actual_attached_count": 215,
+          "original_attached": 215,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.07095709570957096,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 678.0,
+          "actual_attached_count": 77,
+          "original_attached": 77,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.025412541254125412,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 690.0,
+          "actual_attached_count": 0,
+          "original_attached": 0,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 700.0,
+          "actual_attached_count": 0,
+          "original_attached": 0,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 702.0,
+          "actual_attached_count": 0,
+          "original_attached": 0,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 714.0,
+          "actual_attached_count": 0,
+          "original_attached": 0,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 726.0,
+          "actual_attached_count": 0,
+          "original_attached": 0,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 738.0,
+          "actual_attached_count": 0,
+          "original_attached": 0,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 750.0,
+          "actual_attached_count": 1067,
+          "original_attached": 0,
+          "replacement_attached": 1067,
+          "relative_open_lamina_area_proxy": 0.00016254921106547107,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 752.0,
+          "actual_attached_count": 1505,
+          "original_attached": 0,
+          "replacement_attached": 1505,
+          "relative_open_lamina_area_proxy": 0.0007819024032411688,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 762.0,
+          "actual_attached_count": 3030,
+          "original_attached": 0,
+          "replacement_attached": 3030,
+          "relative_open_lamina_area_proxy": 0.045248259087620396,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 765.0,
+          "actual_attached_count": 3030,
+          "original_attached": 0,
+          "replacement_attached": 3030,
+          "relative_open_lamina_area_proxy": 0.09056250647868727,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 774.0,
+          "actual_attached_count": 3030,
+          "original_attached": 0,
+          "replacement_attached": 3030,
+          "relative_open_lamina_area_proxy": 0.37057099315544273,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 786.0,
+          "actual_attached_count": 3030,
+          "original_attached": 0,
+          "replacement_attached": 3030,
+          "relative_open_lamina_area_proxy": 0.8706916725667644,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 791.0,
+          "actual_attached_count": 3030,
+          "original_attached": 0,
+          "replacement_attached": 3030,
+          "relative_open_lamina_area_proxy": 0.9707462044403544,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 798.0,
+          "actual_attached_count": 3030,
+          "original_attached": 0,
+          "replacement_attached": 3030,
+          "relative_open_lamina_area_proxy": 0.999989458554423,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 810.0,
+          "actual_attached_count": 3030,
+          "original_attached": 0,
+          "replacement_attached": 3030,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 812.0,
+          "actual_attached_count": 3030,
+          "original_attached": 0,
+          "replacement_attached": 3030,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 822.0,
+          "actual_attached_count": 3030,
+          "original_attached": 0,
+          "replacement_attached": 3030,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 834.0,
+          "actual_attached_count": 3030,
+          "original_attached": 0,
+          "replacement_attached": 3030,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 839.0,
+          "actual_attached_count": 3030,
+          "original_attached": 0,
+          "replacement_attached": 3030,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 840.0,
+          "actual_attached_count": 3030,
+          "original_attached": 0,
+          "replacement_attached": 3030,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        }
+      ]
+    },
+    "jac": {
+      "species": "Jacaranda cuspidifolia Mart.",
+      "scope": "Provisional visual interpretation only. User's reference explicitly asks species verification; photograph has no diagnostic close anatomy. Not claimed as identification of the pictured accession. Do not substitute Jacaranda mimosifolia or Fabaceae called jacaranda-do-cerrado.",
+      "source_hashes": {
+        "cerrado-jacaranda-study/v2-publish-source/cerrado-jacaranda-native-v2-dry-living-crown.author.json": "539a4c6aabd79b877c3fb2915fd41cd50673c32e545f7c31eb651651fd06abd3",
+        "cerrado-jacaranda-study/v2-additive-source/author_jacaranda_dry_crown_v2_reviewed.py": "ba9a30cdb3608ae7326e04d6a557226fe68ada3536e5058cc2b485ca0994a5f2",
+        "cerrado-jacaranda-study/specimen.json": "03dfda00ed5fc1269b7255455e7bd1b78a3453370a2580f85f0e4a139c2620b3",
+        "author_native_tree.py": "7fa6aea85a77d03c1e3a31a2ee1fb62489fa7381c3a58ddd4e65281a4c747837"
+      },
+      "source_original_actor_count": 6128,
+      "admitted_actual_adult_actor_count": 6077,
+      "source_protected_juvenile_or_early_axis_count": 51,
+      "stable_first_dry_retained_count": 940,
+      "source_existing_leaf_actors_added": 0,
+      "actual_source_event_sha256": "e3286c9657eca14d8c169e6e598ada4eb744144131a5590340a1aee21d95c4df",
+      "actual_source_actor_indices_sha256": "97f50ae098e483cd97832d471963df740e64539dda9eefd397e244511271f312",
+      "actual_source_event_file_sha256": "d461909b4e62bf5f4071b6f3207a494dfa25461cf0c890cfb7568de84ce12a93",
+      "quarter_frame_max_attached_shedding_count": 75,
+      "actual_old_age_and_clock_keys_preserved": [
+        1,
+        15,
+        30,
+        48,
+        70,
+        90,
+        108,
+        132,
+        154,
+        175,
+        198,
+        220,
+        245,
+        270,
+        290,
+        315,
+        338,
+        362,
+        380,
+        401,
+        425,
+        451,
+        462,
+        474,
+        486,
+        498,
+        510,
+        522,
+        534,
+        546,
+        558,
+        570,
+        582,
+        594,
+        606,
+        618,
+        630,
+        642,
+        654,
+        666,
+        678,
+        690,
+        702,
+        714,
+        726,
+        738,
+        750,
+        762,
+        774,
+        786,
+        798,
+        810,
+        822,
+        834,
+        840
+      ],
+      "source_quarter_frame_aggregate_rows": [
+        {
+          "frame": 451.0,
+          "actual_attached_count": 6077,
+          "original_attached": 6077,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 462.0,
+          "actual_attached_count": 3981,
+          "original_attached": 3981,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.6550929735066645,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 474.0,
+          "actual_attached_count": 1322,
+          "original_attached": 1322,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.21754155010696066,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 476.0,
+          "actual_attached_count": 974,
+          "original_attached": 974,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.16027645219680764,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 486.0,
+          "actual_attached_count": 940,
+          "original_attached": 940,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.15468158630903406,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 493.0,
+          "actual_attached_count": 940,
+          "original_attached": 940,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.15468158630903406,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 498.0,
+          "actual_attached_count": 940,
+          "original_attached": 940,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.15468158630903406,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 510.0,
+          "actual_attached_count": 940,
+          "original_attached": 940,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.15468158630903406,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 520.0,
+          "actual_attached_count": 940,
+          "original_attached": 940,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.15468158630903406,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 522.0,
+          "actual_attached_count": 940,
+          "original_attached": 940,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.15468158630903406,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 534.0,
+          "actual_attached_count": 940,
+          "original_attached": 940,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.15468158630903406,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 546.0,
+          "actual_attached_count": 2153,
+          "original_attached": 940,
+          "replacement_attached": 1213,
+          "relative_open_lamina_area_proxy": 0.15469588872147086,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 550.0,
+          "actual_attached_count": 3355,
+          "original_attached": 940,
+          "replacement_attached": 2415,
+          "relative_open_lamina_area_proxy": 0.1550515448675703,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 558.0,
+          "actual_attached_count": 5815,
+          "original_attached": 940,
+          "replacement_attached": 4875,
+          "relative_open_lamina_area_proxy": 0.1641023874824944,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 570.0,
+          "actual_attached_count": 6077,
+          "original_attached": 940,
+          "replacement_attached": 5137,
+          "relative_open_lamina_area_proxy": 0.26313354353382,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 582.0,
+          "actual_attached_count": 6077,
+          "original_attached": 940,
+          "replacement_attached": 5137,
+          "relative_open_lamina_area_proxy": 0.5446248549451227,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 594.0,
+          "actual_attached_count": 6077,
+          "original_attached": 940,
+          "replacement_attached": 5137,
+          "relative_open_lamina_area_proxy": 0.8771433804258376,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 600.0,
+          "actual_attached_count": 6077,
+          "original_attached": 940,
+          "replacement_attached": 5137,
+          "relative_open_lamina_area_proxy": 0.9668232363854713,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 606.0,
+          "actual_attached_count": 6077,
+          "original_attached": 940,
+          "replacement_attached": 5137,
+          "relative_open_lamina_area_proxy": 0.9977811506372329,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 618.0,
+          "actual_attached_count": 6077,
+          "original_attached": 940,
+          "replacement_attached": 5137,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 630.0,
+          "actual_attached_count": 6077,
+          "original_attached": 940,
+          "replacement_attached": 5137,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 642.0,
+          "actual_attached_count": 6077,
+          "original_attached": 940,
+          "replacement_attached": 5137,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 650.0,
+          "actual_attached_count": 6077,
+          "original_attached": 940,
+          "replacement_attached": 5137,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 654.0,
+          "actual_attached_count": 6077,
+          "original_attached": 940,
+          "replacement_attached": 5137,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 666.0,
+          "actual_attached_count": 6077,
+          "original_attached": 940,
+          "replacement_attached": 5137,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 674.0,
+          "actual_attached_count": 6077,
+          "original_attached": 940,
+          "replacement_attached": 5137,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 678.0,
+          "actual_attached_count": 6077,
+          "original_attached": 940,
+          "replacement_attached": 5137,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 690.0,
+          "actual_attached_count": 6077,
+          "original_attached": 940,
+          "replacement_attached": 5137,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 700.0,
+          "actual_attached_count": 6077,
+          "original_attached": 940,
+          "replacement_attached": 5137,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 702.0,
+          "actual_attached_count": 6077,
+          "original_attached": 940,
+          "replacement_attached": 5137,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 714.0,
+          "actual_attached_count": 6077,
+          "original_attached": 940,
+          "replacement_attached": 5137,
+          "relative_open_lamina_area_proxy": 1.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 726.0,
+          "actual_attached_count": 5563,
+          "original_attached": 854,
+          "replacement_attached": 4709,
+          "relative_open_lamina_area_proxy": 0.9154187921671878,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 738.0,
+          "actual_attached_count": 3979,
+          "original_attached": 607,
+          "replacement_attached": 3372,
+          "relative_open_lamina_area_proxy": 0.6547638637485601,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 750.0,
+          "actual_attached_count": 2249,
+          "original_attached": 335,
+          "replacement_attached": 1914,
+          "relative_open_lamina_area_proxy": 0.3700839229883166,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 752.0,
+          "actual_attached_count": 1947,
+          "original_attached": 294,
+          "replacement_attached": 1653,
+          "relative_open_lamina_area_proxy": 0.32038834951456313,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 762.0,
+          "actual_attached_count": 660,
+          "original_attached": 100,
+          "replacement_attached": 560,
+          "relative_open_lamina_area_proxy": 0.10860622017442817,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 765.0,
+          "actual_attached_count": 359,
+          "original_attached": 61,
+          "replacement_attached": 298,
+          "relative_open_lamina_area_proxy": 0.05907520157972684,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 774.0,
+          "actual_attached_count": 0,
+          "original_attached": 0,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 786.0,
+          "actual_attached_count": 0,
+          "original_attached": 0,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 791.0,
+          "actual_attached_count": 0,
+          "original_attached": 0,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 798.0,
+          "actual_attached_count": 0,
+          "original_attached": 0,
+          "replacement_attached": 0,
+          "relative_open_lamina_area_proxy": 0.0,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 810.0,
+          "actual_attached_count": 1852,
+          "original_attached": 0,
+          "replacement_attached": 1852,
+          "relative_open_lamina_area_proxy": 0.00025797028589534776,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 812.0,
+          "actual_attached_count": 2764,
+          "original_attached": 0,
+          "replacement_attached": 2764,
+          "relative_open_lamina_area_proxy": 0.0016356905217518622,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 822.0,
+          "actual_attached_count": 6077,
+          "original_attached": 0,
+          "replacement_attached": 6077,
+          "relative_open_lamina_area_proxy": 0.12324910778267938,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 834.0,
+          "actual_attached_count": 6077,
+          "original_attached": 0,
+          "replacement_attached": 6077,
+          "relative_open_lamina_area_proxy": 0.7512011946487307,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 839.0,
+          "actual_attached_count": 6077,
+          "original_attached": 0,
+          "replacement_attached": 6077,
+          "relative_open_lamina_area_proxy": 0.939277353977313,
+          "actual_mature_attached_not_scaled_down": true
+        },
+        {
+          "frame": 840.0,
+          "actual_attached_count": 6077,
+          "original_attached": 0,
+          "replacement_attached": 6077,
+          "relative_open_lamina_area_proxy": 0.9602413884558226,
+          "actual_mature_attached_not_scaled_down": true
+        }
+      ]
+    }
+  }
+}

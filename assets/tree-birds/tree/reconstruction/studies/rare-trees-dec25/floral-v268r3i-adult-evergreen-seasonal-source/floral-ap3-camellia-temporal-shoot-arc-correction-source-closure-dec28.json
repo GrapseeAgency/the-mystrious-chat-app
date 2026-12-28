@@ -1,0 +1,42 @@
+{
+  "actual_affected_source_axes": 2,
+  "actual_sampled_source_date_count": 74,
+  "checks": {
+    "2608": {
+      "actual_final_exact": true,
+      "actual_max_additional_tip_shift_m": 0.029032786397203966,
+      "actual_remaining_shrinks": [],
+      "pass_temporal": true
+    },
+    "2609": {
+      "actual_final_exact": true,
+      "actual_max_additional_tip_shift_m": 0.005603155257372183,
+      "actual_remaining_shrinks": [],
+      "pass_temporal": true
+    }
+  },
+  "files": {
+    "audit_floral_ap3_camellia_compact_shoot_temporal_dec28.py": {
+      "bytes": 3504,
+      "sha256": "9666ae2ee73d33306f83dc1a0916cac22faa467055552e2fff5f61a26ea0da8b"
+    },
+    "audit_floral_ap3_camellia_temporal_shoot_arc_correction_dec28.py": {
+      "bytes": 2874,
+      "sha256": "423d1e74cfbe51802e45830961b865131c7bf353b1071ff8dc9a7d54173db0de"
+    },
+    "floral-ap3-camellia-compact-shoot-temporal-dec28-proof.json": {
+      "bytes": 60685,
+      "sha256": "4ce2e48e9e2547eec4ca7c2e559eccdea6c992a1e718da2b47833afd9e4b9364"
+    },
+    "floral-ap3-camellia-temporal-shoot-arc-correction-dec28-proof.json": {
+      "bytes": 53635,
+      "sha256": "8384d968438f9a8d2bf3fe2d473592911604aab48fa4a0cefba3c734df363007"
+    },
+    "floral_ap3_camellia_temporal_shoot_arc_correction_dec28.py": {
+      "bytes": 2794,
+      "sha256": "87d95d5672f502f37a2c6b31369d33db7222ceca8b1fa796af7325892f0fec68"
+    }
+  },
+  "native_acceptance": false,
+  "scope": "Actual measured original Cam lateral branch earlier overshoot reduction on previous compact source, sampled dates only, protected ring order/dormant exact; temporal finite contacts and native separate."
+}

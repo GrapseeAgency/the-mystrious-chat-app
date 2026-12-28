@@ -1,0 +1,41 @@
+{
+  "actual_corrected_valves": 9,
+  "actual_local_checks": 72,
+  "actual_pair_tests": 142735,
+  "files": {
+    "audit_floral_ap3_rhodo_true_fruit_hinge_clearance_dec28.py": {
+      "bytes": 3762,
+      "sha256": "ca96a586369707c46e64ffed0da9401f5a7ca21b03e3e2b7f107560573b73f90"
+    },
+    "audit_floral_ap3_rhodo_true_fruit_opening_corrected_dec28.py": {
+      "bytes": 5475,
+      "sha256": "64aa8c4a52f80a4ce51e0cbdf40da73461c2f1ebe457b26d04e676fe58f58313"
+    },
+    "audit_floral_ap3_rhodo_true_fruit_opening_source_dec28.py": {
+      "bytes": 4961,
+      "sha256": "ddcb1c7747a897960e2e7e48f3c19a080152f9478342311625db11968c63a435"
+    },
+    "floral-ap3-rhodo-true-fruit-hinge-clearance-variant0-dec28-proof.json": {
+      "bytes": 5900,
+      "sha256": "4c135a4093fb611102b941f85058ca5a1ab3f2e230ba0469ce93eed9c402e571"
+    },
+    "floral-ap3-rhodo-true-fruit-opening-corrected-variant0-dec28-proof.json": {
+      "bytes": 23305,
+      "sha256": "6bebf5fad019b521fcdf0f8d4d77d75b0c1fda98c26399bed0fe345fc5978cda"
+    },
+    "floral-ap3-rhodo-true-fruit-opening-variant0-dec28-proof.json": {
+      "bytes": 24201,
+      "sha256": "1124e0c497c52ab5ec320c6cbbe44a57f70ab353f1ac30c945d6eff6de8ca95f"
+    },
+    "floral_ap3_rhodo_true_fruit_hinge_clearance_dec28.py": {
+      "bytes": 1385,
+      "sha256": "c5e3744b0e9ca3be33ccf0adb99bff7422c31fc96b3c968f691b2fc731b29fca"
+    },
+    "floral_ap3_rhodo_true_fruit_opening_source_dec28.py": {
+      "bytes": 762,
+      "sha256": "48c6f493622016cc494546fa7ad5ce774068508b3ce73d1779d0e50c52a1c14a"
+    }
+  },
+  "native_acceptance": false,
+  "scope": "Actual true Rhodo variant0 corrected valves neighbor-limited hinge angles, previous held preserved. Original delays, mature geometry and clocks unchanged; pair and source whole-role/support checks pass. Native, individual seed exit path and full scene separate."
+}

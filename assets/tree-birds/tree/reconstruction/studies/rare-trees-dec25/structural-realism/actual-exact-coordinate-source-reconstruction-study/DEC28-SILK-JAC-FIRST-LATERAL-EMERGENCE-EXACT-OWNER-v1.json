@@ -1,0 +1,1279 @@
+{
+  "scope": "Actual first-lateral existing source onset. Original owner scale zero at declared f31, source first nonzero f32. Parent material .09 sits very near original leaf .094/.07; independent authentic juvenile axillary attachment must be checked with actual leaves and parent/child topology, not merely existing root proof. No retiming, new branch or local source correction yet. Geometry archive is original pre-affine stored shape plus exact owner scale/translation. Late Jac physical field missing, no fabricated replacement.",
+  "actual_jac_missing_growth_field_sha256": "6aba40d0dd13e80b022234079f15525b11789d963681f6daecaac4c4301e7ef5",
+  "actual_silk_growth_field_sha256": "0292e27ec3a0583055c4a11907e1b8beba7ede6e9cbbfaa7342840f8c05588a2",
+  "actual_species_rows": {
+    "silk": {
+      "source_hashes": {
+        "persian-silk-tree/v4-structural-clean-native-source/persian-silk-tree-native-v4-living-junctions.author.json": "0a3e26294e3e515e4f386295730d66b7a4dd160e7cdacc31755472db6c856dbe",
+        "structural-realism/persian-jacaranda-reviewed-v4-v3/persian-v4-offline-precompute-attempt1/corrected-native-ring-arrays.npz": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a",
+        "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-system-owner-curve-source-silk-v1/owner-curve-archive-reconstruction-candidate.npz": "8cfdbb5879cce2fa9d2d55a3e165937af240affd9842c1b57f25b83494267486"
+      },
+      "scope": "Exact physical young affine source",
+      "actual_first_original_lateral_axis": {
+        "id": 451,
+        "parent": 0,
+        "parent_station": 0.09,
+        "born": 31,
+        "wood_mature_axis_tip": [
+          0.4702901406721635,
+          0.09970270097255707,
+          0.6727261001413519
+        ],
+        "mature_base_diameter_m": 0.06461702716722231,
+        "native_object": "451 \u2022 living axis depth 1",
+        "prior_native_mature_tip_and_base": [
+          [
+            0.459046870470047,
+            0.0930471122264862,
+            0.6814999580383301
+          ],
+          0.05460788666666667
+        ]
+      },
+      "actual_original_neighbor_leaf_stations": [
+        {
+          "axis": 0,
+          "station": 0.094,
+          "first": 1,
+          "name": "Leaf 0001 \u2022 000 axis actual station"
+        },
+        {
+          "axis": 0,
+          "station": 0.07,
+          "first": 1,
+          "name": "Leaf 0000 \u2022 000 axis actual station"
+        }
+      ],
+      "actual_actual_owner_first_nonzero_frame": 32,
+      "actual_root0_and_child_branch_source_dates": [
+        {
+          "frame": 30.0,
+          "actual_owner_scale": 0.0,
+          "actual_zero_visible_branch": true,
+          "actual_height_field_scale": 0.30000001192092896,
+          "actual_branch_base_offset_to_exact_station_m": 0.00038684688613700567
+        },
+        {
+          "frame": 31.0,
+          "actual_owner_scale": 0.0,
+          "actual_zero_visible_branch": true,
+          "actual_height_field_scale": 0.3055555671453476,
+          "actual_branch_base_offset_to_exact_station_m": 0.00026102062011291695
+        },
+        {
+          "frame": 31.5,
+          "actual_owner_scale": 0.009837962687015533,
+          "actual_height_field_scale": 0.3083333447575569,
+          "actual_source_root0_material_station_center_m": [
+            0.01569684435550395,
+            0.02215568713730935,
+            0.08465865742589461
+          ],
+          "actual_branch_base_center_m": [
+            0.01563643434895907,
+            0.022136820612304656,
+            0.08439718829893914
+          ],
+          "actual_branch_base_offset_to_exact_station_m": 0.0002690193654876226,
+          "actual_first_branch_extent_m": 3.5310576006737207e-05,
+          "actual_first_branch_base_radius_m": 1.463488562178951e-07,
+          "actual_parent_radius_at_lower_material_ring_m": 0.0026806138967817544,
+          "actual_child_to_parent_base_ratio": 5.4595276251308e-05,
+          "actual_extent_to_branch_radius": 241.27674735061942,
+          "actual_source_branch_radii_m": [
+            1.463488562178951e-07,
+            6.647347869714868e-08,
+            6.692407513940309e-09,
+            8.635396718912095e-09,
+            8.605102073949569e-09,
+            8.565089394390509e-09,
+            8.545433935689818e-09,
+            8.5549642413922e-09,
+            8.577527874644723e-09,
+            8.60614512408813e-09,
+            8.615437805668944e-09,
+            8.60748225355351e-09,
+            8.584251908390977e-09
+          ],
+          "actual_source_original_azimuth_rad": 0.3557686128282138,
+          "actual_both_material_fan_base_witnesses": [
+            {
+              "fan": 0,
+              "actual_material_socket_exits_m": [
+                0.002529220387562051
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            },
+            {
+              "fan": 1,
+              "actual_material_socket_exits_m": [
+                0.0025353804968356063
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            }
+          ],
+          "actual_owner_translated_original_pre_affine_sha256": "f4dbdd235012b8cdb27f0c3cc94bd7b56e82245e48d11c9dd058ec282922f259"
+        },
+        {
+          "frame": 32.0,
+          "actual_owner_scale": 0.019675925374031067,
+          "actual_height_field_scale": 0.31111112236976624,
+          "actual_source_root0_material_station_center_m": [
+            0.015996344730997633,
+            0.02225164061543918,
+            0.08552948269085552
+          ],
+          "actual_branch_base_center_m": [
+            0.01591947449486843,
+            0.02222766432087022,
+            0.08526439525401798
+          ],
+          "actual_branch_base_offset_to_exact_station_m": 0.0002770473697274732,
+          "actual_first_branch_extent_m": 9.429219558455213e-05,
+          "actual_first_branch_base_radius_m": 3.9062607902856895e-07,
+          "actual_parent_radius_at_lower_material_ring_m": 0.0027120355212811326,
+          "actual_child_to_parent_base_ratio": 0.00014403427829884837,
+          "actual_extent_to_branch_radius": 241.38735390899475,
+          "actual_source_branch_radii_m": [
+            3.9062607902856895e-07,
+            1.7753611856283297e-07,
+            1.7947939394916082e-08,
+            2.2122807732307245e-08,
+            2.204398319495931e-08,
+            2.194240625176417e-08,
+            2.1890981403292653e-08,
+            2.1915013438985786e-08,
+            2.197316576164288e-08,
+            2.204539685514209e-08,
+            2.207103155352166e-08,
+            2.2050143863146017e-08,
+            2.1990292416657595e-08
+          ],
+          "actual_source_original_azimuth_rad": 0.3556896481993864,
+          "actual_both_material_fan_base_witnesses": [
+            {
+              "fan": 0,
+              "actual_material_socket_exits_m": [
+                0.002562809859993315
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            },
+            {
+              "fan": 1,
+              "actual_material_socket_exits_m": [
+                0.0025691924218187866
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            }
+          ],
+          "actual_owner_translated_original_pre_affine_sha256": "a7fc94381431967320a42a4306e0624498213ca5bdd25292265c6e839f22dff4"
+        },
+        {
+          "frame": 33.0,
+          "actual_owner_scale": 0.07407407462596893,
+          "actual_height_field_scale": 0.3166666775941849,
+          "actual_source_root0_material_station_center_m": [
+            0.016595345481985012,
+            0.02244354757169883,
+            0.08727113464752578
+          ],
+          "actual_branch_base_center_m": [
+            0.016480041365428157,
+            0.0224075811724144,
+            0.08699877991721193
+          ],
+          "actual_branch_base_offset_to_exact_station_m": 0.00029793576538706356,
+          "actual_first_branch_extent_m": 0.0005339334404492536,
+          "actual_first_branch_base_radius_m": 2.2085262496730765e-06,
+          "actual_parent_radius_at_lower_material_ring_m": 0.0027748791448798564,
+          "actual_child_to_parent_base_ratio": 0.0007958999777515351,
+          "actual_extent_to_branch_radius": 241.7600608225918,
+          "actual_source_branch_radii_m": [
+            2.2085262496730765e-06,
+            1.0043224014540574e-06,
+            1.0219465856662011e-07,
+            1.19818682725874e-07,
+            1.193846323694704e-07,
+            1.1883995400480938e-07,
+            1.1855514280669343e-07,
+            1.1868305025985229e-07,
+            1.1900004739368743e-07,
+            1.193848911577367e-07,
+            1.1953447507458577e-07,
+            1.1941836869512397e-07,
+            1.1909222082666819e-07
+          ],
+          "actual_source_original_azimuth_rad": 0.35561072267465177,
+          "actual_both_material_fan_base_witnesses": [
+            {
+              "fan": 0,
+              "actual_material_socket_exits_m": [
+                0.002628926462864475
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            },
+            {
+              "fan": 1,
+              "actual_material_socket_exits_m": [
+                0.002635757316966023
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            }
+          ],
+          "actual_owner_translated_original_pre_affine_sha256": "89210edfc80ec33f548f346cbbc76b2e743a08f157e2e4d109d8f9b4ec55dca9"
+        },
+        {
+          "frame": 34.0,
+          "actual_owner_scale": 0.15625,
+          "actual_height_field_scale": 0.3222222328186035,
+          "actual_source_root0_material_station_center_m": [
+            0.01719434623297238,
+            0.022635454527958475,
+            0.08901278850652736
+          ],
+          "actual_branch_base_center_m": [
+            0.017040607075540892,
+            0.022587498193700803,
+            0.0887330714884079
+          ],
+          "actual_branch_base_offset_to_exact_station_m": 0.0003227648505473008,
+          "actual_first_branch_extent_m": 0.0015058086991562394,
+          "actual_first_branch_base_radius_m": 6.216866676683638e-06,
+          "actual_parent_radius_at_lower_material_ring_m": 0.0028377232816774174,
+          "actual_child_to_parent_base_ratio": 0.0021907938370258435,
+          "actual_extent_to_branch_radius": 242.21344569021815,
+          "actual_source_branch_radii_m": [
+            6.216866676683638e-06,
+            2.827731402809853e-06,
+            2.8891133140110363e-07,
+            3.2980393947649346e-07,
+            3.285987509426344e-07,
+            3.271075292335873e-07,
+            3.2631435464931304e-07,
+            3.266631239122031e-07,
+            3.275386573731046e-07,
+            3.285886164094814e-07,
+            3.2901610324564333e-07,
+            3.2869215279514486e-07,
+            3.2779150708133614e-07
+          ],
+          "actual_source_original_azimuth_rad": 0.3555712745672511,
+          "actual_both_material_fan_base_witnesses": [
+            {
+              "fan": 0,
+              "actual_material_socket_exits_m": [
+                0.002693632778903469
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            },
+            {
+              "fan": 1,
+              "actual_material_socket_exits_m": [
+                0.0027009157987439034
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            }
+          ],
+          "actual_owner_translated_original_pre_affine_sha256": "499cb1d012f2b013bd0fe63a0a13bcffa0dcf1ba3ed00a9a421af3363ad15668"
+        },
+        {
+          "frame": 36.0,
+          "actual_owner_scale": 0.37615740299224854,
+          "actual_height_field_scale": 0.3333333432674408,
+          "actual_source_root0_material_station_center_m": [
+            0.018392347734947124,
+            0.023019268440477778,
+            0.09249610193152435
+          ],
+          "actual_branch_base_center_m": [
+            0.01816174014779279,
+            0.02294733382099357,
+            0.09220139261411021
+          ],
+          "actual_branch_base_offset_to_exact_station_m": 0.0003810617148234522,
+          "actual_first_branch_extent_m": 0.005467885842757195,
+          "actual_first_branch_base_radius_m": 2.2481697975169883e-05,
+          "actual_parent_radius_at_lower_material_ring_m": 0.0029634131632996583,
+          "actual_child_to_parent_base_ratio": 0.007586420366081282,
+          "actual_extent_to_branch_radius": 243.21498530921693,
+          "actual_source_branch_radii_m": [
+            2.2481697975169883e-05,
+            1.0226646931223103e-05,
+            1.0496101775665084e-06,
+            1.1650088413179946e-06,
+            1.1607130306132781e-06,
+            1.155474984846295e-06,
+            1.152639112446929e-06,
+            1.153858947637193e-06,
+            1.156962741856167e-06,
+            1.1606372079939971e-06,
+            1.1622053995950337e-06,
+            1.1610449641539402e-06,
+            1.15785273915331e-06
+          ],
+          "actual_source_original_azimuth_rad": 0.3555318362252201,
+          "actual_both_material_fan_base_witnesses": [
+            {
+              "fan": 0,
+              "actual_material_socket_exits_m": [
+                0.0028188970556114108
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            },
+            {
+              "fan": 1,
+              "actual_material_socket_exits_m": [
+                0.0028270931102372756
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            }
+          ],
+          "actual_owner_translated_original_pre_affine_sha256": "db83cbe15d2390712492275b1a2ff07a9f942c9e420b59693800fd4924899cbe"
+        },
+        {
+          "frame": 40.0,
+          "actual_owner_scale": 0.84375,
+          "actual_height_field_scale": 0.35555556416511536,
+          "actual_source_root0_material_station_center_m": [
+            0.020788350738896608,
+            0.023786896265516375,
+            0.09946275160949386
+          ],
+          "actual_branch_base_center_m": [
+            0.02040400515860793,
+            0.023667004774324596,
+            0.09913699556994976
+          ],
+          "actual_branch_base_offset_to_exact_station_m": 0.0005178923556561585,
+          "actual_first_branch_extent_m": 0.02067632132765581,
+          "actual_first_branch_base_radius_m": 8.42599734143021e-05,
+          "actual_parent_radius_at_lower_material_ring_m": 0.0032147998637626937,
+          "actual_child_to_parent_base_ratio": 0.026210021458593014,
+          "actual_extent_to_branch_radius": 245.3872282393369,
+          "actual_source_branch_radii_m": [
+            8.42599734143021e-05,
+            3.8318206560709416e-05,
+            3.947537517119621e-06,
+            4.277730891954711e-06,
+            4.2618394398190944e-06,
+            4.242696612641082e-06,
+            4.232179649450066e-06,
+            4.236621511584858e-06,
+            4.248051895590214e-06,
+            4.261438663577044e-06,
+            4.267374524291001e-06,
+            4.263064354835086e-06,
+            4.251310107268199e-06
+          ],
+          "actual_source_original_azimuth_rad": 0.35550029258029164,
+          "actual_both_material_fan_base_witnesses": [
+            {
+              "fan": 0,
+              "actual_material_socket_exits_m": [
+                0.003053838880013711
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            },
+            {
+              "fan": 1,
+              "actual_material_socket_exits_m": [
+                0.003063877760030833
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            }
+          ],
+          "actual_owner_translated_original_pre_affine_sha256": "f13f32e2f7dcbd0fc321be3051ede5730e98801afccd37d557314f13ad846a60"
+        },
+        {
+          "frame": 43.5,
+          "actual_owner_scale": 1.0,
+          "actual_height_field_scale": 0.3750000074505806,
+          "actual_source_root0_material_station_center_m": [
+            0.022884853367352416,
+            0.024458570612425155,
+            0.10555859504581541
+          ],
+          "actual_branch_base_center_m": [
+            0.02236598717387427,
+            0.02429671644825827,
+            0.10520450129546131
+          ],
+          "actual_branch_base_offset_to_exact_station_m": 0.0006486919771605723,
+          "actual_first_branch_extent_m": 0.03342659350163473,
+          "actual_first_branch_base_radius_m": 0.0001351114205047077,
+          "actual_parent_radius_at_lower_material_ring_m": 0.0034347716041406985,
+          "actual_child_to_parent_base_ratio": 0.03933636237758216,
+          "actual_extent_to_branch_radius": 247.4002077453552,
+          "actual_source_branch_radii_m": [
+            0.0001351114205047077,
+            6.141849915861776e-05,
+            6.335637764826448e-06,
+            6.796078821898524e-06,
+            6.770757206014922e-06,
+            6.740402089518781e-06,
+            6.723627732279142e-06,
+            6.730661019752597e-06,
+            6.748841969175061e-06,
+            6.770042966701219e-06,
+            6.779585911403309e-06,
+            6.772707109927741e-06,
+            6.754012165389647e-06
+          ],
+          "actual_source_original_azimuth_rad": 0.35548802729411233,
+          "actual_both_material_fan_base_witnesses": [
+            {
+              "fan": 0,
+              "actual_material_socket_exits_m": [
+                0.003244334038190703
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            },
+            {
+              "fan": 1,
+              "actual_material_socket_exits_m": [
+                0.0032559822291551256
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            }
+          ],
+          "actual_owner_translated_original_pre_affine_sha256": "39f13ac15eeb8ce255a4bd150116d5828340d84c6e69a1c386161809b18d78bf"
+        },
+        {
+          "frame": 48.0,
+          "actual_owner_scale": 1.0,
+          "actual_height_field_scale": 0.4000000059604645,
+          "actual_source_root0_material_station_center_m": [
+            0.025580356746795582,
+            0.02532215191559358,
+            0.11339614227733501
+          ],
+          "actual_branch_base_center_m": [
+            0.024888535453514618,
+            0.02510634572668509,
+            0.11300401159314152
+          ],
+          "actual_branch_base_offset_to_exact_station_m": 0.000823987552390328,
+          "actual_first_branch_extent_m": 0.0451874775186413,
+          "actual_first_branch_base_radius_m": 0.0001806713776421094,
+          "actual_parent_radius_at_lower_material_ring_m": 0.0037176053397530075,
+          "actual_child_to_parent_base_ratio": 0.048598858977890576,
+          "actual_extent_to_branch_radius": 250.10866750655347,
+          "actual_source_branch_radii_m": [
+            0.0001806713776421094,
+            8.207809078625716e-05,
+            8.472782808440848e-06,
+            9.015447377519922e-06,
+            8.98178494705159e-06,
+            8.941571845529498e-06,
+            8.919256304579213e-06,
+            8.928563841744472e-06,
+            8.952702569102342e-06,
+            8.980763106461002e-06,
+            8.993530429502169e-06,
+            8.98437533265894e-06,
+            8.959555264806918e-06
+          ],
+          "actual_source_original_azimuth_rad": 0.35547926695366844,
+          "actual_both_material_fan_base_witnesses": [
+            {
+              "fan": 0,
+              "actual_material_socket_exits_m": [
+                0.003472339391615759
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            },
+            {
+              "fan": 1,
+              "actual_material_socket_exits_m": [
+                0.003486027422997155
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            }
+          ],
+          "actual_owner_translated_original_pre_affine_sha256": "2f1013f595c3b284e6ad6f35758467a288b3cb476fad3d4302958201034f2a37"
+        },
+        {
+          "frame": 56.0,
+          "actual_owner_scale": 1.0,
+          "actual_height_field_scale": 0.45454546267336066,
+          "actual_source_root0_material_station_center_m": [
+            0.02820031956726712,
+            0.026624278684785542,
+            0.13049584893765132
+          ],
+          "actual_branch_base_center_m": [
+            0.02738001052875164,
+            0.026368201671799353,
+            0.1299674054236937
+          ],
+          "actual_branch_base_offset_to_exact_station_m": 0.001008828480314664,
+          "actual_first_branch_extent_m": 0.09111744603522408,
+          "actual_first_branch_base_radius_m": 0.0003771964889636034,
+          "actual_parent_radius_at_lower_material_ring_m": 0.004386322433029961,
+          "actual_child_to_parent_base_ratio": 0.08599378972307915,
+          "actual_extent_to_branch_radius": 241.5649368465257,
+          "actual_source_branch_radii_m": [
+            0.0003771964889636034,
+            0.00022203780462086138,
+            0.00012466408815578256,
+            6.092169528211526e-05,
+            7.078646144734263e-06,
+            1.1488712875679342e-05,
+            1.1460013651803333e-05,
+            1.1471775185177524e-05,
+            1.1503244494890645e-05,
+            1.1538858435786355e-05,
+            1.1555021093550472e-05,
+            1.1543576742662013e-05,
+            1.1510923469881671e-05
+          ],
+          "actual_source_original_azimuth_rad": 0.37167891461266467,
+          "actual_both_material_fan_base_witnesses": [
+            {
+              "fan": 0,
+              "actual_material_socket_exits_m": [
+                0.00410689888003631
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            },
+            {
+              "fan": 1,
+              "actual_material_socket_exits_m": [
+                0.004124953510275101
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            }
+          ],
+          "actual_owner_translated_original_pre_affine_sha256": "e4a70fb9bc2bee91bff88e46fc5fef79bbbde1e321169fec4b786553385eb245"
+        },
+        {
+          "frame": 70.0,
+          "actual_owner_scale": 1.0,
+          "actual_height_field_scale": 0.550000011920929,
+          "actual_source_root0_material_station_center_m": [
+            0.032785254503092304,
+            0.02890300053087148,
+            0.16042046973173926
+          ],
+          "actual_branch_base_center_m": [
+            0.03174009191041643,
+            0.02857644957574931,
+            0.1596056383976072
+          ],
+          "actual_branch_base_offset_to_exact_station_m": 0.0013648994375057863,
+          "actual_first_branch_extent_m": 0.1786944545302627,
+          "actual_first_branch_base_radius_m": 0.0007309566242979335,
+          "actual_parent_radius_at_lower_material_ring_m": 0.005556735434765728,
+          "actual_child_to_parent_base_ratio": 0.13154425523387378,
+          "actual_extent_to_branch_radius": 244.46656421219862,
+          "actual_source_branch_radii_m": [
+            0.0007309566242979335,
+            0.0004728276549388403,
+            0.00033106827839190773,
+            0.0001715455433941092,
+            1.4984866750536013e-05,
+            1.5946209896790113e-05,
+            1.5906339597428632e-05,
+            1.5922395319025403e-05,
+            1.5966693460203573e-05,
+            1.601552575850218e-05,
+            1.6037629982505343e-05,
+            1.602218023166045e-05,
+            1.597581865322183e-05
+          ],
+          "actual_source_original_azimuth_rad": 0.38735627189019634,
+          "actual_both_material_fan_base_witnesses": [
+            {
+              "fan": 0,
+              "actual_material_socket_exits_m": [
+                0.005215704780611224
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            },
+            {
+              "fan": 1,
+              "actual_material_socket_exits_m": [
+                0.005241444142217618
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            }
+          ],
+          "actual_owner_translated_original_pre_affine_sha256": "68264c53e02eafed4ef03ac84aa2e156fe8b37bde4bb84b2853e6b61649d750b"
+        }
+      ]
+    },
+    "jac": {
+      "source_hashes": {
+        "cerrado-jacaranda-study/v2-publish-source/cerrado-jacaranda-native-v2-dry-living-crown.author.json": "539a4c6aabd79b877c3fb2915fd41cd50673c32e545f7c31eb651651fd06abd3",
+        "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-system-corrected-ring-source-jac-v1/corrected-coordinate-reconstruction-candidate.npz": "1a7a9cc556120b3955de5448dfd9f109b86901be4668e6556b785244cc0be849",
+        "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-system-owner-curve-source-jac-v1/owner-curve-archive-reconstruction-candidate.npz": "92b3945a8f82474f5187d6588b6fa3a02508ec5be76fea6227a98fa5aace019b"
+      },
+      "scope": "Exact corrected and owner pre-affine numeric source only; Jac original whole growth field absent; no claimed physical world scale",
+      "actual_first_original_lateral_axis": {
+        "id": 583,
+        "parent": 0,
+        "parent_station": 0.09,
+        "born": 31,
+        "wood_mature_axis_tip": [
+          0.46890074014663696,
+          0.09698864817619324,
+          0.7057999968528748
+        ],
+        "mature_base_diameter_m": 0.05460788666666667,
+        "native_object": "583 \u2022 living axis depth 1"
+      },
+      "actual_original_neighbor_leaf_stations": [
+        {
+          "axis": 0,
+          "station": 0.094,
+          "first": 1,
+          "name": "Leaf 0001 \u2022 000 axis actual station"
+        },
+        {
+          "axis": 0,
+          "station": 0.07,
+          "first": 1,
+          "name": "Leaf 0000 \u2022 000 axis actual station"
+        }
+      ],
+      "actual_actual_owner_first_nonzero_frame": 32,
+      "actual_root0_and_child_branch_source_dates": [
+        {
+          "frame": 30.0,
+          "actual_owner_scale": 0.0,
+          "actual_zero_visible_branch": true,
+          "actual_height_field_scale": null,
+          "actual_branch_base_offset_to_exact_station_m": 0.0014554435067734345
+        },
+        {
+          "frame": 31.0,
+          "actual_owner_scale": 0.0,
+          "actual_zero_visible_branch": true,
+          "actual_height_field_scale": null,
+          "actual_branch_base_offset_to_exact_station_m": 0.0007324935019721001
+        },
+        {
+          "frame": 31.5,
+          "actual_owner_scale": 0.007288629654794931,
+          "actual_height_field_scale": null,
+          "actual_source_root0_material_station_center_m": [
+            0.005953211995431711,
+            0.013796929898812916,
+            0.3257914165475152
+          ],
+          "actual_branch_base_center_m": [
+            0.0058977375872386545,
+            0.013781390762625316,
+            0.3250572049744305
+          ],
+          "actual_branch_base_offset_to_exact_station_m": 0.0007364682673199846,
+          "actual_first_branch_extent_m": 3.8216232470612084e-05,
+          "actual_first_branch_base_radius_m": 1.203722769217272e-07,
+          "actual_parent_radius_at_lower_material_ring_m": 0.0023318997746247625,
+          "actual_child_to_parent_base_ratio": 5.161983299264948e-05,
+          "actual_extent_to_branch_radius": 317.4836718878585,
+          "actual_source_branch_radii_m": [
+            1.203722769217272e-07,
+            5.388650667134022e-08,
+            5.363118147981031e-09,
+            6.3975867087920624e-09,
+            6.374069685343692e-09,
+            6.34595794675666e-09,
+            6.331824453541571e-09,
+            6.337664209255339e-09,
+            6.355213530684359e-09,
+            6.375216761338409e-09,
+            6.38482617318192e-09,
+            6.3773495907471366e-09,
+            6.35930299643692e-09
+          ],
+          "actual_source_original_azimuth_rad": 0.33096515666964366,
+          "actual_both_material_fan_base_witnesses": [
+            {
+              "fan": 0,
+              "actual_material_socket_exits_m": [
+                0.0022173477023761734
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            },
+            {
+              "fan": 1,
+              "actual_material_socket_exits_m": [
+                0.0022228092420882735
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            }
+          ],
+          "actual_owner_translated_original_pre_affine_sha256": "7c0520a80f3ab4aed2553bc36ac50f0a2bdf22d12c585f4b83641864d05e77d7"
+        },
+        {
+          "frame": 32.0,
+          "actual_owner_scale": 0.014577259309589863,
+          "actual_height_field_scale": null,
+          "actual_source_root0_material_station_center_m": [
+            0.006246130183254456,
+            0.013846237400565486,
+            0.32579126784295753
+          ],
+          "actual_branch_base_center_m": [
+            0.006174838058583303,
+            0.013825948053033802,
+            0.3250543588461288
+          ],
+          "actual_branch_base_offset_to_exact_station_m": 0.0007406275003471625,
+          "actual_first_branch_extent_m": 0.00010188355233383898,
+          "actual_first_branch_base_radius_m": 3.211781665072605e-07,
+          "actual_parent_radius_at_lower_material_ring_m": 0.0023591330593542652,
+          "actual_child_to_parent_base_ratio": 0.0001361424550572711,
+          "actual_extent_to_branch_radius": 317.2181765709651,
+          "actual_source_branch_radii_m": [
+            3.211781665072605e-07,
+            1.438699066183951e-07,
+            1.4346593410154716e-08,
+            1.6389734217579568e-08,
+            1.6328868680081762e-08,
+            1.6257027388343536e-08,
+            1.6220406899571323e-08,
+            1.623464000442406e-08,
+            1.6280116691741707e-08,
+            1.63311790078647e-08,
+            1.6355560840168847e-08,
+            1.6336808163032022e-08,
+            1.629051682954798e-08
+          ],
+          "actual_source_original_azimuth_rad": 0.33088577357569715,
+          "actual_both_material_fan_base_witnesses": [
+            {
+              "fan": 0,
+              "actual_material_socket_exits_m": [
+                0.002244308836358886
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            },
+            {
+              "fan": 1,
+              "actual_material_socket_exits_m": [
+                0.0022499355074816125
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            }
+          ],
+          "actual_owner_translated_original_pre_affine_sha256": "d27fe69ebb292b0ad05c59c9aa627a0dee93096b475cf025394cc973c7550f08"
+        },
+        {
+          "frame": 33.0,
+          "actual_owner_scale": 0.05539358779788017,
+          "actual_height_field_scale": null,
+          "actual_source_root0_material_station_center_m": [
+            0.0068319665588999455,
+            0.013944852404070628,
+            0.3257909704338421
+          ],
+          "actual_branch_base_center_m": [
+            0.006725028650703602,
+            0.01391441696117805,
+            0.3250487201900833
+          ],
+          "actual_branch_base_offset_to_exact_station_m": 0.0007505314495432295,
+          "actual_first_branch_extent_m": 0.0005805858767784034,
+          "actual_first_branch_base_radius_m": 1.8317798369394386e-06,
+          "actual_parent_radius_at_lower_material_ring_m": 0.0024136071463199873,
+          "actual_child_to_parent_base_ratio": 0.0007589386863277823,
+          "actual_extent_to_branch_radius": 316.9517783034743,
+          "actual_source_branch_radii_m": [
+            1.8317798369394386e-06,
+            8.210585401951771e-07,
+            8.220748130947991e-08,
+            8.959965689407721e-08,
+            8.92632481448884e-08,
+            8.887155564464568e-08,
+            8.866891109270534e-08,
+            8.874240413377302e-08,
+            8.89940887607672e-08,
+            8.927215020917986e-08,
+            8.940404039297778e-08,
+            8.930390360361187e-08,
+            8.90504904906341e-08
+          ],
+          "actual_source_original_azimuth_rad": 0.3308063721058071,
+          "actual_both_material_fan_base_witnesses": [
+            {
+              "fan": 0,
+              "actual_material_socket_exits_m": [
+                0.0022982508298989954
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            },
+            {
+              "fan": 1,
+              "actual_material_socket_exits_m": [
+                0.002304208717336482
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            }
+          ],
+          "actual_owner_translated_original_pre_affine_sha256": "9699a4775c630072a5a3058a94c4be96ef3a8422fa6e45bac7306b33a814478e"
+        },
+        {
+          "frame": 34.0,
+          "actual_owner_scale": 0.11807580292224884,
+          "actual_height_field_scale": null,
+          "actual_source_root0_material_station_center_m": [
+            0.0074178029345454335,
+            0.014043467407575765,
+            0.3257906730247266
+          ],
+          "actual_branch_base_center_m": [
+            0.00727521965645789,
+            0.014002886593644381,
+            0.32504307550955613
+          ],
+          "actual_branch_base_offset_to_exact_station_m": 0.000762154077820591,
+          "actual_first_branch_extent_m": 0.001649873240292734,
+          "actual_first_branch_base_radius_m": 5.2076310289643074e-06,
+          "actual_parent_radius_at_lower_material_ring_m": 0.0024680907034747967,
+          "actual_child_to_parent_base_ratio": 0.0021099836491554154,
+          "actual_extent_to_branch_radius": 316.81838269960156,
+          "actual_source_branch_radii_m": [
+            5.2076310289643074e-06,
+            2.3349733516747114e-06,
+            2.3444099695305224e-07,
+            2.4922062713237606e-07,
+            2.4827947398266007e-07,
+            2.471915413090152e-07,
+            2.4662426149025184e-07,
+            2.468222856823498e-07,
+            2.47526895868864e-07,
+            2.482987110938867e-07,
+            2.4866348732528125e-07,
+            2.4838848470012167e-07,
+            2.476831042680208e-07
+          ],
+          "actual_source_original_azimuth_rad": 0.33076666447803327,
+          "actual_both_material_fan_base_witnesses": [
+            {
+              "fan": 0,
+              "actual_material_socket_exits_m": [
+                0.002352215353913163
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            },
+            {
+              "fan": 1,
+              "actual_material_socket_exits_m": [
+                0.002358505788847387
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            }
+          ],
+          "actual_owner_translated_original_pre_affine_sha256": "b0a26e5d5a19833e6888dddb6c8e686f1cad9405a43e787ddec2831a2abee272"
+        },
+        {
+          "frame": 36.0,
+          "actual_owner_scale": 0.29154518246650696,
+          "actual_height_field_scale": null,
+          "actual_source_root0_material_station_center_m": [
+            0.008589475685836411,
+            0.014240697414586041,
+            0.3257900782064958
+          ],
+          "actual_branch_base_center_m": [
+            0.008375600676158544,
+            0.014179825794304433,
+            0.3250317770417783
+          ],
+          "actual_branch_base_offset_to_exact_station_m": 0.0007902332126228943,
+          "actual_first_branch_extent_m": 0.006109852949718586,
+          "actual_first_branch_base_radius_m": 1.929317048979483e-05,
+          "actual_parent_radius_at_lower_material_ring_m": 0.002577083825174431,
+          "actual_child_to_parent_base_ratio": 0.007486434977911114,
+          "actual_extent_to_branch_radius": 316.68475396256963,
+          "actual_source_branch_radii_m": [
+            1.929317048979483e-05,
+            8.65342043135307e-06,
+            8.717087920042484e-07,
+            9.029244295519488e-07,
+            8.994940683479008e-07,
+            8.955583862174477e-07,
+            8.934894138380292e-07,
+            8.941826485078613e-07,
+            8.967526715444667e-07,
+            8.995428591526053e-07,
+            9.008565886883076e-07,
+            8.998736026602429e-07,
+            8.973160684879947e-07
+          ],
+          "actual_source_original_azimuth_rad": 0.33072695225415544,
+          "actual_both_material_fan_base_witnesses": [
+            {
+              "fan": 0,
+              "actual_material_socket_exits_m": [
+                0.0024601864746207867
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            },
+            {
+              "fan": 1,
+              "actual_material_socket_exits_m": [
+                0.0024671462407357078
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            }
+          ],
+          "actual_owner_translated_original_pre_affine_sha256": "1bdb4b29a3f192c682e92fbb41066cc22f9dfa4193a9209370cb8d99d83e1dae"
+        },
+        {
+          "frame": 40.0,
+          "actual_owner_scale": 0.7084547877311707,
+          "actual_height_field_scale": null,
+          "actual_source_root0_material_station_center_m": [
+            0.010932821188418365,
+            0.014635157428606596,
+            0.32578888857003413
+          ],
+          "actual_branch_base_center_m": [
+            0.010576363505978119,
+            0.014533703299134055,
+            0.3250091934032971
+          ],
+          "actual_branch_base_offset_to_exact_station_m": 0.0008632957620600251,
+          "actual_first_branch_extent_m": 0.02474234971742759,
+          "actual_first_branch_base_radius_m": 7.815569760903877e-05,
+          "actual_parent_radius_at_lower_material_ring_m": 0.0027951598941959653,
+          "actual_child_to_parent_base_ratio": 0.02796108293172275,
+          "actual_extent_to_branch_radius": 316.57768370512395,
+          "actual_source_branch_radii_m": [
+            7.815569760903877e-05,
+            3.5063880882089276e-05,
+            3.54276546462478e-06,
+            3.5916716476351854e-06,
+            3.577958148393701e-06,
+            3.5623222156380093e-06,
+            3.554046763976551e-06,
+            3.5567241537531563e-06,
+            3.5670043003243076e-06,
+            3.5780829868630842e-06,
+            3.583282763965821e-06,
+            3.579416824076224e-06,
+            3.569236963655925e-06
+          ],
+          "actual_source_original_azimuth_rad": 0.330695179165423,
+          "actual_both_material_fan_base_witnesses": [
+            {
+              "fan": 0,
+              "actual_material_socket_exits_m": [
+                0.0026760988009179284
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            },
+            {
+              "fan": 1,
+              "actual_material_socket_exits_m": [
+                0.0026844155373259193
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            }
+          ],
+          "actual_owner_translated_original_pre_affine_sha256": "deccb3dad09a26e12b6f03f0646fd7030482cb4a5681a072890877961efaa603"
+        },
+        {
+          "frame": 43.5,
+          "actual_owner_scale": 0.9650145769119263,
+          "actual_height_field_scale": null,
+          "actual_source_root0_material_station_center_m": [
+            0.012983248503177575,
+            0.01498030994087458,
+            0.32578784763813023
+          ],
+          "actual_branch_base_center_m": [
+            0.012496417049570115,
+            0.014842444123041372,
+            0.32498950267301313
+          ],
+          "actual_branch_base_offset_to_exact_station_m": 0.0009451806871049588,
+          "actual_first_branch_extent_m": 0.04549660667403427,
+          "actual_first_branch_base_radius_m": 0.00014373280108130796,
+          "actual_parent_radius_at_lower_material_ring_m": 0.0029860576519578287,
+          "actual_child_to_parent_base_ratio": 0.04813463698099352,
+          "actual_extent_to_branch_radius": 316.5360052247042,
+          "actual_source_branch_radii_m": [
+            0.00014373280108130796,
+            6.449117330558455e-05,
+            6.52414926476721e-06,
+            6.558079083840432e-06,
+            6.53298981857278e-06,
+            6.504454170828356e-06,
+            6.489310825528937e-06,
+            6.4941411309941585e-06,
+            6.512953324002607e-06,
+            6.533167346667556e-06,
+            6.54264275434385e-06,
+            6.5356160677108695e-06,
+            6.517023835626295e-06
+          ],
+          "actual_source_original_azimuth_rad": 0.3306828221696739,
+          "actual_both_material_fan_base_witnesses": [
+            {
+              "fan": 0,
+              "actual_material_socket_exits_m": [
+                0.002864680705033468
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            },
+            {
+              "fan": 1,
+              "actual_material_socket_exits_m": [
+                0.0028742063393658317
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            }
+          ],
+          "actual_owner_translated_original_pre_affine_sha256": "ad7aa04020dd1c417b781d1a72dd3d0d5504da7cc8520df15c7e5c9ddb6605d1"
+        },
+        {
+          "frame": 48.0,
+          "actual_owner_scale": 1.0,
+          "actual_height_field_scale": null,
+          "actual_source_root0_material_station_center_m": [
+            0.015619512193582274,
+            0.0154240774566477,
+            0.32578650929711084
+          ],
+          "actual_branch_base_center_m": [
+            0.014977889474142681,
+            0.015241459520025686,
+            0.3249640410596674
+          ],
+          "actual_branch_base_offset_to_exact_station_m": 0.001059000956789192,
+          "actual_first_branch_extent_m": 0.0628595711857146,
+          "actual_first_branch_base_radius_m": 0.0001986045359630214,
+          "actual_parent_radius_at_lower_material_ring_m": 0.00323158641574324,
+          "actual_child_to_parent_base_ratio": 0.06145728766388068,
+          "actual_extent_to_branch_radius": 316.5062211742161,
+          "actual_source_branch_radii_m": [
+            0.0001986045359630214,
+            8.911808086981021e-05,
+            9.023774290794929e-06,
+            9.015116234672143e-06,
+            8.980577762782985e-06,
+            8.941365119415074e-06,
+            8.920515306284068e-06,
+            8.927097304549734e-06,
+            8.952998927070364e-06,
+            8.980771693313485e-06,
+            8.993778322964932e-06,
+            8.984151017604887e-06,
+            8.958588389201151e-06
+          ],
+          "actual_source_original_azimuth_rad": 0.3306739954716952,
+          "actual_both_material_fan_base_witnesses": [
+            {
+              "fan": 0,
+              "actual_material_socket_exits_m": [
+                0.003106121469055494
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            },
+            {
+              "fan": 1,
+              "actual_material_socket_exits_m": [
+                0.003117232688039039
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            }
+          ],
+          "actual_owner_translated_original_pre_affine_sha256": "6236f3b4e124cd0bbf3bd4633342e71fe296b007d6a0f918023d56052db81d54"
+        },
+        {
+          "frame": 56.0,
+          "actual_owner_scale": 1.0,
+          "actual_height_field_scale": null,
+          "actual_source_root0_material_station_center_m": [
+            0.01931259759386216,
+            0.016567790497186756,
+            0.32578396385366265
+          ],
+          "actual_branch_base_center_m": [
+            0.018551595678383655,
+            0.01635102565931387,
+            0.3248084561883911
+          ],
+          "actual_branch_base_offset_to_exact_station_m": 0.0012560756805636984,
+          "actual_first_branch_extent_m": 0.12204416883878412,
+          "actual_first_branch_base_radius_m": 0.00042050485091698286,
+          "actual_parent_radius_at_lower_material_ring_m": 0.003812689943996155,
+          "actual_child_to_parent_base_ratio": 0.11029085949649593,
+          "actual_extent_to_branch_radius": 290.2324873842618,
+          "actual_source_branch_radii_m": [
+            0.00042050485091698286,
+            0.0002444955273488212,
+            0.00013391558877501173,
+            6.529580490215058e-05,
+            7.336539924810423e-06,
+            1.1488448672604568e-05,
+            1.1460814954722838e-05,
+            1.1469854879188992e-05,
+            1.1503535966000087e-05,
+            1.153879937868234e-05,
+            1.1554640877758633e-05,
+            1.1542961899414313e-05,
+            1.151070039941385e-05
+          ],
+          "actual_source_original_azimuth_rad": 0.3457061406668536,
+          "actual_both_material_fan_base_witnesses": [
+            {
+              "fan": 0,
+              "actual_material_socket_exits_m": [
+                0.0036754912139911025
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            },
+            {
+              "fan": 1,
+              "actual_material_socket_exits_m": [
+                0.0036902609287794087
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            }
+          ],
+          "actual_owner_translated_original_pre_affine_sha256": "87cee0dcbaa4e964450e006f87e7c6eedf33ee212ad451ee8f1b1353ac85be6d"
+        },
+        {
+          "frame": 70.0,
+          "actual_owner_scale": 1.0,
+          "actual_height_field_scale": null,
+          "actual_source_root0_material_station_center_m": [
+            0.025775497044351964,
+            0.018569288318130105,
+            0.3257795093276284
+          ],
+          "actual_branch_base_center_m": [
+            0.024805581535805355,
+            0.018292766403068195,
+            0.32453618266365747
+          ],
+          "actual_branch_base_offset_to_exact_station_m": 0.0016009564817851228,
+          "actual_first_branch_extent_m": 0.22563415878205584,
+          "actual_first_branch_base_radius_m": 0.0008088649840577632,
+          "actual_parent_radius_at_lower_material_ring_m": 0.004831436647903708,
+          "actual_child_to_parent_base_ratio": 0.16741707343067788,
+          "actual_extent_to_branch_radius": 278.9515719300104,
+          "actual_source_branch_radii_m": [
+            0.0008088649840577632,
+            0.0005164598031667437,
+            0.00035247862089102727,
+            0.00018188623566559728,
+            1.601295793601733e-05,
+            1.5945845016279372e-05,
+            1.5906339597428635e-05,
+            1.5919681024962157e-05,
+            1.5966976370087864e-05,
+            1.6015348285619175e-05,
+            1.603615064289847e-05,
+            1.6020881750924075e-05,
+            1.597689718136946e-05
+          ],
+          "actual_source_original_azimuth_rad": 0.36026403579297805,
+          "actual_both_material_fan_base_witnesses": [
+            {
+              "fan": 0,
+              "actual_material_socket_exits_m": [
+                0.004656572843926131
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            },
+            {
+              "fan": 1,
+              "actual_material_socket_exits_m": [
+                0.004677926913393895
+              ],
+              "actual_base_ray_outward_crossings": 1,
+              "actual_base_ray_inward_crossings": 1,
+              "actual_inside_base": true
+            }
+          ],
+          "actual_owner_translated_original_pre_affine_sha256": "ab6754746150a99b7fb3146094603c7bb4f1dfbdadf7f05ccd0aa4422d9b37a8"
+        }
+      ]
+    }
+  }
+}

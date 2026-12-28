@@ -1,0 +1,22 @@
+{
+  "actual_direct_rachis_checks": 350,
+  "actual_min_own_contacts": 6,
+  "actual_original_clock_rows": 126000,
+  "actual_source_sites": 175,
+  "files": {
+    "audit_floral_ap3_rhodo_native_seasonal_role_adapter_dec28.py": {
+      "bytes": 4826,
+      "sha256": "f46194b0a620de946ae06fc70f19cbcd701330b7f87f19f9f9ab615dbd4165c8"
+    },
+    "floral-ap3-rhodo-native-seasonal-role-adapter-source-dec28-proof.json": {
+      "bytes": 168782,
+      "sha256": "ca601bd0485774bbc10a8e91044388896572e9c56c222e52c608e944a7554c4c"
+    },
+    "floral_ap3_rhodo_native_seasonal_role_adapter_dec28.py": {
+      "bytes": 6343,
+      "sha256": "02744f130cc87f89d8f5b01e753142ab2674dd1b92dd7854f52f3f7b75a8e47a"
+    }
+  },
+  "native_acceptance": false,
+  "scope": "Actual 175 source site clocks and original prototype arrays, true terminal shoot-to-rachis direct local attachment. Opening targets still separately held by donor variant; no native or full scene."
+}

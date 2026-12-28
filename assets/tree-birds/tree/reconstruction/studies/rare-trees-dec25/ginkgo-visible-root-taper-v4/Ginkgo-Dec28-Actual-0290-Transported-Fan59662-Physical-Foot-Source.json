@@ -1,0 +1,131 @@
+{
+  "actual_changed_original_foot_vertices": [
+    265,
+    266,
+    267,
+    268,
+    269
+  ],
+  "actual_endpoint_rotation_unchanged": true,
+  "actual_foot_scale": 0.41298603021052116,
+  "actual_foot_width_continuous_age_rebind_requires_source_endpoint_clearance": true,
+  "actual_held": false,
+  "actual_intermediate_contact_held_until_direct_evaluation": true,
+  "actual_nearest_qualified_reference_actor": 59661,
+  "actual_new_target_foot_radius_m": 0.0002334345489954978,
+  "actual_original_target_foot_radius_m": 0.0005652359448490393,
+  "actual_original_weight": 0.8592823728322276,
+  "actual_peak_age": 0.29,
+  "actual_previous_held_pose": {
+    "59662": [
+      [
+        265,
+        6391
+      ],
+      [
+        266,
+        6391
+      ],
+      [
+        266,
+        6411
+      ]
+    ]
+  },
+  "actual_prior_held_source_sha256": "a95677a981a1bdd94ecb6a585e9db1f008bc4ce0fc88e4c08c42b507ca583322",
+  "actual_reference_foot_to_host_ratio": 0.14812798028336105,
+  "actual_reference_host_radius_m": 0.0038392513356292233,
+  "actual_relative_rotation_vector_rad": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "actual_selected_pose": {
+    "checks": [
+      {
+        "actual_prior_peers": 41,
+        "actual_proximal_hits": 8,
+        "diag": 0,
+        "peer_held": {},
+        "wood_held": []
+      },
+      {
+        "actual_prior_peers": 41,
+        "actual_proximal_hits": 8,
+        "diag": 1,
+        "peer_held": {},
+        "wood_held": []
+      }
+    ],
+    "delta_deg": 0.0,
+    "matrix": [
+      [
+        0.3464340976851975,
+        0.8134470570310653,
+        -0.46721226585840164
+      ],
+      [
+        0.8409835614706763,
+        -0.04865643550880225,
+        0.5388684446315957
+      ],
+      [
+        0.4156080669298184,
+        -0.5796002386913557,
+        -0.7009518514218955
+      ]
+    ],
+    "radial_dot": 0.3500183793620377
+  },
+  "actual_source_actor": {
+    "age": 0.2286692,
+    "branch": 10,
+    "host": 6480,
+    "index": 59662,
+    "kind": "leaf",
+    "phase": 0.045943023144753625,
+    "roll": -0.04802118558745774,
+    "scale": 0.8592823728322276,
+    "spin": 13.67652637861938,
+    "spur": 0,
+    "tilt": -1.0462987686103133,
+    "variant": 0
+  },
+  "actual_source_material_ring": 24,
+  "actual_source_material_side": 2,
+  "actual_target_foot_coordinates": [
+    [
+      0.0002716622106724808,
+      0.0,
+      0.0
+    ],
+    [
+      8.394823982726379e-05,
+      0.0,
+      0.00025836611569120965
+    ],
+    [
+      -0.00021977934516350417,
+      0.0,
+      0.00015967904103845513
+    ],
+    [
+      -0.00021977934516350422,
+      0.0,
+      -0.0001596790410384551
+    ],
+    [
+      8.394823982726374e-05,
+      0.0,
+      -0.00025836611569120965
+    ]
+  ],
+  "actual_target_host_radius_m": 0.0015758977375439115,
+  "actual_wood_key_sha256": "6972cc7f452729389f8916e01a9422dffd06f94ec58fabb7e9f0aa01dc60c5bf",
+  "actual_zero_endpoint_ages": [
+    0.236,
+    0.345
+  ],
+  "schema": "anuxeve.ginkgo.dec28.actual_0290_transported_fan59662_physical_foot",
+  "scope": "Actual actor59662 same original donor blade/veins and all other petiole rows, unchanged clock/seat and weight; five proximal foot vertices narrowed by measured nearest physically qualified branch10 actor ratio. Both .290 source diagonals against all active actual wood and 41 existing peers. Smooth angular envelope is zero at the exact endpoints. It is not continuous physical clearance or native acceptance."
+}

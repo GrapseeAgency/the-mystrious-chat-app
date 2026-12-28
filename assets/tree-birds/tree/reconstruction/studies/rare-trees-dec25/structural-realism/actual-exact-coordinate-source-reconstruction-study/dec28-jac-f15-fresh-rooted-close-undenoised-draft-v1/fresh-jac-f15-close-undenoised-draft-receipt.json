@@ -1,0 +1,208 @@
+{
+  "scope": "Actual independently stocked fresh provisional Jac f15 true grounded root and four juvenile leaves with living apex. Separate physically derived diagnostic camera, original source portrait preserved. Undenoised 6spp Cycles CPU, no save; not historical or final art.",
+  "actual_native_master_sha256": "1215c7be3425fbb2135e7542d586bfa1b77b5bb63558bc35f16f971bf03c0c0d",
+  "actual_native_author_sha256": "d1703a085c83ddbcfcbb7854e33a365489519f04b42683ef87989276f2595d92",
+  "actual_native_stock_sha256": "876a36d25d49a74625ae98b8009bb4f2f8e1723e1ac9a1ac79d83856be8f3cf0",
+  "actual_source_input_sha256": "205e09dc2d55dec930970a100f29c70323db77bcc99d90f796d282d617f5b8da",
+  "actual_source_receipt_sha256": "e80a9d458927bd1ed503276e27e82c277dcaf9f136ea0fe03299590e20d8b811",
+  "actual_source_world_verification": {
+    "root_source_world_error_m": 0.0,
+    "ground_source_world_error_m": 0.0,
+    "actual_leaf_world_witnesses": [
+      {
+        "actor": "Leaf 0000 \u2022 000 axis actual station",
+        "actual_source_world_error_m": 3.6795608920892064e-09,
+        "actual_source_world_bounds_m": [
+          [
+            -0.004925282704470358,
+            0.01032406787730935,
+            0.029891273663370823
+          ],
+          [
+            0.001512417274043094,
+            0.027608839123535525,
+            0.03148695899154603
+          ]
+        ]
+      },
+      {
+        "actor": "Leaf 0001 \u2022 000 axis actual station",
+        "actual_source_world_error_m": 3.377902423051804e-09,
+        "actual_source_world_bounds_m": [
+          [
+            -0.013857842435067009,
+            -0.004353128618863354,
+            0.043700894129466254
+          ],
+          [
+            0.0019742158107484654,
+            0.015639823852006414,
+            0.044459293278164565
+          ]
+        ]
+      },
+      {
+        "actor": "Leaf 0002 \u2022 000 axis actual station",
+        "actual_source_world_error_m": 2.248896277534662e-09,
+        "actual_source_world_bounds_m": [
+          [
+            0.015537984448128109,
+            0.025436320863134985,
+            0.05736758660722224
+          ],
+          [
+            0.03214702387226559,
+            0.030258507171755364,
+            0.05894312910155024
+          ]
+        ]
+      },
+      {
+        "actor": "Leaf 0003 \u2022 000 axis actual station",
+        "actual_source_world_error_m": 4.8354597548261324e-09,
+        "actual_source_world_bounds_m": [
+          [
+            0.028937398626725168,
+            0.04400741619173747,
+            0.07443842624411146
+          ],
+          [
+            0.031013159941235362,
+            0.04611475296173984,
+            0.07448681529008008
+          ]
+        ]
+      }
+    ],
+    "actual_young_cortex_mask_sha256": "e72834e09903db7aad60fea63d628d82561e1b335cf24cd6c27747443c39ade3",
+    "actual_camera_name": "01 | Portrait from seedling through standing seasons",
+    "actual_original_camera_matrix": [
+      [
+        0.9975589513778687,
+        0.011006086133420467,
+        -0.06895633041858673,
+        -1.36117422580719
+      ],
+      [
+        -0.06982915103435516,
+        0.15722975134849548,
+        -0.9850901961326599,
+        -19.701805114746094
+      ],
+      [
+        -4.737978898106121e-10,
+        0.9875007271766663,
+        0.15761449933052063,
+        3.448637008666992
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "actual_original_camera_ortho_m": 1.1699999570846558,
+    "actual_diagnostic_camera_matrix": [
+      [
+        1.0,
+        1.5047578689153068e-16,
+        -1.0536428119353454e-16,
+        0.01270425133407116
+      ],
+      [
+        -1.8369701465288538e-16,
+        0.8191520571708679,
+        -0.5735764503479004,
+        -0.242402121424675
+      ],
+      [
+        3.1088968831714814e-24,
+        0.5735764503479004,
+        0.8191520571708679,
+        0.41643837094306946
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "actual_diagnostic_camera_ortho_m": 0.11670588701963425
+  },
+  "settings": {
+    "frame": 15,
+    "camera_name": "Diagnostic | full fresh Jacaranda f15 rooted specimen",
+    "original_camera_name": "01 | Portrait from seedling through standing seasons",
+    "original_camera_matrix_world": [
+      [
+        0.9975589513778687,
+        0.011006086133420467,
+        -0.06895633041858673,
+        -1.36117422580719
+      ],
+      [
+        -0.06982915103435516,
+        0.15722975134849548,
+        -0.9850901961326599,
+        -19.701805114746094
+      ],
+      [
+        -4.737978898106121e-10,
+        0.9875007271766663,
+        0.15761449933052063,
+        3.448637008666992
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "original_camera_ortho_scale": 1.1699999570846558,
+    "camera_matrix_world": [
+      [
+        1.0,
+        1.5047578689153068e-16,
+        -1.0536428119353454e-16,
+        0.01270425133407116
+      ],
+      [
+        -1.8369701465288538e-16,
+        0.8191520571708679,
+        -0.5735764503479004,
+        -0.242402121424675
+      ],
+      [
+        3.1088968831714814e-24,
+        0.5735764503479004,
+        0.8191520571708679,
+        0.41643837094306946
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera_ortho_scale": 0.11670588701963425,
+    "clip_start": 0.004000000189989805,
+    "clip_end": 450.0,
+    "dimensions": [
+      384,
+      682
+    ],
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 6,
+    "seed": 579,
+    "denoising": false,
+    "compositing": false,
+    "sequencer": false
+  },
+  "actual_png_sha256": "27abb1606e3d99462497f77346bcc3427c9709ae31149422dfc5bbc049c6cd69",
+  "actual_png_bytes": 512719
+}

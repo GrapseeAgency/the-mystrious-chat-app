@@ -1,0 +1,11 @@
+{
+  "actual_original_anchor_unchanged": true,
+  "actual_sampled_peak_rss_kib": 509384,
+  "actual_wall_s": 85.325,
+  "exit": 0,
+  "held_reason": null,
+  "receipt_sha256": "4f4ad6e500484656005eb6d1469e23811809d998aad60114fa848430e92aa454",
+  "result": "success",
+  "schema": "anuxeve.ginkgo.dec28.exact_source_midpoint_guard",
+  "source_log_sha256": "ef873ee98e2b33605699ef69734c938f3d47dfb0ebcd84fe5a39d3f2745e3d87"
+}
