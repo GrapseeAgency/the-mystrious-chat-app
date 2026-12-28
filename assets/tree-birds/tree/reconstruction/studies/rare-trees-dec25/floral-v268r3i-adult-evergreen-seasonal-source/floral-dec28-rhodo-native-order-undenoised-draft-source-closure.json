@@ -1,0 +1,20 @@
+{
+  "members": [
+    {
+      "path": "guard_floral_dec28_rhodo_native_order_undenoised_draft.py",
+      "sha256": "1f3f212cc75d6ff3b31f73c347cb512e85c076ee901c47aefd4a60a003430391",
+      "size_bytes": 12405
+    },
+    {
+      "path": "render_floral_dec28_rhodo_native_order_undenoised_draft.py",
+      "sha256": "f16dfa6596ca98c030dd56998dc90580a599d39a7acbc3366011f77661a4a17c",
+      "size_bytes": 3687
+    },
+    {
+      "path": "floral-dec28-rhodo-native-order-undenoised-draft-source-audit.json",
+      "sha256": "6d1758ceb750b1d551752f5f60c08288060b7704a8142cf277843eb24d725385",
+      "size_bytes": 1275
+    }
+  ],
+  "scope": "distinct actual Rhodo un-denoised draft native optical recipe, no execution"
+}
