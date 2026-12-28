@@ -1,0 +1,33 @@
+{
+  "actualBridgeEndClockMaterialClosurePending": true,
+  "actualEarlierBridgeFacesActive": 0,
+  "actualEarlierChildShaftVertexRowsActive": 0,
+  "actualEarlierOuterParentRowsActive": 0,
+  "actualEarlierSourceFrame": 82,
+  "actualLaterBridgeFacesActive": 12,
+  "actualLaterChildShaftVertexRowsActive": 42,
+  "actualLaterOuterParentRowsActive": 12,
+  "actualLaterSourceFrame": 166,
+  "actualNewSkinFaceCount": 24,
+  "actualNewSkinInheritsBridgeClockSourceHelperPrepared": true,
+  "actualOriginalBranchSwitch": 166,
+  "actualOriginalFutureBridgeFaceIDs": [
+    37708,
+    37709,
+    37710,
+    37711,
+    37712,
+    37713,
+    37714,
+    37715,
+    37716,
+    37717,
+    37718,
+    37719
+  ],
+  "actualStrictAndContinuousGeometryPending": true,
+  "artAccepted": false,
+  "kind": "Actual two-age source identity gate for new local branch skin activation; original bridge/shaft visibility exact, no continuous geometry proof",
+  "nativeStarted": false,
+  "species": "rising-sun-redbud"
+}

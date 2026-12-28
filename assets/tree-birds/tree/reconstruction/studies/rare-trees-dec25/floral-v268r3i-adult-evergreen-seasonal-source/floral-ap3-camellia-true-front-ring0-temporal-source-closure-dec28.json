@@ -1,0 +1,38 @@
+{
+  "actual_final_original_geometry_max_error_m": 8.326672684688674e-17,
+  "actual_halfdate_poses": 546,
+  "actual_max_dormant_free_span_m": 5.636807730808485e-06,
+  "actual_source_axes": 2,
+  "files": {
+    "audit_floral_ap3_camellia_live_free_ring_temporal_dec28.py": {
+      "bytes": 5000,
+      "sha256": "53854a4620bc9b0cafc30b27794e4dc9195cc530e91d76e25f632c69ff6c9d21"
+    },
+    "audit_floral_ap3_camellia_temporal_native_key_interp_dec28.py": {
+      "bytes": 4896,
+      "sha256": "18a9f443bf19ef7f937a4410119caaaaef6e387de65bf7cfa3f07e9292b42d88"
+    },
+    "audit_floral_ap3_camellia_true_front_ring0_temporal_dec28.py": {
+      "bytes": 5253,
+      "sha256": "650c642a9f65dc10768710e6c415bc612833df0913c36eaec4067022f769fd31"
+    },
+    "floral-ap3-camellia-live-free-ring-temporal-dec28-proof.json": {
+      "bytes": 351085,
+      "sha256": "8adf4112f48d2421827a78f7eb20c0a139996e6c72795e3f6d21f91678d1e4d0"
+    },
+    "floral-ap3-camellia-temporal-native-key-interp-dec28-proof.json": {
+      "bytes": 384404,
+      "sha256": "c9ad946d75e69aba7f96758f476c5db3754cebf8ddd68984921b38879beddbea"
+    },
+    "floral-ap3-camellia-true-front-ring0-temporal-dec28-proof.json": {
+      "bytes": 350530,
+      "sha256": "34bc76e3e62b583b041f99c36c871f25c5cfb12a16bafc43d54925c49f54f2c4"
+    },
+    "floral_ap3_camellia_live_free_ring_temporal_dec28.py": {
+      "bytes": 1573,
+      "sha256": "d74f44c2b312e8df3072ea6de303ccf2ee6e8f9eb87ab0723007397beb8aef4e"
+    }
+  },
+  "native_acceptance": false,
+  "scope": "Actual original Cam live first exposed collar ring and actual advancing tip (including first future nominal ring), exact native ring0 welded support and source half-date free point coordinates. Monotone source envelope on actual ring data; residual protected and native/contact explicit."
+}

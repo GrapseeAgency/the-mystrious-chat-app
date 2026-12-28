@@ -1,0 +1,1191 @@
+{
+  "actual_rows": [
+    {
+      "actual_original_seed_ids": [
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91
+      ],
+      "actual_original_start_center_m": [
+        0.01424898788972281,
+        0.0031781517220239148,
+        0.021240664926294554
+      ],
+      "actual_seed_radius_m": 0.0011500000000000058,
+      "attempts": 2,
+      "original_release_progress": 0.9325925925925926,
+      "pass_local": true,
+      "release_frame": 608,
+      "role": 0,
+      "seed": 0,
+      "selected": {
+        "actual_length_m": 0.018099717157000206,
+        "actual_tests": 4844,
+        "delta_m": [
+          0.005581591944478428,
+          0.0013433131772297708,
+          0.017165112939815513
+        ],
+        "obstacle": false,
+        "stationary_peer_ids": []
+      },
+      "trials": [
+        {
+          "actual_length_m": 0.01708356928649602,
+          "actual_tests": 7504,
+          "delta_m": [
+            0.01021810746602614,
+            0.0022609025963903255,
+            0.013502849285572526
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": [
+            1,
+            2
+          ]
+        },
+        {
+          "actual_length_m": 0.018099717157000206,
+          "actual_tests": 4844,
+          "delta_m": [
+            0.005581591944478428,
+            0.0013433131772297708,
+            0.017165112939815513
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": []
+        }
+      ]
+    },
+    {
+      "actual_original_seed_ids": [
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121
+      ],
+      "actual_original_start_center_m": [
+        0.0168799256522035,
+        0.003531556031630171,
+        0.02463084794983065
+      ],
+      "actual_seed_radius_m": 0.0011500000000000008,
+      "attempts": 2,
+      "original_release_progress": 0.9325925925925926,
+      "pass_local": true,
+      "release_frame": 608,
+      "role": 0,
+      "seed": 1,
+      "selected": {
+        "actual_length_m": 0.013543948835410533,
+        "actual_tests": 1295,
+        "delta_m": [
+          0.004365244242843358,
+          0.00031592662647522517,
+          0.012817307951485961
+        ],
+        "obstacle": false,
+        "stationary_peer_ids": []
+      },
+      "trials": [
+        {
+          "actual_length_m": 0.01278356928649602,
+          "actual_tests": 3504,
+          "delta_m": [
+            0.007646170573503113,
+            0.0016918247297314408,
+            0.010104130261799307
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": [
+            2
+          ]
+        },
+        {
+          "actual_length_m": 0.013543948835410533,
+          "actual_tests": 1295,
+          "delta_m": [
+            0.004365244242843358,
+            0.00031592662647522517,
+            0.012817307951485961
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": []
+        }
+      ]
+    },
+    {
+      "actual_original_seed_ids": [
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151
+      ],
+      "actual_original_start_center_m": [
+        0.019537088542485544,
+        0.003895958181469028,
+        0.027999343978753408
+      ],
+      "actual_seed_radius_m": 0.001150000000000003,
+      "attempts": 1,
+      "original_release_progress": 0.9325925925925926,
+      "pass_local": true,
+      "release_frame": 608,
+      "role": 0,
+      "seed": 2,
+      "selected": {
+        "actual_length_m": 0.008483569286496018,
+        "actual_tests": 660,
+        "delta_m": [
+          0.005074233680980085,
+          0.001122746863072556,
+          0.00670541123802609
+        ],
+        "obstacle": false,
+        "stationary_peer_ids": []
+      },
+      "trials": [
+        {
+          "actual_length_m": 0.008483569286496018,
+          "actual_tests": 660,
+          "delta_m": [
+            0.005074233680980085,
+            0.001122746863072556,
+            0.00670541123802609
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": []
+        }
+      ]
+    },
+    {
+      "actual_original_seed_ids": [
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221
+      ],
+      "actual_original_start_center_m": [
+        0.015268558129478966,
+        0.0020227539273235235,
+        0.020662576832440976
+      ],
+      "actual_seed_radius_m": 0.001150000000000002,
+      "attempts": 2,
+      "original_release_progress": 0.9325925925925926,
+      "pass_local": true,
+      "release_frame": 608,
+      "role": 0,
+      "seed": 3,
+      "selected": {
+        "actual_length_m": 0.018099717157000213,
+        "actual_tests": 1043,
+        "delta_m": [
+          0.009936066652809349,
+          -0.0035912663925774433,
+          0.014696160938554045
+        ],
+        "obstacle": false,
+        "stationary_peer_ids": []
+      },
+      "trials": [
+        {
+          "actual_length_m": 0.017083569286496025,
+          "actual_tests": 5431,
+          "delta_m": [
+            0.010218107466026144,
+            0.0022609025963903264,
+            0.013502849285572528
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": [
+            4,
+            5
+          ]
+        },
+        {
+          "actual_length_m": 0.018099717157000213,
+          "actual_tests": 1043,
+          "delta_m": [
+            0.009936066652809349,
+            -0.0035912663925774433,
+            0.014696160938554045
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": []
+        }
+      ]
+    },
+    {
+      "actual_original_seed_ids": [
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251
+      ],
+      "actual_original_start_center_m": [
+        0.018019777915062925,
+        0.0025743925383774078,
+        0.023928545843833075
+      ],
+      "actual_seed_radius_m": 0.001150000000000003,
+      "attempts": 2,
+      "original_release_progress": 0.9325925925925926,
+      "pass_local": true,
+      "release_frame": 608,
+      "role": 0,
+      "seed": 4,
+      "selected": {
+        "actual_length_m": 0.013543948835410534,
+        "actual_tests": 274,
+        "delta_m": [
+          0.008008089337501528,
+          -0.002743064832150098,
+          0.010572826043467945
+        ],
+        "obstacle": false,
+        "stationary_peer_ids": []
+      },
+      "trials": [
+        {
+          "actual_length_m": 0.01278356928649602,
+          "actual_tests": 2489,
+          "delta_m": [
+            0.007646170573503113,
+            0.0016918247297314408,
+            0.010104130261799307
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": [
+            5
+          ]
+        },
+        {
+          "actual_length_m": 0.013543948835410534,
+          "actual_tests": 274,
+          "delta_m": [
+            0.008008089337501528,
+            -0.002743064832150098,
+            0.010572826043467945
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": []
+        }
+      ]
+    },
+    {
+      "actual_original_seed_ids": [
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281
+      ],
+      "actual_original_start_center_m": [
+        0.02076810480855392,
+        0.003161480145788915,
+        0.02719076847218104
+      ],
+      "actual_seed_radius_m": 0.0011500000000000032,
+      "attempts": 1,
+      "original_release_progress": 0.9325925925925926,
+      "pass_local": true,
+      "release_frame": 608,
+      "role": 0,
+      "seed": 5,
+      "selected": {
+        "actual_length_m": 0.008483569286496021,
+        "actual_tests": 285,
+        "delta_m": [
+          0.005074233680980087,
+          0.0011227468630725563,
+          0.006705411238026092
+        ],
+        "obstacle": false,
+        "stationary_peer_ids": []
+      },
+      "trials": [
+        {
+          "actual_length_m": 0.008483569286496021,
+          "actual_tests": 285,
+          "delta_m": [
+            0.005074233680980087,
+            0.0011227468630725563,
+            0.006705411238026092
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": []
+        }
+      ]
+    },
+    {
+      "actual_original_seed_ids": [
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351
+      ],
+      "actual_original_start_center_m": [
+        0.01637939051969429,
+        0.0027609881949201454,
+        0.01969835955970376
+      ],
+      "actual_seed_radius_m": 0.0011500000000000008,
+      "attempts": 2,
+      "original_release_progress": 0.9325925925925926,
+      "pass_local": true,
+      "release_frame": 608,
+      "role": 0,
+      "seed": 6,
+      "selected": {
+        "actual_length_m": 0.018099717157000206,
+        "actual_tests": 1968,
+        "delta_m": [
+          0.014680312178791212,
+          -0.00043834732753929913,
+          0.010578092792043433
+        ],
+        "obstacle": false,
+        "stationary_peer_ids": []
+      },
+      "trials": [
+        {
+          "actual_length_m": 0.01708356928649602,
+          "actual_tests": 6728,
+          "delta_m": [
+            0.01021810746602614,
+            0.0022609025963903255,
+            0.013502849285572526
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": [
+            7,
+            8
+          ]
+        },
+        {
+          "actual_length_m": 0.018099717157000206,
+          "actual_tests": 1968,
+          "delta_m": [
+            0.014680312178791212,
+            -0.00043834732753929913,
+            0.010578092792043433
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": []
+        }
+      ]
+    },
+    {
+      "actual_original_seed_ids": [
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381
+      ],
+      "actual_original_start_center_m": [
+        0.019003129463772715,
+        0.0035349615659292714,
+        0.023023570564055594
+      ],
+      "actual_seed_radius_m": 0.0011500000000000048,
+      "attempts": 2,
+      "original_release_progress": 0.9325925925925926,
+      "pass_local": true,
+      "release_frame": 608,
+      "role": 0,
+      "seed": 7,
+      "selected": {
+        "actual_length_m": 0.013543948835410545,
+        "actual_tests": 1580,
+        "delta_m": [
+          0.011150775001480252,
+          0.0003268103473927432,
+          0.007680622495567579
+        ],
+        "obstacle": false,
+        "stationary_peer_ids": []
+      },
+      "trials": [
+        {
+          "actual_length_m": 0.01278356928649603,
+          "actual_tests": 3432,
+          "delta_m": [
+            0.007646170573503119,
+            0.0016918247297314421,
+            0.010104130261799316
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": [
+            8
+          ]
+        },
+        {
+          "actual_length_m": 0.013543948835410545,
+          "actual_tests": 1580,
+          "delta_m": [
+            0.011150775001480252,
+            0.0003268103473927432,
+            0.007680622495567579
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": []
+        }
+      ]
+    },
+    {
+      "actual_original_seed_ids": [
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        396,
+        397,
+        398,
+        399,
+        400,
+        401,
+        402,
+        403,
+        404,
+        405,
+        406,
+        407,
+        408,
+        409,
+        410,
+        411
+      ],
+      "actual_original_start_center_m": [
+        0.021598855374410572,
+        0.004319845781321881,
+        0.026368153170964626
+      ],
+      "actual_seed_radius_m": 0.0011500000000000008,
+      "attempts": 1,
+      "original_release_progress": 0.9325925925925926,
+      "pass_local": true,
+      "release_frame": 608,
+      "role": 0,
+      "seed": 8,
+      "selected": {
+        "actual_length_m": 0.008483569286496018,
+        "actual_tests": 1012,
+        "delta_m": [
+          0.005074233680980085,
+          0.001122746863072556,
+          0.00670541123802609
+        ],
+        "obstacle": false,
+        "stationary_peer_ids": []
+      },
+      "trials": [
+        {
+          "actual_length_m": 0.008483569286496018,
+          "actual_tests": 1012,
+          "delta_m": [
+            0.005074233680980085,
+            0.001122746863072556,
+            0.00670541123802609
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": []
+        }
+      ]
+    },
+    {
+      "actual_original_seed_ids": [
+        452,
+        453,
+        454,
+        455,
+        456,
+        457,
+        458,
+        459,
+        460,
+        461,
+        462,
+        463,
+        464,
+        465,
+        466,
+        467,
+        468,
+        469,
+        470,
+        471,
+        472,
+        473,
+        474,
+        475,
+        476,
+        477,
+        478,
+        479,
+        480,
+        481
+      ],
+      "actual_original_start_center_m": [
+        0.016046352452895492,
+        0.004372639858655134,
+        0.01968052860646601
+      ],
+      "actual_seed_radius_m": 0.0011500000000000002,
+      "attempts": 2,
+      "original_release_progress": 0.9325925925925926,
+      "pass_local": true,
+      "release_frame": 608,
+      "role": 0,
+      "seed": 9,
+      "selected": {
+        "actual_length_m": 0.01809971715700021,
+        "actual_tests": 8680,
+        "delta_m": [
+          0.013257942456491721,
+          0.0064448433882390126,
+          0.010501938710773066
+        ],
+        "obstacle": false,
+        "stationary_peer_ids": []
+      },
+      "trials": [
+        {
+          "actual_length_m": 0.01708356928649602,
+          "actual_tests": 5170,
+          "delta_m": [
+            0.01021810746602614,
+            0.0022609025963903255,
+            0.013502849285572526
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": [
+            10,
+            11
+          ]
+        },
+        {
+          "actual_length_m": 0.01809971715700021,
+          "actual_tests": 8680,
+          "delta_m": [
+            0.013257942456491721,
+            0.0064448433882390126,
+            0.010501938710773066
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": []
+        }
+      ]
+    },
+    {
+      "actual_original_seed_ids": [
+        482,
+        483,
+        484,
+        485,
+        486,
+        487,
+        488,
+        489,
+        490,
+        491,
+        492,
+        493,
+        494,
+        495,
+        496,
+        497,
+        498,
+        499,
+        500,
+        501,
+        502,
+        503,
+        504,
+        505,
+        506,
+        507,
+        508,
+        509,
+        510,
+        511
+      ],
+      "actual_original_start_center_m": [
+        0.0184710218809058,
+        0.005085789366749522,
+        0.023166567188172244
+      ],
+      "actual_seed_radius_m": 0.00115,
+      "attempts": 2,
+      "original_release_progress": 0.9325925925925926,
+      "pass_local": true,
+      "release_frame": 608,
+      "role": 0,
+      "seed": 10,
+      "selected": {
+        "actual_length_m": 0.013543948835410534,
+        "actual_tests": 4201,
+        "delta_m": [
+          0.009450216463117944,
+          0.00528308900819522,
+          0.008137624308600131
+        ],
+        "obstacle": false,
+        "stationary_peer_ids": []
+      },
+      "trials": [
+        {
+          "actual_length_m": 0.012783569286496023,
+          "actual_tests": 2599,
+          "delta_m": [
+            0.007646170573503115,
+            0.0016918247297314413,
+            0.01010413026179931
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": [
+            11
+          ]
+        },
+        {
+          "actual_length_m": 0.013543948835410534,
+          "actual_tests": 4201,
+          "delta_m": [
+            0.009450216463117944,
+            0.00528308900819522,
+            0.008137624308600131
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": []
+        }
+      ]
+    },
+    {
+      "actual_original_seed_ids": [
+        512,
+        513,
+        514,
+        515,
+        516,
+        517,
+        518,
+        519,
+        520,
+        521,
+        522,
+        523,
+        524,
+        525,
+        526,
+        527,
+        528,
+        529,
+        530,
+        531,
+        532,
+        533,
+        534,
+        535,
+        536,
+        537,
+        538,
+        539,
+        540,
+        541
+      ],
+      "actual_original_start_center_m": [
+        0.020881271194214804,
+        0.005770233151161238,
+        0.026668324461719514
+      ],
+      "actual_seed_radius_m": 0.0011500000000000017,
+      "attempts": 1,
+      "original_release_progress": 0.9325925925925926,
+      "pass_local": true,
+      "release_frame": 608,
+      "role": 0,
+      "seed": 11,
+      "selected": {
+        "actual_length_m": 0.008483569286496021,
+        "actual_tests": 483,
+        "delta_m": [
+          0.005074233680980087,
+          0.0011227468630725563,
+          0.006705411238026092
+        ],
+        "obstacle": false,
+        "stationary_peer_ids": []
+      },
+      "trials": [
+        {
+          "actual_length_m": 0.008483569286496021,
+          "actual_tests": 483,
+          "delta_m": [
+            0.005074233680980087,
+            0.0011227468630725563,
+            0.006705411238026092
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": []
+        }
+      ]
+    },
+    {
+      "actual_original_seed_ids": [
+        582,
+        583,
+        584,
+        585,
+        586,
+        587,
+        588,
+        589,
+        590,
+        591,
+        592,
+        593,
+        594,
+        595,
+        596,
+        597,
+        598,
+        599,
+        600,
+        601,
+        602,
+        603,
+        604,
+        605,
+        606,
+        607,
+        608,
+        609,
+        610,
+        611
+      ],
+      "actual_original_start_center_m": [
+        0.014729691217850952,
+        0.004630461097272052,
+        0.020633725744050476
+      ],
+      "actual_seed_radius_m": 0.001150000000000002,
+      "attempts": 2,
+      "original_release_progress": 0.9325925925925926,
+      "pass_local": true,
+      "release_frame": 608,
+      "role": 0,
+      "seed": 12,
+      "selected": {
+        "actual_length_m": 0.018099717157000216,
+        "actual_tests": 8024,
+        "delta_m": [
+          0.007634624097560024,
+          0.007545970136599604,
+          0.014572941046676566
+        ],
+        "obstacle": false,
+        "stationary_peer_ids": []
+      },
+      "trials": [
+        {
+          "actual_length_m": 0.017083569286496025,
+          "actual_tests": 4755,
+          "delta_m": [
+            0.010218107466026144,
+            0.0022609025963903264,
+            0.013502849285572528
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": [
+            13,
+            14
+          ]
+        },
+        {
+          "actual_length_m": 0.018099717157000216,
+          "actual_tests": 8024,
+          "delta_m": [
+            0.007634624097560024,
+            0.007545970136599604,
+            0.014572941046676566
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": []
+        }
+      ]
+    },
+    {
+      "actual_original_seed_ids": [
+        612,
+        613,
+        614,
+        615,
+        616,
+        617,
+        618,
+        619,
+        620,
+        621,
+        622,
+        623,
+        624,
+        625,
+        626,
+        627,
+        628,
+        629,
+        630,
+        631,
+        632,
+        633,
+        634,
+        635,
+        636,
+        637,
+        638,
+        639,
+        640,
+        641
+      ],
+      "actual_original_start_center_m": [
+        0.0171588097603127,
+        0.005083684630802824,
+        0.024159919241930304
+      ],
+      "actual_seed_radius_m": 0.001150000000000003,
+      "attempts": 2,
+      "original_release_progress": 0.9325925925925926,
+      "pass_local": true,
+      "release_frame": 608,
+      "role": 0,
+      "seed": 13,
+      "selected": {
+        "actual_length_m": 0.013543948835410538,
+        "actual_tests": 3386,
+        "delta_m": [
+          0.005256527822572496,
+          0.0052763624987441264,
+          0.011312270509874945
+        ],
+        "obstacle": false,
+        "stationary_peer_ids": []
+      },
+      "trials": [
+        {
+          "actual_length_m": 0.012783569286496023,
+          "actual_tests": 2701,
+          "delta_m": [
+            0.007646170573503115,
+            0.0016918247297314413,
+            0.01010413026179931
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": [
+            14
+          ]
+        },
+        {
+          "actual_length_m": 0.013543948835410538,
+          "actual_tests": 3386,
+          "delta_m": [
+            0.005256527822572496,
+            0.0052763624987441264,
+            0.011312270509874945
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": []
+        }
+      ]
+    },
+    {
+      "actual_original_seed_ids": [
+        642,
+        643,
+        644,
+        645,
+        646,
+        647,
+        648,
+        649,
+        650,
+        651,
+        652,
+        653,
+        654,
+        655,
+        656,
+        657,
+        658,
+        659,
+        660,
+        661,
+        662,
+        663,
+        664,
+        665,
+        666,
+        667,
+        668,
+        669,
+        670,
+        671
+      ],
+      "actual_original_start_center_m": [
+        0.01960702921520795,
+        0.0055082562070425615,
+        0.027676455823069372
+      ],
+      "actual_seed_radius_m": 0.0011500000000000008,
+      "attempts": 1,
+      "original_release_progress": 0.9325925925925926,
+      "pass_local": true,
+      "release_frame": 608,
+      "role": 0,
+      "seed": 14,
+      "selected": {
+        "actual_length_m": 0.008483569286496021,
+        "actual_tests": 823,
+        "delta_m": [
+          0.005074233680980087,
+          0.0011227468630725563,
+          0.006705411238026092
+        ],
+        "obstacle": false,
+        "stationary_peer_ids": []
+      },
+      "trials": [
+        {
+          "actual_length_m": 0.008483569286496021,
+          "actual_tests": 823,
+          "delta_m": [
+            0.005074233680980087,
+            0.0011227468630725563,
+            0.006705411238026092
+          ],
+          "obstacle": false,
+          "stationary_peer_ids": []
+        }
+      ]
+    }
+  ],
+  "pass_local": true,
+  "role": 0
+}

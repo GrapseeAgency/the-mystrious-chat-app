@@ -1,0 +1,470 @@
+{
+  "actualAllNewCoordinatesByteExactBarycentricSource": true,
+  "actualBarkFieldApplicationPending": true,
+  "actualMaterialWeightsBoundedAndPartitionUnity": true,
+  "actualNewFaceCount": 24,
+  "actualNewFaceOriginalParentFaceIDs": [
+    20501,
+    20490,
+    20491,
+    20492,
+    20505,
+    20517,
+    20528,
+    20527,
+    20526,
+    20537,
+    20524,
+    20512,
+    20501,
+    20490,
+    20491,
+    20492,
+    20505,
+    20517,
+    20528,
+    20527,
+    20526,
+    20537,
+    20524,
+    20512
+  ],
+  "actualNewPointCount": 24,
+  "actualSourceRows": [
+    {
+      "materialWeights": [
+        0.10576520109628973,
+        0.4743597453394199,
+        0.4198750535642904
+      ],
+      "newOriginalID": 99506,
+      "sourceOriginalIDs": [
+        19051,
+        19040,
+        19052
+      ],
+      "trueParentPositionXYZ": [
+        0.6584506191426533,
+        0.6454692238474578,
+        1.37718964097638
+      ]
+    },
+    {
+      "materialWeights": [
+        0.5528826005481449,
+        0.0282393240719509,
+        0.41887807537990424
+      ],
+      "newOriginalID": 99507,
+      "sourceOriginalIDs": [
+        19040,
+        19041,
+        19053
+      ],
+      "trueParentPositionXYZ": [
+        0.6578064864426021,
+        0.6467960270145816,
+        1.3759944152737744
+      ]
+    },
+    {
+      "materialWeights": [
+        0.5814039585826055,
+        0.0,
+        0.4185960414173945
+      ],
+      "newOriginalID": 99508,
+      "sourceOriginalIDs": [
+        19041,
+        19054,
+        19053
+      ],
+      "trueParentPositionXYZ": [
+        0.6572040815491269,
+        0.6489225663855783,
+        1.3747663168608009
+      ]
+    },
+    {
+      "materialWeights": [
+        0.44711739945185514,
+        0.13400452516824063,
+        0.41887807537990424
+      ],
+      "newOriginalID": 99509,
+      "sourceOriginalIDs": [
+        19041,
+        19042,
+        19054
+      ],
+      "trueParentPositionXYZ": [
+        0.6562524201951205,
+        0.65053651540108,
+        1.3741409815737562
+      ]
+    },
+    {
+      "materialWeights": [
+        0.5801249464357097,
+        0.10576520109628973,
+        0.31410985246800066
+      ],
+      "newOriginalID": 99510,
+      "sourceOriginalIDs": [
+        19042,
+        19055,
+        19054
+      ],
+      "trueParentPositionXYZ": [
+        0.6553847833527848,
+        0.6526300505101723,
+        1.3736198367959673
+      ]
+    },
+    {
+      "materialWeights": [
+        0.07634962004097134,
+        0.1477091395605683,
+        0.7759412403984604
+      ],
+      "newOriginalID": 99511,
+      "sourceOriginalIDs": [
+        19042,
+        19055,
+        19054
+      ],
+      "trueParentPositionXYZ": [
+        0.6988223157297716,
+        0.6856006955853508,
+        1.4011065404673988
+      ]
+    },
+    {
+      "materialWeights": [
+        0.6163121088464494,
+        0.10576520109628973,
+        0.2779226900572609
+      ],
+      "newOriginalID": 99512,
+      "sourceOriginalIDs": [
+        19054,
+        19067,
+        19066
+      ],
+      "trueParentPositionXYZ": [
+        0.7203972138275301,
+        0.7111041305850829,
+        1.4201574120499199
+      ]
+    },
+    {
+      "materialWeights": [
+        0.44711739945185514,
+        0.16762660004329477,
+        0.3852560005048501
+      ],
+      "newOriginalID": 99513,
+      "sourceOriginalIDs": [
+        19053,
+        19054,
+        19066
+      ],
+      "trueParentPositionXYZ": [
+        0.7215364182958115,
+        0.7099732542876968,
+        1.420621065442388
+      ]
+    },
+    {
+      "materialWeights": [
+        0.6143003989220156,
+        0.0,
+        0.3856996010779844
+      ],
+      "newOriginalID": 99514,
+      "sourceOriginalIDs": [
+        19053,
+        19066,
+        19065
+      ],
+      "trueParentPositionXYZ": [
+        0.7225628694653029,
+        0.7089840297400485,
+        1.421110872767747
+      ]
+    },
+    {
+      "materialWeights": [
+        0.5528826005481449,
+        0.06186139894700504,
+        0.3852560005048501
+      ],
+      "newOriginalID": 99515,
+      "sourceOriginalIDs": [
+        19052,
+        19053,
+        19065
+      ],
+      "trueParentPositionXYZ": [
+        0.7233328643723119,
+        0.7076025644843678,
+        1.4219488176669226
+      ]
+    },
+    {
+      "materialWeights": [
+        0.10576520109628973,
+        0.5105469077501597,
+        0.3836878911535506
+      ],
+      "newOriginalID": 99516,
+      "sourceOriginalIDs": [
+        19063,
+        19052,
+        19064
+      ],
+      "trueParentPositionXYZ": [
+        0.7239025116231688,
+        0.706545647024877,
+        1.4227304684357738
+      ]
+    },
+    {
+      "materialWeights": [
+        0.07634962004097134,
+        0.8522908604394317,
+        0.07135951951959696
+      ],
+      "newOriginalID": 99517,
+      "sourceOriginalIDs": [
+        19051,
+        19052,
+        19063
+      ],
+      "trueParentPositionXYZ": [
+        0.7023880889348427,
+        0.6798037712401629,
+        1.4041733250867332
+      ]
+    },
+    {
+      "materialWeights": [
+        0.16024989287141922,
+        0.7884695978074205,
+        0.05128050932116024
+      ],
+      "newOriginalID": 99518,
+      "sourceOriginalIDs": [
+        19040,
+        19053,
+        19052
+      ],
+      "trueParentPositionXYZ": [
+        0.6940060553023998,
+        0.6763321786066435,
+        1.397963242046221
+      ]
+    },
+    {
+      "materialWeights": [
+        0.10576520109628973,
+        0.0564786481439018,
+        0.8377561507598085
+      ],
+      "newOriginalID": 99519,
+      "sourceOriginalIDs": [
+        19040,
+        19041,
+        19053
+      ],
+      "trueParentPositionXYZ": [
+        0.6937029968796502,
+        0.6765361610848274,
+        1.3976566219141262
+      ]
+    },
+    {
+      "materialWeights": [
+        0.16280791716521104,
+        0.0,
+        0.837192082834789
+      ],
+      "newOriginalID": 99520,
+      "sourceOriginalIDs": [
+        19041,
+        19054,
+        19053
+      ],
+      "trueParentPositionXYZ": [
+        0.6935434737481256,
+        0.6769088582426532,
+        1.3973941144344924
+      ]
+    },
+    {
+      "materialWeights": [
+        0.16224384924019153,
+        0.10576520109628973,
+        0.7319909496635187
+      ],
+      "newOriginalID": 99521,
+      "sourceOriginalIDs": [
+        19041,
+        19054,
+        19053
+      ],
+      "trueParentPositionXYZ": [
+        0.6933964160226286,
+        0.677211399244402,
+        1.397313199912829
+      ]
+    },
+    {
+      "materialWeights": [
+        0.16024989287141922,
+        0.21153040219257946,
+        0.6282197049360013
+      ],
+      "newOriginalID": 99522,
+      "sourceOriginalIDs": [
+        19041,
+        19054,
+        19053
+      ],
+      "trueParentPositionXYZ": [
+        0.6933734905674283,
+        0.6776095390367518,
+        1.3973095800214455
+      ]
+    },
+    {
+      "materialWeights": [
+        0.1526992400819437,
+        0.29541827912113483,
+        0.5518824807969215
+      ],
+      "newOriginalID": 99523,
+      "sourceOriginalIDs": [
+        19041,
+        19054,
+        19053
+      ],
+      "trueParentPositionXYZ": [
+        0.6938735037035262,
+        0.6783244064316014,
+        1.3976293792815933
+      ]
+    },
+    {
+      "materialWeights": [
+        0.1478986589855117,
+        0.21153040219257946,
+        0.6405709388219089
+      ],
+      "newOriginalID": 99524,
+      "sourceOriginalIDs": [
+        19041,
+        19054,
+        19053
+      ],
+      "trueParentPositionXYZ": [
+        0.6944457327482233,
+        0.6784353118633546,
+        1.397977243335244
+      ]
+    },
+    {
+      "materialWeights": [
+        0.14590470261673938,
+        0.10576520109628973,
+        0.7483300962869709
+      ],
+      "newOriginalID": 99525,
+      "sourceOriginalIDs": [
+        19041,
+        19054,
+        19053
+      ],
+      "trueParentPositionXYZ": [
+        0.6948148591004373,
+        0.6783037940137149,
+        1.3981964354567447
+      ]
+    },
+    {
+      "materialWeights": [
+        0.14534063469171976,
+        0.0,
+        0.8546593653082802
+      ],
+      "newOriginalID": 99526,
+      "sourceOriginalIDs": [
+        19041,
+        19054,
+        19053
+      ],
+      "trueParentPositionXYZ": [
+        0.6950598531823544,
+        0.6780766773734741,
+        1.3983383329479648
+      ]
+    },
+    {
+      "materialWeights": [
+        0.10576520109628973,
+        0.04013950152044965,
+        0.8540952973832606
+      ],
+      "newOriginalID": 99527,
+      "sourceOriginalIDs": [
+        19040,
+        19041,
+        19053
+      ],
+      "trueParentPositionXYZ": [
+        0.6951214399574587,
+        0.6776285558541403,
+        1.3985398574580423
+      ]
+    },
+    {
+      "materialWeights": [
+        0.1478986589855117,
+        0.7884695978074205,
+        0.06363174320706777
+      ],
+      "newOriginalID": 99528,
+      "sourceOriginalIDs": [
+        19040,
+        19053,
+        19052
+      ],
+      "trueParentPositionXYZ": [
+        0.6950829708230808,
+        0.6771755618559641,
+        1.3986229132715187
+      ]
+    },
+    {
+      "materialWeights": [
+        0.1526992400819437,
+        0.7045817208788652,
+        0.14271903903919114
+      ],
+      "newOriginalID": 99529,
+      "sourceOriginalIDs": [
+        19040,
+        19053,
+        19052
+      ],
+      "trueParentPositionXYZ": [
+        0.6947838312697947,
+        0.6766418528325961,
+        1.3984962601923232
+      ]
+    }
+  ],
+  "kind": "Exact original material inheritance map of actual appended local Redbud f166 parent skin, native material fields not yet executed",
+  "priorTopologyReceiptSHA256": "61d8ace6fc638a2b9e05b0f1ede15e667e886057740ff8c36d34ed64e4614b49",
+  "strictAndNativePending": true
+}

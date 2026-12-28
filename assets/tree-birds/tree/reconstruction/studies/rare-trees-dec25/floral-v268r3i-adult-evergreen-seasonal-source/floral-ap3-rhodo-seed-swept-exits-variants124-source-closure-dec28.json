@@ -1,0 +1,132 @@
+{
+  "actual_original_site_release_clocks": 73,
+  "actual_seed_exits": 405,
+  "files": {
+    "audit_floral_ap3_rhodo_remaining_seed_swept_exit_dec28.py": {
+      "bytes": 9207,
+      "sha256": "7a462e6b36636f167b4bdab48b0ff3c27efc8f60bc3aebf312a2ef0251957e38"
+    },
+    "floral-ap3-rhodo-variant1-seed-swept-exit-dec28-proof.json": {
+      "bytes": 232853,
+      "sha256": "3ed008cf8d6dbfbcabc64cbfbfbc0e03a36a33f5a27a577c6fefb8e75768bf61"
+    },
+    "floral-ap3-rhodo-variant1-seed-swept-exit-role0-dec28-proof.json": {
+      "bytes": 24853,
+      "sha256": "85b1ac5e7fe01c7ecae51fcbcba6ac1ddc6425111c233c5a7b59fb1535795ae4"
+    },
+    "floral-ap3-rhodo-variant1-seed-swept-exit-role1-dec28-proof.json": {
+      "bytes": 25141,
+      "sha256": "da520f4c1c33e96545935885957b199705579a6b14b1c1cb63150d93891515fe"
+    },
+    "floral-ap3-rhodo-variant1-seed-swept-exit-role2-dec28-proof.json": {
+      "bytes": 26282,
+      "sha256": "3aa46d0e0966b0fba1b8d29bf15f7af23c4fd1e167b23663ca828a83f6490194"
+    },
+    "floral-ap3-rhodo-variant1-seed-swept-exit-role3-dec28-proof.json": {
+      "bytes": 26028,
+      "sha256": "6055217bbff8d67aa8505b3fd3499ee853ea91dcf6c9936b57a16f8528822770"
+    },
+    "floral-ap3-rhodo-variant1-seed-swept-exit-role4-dec28-proof.json": {
+      "bytes": 26332,
+      "sha256": "c4dc64c24a1ff597fed64121d00072f52fc6ab69ee856793477ad82a8d6fc669"
+    },
+    "floral-ap3-rhodo-variant1-seed-swept-exit-role5-dec28-proof.json": {
+      "bytes": 25454,
+      "sha256": "84e590d93a0a1f368024e6477560b3f35e288ca657d979fbbc423196bc66e306"
+    },
+    "floral-ap3-rhodo-variant1-seed-swept-exit-role6-dec28-proof.json": {
+      "bytes": 25481,
+      "sha256": "75ae3877a90cd5ede1fc6aba41a8a526fe8b8394ca6951f3bc22e34b96ae9b09"
+    },
+    "floral-ap3-rhodo-variant1-seed-swept-exit-role7-dec28-proof.json": {
+      "bytes": 26338,
+      "sha256": "64462a1cc706ad0a7b23884f628eeb6b270d75dda9176c731c9452c8ed7c6044"
+    },
+    "floral-ap3-rhodo-variant1-seed-swept-exit-role8-dec28-proof.json": {
+      "bytes": 25433,
+      "sha256": "28f885077bcb55f1566d260508246c0cd6267dd9ae6d09a398740ba2b57e428b"
+    },
+    "floral-ap3-rhodo-variant2-seed-swept-exit-dec28-proof.json": {
+      "bytes": 231959,
+      "sha256": "4cb0bdc0533467c8031936f120c0bed9bcc41905d99fbeca7841534f373e1b62"
+    },
+    "floral-ap3-rhodo-variant2-seed-swept-exit-role0-dec28-proof.json": {
+      "bytes": 24879,
+      "sha256": "9bf69069bb80a328694a2777d0e8b9da3bea869588fa50fddfebe7661ff25c55"
+    },
+    "floral-ap3-rhodo-variant2-seed-swept-exit-role1-dec28-proof.json": {
+      "bytes": 25192,
+      "sha256": "2ba9f93ba83cf7dbf9181cca1a8c9221068e9ffc9d9053f6540c7379a72fb087"
+    },
+    "floral-ap3-rhodo-variant2-seed-swept-exit-role2-dec28-proof.json": {
+      "bytes": 25379,
+      "sha256": "645b210d62fe07659f81b1714a6a1cecbd7ff22ddb790a6d3b26cb2ca5396f40"
+    },
+    "floral-ap3-rhodo-variant2-seed-swept-exit-role3-dec28-proof.json": {
+      "bytes": 25416,
+      "sha256": "2e59362a43748d2e441f021416cd90c93315f405e6babbbdb13d73d23b5aa0d4"
+    },
+    "floral-ap3-rhodo-variant2-seed-swept-exit-role4-dec28-proof.json": {
+      "bytes": 25439,
+      "sha256": "d5087fbf892ffa7a80ea118f8090b9276486202df5e0ae3f2ede693f87876fb8"
+    },
+    "floral-ap3-rhodo-variant2-seed-swept-exit-role5-dec28-proof.json": {
+      "bytes": 26385,
+      "sha256": "be0f90c067cec252d992e51082e1d72ed7bd2d28984688d22533c315e653096b"
+    },
+    "floral-ap3-rhodo-variant2-seed-swept-exit-role6-dec28-proof.json": {
+      "bytes": 26393,
+      "sha256": "15c3d266ad5505b96aefb4f7664137f82959e2d3dc42e468d0de57d34117f21a"
+    },
+    "floral-ap3-rhodo-variant2-seed-swept-exit-role7-dec28-proof.json": {
+      "bytes": 25498,
+      "sha256": "5725864f7eec1510e899531cf18cb5afb5a7cae8915a6787314a4d6c58c11bf4"
+    },
+    "floral-ap3-rhodo-variant2-seed-swept-exit-role8-dec28-proof.json": {
+      "bytes": 25441,
+      "sha256": "9d3f6dbebdd4e92541a9fd2d7d42a9a2f5573da1c7a389e64ad30157468c8b04"
+    },
+    "floral-ap3-rhodo-variant4-seed-swept-exit-dec28-proof.json": {
+      "bytes": 232029,
+      "sha256": "575042f6f5e84af6188603e441e5603cc379784f36a1a345cb39e84b4b942c1f"
+    },
+    "floral-ap3-rhodo-variant4-seed-swept-exit-role0-dec28-proof.json": {
+      "bytes": 24872,
+      "sha256": "0b0d44892bc887de3243c5c57ebded682ceef75df547e05436d9dd8cb6951c94"
+    },
+    "floral-ap3-rhodo-variant4-seed-swept-exit-role1-dec28-proof.json": {
+      "bytes": 25783,
+      "sha256": "7e9656e07190566cae475bc5e4767e05a83d4f598c1b9aa19f1ea9154c726c30"
+    },
+    "floral-ap3-rhodo-variant4-seed-swept-exit-role2-dec28-proof.json": {
+      "bytes": 25675,
+      "sha256": "0b0fbefb5adf7b50c3a4c6431317aec9ecbf10ef266d0b2197bb357bac8c0201"
+    },
+    "floral-ap3-rhodo-variant4-seed-swept-exit-role3-dec28-proof.json": {
+      "bytes": 25427,
+      "sha256": "b4b568de6a3516db6fea5fe2f3c36bb4d12ca79a73d1a8ef57f47349a58e0f08"
+    },
+    "floral-ap3-rhodo-variant4-seed-swept-exit-role4-dec28-proof.json": {
+      "bytes": 25466,
+      "sha256": "4c1d0aa77e5726082079f152ea3f7b8b0505508dba274c625e8593b8c21931ca"
+    },
+    "floral-ap3-rhodo-variant4-seed-swept-exit-role5-dec28-proof.json": {
+      "bytes": 25486,
+      "sha256": "a1a1974647eb0046a1744f6b0dc7ed472c8349a154234d32e34492732e7438bc"
+    },
+    "floral-ap3-rhodo-variant4-seed-swept-exit-role6-dec28-proof.json": {
+      "bytes": 26711,
+      "sha256": "5b6725b3848f412ac9d450b384c8af3d27f8b81f4f76950b8156a8ea80e97f31"
+    },
+    "floral-ap3-rhodo-variant4-seed-swept-exit-role7-dec28-proof.json": {
+      "bytes": 25479,
+      "sha256": "5a88a945e5b15e5614a0963b076e3969a726ac7c7eb846f7ce9d2ececccc156a"
+    },
+    "floral-ap3-rhodo-variant4-seed-swept-exit-role8-dec28-proof.json": {
+      "bytes": 25435,
+      "sha256": "13a6ef2ce45bfbab02ed9ed2034ffdc387a9fa976b5a1c8c89f9d4d6bbfce71f"
+    }
+  },
+  "native_acceptance": false,
+  "scope": "Actual original three additional Rhodo true capsule donor seed continuous swept-volume exit paths at original release clock, exact same relative release scalar on actual source sites, stationary seed peers; no flight/native."
+}
