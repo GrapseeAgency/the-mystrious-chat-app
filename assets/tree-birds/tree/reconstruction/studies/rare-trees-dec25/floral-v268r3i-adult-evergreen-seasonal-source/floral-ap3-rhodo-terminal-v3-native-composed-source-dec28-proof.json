@@ -1,0 +1,1410 @@
+{
+  "actual_compound_actor_geometry": [
+    {
+      "face_count": 3490,
+      "faces_sha256": "e82cd232d880526403c9082db8cd56ba1b4c42cfdb225595dd8b040e5501816f",
+      "name": "tip-3448",
+      "raw_f32_hash": "d9f4797c1eedf67b41a006e0fac4abea0be429cf381bd5f69c5b9218d4b5f6ab",
+      "vertex_count": 3773
+    },
+    {
+      "face_count": 3462,
+      "faces_sha256": "55b18364f815c3abec978f8043da32712bf7c885bd2f298a9e443c302eb76f2e",
+      "name": "tip-3449",
+      "raw_f32_hash": "79126bbcbd70f8ef0d1ba00c1b63e3978b810a2583f34da9c01a0488ac99ca7f",
+      "vertex_count": 3741
+    },
+    {
+      "face_count": 23824,
+      "faces_sha256": "91a95684479f6eff24e1e44bf09045ee42588df93681ebe03f85bcf1f22bfb90",
+      "name": "leaf-2290",
+      "raw_f32_hash": "51b752472c22cc1fe24b1ea5a17231ad6a93468556e36eb919dab7c7386fb0f8",
+      "vertex_count": 25729
+    },
+    {
+      "face_count": 1068,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "name": "leaf-4637",
+      "raw_f32_hash": "fcfbf90ecf92070971c06f85252b79c2fe752039209b1a270faef7d30c3921e6",
+      "vertex_count": 1149
+    },
+    {
+      "face_count": 1124,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "name": "leaf-4638",
+      "raw_f32_hash": "ab0ee60fe36aed587aa840c45eea7e2f9e329731a1acb5abbc5a4e571378a4d8",
+      "vertex_count": 1213
+    },
+    {
+      "face_count": 1068,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "name": "leaf-4639",
+      "raw_f32_hash": "63167dce34a11d3f296fa89f1a5b53c6f699ad7dab3106c20ff8e00af727f76b",
+      "vertex_count": 1149
+    },
+    {
+      "face_count": 1124,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "name": "leaf-4640",
+      "raw_f32_hash": "a8ae074d741a965f147fadade2c4de41a18ede2e6f73fe7276249923a58ec196",
+      "vertex_count": 1213
+    },
+    {
+      "face_count": 1068,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "name": "leaf-4650",
+      "raw_f32_hash": "da3a15b2e81f280cddcdba128396104a79830b352ab7189a9cb9e07033655d9b",
+      "vertex_count": 1149
+    },
+    {
+      "face_count": 1124,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "name": "leaf-4653",
+      "raw_f32_hash": "62f8ba506ec60219dec484f9d4bfcb0e05ddc8181fdf135f98966d903fb1d3a5",
+      "vertex_count": 1213
+    },
+    {
+      "face_count": 1124,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "name": "leaf-4656",
+      "raw_f32_hash": "b9d79bdc3ad3a9b9e299dd50ed6f1899bc22a4850ff027b233baf5f89ec84188",
+      "vertex_count": 1213
+    },
+    {
+      "face_count": 1096,
+      "faces_sha256": "f6e8bd8786c9d1f9cee50f73a3a1f660e0f92305af1a0ce6395e0125bd3361ae",
+      "name": "leaf-4657",
+      "raw_f32_hash": "e504f9a60914a43e3a8953c389c1bbeafa6d077ec364bb35f6bb78c718c5e00a",
+      "vertex_count": 1181
+    },
+    {
+      "face_count": 1096,
+      "faces_sha256": "f6e8bd8786c9d1f9cee50f73a3a1f660e0f92305af1a0ce6395e0125bd3361ae",
+      "name": "leaf-4671",
+      "raw_f32_hash": "2112c4d0ffc87b1e35ce7d1767c3d359ab62d6b9c660b0f3d2ed9730d895a1fa",
+      "vertex_count": 1181
+    },
+    {
+      "face_count": 1068,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "name": "leaf-4675",
+      "raw_f32_hash": "b0fe7f7a2c9917fd66ccef6dfebc95b450e54e8ed846fd0d2165f218e4b93a8d",
+      "vertex_count": 1149
+    },
+    {
+      "face_count": 1096,
+      "faces_sha256": "f6e8bd8786c9d1f9cee50f73a3a1f660e0f92305af1a0ce6395e0125bd3361ae",
+      "name": "leaf-4676",
+      "raw_f32_hash": "0a90f912d65c1e04a0542f08ee52a9d46173aed38a7a3f5a93b1a1441ab74337",
+      "vertex_count": 1181
+    },
+    {
+      "face_count": 1124,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "name": "leaf-4678",
+      "raw_f32_hash": "d6c313b06b6d0d3f758945ae8edcf5065bff9d48f97d67b5ea6a08ca2851fc37",
+      "vertex_count": 1213
+    },
+    {
+      "face_count": 1068,
+      "faces_sha256": "bd192a8ff742ba11de2a3d00ab10095003b2a36e96e46b6db723a3b1fb3cab51",
+      "name": "leaf-4679",
+      "raw_f32_hash": "2a7003ffc0f524dfd9f36a8c9492a055d44fa75aa3c328ddc02f0ccdb7d1441a",
+      "vertex_count": 1149
+    },
+    {
+      "face_count": 1124,
+      "faces_sha256": "670e68046a5c7ef2fc5c2baf6e8cde7ef29d6bc22ef4b31dd8980639513199a3",
+      "name": "leaf-4680",
+      "raw_f32_hash": "5886140c81cbd996fa911863c88887e8ced84b2aa512b7a5a4253e5ec50253af",
+      "vertex_count": 1213
+    },
+    {
+      "face_count": 1180,
+      "faces_sha256": "2ef246201ba386ffafcda64e70898b686fc21012eb4a70975797ef5ecfcee843",
+      "name": "leaf-4683",
+      "raw_f32_hash": "48bbed4b74b45589fe3ee9c9e0cd5e4174f6ab92728bdae9a5e2c801824f5b35",
+      "vertex_count": 1277
+    },
+    {
+      "face_count": 3472,
+      "faces_sha256": "1f2150d9229daa31a5507ba132871e58681d729288291fda3f5ddd5a19a87e85",
+      "name": "seed",
+      "raw_f32_hash": "a8a3b2b562ee126bb5dae2f5247313ae8706bd2106c696e22ac49080286055af",
+      "vertex_count": 3756
+    },
+    {
+      "face_count": 3414,
+      "faces_sha256": "c689d73c8cf3c5882a2d2f0f8cdd516667f6d8f80d0599e5522bad3ab18156d8",
+      "name": "main-meristem",
+      "raw_f32_hash": "3da0cb09a38694635602a6e603f96a64dd1b197d74169a79c1d0f380ee2bdf08",
+      "vertex_count": 3669
+    }
+  ],
+  "actual_leaf_mount_and_normal_arrangement": [
+    {
+      "actual_mount_exact": true,
+      "axis": 0,
+      "birth": 102,
+      "new": {
+        "actual_lamina_plane_abs_normal_z": 0.9478122371646698,
+        "actual_leaf_axis_azimuth_deg": -127.22646977666912,
+        "actual_leaf_axis_elevation_deg": -18.963871328396895,
+        "actual_mount_location": [
+          0.12303509498305702,
+          0.10473184978628497,
+          1.1378643912863475
+        ],
+        "actual_petiole_elevation_deg": -5.102121729390715
+      },
+      "old": {
+        "actual_lamina_plane_abs_normal_z": 0.9411686093907644,
+        "actual_leaf_axis_azimuth_deg": -127.27330801901918,
+        "actual_leaf_axis_elevation_deg": -20.12314517889936,
+        "actual_mount_location": [
+          0.12303509498305702,
+          0.10473184978628497,
+          1.1378643912863475
+        ],
+        "actual_petiole_elevation_deg": -5.102121729390715
+      },
+      "site": 4637,
+      "station": 0.154
+    },
+    {
+      "actual_mount_exact": true,
+      "axis": 0,
+      "birth": 104,
+      "new": {
+        "actual_lamina_plane_abs_normal_z": 0.9882416990057834,
+        "actual_leaf_axis_azimuth_deg": 29.72944677970006,
+        "actual_leaf_axis_elevation_deg": -9.17580790541563,
+        "actual_mount_location": [
+          0.17375326815050182,
+          0.15055826375965106,
+          1.1694313666694305
+        ],
+        "actual_petiole_elevation_deg": 4.391455245467782
+      },
+      "old": {
+        "actual_lamina_plane_abs_normal_z": 0.9828350282618052,
+        "actual_leaf_axis_azimuth_deg": 29.702517253286597,
+        "actual_leaf_axis_elevation_deg": -11.017759075316903,
+        "actual_mount_location": [
+          0.17375326815050182,
+          0.15055826375965106,
+          1.1694313666694305
+        ],
+        "actual_petiole_elevation_deg": 4.391455245467782
+      },
+      "site": 4638,
+      "station": 0.163
+    },
+    {
+      "actual_mount_exact": true,
+      "axis": 0,
+      "birth": 106,
+      "new": {
+        "actual_lamina_plane_abs_normal_z": 0.9215736378975167,
+        "actual_leaf_axis_azimuth_deg": 150.656528559959,
+        "actual_leaf_axis_elevation_deg": -21.813523145701847,
+        "actual_mount_location": [
+          0.13086450672231578,
+          0.15074281786635824,
+          1.2028798328945605
+        ],
+        "actual_petiole_elevation_deg": -9.478856282506372
+      },
+      "old": {
+        "actual_lamina_plane_abs_normal_z": 0.9036458650933431,
+        "actual_leaf_axis_azimuth_deg": 150.99439653682288,
+        "actual_leaf_axis_elevation_deg": -24.40938215835006,
+        "actual_mount_location": [
+          0.13086450672231578,
+          0.15074281786635824,
+          1.2028798328945605
+        ],
+        "actual_petiole_elevation_deg": -9.478856282506372
+      },
+      "site": 4639,
+      "station": 0.172
+    },
+    {
+      "actual_mount_exact": true,
+      "axis": 0,
+      "birth": 110,
+      "new": {
+        "actual_lamina_plane_abs_normal_z": 0.9969580037003594,
+        "actual_leaf_axis_azimuth_deg": -55.77039584393795,
+        "actual_leaf_axis_elevation_deg": 2.8063707177160757,
+        "actual_mount_location": [
+          0.16278413609875178,
+          0.1297711715338071,
+          1.2431930633855208
+        ],
+        "actual_petiole_elevation_deg": 13.333413717587066
+      },
+      "old": {
+        "actual_lamina_plane_abs_normal_z": 0.9985475481853302,
+        "actual_leaf_axis_azimuth_deg": -56.181286481720626,
+        "actual_leaf_axis_elevation_deg": -2.02197972942559,
+        "actual_mount_location": [
+          0.16278413609875178,
+          0.1297711715338071,
+          1.2431930633855208
+        ],
+        "actual_petiole_elevation_deg": 13.333413717587066
+      },
+      "site": 4640,
+      "station": 0.184
+    },
+    {
+      "actual_mount_exact": true,
+      "axis": 3448,
+      "birth": 114,
+      "new": {
+        "actual_lamina_plane_abs_normal_z": 0.3851694074858273,
+        "actual_leaf_axis_azimuth_deg": -119.4707119362323,
+        "actual_leaf_axis_elevation_deg": -33.509502116252065,
+        "actual_mount_location": [
+          0.28284967766200225,
+          0.08810703543514235,
+          1.1043389332384488
+        ],
+        "actual_petiole_elevation_deg": -26.893199687706414
+      },
+      "old": {
+        "actual_lamina_plane_abs_normal_z": 0.3598255674680468,
+        "actual_leaf_axis_azimuth_deg": -122.01852169080414,
+        "actual_leaf_axis_elevation_deg": -34.64240463526867,
+        "actual_mount_location": [
+          0.28284967766200225,
+          0.08810703543514235,
+          1.1043389332384488
+        ],
+        "actual_petiole_elevation_deg": -26.893199687706414
+      },
+      "site": 4653,
+      "station": 0.4
+    },
+    {
+      "actual_mount_exact": true,
+      "axis": 3449,
+      "birth": 112,
+      "new": {
+        "actual_lamina_plane_abs_normal_z": 0.7563885581256279,
+        "actual_leaf_axis_azimuth_deg": -179.11576066779904,
+        "actual_leaf_axis_elevation_deg": -41.096637788449115,
+        "actual_mount_location": [
+          0.0827199483086257,
+          0.1254668531819975,
+          1.1495467791005487
+        ],
+        "actual_petiole_elevation_deg": -31.288614896286596
+      },
+      "old": {
+        "actual_lamina_plane_abs_normal_z": 0.6896675997161263,
+        "actual_leaf_axis_azimuth_deg": -178.7918864274843,
+        "actual_leaf_axis_elevation_deg": -46.68708661085079,
+        "actual_mount_location": [
+          0.0827199483086257,
+          0.1254668531819975,
+          1.1495467791005487
+        ],
+        "actual_petiole_elevation_deg": -31.288614896286596
+      },
+      "site": 4656,
+      "station": 0.37
+    },
+    {
+      "actual_mount_exact": true,
+      "axis": 3449,
+      "birth": 114,
+      "new": {
+        "actual_lamina_plane_abs_normal_z": 0.7754921162453843,
+        "actual_leaf_axis_azimuth_deg": -55.98311227544937,
+        "actual_leaf_axis_elevation_deg": 20.846171475445196,
+        "actual_mount_location": [
+          0.042920954427529905,
+          0.12148662984278798,
+          1.1987500232661417
+        ],
+        "actual_petiole_elevation_deg": 31.682644647361677
+      },
+      "old": {
+        "actual_lamina_plane_abs_normal_z": 0.7889773157806719,
+        "actual_leaf_axis_azimuth_deg": -54.58503389319167,
+        "actual_leaf_axis_elevation_deg": 18.718370689216876,
+        "actual_mount_location": [
+          0.042920954427529905,
+          0.12148662984278798,
+          1.1987500232661417
+        ],
+        "actual_petiole_elevation_deg": 31.682644647361677
+      },
+      "site": 4657,
+      "station": 0.49
+    },
+    {
+      "actual_mount_exact": true,
+      "axis": 3452,
+      "birth": 112,
+      "new": {
+        "actual_lamina_plane_abs_normal_z": 0.5098713990468569,
+        "actual_leaf_axis_azimuth_deg": -166.3641074456639,
+        "actual_leaf_axis_elevation_deg": -30.417431546876102,
+        "actual_mount_location": [
+          0.0346263435498373,
+          0.2766943427874435,
+          1.0218032775407375
+        ],
+        "actual_petiole_elevation_deg": -24.38340329011415
+      },
+      "old": {
+        "actual_lamina_plane_abs_normal_z": 0.45588081584293727,
+        "actual_leaf_axis_azimuth_deg": -161.13468021087982,
+        "actual_leaf_axis_elevation_deg": -33.61313274320217,
+        "actual_mount_location": [
+          0.0346263435498373,
+          0.2766943427874435,
+          1.0218032775407375
+        ],
+        "actual_petiole_elevation_deg": -24.38340329011415
+      },
+      "site": 4675,
+      "station": 0.73
+    },
+    {
+      "actual_mount_exact": true,
+      "axis": 3452,
+      "birth": 114,
+      "new": {
+        "actual_lamina_plane_abs_normal_z": 0.9281034053810087,
+        "actual_leaf_axis_azimuth_deg": -66.29806557820802,
+        "actual_leaf_axis_elevation_deg": 15.4645368675904,
+        "actual_mount_location": [
+          0.033627400021302246,
+          0.31496777053675545,
+          1.061877718899118
+        ],
+        "actual_petiole_elevation_deg": 28.363828973324043
+      },
+      "old": {
+        "actual_lamina_plane_abs_normal_z": 0.9386096819871643,
+        "actual_leaf_axis_azimuth_deg": -66.9102441708045,
+        "actual_leaf_axis_elevation_deg": 12.984322079282599,
+        "actual_mount_location": [
+          0.033627400021302246,
+          0.31496777053675545,
+          1.061877718899118
+        ],
+        "actual_petiole_elevation_deg": 28.363828973324043
+      },
+      "site": 4676,
+      "station": 0.86
+    },
+    {
+      "actual_mount_exact": true,
+      "axis": 0,
+      "birth": 108,
+      "new": {
+        "actual_lamina_plane_abs_normal_z": 0.9908374148873967,
+        "actual_leaf_axis_azimuth_deg": 114.01902428291618,
+        "actual_leaf_axis_elevation_deg": 1.3954225773949167,
+        "actual_mount_location": [
+          0.14633273237415842,
+          0.15670216052650374,
+          1.2291833970616988
+        ],
+        "actual_petiole_elevation_deg": 12.948217482299084
+      },
+      "old": {
+        "actual_lamina_plane_abs_normal_z": 0.9900565635684146,
+        "actual_leaf_axis_azimuth_deg": 114.39410604693147,
+        "actual_leaf_axis_elevation_deg": -2.384713656905602,
+        "actual_mount_location": [
+          0.14633273237415842,
+          0.15670216052650374,
+          1.2291833970616988
+        ],
+        "actual_petiole_elevation_deg": 12.948217482299084
+      },
+      "site": 4678,
+      "station": 0.178
+    },
+    {
+      "actual_mount_exact": true,
+      "axis": 0,
+      "birth": 112,
+      "new": {
+        "actual_lamina_plane_abs_normal_z": 0.9530413221864221,
+        "actual_leaf_axis_azimuth_deg": -96.64614799557772,
+        "actual_leaf_axis_elevation_deg": -16.9110153056772,
+        "actual_mount_location": [
+          0.15546533506088372,
+          0.13269442992951191,
+          1.2545783624543956
+        ],
+        "actual_petiole_elevation_deg": -7.416604169252547
+      },
+      "old": {
+        "actual_lamina_plane_abs_normal_z": 0.9224418761248772,
+        "actual_leaf_axis_azimuth_deg": -97.39052284189495,
+        "actual_leaf_axis_elevation_deg": -22.33018742989011,
+        "actual_mount_location": [
+          0.15546533506088372,
+          0.13269442992951191,
+          1.2545783624543956
+        ],
+        "actual_petiole_elevation_deg": -7.416604169252547
+      },
+      "site": 4679,
+      "station": 0.19
+    }
+  ],
+  "audit_sha256": "1b26cbf4e0863c2d95903f3cceca47257bf074e943d70766606c9e8cfa9baa73",
+  "conservative_convex_projected_envelopes": {
+    "matched_camera": {
+      "maximum_smaller_envelope_overlap_new": 0.0,
+      "maximum_smaller_envelope_overlap_old": 0.0,
+      "pair_rows": [
+        {
+          "a": 4637,
+          "b": 4638,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4637,
+          "b": 4639,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4637,
+          "b": 4640,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4637,
+          "b": 4653,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4637,
+          "b": 4656,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4637,
+          "b": 4657,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4637,
+          "b": 4675,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4637,
+          "b": 4676,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4637,
+          "b": 4678,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4637,
+          "b": 4679,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4638,
+          "b": 4639,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4638,
+          "b": 4640,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4638,
+          "b": 4653,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4638,
+          "b": 4656,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4638,
+          "b": 4657,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4638,
+          "b": 4675,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4638,
+          "b": 4676,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4638,
+          "b": 4678,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4638,
+          "b": 4679,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4639,
+          "b": 4640,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4639,
+          "b": 4653,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4639,
+          "b": 4656,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4639,
+          "b": 4657,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4639,
+          "b": 4675,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4639,
+          "b": 4676,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4639,
+          "b": 4678,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4639,
+          "b": 4679,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4640,
+          "b": 4653,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4640,
+          "b": 4656,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4640,
+          "b": 4657,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4640,
+          "b": 4675,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4640,
+          "b": 4676,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4640,
+          "b": 4678,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4640,
+          "b": 4679,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4653,
+          "b": 4656,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4653,
+          "b": 4657,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4653,
+          "b": 4675,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4653,
+          "b": 4676,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4653,
+          "b": 4678,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4653,
+          "b": 4679,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4656,
+          "b": 4657,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4656,
+          "b": 4675,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4656,
+          "b": 4676,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4656,
+          "b": 4678,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4656,
+          "b": 4679,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4657,
+          "b": 4675,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4657,
+          "b": 4676,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4657,
+          "b": 4678,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4657,
+          "b": 4679,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4675,
+          "b": 4676,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4675,
+          "b": 4678,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4675,
+          "b": 4679,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4676,
+          "b": 4678,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4676,
+          "b": 4679,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4678,
+          "b": 4679,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        }
+      ],
+      "total_individual_envelope_area_new": 260.1497567421459,
+      "total_individual_envelope_area_old": 208.01564227083963,
+      "total_pair_overlap_new": 0.0,
+      "total_pair_overlap_old": 0.0
+    },
+    "top": {
+      "maximum_smaller_envelope_overlap_new": 0.0,
+      "maximum_smaller_envelope_overlap_old": 0.0,
+      "pair_rows": [
+        {
+          "a": 4637,
+          "b": 4638,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4637,
+          "b": 4639,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4637,
+          "b": 4640,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4637,
+          "b": 4653,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4637,
+          "b": 4656,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4637,
+          "b": 4657,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4637,
+          "b": 4675,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4637,
+          "b": 4676,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4637,
+          "b": 4678,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4637,
+          "b": 4679,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4638,
+          "b": 4639,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4638,
+          "b": 4640,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4638,
+          "b": 4653,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4638,
+          "b": 4656,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4638,
+          "b": 4657,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4638,
+          "b": 4675,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4638,
+          "b": 4676,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4638,
+          "b": 4678,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4638,
+          "b": 4679,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4639,
+          "b": 4640,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4639,
+          "b": 4653,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4639,
+          "b": 4656,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4639,
+          "b": 4657,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4639,
+          "b": 4675,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4639,
+          "b": 4676,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4639,
+          "b": 4678,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4639,
+          "b": 4679,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4640,
+          "b": 4653,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4640,
+          "b": 4656,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4640,
+          "b": 4657,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4640,
+          "b": 4675,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4640,
+          "b": 4676,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4640,
+          "b": 4678,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4640,
+          "b": 4679,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4653,
+          "b": 4656,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4653,
+          "b": 4657,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4653,
+          "b": 4675,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4653,
+          "b": 4676,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4653,
+          "b": 4678,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4653,
+          "b": 4679,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4656,
+          "b": 4657,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4656,
+          "b": 4675,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4656,
+          "b": 4676,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4656,
+          "b": 4678,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4656,
+          "b": 4679,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4657,
+          "b": 4675,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4657,
+          "b": 4676,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4657,
+          "b": 4678,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4657,
+          "b": 4679,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4675,
+          "b": 4676,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4675,
+          "b": 4678,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4675,
+          "b": 4679,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4676,
+          "b": 4678,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4676,
+          "b": 4679,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        },
+        {
+          "a": 4678,
+          "b": 4679,
+          "new_pair_overlap_area": 0.0,
+          "new_smaller_envelope_overlap_fraction": 0.0,
+          "old_pair_overlap_area": 0.0,
+          "old_smaller_envelope_overlap_fraction": 0.0
+        }
+      ],
+      "total_individual_envelope_area_new": 0.007097073550283467,
+      "total_individual_envelope_area_old": 0.005237653778873308,
+      "total_pair_overlap_new": 0.0,
+      "total_pair_overlap_old": 0.0
+    }
+  },
+  "exact_previous_matched_camera": {
+    "actual_input_point_count": 289761,
+    "lens_mm": 43.0,
+    "location": [
+      1.0699567794799805,
+      -3.410613775253296,
+      1.337092399597168
+    ],
+    "max_normalized_horizontal": 0.8378274907607751,
+    "max_normalized_vertical": 0.7285766324955236,
+    "resolution": [
+      384,
+      682
+    ],
+    "sensor_height_mm": 24.0,
+    "target": [
+      0.01563059166073799,
+      0.21626803278923035,
+      0.7044966220855713
+    ]
+  },
+  "native_or_continuous_acceptance": false,
+  "new_root_faces_sha256": "6a22d11a42f32ecfc8b0d0eab00c2a223338dde5523056d495653d96aedf2315",
+  "new_root_raw_sha256": "1cfd9197f0d29f6759a408cd713df9108db7559aebecbf6840eadee14238bd99",
+  "new_root_topology": {
+    "connected": true,
+    "edges": 75798,
+    "euler": 2,
+    "faces": 38118,
+    "vertices": 37682
+  },
+  "pins": {
+    "floral-ap3-rhodo-distal-v2-closed-seed-seat-dec28-proof.json": "c7965c2272099585b1005629503c5f07f017b7f6abe49bb25119cde076ca3f65",
+    "floral-ap3-rhodo-distal-v2-direct-mount-continuity-dec28-proof.json": "03e637e251c289e238853c00b91ee1936a6c97119f90947f981f2dc404e57a0c",
+    "floral-ap3-rhodo-distal-v2-local-wood-meristem-dec28-proof.json": "489d0f83cd29c95e9639c35539f590bd00f4b5db33e5082071480b34655180b7",
+    "floral-ap3-rhodo-distal-v2-moved-leaf-finite-contact-dec28-proof.json": "b537116737ae9acc5a361e05be24420156b1ac2621332d415d15287f96afd0b2"
+  },
+  "previous_17_source_checks_sha256": "07940ade3f06808a48bc9ac7a49c404670a63d68813a86d79f1ecca0f2a86658",
+  "previous_17_source_rows_exactly_regenerated": true,
+  "scope": "actual distinct f115 V2 + new existing terminal preformed leaf source composition; no native or full art; projection is geometric envelope only",
+  "source_sha256": "abaa8901416006b7ed27df38f06e4b04c556d0b8230ed09dc0efe2ec6e988379",
+  "terminal_proof_sha256": "2d844ad6837317e805f3ab779de599d7374929db5eb169046188e11d2ba52945"
+}
