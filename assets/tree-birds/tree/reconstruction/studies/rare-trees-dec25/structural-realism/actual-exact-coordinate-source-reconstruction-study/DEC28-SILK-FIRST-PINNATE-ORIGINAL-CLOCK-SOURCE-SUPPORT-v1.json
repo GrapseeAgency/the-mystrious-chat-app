@@ -1,0 +1,1092 @@
+{
+  "scope": "Pure source re-evaluation of first true leaf original V1 clock and yaw, exact V3 first-scale correction, exact V4 organ scale/rotation rules, with root0 supported emergence preserving action scale/location. Historical native action receipt not found on main; no native exact-array assertion. No actor replacement, clock change, source cotyledon identity, full donor contact or native art claim.",
+  "input_source_hashes": {
+    "author_native_tree.py": "7fa6aea85a77d03c1e3a31a2ee1fb62489fa7381c3a58ddd4e65281a4c747837",
+    "persian-silk-tree/v3-1-fruit-binding-source/author_living_crown_v3_1.py": "6f0d0302f57f6b675b2390539594602a06234c1c8ab4dc1799d83aae2e8b034d",
+    "structural-realism/persian-jacaranda-reviewed-v4-v3/author_structural_continuity.py": "7cf5d5c7e9eda25c99c6eb28f362ad9c9ff9a72fd5dc48f4d089aa0309b3a83b",
+    "structural-realism/persian-jacaranda-reviewed-v4-v3/living_structural_axes.py": "3912406d2b2e5060c4e4bcabcfcb1d62c250b9c3e0981550eadf49f021a8c2c4",
+    "structural-realism/persian-v41-supported-emergence/pure_supported_emergence.py": "8bbb035f4c1185e6483649436643c65f6e41c13a88558d34d581ac685bcb0eb9",
+    "persian-silk-tree/v4-structural-clean-native-source/persian-silk-tree-native-v4-living-junctions.author.json": "0a3e26294e3e515e4f386295730d66b7a4dd160e7cdacc31755472db6c856dbe",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/DEC28-SILK-ACTUAL-070-CAMBIAL-FAN-RESEAT-v1.json": "52ca64758574915739e537bc0b2fd5750f6c3f5153ed4742c9369a2d58083a89"
+  },
+  "source_actor": {
+    "axis": 0,
+    "station": 0.07,
+    "first": 1,
+    "name": "Leaf 0000 \u2022 000 axis actual station"
+  },
+  "source_original_leaf_variant": 0,
+  "source_original_rotational_seed_phi": 0.2067490853031323,
+  "source_original_nominal_leaf_factor": 1.1488299095108103,
+  "source_original_yaw_offset_rad": 0.09748889336547256,
+  "source_original_axis_phase_rad": 4.277552327188096,
+  "source_replayed_keyframes": [
+    {
+      "frame": 1,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.6081140637397766,
+        0.05297506973147392,
+        0.10166863352060318
+      ]
+    },
+    {
+      "frame": 15,
+      "scale_xyz": [
+        0.18834593892097473,
+        0.3665269613265991,
+        0.26630014181137085
+      ],
+      "rotation_xyz_rad": [
+        0.4704303443431854,
+        0.12645748257637024,
+        0.1286630630493164
+      ]
+    },
+    {
+      "frame": 30,
+      "scale_xyz": [
+        1.1357977390289307,
+        1.136065125465393,
+        1.13591468334198
+      ],
+      "rotation_xyz_rad": [
+        0.20652903616428375,
+        0.18269167840480804,
+        0.07703758031129837
+      ]
+    },
+    {
+      "frame": 48,
+      "scale_xyz": [
+        1.1488299369812012,
+        1.1488299369812012,
+        1.1488299369812012
+      ],
+      "rotation_xyz_rad": [
+        0.34451255202293396,
+        0.050144270062446594,
+        0.09134779125452042
+      ]
+    },
+    {
+      "frame": 70,
+      "scale_xyz": [
+        1.1488299369812012,
+        1.1488299369812012,
+        1.1488299369812012
+      ],
+      "rotation_xyz_rad": [
+        0.2117711454629898,
+        0.19239656627178192,
+        0.11430734395980835
+      ]
+    },
+    {
+      "frame": 90,
+      "scale_xyz": [
+        1.1488299369812012,
+        1.1488299369812012,
+        1.1488299369812012
+      ],
+      "rotation_xyz_rad": [
+        0.33044490218162537,
+        0.06164862960577011,
+        0.06755419820547104
+      ]
+    },
+    {
+      "frame": 108,
+      "scale_xyz": [
+        1.1488299369812012,
+        1.1488299369812012,
+        1.1488299369812012
+      ],
+      "rotation_xyz_rad": [
+        0.2074839025735855,
+        0.14529329538345337,
+        0.1276051104068756
+      ]
+    },
+    {
+      "frame": 132,
+      "scale_xyz": [
+        1.1488299369812012,
+        1.1488299369812012,
+        1.1488299369812012
+      ],
+      "rotation_xyz_rad": [
+        0.26923853158950806,
+        0.08715583384037018,
+        0.06876532733440399
+      ]
+    },
+    {
+      "frame": 154,
+      "scale_xyz": [
+        1.1488299369812012,
+        1.1488299369812012,
+        1.1488299369812012
+      ],
+      "rotation_xyz_rad": [
+        0.18417605757713318,
+        0.14965276420116425,
+        0.118960440158844
+      ]
+    },
+    {
+      "frame": 175,
+      "scale_xyz": [
+        1.1488299369812012,
+        1.1488299369812012,
+        1.1488299369812012
+      ],
+      "rotation_xyz_rad": [
+        0.13304398953914642,
+        0.11083764582872391,
+        0.08984193950891495
+      ]
+    },
+    {
+      "frame": 198,
+      "scale_xyz": [
+        1.1488299369812012,
+        1.1488299369812012,
+        1.1488299369812012
+      ],
+      "rotation_xyz_rad": [
+        0.2079925388097763,
+        0.13511469960212708,
+        0.09792642295360565
+      ]
+    },
+    {
+      "frame": 220,
+      "scale_xyz": [
+        1.1488299369812012,
+        1.1488299369812012,
+        1.1488299369812012
+      ],
+      "rotation_xyz_rad": [
+        0.0839439183473587,
+        0.11607002466917038,
+        0.10831751674413681
+      ]
+    },
+    {
+      "frame": 245,
+      "scale_xyz": [
+        1.1488299369812012,
+        1.1488299369812012,
+        1.1488299369812012
+      ],
+      "rotation_xyz_rad": [
+        0.21142034232616425,
+        0.14909593760967255,
+        0.08770751953125
+      ]
+    },
+    {
+      "frame": 270,
+      "scale_xyz": [
+        1.098129391670227,
+        1.1016054153442383,
+        1.0996501445770264
+      ],
+      "rotation_xyz_rad": [
+        0.1505497395992279,
+        0.07561640441417694,
+        0.10621210187673569
+      ]
+    },
+    {
+      "frame": 290,
+      "scale_xyz": [
+        0.6230929493904114,
+        0.7546520233154297,
+        0.6806500554084778
+      ],
+      "rotation_xyz_rad": [
+        0.14858576655387878,
+        0.144150510430336,
+        0.07228494435548782
+      ]
+    },
+    {
+      "frame": 315,
+      "scale_xyz": [
+        0.08167091757059097,
+        0.19878359138965607,
+        0.1329077184200287
+      ],
+      "rotation_xyz_rad": [
+        0.21255193650722504,
+        0.07977738976478577,
+        0.12196727842092514
+      ]
+    },
+    {
+      "frame": 338,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.08111688494682312,
+        0.1657467931509018,
+        0.06876109540462494
+      ]
+    },
+    {
+      "frame": 362,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.20669947564601898,
+        0.06886670738458633,
+        0.12760861217975616
+      ]
+    },
+    {
+      "frame": 380,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.09012022614479065,
+        0.13392822444438934,
+        0.06755781918764114
+      ]
+    },
+    {
+      "frame": 401,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.2049933224916458,
+        0.12720024585723877,
+        0.1177612915635109
+      ]
+    },
+    {
+      "frame": 425,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.14891420304775238,
+        0.12870609760284424,
+        0.07973872870206833
+      ]
+    },
+    {
+      "frame": 451,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.0920557901263237,
+        0.08467845618724823,
+        0.11945454776287079
+      ]
+    },
+    {
+      "frame": 462,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.1285908967256546,
+        0.05827493593096733,
+        0.12554366886615753
+      ]
+    },
+    {
+      "frame": 474,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.2250848263502121,
+        0.16095298528671265,
+        0.08144418895244598
+      ]
+    },
+    {
+      "frame": 486,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.12514132261276245,
+        0.17871816456317902,
+        0.06793299317359924
+      ]
+    },
+    {
+      "frame": 498,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.10152628272771835,
+        0.073016457259655,
+        0.1107683926820755
+      ]
+    },
+    {
+      "frame": 510,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.21868988871574402,
+        0.07324184477329254,
+        0.128287211060524
+      ]
+    },
+    {
+      "frame": 522,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.15686912834644318,
+        0.178905189037323,
+        0.08709083497524261
+      ]
+    },
+    {
+      "frame": 534,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.08478527516126633,
+        0.16069577634334564,
+        0.06571775674819946
+      ]
+    },
+    {
+      "frame": 546,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.19916965067386627,
+        0.058131687343120575,
+        0.10491449385881424
+      ]
+    },
+    {
+      "frame": 558,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.18784432113170624,
+        0.09379764646291733,
+        0.1299547553062439
+      ]
+    },
+    {
+      "frame": 570,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.08171838521957397,
+        0.19029133021831512,
+        0.09310075640678406
+      ]
+    },
+    {
+      "frame": 582,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.17043083906173706,
+        0.1382020264863968,
+        0.064612478017807
+      ]
+    },
+    {
+      "frame": 594,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.2118675708770752,
+        0.050574008375406265,
+        0.09880116581916809
+      ]
+    },
+    {
+      "frame": 606,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.09293941408395767,
+        0.11757770925760269,
+        0.1304880827665329
+      ]
+    },
+    {
+      "frame": 618,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.13822519779205322,
+        0.1938016265630722,
+        0.09926397353410721
+      ]
+    },
+    {
+      "frame": 630,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.22413091361522675,
+        0.1138245165348053,
+        0.06465578079223633
+      ]
+    },
+    {
+      "frame": 642,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.11620260775089264,
+        0.05121280252933502,
+        0.09264199435710907
+      ]
+    },
+    {
+      "frame": 654,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.10899831354618073,
+        0.14184649288654327,
+        0.1298685371875763
+      ]
+    },
+    {
+      "frame": 666,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.22218000888824463,
+        0.18903224170207977,
+        0.10536517947912216
+      ]
+    },
+    {
+      "frame": 678,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.14685210585594177,
+        0.09036747366189957,
+        0.06584614515304565
+      ]
+    },
+    {
+      "frame": 690,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.08859958499670029,
+        0.05997459590435028,
+        0.08665215224027634
+      ]
+    },
+    {
+      "frame": 702,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.20640526711940765,
+        0.16381226480007172,
+        0.12811776995658875
+      ]
+    },
+    {
+      "frame": 714,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.1787537783384323,
+        0.1765318512916565,
+        0.11119122058153152
+      ]
+    },
+    {
+      "frame": 726,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.08111158758401871,
+        0.07052928954362869,
+        0.06814198195934296
+      ]
+    },
+    {
+      "frame": 738,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.1799638569355011,
+        0.07585147768259048,
+        0.08104091137647629
+      ]
+    },
+    {
+      "frame": 750,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.20552289485931396,
+        0.1809481978416443,
+        0.125296950340271
+      ]
+    },
+    {
+      "frame": 762,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.08803295344114304,
+        0.15773841738700867,
+        0.11653855443000793
+      ]
+    },
+    {
+      "frame": 774,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.14814768731594086,
+        0.056592028588056564,
+        0.07146308571100235
+      ]
+    },
+    {
+      "frame": 786,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.22180190682411194,
+        0.09701704978942871,
+        0.07600429654121399
+      ]
+    },
+    {
+      "frame": 798,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.1079784482717514,
+        0.19128304719924927,
+        0.12150463461875916
+      ]
+    },
+    {
+      "frame": 810,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.11732438951730728,
+        0.1348138451576233,
+        0.12122036516666412
+      ]
+    },
+    {
+      "frame": 822,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.2243327796459198,
+        0.050158970057964325,
+        0.07569343596696854
+      ]
+    },
+    {
+      "frame": 834,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.13695622980594635,
+        0.12103654444217682,
+        0.07171826809644699
+      ]
+    },
+    {
+      "frame": 840,
+      "scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.0860472097992897,
+        0.174322709441185,
+        0.09307520091533661
+      ]
+    }
+  ],
+  "source_replayed_visibility_gates": [
+    [
+      1,
+      false
+    ],
+    [
+      338,
+      true
+    ]
+  ],
+  "source_only_radial_support_samples": [
+    {
+      "frame": 1.0,
+      "source_replayed_scale_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_replayed_rotation_xyz_rad": [
+        0.6081140637397766,
+        0.05297506973147392,
+        0.10166863352060318
+      ],
+      "source_replayed_visibility": true,
+      "source_actual_opening_nonzero": false,
+      "source_original_local_donor_variant": 0,
+      "source_projected_original_azimuth_unit": [
+        -0.07654889348952255,
+        0.9313520700143353,
+        -0.3559825678113219
+      ],
+      "sampled_exact_host_fan_radial_exit": [
+        {
+          "crossings": 1,
+          "first_exit_m": 0.0008566856958789223
+        },
+        {
+          "crossings": 1,
+          "first_exit_m": 0.0008566856958789227
+        }
+      ],
+      "conservative_first_pinnate_petiole_root_radius_m": 0.0,
+      "source_radial_requirement_1p8_m": 0.0,
+      "source_radial_support_only": true
+    },
+    {
+      "frame": 2.0,
+      "source_replayed_scale_xyz": [
+        0.013453281351498194,
+        0.026180497237614224,
+        0.019021438700812205
+      ],
+      "source_replayed_rotation_xyz_rad": [
+        0.5982795123543058,
+        0.058223813506109376,
+        0.1035968070583684
+      ],
+      "source_replayed_visibility": true,
+      "source_actual_opening_nonzero": true,
+      "source_original_local_donor_variant": 0,
+      "source_projected_original_azimuth_unit": [
+        -0.07420043468399999,
+        0.9346906482890568,
+        -0.3476315398431046
+      ],
+      "sampled_exact_host_fan_radial_exit": [
+        {
+          "crossings": 1,
+          "first_exit_m": 0.0009125232950761979
+        },
+        {
+          "crossings": 1,
+          "first_exit_m": 0.0009125232950762001
+        }
+      ],
+      "conservative_first_pinnate_petiole_root_radius_m": 1.3695435864584788e-05,
+      "source_radial_requirement_1p8_m": 2.4651784556252618e-05,
+      "source_radial_support_only": true
+    },
+    {
+      "frame": 15.0,
+      "source_replayed_scale_xyz": [
+        0.18834593892097473,
+        0.3665269613265991,
+        0.26630014181137085
+      ],
+      "source_replayed_rotation_xyz_rad": [
+        0.4704303443431854,
+        0.12645748257637024,
+        0.1286630630493164
+      ],
+      "source_replayed_visibility": true,
+      "source_actual_opening_nonzero": true,
+      "source_original_local_donor_variant": 0,
+      "source_projected_original_azimuth_unit": [
+        -0.06374801244642798,
+        0.9630790304704416,
+        -0.26156255843917026
+      ],
+      "sampled_exact_host_fan_radial_exit": [
+        {
+          "crossings": 1,
+          "first_exit_m": 0.001677929550779725
+        },
+        {
+          "crossings": 1,
+          "first_exit_m": 0.0016779295507797255
+        }
+      ],
+      "conservative_first_pinnate_petiole_root_radius_m": 0.00019173610210418703,
+      "source_radial_requirement_1p8_m": 0.00034512498378753666,
+      "source_radial_support_only": true
+    },
+    {
+      "frame": 22.0,
+      "source_replayed_scale_xyz": [
+        0.6304901123046874,
+        0.7256447712580363,
+        0.6721202611923218
+      ],
+      "source_replayed_rotation_xyz_rad": [
+        0.34727640052636466,
+        0.1527001072963079,
+        0.10457117110490799
+      ],
+      "source_replayed_visibility": true,
+      "source_actual_opening_nonzero": true,
+      "source_original_local_donor_variant": 0,
+      "source_projected_original_azimuth_unit": [
+        -0.07927226587492213,
+        0.9702667211644153,
+        -0.22868842923049373
+      ],
+      "sampled_exact_host_fan_radial_exit": [
+        {
+          "crossings": 1,
+          "first_exit_m": 0.0020854012229432886
+        },
+        {
+          "crossings": 1,
+          "first_exit_m": 0.00208540122294329
+        }
+      ],
+      "conservative_first_pinnate_petiole_root_radius_m": 0.00048392658805847174,
+      "source_radial_requirement_1p8_m": 0.0008710678585052491,
+      "source_radial_support_only": true
+    },
+    {
+      "frame": 43.5,
+      "source_replayed_scale_xyz": [
+        1.1455718874931335,
+        1.1456387341022491,
+        1.1456011235713959
+      ],
+      "source_replayed_rotation_xyz_rad": [
+        0.3100166730582714,
+        0.08328112214803696,
+        0.0877702385187149
+      ],
+      "source_replayed_visibility": true,
+      "source_actual_opening_nonzero": true,
+      "source_original_local_donor_variant": 0,
+      "source_projected_original_azimuth_unit": [
+        -0.12934969390378753,
+        0.9758330163176125,
+        -0.17612092706849608
+      ],
+      "sampled_exact_host_fan_radial_exit": [
+        {
+          "crossings": 1,
+          "first_exit_m": 0.003407380763913136
+        },
+        {
+          "crossings": 1,
+          "first_exit_m": 0.003407380763913173
+        }
+      ],
+      "conservative_first_pinnate_petiole_root_radius_m": 0.0008248328089714051,
+      "source_radial_requirement_1p8_m": 0.0014846990561485293,
+      "source_radial_support_only": true
+    },
+    {
+      "frame": 70.0,
+      "source_replayed_scale_xyz": [
+        1.1488299369812012,
+        1.1488299369812012,
+        1.1488299369812012
+      ],
+      "source_replayed_rotation_xyz_rad": [
+        0.2117711454629898,
+        0.19239656627178192,
+        0.11430734395980835
+      ],
+      "source_replayed_visibility": true,
+      "source_actual_opening_nonzero": true,
+      "source_original_local_donor_variant": 0,
+      "source_projected_original_azimuth_unit": [
+        -0.1334054211700534,
+        0.9807432683558712,
+        -0.14263812666003509
+      ],
+      "sampled_exact_host_fan_radial_exit": [
+        {
+          "crossings": 1,
+          "first_exit_m": 0.0055587522416963055
+        },
+        {
+          "crossings": 1,
+          "first_exit_m": 0.005558752241696308
+        }
+      ],
+      "conservative_first_pinnate_petiole_root_radius_m": 0.0008271575546264649,
+      "source_radial_requirement_1p8_m": 0.0014888835983276369,
+      "source_radial_support_only": true
+    },
+    {
+      "frame": 90.0,
+      "source_replayed_scale_xyz": [
+        1.1488299369812012,
+        1.1488299369812012,
+        1.1488299369812012
+      ],
+      "source_replayed_rotation_xyz_rad": [
+        0.33044490218162537,
+        0.06164862960577011,
+        0.06755419820547104
+      ],
+      "source_replayed_visibility": true,
+      "source_actual_opening_nonzero": true,
+      "source_original_local_donor_variant": 0,
+      "source_projected_original_azimuth_unit": [
+        -0.12066598729389154,
+        0.9834055428560469,
+        -0.1354741960315475
+      ],
+      "sampled_exact_host_fan_radial_exit": [
+        {
+          "crossings": 1,
+          "first_exit_m": 0.007401644912973112
+        },
+        {
+          "crossings": 1,
+          "first_exit_m": 0.007401644912973171
+        }
+      ],
+      "conservative_first_pinnate_petiole_root_radius_m": 0.0008271575546264649,
+      "source_radial_requirement_1p8_m": 0.0014888835983276369,
+      "source_radial_support_only": true
+    },
+    {
+      "frame": 115.0,
+      "source_replayed_scale_xyz": [
+        1.1488299369812012,
+        1.1488299369812012,
+        1.1488299369812012
+      ],
+      "source_replayed_rotation_xyz_rad": [
+        0.22549566936989626,
+        0.12833653576672077,
+        0.11044350701073805
+      ],
+      "source_replayed_visibility": true,
+      "source_actual_opening_nonzero": true,
+      "source_original_local_donor_variant": 0,
+      "source_projected_original_azimuth_unit": [
+        -0.13135766770168467,
+        0.9842428542342928,
+        -0.11836877554788794
+      ],
+      "sampled_exact_host_fan_radial_exit": [
+        {
+          "crossings": 1,
+          "first_exit_m": 0.010399712116072532
+        },
+        {
+          "crossings": 1,
+          "first_exit_m": 0.010399712116072523
+        }
+      ],
+      "conservative_first_pinnate_petiole_root_radius_m": 0.0008271575546264649,
+      "source_radial_requirement_1p8_m": 0.0014888835983276369,
+      "source_radial_support_only": true
+    },
+    {
+      "frame": 170.0,
+      "source_replayed_scale_xyz": [
+        1.1488299369812012,
+        1.1488299369812012,
+        1.1488299369812012
+      ],
+      "source_replayed_rotation_xyz_rad": [
+        0.14521829145295279,
+        0.12007934067930494,
+        0.09677491585413615
+      ],
+      "source_replayed_visibility": true,
+      "source_actual_opening_nonzero": true,
+      "source_original_local_donor_variant": 0,
+      "source_projected_original_azimuth_unit": [
+        -0.10756691027422352,
+        0.989048731966433,
+        -0.10105427061558721
+      ],
+      "sampled_exact_host_fan_radial_exit": [
+        {
+          "crossings": 1,
+          "first_exit_m": 0.013891489941841946
+        },
+        {
+          "crossings": 1,
+          "first_exit_m": 0.013892146838690757
+        }
+      ],
+      "conservative_first_pinnate_petiole_root_radius_m": 0.0008271575546264649,
+      "source_radial_requirement_1p8_m": 0.0014888835983276369,
+      "source_radial_support_only": true
+    },
+    {
+      "frame": 221.0,
+      "source_replayed_scale_xyz": [
+        1.1488299369812012,
+        1.1488299369812012,
+        1.1488299369812012
+      ],
+      "source_replayed_rotation_xyz_rad": [
+        0.08904297530651092,
+        0.11739106118679046,
+        0.10749311685562134
+      ],
+      "source_replayed_visibility": true,
+      "source_actual_opening_nonzero": true,
+      "source_original_local_donor_variant": 0,
+      "source_projected_original_azimuth_unit": [
+        -0.11342891583930591,
+        0.9894302044640565,
+        -0.090342412773487
+      ],
+      "sampled_exact_host_fan_radial_exit": [
+        {
+          "crossings": 1,
+          "first_exit_m": 0.033938788282946886
+        },
+        {
+          "crossings": 1,
+          "first_exit_m": 0.03393878828294687
+        }
+      ],
+      "conservative_first_pinnate_petiole_root_radius_m": 0.0008271575546264649,
+      "source_radial_requirement_1p8_m": 0.0014888835983276369,
+      "source_radial_support_only": true
+    }
+  ]
+}
