@@ -1,0 +1,15 @@
+{
+  "actual_log_sha256": "93412deefc4cec36715beb904ded1a03e230be7c612bdd976949911da999d6cb",
+  "actual_optic_exit_code": 1,
+  "full_lifecycle_accepted": false,
+  "independent_reopen_sha256": "f39ea59ee6f6f49731ab0dc9ef63498bd08220e54075846f9555ef3e5f49da56",
+  "installed_runtime_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "kind": "Actual Dec28 Camellia cold native optical attempt held; no preview/art acceptance",
+  "native_author_receipt_sha256": "360ae912d758409a6a3f11c1000b4b751ec2fdcc7173838fe2a413bc3188ed65",
+  "native_author_reopen_pass": true,
+  "native_author_sha256": "2d7e1faa6427c98f8f7b5e9d210e7621b583635d47c8b181f86e02e38abbbdcb",
+  "observed_error": "Failed to denoise, build has no OpenImageDenoise support",
+  "output_empty": true,
+  "same_run_retry": false,
+  "visual_accepted": false
+}

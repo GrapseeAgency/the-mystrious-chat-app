@@ -1,0 +1,35 @@
+{
+  "actual_body_source_sha256": "3c3698277120ea2181ff2dcd128c0b8a68e468399da0df96915674805045ab45",
+  "all_host_intersection_pairs": 0,
+  "all_negative_exterior_points": 0,
+  "candidate_sha256": "b8e670bbfbc8f9aaa4909dfe7a9ed7b11c57b038b918dd0559d8e986a4ef00f9",
+  "changed_points": 386,
+  "changed_triangles_each": 890,
+  "day": 203,
+  "historical_v69_recovered": false,
+  "host_current_date_candidate_pass": true,
+  "host_diag_0": {
+    "local_host_triangles": 45,
+    "min_new_signed_m": 0.0008707935849326112,
+    "min_old_signed_m": 0.0008641735374053666,
+    "paper_diag_pairs": [
+      1490,
+      1487
+    ]
+  },
+  "host_diag_1": {
+    "local_host_triangles": 46,
+    "min_new_signed_m": 0.000870661060311043,
+    "min_old_signed_m": 0.0008640309935477196,
+    "paper_diag_pairs": [
+      1514,
+      1511
+    ]
+  },
+  "kind": "Dec28 V70 actual current-date host screen; worker-reported execution receipt, independently unverified by root",
+  "min_new_unsigned_m": 0.0008718609393430069,
+  "patch_id": 1000690,
+  "self_other_paper_continuous_native_held": true,
+  "source_candidate_receipt_sha256": "10541fa068c7b6728c4db1dcfda5c1e68940a08043ee55fc48eb41f574f62206",
+  "worker_reported_exit_code": 0
+}
