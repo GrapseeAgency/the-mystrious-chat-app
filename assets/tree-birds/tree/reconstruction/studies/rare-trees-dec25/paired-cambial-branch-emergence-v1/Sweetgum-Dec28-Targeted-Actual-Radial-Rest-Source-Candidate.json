@@ -1,0 +1,666 @@
+{
+  "actual_candidate_wood_key_sha256": "921cfbb5fa28242bc8245bc6b0dc55b011ad1441aecd9f09d4ed264e450dab5d",
+  "actual_new_intersection_actor_ids": [
+    50111,
+    50112,
+    50115
+  ],
+  "actual_remaining_target_peer_pairs_by_diagonal": [
+    [],
+    []
+  ],
+  "actual_rows": [
+    {
+      "actor": 50104,
+      "actual_axis_tangent": [
+        -0.49887495373080626,
+        0.6641215112565463,
+        0.5568360609967775
+      ],
+      "actual_display_scale": 0.9604655241820164,
+      "actual_radial": [
+        -0.2687379789866896,
+        0.4922916074563811,
+        -0.8279063182982491
+      ],
+      "actual_rigid_rotation_degrees": 106.16175209523334,
+      "actual_ring": 14,
+      "actual_ring_side": 14,
+      "birth_age": 0.19013719999999998,
+      "new_actual_wood_pair_counts": [
+        0,
+        0
+      ],
+      "new_held_peer_actor_ids": [
+        [],
+        []
+      ],
+      "new_held_wood_face_ids": [
+        [],
+        []
+      ],
+      "new_petiole_radial_dot": 0.838443616300637,
+      "new_rest_matrix": [
+        [
+          0.9894629249664283,
+          0.10408665417774826,
+          -0.10064337305040033
+        ],
+        [
+          -0.029241689058454076,
+          0.8244533080020834,
+          0.5651740143932934
+        ],
+        [
+          0.14180283402629484,
+          -0.5562757511760724,
+          0.8188096512105896
+        ]
+      ],
+      "new_rest_xyz": [
+        -0.5967466009236594,
+        -0.1422824159803202,
+        -0.029544492969317382
+      ],
+      "old_actual_wood_pair_counts": [
+        9,
+        9
+      ],
+      "original_petiole_radial_dot": -0.7568310334082223,
+      "original_source_rest_xyz": [
+        0.9189466619397801,
+        0.08719918838928584,
+        5.025787121605865
+      ],
+      "phase": 0.9044913037813374,
+      "selected_physical_candidate": 3,
+      "source_axis": 9,
+      "source_host": 5749,
+      "source_scale": 0.9604655241820164,
+      "source_seat_clock_donor_preserved": true
+    },
+    {
+      "actor": 50105,
+      "actual_axis_tangent": [
+        -0.34787609472375824,
+        0.7535539671464743,
+        0.5577980291445617
+      ],
+      "actual_display_scale": 0.8411984509156536,
+      "actual_radial": [
+        -0.31135932806741623,
+        -0.6540493030806469,
+        0.6894018261979927
+      ],
+      "actual_rigid_rotation_degrees": 102.52328926847407,
+      "actual_ring": 18,
+      "actual_ring_side": 2,
+      "birth_age": 0.19698119999999997,
+      "new_actual_wood_pair_counts": [
+        0,
+        0
+      ],
+      "new_held_peer_actor_ids": [
+        [],
+        []
+      ],
+      "new_held_wood_face_ids": [
+        [],
+        []
+      ],
+      "new_petiole_radial_dot": 0.838443616300637,
+      "new_rest_matrix": [
+        [
+          -0.4121522795006288,
+          -0.7758852609641665,
+          0.47763224380374736
+        ],
+        [
+          0.879743408241178,
+          -0.4752732920712662,
+          -0.012916404295967555
+        ],
+        [
+          0.23702749662988812,
+          0.4148702925762553,
+          0.8784649145976522
+        ]
+      ],
+      "new_rest_xyz": [
+        0.44121637482148424,
+        -0.23930500766758578,
+        2.0089209054109487
+      ],
+      "old_actual_wood_pair_counts": [
+        10,
+        10
+      ],
+      "original_petiole_radial_dot": -0.713827085168279,
+      "original_source_rest_xyz": [
+        -0.8859811893047678,
+        -0.43693525166558456,
+        7.425750351334518
+      ],
+      "phase": 0.3049244738013015,
+      "selected_physical_candidate": 3,
+      "source_axis": 9,
+      "source_host": 5817,
+      "source_scale": 0.8411984509156536,
+      "source_seat_clock_donor_preserved": true
+    },
+    {
+      "actor": 50106,
+      "actual_axis_tangent": [
+        -0.28569476322044735,
+        0.775827803495287,
+        0.5625564163638087
+      ],
+      "actual_display_scale": 0.7961505854449079,
+      "actual_radial": [
+        0.790105524210125,
+        0.5228920775719836,
+        -0.31987049852260235
+      ],
+      "actual_rigid_rotation_degrees": 63.7838537314452,
+      "actual_ring": 20,
+      "actual_ring_side": 10,
+      "birth_age": 0.20382519999999998,
+      "new_actual_wood_pair_counts": [
+        0,
+        0
+      ],
+      "new_held_peer_actor_ids": [
+        [],
+        []
+      ],
+      "new_held_wood_face_ids": [
+        [],
+        []
+      ],
+      "new_petiole_radial_dot": 0.8384436163006371,
+      "new_rest_matrix": [
+        [
+          0.038884828805873385,
+          0.9824733686058537,
+          -0.1823020846534795
+        ],
+        [
+          -0.6070079684175989,
+          0.16814511145184147,
+          0.7767036421778821
+        ],
+        [
+          0.7937438480809017,
+          0.08045682988481641,
+          0.6029074573751831
+        ]
+      ],
+      "new_rest_xyz": [
+        0.13266425223157852,
+        -0.9169396048933246,
+        -1.506823905770141
+      ],
+      "old_actual_wood_pair_counts": [
+        7,
+        7
+      ],
+      "original_petiole_radial_dot": -0.11853778113441849,
+      "original_source_rest_xyz": [
+        0.7933786648115371,
+        -0.33483723318654407,
+        9.825713581063171
+      ],
+      "phase": 0.10182941736641804,
+      "selected_physical_candidate": 3,
+      "source_axis": 9,
+      "source_host": 5865,
+      "source_scale": 0.7961505854449079,
+      "source_seat_clock_donor_preserved": true
+    },
+    {
+      "actor": 50107,
+      "actual_axis_tangent": [
+        -0.23717180027064272,
+        0.7719610490675247,
+        0.5897674761115173
+      ],
+      "actual_display_scale": 0.9152403882884782,
+      "actual_radial": [
+        -0.9712608835247923,
+        -0.1758975939346475,
+        -0.16035065507394006
+      ],
+      "actual_rigid_rotation_degrees": 104.40631190863863,
+      "actual_ring": 24,
+      "actual_ring_side": 18,
+      "birth_age": 0.21066919999999997,
+      "new_actual_wood_pair_counts": [
+        0,
+        0
+      ],
+      "new_held_peer_actor_ids": [
+        [],
+        []
+      ],
+      "new_held_wood_face_ids": [
+        [],
+        []
+      ],
+      "new_petiole_radial_dot": 1.0000000000000002,
+      "new_rest_matrix": [
+        [
+          0.1637037844444752,
+          -0.9712608835247925,
+          -0.17278126950915892
+        ],
+        [
+          -0.004624106783940001,
+          -0.1758975939346475,
+          0.9843976097514929
+        ],
+        [
+          -0.9864987017705635,
+          -0.16035065507394003,
+          -0.03328631584226194
+        ]
+      ],
+      "new_rest_xyz": [
+        -1.7754739565172386,
+        1.4062862120282138,
+        -0.02823928328015546
+      ],
+      "old_actual_wood_pair_counts": [
+        8,
+        8
+      ],
+      "original_petiole_radial_dot": -0.24879658825172735,
+      "original_source_rest_xyz": [
+        -1.007798933197044,
+        -0.1675337211796131,
+        12.225676810791825
+      ],
+      "phase": 0.5550265761270335,
+      "selected_physical_candidate": 1,
+      "source_axis": 9,
+      "source_host": 5953,
+      "source_scale": 0.9152403882884782,
+      "source_seat_clock_donor_preserved": true
+    },
+    {
+      "actor": 50110,
+      "actual_axis_tangent": [
+        0.34325289907990053,
+        -0.8749953294814276,
+        0.3414097547799879
+      ],
+      "actual_display_scale": 0.8680402544802849,
+      "actual_radial": [
+        -0.9329360172995244,
+        -0.359679649843219,
+        0.01615354803010844
+      ],
+      "actual_rigid_rotation_degrees": 94.35513190850335,
+      "actual_ring": 18,
+      "actual_ring_side": 10,
+      "birth_age": 0.21498119999999998,
+      "new_actual_wood_pair_counts": [
+        0,
+        0
+      ],
+      "new_held_peer_actor_ids": [
+        [],
+        []
+      ],
+      "new_held_wood_face_ids": [
+        [],
+        []
+      ],
+      "new_petiole_radial_dot": 1.0000000000000002,
+      "new_rest_matrix": [
+        [
+          -0.33292453411173023,
+          -0.9329360172995245,
+          -0.13708261090229157
+        ],
+        [
+          0.8447182453591888,
+          -0.359679649843219,
+          0.39633525637514583
+        ],
+        [
+          -0.4190612610869449,
+          0.016153548030108388,
+          0.907814255419168
+        ]
+      ],
+      "new_rest_xyz": [
+        0.0177920135074362,
+        0.4324111717881083,
+        1.946227765747568
+      ],
+      "old_actual_wood_pair_counts": [
+        29,
+        29
+      ],
+      "original_petiole_radial_dot": -0.0759382167350832,
+      "original_source_rest_xyz": [
+        0.4798342086208707,
+        -0.09384893489171048,
+        9.838038044621072
+      ],
+      "phase": 0.34668701079524855,
+      "selected_physical_candidate": 1,
+      "source_axis": 10,
+      "source_host": 6405,
+      "source_scale": 0.8680402544802849,
+      "source_seat_clock_donor_preserved": true
+    },
+    {
+      "actor": 50111,
+      "actual_axis_tangent": [
+        0.3881580642098269,
+        -0.8529619024600363,
+        0.3489832519486224
+      ],
+      "actual_display_scale": 0.8555543276716596,
+      "actual_radial": [
+        0.8058295131338324,
+        0.1303824018035681,
+        -0.5776151184503601
+      ],
+      "actual_rigid_rotation_degrees": 50.40518249897254,
+      "actual_ring": 20,
+      "actual_ring_side": 18,
+      "birth_age": 0.2218252,
+      "new_actual_wood_pair_counts": [
+        0,
+        0
+      ],
+      "new_held_peer_actor_ids": [
+        [],
+        []
+      ],
+      "new_held_wood_face_ids": [
+        [],
+        []
+      ],
+      "new_petiole_radial_dot": 1.0,
+      "new_rest_matrix": [
+        [
+          0.48949758920931186,
+          0.8058295131338324,
+          0.3332130038290258
+        ],
+        [
+          -0.6955830876311584,
+          0.1303824018035681,
+          0.7065158154644785
+        ],
+        [
+          0.5258861838456834,
+          -0.5776151184503601,
+          0.6243432522081107
+        ]
+      ],
+      "new_rest_xyz": [
+        -0.7465410659594718,
+        -0.5537566669164369,
+        -0.9575762917214239
+      ],
+      "old_actual_wood_pair_counts": [
+        4,
+        4
+      ],
+      "original_petiole_radial_dot": 0.6373542929312495,
+      "original_source_rest_xyz": [
+        -0.45557833044523854,
+        -0.13017246847794378,
+        12.238001274349724
+      ],
+      "phase": 0.8676053356135305,
+      "selected_physical_candidate": 1,
+      "source_axis": 10,
+      "source_host": 6453,
+      "source_scale": 0.9281243298880767,
+      "source_seat_clock_donor_preserved": true
+    },
+    {
+      "actor": 50112,
+      "actual_axis_tangent": [
+        0.5063698567334576,
+        -0.7787171036923203,
+        0.3703906594513175
+      ],
+      "actual_display_scale": 0.3292143738368739,
+      "actual_radial": [
+        -0.38323688618941115,
+        0.18155221432665325,
+        0.9056314275338138
+      ],
+      "actual_rigid_rotation_degrees": 24.32792138052106,
+      "actual_ring": 24,
+      "actual_ring_side": 6,
+      "birth_age": 0.2286692,
+      "new_actual_wood_pair_counts": [
+        0,
+        0
+      ],
+      "new_held_peer_actor_ids": [
+        [],
+        []
+      ],
+      "new_held_wood_face_ids": [
+        [],
+        []
+      ],
+      "new_petiole_radial_dot": 1.0,
+      "new_rest_matrix": [
+        [
+          -0.35571728218963494,
+          -0.38323688618941115,
+          0.8524052464734506
+        ],
+        [
+          0.8758518708975601,
+          0.18155221432665317,
+          0.4471267087955414
+        ],
+        [
+          -0.3261115076118344,
+          0.9056314275338138,
+          0.2710774835101639
+        ]
+      ],
+      "new_rest_xyz": [
+        1.279959565524793,
+        0.3321872763100595,
+        1.956583402314918
+      ],
+      "old_actual_wood_pair_counts": [
+        3,
+        3
+      ],
+      "original_petiole_radial_dot": 0.9112026292367892,
+      "original_source_rest_xyz": [
+        0.9686355467456789,
+        0.0966517216145867,
+        14.637964504078377
+      ],
+      "phase": 0.42023921640126205,
+      "selected_physical_candidate": 1,
+      "source_axis": 10,
+      "source_host": 6521,
+      "source_scale": 0.836823975939511,
+      "source_seat_clock_donor_preserved": true
+    },
+    {
+      "actor": 50113,
+      "actual_axis_tangent": [
+        0.48871195719436156,
+        0.7916371613386671,
+        0.3667031874458057
+      ],
+      "actual_display_scale": 0.9678340121122957,
+      "actual_radial": [
+        -0.8053756065319098,
+        0.2477439852678705,
+        0.5385100279167991
+      ],
+      "actual_rigid_rotation_degrees": 3.598513407919853,
+      "actual_ring": 12,
+      "actual_ring_side": 2,
+      "birth_age": 0.21929319999999997,
+      "new_actual_wood_pair_counts": [
+        0,
+        0
+      ],
+      "new_held_peer_actor_ids": [
+        [],
+        []
+      ],
+      "new_held_wood_face_ids": [
+        [],
+        []
+      ],
+      "new_petiole_radial_dot": 0.9119215051751064,
+      "new_rest_matrix": [
+        [
+          0.578851424540994,
+          -0.7924397080084572,
+          0.19227672110355132
+        ],
+        [
+          0.8150500833196229,
+          0.5550393078407851,
+          -0.16620688443111448
+        ],
+        [
+          0.024987796772376964,
+          0.25292424937734437,
+          0.9671633440579567
+        ]
+      ],
+      "new_rest_xyz": [
+        0.255783244417175,
+        -0.024990397858303703,
+        0.9532551489887859
+      ],
+      "old_actual_wood_pair_counts": [
+        0,
+        0
+      ],
+      "original_petiole_radial_dot": 0.9358799067469024,
+      "original_source_rest_xyz": [
+        0.3043809513130887,
+        -0.03560190992581677,
+        7.273344261430061
+      ],
+      "phase": 0.41725460967197425,
+      "selected_physical_candidate": 2,
+      "source_axis": 11,
+      "source_host": 6857,
+      "source_scale": 0.9694236526090988,
+      "source_seat_clock_donor_preserved": true
+    },
+    {
+      "actor": 50115,
+      "actual_axis_tangent": [
+        0.41106527153950273,
+        0.8297797132951942,
+        0.37747976096461155
+      ],
+      "actual_display_scale": 0.0696451127132969,
+      "actual_radial": [
+        -0.5954223781798654,
+        0.5579427062456802,
+        -0.578076230362294
+      ],
+      "actual_rigid_rotation_degrees": 50.316381330664655,
+      "actual_ring": 18,
+      "actual_ring_side": 18,
+      "birth_age": 0.23298119999999997,
+      "new_actual_wood_pair_counts": [
+        0,
+        0
+      ],
+      "new_held_peer_actor_ids": [
+        [],
+        []
+      ],
+      "new_held_wood_face_ids": [
+        [],
+        []
+      ],
+      "new_petiole_radial_dot": 0.8384436163006371,
+      "new_rest_matrix": [
+        [
+          0.7768841633224557,
+          -0.3115215934295429,
+          -0.547179398009361
+        ],
+        [
+          0.39339414959570496,
+          0.9186837796771411,
+          0.035512758580464106
+        ],
+        [
+          0.49162184638463763,
+          -0.24284647369323853,
+          0.8362616518603008
+        ]
+      ],
+      "new_rest_xyz": [
+        -0.2826220401926056,
+        -0.5139512356885567,
+        0.46873401066378984
+      ],
+      "old_actual_wood_pair_counts": [
+        60,
+        60
+      ],
+      "original_petiole_radial_dot": 0.1159730302328239,
+      "original_source_rest_xyz": [
+        0.4272925040958171,
+        -0.44688073712371884,
+        12.073270720887368
+      ],
+      "phase": 0.5580873178966653,
+      "selected_physical_candidate": 3,
+      "source_axis": 11,
+      "source_host": 6993,
+      "source_scale": 0.8451750294884259,
+      "source_seat_clock_donor_preserved": true
+    }
+  ],
+  "actual_target_actor_ids": [
+    50104,
+    50105,
+    50106,
+    50107,
+    50110,
+    50111,
+    50112,
+    50113,
+    50115
+  ],
+  "held": false,
+  "held_previous_full_witness_sha256": "6a848dcb606e6fb88baf3b703297f6069144a9a727982e0f93537e8d7d34207f",
+  "preserved_untargeted_old_wood_contact_actors": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    50102,
+    50103,
+    50109,
+    50114
+  ],
+  "schema": "anuxeve.sweetgum.dec28.targeted_actual_juvenile_radial_rest_source_candidate",
+  "scope": "Targeted only 9 real actors; original 19 baseline contact actors remain disclosed, no source full-screen repeat, no wind/continuous or native claim. Exact original seat and birth/phase/donor/scale unchanged. Both quad diagonals actual static summer source geometry."
+}

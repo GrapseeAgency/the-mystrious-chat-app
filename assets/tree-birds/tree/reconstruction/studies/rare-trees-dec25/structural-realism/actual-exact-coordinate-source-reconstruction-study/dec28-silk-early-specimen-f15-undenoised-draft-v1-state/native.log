@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/no_network_dec28_system_silk_early_f15_draft_exec_v1.py", line 21, in <module>
+    assert p.is_file()and not p.is_symlink()and sha(p)==h
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

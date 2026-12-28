@@ -1,0 +1,16 @@
+{"historical_native_recovered": false, "mode": "reopen", "native_caps": {"AS_bytes": 7516192768, "CPU_soft_hard_s": [280, 300], "core": 0, "file_size_bytes": 536870912, "nofile": 512, "threads": 2}, "resources": {"disk_available_bytes": 62896295936, "mem_available_kib": 9490408}, "runtime": "distinct installed Blender 4.3.2", "source_closure": {"contract_sha256": "d2b0bf2c060dc4113b2693cca2479a7bb389be8dd2f875461f6a46521b00a759", "exact_generated_outputs": 60, "historical_gate_passed": false, "new_wrapper_pins": {"author_euc_v703_fresh_v65_v66_baseline.py": "0a4b40cc17307f34c2d75bcd72cdb9fe2d14625eda0a874b7f04d287da227f5f", "blender": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4", "installed432_euc_offline_child.py": "1dc9f76d83020d46b53b7786f9aa0376b8361a6f5d59387a73bceb3a85a3b02b", "stock_euc_v703_fresh_installed432_f423.py": "7cf403bdb31977156d842d9f9791591fbfd6f618e5e6750d5cc40e7cb4353bdf"}, "recovered_source_inputs": 142, "source_reconstruction_receipt_sha256": "e292b0b9c12c1678d3f4d9f6c5b4f3c975b776b9006acf9fbb53c07394ce16c7"}, "wall_seconds": 120}
+FRESH_INSTALLED432_EUC_OFFLINE_GUARD_OK
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/eucalyptus-github-reconstruction-r1/stock_euc_v703_fresh_installed432_f423.py", line 16, in <module>
+    wood=wooddate(bpy,S,D,q,blobs,423,(C/'root-flank/new-root-tube-crest-target.f32').read_bytes(),(C/'living-relief/new-cortex-day-relief-poses.f32').read_bytes(),(C/'root-v62/young-root-foot-target.f32').read_bytes())
+  File "/workspace/shared/rare-trees-dec25/eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_v65_date_core.py", line 16, in date
+    B=q['blueprint'];from architecture import build
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'architecture'
+
+Error: script failed, file: '/workspace/shared/rare-trees-dec25/eucalyptus-github-reconstruction-r1/stock_euc_v703_fresh_installed432_f423.py', exiting.
+Blender 4.3.2
+Read blend: "/workspace/scratch/95c7f6fd97aa/euc-dec28-v703-fresh-installed432-baseline-v1/Eucalyptus-V703-Fresh-Baseline-Installed432.blend"
+
+Blender quit
+{"exit": 17, "wall_seconds": 36.776}

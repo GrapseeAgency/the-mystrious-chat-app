@@ -1,0 +1,110 @@
+{
+  "status": "ACTUAL_NATIVE_CUSTODY_AND_DRAFT_SOURCE_READY_RENDER_HELD_COORDINATION",
+  "scope": "One actual f15 early specimen original-source portrait camera undenoised Cycles CPU draft; no source scene edits/native save, no history optic equivalence, no production artwork or full lifecycle claim.",
+  "actual_fresh_master": {
+    "bytes": 1283883,
+    "sha256": "8cff7efb53c78408172491a8c7bc93e42962f9b417344a3b167095b78069cf90"
+  },
+  "actual_native_author_sha256": "7f9760ae3450b1ceaf8da916070b5af1b2c661a338517c509c429b976ffc75c8",
+  "actual_native_stock_sha256": "4e308c7020a38346006be1d657ec5234ca0cff39eaee816c141dffe07879af6a",
+  "actual_f15_stock_source_witness": {
+    "frame": 15.0,
+    "root_source_world_error_m": 0.0,
+    "first_pinnate_source_world_error_m": 2.750895948533394e-09,
+    "companion_source_world_samples": [
+      {
+        "actor": "Leaf 0001 \u2022 000 axis actual station",
+        "source_adapter_world_error_m": 1.271025557025851e-08,
+        "source_gate_hidden": false,
+        "source_hidden_zero_scale": false,
+        "transient_visibility_override_for_evaluation": false,
+        "original_gate_restored": true
+      },
+      {
+        "actor": "Leaf 0002 \u2022 000 axis actual station",
+        "source_adapter_world_error_m": 8.281562102752105e-09,
+        "source_gate_hidden": false,
+        "source_hidden_zero_scale": false,
+        "transient_visibility_override_for_evaluation": false,
+        "original_gate_restored": true
+      },
+      {
+        "actor": "Leaf 0003 \u2022 000 axis actual station",
+        "source_adapter_world_error_m": 2.14726575062385e-09,
+        "source_gate_hidden": false,
+        "source_hidden_zero_scale": false,
+        "transient_visibility_override_for_evaluation": false,
+        "original_gate_restored": true
+      },
+      {
+        "actor": "Leaf 0004 \u2022 000 axis actual station",
+        "source_adapter_world_error_m": 5.2408685169424984e-09,
+        "source_gate_hidden": false,
+        "source_hidden_zero_scale": false,
+        "transient_visibility_override_for_evaluation": false,
+        "original_gate_restored": true
+      }
+    ],
+    "camera_matrix_world": [
+      [
+        0.9975589513778687,
+        0.011006086133420467,
+        -0.06895633041858673,
+        -1.3676321506500244
+      ],
+      [
+        -0.06982915103435516,
+        0.15722975134849548,
+        -0.9850901961326599,
+        -19.701805114746094
+      ],
+      [
+        -4.737978898106121e-10,
+        0.9875007271766663,
+        0.15761449933052063,
+        3.426539659500122
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera_ortho_scale": 1.1699999570846558
+  },
+  "requested_frame": 15,
+  "original_camera": "01 | Portrait from seedling through standing seasons",
+  "camera_ortho_scale_m": 1.1699999570846558,
+  "render_settings": {
+    "width": 384,
+    "height": 682,
+    "samples": 6,
+    "seed": 579,
+    "denoising": false,
+    "device": "CPU",
+    "engine": "CYCLES",
+    "compositing": false,
+    "sequencer": false
+  },
+  "guard": "Exact current installed runtime/CPU only, original seccomp/rlimit/closed fd AST parity 23 statements, one thread, 175s watchdog, 6.5GiB floor, shared nonblocking lock. No alternate renderer or OIDN substitute.",
+  "ordinary_sources": [
+    {
+      "path": "render_dec28_system_silk_early_specimen_f15_undenoised_draft_v1.py",
+      "bytes": 5480,
+      "sha256": "593fd7132ca9c82fad92c3f442afb8f2ae4a799b070415aae76a0fc8a53488a7"
+    },
+    {
+      "path": "no_network_dec28_system_silk_early_f15_draft_exec_v1.py",
+      "bytes": 3998,
+      "sha256": "a2d63758abe74007d4657de7c02d8458409754cbaa8cd4770057658c38e413b8"
+    },
+    {
+      "path": "run_dec28_system_silk_early_f15_draft_guarded_v1.sh",
+      "bytes": 2526,
+      "sha256": "8103fe724802d2a31d6e228f0163476b299ce1750f49e769063555d4dff1ed1f"
+    }
+  ],
+  "root_command": "bash run_dec28_system_silk_early_f15_draft_guarded_v1.sh ROOT_COORDINATED_DEC28_SILK_EARLY_SPECIMEN_F15_UNDENOISED_DRAFT_ONLY",
+  "actual_render_performed": false
+}
