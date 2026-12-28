@@ -1,0 +1,25 @@
+{
+  "actualFinalReceiptProduced": false,
+  "actualOutputKnown": [
+    "KEY 1 6636",
+    "KEY 9 6636",
+    "KEY 18 6636",
+    "KEY 28 6636",
+    "KEY 38 4974",
+    "KEY 48 4974",
+    "KEY 58 3316",
+    "KEY 70 1662",
+    "KEY 82 0",
+    "SPAN 1 9 held 0",
+    "SPAN 9 18 held 0",
+    "SPAN 18 28 held 16"
+  ],
+  "exactHeldStatesUnavailable": true,
+  "exit": 124,
+  "fullChronologyAccepted": false,
+  "kind": "Actual bounded process timeout; stdout record retained, no full receipt or native proof",
+  "nativeStarted": false,
+  "parentV2SourceReceiptSHA256": "83fe61089ad27d4b6bbc464c411f30adb137f77810977b8985067a6be7eb50f5",
+  "sourceSHA256": "bfc66cbfd9c61376e5891cc9faffa036dfe3d42b5ced27c98982c640e3d9dc70",
+  "timeoutSeconds": 120
+}
