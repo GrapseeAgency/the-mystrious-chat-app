@@ -1,0 +1,107 @@
+{
+  "status": "DISTINCT_EXACT_RENDERER_PIN_CORRECTION_READY_NO_NATIVE_RUN",
+  "prior_failure": {
+    "exit_code": 1,
+    "log_sha256": "300ec157e5c046ab4d86312c8745821308696fb7c7aadd0cc5b1bc0924363d96",
+    "prior_prep_sha256": "cc52cff8009194c153b5ef219ee3407222f694f9eac0ce454d7515adf4cbb026",
+    "no_png": true,
+    "prior_guard_sha256": "a2d63758abe74007d4657de7c02d8458409754cbaa8cd4770057658c38e413b8"
+  },
+  "actual_prior_pin_readback": [
+    {
+      "path": "render_dec28_system_silk_early_specimen_f15_undenoised_draft_v1.py",
+      "expected": "593fd7132ca9c62adc7e0efafb8f2ae4a799b070415aae76a0fc8a53488a7",
+      "observed": "593fd7132ca9c82fad92c3f442afb8f2ae4a799b070415aae76a0fc8a53488a7",
+      "match": false
+    },
+    {
+      "path": "dec28-silk-early-specimen-native-v2/Persian-Silk-Early-Source-Specimen-v2.blend",
+      "expected": "8cff7efb53c78408172491a8c7bc93e42962f9b417344a3b167095b78069cf90",
+      "observed": "8cff7efb53c78408172491a8c7bc93e42962f9b417344a3b167095b78069cf90",
+      "match": true
+    },
+    {
+      "path": "dec28-silk-early-specimen-native-v2/early-source-specimen-author-receipt.json",
+      "expected": "7f9760ae3450b1ceaf8da916070b5af1b2c661a338517c509c429b976ffc75c8",
+      "observed": "7f9760ae3450b1ceaf8da916070b5af1b2c661a338517c509c429b976ffc75c8",
+      "match": true
+    },
+    {
+      "path": "dec28-silk-early-specimen-native-v2/early-source-specimen-stock-receipt.json",
+      "expected": "4e308c7020a38346006be1d657ec5234ca0cff39eaee816c141dffe07879af6a",
+      "observed": "4e308c7020a38346006be1d657ec5234ca0cff39eaee816c141dffe07879af6a",
+      "match": true
+    },
+    {
+      "path": "dec28-silk-early-specimen-source-input-v1/early-specimen-native-source-input.npz",
+      "expected": "8ee623ef47b38602e76794d40366772aee10fb93acf4a77f8dbdfe8199ce64d4",
+      "observed": "8ee623ef47b38602e76794d40366772aee10fb93acf4a77f8dbdfe8199ce64d4",
+      "match": true
+    }
+  ],
+  "actual_new_pin_readback": [
+    {
+      "path": "render_dec28_system_silk_early_specimen_f15_undenoised_draft_v2.py",
+      "expected": "311c1574ef37d0f9d339e459083454539edffb8191fd2fe8e0bc90553408f149",
+      "observed": "311c1574ef37d0f9d339e459083454539edffb8191fd2fe8e0bc90553408f149",
+      "match": true
+    },
+    {
+      "path": "dec28-silk-early-specimen-native-v2/Persian-Silk-Early-Source-Specimen-v2.blend",
+      "expected": "8cff7efb53c78408172491a8c7bc93e42962f9b417344a3b167095b78069cf90",
+      "observed": "8cff7efb53c78408172491a8c7bc93e42962f9b417344a3b167095b78069cf90",
+      "match": true
+    },
+    {
+      "path": "dec28-silk-early-specimen-native-v2/early-source-specimen-author-receipt.json",
+      "expected": "7f9760ae3450b1ceaf8da916070b5af1b2c661a338517c509c429b976ffc75c8",
+      "observed": "7f9760ae3450b1ceaf8da916070b5af1b2c661a338517c509c429b976ffc75c8",
+      "match": true
+    },
+    {
+      "path": "dec28-silk-early-specimen-native-v2/early-source-specimen-stock-receipt.json",
+      "expected": "4e308c7020a38346006be1d657ec5234ca0cff39eaee816c141dffe07879af6a",
+      "observed": "4e308c7020a38346006be1d657ec5234ca0cff39eaee816c141dffe07879af6a",
+      "match": true
+    },
+    {
+      "path": "dec28-silk-early-specimen-source-input-v1/early-specimen-native-source-input.npz",
+      "expected": "8ee623ef47b38602e76794d40366772aee10fb93acf4a77f8dbdfe8199ce64d4",
+      "observed": "8ee623ef47b38602e76794d40366772aee10fb93acf4a77f8dbdfe8199ce64d4",
+      "match": true
+    }
+  ],
+  "diagnosis": "Only prior guard renderer literal incorrect, while independently sealed old renderer and prior outer wrapper match actual bytes. All four other actual native/archive inputs exact. No custody or original recipe change.",
+  "actual_renderer_text_identical_except_fresh_output_route_and_permit": true,
+  "actual_security_resource_AST_parity_count": 23,
+  "new_ordinary_sources": [
+    {
+      "path": "render_dec28_system_silk_early_specimen_f15_undenoised_draft_v2.py",
+      "bytes": 5483,
+      "sha256": "311c1574ef37d0f9d339e459083454539edffb8191fd2fe8e0bc90553408f149"
+    },
+    {
+      "path": "no_network_dec28_system_silk_early_f15_draft_exec_v2.py",
+      "bytes": 4004,
+      "sha256": "d16216f27a5eb087dad608bff84582e8f90676da97a6fda5b6073421da1d8bd6"
+    },
+    {
+      "path": "run_dec28_system_silk_early_f15_draft_guarded_v2.sh",
+      "bytes": 2529,
+      "sha256": "23f6a690e6e03f29e43b20e02edfd1989c341977df597b5dc712cf9970439c4e"
+    }
+  ],
+  "render_settings": {
+    "width": 384,
+    "height": 682,
+    "samples": 6,
+    "seed": 579,
+    "denoising": false,
+    "device": "CPU",
+    "engine": "CYCLES",
+    "compositing": false,
+    "sequencer": false
+  },
+  "root_command": "bash run_dec28_system_silk_early_f15_draft_guarded_v2.sh ROOT_COORDINATED_DEC28_SILK_EARLY_SPECIMEN_F15_UNDENOISED_DRAFT_V2_ONLY",
+  "native_execution_performed": false
+}
