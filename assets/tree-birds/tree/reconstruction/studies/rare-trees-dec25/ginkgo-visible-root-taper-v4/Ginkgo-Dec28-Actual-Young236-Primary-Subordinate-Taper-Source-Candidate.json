@@ -1,0 +1,79 @@
+{
+  "actual_all_stable_organ_hosts_exact": true,
+  "actual_candidate_key_sha256": "69282be666e1978d0d4c32a3fba516b07be902ec6f7f266aebcd468df970dde3",
+  "actual_other_original_coordinates_exact": 529450,
+  "actual_previous_rounded_root_key_sha256": "b9c06678c79266de182119521f91cfb738feb783ce64b1cdae55eeb590d2e9d0",
+  "actual_qualified_root_clearance_sha256": "8f996edfd190ca4344583b3df9678bbf79a34baa83e2796210f3827f53a9e539",
+  "age": 0.236,
+  "exact_source_cache_sha256": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a",
+  "held": [],
+  "rows": [
+    {
+      "actual_changed_coordinates": 120,
+      "actual_first_protected_child_ring": 5,
+      "actual_host_free_domain_vertices": 140,
+      "actual_max_radius_reduction": 0.1610447365183193,
+      "actual_parent_aperture_rings": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "actual_terminal_unchanged_ring": 4,
+      "age": 0.236,
+      "axis": 8,
+      "new_proximal_child_parent_radius_ratio": 0.6182564785872865,
+      "original_proximal_child_parent_radius_ratio": 0.715175201964868
+    },
+    {
+      "actual_changed_coordinates": 120,
+      "actual_first_protected_child_ring": 5,
+      "actual_host_free_domain_vertices": 140,
+      "actual_max_radius_reduction": 0.1608091506089161,
+      "actual_parent_aperture_rings": [
+        22,
+        23,
+        24
+      ],
+      "actual_terminal_unchanged_ring": 4,
+      "age": 0.236,
+      "axis": 9,
+      "new_proximal_child_parent_radius_ratio": 0.620333168081157,
+      "original_proximal_child_parent_radius_ratio": 0.7149744309478105
+    },
+    {
+      "actual_changed_coordinates": 120,
+      "actual_first_protected_child_ring": 5,
+      "actual_host_free_domain_vertices": 140,
+      "actual_max_radius_reduction": 0.15680271510973454,
+      "actual_parent_aperture_rings": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "actual_terminal_unchanged_ring": 4,
+      "age": 0.236,
+      "axis": 10,
+      "new_proximal_child_parent_radius_ratio": 0.6174338209380651,
+      "original_proximal_child_parent_radius_ratio": 0.7115772438452344
+    },
+    {
+      "actual_changed_coordinates": 100,
+      "actual_first_protected_child_ring": 4,
+      "actual_host_free_domain_vertices": 120,
+      "actual_max_radius_reduction": 0.08101892599780713,
+      "actual_parent_aperture_rings": [
+        27,
+        28
+      ],
+      "actual_terminal_unchanged_ring": 3,
+      "age": 0.236,
+      "axis": 11,
+      "new_proximal_child_parent_radius_ratio": 0.6137136664687778,
+      "original_proximal_child_parent_radius_ratio": 0.6528970149374026
+    }
+  ],
+  "schema": "anuxeve.ginkgo.dec28.actual_young236_primary_subordinate_taper_source_candidate",
+  "scope": "Actual local radius and material aperture source candidate. Source topology/clock/centreline preserved. No full local wood or leaf contact, native, wind, continuous age or optical acceptance."
+}

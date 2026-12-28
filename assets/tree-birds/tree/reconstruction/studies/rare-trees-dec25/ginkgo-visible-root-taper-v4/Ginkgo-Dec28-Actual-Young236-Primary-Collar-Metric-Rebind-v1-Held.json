@@ -1,0 +1,11 @@
+{
+  "actual_exception": "RuntimeError: actual bark flow would reverse at original material collar",
+  "actual_output_directory_exists": false,
+  "actual_prior_bark_receipt_sha256": "63854b8faf9ce41390de53f6d30dbb008a463bd185d30ae0e46ed41e60d9d6d3",
+  "actual_process_exit": 1,
+  "actual_source_generator_sha256": "8d43e9148330d74236f848ac18c6c3efcb76e19acddd01e85b4e508ca51ecd84",
+  "actual_source_key_sha256": "69282be666e1978d0d4c32a3fba516b07be902ec6f7f266aebcd468df970dde3",
+  "held": true,
+  "schema": "anuxeve.ginkgo.dec28.actual_young236_primary_collar_metric_rebind_v1_held",
+  "scope": "Actual source-only held because prior generic axis and physical longitudinal collar tangent failed directed dot threshold. No material field output. New v2 separately treats pigment projection as sign-invariant axial grain, with actual original flow unchanged outside changed source rows."
+}

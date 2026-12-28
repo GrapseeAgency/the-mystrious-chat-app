@@ -1,0 +1,153 @@
+{
+  "actual_changed_source_vertices": 460,
+  "actual_seven_root_tubes_unchanged": [
+    {
+      "axis": 1,
+      "base_width_mm": 37.8516,
+      "crest_mm": 9.5196,
+      "distal_tip_crest_mm": -17.8548,
+      "floating_visible": 0,
+      "visible_contacts": 3
+    },
+    {
+      "axis": 2,
+      "base_width_mm": 37.9028,
+      "crest_mm": 9.4301,
+      "distal_tip_crest_mm": -18.4716,
+      "floating_visible": 0,
+      "visible_contacts": 3
+    },
+    {
+      "axis": 3,
+      "base_width_mm": 37.867,
+      "crest_mm": 9.7161,
+      "distal_tip_crest_mm": -15.7094,
+      "floating_visible": 0,
+      "visible_contacts": 3
+    },
+    {
+      "axis": 4,
+      "base_width_mm": 30.3672,
+      "crest_mm": 7.7466,
+      "distal_tip_crest_mm": -13.1772,
+      "floating_visible": 0,
+      "visible_contacts": 2
+    },
+    {
+      "axis": 5,
+      "base_width_mm": 37.9193,
+      "crest_mm": 9.9481,
+      "distal_tip_crest_mm": -16.8916,
+      "floating_visible": 0,
+      "visible_contacts": 3
+    },
+    {
+      "axis": 6,
+      "base_width_mm": 37.8597,
+      "crest_mm": 9.7784,
+      "distal_tip_crest_mm": -14.076,
+      "floating_visible": 0,
+      "visible_contacts": 3
+    },
+    {
+      "axis": 7,
+      "base_width_mm": 27.7433,
+      "crest_mm": 6.0958,
+      "distal_tip_crest_mm": -13.6318,
+      "floating_visible": 0,
+      "visible_contacts": 2
+    }
+  ],
+  "base_cache_sha256": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a",
+  "candidate_sha256": "69282be666e1978d0d4c32a3fba516b07be902ec6f7f266aebcd468df970dde3",
+  "held_new_crossings": 0,
+  "local_both_diagonal_wood": [
+    {
+      "actual_local_faces": 244,
+      "actual_touched_faces": 140,
+      "axis": 8,
+      "rows": [
+        {
+          "diagonal": 0,
+          "new_pair_ids": [],
+          "new_strict_source_face_pairs": 0,
+          "old_strict_source_face_pairs": 0,
+          "removed_pair_count": 0
+        },
+        {
+          "diagonal": 1,
+          "new_pair_ids": [],
+          "new_strict_source_face_pairs": 0,
+          "old_strict_source_face_pairs": 0,
+          "removed_pair_count": 0
+        }
+      ]
+    },
+    {
+      "actual_local_faces": 256,
+      "actual_touched_faces": 156,
+      "axis": 9,
+      "rows": [
+        {
+          "diagonal": 0,
+          "new_pair_ids": [],
+          "new_strict_source_face_pairs": 0,
+          "old_strict_source_face_pairs": 0,
+          "removed_pair_count": 0
+        },
+        {
+          "diagonal": 1,
+          "new_pair_ids": [],
+          "new_strict_source_face_pairs": 0,
+          "old_strict_source_face_pairs": 0,
+          "removed_pair_count": 0
+        }
+      ]
+    },
+    {
+      "actual_local_faces": 249,
+      "actual_touched_faces": 140,
+      "axis": 10,
+      "rows": [
+        {
+          "diagonal": 0,
+          "new_pair_ids": [],
+          "new_strict_source_face_pairs": 0,
+          "old_strict_source_face_pairs": 0,
+          "removed_pair_count": 0
+        },
+        {
+          "diagonal": 1,
+          "new_pair_ids": [],
+          "new_strict_source_face_pairs": 0,
+          "old_strict_source_face_pairs": 0,
+          "removed_pair_count": 0
+        }
+      ]
+    },
+    {
+      "actual_local_faces": 224,
+      "actual_touched_faces": 132,
+      "axis": 11,
+      "rows": [
+        {
+          "diagonal": 0,
+          "new_pair_ids": [],
+          "new_strict_source_face_pairs": 0,
+          "old_strict_source_face_pairs": 0,
+          "removed_pair_count": 0
+        },
+        {
+          "diagonal": 1,
+          "new_pair_ids": [],
+          "new_strict_source_face_pairs": 0,
+          "old_strict_source_face_pairs": 0,
+          "removed_pair_count": 0
+        }
+      ]
+    }
+  ],
+  "mother_sha256": "b9c06678c79266de182119521f91cfb738feb783ce64b1cdae55eeb590d2e9d0",
+  "schema": "anuxeve.ginkgo.dec28.actual_young236_primary_subordinate_taper_source_contact_grade_screen",
+  "scope": "Source static .236 only; two exact local topology adjacency rings, actual touched faces; source analytic grade (not native evaluated floor), no nonlocal wind/organ or optical claim."
+}
