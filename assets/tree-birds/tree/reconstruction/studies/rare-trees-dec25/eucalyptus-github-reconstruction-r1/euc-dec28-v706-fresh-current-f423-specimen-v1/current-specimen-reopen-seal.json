@@ -1,0 +1,383 @@
+{
+  "actual_independent_specimen_reopen_pass": true,
+  "actual_reopen_report": {
+    "actual_age": 27.5,
+    "actual_date": 203.0,
+    "actual_frame": 423,
+    "actual_native_candidate_ready": true,
+    "actual_native_reopened_contact_screen": {
+      "native_visible_legacy_actor_ids": [
+        4,
+        56,
+        72,
+        84,
+        88,
+        124,
+        128,
+        160,
+        192,
+        100142,
+        100156,
+        100159,
+        100212,
+        100236,
+        201128,
+        201145,
+        201159,
+        201200,
+        201207,
+        201213,
+        201223,
+        201245,
+        201278,
+        201293,
+        201295,
+        201300,
+        201310,
+        201332,
+        201333,
+        201339,
+        300045,
+        300074,
+        300100,
+        300102,
+        300120,
+        300190,
+        300205,
+        300217,
+        300268
+      ],
+      "native_visible_refined_actor_ids": [
+        1000690,
+        1000884,
+        1001314,
+        1001424,
+        1001761,
+        1001875,
+        1002483,
+        1003011,
+        1003234,
+        1003652,
+        1004161
+      ],
+      "three_current_date_checks": {
+        "1001761": [
+          {
+            "adjacent": [],
+            "diags": [
+              0,
+              0
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1574,
+            "min_signed_m": 0.0010170699228201042,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.2124187758051275,
+              "edge_min": 0.8540144859931134,
+              "minimum_area_ratio": 0.9702157206381969,
+              "minimum_pair_dot": 0.15619415613947368,
+              "native_pair_thickness_error_m": 1.0687984316679056e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 6088,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              0,
+              1
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1582,
+            "min_signed_m": 0.0009640085110296341,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.2124187758051275,
+              "edge_min": 0.8540144859931134,
+              "minimum_area_ratio": 0.9702157206381969,
+              "minimum_pair_dot": 0.15619415613947368,
+              "native_pair_thickness_error_m": 1.0687984316679056e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 6088,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              1,
+              0
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1573,
+            "min_signed_m": 0.0010170699228201042,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.2124187758051275,
+              "edge_min": 0.8540144859931134,
+              "minimum_area_ratio": 0.9702157206381969,
+              "minimum_pair_dot": 0.15619415613947368,
+              "native_pair_thickness_error_m": 1.0687984316679056e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 6119,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              1,
+              1
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1580,
+            "min_signed_m": 0.0009640085110296341,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.2124187758051275,
+              "edge_min": 0.8540144859931134,
+              "minimum_area_ratio": 0.9702157206381969,
+              "minimum_pair_dot": 0.15619415613947368,
+              "native_pair_thickness_error_m": 1.0687984316679056e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 6119,
+            "separated_peer_bounds": 49
+          }
+        ],
+        "1001875": [
+          {
+            "adjacent": [],
+            "diags": [
+              0,
+              0
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 2044,
+            "min_signed_m": 0.0012259553665017455,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.147448910445038,
+              "edge_min": 0.921935689995021,
+              "minimum_area_ratio": 0.9187613008381336,
+              "minimum_pair_dot": 0.14640444716810422,
+              "native_pair_thickness_error_m": 1.003156690277578e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 4901,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              0,
+              1
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1900,
+            "min_signed_m": 0.0012442371996438167,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.147448910445038,
+              "edge_min": 0.921935689995021,
+              "minimum_area_ratio": 0.9187613008381336,
+              "minimum_pair_dot": 0.14640444716810422,
+              "native_pair_thickness_error_m": 1.003156690277578e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 4901,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              1,
+              0
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 2050,
+            "min_signed_m": 0.0012259553665017455,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.147448910445038,
+              "edge_min": 0.921935689995021,
+              "minimum_area_ratio": 0.9187613008381336,
+              "minimum_pair_dot": 0.14640444716810422,
+              "native_pair_thickness_error_m": 1.003156690277578e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 4892,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              1,
+              1
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1905,
+            "min_signed_m": 0.0012442371996438167,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.147448910445038,
+              "edge_min": 0.921935689995021,
+              "minimum_area_ratio": 0.9187613008381336,
+              "minimum_pair_dot": 0.14640444716810422,
+              "native_pair_thickness_error_m": 1.003156690277578e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 4892,
+            "separated_peer_bounds": 49
+          }
+        ],
+        "1002483": [
+          {
+            "adjacent": [],
+            "diags": [
+              0,
+              0
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1014,
+            "min_signed_m": 0.0011316131768231395,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.1964353490958555,
+              "edge_min": 0.8503432198427139,
+              "minimum_area_ratio": 0.8570542679773768,
+              "minimum_pair_dot": 0.21851257107852004,
+              "native_pair_thickness_error_m": 1.8497928720088812e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 5041,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              0,
+              1
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1778,
+            "min_signed_m": 0.001126279950482644,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.1964353490958555,
+              "edge_min": 0.8503432198427139,
+              "minimum_area_ratio": 0.8570542679773768,
+              "minimum_pair_dot": 0.21851257107852004,
+              "native_pair_thickness_error_m": 1.8497928720088812e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 5041,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              1,
+              0
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1014,
+            "min_signed_m": 0.0011316131768231395,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.1964353490958555,
+              "edge_min": 0.8503432198427139,
+              "minimum_area_ratio": 0.8570542679773768,
+              "minimum_pair_dot": 0.21851257107852004,
+              "native_pair_thickness_error_m": 1.8497928720088812e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 5056,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              1,
+              1
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1778,
+            "min_signed_m": 0.001126279950482644,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.1964353490958555,
+              "edge_min": 0.8503432198427139,
+              "minimum_area_ratio": 0.8570542679773768,
+              "minimum_pair_dot": 0.21851257107852004,
+              "native_pair_thickness_error_m": 1.8497928720088812e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 5056,
+            "separated_peer_bounds": 49
+          }
+        ]
+      }
+    },
+    "actual_readback_max_error_m": {
+      "1001761": 1.1997031050226922e-07,
+      "1001875": 1.1909027477475906e-07,
+      "1002483": 1.1939436054911942e-07
+    },
+    "actual_same_delta_source_float32_sha256": "3ece273dd81e572f544082bed617e67bd2a023737258b25f65a9b9dcb77542c1",
+    "actual_specimen_sha256": "b0518c7d3d228be82b297a6001de210b63179c93359f362f3852938b82843cda",
+    "actual_wind": 0.58,
+    "art_accepted": false,
+    "historical_native_recovered": false,
+    "original_baseline_master_sha256": "a10598955388ac7ee0b203aa3ca986ce30b538095bb2b928cbe8805cdf9131c8",
+    "original_baseline_stock_seal_sha256": "53540dbbd6bdce9e5f9c0597ea418cb330d531ac9cdb15ca8745d14bf6f1d70e",
+    "scope": "Independent read-only reopened actual same-date f423 native specimen, all original live clocks and other actors intact; no continuous or artistic acceptance"
+  },
+  "actual_specimen_sha256": "b0518c7d3d228be82b297a6001de210b63179c93359f362f3852938b82843cda",
+  "art_accepted": false,
+  "author_seal_sha256": "83a037041be94ebb10782d4e40cadbb66e3a7a47e4b460b7cbde5fdcee89307b",
+  "baseline_master_sha256": "a10598955388ac7ee0b203aa3ca986ce30b538095bb2b928cbe8805cdf9131c8",
+  "baseline_stock_seal_sha256": "53540dbbd6bdce9e5f9c0597ea418cb330d531ac9cdb15ca8745d14bf6f1d70e",
+  "reopen_log_sha256": "e08b3c5bdd771e6b82f6ce1b75c2fade7edd1881c02708823849690c980bd67f",
+  "same_date_only": true,
+  "source_closure": {
+    "baseline_master_sha256": "a10598955388ac7ee0b203aa3ca986ce30b538095bb2b928cbe8805cdf9131c8",
+    "baseline_source_closure": {
+      "contract_sha256": "d2b0bf2c060dc4113b2693cca2479a7bb389be8dd2f875461f6a46521b00a759",
+      "exact_generated_outputs": 60,
+      "historical_gate_passed": false,
+      "new_wrapper_pins": {
+        "author_euc_v703_fresh_v65_v66_baseline.py": "0a4b40cc17307f34c2d75bcd72cdb9fe2d14625eda0a874b7f04d287da227f5f",
+        "blender": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+        "installed432_euc_offline_child.py": "1dc9f76d83020d46b53b7786f9aa0376b8361a6f5d59387a73bceb3a85a3b02b",
+        "stock_euc_v703_fresh_installed432_f423.py": "7cf403bdb31977156d842d9f9791591fbfd6f618e5e6750d5cc40e7cb4353bdf"
+      },
+      "recovered_source_inputs": 142,
+      "source_reconstruction_receipt_sha256": "e292b0b9c12c1678d3f4d9f6c5b4f3c975b776b9006acf9fbb53c07394ce16c7"
+    },
+    "baseline_stock_seal_sha256": "53540dbbd6bdce9e5f9c0597ea418cb330d531ac9cdb15ca8745d14bf6f1d70e",
+    "entry_sha256": "98063d426a4554bc88a4828bccbbef57841c2324e383ca54a94ead4bbf1808bd",
+    "helper_sha256": "c7933d0855f277b7781867d006258fda504d64e079b2b67b81fcb2e3592dba22",
+    "three_lip_source_pins": {
+      "audit_v702_current_actual_three_lip_host_adjacent.py": "41d548b07e5e68b0981b861314fbd9f434f090557fbf407635bba6f8e6fef3d6",
+      "audit_v702_current_actual_three_lip_signed_self.py": "816648ddce537890da5a34e7e5468576794b3a449857ee9bf1cb847b42412d87",
+      "compose_v703_current_date_three_admitted_lips.py": "ad086b7a2abcaf36a3a81b0257bd7c6e32af334307da92aa3f33fb8fc55f0d7d",
+      "derive_v701_current_actual_isometric_row_strip.py": "a717c09c38a96de7f51b039bc07ec88f8f41b17b36aadf90625a68e80ef9ce56",
+      "derive_v702_current_actual_midsurface_normal_transport.py": "82d4291e2b58ec3f073c9d824ac6a81f7b8fa07ad88c4513cd3aae363b26e716"
+    }
+  }
+}

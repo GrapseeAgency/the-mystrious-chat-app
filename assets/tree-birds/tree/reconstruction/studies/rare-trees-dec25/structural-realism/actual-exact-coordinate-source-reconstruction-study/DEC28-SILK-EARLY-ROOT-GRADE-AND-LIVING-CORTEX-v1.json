@@ -1,0 +1,573 @@
+{
+  "scope": "Actual f1\u201322 root crown and exact original ground geometry audit at 13 source poses. Original user-rejected dark folded base remains; material field is a distinct source candidate, not geometric or optical solution. Actual source values diagnose mature bark microrelief disproportionate to early stem. No native material or source geometry/clock edit.",
+  "exact_inputs": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-early-specimen-source-input-v1/early-specimen-native-source-input.npz": "8ee623ef47b38602e76794d40366772aee10fb93acf4a77f8dbdfe8199ce64d4",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-early-specimen-source-input-v1/early-specimen-source-composition-receipt.json": "15ac5c40482aeb2c34614cac9d7569d6f89cac73618141dda3946e70cc4200d0",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/DEC28-SILK-ACTUAL-070-CAMBIAL-FAN-RESEAT-v1.json": "52ca64758574915739e537bc0b2fd5750f6c3f5153ed4742c9369a2d58083a89",
+    "author_native_tree.py": "7fa6aea85a77d03c1e3a31a2ee1fb62489fa7381c3a58ddd4e65281a4c747837",
+    "structural-realism/persian-jacaranda-reviewed-v4-v3/persian-v4-offline-precompute-attempt1/corrected-native-ring-arrays.npz": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a"
+  },
+  "reference": "NCSU exact Albizia julibrissin young stems bright green then light brown; Kanagawa photographed seedlings printed p31 shows green slender shoot, irregular dark organic ground. https://plants.ces.ncsu.edu/plants/albizia-julibrissin/ ; https://www.agri-kanagawa.jp/tebiki/mishou-zukan2011.pdf#page=34",
+  "candidate_material_source": "Use exact original young twig/Rachis and rachillae/Sun leaf upper color family on living aboveground stem; lower root original bark palette. Both early materials microrelief capped at 5% minimum measured source host radius as conservative artistic bound. Smooth source mask follows exact ground/leader proximity; mature material held unchanged. No arbitrary texture color sampled from photograph.",
+  "rows": [
+    {
+      "frame": 1.0,
+      "actual_cambial_min_radius_reference_m": 0.0008426467448540883,
+      "actual_ground_fan_height_max_difference_m": 0.0,
+      "actual_abovegrade_root_world_height_m": 0.05898992903530598,
+      "actual_roof_abovegrade_max_height_m": 0.021202572621405125,
+      "actual_roof_exposed_wedge_metrics": [
+        {
+          "grade_height_threshold_m": 0.0005,
+          "actual_roof_points": 3394,
+          "actual_max_radial_extent_m": 0.008668454879206169,
+          "actual_max_radial_to_host_min_radius": 10.287175417389392
+        },
+        {
+          "grade_height_threshold_m": 0.002,
+          "actual_roof_points": 3046,
+          "actual_max_radial_extent_m": 0.007148774657978998,
+          "actual_max_radial_to_host_min_radius": 8.483714797019564
+        },
+        {
+          "grade_height_threshold_m": 0.01,
+          "actual_roof_points": 2234,
+          "actual_max_radial_extent_m": 0.004265960564180022,
+          "actual_max_radial_to_host_min_radius": 5.062572887430676
+        },
+        {
+          "grade_height_threshold_m": 0.02,
+          "actual_roof_points": 1180,
+          "actual_max_radial_extent_m": 0.002332762741463514,
+          "actual_max_radial_to_host_min_radius": 2.768375663597267
+        }
+      ],
+      "original_mature_bump_distance_to_early_radius_ratio": 21.361264503688147,
+      "proposed_seedling_bump_distance_m": 4.213233724270442e-05,
+      "source_material_mask_sha256": "eabed7adc0e960f43711411890d1fa1c9f58ebef7a64e1bf5e4400f9a2f7d4c3",
+      "source_material_mask_green_weight_range": [
+        0.0,
+        1.0
+      ],
+      "abovegrade_upper_green_mean": 1.0,
+      "buried_vertices_exact_zero_weight": 651,
+      "source_vertices_unchanged": true
+    },
+    {
+      "frame": 1.5,
+      "actual_cambial_min_radius_reference_m": 0.0008702932475304958,
+      "actual_ground_fan_height_max_difference_m": 1.734723475976807e-18,
+      "actual_abovegrade_root_world_height_m": 0.06040502431670232,
+      "actual_roof_abovegrade_max_height_m": 0.021473241589997583,
+      "actual_roof_exposed_wedge_metrics": [
+        {
+          "grade_height_threshold_m": 0.0005,
+          "actual_roof_points": 3394,
+          "actual_max_radial_extent_m": 0.008820269756460743,
+          "actual_max_radial_to_host_min_radius": 10.134824993171826
+        },
+        {
+          "grade_height_threshold_m": 0.002,
+          "actual_roof_points": 3046,
+          "actual_max_radial_extent_m": 0.007259207267298023,
+          "actual_max_radial_to_host_min_radius": 8.341104895271124
+        },
+        {
+          "grade_height_threshold_m": 0.01,
+          "actual_roof_points": 2236,
+          "actual_max_radial_extent_m": 0.004512977584434316,
+          "actual_max_radial_to_host_min_radius": 5.185582672553342
+        },
+        {
+          "grade_height_threshold_m": 0.02,
+          "actual_roof_points": 1184,
+          "actual_max_radial_extent_m": 0.0023742179456826247,
+          "actual_max_radial_to_host_min_radius": 2.728066605617815
+        }
+      ],
+      "original_mature_bump_distance_to_early_radius_ratio": 20.68268374030934,
+      "proposed_seedling_bump_distance_m": 4.213233724270442e-05,
+      "source_material_mask_sha256": "817aec3213416a15d324e35cbef3d25cd9d293e3319654422e0aae7ca5fdeac2",
+      "source_material_mask_green_weight_range": [
+        0.0,
+        1.0
+      ],
+      "abovegrade_upper_green_mean": 1.0,
+      "buried_vertices_exact_zero_weight": 650,
+      "source_vertices_unchanged": true
+    },
+    {
+      "frame": 2.0,
+      "actual_cambial_min_radius_reference_m": 0.0008979397502069034,
+      "actual_ground_fan_height_max_difference_m": 1.734723475976807e-18,
+      "actual_abovegrade_root_world_height_m": 0.06183679955120887,
+      "actual_roof_abovegrade_max_height_m": 0.02174389956461047,
+      "actual_roof_exposed_wedge_metrics": [
+        {
+          "grade_height_threshold_m": 0.0005,
+          "actual_roof_points": 3389,
+          "actual_max_radial_extent_m": 0.008905676589886953,
+          "actual_max_radial_to_host_min_radius": 9.917899934639163
+        },
+        {
+          "grade_height_threshold_m": 0.002,
+          "actual_roof_points": 3047,
+          "actual_max_radial_extent_m": 0.007372014358660127,
+          "actual_max_radial_to_host_min_radius": 8.209920940643809
+        },
+        {
+          "grade_height_threshold_m": 0.01,
+          "actual_roof_points": 2238,
+          "actual_max_radial_extent_m": 0.0046226063087226816,
+          "actual_max_radial_to_host_min_radius": 5.148013892532924
+        },
+        {
+          "grade_height_threshold_m": 0.02,
+          "actual_roof_points": 1291,
+          "actual_max_radial_extent_m": 0.0025575225918956653,
+          "actual_max_radial_to_host_min_radius": 2.848211799629497
+        }
+      ],
+      "original_mature_bump_distance_to_early_radius_ratio": 20.045888374863054,
+      "proposed_seedling_bump_distance_m": 4.213233724270442e-05,
+      "source_material_mask_sha256": "cc7ef62071bd2369431c317989e33a38767025f36d4ad0e8455e3dc0874d3541",
+      "source_material_mask_green_weight_range": [
+        0.0,
+        1.0
+      ],
+      "abovegrade_upper_green_mean": 1.0,
+      "buried_vertices_exact_zero_weight": 650,
+      "source_vertices_unchanged": true
+    },
+    {
+      "frame": 2.5,
+      "actual_cambial_min_radius_reference_m": 0.0009269770601281182,
+      "actual_ground_fan_height_max_difference_m": 1.734723475976807e-18,
+      "actual_abovegrade_root_world_height_m": 0.06328524726889753,
+      "actual_roof_abovegrade_max_height_m": 0.022014550286228042,
+      "actual_roof_exposed_wedge_metrics": [
+        {
+          "grade_height_threshold_m": 0.0005,
+          "actual_roof_points": 3388,
+          "actual_max_radial_extent_m": 0.009034405771698801,
+          "actual_max_radial_to_host_min_radius": 9.74609422421969
+        },
+        {
+          "grade_height_threshold_m": 0.002,
+          "actual_roof_points": 3047,
+          "actual_max_radial_extent_m": 0.00749360250245461,
+          "actual_max_radial_to_host_min_radius": 8.083913642284646
+        },
+        {
+          "grade_height_threshold_m": 0.01,
+          "actual_roof_points": 2328,
+          "actual_max_radial_extent_m": 0.0047494591139344705,
+          "actual_max_radial_to_host_min_radius": 5.1235994052302045
+        },
+        {
+          "grade_height_threshold_m": 0.02,
+          "actual_roof_points": 1308,
+          "actual_max_radial_extent_m": 0.0026424865843320813,
+          "actual_max_radial_to_host_min_radius": 2.850649382808741
+        }
+      ],
+      "original_mature_bump_distance_to_early_radius_ratio": 19.41795625181081,
+      "proposed_seedling_bump_distance_m": 4.213233724270442e-05,
+      "source_material_mask_sha256": "6b0e83ff31076708ad6cc9125410614b5cee699eccc900c15882424db0cee3a1",
+      "source_material_mask_green_weight_range": [
+        0.0,
+        1.0
+      ],
+      "abovegrade_upper_green_mean": 1.0,
+      "buried_vertices_exact_zero_weight": 650,
+      "source_vertices_unchanged": true
+    },
+    {
+      "frame": 3.0,
+      "actual_cambial_min_radius_reference_m": 0.000956014370049333,
+      "actual_ground_fan_height_max_difference_m": 1.734723475976807e-18,
+      "actual_abovegrade_root_world_height_m": 0.06475037117578486,
+      "actual_roof_abovegrade_max_height_m": 0.022285190976591457,
+      "actual_roof_exposed_wedge_metrics": [
+        {
+          "grade_height_threshold_m": 0.0005,
+          "actual_roof_points": 3387,
+          "actual_max_radial_extent_m": 0.00930328865239965,
+          "actual_max_radial_to_host_min_radius": 9.731327209986995
+        },
+        {
+          "grade_height_threshold_m": 0.002,
+          "actual_roof_points": 3049,
+          "actual_max_radial_extent_m": 0.0076701382453338305,
+          "actual_max_radial_to_host_min_radius": 8.02303656265965
+        },
+        {
+          "grade_height_threshold_m": 0.01,
+          "actual_roof_points": 2333,
+          "actual_max_radial_extent_m": 0.00481652595259649,
+          "actual_max_radial_to_host_min_radius": 5.038131333055112
+        },
+        {
+          "grade_height_threshold_m": 0.02,
+          "actual_roof_points": 1400,
+          "actual_max_radial_extent_m": 0.002758738299713511,
+          "actual_max_radial_to_host_min_radius": 2.8856661428333474
+        }
+      ],
+      "original_mature_bump_distance_to_early_radius_ratio": 18.82816886849844,
+      "proposed_seedling_bump_distance_m": 4.213233724270442e-05,
+      "source_material_mask_sha256": "5a8985e00a656a68086cb0955075f2ce8b744fa07eb6c8082ddaed248a402c33",
+      "source_material_mask_green_weight_range": [
+        0.0,
+        1.0
+      ],
+      "abovegrade_upper_green_mean": 1.0,
+      "buried_vertices_exact_zero_weight": 650,
+      "source_vertices_unchanged": true
+    },
+    {
+      "frame": 4.0,
+      "actual_cambial_min_radius_reference_m": 0.0010140889898917628,
+      "actual_ground_fan_height_max_difference_m": 1.734723475976807e-18,
+      "actual_abovegrade_root_world_height_m": 0.06773064375497884,
+      "actual_roof_abovegrade_max_height_m": 0.02282644139499483,
+      "actual_roof_exposed_wedge_metrics": [
+        {
+          "grade_height_threshold_m": 0.0005,
+          "actual_roof_points": 3387,
+          "actual_max_radial_extent_m": 0.00984105418950568,
+          "actual_max_radial_to_host_min_radius": 9.704329982476242
+        },
+        {
+          "grade_height_threshold_m": 0.002,
+          "actual_roof_points": 3046,
+          "actual_max_radial_extent_m": 0.00798954561277745,
+          "actual_max_radial_to_host_min_radius": 7.878544873690228
+        },
+        {
+          "grade_height_threshold_m": 0.01,
+          "actual_roof_points": 2335,
+          "actual_max_radial_extent_m": 0.004991371414892108,
+          "actual_max_radial_to_host_min_radius": 4.922025053664033
+        },
+        {
+          "grade_height_threshold_m": 0.02,
+          "actual_roof_points": 1414,
+          "actual_max_radial_extent_m": 0.002918047119443705,
+          "actual_max_radial_to_host_min_radius": 2.8775059669616945
+        }
+      ],
+      "original_mature_bump_distance_to_early_radius_ratio": 17.749921534915,
+      "proposed_seedling_bump_distance_m": 4.213233724270442e-05,
+      "source_material_mask_sha256": "eeb9b60bd42a06660ef2f95998ea80b9cd32f3404eef4126fdfffef3444fb01d",
+      "source_material_mask_green_weight_range": [
+        0.0,
+        1.0
+      ],
+      "abovegrade_upper_green_mean": 1.0,
+      "buried_vertices_exact_zero_weight": 655,
+      "source_vertices_unchanged": true
+    },
+    {
+      "frame": 5.0,
+      "actual_cambial_min_radius_reference_m": 0.0010721636097341925,
+      "actual_ground_fan_height_max_difference_m": 1.734723475976807e-18,
+      "actual_abovegrade_root_world_height_m": 0.07077762086108869,
+      "actual_roof_abovegrade_max_height_m": 0.023367652808178277,
+      "actual_roof_exposed_wedge_metrics": [
+        {
+          "grade_height_threshold_m": 0.0005,
+          "actual_roof_points": 3389,
+          "actual_max_radial_extent_m": 0.010180064444263181,
+          "actual_max_radial_to_host_min_radius": 9.494879654409266
+        },
+        {
+          "grade_height_threshold_m": 0.002,
+          "actual_roof_points": 3045,
+          "actual_max_radial_extent_m": 0.008412618315911747,
+          "actual_max_radial_to_host_min_radius": 7.846394187914452
+        },
+        {
+          "grade_height_threshold_m": 0.01,
+          "actual_roof_points": 2338,
+          "actual_max_radial_extent_m": 0.005188491640965881,
+          "actual_max_radial_to_host_min_radius": 4.8392722844344584
+        },
+        {
+          "grade_height_threshold_m": 0.02,
+          "actual_roof_points": 1518,
+          "actual_max_radial_extent_m": 0.003146099814593531,
+          "actual_max_radial_to_host_min_radius": 2.9343467601679767
+        }
+      ],
+      "original_mature_bump_distance_to_early_radius_ratio": 16.788482500784095,
+      "proposed_seedling_bump_distance_m": 4.213233724270442e-05,
+      "source_material_mask_sha256": "2ceea5f9c7a4e520dd12b108835c0106c1fc3234949728605d9211feb4ffd112",
+      "source_material_mask_green_weight_range": [
+        0.0,
+        1.0
+      ],
+      "abovegrade_upper_green_mean": 1.0,
+      "buried_vertices_exact_zero_weight": 655,
+      "source_vertices_unchanged": true
+    },
+    {
+      "frame": 6.0,
+      "actual_cambial_min_radius_reference_m": 0.001130238229576622,
+      "actual_ground_fan_height_max_difference_m": 1.734723475976807e-18,
+      "actual_abovegrade_root_world_height_m": 0.07389129861680038,
+      "actual_roof_abovegrade_max_height_m": 0.02390882627322058,
+      "actual_roof_exposed_wedge_metrics": [
+        {
+          "grade_height_threshold_m": 0.0005,
+          "actual_roof_points": 3391,
+          "actual_max_radial_extent_m": 0.010736713652327482,
+          "actual_max_radial_to_host_min_radius": 9.499513793963036
+        },
+        {
+          "grade_height_threshold_m": 0.002,
+          "actual_roof_points": 3043,
+          "actual_max_radial_extent_m": 0.008495672122081214,
+          "actual_max_radial_to_host_min_radius": 7.5167092209079
+        },
+        {
+          "grade_height_threshold_m": 0.01,
+          "actual_roof_points": 2343,
+          "actual_max_radial_extent_m": 0.005395035754207508,
+          "actual_max_radial_to_host_min_radius": 4.7733615914128515
+        },
+        {
+          "grade_height_threshold_m": 0.02,
+          "actual_roof_points": 1528,
+          "actual_max_radial_extent_m": 0.0033429335306719584,
+          "actual_max_radial_to_host_min_radius": 2.957724701918987
+        }
+      ],
+      "original_mature_bump_distance_to_early_radius_ratio": 15.92584601101544,
+      "proposed_seedling_bump_distance_m": 4.213233724270442e-05,
+      "source_material_mask_sha256": "b1c820246c8203c2da026e1c1c2f7c2e7261cb30e3cf0bed47b3c9c987572f2c",
+      "source_material_mask_green_weight_range": [
+        0.0,
+        1.0
+      ],
+      "abovegrade_upper_green_mean": 1.0,
+      "buried_vertices_exact_zero_weight": 658,
+      "source_vertices_unchanged": true
+    },
+    {
+      "frame": 8.0,
+      "actual_cambial_min_radius_reference_m": 0.0012463874692614815,
+      "actual_ground_fan_height_max_difference_m": 1.734723475976807e-18,
+      "actual_abovegrade_root_world_height_m": 0.08031874802338979,
+      "actual_roof_abovegrade_max_height_m": 0.024991057999641172,
+      "actual_roof_exposed_wedge_metrics": [
+        {
+          "grade_height_threshold_m": 0.0005,
+          "actual_roof_points": 3383,
+          "actual_max_radial_extent_m": 0.01095114871754463,
+          "actual_max_radial_to_host_min_radius": 8.78631163071102
+        },
+        {
+          "grade_height_threshold_m": 0.002,
+          "actual_roof_points": 3043,
+          "actual_max_radial_extent_m": 0.00910414296420401,
+          "actual_max_radial_to_host_min_radius": 7.304424337319808
+        },
+        {
+          "grade_height_threshold_m": 0.01,
+          "actual_roof_points": 2343,
+          "actual_max_radial_extent_m": 0.005729780001675614,
+          "actual_max_radial_to_host_min_radius": 4.597109761598184
+        },
+        {
+          "grade_height_threshold_m": 0.02,
+          "actual_roof_points": 1636,
+          "actual_max_radial_extent_m": 0.0036029878868261713,
+          "actual_max_radial_to_host_min_radius": 2.8907446325347284
+        }
+      ],
+      "original_mature_bump_distance_to_early_radius_ratio": 14.441736974991805,
+      "proposed_seedling_bump_distance_m": 4.213233724270442e-05,
+      "source_material_mask_sha256": "b37d49203322fb97cf0e76881c97fddbec53e1837cabe7db8dc9f0bc4740a922",
+      "source_material_mask_green_weight_range": [
+        0.0,
+        1.0
+      ],
+      "abovegrade_upper_green_mean": 1.0,
+      "buried_vertices_exact_zero_weight": 662,
+      "source_vertices_unchanged": true
+    },
+    {
+      "frame": 10.0,
+      "actual_cambial_min_radius_reference_m": 0.0013625367089463408,
+      "actual_ground_fan_height_max_difference_m": 1.734723475976807e-18,
+      "actual_abovegrade_root_world_height_m": 0.08701301685567088,
+      "actual_roof_abovegrade_max_height_m": 0.026073140375803404,
+      "actual_roof_exposed_wedge_metrics": [
+        {
+          "grade_height_threshold_m": 0.0005,
+          "actual_roof_points": 3381,
+          "actual_max_radial_extent_m": 0.011774304437869317,
+          "actual_max_radial_to_host_min_radius": 8.641458509381717
+        },
+        {
+          "grade_height_threshold_m": 0.002,
+          "actual_roof_points": 3044,
+          "actual_max_radial_extent_m": 0.009635838835055114,
+          "actual_max_radial_to_host_min_radius": 7.071984755923807
+        },
+        {
+          "grade_height_threshold_m": 0.01,
+          "actual_roof_points": 2350,
+          "actual_max_radial_extent_m": 0.00616369305667801,
+          "actual_max_radial_to_host_min_radius": 4.523689538936853
+        },
+        {
+          "grade_height_threshold_m": 0.02,
+          "actual_roof_points": 1748,
+          "actual_max_radial_extent_m": 0.004058518568036544,
+          "actual_max_radial_to_host_min_radius": 2.9786489724559604
+        }
+      ],
+      "original_mature_bump_distance_to_early_radius_ratio": 13.21065324832204,
+      "proposed_seedling_bump_distance_m": 4.213233724270442e-05,
+      "source_material_mask_sha256": "835972680d1f88fa2160a84920fbeb6bfb419d893c7a9ff0af3ca033cfbc97d8",
+      "source_material_mask_green_weight_range": [
+        0.0,
+        1.0
+      ],
+      "abovegrade_upper_green_mean": 1.0,
+      "buried_vertices_exact_zero_weight": 672,
+      "source_vertices_unchanged": true
+    },
+    {
+      "frame": 12.0,
+      "actual_cambial_min_radius_reference_m": 0.0014786859486312,
+      "actual_ground_fan_height_max_difference_m": 1.734723475976807e-18,
+      "actual_abovegrade_root_world_height_m": 0.09397407785689317,
+      "actual_roof_abovegrade_max_height_m": 0.027155068822845768,
+      "actual_roof_exposed_wedge_metrics": [
+        {
+          "grade_height_threshold_m": 0.0005,
+          "actual_roof_points": 3373,
+          "actual_max_radial_extent_m": 0.011894356690075599,
+          "actual_max_radial_to_host_min_radius": 8.043869424123525
+        },
+        {
+          "grade_height_threshold_m": 0.002,
+          "actual_roof_points": 3036,
+          "actual_max_radial_extent_m": 0.009669675273475063,
+          "actual_max_radial_to_host_min_radius": 6.5393705015092305
+        },
+        {
+          "grade_height_threshold_m": 0.01,
+          "actual_roof_points": 2440,
+          "actual_max_radial_extent_m": 0.006612595454952579,
+          "actual_max_radial_to_host_min_radius": 4.471940415119093
+        },
+        {
+          "grade_height_threshold_m": 0.02,
+          "actual_roof_points": 1757,
+          "actual_max_radial_extent_m": 0.004318014056657573,
+          "actual_max_radial_to_host_min_radius": 2.9201698039091406
+        }
+      ],
+      "original_mature_bump_distance_to_early_radius_ratio": 12.172970208219237,
+      "proposed_seedling_bump_distance_m": 4.213233724270442e-05,
+      "source_material_mask_sha256": "69a1d9641b2fbdd35012dfcd8838d3eabfe3181d465d0d13e6589c304e222a11",
+      "source_material_mask_green_weight_range": [
+        0.0,
+        1.0
+      ],
+      "abovegrade_upper_green_mean": 1.0,
+      "buried_vertices_exact_zero_weight": 677,
+      "source_vertices_unchanged": true
+    },
+    {
+      "frame": 15.0,
+      "actual_cambial_min_radius_reference_m": 0.001652909808158489,
+      "actual_ground_fan_height_max_difference_m": 1.734723475976807e-18,
+      "actual_abovegrade_root_world_height_m": 0.10491592914161785,
+      "actual_roof_abovegrade_max_height_m": 0.028777682885450198,
+      "actual_roof_exposed_wedge_metrics": [
+        {
+          "grade_height_threshold_m": 0.0005,
+          "actual_roof_points": 3364,
+          "actual_max_radial_extent_m": 0.012022778381366268,
+          "actual_max_radial_to_host_min_radius": 7.2737050273546835
+        },
+        {
+          "grade_height_threshold_m": 0.002,
+          "actual_roof_points": 3034,
+          "actual_max_radial_extent_m": 0.010219847678302701,
+          "actual_max_radial_to_host_min_radius": 6.182943332938812
+        },
+        {
+          "grade_height_threshold_m": 0.01,
+          "actual_roof_points": 2446,
+          "actual_max_radial_extent_m": 0.007085196958688756,
+          "actual_max_radial_to_host_min_radius": 4.2864994349464185
+        },
+        {
+          "grade_height_threshold_m": 0.02,
+          "actual_roof_points": 1857,
+          "actual_max_radial_extent_m": 0.00493886538554081,
+          "actual_max_radial_to_host_min_radius": 2.98798238183559
+        }
+      ],
+      "original_mature_bump_distance_to_early_radius_ratio": 10.889886375623751,
+      "proposed_seedling_bump_distance_m": 4.213233724270442e-05,
+      "source_material_mask_sha256": "3277585fa5805e67668785279fd5e6c2daa954b00bded3fe213fed6e5d7d0c43",
+      "source_material_mask_green_weight_range": [
+        0.0,
+        1.0
+      ],
+      "abovegrade_upper_green_mean": 1.0,
+      "buried_vertices_exact_zero_weight": 690,
+      "source_vertices_unchanged": true
+    },
+    {
+      "frame": 22.0,
+      "actual_cambial_min_radius_reference_m": 0.002007485810235176,
+      "actual_ground_fan_height_max_difference_m": 1.734723475976807e-18,
+      "actual_abovegrade_root_world_height_m": 0.14734061890101147,
+      "actual_roof_abovegrade_max_height_m": 0.036550938882516336,
+      "actual_roof_exposed_wedge_metrics": [
+        {
+          "grade_height_threshold_m": 0.0005,
+          "actual_roof_points": 3349,
+          "actual_max_radial_extent_m": 0.01450329102181661,
+          "actual_max_radial_to_host_min_radius": 7.22460450174617
+        },
+        {
+          "grade_height_threshold_m": 0.002,
+          "actual_roof_points": 3116,
+          "actual_max_radial_extent_m": 0.012735343998796554,
+          "actual_max_radial_to_host_min_radius": 6.343927281510704
+        },
+        {
+          "grade_height_threshold_m": 0.01,
+          "actual_roof_points": 2547,
+          "actual_max_radial_extent_m": 0.008874511825409022,
+          "actual_max_radial_to_host_min_radius": 4.4207096160591925
+        },
+        {
+          "grade_height_threshold_m": 0.02,
+          "actual_roof_points": 2082,
+          "actual_max_radial_extent_m": 0.006580652134836341,
+          "actual_max_radial_to_host_min_radius": 3.278056612547324
+        }
+      ],
+      "original_mature_bump_distance_to_early_radius_ratio": 8.966439467829318,
+      "proposed_seedling_bump_distance_m": 4.213233724270442e-05,
+      "source_material_mask_sha256": "ca61a51120ff548d421ffe87aae90d14650b369eed945c80f3fc820a66ca3fa7",
+      "source_material_mask_green_weight_range": [
+        0.0,
+        1.0
+      ],
+      "abovegrade_upper_green_mean": 1.0,
+      "buried_vertices_exact_zero_weight": 710,
+      "source_vertices_unchanged": true
+    }
+  ]
+}

@@ -1,0 +1,777 @@
+{
+  "actual_author_report": {
+    "actual_age": 27.5,
+    "actual_date": 203.0,
+    "actual_delta_source_float32_sha256": "3ece273dd81e572f544082bed617e67bd2a023737258b25f65a9b9dcb77542c1",
+    "actual_delta_vertices": 1342,
+    "actual_frame": 423,
+    "actual_native_candidate_ready": true,
+    "actual_native_post_install_screen": {
+      "native_visible_legacy_actor_ids": [
+        4,
+        56,
+        72,
+        84,
+        88,
+        124,
+        128,
+        160,
+        192,
+        100142,
+        100156,
+        100159,
+        100212,
+        100236,
+        201128,
+        201145,
+        201159,
+        201200,
+        201207,
+        201213,
+        201223,
+        201245,
+        201278,
+        201293,
+        201295,
+        201300,
+        201310,
+        201332,
+        201333,
+        201339,
+        300045,
+        300074,
+        300100,
+        300102,
+        300120,
+        300190,
+        300205,
+        300217,
+        300268
+      ],
+      "native_visible_refined_actor_ids": [
+        1000690,
+        1000884,
+        1001314,
+        1001424,
+        1001761,
+        1001875,
+        1002483,
+        1003011,
+        1003234,
+        1003652,
+        1004161
+      ],
+      "three_current_date_checks": {
+        "1001761": [
+          {
+            "adjacent": [],
+            "diags": [
+              0,
+              0
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1574,
+            "min_signed_m": 0.0010170699228201042,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.2124187758051275,
+              "edge_min": 0.8540144859931134,
+              "minimum_area_ratio": 0.9702157206381969,
+              "minimum_pair_dot": 0.15619415613947368,
+              "native_pair_thickness_error_m": 1.0687984316679056e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 6088,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              0,
+              1
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1582,
+            "min_signed_m": 0.0009640085110296341,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.2124187758051275,
+              "edge_min": 0.8540144859931134,
+              "minimum_area_ratio": 0.9702157206381969,
+              "minimum_pair_dot": 0.15619415613947368,
+              "native_pair_thickness_error_m": 1.0687984316679056e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 6088,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              1,
+              0
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1573,
+            "min_signed_m": 0.0010170699228201042,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.2124187758051275,
+              "edge_min": 0.8540144859931134,
+              "minimum_area_ratio": 0.9702157206381969,
+              "minimum_pair_dot": 0.15619415613947368,
+              "native_pair_thickness_error_m": 1.0687984316679056e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 6119,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              1,
+              1
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1580,
+            "min_signed_m": 0.0009640085110296341,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.2124187758051275,
+              "edge_min": 0.8540144859931134,
+              "minimum_area_ratio": 0.9702157206381969,
+              "minimum_pair_dot": 0.15619415613947368,
+              "native_pair_thickness_error_m": 1.0687984316679056e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 6119,
+            "separated_peer_bounds": 49
+          }
+        ],
+        "1001875": [
+          {
+            "adjacent": [],
+            "diags": [
+              0,
+              0
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 2044,
+            "min_signed_m": 0.0012259553665017455,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.147448910445038,
+              "edge_min": 0.921935689995021,
+              "minimum_area_ratio": 0.9187613008381336,
+              "minimum_pair_dot": 0.14640444716810422,
+              "native_pair_thickness_error_m": 1.003156690277578e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 4901,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              0,
+              1
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1900,
+            "min_signed_m": 0.0012442371996438167,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.147448910445038,
+              "edge_min": 0.921935689995021,
+              "minimum_area_ratio": 0.9187613008381336,
+              "minimum_pair_dot": 0.14640444716810422,
+              "native_pair_thickness_error_m": 1.003156690277578e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 4901,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              1,
+              0
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 2050,
+            "min_signed_m": 0.0012259553665017455,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.147448910445038,
+              "edge_min": 0.921935689995021,
+              "minimum_area_ratio": 0.9187613008381336,
+              "minimum_pair_dot": 0.14640444716810422,
+              "native_pair_thickness_error_m": 1.003156690277578e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 4892,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              1,
+              1
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1905,
+            "min_signed_m": 0.0012442371996438167,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.147448910445038,
+              "edge_min": 0.921935689995021,
+              "minimum_area_ratio": 0.9187613008381336,
+              "minimum_pair_dot": 0.14640444716810422,
+              "native_pair_thickness_error_m": 1.003156690277578e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 4892,
+            "separated_peer_bounds": 49
+          }
+        ],
+        "1002483": [
+          {
+            "adjacent": [],
+            "diags": [
+              0,
+              0
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1014,
+            "min_signed_m": 0.0011316131768231395,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.1964353490958555,
+              "edge_min": 0.8503432198427139,
+              "minimum_area_ratio": 0.8570542679773768,
+              "minimum_pair_dot": 0.21851257107852004,
+              "native_pair_thickness_error_m": 1.8497928720088812e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 5041,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              0,
+              1
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1778,
+            "min_signed_m": 0.001126279950482644,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.1964353490958555,
+              "edge_min": 0.8503432198427139,
+              "minimum_area_ratio": 0.8570542679773768,
+              "minimum_pair_dot": 0.21851257107852004,
+              "native_pair_thickness_error_m": 1.8497928720088812e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 5041,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              1,
+              0
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1014,
+            "min_signed_m": 0.0011316131768231395,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.1964353490958555,
+              "edge_min": 0.8503432198427139,
+              "minimum_area_ratio": 0.8570542679773768,
+              "minimum_pair_dot": 0.21851257107852004,
+              "native_pair_thickness_error_m": 1.8497928720088812e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 5056,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              1,
+              1
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1778,
+            "min_signed_m": 0.001126279950482644,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.1964353490958555,
+              "edge_min": 0.8503432198427139,
+              "minimum_area_ratio": 0.8570542679773768,
+              "minimum_pair_dot": 0.21851257107852004,
+              "native_pair_thickness_error_m": 1.8497928720088812e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 5056,
+            "separated_peer_bounds": 49
+          }
+        ]
+      }
+    },
+    "actual_native_pre_install_screen": {
+      "native_visible_legacy_actor_ids": [
+        4,
+        56,
+        72,
+        84,
+        88,
+        124,
+        128,
+        160,
+        192,
+        100142,
+        100156,
+        100159,
+        100212,
+        100236,
+        201128,
+        201145,
+        201159,
+        201200,
+        201207,
+        201213,
+        201223,
+        201245,
+        201278,
+        201293,
+        201295,
+        201300,
+        201310,
+        201332,
+        201333,
+        201339,
+        300045,
+        300074,
+        300100,
+        300102,
+        300120,
+        300190,
+        300205,
+        300217,
+        300268
+      ],
+      "native_visible_refined_actor_ids": [
+        1000690,
+        1000884,
+        1001314,
+        1001424,
+        1001761,
+        1001875,
+        1002483,
+        1003011,
+        1003234,
+        1003652,
+        1004161
+      ],
+      "three_current_date_checks": {
+        "1001761": [
+          {
+            "adjacent": [],
+            "diags": [
+              0,
+              0
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1574,
+            "min_signed_m": 0.001017059388708459,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.2124230807788003,
+              "edge_min": 0.8540142389591407,
+              "minimum_area_ratio": 0.970215839787759,
+              "minimum_pair_dot": 0.15624597665000117,
+              "native_pair_thickness_error_m": 7.959935007081833e-08,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 6084,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              0,
+              1
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1582,
+            "min_signed_m": 0.0009640040296959084,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.2124230807788003,
+              "edge_min": 0.8540142389591407,
+              "minimum_area_ratio": 0.970215839787759,
+              "minimum_pair_dot": 0.15624597665000117,
+              "native_pair_thickness_error_m": 7.959935007081833e-08,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 6084,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              1,
+              0
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1573,
+            "min_signed_m": 0.001017059388708459,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.2124230807788003,
+              "edge_min": 0.8540142389591407,
+              "minimum_area_ratio": 0.970215839787759,
+              "minimum_pair_dot": 0.15624597665000117,
+              "native_pair_thickness_error_m": 7.959935007081833e-08,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 6115,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              1,
+              1
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1580,
+            "min_signed_m": 0.0009640040296959084,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.2124230807788003,
+              "edge_min": 0.8540142389591407,
+              "minimum_area_ratio": 0.970215839787759,
+              "minimum_pair_dot": 0.15624597665000117,
+              "native_pair_thickness_error_m": 7.959935007081833e-08,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 6115,
+            "separated_peer_bounds": 49
+          }
+        ],
+        "1001875": [
+          {
+            "adjacent": [],
+            "diags": [
+              0,
+              0
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 2044,
+            "min_signed_m": 0.001225961179703342,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.14749094327358,
+              "edge_min": 0.9239905828995281,
+              "minimum_area_ratio": 0.919136551070395,
+              "minimum_pair_dot": 0.14407193001784502,
+              "native_pair_thickness_error_m": 6.172576032427305e-08,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 4901,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              0,
+              1
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1900,
+            "min_signed_m": 0.001244242863284032,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.14749094327358,
+              "edge_min": 0.9239905828995281,
+              "minimum_area_ratio": 0.919136551070395,
+              "minimum_pair_dot": 0.14407193001784502,
+              "native_pair_thickness_error_m": 6.172576032427305e-08,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 4901,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              1,
+              0
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 2050,
+            "min_signed_m": 0.001225961179703342,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.14749094327358,
+              "edge_min": 0.9239905828995281,
+              "minimum_area_ratio": 0.919136551070395,
+              "minimum_pair_dot": 0.14407193001784502,
+              "native_pair_thickness_error_m": 6.172576032427305e-08,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 4892,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              1,
+              1
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1905,
+            "min_signed_m": 0.001244242863284032,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.14749094327358,
+              "edge_min": 0.9239905828995281,
+              "minimum_area_ratio": 0.919136551070395,
+              "minimum_pair_dot": 0.14407193001784502,
+              "native_pair_thickness_error_m": 6.172576032427305e-08,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 4892,
+            "separated_peer_bounds": 49
+          }
+        ],
+        "1002483": [
+          {
+            "adjacent": [],
+            "diags": [
+              0,
+              0
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1014,
+            "min_signed_m": 0.0011316120501267282,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.1964361089304165,
+              "edge_min": 0.8503505152968848,
+              "minimum_area_ratio": 0.8575773800636337,
+              "minimum_pair_dot": 0.21839973642738902,
+              "native_pair_thickness_error_m": 1.5172777905088364e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 5041,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              0,
+              1
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1778,
+            "min_signed_m": 0.0011262788239428491,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.1964361089304165,
+              "edge_min": 0.8503505152968848,
+              "minimum_area_ratio": 0.8575773800636337,
+              "minimum_pair_dot": 0.21839973642738902,
+              "native_pair_thickness_error_m": 1.5172777905088364e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 5041,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              1,
+              0
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1014,
+            "min_signed_m": 0.0011316120501267282,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.1964361089304165,
+              "edge_min": 0.8503505152968848,
+              "minimum_area_ratio": 0.8575773800636337,
+              "minimum_pair_dot": 0.21839973642738902,
+              "native_pair_thickness_error_m": 1.5172777905088364e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 5056,
+            "separated_peer_bounds": 49
+          },
+          {
+            "adjacent": [],
+            "diags": [
+              1,
+              1
+            ],
+            "host_contact_count": 0,
+            "host_pairs": 1778,
+            "min_signed_m": 0.0011262788239428491,
+            "peer_count": 49,
+            "physical": {
+              "edge_max": 1.1964361089304165,
+              "edge_min": 0.8503505152968848,
+              "minimum_area_ratio": 0.8575773800636337,
+              "minimum_pair_dot": 0.21839973642738902,
+              "native_pair_thickness_error_m": 1.5172777905088364e-07,
+              "paired_orientation_failures": 0
+            },
+            "self_contact_count": 0,
+            "self_pairs": 5056,
+            "separated_peer_bounds": 49
+          }
+        ]
+      }
+    },
+    "actual_native_readback_max_error_m": {
+      "1001761": 1.1997031050226922e-07,
+      "1001875": 1.1909027477475906e-07,
+      "1002483": 1.1939436054911942e-07
+    },
+    "actual_native_three_kernel": {
+      "1001761": {
+        "actual_grid_cross_row_segment_length_error_m": 1.734723475976807e-18,
+        "actual_refined_changed_pairs": 226,
+        "amplitude": 0.55,
+        "candidate_sha256": "114fbe246572935556f7342a8f0e690784c7a5b9df1a04d6c1c5c8465c06a792",
+        "edge_ratio_max": 1.2124237084397105,
+        "edge_ratio_min": 0.8540150380872809,
+        "edge_violations": 0,
+        "local_candidate_pass": true,
+        "max_area_ratio": 1.1145366125371607,
+        "maximum_displacement_m": 0.007149356326785745,
+        "min_area_ratio": 0.9702166487853058,
+        "min_projected_pair_dot": 0.15634755040748366,
+        "min_transported_normal_to_mid_normal": 0.3603574203370692,
+        "paired_orientation_failures": 0,
+        "physical_max_roll_deg": 49.97844881230147,
+        "thickness_error_m": 1.8192912454306764e-16
+      },
+      "1001875": {
+        "actual_grid_cross_row_segment_length_error_m": 1.734723475976807e-18,
+        "actual_refined_changed_pairs": 223,
+        "amplitude": 0.55,
+        "candidate_sha256": "0b233d584d0cefa8ceea25e5171141fe0ec562b0e26f4bbae3c92ebbda8a9315",
+        "edge_ratio_max": 1.146817584839537,
+        "edge_ratio_min": 0.9233235187478864,
+        "edge_violations": 0,
+        "local_candidate_pass": true,
+        "max_area_ratio": 1.1765076158467889,
+        "maximum_displacement_m": 0.0055005852303542935,
+        "min_area_ratio": 0.9183745004443971,
+        "min_projected_pair_dot": 0.14493649793391003,
+        "min_transported_normal_to_mid_normal": 0.4115500403691043,
+        "paired_orientation_failures": 0,
+        "physical_max_roll_deg": 43.02811423262933,
+        "thickness_error_m": 8.982614999042404e-17
+      },
+      "1002483": {
+        "actual_grid_cross_row_segment_length_error_m": 1.734723475976807e-18,
+        "actual_refined_changed_pairs": 222,
+        "amplitude": 0.7,
+        "candidate_sha256": "a4415a33c8e052fa2ec11395f7a84b9b071294622aead44f381500b2e3bd68cc",
+        "edge_ratio_max": 1.1964299818907473,
+        "edge_ratio_min": 0.8503513965745155,
+        "edge_violations": 0,
+        "local_candidate_pass": true,
+        "max_area_ratio": 1.1581878737556508,
+        "maximum_displacement_m": 0.007706636842135889,
+        "min_area_ratio": 0.857800273158561,
+        "min_projected_pair_dot": 0.21801554063690395,
+        "min_transported_normal_to_mid_normal": 0.4671095008561458,
+        "paired_orientation_failures": 0,
+        "physical_max_roll_deg": 53.57741353549828,
+        "thickness_error_m": 1.3845261742639892e-16
+      }
+    },
+    "actual_other_42_source_rows_exact": true,
+    "actual_specimen_bytes": 38205279,
+    "actual_specimen_sha256": "b0518c7d3d228be82b297a6001de210b63179c93359f362f3852938b82843cda",
+    "actual_three_lips": [
+      1001875,
+      1002483,
+      1001761
+    ],
+    "actual_wind": 0.58,
+    "art_accepted": false,
+    "baseline_host_sha256": "a94ada5dda099cc4f866127f5dc662c93338d0800cb4df72055c6bcaf6fb40dc",
+    "historical_native_recovered": false,
+    "original_baseline_master_sha256": "a10598955388ac7ee0b203aa3ca986ce30b538095bb2b928cbe8805cdf9131c8",
+    "original_baseline_stock_seal_sha256": "53540dbbd6bdce9e5f9c0597ea418cb330d531ac9cdb15ca8745d14bf6f1d70e",
+    "scope": "Actual installed native future candidate isolated to f423/day203/age27.5/wind.58; no continuous or artistic acceptance"
+  },
+  "actual_specimen_author_pass": true,
+  "actual_specimen_bytes": 38205279,
+  "actual_specimen_sha256": "b0518c7d3d228be82b297a6001de210b63179c93359f362f3852938b82843cda",
+  "art_accepted": false,
+  "author_log_sha256": "e42379baf9cf167d02e133cd0ff3d8f871ce35d6e58624c869093fe8477848ea",
+  "baseline_master_sha256": "a10598955388ac7ee0b203aa3ca986ce30b538095bb2b928cbe8805cdf9131c8",
+  "baseline_stock_seal_sha256": "53540dbbd6bdce9e5f9c0597ea418cb330d531ac9cdb15ca8745d14bf6f1d70e",
+  "independent_reopen_pending": true,
+  "same_date_only": true,
+  "source_closure": {
+    "baseline_master_sha256": "a10598955388ac7ee0b203aa3ca986ce30b538095bb2b928cbe8805cdf9131c8",
+    "baseline_source_closure": {
+      "contract_sha256": "d2b0bf2c060dc4113b2693cca2479a7bb389be8dd2f875461f6a46521b00a759",
+      "exact_generated_outputs": 60,
+      "historical_gate_passed": false,
+      "new_wrapper_pins": {
+        "author_euc_v703_fresh_v65_v66_baseline.py": "0a4b40cc17307f34c2d75bcd72cdb9fe2d14625eda0a874b7f04d287da227f5f",
+        "blender": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+        "installed432_euc_offline_child.py": "1dc9f76d83020d46b53b7786f9aa0376b8361a6f5d59387a73bceb3a85a3b02b",
+        "stock_euc_v703_fresh_installed432_f423.py": "7cf403bdb31977156d842d9f9791591fbfd6f618e5e6750d5cc40e7cb4353bdf"
+      },
+      "recovered_source_inputs": 142,
+      "source_reconstruction_receipt_sha256": "e292b0b9c12c1678d3f4d9f6c5b4f3c975b776b9006acf9fbb53c07394ce16c7"
+    },
+    "baseline_stock_seal_sha256": "53540dbbd6bdce9e5f9c0597ea418cb330d531ac9cdb15ca8745d14bf6f1d70e",
+    "entry_sha256": "98063d426a4554bc88a4828bccbbef57841c2324e383ca54a94ead4bbf1808bd",
+    "helper_sha256": "c7933d0855f277b7781867d006258fda504d64e079b2b67b81fcb2e3592dba22",
+    "three_lip_source_pins": {
+      "audit_v702_current_actual_three_lip_host_adjacent.py": "41d548b07e5e68b0981b861314fbd9f434f090557fbf407635bba6f8e6fef3d6",
+      "audit_v702_current_actual_three_lip_signed_self.py": "816648ddce537890da5a34e7e5468576794b3a449857ee9bf1cb847b42412d87",
+      "compose_v703_current_date_three_admitted_lips.py": "ad086b7a2abcaf36a3a81b0257bd7c6e32af334307da92aa3f33fb8fc55f0d7d",
+      "derive_v701_current_actual_isometric_row_strip.py": "a717c09c38a96de7f51b039bc07ec88f8f41b17b36aadf90625a68e80ef9ce56",
+      "derive_v702_current_actual_midsurface_normal_transport.py": "82d4291e2b58ec3f073c9d824ac6a81f7b8fa07ad88c4513cd3aae363b26e716"
+    }
+  }
+}
