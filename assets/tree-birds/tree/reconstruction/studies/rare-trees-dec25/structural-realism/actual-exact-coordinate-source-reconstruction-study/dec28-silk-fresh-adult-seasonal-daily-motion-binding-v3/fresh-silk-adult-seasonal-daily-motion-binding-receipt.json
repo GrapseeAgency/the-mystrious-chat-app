@@ -1,0 +1,68 @@
+{
+  "scope": "Fresh adult source selected separate diel motion states from actual local hinge qualified 0/20/40deg, unchanged seasonal attachment, source dates and physical donor identity. Exact discrete states, not interpolation, empirical calendar, complete night closure, global canopy contact, native or art acceptance. Age-dependent timing qualitative experimental support; relative source threshold and selected degrees are art-model parameters not measured species.",
+  "source_hashes": {
+    "persian-silk-tree/v4-structural-clean-native-source/persian-silk-tree-native-v4-living-junctions.author.json": "0a3e26294e3e515e4f386295730d66b7a4dd160e7cdacc31755472db6c856dbe",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-whole-canopy-common-subset-v4/fresh-silk-mature-whole-canopy-common-subset-source.npz": "f2d0528b4d8a043c7b444ec685b51db640dbe19988fef5e5bc54d1d13c15a90a",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-nyctinastic-leaflet-motion-v1/fresh-silk-mature-nyctinastic-leaflet-motion-receipt.json": "47285bdb33fec1bdeebe57e7b5cf8fe5e01dc31fbe4cf28774ce403920b3b26b",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-nyctinastic-leaflet-motion-v1/fresh-silk-mature-nyctinastic-leaflet-motion.npz": "b3eb789e16ebaef211d2d8fdc1f8a0cde80d8d3e1f8eac7146bd09f3b451ed13"
+  },
+  "botanical_primary": "https://pubmed.ncbi.nlm.nih.gov/16663959/",
+  "actual_all_source_actor_count": 2690,
+  "actual_original_seasonal_gates_unchanged": true,
+  "actual_source_selected_clock_pass": true,
+  "actual_source_rows": [
+    {
+      "source_frame": 451.0,
+      "actual_unchanged_attached": 2690,
+      "actual_older_source_proxy_actors": 0,
+      "actual_qualified_midnight_partial_hinge_20deg": 0,
+      "actual_qualified_midnight_partial_hinge_40deg": 2690,
+      "actual_day_all_attached_open": true
+    },
+    {
+      "source_frame": 553.0,
+      "actual_unchanged_attached": 2690,
+      "actual_older_source_proxy_actors": 6,
+      "actual_qualified_midnight_partial_hinge_20deg": 6,
+      "actual_qualified_midnight_partial_hinge_40deg": 2684,
+      "actual_day_all_attached_open": true
+    },
+    {
+      "source_frame": 650.0,
+      "actual_unchanged_attached": 1734,
+      "actual_older_source_proxy_actors": 1734,
+      "actual_qualified_midnight_partial_hinge_20deg": 1734,
+      "actual_qualified_midnight_partial_hinge_40deg": 0,
+      "actual_day_all_attached_open": true
+    },
+    {
+      "source_frame": 738.0,
+      "actual_unchanged_attached": 0,
+      "actual_older_source_proxy_actors": 0,
+      "actual_qualified_midnight_partial_hinge_20deg": 0,
+      "actual_qualified_midnight_partial_hinge_40deg": 0,
+      "actual_day_all_attached_open": true
+    },
+    {
+      "source_frame": 840.0,
+      "actual_unchanged_attached": 2690,
+      "actual_older_source_proxy_actors": 0,
+      "actual_qualified_midnight_partial_hinge_20deg": 0,
+      "actual_qualified_midnight_partial_hinge_40deg": 2690,
+      "actual_day_all_attached_open": true
+    }
+  ],
+  "actual_archive_sha256": "bb2b12e84a64150d86292a2a69a96b998f83d2e6dbf3d87e78e466e3c4f04a0b",
+  "actual_archive_bytes": 11324,
+  "actual_array_hashes": {
+    "source_frames": "3b844822047a0c5fc07c4e9347c9b5e3e4e2d75b07b1a214e8bf4d9a820ecb80",
+    "source_actor_ids": "c41d78b309af95bcfaaa5dbe246ac703143e534904b769c7984593bcb885ad32",
+    "source_actor_generation": "fe2e4a87c5cda64fc3c1cb3be17ad3395017f689479f092d1c0f1a7246a05c41",
+    "source_actor_gate": "1654b3d2753d0f414990f5985724115a8172885112631257f5431c1def8fb1c6",
+    "source_actor_open_fraction": "fd9a208bf8fb22bcf8599206632bf47bacc1f95b8ad589cb676dbd7cc6d97057",
+    "independent_relative_solar_hour_samples": "90ec23be20e68be2f132cac7ed8542cbe1501ae5382820bf56fff443c776cc14",
+    "actual_donor_hinge_selected_deg": "743a96523ac0b1048a6b336db4d2d7d10e986dacba50067e472ae60faad4ac53",
+    "actual_older_source_age_proxy": "c4d96bd3d4185160c2ec145e0db57789fc2de6024a49831e64f224d4707efee7",
+    "source_actor_donor_variant": "97a8a069385fc441b4294977cca01258888f00cb9579490143daaa2dfa98c30c"
+  }
+}

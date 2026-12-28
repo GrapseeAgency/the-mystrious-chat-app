@@ -1,0 +1,97 @@
+{
+  "actualAllExistingSourceRowsUnchanged": true,
+  "actualCandidateGuardReceiptSHA256": "f1271cca98ae29593ce17c9bc52bcf210d8165e1068daed32b27e8301cc51d6b",
+  "actualFullRosterBytes": 127329,
+  "actualFullRosterSHA256": "3f50c6b504086bb90ba89a5d5cd032e121dc250c589834af9a37a028fcd5c1a2",
+  "actualOriginalActorCount": 711,
+  "actualOriginalBudClockRosterSHA256": "ec8984d2c6053a1b74219c2cac2d0dd59c025639f05a7fa3013433081f861f9a",
+  "actualOriginalSameShootOpeningCount": 684,
+  "actualOriginalWinterBudRosterCount": 1394,
+  "actualPoseRosterChunks": [
+    {
+      "bytes": 58948,
+      "path": "REDBUD-F166-ACTUAL-LATE-JUVENILE-POSE-ROWS-00-DEC29.json",
+      "rows": 35,
+      "sha256": "4aefc50afb5bf11bc957f56558735f70cbe5212078343c0e9320fa8bf8e67b19"
+    },
+    {
+      "bytes": 18172,
+      "path": "REDBUD-F166-ACTUAL-LATE-JUVENILE-POSE-ROWS-01-DEC29.json",
+      "rows": 11,
+      "sha256": "71a72414caf0df9965c5de9960424d4799ac3f2234e453741401bd0769d7da5c"
+    }
+  ],
+  "actualQualifiedExistingLeaf58OverrideSHA256": "8cbae86ae52dccf0eb53308ab1bad877eb6bfbfb25eae1d83c678e4d0d5ded05",
+  "actualQualifiedOriginalWoodActorBundleSHA256": "eb559887cf083f82b5b9131b0ef7202791711df398cfc73e6e2138fb5913fe32",
+  "actualReproductiveSourceGroupSummaries": {
+    "flat pods": {
+      "actualOriginalBirthRange": [
+        385.4676366195247,
+        401.85038509677304
+      ],
+      "actualOriginalCount": 99,
+      "actualOriginalEndRange": [
+        634.0,
+        706.0
+      ],
+      "actualOriginalFullActorRosterSHA256": "e8131a5598b5444825eecf9760edbae9f3a9fc7d290d61a842555e5117a4084f",
+      "actualOriginalFullRange": [
+        458.33650585812154,
+        488.238542735424
+      ]
+    },
+    "flower cluster 0": {
+      "actualOriginalBirthRange": [
+        314.0003348483209,
+        340.9999021648297
+      ],
+      "actualOriginalCount": 2327,
+      "actualOriginalEndRange": [
+        386.04419254797483,
+        402.96100593512625
+      ],
+      "actualOriginalFullActorRosterSHA256": "dc4581790ce41f8057242a499cd81ccb617f92b1f3c37a87de2ac8b0f4e3fc6b",
+      "actualOriginalFullRange": [
+        326.4332240795124,
+        360.8503594027121
+      ]
+    },
+    "flower cluster 1": {
+      "actualOriginalBirthRange": [
+        314.01786440155973,
+        340.99757214765447
+      ],
+      "actualOriginalCount": 2560,
+      "actualOriginalEndRange": [
+        386.02024737135093,
+        402.9958360663769
+      ],
+      "actualOriginalFullActorRosterSHA256": "1f8a6f2f0ae72edd8b494554cccba7cfcdc709dcd502dbccb22b305fd99bbe87",
+      "actualOriginalFullRange": [
+        326.42074317368457,
+        360.46582285604865
+      ]
+    },
+    "flower cluster 2": {
+      "actualOriginalBirthRange": [
+        314.0054172226978,
+        340.99494939086173
+      ],
+      "actualOriginalCount": 2478,
+      "actualOriginalEndRange": [
+        386.00240020218473,
+        402.99945877080967
+      ],
+      "actualOriginalFullActorRosterSHA256": "76a5f26e32d9cd2d8b940deebc1a17e19c815c77d106c77420f6f382022b3da0",
+      "actualOriginalFullRange": [
+        326.2956996365646,
+        360.29098955039314
+      ]
+    }
+  },
+  "fullReceiptAvailableFromExactSourceReplay": true,
+  "kind": "Exact qualified f166 native source old actors and 46 actual append-only candidate axes/clock/site row poses and complete finite broadphase, no physical strict qualification yet",
+  "nativeStarted": false,
+  "species": "rising-sun-redbud",
+  "strictContactPending": true
+}

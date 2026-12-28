@@ -1,0 +1,30 @@
+{
+  "scope": "Actual 115 already-qualified local source paths reconstructed from exact original source receipt; five cached exact common donor poses, every attached boundary and landing exact, original V1 timeout after 70 retained. Native/neighbor canopy/735 paths held.",
+  "files": [
+    {
+      "path": "floral_ap3_camellia_qualified_falling_role_keys_dec28.py",
+      "bytes": 2689,
+      "sha256": "8378f5bb7b2b83f8d834a182830b4ec5d7f6299c2ed59ee1ecd5059cb8aa40b2"
+    },
+    {
+      "path": "audit_floral_ap3_camellia_qualified_falling_role_keys_dec28.py",
+      "bytes": 2977,
+      "sha256": "ea5e4da86d93f09a60fa16a6b2994f3d5c78d0c4220825bd049f641274608b79"
+    },
+    {
+      "path": "floral_ap3_camellia_qualified_falling_role_keys_v2_dec28.py",
+      "bytes": 3138,
+      "sha256": "915c896c79766003fa306e1e49e7a348d41696ad59c1c8dd0f80f74b4dd62d3b"
+    },
+    {
+      "path": "audit_floral_ap3_camellia_qualified_falling_role_keys_v2_dec28.py",
+      "bytes": 3106,
+      "sha256": "7390d8ae2e97e4524012b5374545ad92d00320afa4ce31ae9ee2587354c4ed21"
+    },
+    {
+      "path": "floral-ap3-camellia-qualified-falling-role-keys-v2-dec28-proof.json",
+      "bytes": 160123,
+      "sha256": "4fe1737c2dd6b0a3b18cfaa96c77bd655a473f07c7e36ace9587435e090fe01d"
+    }
+  ]
+}

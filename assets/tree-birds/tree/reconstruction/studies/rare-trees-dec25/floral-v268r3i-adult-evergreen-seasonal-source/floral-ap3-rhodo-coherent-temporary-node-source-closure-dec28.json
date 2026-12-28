@@ -1,0 +1,30 @@
+{
+  "scope": "Coherent actual complete visible f145 stage 80 actors, all previous 79 non-target geometries exact; actual corrected previous held temporary leaf cohort qualified f145 and f115. f188 source timeout exit124 remains held; no continuous/native/art acceptance.",
+  "files": [
+    {
+      "path": "floral_ap3_rhodo_coherent_temporary_node_stage_dec28.py",
+      "bytes": 2168,
+      "sha256": "fb1a8dfe23ff3a519f45ab9d5c9b5bb74ff1cd0b1d13c332d2d6b4b384160a33"
+    },
+    {
+      "path": "audit_floral_ap3_rhodo_coherent_temporary_node_stage_dec28.py",
+      "bytes": 1500,
+      "sha256": "2dc7ba9b57d6633bfc003cfc37931d4d9c98d12ccf0b8657c929136b72bf54e1"
+    },
+    {
+      "path": "floral-ap3-rhodo-coherent-temporary-node-f145-dec28-proof.json",
+      "bytes": 33885,
+      "sha256": "66faa68b42135a42c3c1f0dcf373b69a1827ddd06659fdcfffda6421a1557c9b"
+    },
+    {
+      "path": "floral-ap3-rhodo-temporary-juvenile-node-f115-v2-dec28-proof.json",
+      "bytes": 5045,
+      "sha256": "21f1be930c3bcbd7909bda01b89f8d27d59da054e3cbae4dc229a5681b8892ff"
+    },
+    {
+      "path": "floral-ap3-rhodo-temporary-juvenile-node-f115-v2-each-petiole-dec28-proof.json",
+      "bytes": 799,
+      "sha256": "cdd8d906801a8b3fc8f2922b642d7144964a89ffcb450b69d6cc5112233d6582"
+    }
+  ]
+}

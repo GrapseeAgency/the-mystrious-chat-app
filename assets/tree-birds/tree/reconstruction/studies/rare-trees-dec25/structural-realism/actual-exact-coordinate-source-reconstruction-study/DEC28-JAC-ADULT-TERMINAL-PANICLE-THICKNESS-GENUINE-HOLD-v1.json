@@ -1,0 +1,96 @@
+{
+  "scope": "Exact actual old pre-affine adult terminal stems and fresh donor support mismatch. Taxon provisional but flora explicitly terminal panicle, unlike genus general. No invented branch thickening or visual donor seat accepted; actual mature parent development and attached reproductive branch order still require a separate source correction.",
+  "source_hashes": {
+    "dec28-jac-fresh-actual-terminal-extension-seats-v1/fresh-jac-actual-terminal-extension-seats-receipt.json": "92fff587c08e55b052187449c6a67c881984b2b384e8497c71615f421f958bae",
+    "dec28-jac-fresh-mature-terminal-panicle-cohort-partial-v3/fresh-jac-mature-terminal-panicle-cohort-source-receipt.json": "be432bf6496b4c632dd42fe54f41dcbabc6308a947c3382664312775fadff122",
+    "dec28-jac-fresh-mature-static-canopy-seasonal-v3/fresh-jac-mature-static-canopy-seasonal-source.npz": "5a66fdd6077f9d450cd1822ebb696dd606e4640fb386d7162f9f9ef002d96c5c",
+    "dec28-jac-fresh-mature-reproductive-donors-v1/fresh-jac-mature-reproductive-donors.npz": "beb11b21952c64b5e161b7943131f1a72c28454eb67cbc29350cf208e09aac8c"
+  },
+  "botanical_primary": [
+    "https://sweetgum.nybg.org/science/world-flora/monographs-details/?irn=11224",
+    "https://www.scielo.br/j/bn/a/s97KmZMzn3tybqrjc78mX6v/?format=html&lang=en&ilang=en (species section12)"
+  ],
+  "actual_old_radial_plus_new_axial_distinct_count": 342,
+  "actual_whole_donor_base_support_held": true,
+  "actual_count_original_axis_max_radius_ge_donor_root": 330,
+  "actual_donor_over_parent": [
+    1.6097473579379575,
+    7.527450274428701
+  ],
+  "actual_donor_over_adaptive": [
+    5.030460493556117,
+    23.52328210758969
+  ],
+  "actual_rows_sha256": "75069284a99b85e436a3290e7da9b1b4471cede342d588c35cf501819f1af4b7",
+  "actual_row_sample": [
+    {
+      "axis": 10,
+      "source_role": "distal_radial",
+      "source_parent_radius_m": 0.0004862308930593485,
+      "source_adaptive_base_m": 0.00015559388577899154,
+      "actual_donor_root_radius_m": 0.001899999799206853,
+      "actual_donor_over_parent": 3.907608147339462,
+      "actual_donor_over_adaptive": 12.211275460435818,
+      "actual_proximal_parent_min_radius_m": 0.008914340668725124,
+      "actual_max_source_axis_ring_min_radius_m": 0.008914340668725124,
+      "actual_existing_ring_supports_donor_radius": true
+    },
+    {
+      "axis": 11,
+      "source_role": "distal_radial",
+      "source_parent_radius_m": 0.0003122235171320968,
+      "source_adaptive_base_m": 9.991152548227098e-05,
+      "actual_donor_root_radius_m": 0.0019000002648681402,
+      "actual_donor_over_parent": 6.085384862487089,
+      "actual_donor_over_adaptive": 19.016827695272152,
+      "actual_proximal_parent_min_radius_m": 0.004549120793422994,
+      "actual_max_source_axis_ring_min_radius_m": 0.004549120793422994,
+      "actual_existing_ring_supports_donor_radius": true
+    },
+    {
+      "axis": 26,
+      "source_role": "distal_radial",
+      "source_parent_radius_m": 0.0006072763101403817,
+      "source_adaptive_base_m": 0.00019432841924492216,
+      "actual_donor_root_radius_m": 0.0019000002648681402,
+      "actual_donor_over_parent": 3.1287244918691535,
+      "actual_donor_over_adaptive": 9.777264037091104,
+      "actual_proximal_parent_min_radius_m": 0.013974751921466574,
+      "actual_max_source_axis_ring_min_radius_m": 0.013974751921466574,
+      "actual_existing_ring_supports_donor_radius": true
+    },
+    {
+      "axis": 29,
+      "source_role": "distal_radial",
+      "source_parent_radius_m": 0.00110012081269378,
+      "source_adaptive_base_m": 0.0003520386600620096,
+      "actual_donor_root_radius_m": 0.0019000002648681402,
+      "actual_donor_over_parent": 1.727083282985764,
+      "actual_donor_over_adaptive": 5.397135259330512,
+      "actual_proximal_parent_min_radius_m": 0.022545645715536602,
+      "actual_max_source_axis_ring_min_radius_m": 0.022545645715536602,
+      "actual_existing_ring_supports_donor_radius": true
+    },
+    {
+      "axis": 32,
+      "source_role": "distal_radial",
+      "source_parent_radius_m": 0.0005091324354018522,
+      "source_adaptive_base_m": 0.0001629223793285927,
+      "actual_donor_root_radius_m": 0.0018999999156221747,
+      "actual_donor_over_parent": 3.731838287070686,
+      "actual_donor_over_adaptive": 11.661994647095893,
+      "actual_proximal_parent_min_radius_m": 0.0020410301572487757,
+      "actual_max_source_axis_ring_min_radius_m": 0.004461116226598494,
+      "actual_existing_ring_supports_donor_radius": true
+    }
+  ],
+  "actual_new_axial_hold_reasons": {
+    "actual source shoot has child axes; no promotion": 174,
+    "actual terminal cap/section parity": 96,
+    "actual cap radius below unchanged .25mm": 71,
+    "degenerate last internode": 20,
+    "degenerate last material radial": 3
+  },
+  "actual_new_axial_full_receipt_sha256": "92fff587c08e55b052187449c6a67c881984b2b384e8497c71615f421f958bae",
+  "actual_new_axial_full_receipt_bytes": 146662
+}

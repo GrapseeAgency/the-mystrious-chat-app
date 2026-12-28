@@ -1,0 +1,139 @@
+{
+  "scope": "Fresh adult source habitat on EXACT prior ground (all five selected states same grade), actual root/low wood conservative XY exclusion, actual canopy projected shade proxy (not full radiance), same stable tiny closed grass blade identities and separate seasonal color/height. Genuine original outer edge untouched and connected distant apron. Source selected geometry only, no blade-blade/actual full soil microrelief/optics, old root candidate remains held.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-complete-adult-seasonal-source-assembly-v3/fresh-silk-complete-adult-seasonal-source-assembly.npz": "2e07498581d99240b83be56bc81f0987ebae4f6ad33a14f9aeee4972164aff32",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-complete-adult-seasonal-source-assembly-v3/fresh-silk-complete-adult-seasonal-source-assembly-receipt.json": "22c016ec120306390117e76bb739c3ce5348d08abe303ca8d5d92561cb238992",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-whole-canopy-common-subset-v4/fresh-silk-mature-whole-canopy-common-subset-source.npz": "f2d0528b4d8a043c7b444ec685b51db640dbe19988fef5e5bc54d1d13c15a90a"
+  },
+  "actual_ground_edge_count": 96,
+  "actual_outer_edge_coordinates_exact": true,
+  "actual_camera_level_grade_screen_rays": [
+    [
+      -1,
+      -1,
+      -10.36848811321583,
+      -6.9272214744721285,
+      -30.44800363806816,
+      0.0
+    ],
+    [
+      -1,
+      0,
+      39.455358817982265,
+      -3.404028360281002,
+      19.88332656466222,
+      0.0
+    ],
+    [
+      -1,
+      1,
+      89.27920574918036,
+      0.11916475391012415,
+      70.2146567673926,
+      0.0
+    ],
+    [
+      0,
+      -1,
+      -10.36848811321583,
+      -2.4605784717356673,
+      -30.76066864825971,
+      0.0
+    ],
+    [
+      0,
+      0,
+      39.455358817982265,
+      1.0626146424554592,
+      19.570661554470668,
+      0.0
+    ],
+    [
+      0,
+      1,
+      89.27920574918036,
+      4.585807756646586,
+      69.90199175720105,
+      0.0
+    ],
+    [
+      1,
+      -1,
+      -10.36848811321583,
+      2.0060645310007934,
+      -31.07333365845126,
+      0.0
+    ],
+    [
+      1,
+      0,
+      39.455358817982265,
+      5.529257645191921,
+      19.257996544279116,
+      0.0
+    ],
+    [
+      1,
+      1,
+      89.27920574918036,
+      9.052450759383047,
+      69.5893267470095,
+      0.0
+    ]
+  ],
+  "actual_root_low_wood_exclusion_bounds": [
+    [
+      -0.5910776853561401,
+      -0.5002090334892273
+    ],
+    [
+      0.8114258646965027,
+      0.7494344115257263
+    ]
+  ],
+  "actual_tuft_count": 1250,
+  "actual_grass_blade_count": 5638,
+  "actual_min_blade_triangle_area_m2": 4.150545240833026e-09,
+  "actual_max_two_fan_root_grade_difference_m": 0.001977700004186053,
+  "actual_selected_source_states": [
+    {
+      "source_frame": 451.0,
+      "actual_min_nonbase_blade_clearance_m": 0.005275306824724768,
+      "actual_average_green_factor": 0.8404669761657715
+    },
+    {
+      "source_frame": 553.0,
+      "actual_min_nonbase_blade_clearance_m": 0.005536472865407444,
+      "actual_average_green_factor": 0.7900388836860657
+    },
+    {
+      "source_frame": 650.0,
+      "actual_min_nonbase_blade_clearance_m": 0.004426517192506095,
+      "actual_average_green_factor": 0.3782101273536682
+    },
+    {
+      "source_frame": 738.0,
+      "actual_min_nonbase_blade_clearance_m": 0.002533063397556729,
+      "actual_average_green_factor": 0.1176653802394867
+    },
+    {
+      "source_frame": 840.0,
+      "actual_min_nonbase_blade_clearance_m": 0.004361225682335426,
+      "actual_average_green_factor": 0.7564202547073364
+    }
+  ],
+  "actual_archive_sha256": "c8b7609a42df5374c657c1c4232f976966d6233e5b0f5a9f01e9e6979ca02c3a",
+  "actual_archive_bytes": 5903309,
+  "actual_array_hashes": {
+    "source_frames": "3b844822047a0c5fc07c4e9347c9b5e3e4e2d75b07b1a214e8bf4d9a820ecb80",
+    "exact_ground_edge_indices": "cca906bceb75a502eb466eb8484a767794dc95b28ed09661b3942fb9d45ef5cc",
+    "fresh_distant_apron_vertices": "e848990b7a46b62b100c4b7845106eae74261fdf28055fc0379d4e5e62d04ae8",
+    "fresh_distant_apron_triangles": "cbe1909ee7cd7e0d59e9a74b030aea248c22e1054c9316f9c1b2b3094db4d2ba",
+    "fresh_grass_vertices": "d759d1741f4391a1b2d00e74c8ebe7de8cb717c66c8c23a1b80e1b476348be1b",
+    "fresh_grass_triangles": "f43d099af05d966e3bc28fcddfcf996f6144a09b2bbe7fb80eb0536645bea423",
+    "fresh_grass_green_factor": "0404de8ac515a4263e4f0611969c307ccd760f08f3f32763b76c07ce05369973",
+    "fresh_grass_actual_root_points": "7d0b01813468f663188a42385bc18f4adee9ca0d69d6b6ed043233d092a56b80",
+    "fresh_grass_tuft_positions": "f5f17034edacdc708c7b982aa813dbad6a77964f3d8c20df6a8507a99d26360d",
+    "fresh_grass_blade_trait_rows": "f98e35c7423819ba259d8d6afa9662930d686c855a6a21333d1d02d59a86dd3f"
+  }
+}

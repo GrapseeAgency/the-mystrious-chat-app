@@ -1,0 +1,99 @@
+{
+  "actualAllExistingSourceRowsUnchanged": true,
+  "actualCandidateGuardReceiptSHA256": "734c0b726a5b0dd935074cd1ac84f99b94a3a2499fc216b7481d796f12202e66",
+  "actualFullRosterBytes": 894628,
+  "actualFullRosterSHA256": "91212d6d37b7735a94ee01ab8a3659b485cc74ef452dc7cb6550aa212d142468",
+  "actualOriginalActorCount": 623,
+  "actualOriginalBudClockRosterSHA256": "7fe8a9463b1f86a4e680225ad5b4bb71e34f8c0bff9d22ae326849fe3dd26304",
+  "actualOriginalSameShootOpeningCount": 2409,
+  "actualOriginalWinterBudRosterCount": 4820,
+  "actualOriginalWoodActorBundleSHA256": "8dc65aa12382370f460bcf25cf281c55c7339a14a3dd6b919fc41c19c6f8fb65",
+  "actualPoseRosterChunks": [
+    {
+      "bytes": 58874,
+      "path": "COPPER-F166-ACTUAL-LATE-JUVENILE-POSE-ROWS-00-DEC29.json",
+      "rows": 35,
+      "sha256": "a79bb4706e679aeb21fd3ce0c6bc5338f7ae840f0e28c02940f26bd4882167f6"
+    },
+    {
+      "bytes": 58974,
+      "path": "COPPER-F166-ACTUAL-LATE-JUVENILE-POSE-ROWS-01-DEC29.json",
+      "rows": 35,
+      "sha256": "8c0844c9d770b804b0f4e27add31b82f64a7518a1b970814515504e70cd076e6"
+    },
+    {
+      "bytes": 59082,
+      "path": "COPPER-F166-ACTUAL-LATE-JUVENILE-POSE-ROWS-02-DEC29.json",
+      "rows": 35,
+      "sha256": "67114a99bbdbd43821092c183c05586436156890a030da0330b6da8878e2e273"
+    },
+    {
+      "bytes": 58760,
+      "path": "COPPER-F166-ACTUAL-LATE-JUVENILE-POSE-ROWS-03-DEC29.json",
+      "rows": 35,
+      "sha256": "5447693309228d0304135724a303bfaa12a4866bc8d07158d619906725fe9008"
+    },
+    {
+      "bytes": 32218,
+      "path": "COPPER-F166-ACTUAL-LATE-JUVENILE-POSE-ROWS-04-DEC29.json",
+      "rows": 19,
+      "sha256": "7e7589af78c71a17ff82f33d2f5fa4d8d2aa721ba9bfd005cad4d3f1a2bb560d"
+    }
+  ],
+  "actualQualifiedExistingLeaf58OverrideSHA256": null,
+  "actualReproductiveSourceGroupSummaries": {
+    "four-valved nut cupule": {
+      "actualOriginalBirthRange": [
+        401.0213359504879,
+        405.99606530199674
+      ],
+      "actualOriginalCount": 228,
+      "actualOriginalEndRange": [
+        647.0,
+        647.0
+      ],
+      "actualOriginalFullActorRosterSHA256": "8288685605f07a8a4c66d0e82f563dfbbb61c13158c66c4e673bc6a33bc3c66b",
+      "actualOriginalFullRange": [
+        529.5912255914811,
+        561.7358407351962
+      ]
+    },
+    "male catkins": {
+      "actualOriginalBirthRange": [
+        352.0606607393393,
+        374.0953455030934
+      ],
+      "actualOriginalCount": 228,
+      "actualOriginalEndRange": [
+        403.0,
+        404.0559493240896
+      ],
+      "actualOriginalFullActorRosterSHA256": "9c821f4e9ff4976a05fdbb8ad4e2de2ea7c3bc9e873acb5abe631fa523fa3eae",
+      "actualOriginalFullRange": [
+        364.6961822178603,
+        389.6908296999401
+      ]
+    },
+    "paired female florets": {
+      "actualOriginalBirthRange": [
+        354.37531752014894,
+        377.44939358242533
+      ],
+      "actualOriginalCount": 228,
+      "actualOriginalEndRange": [
+        406.0,
+        408.28301271998043
+      ],
+      "actualOriginalFullActorRosterSHA256": "5e9d21167e65e8437a9d305a61e9aa98d70179b5fa3ea5cb8ce7b5436401aebb",
+      "actualOriginalFullRange": [
+        365.8318870844909,
+        394.15643796391936
+      ]
+    }
+  },
+  "fullReceiptAvailableFromExactSourceReplay": true,
+  "kind": "Exact original Copper f166 source old actors and 159 actual append-only candidate axes/clock/site row poses and complete finite broadphase, no physical strict qualification yet",
+  "nativeStarted": false,
+  "species": "copper-beech",
+  "strictContactPending": true
+}

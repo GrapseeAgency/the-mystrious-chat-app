@@ -1,0 +1,312 @@
+{
+  "scope": "Actual native source Albizia V5 adult leaflet tiny pulvinar hinge selected day/night poses, exact old fixed base and lamina shape. Physical opposed pair angle decreases as experimental nyctinasty, not a seasonal clock or measured numerical species angle. Same-pinna near-neighbor lamina strict local no increases gate; nonlocal/cross-pinna, petiolule/branch collision, continuous and native remain held. Older leaves close less completely (citation), whole canopy phase driven separately.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-bipinnate-leaf-donors-v5/fresh-silk-mature-bipinnate-leaf-donors.npz": "43cd810e756e7b5c5f3bad2173a645c23fb18a4465e082d4bf8e337295f76f85",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-bipinnate-leaf-donors-v5/fresh-silk-mature-bipinnate-leaf-donors-receipt.json": "aedc3f1b96f3d290b3d577efc7a2ad41c37408ca33d3745a17f73acdbfe86aab",
+    "structural-realism/native-upper-cambium-source-study/native_changed_triangle_collision_kernel.py": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8"
+  },
+  "botanical_primary": [
+    "https://doi.org/10.1104/pp.48.6.740",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2226142/",
+    "https://pubmed.ncbi.nlm.nih.gov/16663959/"
+  ],
+  "actual_source_partial_pose_pass": true,
+  "actual_all_motion_poses_qualified": true,
+  "actual_pose_holds": [],
+  "actual_rows": [
+    {
+      "variant": 2,
+      "actual_leaflets": 640,
+      "actual_pinna_count": 16,
+      "actual_opposed_pairs": 320,
+      "actual_selected_reports": [
+        {
+          "commanded_angle_deg": 0.0,
+          "actual_mean_opposite_pair_angle_deg": 144.51063838331302,
+          "actual_pair_angle_range_deg": [
+            144.50791150081488,
+            144.51300765600743
+          ],
+          "actual_same_pinna_local_pairs": 2400,
+          "actual_strict_narrow_triangles": 75,
+          "actual_local_intersections": 0,
+          "actual_increased_local_pair_count": 0,
+          "actual_increased_local_pairs": [],
+          "actual_min_triangle_area_m2": 7.097390712357677e-11
+        },
+        {
+          "commanded_angle_deg": 20.0,
+          "actual_mean_opposite_pair_angle_deg": 128.90780061660635,
+          "actual_pair_angle_range_deg": [
+            128.44663544488137,
+            130.18447600101126
+          ],
+          "actual_same_pinna_local_pairs": 2400,
+          "actual_strict_narrow_triangles": 370,
+          "actual_local_intersections": 0,
+          "actual_increased_local_pair_count": 0,
+          "actual_increased_local_pairs": [],
+          "actual_min_triangle_area_m2": 7.097390712339046e-11
+        },
+        {
+          "commanded_angle_deg": 40.0,
+          "actual_mean_opposite_pair_angle_deg": 96.01338330934607,
+          "actual_pair_angle_range_deg": [
+            95.4554705236676,
+            97.55355361101671
+          ],
+          "actual_same_pinna_local_pairs": 2400,
+          "actual_strict_narrow_triangles": 13,
+          "actual_local_intersections": 0,
+          "actual_increased_local_pair_count": 0,
+          "actual_increased_local_pairs": [],
+          "actual_min_triangle_area_m2": 7.097390712357154e-11
+        }
+      ],
+      "actual_qualified_angle_deg": [
+        0.0,
+        20.0,
+        40.0
+      ]
+    },
+    {
+      "variant": 3,
+      "actual_leaflets": 960,
+      "actual_pinna_count": 20,
+      "actual_opposed_pairs": 480,
+      "actual_selected_reports": [
+        {
+          "commanded_angle_deg": 0.0,
+          "actual_mean_opposite_pair_angle_deg": 144.51065042753962,
+          "actual_pair_angle_range_deg": [
+            144.50258090625434,
+            144.51514988892325
+          ],
+          "actual_same_pinna_local_pairs": 3640,
+          "actual_strict_narrow_triangles": 241,
+          "actual_local_intersections": 0,
+          "actual_increased_local_pair_count": 0,
+          "actual_increased_local_pairs": [],
+          "actual_min_triangle_area_m2": 3.962977628527366e-11
+        },
+        {
+          "commanded_angle_deg": 20.0,
+          "actual_mean_opposite_pair_angle_deg": 128.75838641879324,
+          "actual_pair_angle_range_deg": [
+            128.31623530498334,
+            130.24151223446114
+          ],
+          "actual_same_pinna_local_pairs": 3640,
+          "actual_strict_narrow_triangles": 1014,
+          "actual_local_intersections": 0,
+          "actual_increased_local_pair_count": 0,
+          "actual_increased_local_pairs": [],
+          "actual_min_triangle_area_m2": 3.962977628529059e-11
+        },
+        {
+          "commanded_angle_deg": 40.0,
+          "actual_mean_opposite_pair_angle_deg": 95.83220041844987,
+          "actual_pair_angle_range_deg": [
+            95.29701273835082,
+            97.62099521521702
+          ],
+          "actual_same_pinna_local_pairs": 3640,
+          "actual_strict_narrow_triangles": 53,
+          "actual_local_intersections": 0,
+          "actual_increased_local_pair_count": 0,
+          "actual_increased_local_pairs": [],
+          "actual_min_triangle_area_m2": 3.9629776285228965e-11
+        }
+      ],
+      "actual_qualified_angle_deg": [
+        0.0,
+        20.0,
+        40.0
+      ]
+    },
+    {
+      "variant": 4,
+      "actual_leaflets": 608,
+      "actual_pinna_count": 16,
+      "actual_opposed_pairs": 304,
+      "actual_selected_reports": [
+        {
+          "commanded_angle_deg": 0.0,
+          "actual_mean_opposite_pair_angle_deg": 144.5106432133449,
+          "actual_pair_angle_range_deg": [
+            144.5069543071158,
+            144.51372660809344
+          ],
+          "actual_same_pinna_local_pairs": 2272,
+          "actual_strict_narrow_triangles": 344,
+          "actual_local_intersections": 0,
+          "actual_increased_local_pair_count": 0,
+          "actual_increased_local_pairs": [],
+          "actual_min_triangle_area_m2": 1.732425589986487e-10
+        },
+        {
+          "commanded_angle_deg": 20.0,
+          "actual_mean_opposite_pair_angle_deg": 128.204776990929,
+          "actual_pair_angle_range_deg": [
+            127.91523191277197,
+            129.0059575156997
+          ],
+          "actual_same_pinna_local_pairs": 2272,
+          "actual_strict_narrow_triangles": 681,
+          "actual_local_intersections": 0,
+          "actual_increased_local_pair_count": 0,
+          "actual_increased_local_pairs": [],
+          "actual_min_triangle_area_m2": 1.7324255899865e-10
+        },
+        {
+          "commanded_angle_deg": 40.0,
+          "actual_mean_opposite_pair_angle_deg": 95.16053472300294,
+          "actual_pair_angle_range_deg": [
+            94.80887981337395,
+            96.1321265787055
+          ],
+          "actual_same_pinna_local_pairs": 2272,
+          "actual_strict_narrow_triangles": 52,
+          "actual_local_intersections": 0,
+          "actual_increased_local_pair_count": 0,
+          "actual_increased_local_pairs": [],
+          "actual_min_triangle_area_m2": 1.7324255899901733e-10
+        }
+      ],
+      "actual_qualified_angle_deg": [
+        0.0,
+        20.0,
+        40.0
+      ]
+    },
+    {
+      "variant": 5,
+      "actual_leaflets": 864,
+      "actual_pinna_count": 18,
+      "actual_opposed_pairs": 432,
+      "actual_selected_reports": [
+        {
+          "commanded_angle_deg": 0.0,
+          "actual_mean_opposite_pair_angle_deg": 144.51063791213832,
+          "actual_pair_angle_range_deg": [
+            144.50293731927724,
+            144.51513398544105
+          ],
+          "actual_same_pinna_local_pairs": 3276,
+          "actual_strict_narrow_triangles": 302,
+          "actual_local_intersections": 0,
+          "actual_increased_local_pair_count": 0,
+          "actual_increased_local_pairs": [],
+          "actual_min_triangle_area_m2": 6.71934274274606e-11
+        },
+        {
+          "commanded_angle_deg": 20.0,
+          "actual_mean_opposite_pair_angle_deg": 128.58735044676592,
+          "actual_pair_angle_range_deg": [
+            128.19308375754966,
+            129.79248152292737
+          ],
+          "actual_same_pinna_local_pairs": 3276,
+          "actual_strict_narrow_triangles": 936,
+          "actual_local_intersections": 0,
+          "actual_increased_local_pair_count": 0,
+          "actual_increased_local_pairs": [],
+          "actual_min_triangle_area_m2": 6.719342742730283e-11
+        },
+        {
+          "commanded_angle_deg": 40.0,
+          "actual_mean_opposite_pair_angle_deg": 95.62505037348927,
+          "actual_pair_angle_range_deg": [
+            95.14776496499401,
+            97.08106209986161
+          ],
+          "actual_same_pinna_local_pairs": 3276,
+          "actual_strict_narrow_triangles": 111,
+          "actual_local_intersections": 0,
+          "actual_increased_local_pair_count": 0,
+          "actual_increased_local_pairs": [],
+          "actual_min_triangle_area_m2": 6.719342742743666e-11
+        }
+      ],
+      "actual_qualified_angle_deg": [
+        0.0,
+        20.0,
+        40.0
+      ]
+    },
+    {
+      "variant": 6,
+      "actual_leaflets": 720,
+      "actual_pinna_count": 18,
+      "actual_opposed_pairs": 360,
+      "actual_selected_reports": [
+        {
+          "commanded_angle_deg": 0.0,
+          "actual_mean_opposite_pair_angle_deg": 144.5107313647972,
+          "actual_pair_angle_range_deg": [
+            144.50565524582882,
+            144.5157701505442
+          ],
+          "actual_same_pinna_local_pairs": 2700,
+          "actual_strict_narrow_triangles": 89,
+          "actual_local_intersections": 0,
+          "actual_increased_local_pair_count": 0,
+          "actual_increased_local_pairs": [],
+          "actual_min_triangle_area_m2": 8.673647840567843e-11
+        },
+        {
+          "commanded_angle_deg": 20.0,
+          "actual_mean_opposite_pair_angle_deg": 128.6471704403649,
+          "actual_pair_angle_range_deg": [
+            128.23856559431718,
+            129.89824764501878
+          ],
+          "actual_same_pinna_local_pairs": 2700,
+          "actual_strict_narrow_triangles": 462,
+          "actual_local_intersections": 0,
+          "actual_increased_local_pair_count": 0,
+          "actual_increased_local_pairs": [],
+          "actual_min_triangle_area_m2": 8.673647840538087e-11
+        },
+        {
+          "commanded_angle_deg": 40.0,
+          "actual_mean_opposite_pair_angle_deg": 95.69753438796448,
+          "actual_pair_angle_range_deg": [
+            95.20247589547459,
+            97.208277326638
+          ],
+          "actual_same_pinna_local_pairs": 2700,
+          "actual_strict_narrow_triangles": 38,
+          "actual_local_intersections": 0,
+          "actual_increased_local_pair_count": 0,
+          "actual_increased_local_pairs": [],
+          "actual_min_triangle_area_m2": 8.673647840543395e-11
+        }
+      ],
+      "actual_qualified_angle_deg": [
+        0.0,
+        20.0,
+        40.0
+      ]
+    }
+  ],
+  "actual_archive_sha256": "b3eb789e16ebaef211d2d8fdc1f8a0cde80d8d3e1f8eac7146bd09f3b451ed13",
+  "actual_archive_bytes": 6156096,
+  "actual_array_hashes": {
+    "donor_2_qualified_rotation_deg": "ccddb99406fc288bb68d902c01b251942e153d9eaa83e002352c58206ff97578",
+    "donor_2_qualified_vertices": "99a9db1b4846144d43e5331d95d4b2a87672a74462e63a2e18ceaf4a96a99559",
+    "donor_2_leaflet_group_ids": "7a68499ce94e11b71d215f420ef560ba98e271a85e5c949128a8a339b232f9f2",
+    "donor_3_qualified_rotation_deg": "ccddb99406fc288bb68d902c01b251942e153d9eaa83e002352c58206ff97578",
+    "donor_3_qualified_vertices": "94cd06b876baf034e7af69f47fa033c8a31eb272007022f77a15502e3e466e23",
+    "donor_3_leaflet_group_ids": "c755da29d11125f62faad50e96b8e2b135c81cc50b062d5f50efbc8fa287fac0",
+    "donor_4_qualified_rotation_deg": "ccddb99406fc288bb68d902c01b251942e153d9eaa83e002352c58206ff97578",
+    "donor_4_qualified_vertices": "64f36c980245432fc20cd2bd26f266087e0c24f19050aa5c42b49396f76f24b1",
+    "donor_4_leaflet_group_ids": "59512ac142b2054c492a96c62707f502ae14386e343a03d1e242a3ffbfba6a1c",
+    "donor_5_qualified_rotation_deg": "ccddb99406fc288bb68d902c01b251942e153d9eaa83e002352c58206ff97578",
+    "donor_5_qualified_vertices": "d70f30de196106feee500a73dcbcbee0bc387c2cfb2aeeadcb26c7dd22dcaf31",
+    "donor_5_leaflet_group_ids": "ea78f95c51996ce5459686ef7cdee23de6e1b6057e22d16e23f3bdf0d8bd7981",
+    "donor_6_qualified_rotation_deg": "ccddb99406fc288bb68d902c01b251942e153d9eaa83e002352c58206ff97578",
+    "donor_6_qualified_vertices": "c0f2da7c2a576ad15a976ff3dc30eee793fb9aa03bceef4c00c05a41ebc78860",
+    "donor_6_leaflet_group_ids": "3b98b3719c9f3c861980865cf148b852d02aa54d5e077ed35b1e5d30800d05be"
+  }
+}
