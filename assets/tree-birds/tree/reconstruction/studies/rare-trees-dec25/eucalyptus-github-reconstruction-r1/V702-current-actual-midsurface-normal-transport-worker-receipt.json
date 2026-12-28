@@ -1,0 +1,78 @@
+{
+  "art_accepted": false,
+  "held_at_amplitude_070": [
+    {
+      "id": 1001875,
+      "orientation_failures": 2
+    },
+    {
+      "id": 1001761,
+      "orientation_failures": 2
+    }
+  ],
+  "method": "Geometry-derived angle-weighted true midsurface normals and minimal rotation of original paired normal; no stronger curl required. Unmoved attached vertices exact.",
+  "native_accepted": false,
+  "prior_v701_sha256": "a717c09c38a96de7f51b039bc07ec88f8f41b17b36aadf90625a68e80ef9ce56",
+  "scope": "Worker-reported actual current-date f423 local source pilot; root independently preserved wrapper, no rerun or host, self/adjacent, continuous, native, optical acceptance.",
+  "selected": [
+    {
+      "amplitude": 0.55,
+      "area_range": [
+        0.918375,
+        1.176508
+      ],
+      "candidate_sha256": "7074632426794a873d80dbf575d71e76beb0ac3a4bd2ae0932a37e430592377f",
+      "edge_range": [
+        0.923324,
+        1.146817
+      ],
+      "id": 1001875,
+      "max_displacement_mm": 5.501,
+      "min_orientation_dot": 0.144937,
+      "min_transported_normal_dot": 0.41155010604346737,
+      "pairs": 223,
+      "roll_deg": 43.0281,
+      "thickness_error_m": 9.36e-17
+    },
+    {
+      "amplitude": 0.7,
+      "area_range": [
+        0.8578,
+        1.158188
+      ],
+      "candidate_sha256": "09e772932d8f26a619c3f1f407190682bcd2889c24f83048997a51a768cc4886",
+      "edge_range": [
+        0.850351,
+        1.196429
+      ],
+      "id": 1002483,
+      "max_displacement_mm": 7.707,
+      "min_orientation_dot": 0.218015,
+      "min_transported_normal_dot": 0.4671100459553668,
+      "pairs": 222,
+      "roll_deg": 53.5774,
+      "thickness_error_m": 1.35e-16
+    },
+    {
+      "amplitude": 0.55,
+      "area_range": [
+        0.970217,
+        1.114536
+      ],
+      "candidate_sha256": "02aa05eed70d393188dcf7a1b0098ab5d982a3f9728f7f47d961c563a97fffbd",
+      "edge_range": [
+        0.854015,
+        1.212425
+      ],
+      "id": 1001761,
+      "max_displacement_mm": 7.149,
+      "min_orientation_dot": 0.156348,
+      "min_transported_normal_dot": 0.3603584915602841,
+      "pairs": 226,
+      "roll_deg": 49.9784,
+      "thickness_error_m": 1.98e-16
+    }
+  ],
+  "selected_edge_and_orientation_failures": 0,
+  "wrapper_sha256": "82d4291e2b58ec3f073c9d824ac6a81f7b8fa07ad88c4513cd3aae363b26e716"
+}
