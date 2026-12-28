@@ -1,0 +1,741 @@
+{
+  "scope": "Actual restored root0 historical first four existing leaf material stations, exact safe V2 host, original positive affine height field. 7 selected actual dates \u00d74 stations \u00d72 triangulations \u00d716 radial rays only. No new donor, full clearance, true cotyledon node, old action clock, native or final art claim.",
+  "exact_full_source_receipt_sha256": "e0adb2ef8e288407c0be795164c4d4f50267b4c6849d246b43ca9d1fc0f85b7d",
+  "exact_full_source_receipt_bytes": 163920,
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-early-apical-bud-seat-safe-source-v2/actual-silk-early-apical-bud-seat-safe-arrays-v2.npz": "c09686963d964dc45d2adfc61a5eb43cfa4724cf3089db1b60cdde769facce01",
+    "structural-realism/persian-jacaranda-reviewed-v4-v3/persian-v4-offline-precompute-attempt1/corrected-native-ring-arrays.npz": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a",
+    "structural-realism/native-root-safe-trunk-cap-study/persian-v42-root-safe-trunk-cap-readable-patch.json": "36c5e079065a2695d994eead7e4304e27678f7a8324716fe535c548a91bfb666",
+    "persian-silk-tree/v4-structural-clean-native-source/persian-silk-tree-native-v4-living-junctions.author.json": "0a3e26294e3e515e4f386295730d66b7a4dd160e7cdacc31755472db6c856dbe",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-young-vertical-growth-field-v1.json": "0292e27ec3a0583055c4a11907e1b8beba7ede6e9cbbfaa7342840f8c05588a2"
+  },
+  "original_anchor_witnesses": [
+    {
+      "axis": 0,
+      "station": 0.07,
+      "first": 1,
+      "name": "Leaf 0000 \u2022 000 axis actual station"
+    },
+    {
+      "axis": 0,
+      "station": 0.094,
+      "first": 1,
+      "name": "Leaf 0001 \u2022 000 axis actual station"
+    },
+    {
+      "axis": 0,
+      "station": 0.119,
+      "first": 1,
+      "name": "Leaf 0002 \u2022 000 axis actual station"
+    },
+    {
+      "axis": 0,
+      "station": 0.151,
+      "first": 9,
+      "name": "Leaf 0003 \u2022 000 axis actual station"
+    }
+  ],
+  "rows": [
+    {
+      "frame": 1.0,
+      "actor": "Leaf 0000 \u2022 000 axis actual station",
+      "source_original_station": 0.07,
+      "source_original_first_frame": 1,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.00031217188262169,
+        0.0139080314156176,
+        0.022190244992693793
+      ],
+      "source_axial_interval": [
+        0,
+        1
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 0,
+      "actual_all_rays_inside": false,
+      "actual_min_sampled_exit_m": null,
+      "actual_max_sampled_exit_m": null,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": null,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": null,
+      "finite_open_scale_one_cotyledon_supported": false,
+      "finite_open_scale_one_first_pinnate_supported": false
+    },
+    {
+      "frame": 1.0,
+      "actor": "Leaf 0001 \u2022 000 axis actual station",
+      "source_original_station": 0.094,
+      "source_original_first_frame": 1,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.0027759578687414042,
+        0.018885292416269128,
+        0.031068864176949706
+      ],
+      "source_axial_interval": [
+        1,
+        2
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.0004472718111282366,
+      "actual_max_sampled_exit_m": 0.0008235075057063637,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 0.3654181463465985,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 0.3451171382162319,
+      "finite_open_scale_one_cotyledon_supported": false,
+      "finite_open_scale_one_first_pinnate_supported": false
+    },
+    {
+      "frame": 1.0,
+      "actor": "Leaf 0002 \u2022 000 axis actual station",
+      "source_original_station": 0.119,
+      "source_original_first_frame": 1,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.00839239100895462,
+        0.024374868211421097,
+        0.03647495463833193
+      ],
+      "source_axial_interval": [
+        1,
+        2
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.000384662796856744,
+      "actual_max_sampled_exit_m": 0.0007095680249354096,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 0.3142669908960327,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 0.29680771362403086,
+      "finite_open_scale_one_cotyledon_supported": false,
+      "finite_open_scale_one_first_pinnate_supported": false
+    },
+    {
+      "frame": 1.0,
+      "actor": "Leaf 0003 \u2022 000 axis actual station",
+      "source_original_station": 0.151,
+      "source_original_first_frame": 9,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.015581425428427543,
+        0.03140152522921562,
+        0.04339475042890118
+      ],
+      "source_axial_interval": [
+        1,
+        2
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.00031226851418406597,
+      "actual_max_sampled_exit_m": 0.0005637254895485837,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 0.25512133511770096,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 0.24094792761116202,
+      "finite_open_scale_one_cotyledon_supported": false,
+      "finite_open_scale_one_first_pinnate_supported": false
+    },
+    {
+      "frame": 2.0,
+      "actor": "Leaf 0000 \u2022 000 axis actual station",
+      "source_original_station": 0.07,
+      "source_original_first_frame": 1,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.00023925141609793942,
+        0.01385718847878199,
+        0.023062326448344342
+      ],
+      "source_axial_interval": [
+        0,
+        1
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 0,
+      "actual_all_rays_inside": false,
+      "actual_min_sampled_exit_m": null,
+      "actual_max_sampled_exit_m": null,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": null,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": null,
+      "finite_open_scale_one_cotyledon_supported": false,
+      "finite_open_scale_one_first_pinnate_supported": false
+    },
+    {
+      "frame": 2.0,
+      "actor": "Leaf 0001 \u2022 000 axis actual station",
+      "source_original_station": 0.094,
+      "source_original_first_frame": 1,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.002756445137445224,
+        0.01893270181187175,
+        0.032338044335473076
+      ],
+      "source_axial_interval": [
+        1,
+        2
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.0004941632367763529,
+      "actual_max_sampled_exit_m": 0.0008748555109055155,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 0.4037281346212033,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 0.38129879380891424,
+      "finite_open_scale_one_cotyledon_supported": false,
+      "finite_open_scale_one_first_pinnate_supported": false
+    },
+    {
+      "frame": 2.0,
+      "actor": "Leaf 0002 \u2022 000 axis actual station",
+      "source_original_station": 0.119,
+      "source_original_first_frame": 1,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.008530310202813285,
+        0.024675777981565755,
+        0.03828157139439482
+      ],
+      "source_axial_interval": [
+        1,
+        2
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.00042315381335628543,
+      "actual_max_sampled_exit_m": 0.0007506201464304676,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 0.3457138998008868,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 0.32650757203417086,
+      "finite_open_scale_one_cotyledon_supported": false,
+      "finite_open_scale_one_first_pinnate_supported": false
+    },
+    {
+      "frame": 2.0,
+      "actor": "Leaf 0003 \u2022 000 axis actual station",
+      "source_original_station": 0.151,
+      "source_original_first_frame": 9,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.0159208574864844,
+        0.032026915478774086,
+        0.04588928602981465
+      ],
+      "source_axial_interval": [
+        1,
+        2
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.0003417585101481488,
+      "actual_max_sampled_exit_m": 0.0005915988799024021,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 0.27921446907528497,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 0.26370255412665805,
+      "finite_open_scale_one_cotyledon_supported": false,
+      "finite_open_scale_one_first_pinnate_supported": false
+    },
+    {
+      "frame": 15.0,
+      "actor": "Leaf 0000 \u2022 000 axis actual station",
+      "source_original_station": 0.07,
+      "source_original_first_frame": 1,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        -0.0007087145109174097,
+        0.013196233500282028,
+        0.03439885353087037
+      ],
+      "source_axial_interval": [
+        0,
+        1
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 0,
+      "actual_all_rays_inside": false,
+      "actual_min_sampled_exit_m": null,
+      "actual_max_sampled_exit_m": null,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": null,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": null,
+      "finite_open_scale_one_cotyledon_supported": false,
+      "finite_open_scale_one_first_pinnate_supported": false
+    },
+    {
+      "frame": 15.0,
+      "actor": "Leaf 0001 \u2022 000 axis actual station",
+      "source_original_station": 0.094,
+      "source_original_first_frame": 1,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.002502780900707217,
+        0.019549028317359364,
+        0.04960924163002028
+      ],
+      "source_axial_interval": [
+        1,
+        2
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.0011522766919056099,
+      "actual_max_sampled_exit_m": 0.0016235993605327548,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 0.9414025260666747,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 0.8891023857296372,
+      "finite_open_scale_one_cotyledon_supported": false,
+      "finite_open_scale_one_first_pinnate_supported": false
+    },
+    {
+      "frame": 15.0,
+      "actor": "Leaf 0002 \u2022 000 axis actual station",
+      "source_original_station": 0.119,
+      "source_original_first_frame": 1,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.010323263585445764,
+        0.028587610651484945,
+        0.06434825105570133
+      ],
+      "source_axial_interval": [
+        1,
+        2
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.0009631061260862021,
+      "actual_max_sampled_exit_m": 0.0013521044146874645,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 0.7868514102011455,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 0.7431374429677484,
+      "finite_open_scale_one_cotyledon_supported": false,
+      "finite_open_scale_one_first_pinnate_supported": false
+    },
+    {
+      "frame": 15.0,
+      "actor": "Leaf 0003 \u2022 000 axis actual station",
+      "source_original_station": 0.151,
+      "source_original_first_frame": 9,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.020333481421911107,
+        0.040156996039165685,
+        0.08321418312057308
+      ],
+      "source_axial_interval": [
+        1,
+        2
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.0007466146649932841,
+      "actual_max_sampled_exit_m": 0.0009856450550677729,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 0.6099793014651014,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 0.576091562494818,
+      "finite_open_scale_one_cotyledon_supported": false,
+      "finite_open_scale_one_first_pinnate_supported": false
+    },
+    {
+      "frame": 22.0,
+      "actor": "Leaf 0000 \u2022 000 axis actual station",
+      "source_original_station": 0.07,
+      "source_original_first_frame": 1,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.005162300869201621,
+        0.01490296727401261,
+        0.04693237377952106
+      ],
+      "source_axial_interval": [
+        0,
+        1
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 0,
+      "actual_all_rays_inside": false,
+      "actual_min_sampled_exit_m": null,
+      "actual_max_sampled_exit_m": null,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": null,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": null,
+      "finite_open_scale_one_cotyledon_supported": false,
+      "finite_open_scale_one_first_pinnate_supported": false
+    },
+    {
+      "frame": 22.0,
+      "actor": "Leaf 0001 \u2022 000 axis actual station",
+      "source_original_station": 0.094,
+      "source_original_first_frame": 1,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.008423704290931876,
+        0.021141937301917515,
+        0.06655051069613051
+      ],
+      "source_axial_interval": [
+        1,
+        2
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.0015810503791424274,
+      "actual_max_sampled_exit_m": 0.002025317814324323,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 1.2917078260967543,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 1.2199462802024903,
+      "finite_open_scale_one_cotyledon_supported": true,
+      "finite_open_scale_one_first_pinnate_supported": true
+    },
+    {
+      "frame": 22.0,
+      "actor": "Leaf 0002 \u2022 000 axis actual station",
+      "source_original_station": 0.119,
+      "source_original_first_frame": 1,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.013738342807374217,
+        0.029155037038705565,
+        0.0859671146911545
+      ],
+      "source_axial_interval": [
+        1,
+        2
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.0011583563719901322,
+      "actual_max_sampled_exit_m": 0.0014800118726697729,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 0.9463695849592583,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 0.8937934969059662,
+      "finite_open_scale_one_cotyledon_supported": false,
+      "finite_open_scale_one_first_pinnate_supported": false
+    },
+    {
+      "frame": 22.0,
+      "actor": "Leaf 0003 \u2022 000 axis actual station",
+      "source_original_station": 0.151,
+      "source_original_first_frame": 9,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.02054108010842041,
+        0.03941180470179427,
+        0.11082036780478524
+      ],
+      "source_axial_interval": [
+        1,
+        2
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.0006217501669707446,
+      "actual_max_sampled_exit_m": 0.0007820202673519217,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 0.5079658226885169,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 0.4797454992058215,
+      "finite_open_scale_one_cotyledon_supported": false,
+      "finite_open_scale_one_first_pinnate_supported": false
+    },
+    {
+      "frame": 43.5,
+      "actor": "Leaf 0000 \u2022 000 axis actual station",
+      "source_original_station": 0.07,
+      "source_original_first_frame": 1,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.020453666130673478,
+        0.019770108490404465,
+        0.07956429232522226
+      ],
+      "source_axial_interval": [
+        0,
+        1
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 0,
+      "actual_all_rays_inside": false,
+      "actual_min_sampled_exit_m": null,
+      "actual_max_sampled_exit_m": null,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": null,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": null,
+      "finite_open_scale_one_cotyledon_supported": false,
+      "finite_open_scale_one_first_pinnate_supported": false
+    },
+    {
+      "frame": 43.5,
+      "actor": "Leaf 0001 \u2022 000 axis actual station",
+      "source_original_station": 0.094,
+      "source_original_first_frame": 1,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.02199834266982295,
+        0.02502575142681599,
+        0.11058363395356084
+      ],
+      "source_axial_interval": [
+        1,
+        2
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.002892022935217431,
+      "actual_max_sampled_exit_m": 0.0033350806067143136,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 2.362763835961953,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 2.2314991784085114,
+      "finite_open_scale_one_cotyledon_supported": true,
+      "finite_open_scale_one_first_pinnate_supported": true
+    },
+    {
+      "frame": 43.5,
+      "actor": "Leaf 0002 \u2022 000 axis actual station",
+      "source_original_station": 0.119,
+      "source_original_first_frame": 1,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.016457648377696223,
+        0.028570632469247688,
+        0.14199012680947345
+      ],
+      "source_axial_interval": [
+        1,
+        2
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.0024069010292193296,
+      "actual_max_sampled_exit_m": 0.002805841425342132,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 1.9664224094929161,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 1.8571767200766431,
+      "finite_open_scale_one_cotyledon_supported": true,
+      "finite_open_scale_one_first_pinnate_supported": true
+    },
+    {
+      "frame": 43.5,
+      "actor": "Leaf 0003 \u2022 000 axis actual station",
+      "source_original_station": 0.151,
+      "source_original_first_frame": 9,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.009365559683774009,
+        0.033108080203560264,
+        0.18219043766504167
+      ],
+      "source_axial_interval": [
+        1,
+        2
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.0018127314407703962,
+      "actual_max_sampled_exit_m": 0.00211160566302078,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 1.4809897391915001,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 1.398712531458639,
+      "finite_open_scale_one_cotyledon_supported": true,
+      "finite_open_scale_one_first_pinnate_supported": true
+    },
+    {
+      "frame": 115.0,
+      "actor": "Leaf 0000 \u2022 000 axis actual station",
+      "source_original_station": 0.07,
+      "source_original_first_frame": 1,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.030130963873005276,
+        0.026309002563441142,
+        0.16858767375030292
+      ],
+      "source_axial_interval": [
+        0,
+        1
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.0021957630921819876,
+      "actual_max_sampled_exit_m": 0.01855651067047226,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 1.7939240949199244,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 1.6942616452021508,
+      "finite_open_scale_one_cotyledon_supported": true,
+      "finite_open_scale_one_first_pinnate_supported": true
+    },
+    {
+      "frame": 115.0,
+      "actor": "Leaf 0001 \u2022 000 axis actual station",
+      "source_original_station": 0.094,
+      "source_original_first_frame": 1,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.03627748766676946,
+        0.03286281675777652,
+        0.2298831778507055
+      ],
+      "source_axial_interval": [
+        1,
+        2
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.009090465846412906,
+      "actual_max_sampled_exit_m": 0.010517392776789548,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 7.42685118170989,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 7.014248338281563,
+      "finite_open_scale_one_cotyledon_supported": true,
+      "finite_open_scale_one_first_pinnate_supported": true
+    },
+    {
+      "frame": 115.0,
+      "actor": "Leaf 0002 \u2022 000 axis actual station",
+      "source_original_station": 0.119,
+      "source_original_first_frame": 1,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.03718518895452673,
+        0.03656112096865068,
+        0.29186496602221434
+      ],
+      "source_axial_interval": [
+        1,
+        2
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.008412016934039186,
+      "actual_max_sampled_exit_m": 0.009854717408202816,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 6.872562854607177,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 6.490753807129001,
+      "finite_open_scale_one_cotyledon_supported": true,
+      "finite_open_scale_one_first_pinnate_supported": true
+    },
+    {
+      "frame": 115.0,
+      "actor": "Leaf 0003 \u2022 000 axis actual station",
+      "source_original_station": 0.151,
+      "source_original_first_frame": 9,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.03834704660285603,
+        0.041294950358569615,
+        0.37120165488174567
+      ],
+      "source_axial_interval": [
+        1,
+        2
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.007718033069436088,
+      "actual_max_sampled_exit_m": 0.009006492936411797,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 6.305582573068699,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 5.955272430120438,
+      "finite_open_scale_one_cotyledon_supported": true,
+      "finite_open_scale_one_first_pinnate_supported": true
+    },
+    {
+      "frame": 221.0,
+      "actor": "Leaf 0000 \u2022 000 axis actual station",
+      "source_original_station": 0.07,
+      "source_original_first_frame": 1,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.020985087126391855,
+        0.025409058852256704,
+        0.2301747803108259
+      ],
+      "source_axial_interval": [
+        0,
+        1
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.03206002718576981,
+      "actual_max_sampled_exit_m": 0.04954943672144876,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 26.192832668112587,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 24.737675297661887,
+      "finite_open_scale_one_cotyledon_supported": true,
+      "finite_open_scale_one_first_pinnate_supported": true
+    },
+    {
+      "frame": 221.0,
+      "actor": "Leaf 0001 \u2022 000 axis actual station",
+      "source_original_station": 0.094,
+      "source_original_first_frame": 1,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.03094014341130176,
+        0.03425866706821729,
+        0.31342406812581153
+      ],
+      "source_axial_interval": [
+        1,
+        2
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.03638040556951395,
+      "actual_max_sampled_exit_m": 0.042093868546960816,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 29.722553569864335,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 28.07130059376076,
+      "finite_open_scale_one_cotyledon_supported": true,
+      "finite_open_scale_one_first_pinnate_supported": true
+    },
+    {
+      "frame": 221.0,
+      "actor": "Leaf 0002 \u2022 000 axis actual station",
+      "source_original_station": 0.119,
+      "source_original_first_frame": 1,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.04482663725578988,
+        0.04379330398912795,
+        0.39766399451819334
+      ],
+      "source_axial_interval": [
+        1,
+        2
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.03480435246973398,
+      "actual_max_sampled_exit_m": 0.04079887011735618,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 28.434928488344752,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 26.855210238992264,
+      "finite_open_scale_one_cotyledon_supported": true,
+      "finite_open_scale_one_first_pinnate_supported": true
+    },
+    {
+      "frame": 221.0,
+      "actor": "Leaf 0003 \u2022 000 axis actual station",
+      "source_original_station": 0.151,
+      "source_original_first_frame": 9,
+      "actual_hypocotyl_node_unestablished": true,
+      "source_center_m": [
+        0.06260134937673469,
+        0.0559976392478936,
+        0.505491100300442
+      ],
+      "source_axial_interval": [
+        1,
+        2
+      ],
+      "actual_fan_ray_count": 32,
+      "actual_odd_parity_rays": 32,
+      "actual_all_rays_inside": true,
+      "actual_min_sampled_exit_m": 0.03359983551765498,
+      "actual_max_sampled_exit_m": 0.0391412721274622,
+      "maximum_open_cotyledon_donor_scale_if_site_and_all_rays_valid": 27.45084601115603,
+      "maximum_open_first_pinnate_donor_scale_if_site_and_all_rays_valid": 25.925799010536252,
+      "finite_open_scale_one_cotyledon_supported": true,
+      "finite_open_scale_one_first_pinnate_supported": true
+    }
+  ],
+  "provisional_negative": "First historical Leaf 0000 material center (.07) is outside actual welded root-host skin at f1,2,15,22,43.5; not a biological cotyledon node witness. Subsequent local fan correction distinct from this preserved negative."
+}
