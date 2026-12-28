@@ -1,0 +1,705 @@
+{
+  "actual_next_smaller_held_rotation_fraction": 0.05078125,
+  "actual_old_source_hold_count": 8,
+  "actual_only_source_id": 4,
+  "actual_original_local_source_receipt_sha256": "60598f2a8cf5b1ab3b5a1f58e4eb28e33bb46719fae0b11996e3a5583166c712",
+  "actual_original_source_rest_material_matrix": [
+    [
+      -0.4578321017792674,
+      0.8551177358623749,
+      0.24323532719155874
+    ],
+    [
+      0.8649521905329061,
+      0.36517936501768455,
+      0.34424081608317164
+    ],
+    [
+      -0.2055419049067757,
+      -0.36799142541489543,
+      0.9068267950101647
+    ]
+  ],
+  "actual_selected_candidate": {
+    "actual_checks": [
+      {
+        "actual_held_local_wood_pairs": [],
+        "actual_held_nursery_peer_pairs": {},
+        "actual_intentional_local_seat_contacts": 10,
+        "actual_new_world_sha256": "eb042d9398b7de5864bf295738a620a31f9785de2e4a319fa1ed340bf42cda75",
+        "actual_same_host": 509,
+        "actual_same_size": 0.29423312291692394,
+        "actual_source_material_rest": [
+          [
+            -0.8424411566706657,
+            -0.4224147804730662,
+            -0.3344527631598848
+          ],
+          [
+            0.5063437807852751,
+            -0.8328644563794193,
+            -0.2235011699295737
+          ],
+          [
+            -0.1841436211424778,
+            -0.35763466070517513,
+            0.9155263929864772
+          ]
+        ],
+        "age": 0.13,
+        "diag": 0
+      },
+      {
+        "actual_held_local_wood_pairs": [],
+        "actual_held_nursery_peer_pairs": {},
+        "actual_intentional_local_seat_contacts": 10,
+        "actual_new_world_sha256": "eb042d9398b7de5864bf295738a620a31f9785de2e4a319fa1ed340bf42cda75",
+        "actual_same_host": 509,
+        "actual_same_size": 0.29423312291692394,
+        "actual_source_material_rest": [
+          [
+            -0.8424411566706657,
+            -0.4224147804730662,
+            -0.3344527631598848
+          ],
+          [
+            0.5063437807852751,
+            -0.8328644563794193,
+            -0.2235011699295737
+          ],
+          [
+            -0.1841436211424778,
+            -0.35763466070517513,
+            0.9155263929864772
+          ]
+        ],
+        "age": 0.13,
+        "diag": 1
+      },
+      {
+        "actual_held_local_wood_pairs": [],
+        "actual_held_nursery_peer_pairs": {},
+        "actual_intentional_local_seat_contacts": 10,
+        "actual_new_world_sha256": "b9819c9c5c91a1d964097945ecb03e0ccd4f05196155ba924bf34d19825a86f4",
+        "actual_same_host": 509,
+        "actual_same_size": 0.8826135439983809,
+        "actual_source_material_rest": [
+          [
+            -0.8432665091545265,
+            -0.42394775672653073,
+            -0.33040867740554397
+          ],
+          [
+            0.5058967972132276,
+            -0.8336853743925027,
+            -0.22144328188823323
+          ],
+          [
+            -0.18157649932669526,
+            -0.3538883949645353,
+            0.9174927677108345
+          ]
+        ],
+        "age": 0.18,
+        "diag": 0
+      },
+      {
+        "actual_held_local_wood_pairs": [],
+        "actual_held_nursery_peer_pairs": {},
+        "actual_intentional_local_seat_contacts": 10,
+        "actual_new_world_sha256": "b9819c9c5c91a1d964097945ecb03e0ccd4f05196155ba924bf34d19825a86f4",
+        "actual_same_host": 509,
+        "actual_same_size": 0.8826135439983809,
+        "actual_source_material_rest": [
+          [
+            -0.8432665091545265,
+            -0.42394775672653073,
+            -0.33040867740554397
+          ],
+          [
+            0.5058967972132276,
+            -0.8336853743925027,
+            -0.22144328188823323
+          ],
+          [
+            -0.18157649932669526,
+            -0.3538883949645353,
+            0.9174927677108345
+          ]
+        ],
+        "age": 0.18,
+        "diag": 1
+      },
+      {
+        "actual_held_local_wood_pairs": [],
+        "actual_held_nursery_peer_pairs": {},
+        "actual_intentional_local_seat_contacts": 10,
+        "actual_new_world_sha256": "3758d6abf94b1a37459230d70caf4dd43a83e917d9ba24d028d3ceed352813e0",
+        "actual_same_host": 509,
+        "actual_same_size": 0.8826135439983809,
+        "actual_source_material_rest": [
+          [
+            -0.8452216435986324,
+            -0.42727848287852616,
+            -0.3209882727786975
+          ],
+          [
+            0.5047399237859138,
+            -0.8356160237942153,
+            -0.21675670719711423
+          ],
+          [
+            -0.17560746717898026,
+            -0.34522305665666414,
+            0.9219452579321685
+          ]
+        ],
+        "age": 0.236,
+        "diag": 0
+      },
+      {
+        "actual_held_local_wood_pairs": [],
+        "actual_held_nursery_peer_pairs": {},
+        "actual_intentional_local_seat_contacts": 10,
+        "actual_new_world_sha256": "3758d6abf94b1a37459230d70caf4dd43a83e917d9ba24d028d3ceed352813e0",
+        "actual_same_host": 509,
+        "actual_same_size": 0.8826135439983809,
+        "actual_source_material_rest": [
+          [
+            -0.8452216435986324,
+            -0.42727848287852616,
+            -0.3209882727786975
+          ],
+          [
+            0.5047399237859138,
+            -0.8356160237942153,
+            -0.21675670719711423
+          ],
+          [
+            -0.17560746717898026,
+            -0.34522305665666414,
+            0.9219452579321685
+          ]
+        ],
+        "age": 0.236,
+        "diag": 1
+      },
+      {
+        "actual_held_local_wood_pairs": [],
+        "actual_held_nursery_peer_pairs": {},
+        "actual_intentional_local_seat_contacts": 10,
+        "actual_new_world_sha256": "71639ca72289abf4a81839e295703f10870b4f93d5df39fe286577a55da42f62",
+        "actual_same_host": 509,
+        "actual_same_size": 0.8826135439983809,
+        "actual_source_material_rest": [
+          [
+            -0.8467510365541823,
+            -0.4301884979856435,
+            -0.312970507069394
+          ],
+          [
+            0.5039321409281716,
+            -0.8371368163914492,
+            -0.21273069355769733
+          ],
+          [
+            -0.17048483637545997,
+            -0.3378458329517254,
+            0.9256322778097074
+          ]
+        ],
+        "age": 0.29,
+        "diag": 0
+      },
+      {
+        "actual_held_local_wood_pairs": [],
+        "actual_held_nursery_peer_pairs": {},
+        "actual_intentional_local_seat_contacts": 10,
+        "actual_new_world_sha256": "71639ca72289abf4a81839e295703f10870b4f93d5df39fe286577a55da42f62",
+        "actual_same_host": 509,
+        "actual_same_size": 0.8826135439983809,
+        "actual_source_material_rest": [
+          [
+            -0.8467510365541823,
+            -0.4301884979856435,
+            -0.312970507069394
+          ],
+          [
+            0.5039321409281716,
+            -0.8371368163914492,
+            -0.21273069355769733
+          ],
+          [
+            -0.17048483637545997,
+            -0.3378458329517254,
+            0.9256322778097074
+          ]
+        ],
+        "age": 0.29,
+        "diag": 1
+      },
+      {
+        "actual_held_local_wood_pairs": [],
+        "actual_held_nursery_peer_pairs": {},
+        "actual_intentional_local_seat_contacts": 10,
+        "actual_new_world_sha256": "6a8510c0959aafd3a367f65455a1020d7e2accc2094e726464fbd35c3775b02c",
+        "actual_same_host": 509,
+        "actual_same_size": 0.8826135439983809,
+        "actual_source_material_rest": [
+          [
+            -0.8480947553819044,
+            -0.4328984314958207,
+            -0.3055065202285641
+          ],
+          [
+            0.5032724927436458,
+            -0.838474122431159,
+            -0.20899268901302545
+          ],
+          [
+            -0.16568670417780984,
+            -0.33099863144997455,
+            0.9289713784810264
+          ]
+        ],
+        "age": 0.345,
+        "diag": 0
+      },
+      {
+        "actual_held_local_wood_pairs": [],
+        "actual_held_nursery_peer_pairs": {},
+        "actual_intentional_local_seat_contacts": 10,
+        "actual_new_world_sha256": "6a8510c0959aafd3a367f65455a1020d7e2accc2094e726464fbd35c3775b02c",
+        "actual_same_host": 509,
+        "actual_same_size": 0.8826135439983809,
+        "actual_source_material_rest": [
+          [
+            -0.8480947553819044,
+            -0.4328984314958207,
+            -0.3055065202285641
+          ],
+          [
+            0.5032724927436458,
+            -0.838474122431159,
+            -0.20899268901302545
+          ],
+          [
+            -0.16568670417780984,
+            -0.33099863144997455,
+            0.9289713784810264
+          ]
+        ],
+        "age": 0.345,
+        "diag": 1
+      },
+      {
+        "actual_held_local_wood_pairs": [],
+        "actual_held_nursery_peer_pairs": {},
+        "actual_intentional_local_seat_contacts": 10,
+        "actual_new_world_sha256": "6e3cad03b473116c969f905b822f9c8f9deedefbea6e830b5aa16634a2fd6db4",
+        "actual_same_host": 509,
+        "actual_same_size": 0.8826135439983809,
+        "actual_source_material_rest": [
+          [
+            -0.8492479829945964,
+            -0.435342918676048,
+            -0.29875475985869976
+          ],
+          [
+            0.5027482850070429,
+            -0.8396157504016013,
+            -0.20564424037651388
+          ],
+          [
+            -0.16131343807038206,
+            -0.3248413995108625,
+            0.9319098882733978
+          ]
+        ],
+        "age": 0.404,
+        "diag": 0
+      },
+      {
+        "actual_held_local_wood_pairs": [],
+        "actual_held_nursery_peer_pairs": {},
+        "actual_intentional_local_seat_contacts": 10,
+        "actual_new_world_sha256": "6e3cad03b473116c969f905b822f9c8f9deedefbea6e830b5aa16634a2fd6db4",
+        "actual_same_host": 509,
+        "actual_same_size": 0.8826135439983809,
+        "actual_source_material_rest": [
+          [
+            -0.8492479829945964,
+            -0.435342918676048,
+            -0.29875475985869976
+          ],
+          [
+            0.5027482850070429,
+            -0.8396157504016013,
+            -0.20564424037651388
+          ],
+          [
+            -0.16131343807038206,
+            -0.3248413995108625,
+            0.9319098882733978
+          ]
+        ],
+        "age": 0.404,
+        "diag": 1
+      },
+      {
+        "actual_held_local_wood_pairs": [],
+        "actual_held_nursery_peer_pairs": {},
+        "actual_intentional_local_seat_contacts": 10,
+        "actual_new_world_sha256": "5feb0237c4675bbea5a276a85ae3c2d9b88324f2033d20a471846acc3a1ffd57",
+        "actual_same_host": 509,
+        "actual_same_size": 0.8826135439983809,
+        "actual_source_material_rest": [
+          [
+            -0.8500926920058001,
+            -0.43721013009701915,
+            -0.29358085281380236
+          ],
+          [
+            0.5023953775219869,
+            -0.8404395564064969,
+            -0.20312615949648424
+          ],
+          [
+            -0.1579281470887073,
+            -0.32016972712578273,
+            0.9341038733402881
+          ]
+        ],
+        "age": 0.46,
+        "diag": 0
+      },
+      {
+        "actual_held_local_wood_pairs": [],
+        "actual_held_nursery_peer_pairs": {},
+        "actual_intentional_local_seat_contacts": 10,
+        "actual_new_world_sha256": "5feb0237c4675bbea5a276a85ae3c2d9b88324f2033d20a471846acc3a1ffd57",
+        "actual_same_host": 509,
+        "actual_same_size": 0.8826135439983809,
+        "actual_source_material_rest": [
+          [
+            -0.8500926920058001,
+            -0.43721013009701915,
+            -0.29358085281380236
+          ],
+          [
+            0.5023953775219869,
+            -0.8404395564064969,
+            -0.20312615949648424
+          ],
+          [
+            -0.1579281470887073,
+            -0.32016972712578273,
+            0.9341038733402881
+          ]
+        ],
+        "age": 0.46,
+        "diag": 1
+      }
+    ],
+    "actual_hold_count": 0,
+    "actual_rotation_angle_deg": 3.5496221269206103,
+    "actual_rotation_fraction": 0.0517578125,
+    "actual_source_material_rest_matrix": [
+      [
+        -0.5064244736863682,
+        0.8327092972694461,
+        0.2238961337149674
+      ],
+      [
+        0.8422860391545475,
+        0.4221158735557843,
+        0.3352199539669157
+      ],
+      [
+        -0.18463066022963023,
+        -0.3583481764056605,
+        0.9151492248643978
+      ]
+    ]
+  },
+  "actual_solver_attempts": [
+    {
+      "actual_hold_count": 8,
+      "actual_rotation_angle_deg": 0.0,
+      "actual_rotation_fraction": 0.0,
+      "actual_source_material_rest_matrix": [
+        [
+          -0.4578321017792674,
+          0.8551177358623749,
+          0.24323532719155874
+        ],
+        [
+          0.8649521905329061,
+          0.36517936501768455,
+          0.34424081608317164
+        ],
+        [
+          -0.2055419049067757,
+          -0.36799142541489543,
+          0.9068267950101647
+        ]
+      ]
+    },
+    {
+      "actual_hold_count": 0,
+      "actual_rotation_angle_deg": 68.58137845220197,
+      "actual_rotation_fraction": 1.0,
+      "actual_source_material_rest_matrix": [
+        [
+          -0.9996187546914428,
+          1.3143847713054488e-16,
+          0.027610600665865362
+        ],
+        [
+          -2.1480177165264564e-16,
+          1.0000000000000004,
+          1.7059167002555833e-16
+        ],
+        [
+          0.02761060066586527,
+          -8.436902530948552e-18,
+          0.9996187546914426
+        ]
+      ]
+    },
+    {
+      "actual_hold_count": 0,
+      "actual_rotation_angle_deg": 34.29068922610099,
+      "actual_rotation_fraction": 0.5,
+      "actual_source_material_rest_matrix": [
+        [
+          -0.8512807682682831,
+          0.5175067975759963,
+          0.08664737756677342
+        ],
+        [
+          0.5234584892893251,
+          0.8261898586334998,
+          0.20833033260208417
+        ],
+        [
+          -0.03622517863999073,
+          -0.222703910953074,
+          0.9742128640490773
+        ]
+      ]
+    },
+    {
+      "actual_hold_count": 0,
+      "actual_rotation_angle_deg": 17.145344613050494,
+      "actual_rotation_fraction": 0.25,
+      "actual_source_material_rest_matrix": [
+        [
+          -0.6781998199222646,
+          0.7182304207088743,
+          0.15553156279598693
+        ],
+        [
+          0.7264905750937374,
+          0.623387967996722,
+          0.289134718871478
+        ],
+        [
+          -0.11070884588585882,
+          -0.30908332877279515,
+          0.9445692390276901
+        ]
+      ]
+    },
+    {
+      "actual_hold_count": 0,
+      "actual_rotation_angle_deg": 8.572672306525247,
+      "actual_rotation_fraction": 0.125,
+      "actual_source_material_rest_matrix": [
+        [
+          -0.5727822434475147,
+          0.7955624273548326,
+          0.19748652048309337
+        ],
+        [
+          0.8047119541407651,
+          0.4998684008824587,
+          0.32026590930376064
+        ],
+        [
+          -0.15607425301497763,
+          -0.3423623898451765,
+          0.926514339643654
+        ]
+      ]
+    },
+    {
+      "actual_hold_count": 0,
+      "actual_rotation_angle_deg": 4.286336153262623,
+      "actual_rotation_fraction": 0.0625,
+      "actual_source_material_rest_matrix": [
+        [
+          -0.516342549403469,
+          0.8276550443306053,
+          0.21994885603164716
+        ],
+        [
+          0.8371736587563687,
+          0.4337370515428936,
+          0.3331852865949395
+        ],
+        [
+          -0.180362514841641,
+          -0.3561731288474483,
+          0.9168478966148188
+        ]
+      ]
+    },
+    {
+      "actual_hold_count": 4,
+      "actual_rotation_angle_deg": 2.1431680766313117,
+      "actual_rotation_fraction": 0.03125,
+      "actual_source_material_rest_matrix": [
+        [
+          -0.4873259633030287,
+          0.8419753502892289,
+          0.2314971166043027
+        ],
+        [
+          0.8516586582933288,
+          0.3997378241453768,
+          0.3389501463364882
+        ],
+        [
+          -0.19284951450491739,
+          -0.36233573030112615,
+          0.9118782173636822
+        ]
+      ]
+    },
+    {
+      "actual_hold_count": 2,
+      "actual_rotation_angle_deg": 3.2147521149469678,
+      "actual_rotation_fraction": 0.046875,
+      "actual_source_material_rest_matrix": [
+        [
+          -0.5018964692318183,
+          0.8349612235351954,
+          0.2256982263227705
+        ],
+        [
+          0.8445638641542991,
+          0.4168103337319636,
+          0.33612650157196433
+        ],
+        [
+          -0.1865792419788258,
+          -0.35931727051014256,
+          0.9143737122072942
+        ]
+      ]
+    },
+    {
+      "actual_hold_count": 0,
+      "actual_rotation_angle_deg": 3.7505441341047954,
+      "actual_rotation_fraction": 0.0546875,
+      "actual_source_material_rest_matrix": [
+        [
+          -0.509135379387172,
+          0.8313444831510994,
+          0.22281722507587337
+        ],
+        [
+          0.8409055287150771,
+          0.4252922878677855,
+          0.33467052702113065
+        ],
+        [
+          -0.18346404888341833,
+          -0.3577608422038617,
+          0.9156135224825408
+        ]
+      ]
+    },
+    {
+      "actual_hold_count": 2,
+      "actual_rotation_angle_deg": 3.482648124525882,
+      "actual_rotation_fraction": 0.05078125,
+      "actual_source_material_rest_matrix": [
+        [
+          -0.50551985232755,
+          0.8331619605640512,
+          0.22425616239425658
+        ],
+        [
+          0.84274390839503,
+          0.42105591332543024,
+          0.3354021805486022
+        ],
+        [
+          -0.18501995504756152,
+          -0.35854297555907383,
+          0.9149942900977271
+        ]
+      ]
+    },
+    {
+      "actual_hold_count": 0,
+      "actual_rotation_angle_deg": 3.616596129315339,
+      "actual_rotation_fraction": 0.052734375,
+      "actual_source_material_rest_matrix": [
+        [
+          -0.5073286028060467,
+          0.8322554961887879,
+          0.22353630094107624
+        ],
+        [
+          0.8418270190426729,
+          0.42317525702116726,
+          0.335037269351928
+        ],
+        [
+          -0.18424157724192441,
+          -0.35815288761731867,
+          0.9153040753251261
+        ]
+      ]
+    },
+    {
+      "actual_hold_count": 0,
+      "actual_rotation_angle_deg": 3.5496221269206103,
+      "actual_rotation_fraction": 0.0517578125,
+      "actual_source_material_rest_matrix": [
+        [
+          -0.5064244736863682,
+          0.8327092972694461,
+          0.2238961337149674
+        ],
+        [
+          0.8422860391545475,
+          0.4221158735557843,
+          0.3352199539669157
+        ],
+        [
+          -0.18463066022963023,
+          -0.3583481764056605,
+          0.9151492248643978
+        ]
+      ]
+    }
+  ],
+  "actual_still_held": false,
+  "actual_unchanged_other_source_nursery_ids": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "schema": "anuxeve.ginkgo.dec28.actual_v6_nursery_fan4_radial_material_rest",
+  "scope": "Same exact V6 source material host, donor, birth and current size, one held fan rest direction minimally adjusted in actual material frame to true radial. Both diagonals and same ten nursery peers at all seven source ages. No other actor changed; full other wood/peer, V6 dormant orientation, release, continuous/wind/native remain held."
+}

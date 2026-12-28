@@ -1,0 +1,18 @@
+{
+  "scope": "Distinct exact actual coherent Cam f115 independently reopened source optical recipe, same fixed prior camera CPU24 undenoised, original native guard caps unchanged. Static actual input/stock/source/material/camera check passed. No execution.",
+  "native_sha256": "14f70c8b9ddd9200383131e7499654257531f821042460fb6c22f20d4306a4f5",
+  "native_author_sha256": "eef9b6202f391136c210ad16c30833b0fb1c08dd83de1bbbee0b78ac55e6eb50",
+  "native_stock_sha256": "bbda5af67e6da94b222ceae82581db2bd8e748795f7636a36464d1b98169e0ec",
+  "files": [
+    {
+      "path": "render_floral_dec28_cam_coherent_f115_undenoised_draft.py",
+      "bytes": 3341,
+      "sha256": "727ac4d4f10884bdea17627e88ff3f6659c2aed3e423cf494cfee159d7b59b8e"
+    },
+    {
+      "path": "guard_floral_dec28_cam_coherent_f115_undenoised_draft.py",
+      "bytes": 10670,
+      "sha256": "88c14dc6bae94d99937eb8b6bb9f0ddc694c0fbc6a889155696c2856fe145a9f"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "Coherent local reproductive source all 170 Cam fruiting sites; 122400 original clock rows unchanged, all eight actual original three-valve opening, local seed paths and 265 qualified calyx paths. 585 falls/external seed/whole canopy/native/full life held.",
+  "files": [
+    {
+      "path": "floral_ap3_camellia_complete_local_seasonal_custody_dec28.py",
+      "bytes": 6255,
+      "sha256": "bdf0ab2d588ef011b6cf14f2667729e634fdefa6825efa23382f7bede6f3b063"
+    },
+    {
+      "path": "audit_floral_ap3_camellia_complete_local_seasonal_custody_dec28.py",
+      "bytes": 3299,
+      "sha256": "74e85d337d165344b036f609908dedca6b7c1f9adeba23337562617fc1f86c33"
+    },
+    {
+      "path": "floral-ap3-camellia-complete-local-seasonal-custody-dec28-proof.json",
+      "bytes": 112766,
+      "sha256": "49528ef473d077768df63133d297b77278d4fd356cd49d5f3065b776eb6d360c"
+    }
+  ]
+}

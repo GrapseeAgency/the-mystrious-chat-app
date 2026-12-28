@@ -1,0 +1,230 @@
+{
+  "scope": "New independent source camera plan derived from all actual visible mature source wood/root and conservative full donor instance corner bounds. Root grade near-plane ray correction; no source edits or native image, optical acceptance held. Previous matched draft preserved.",
+  "source_hashes": {
+    "dec28-silk-fresh-complete-adult-seasonal-source-assembly-v3/fresh-silk-complete-adult-seasonal-source-assembly.npz": "2e07498581d99240b83be56bc81f0987ebae4f6ad33a14f9aeee4972164aff32",
+    "dec28-silk-fresh-adult-canopy-original-terminal-recovery-v1/fresh-silk-adult-canopy-original-terminal-recovery.npz": "ace1c6a06327d3a08828ec56fd2bdae58639cfb405370f1bd6e9aaf5ff7d45b9",
+    "dec28-silk-fresh-mature-graded-habitat-v4/fresh-silk-mature-graded-habitat.npz": "c8b7609a42df5374c657c1c4232f976966d6233e5b0f5a9f01e9e6979ca02c3a",
+    "dec28-silk-fresh-mature-bipinnate-leaf-donors-v5/fresh-silk-mature-bipinnate-leaf-donors.npz": "43cd810e756e7b5c5f3bad2173a645c23fb18a4465e082d4bf8e337295f76f85",
+    "dec28-silk-fresh-mature-habitat-whole-undenoised-draft-v1/Persian-Silk-Fresh-Mature-Habitat-Whole-Undenoised-Draft.png": "dc57dc75205a31c612c4f2a3dca2b5a664e5465b4d62f4fd994b49ecf8b1f446",
+    "dec28-silk-fresh-mature-habitat-whole-undenoised-draft-v1/fresh-silk-mature-habitat-whole-draft-receipt.json": "c40f00d364f543fc22d9cd51645ac830982736f3e25db354a52208388ec3883b"
+  },
+  "actual_old_camera_ground_rays": [
+    [
+      -1,
+      -1,
+      -1.6342234141741683,
+      -10.36848399808174,
+      -6.927221098442729,
+      -30.448000602375693,
+      0.0
+    ],
+    [
+      -1,
+      0,
+      6.218733781986477,
+      39.45534077385655,
+      -3.404029433231781,
+      19.883307649056427,
+      8.881784197001252e-16
+    ],
+    [
+      -1,
+      1,
+      14.07169097814712,
+      89.27916554579484,
+      0.11916223197916764,
+      70.21461590048855,
+      0.0
+    ],
+    [
+      0,
+      -1,
+      -1.634223408624024,
+      -10.368483962868329,
+      -2.4605782670578225,
+      -30.760665608415742,
+      2.220446049250313e-16
+    ],
+    [
+      0,
+      0,
+      6.218733787536621,
+      39.455340809069966,
+      1.0626133981531263,
+      19.570642643016384,
+      0.0
+    ],
+    [
+      0,
+      1,
+      14.071690983697266,
+      89.27916558100826,
+      4.585805063364074,
+      69.9019508944485,
+      0.0
+    ],
+    [
+      1,
+      -1,
+      -1.6342234030738796,
+      -10.368483927654916,
+      2.0060645643270845,
+      -31.073330614455788,
+      0.0
+    ],
+    [
+      1,
+      0,
+      6.218733793086765,
+      39.45534084428338,
+      5.529256229538033,
+      19.257977636976335,
+      0.0
+    ],
+    [
+      1,
+      1,
+      14.071690989247411,
+      89.27916561622168,
+      9.052447894748981,
+      69.58928588840847,
+      0.0
+    ]
+  ],
+  "actual_old_camera_ortho_scale_m": 15.904711723327637,
+  "actual_old_lower_rays_begin_below_grade": true,
+  "actual_new_candidate_count": 72,
+  "actual_new_compared_points": 64429,
+  "actual_selected_new_camera": {
+    "yaw_deg": 145,
+    "actual_ground_safe_elevation_deg": 14,
+    "ortho_scale_m": 13.533908739208217,
+    "actual_projected_width_m": 6.858238798050381,
+    "actual_projected_height_m": 7.132085972397219,
+    "actual_max_normalized_projected_extent": [
+      0.8999999999999999,
+      0.5639232626334174
+    ],
+    "actual_ground_rays": [
+      [
+        -1,
+        -1,
+        0.34999999999999964,
+        1.4467479230535607,
+        -10.061926805780374,
+        12.17689842953664,
+        0.0,
+        15.79617758852228
+      ],
+      [
+        -1,
+        0,
+        6.915946904731546,
+        28.587519486768787,
+        12.851106724034382,
+        -3.866980371291479,
+        0.0,
+        13.420301085462848
+      ],
+      [
+        -1,
+        1,
+        13.481893809463092,
+        55.72829105048402,
+        35.76414025384914,
+        -19.9108591721196,
+        0.0,
+        40.93306781892816
+      ],
+      [
+        0,
+        -1,
+        0.34999999999999964,
+        1.4467479230535607,
+        -12.247329122130495,
+        9.055820467511614,
+        0.0,
+        15.231708865573422
+      ],
+      [
+        0,
+        0,
+        6.915946904731546,
+        28.587519486768787,
+        10.665704407684261,
+        -6.988058333316506,
+        0.0,
+        12.75108661181194
+      ],
+      [
+        0,
+        1,
+        13.481893809463092,
+        55.72829105048402,
+        33.57873793749902,
+        -23.031937134144627,
+        0.0,
+        40.71856787297935
+      ],
+      [
+        1,
+        -1,
+        0.34999999999999964,
+        1.4467479230535607,
+        -14.432731438480616,
+        5.934742505486587,
+        0.0,
+        15.605284533828147
+      ],
+      [
+        1,
+        0,
+        6.915946904731546,
+        28.587519486768787,
+        8.48030209133414,
+        -10.109136295341532,
+        0.0,
+        13.195080909114491
+      ],
+      [
+        1,
+        1,
+        13.481893809463092,
+        55.72829105048402,
+        31.3933356211489,
+        -26.153015096169653,
+        0.0,
+        40.859781204046776
+      ]
+    ],
+    "camera_matrix_world": [
+      [
+        -0.5735764363510459,
+        0.1981708153387359,
+        -0.7948197277438547,
+        -12.056220047661446
+      ],
+      [
+        -0.8191520442889919,
+        -0.1387606987533472,
+        0.556538764884036,
+        8.922004452948105
+      ],
+      [
+        0.0,
+        0.9702957262759965,
+        0.24192189559966773,
+        6.915946904731546
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "actual_apron_outer_radius_m": 93.49999237060547
+  },
+  "actual_selected_camera_name": "Mature whole | ground-safe fresh viewpoint",
+  "actual_projection_no_source_geometry_change": true
+}

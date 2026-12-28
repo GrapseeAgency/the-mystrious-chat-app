@@ -1,0 +1,137 @@
+{
+  "scope": "Fresh actual mature source grade material-field only, exact old terrain unchanged, old canopy projected shade proxy and real grass neighborhood, continuous organic soil tone and roughness over five source stages, exact outer seam material matching. Illustrative moisture/pigment, not empirical sample reflectance. Fine native shader may add true-scale aggregate normal (8\u201340mm physical noise, \u22641mm amplitude), no visible turf claim or native render.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-complete-adult-seasonal-source-assembly-v3/fresh-silk-complete-adult-seasonal-source-assembly.npz": "2e07498581d99240b83be56bc81f0987ebae4f6ad33a14f9aeee4972164aff32",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-adult-canopy-original-terminal-recovery-v1/fresh-silk-adult-canopy-original-terminal-recovery.npz": "ace1c6a06327d3a08828ec56fd2bdae58639cfb405370f1bd6e9aaf5ff7d45b9",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-graded-habitat-v4/fresh-silk-mature-graded-habitat.npz": "c8b7609a42df5374c657c1c4232f976966d6233e5b0f5a9f01e9e6979ca02c3a",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-graded-habitat-v4/fresh-silk-mature-graded-habitat-receipt.json": "976614db647d2b040871c18be106b06876fc06736985edcbe0eccf28fac29f82"
+  },
+  "actual_source_pass": true,
+  "actual_old_ground_vertices": 3937,
+  "actual_apron_vertices": 384,
+  "actual_original_outer_edge_count": 96,
+  "actual_source_rows": [
+    {
+      "source_frame": 451.0,
+      "actual_ground_col_min": [
+        0.09125791456665594,
+        0.06470872692281386,
+        0.03726741906267157
+      ],
+      "actual_ground_col_max": [
+        0.16482212631622684,
+        0.11193866649256029,
+        0.06566510035205482
+      ],
+      "actual_ground_roughness_range": [
+        0.6494031608174083,
+        0.7881102161437719
+      ],
+      "actual_apron_edge_material_exact": true,
+      "actual_canopy_shade_proxy_range": [
+        0.0,
+        0.9999999999995741
+      ]
+    },
+    {
+      "source_frame": 553.0,
+      "actual_ground_col_min": [
+        0.09263831391897862,
+        0.06557897331620688,
+        0.03773195640590754
+      ],
+      "actual_ground_col_max": [
+        0.16783635987003329,
+        0.11385810887615168,
+        0.06677939165175373
+      ],
+      "actual_ground_roughness_range": [
+        0.6646893096680841,
+        0.8033808477088704
+      ],
+      "actual_apron_edge_material_exact": true,
+      "actual_canopy_shade_proxy_range": [
+        0.0,
+        0.9999999999995668
+      ]
+    },
+    {
+      "source_frame": 650.0,
+      "actual_ground_col_min": [
+        0.09481682765565376,
+        0.06691979508356775,
+        0.03846342447747582
+      ],
+      "actual_ground_col_max": [
+        0.1724736422605047,
+        0.11681109715859997,
+        0.06849368595898284
+      ],
+      "actual_ground_roughness_range": [
+        0.6889730796129195,
+        0.8273660059177192
+      ],
+      "actual_apron_edge_material_exact": true,
+      "actual_canopy_shade_proxy_range": [
+        0.0,
+        0.9999999863015104
+      ]
+    },
+    {
+      "source_frame": 738.0,
+      "actual_ground_col_min": [
+        0.09537187321454837,
+        0.06732263925749536,
+        0.038660927994312026
+      ],
+      "actual_ground_col_max": [
+        0.1694594087066983,
+        0.11489165477500857,
+        0.06737939465928391
+      ],
+      "actual_ground_roughness_range": [
+        0.6950972692608421,
+        0.8132913883237665
+      ],
+      "actual_apron_edge_material_exact": true,
+      "actual_canopy_shade_proxy_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source_frame": 840.0,
+      "actual_ground_col_min": [
+        0.09072656710785143,
+        0.06437401678119191,
+        0.03708885487130728
+      ],
+      "actual_ground_col_max": [
+        0.16366280571860897,
+        0.11120041942194821,
+        0.06523652677524754
+      ],
+      "actual_ground_roughness_range": [
+        0.6435186674708472,
+        0.7821770621183752
+      ],
+      "actual_apron_edge_material_exact": true,
+      "actual_canopy_shade_proxy_range": [
+        0.0,
+        0.9999999999995511
+      ]
+    }
+  ],
+  "actual_archive_sha256": "eebf7987a9355749fef524dd9a3760a22411fbaa17ef5cf1779b731a8a6dd449",
+  "actual_archive_bytes": 360542,
+  "actual_array_hashes": {
+    "source_frames": "3b844822047a0c5fc07c4e9347c9b5e3e4e2d75b07b1a214e8bf4d9a820ecb80",
+    "actual_ground_base_color_linear": "c03f1054b93a94d7da5e749a045272bcd207058bf0859efddeabbf1d0a2c266c",
+    "actual_ground_roughness": "a9a0ba1e4b825d8903ee71f59498e074ec4cdb976cd33eadc4b15f039c1757bc",
+    "actual_distant_apron_base_color_linear": "b47b8cdd3df8a03b2752a90cdd3fe7b6a59c5bb3643c3a6062e2037f549d7fe9",
+    "actual_distant_apron_roughness": "8ab3ac154214544025174533f82a4ae19cf5e1e411825f55e01ea330cc122080",
+    "actual_ground_projected_canopy_shade_proxy": "6d0bcc41193273b16afaf9e39d43d67664d24b297d134e388b95ecf54b2b1a60",
+    "actual_ground_organic_neighborhood_proxy": "39cbaea053cf65c5421671a41166a6ed023da83e82fde54e697c9bfe5e75e2fc",
+    "actual_ground_existing_grass_neighborhood_proxy": "0f74116a9b33c311853e74655079977701126258e4f921d9742ff91ae745cff8"
+  }
+}

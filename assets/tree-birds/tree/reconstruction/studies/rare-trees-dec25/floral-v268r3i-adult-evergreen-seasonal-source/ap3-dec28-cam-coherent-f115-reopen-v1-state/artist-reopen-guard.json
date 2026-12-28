@@ -1,0 +1,27 @@
+{
+  "guard_proof": {
+    "guard": {
+      "as_bytes": 6442450944,
+      "blocked_syscalls": 21,
+      "cpus": [
+        0,
+        1
+      ],
+      "file_bytes": 100663296,
+      "socket_eperm_proofs": 3
+    },
+    "min_host_kib": 8524628,
+    "peak_rss_kib": 706204,
+    "rc": 0,
+    "seconds": 108.779
+  },
+  "native_receipt_sha256": "eef9b6202f391136c210ad16c30833b0fb1c08dd83de1bbbee0b78ac55e6eb50",
+  "native_reopen_sha256": "bbda5af67e6da94b222ceae82581db2bd8e748795f7636a36464d1b98169e0ec",
+  "native_runtime_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "native_sha256": "14f70c8b9ddd9200383131e7499654257531f821042460fb6c22f20d4306a4f5",
+  "previous_native_sha256": "254c4a61d67f4e099b054df6b49cc3dd6dd6a5949f1a8c400d56f5d075749e8f",
+  "scope": "distinct coherent Cam f115 independent stock; no art acceptance",
+  "source_contract_sha256": "6ba9f07dea580deb159f0d898794fbabfc7cd4e2060b0a84691880d82bdd060b",
+  "source_proof_sha256": "e9d221c05dc83c597a5686ed156c2494a2d4a90952374c5631b9a315dd391306",
+  "species": "camellia-japonica"
+}
