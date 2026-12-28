@@ -1,0 +1,491 @@
+{
+  "scope": "Representative actual complete mature Albizia green frost leaf falling source, original event artist frame held separate from physical seconds. True source wood capsules conservative swept spheres, exact original mature ground upper two fans for first landing. Estimated drag and wind, full leaf unchanged. Full all-actor release, actual foliage-to-foliage/surface grass, stable contact/restitution and native optics remain held.",
+  "source_hashes": {
+    "dec28-silk-fresh-mature-whole-canopy-common-subset-v4/fresh-silk-mature-whole-canopy-common-subset-source.npz": "f2d0528b4d8a043c7b444ec685b51db640dbe19988fef5e5bc54d1d13c15a90a",
+    "dec28-silk-fresh-mature-bipinnate-leaf-donors-v5/fresh-silk-mature-bipinnate-leaf-donors.npz": "43cd810e756e7b5c5f3bad2173a645c23fb18a4465e082d4bf8e337295f76f85",
+    "dec28-silk-fresh-mature-bipinnate-leaf-donors-v5/fresh-silk-mature-bipinnate-leaf-donors-receipt.json": "aedc3f1b96f3d290b3d577efc7a2ad41c37408ca33d3745a17f73acdbfe86aab",
+    "dec28-silk-fresh-complete-adult-seasonal-source-assembly-v3/fresh-silk-complete-adult-seasonal-source-assembly.npz": "2e07498581d99240b83be56bc81f0987ebae4f6ad33a14f9aeee4972164aff32"
+  },
+  "actual_selected_source_pass": true,
+  "actual_total_source_cohort": 2690,
+  "actual_candidate_count": 1082,
+  "actual_validated_representatives": 10,
+  "actual_rejected_candidates": [
+    [
+      1838,
+      "conservative other wood sweep"
+    ],
+    [
+      1837,
+      "conservative other wood sweep"
+    ],
+    [
+      1857,
+      "conservative other wood sweep"
+    ],
+    [
+      2030,
+      "conservative other wood sweep"
+    ],
+    [
+      2862,
+      "conservative other wood sweep"
+    ],
+    [
+      2847,
+      "conservative other wood sweep"
+    ],
+    [
+      1856,
+      "conservative other wood sweep"
+    ],
+    [
+      1836,
+      "conservative other wood sweep"
+    ],
+    [
+      517,
+      "conservative other wood sweep"
+    ],
+    [
+      1851,
+      "own source twig not finite release"
+    ],
+    [
+      1835,
+      "conservative other wood sweep"
+    ],
+    [
+      2020,
+      "conservative other wood sweep"
+    ],
+    [
+      2909,
+      "conservative other wood sweep"
+    ],
+    [
+      1853,
+      "conservative other wood sweep"
+    ],
+    [
+      667,
+      "conservative other wood sweep"
+    ],
+    [
+      2028,
+      "conservative other wood sweep"
+    ],
+    [
+      2012,
+      "conservative other wood sweep"
+    ],
+    [
+      2023,
+      "conservative other wood sweep"
+    ],
+    [
+      2017,
+      "conservative other wood sweep"
+    ],
+    [
+      2837,
+      "conservative other wood sweep"
+    ],
+    [
+      672,
+      "conservative other wood sweep"
+    ],
+    [
+      2016,
+      "conservative other wood sweep"
+    ],
+    [
+      486,
+      "conservative other wood sweep"
+    ],
+    [
+      2836,
+      "conservative other wood sweep"
+    ],
+    [
+      2839,
+      "conservative other wood sweep"
+    ],
+    [
+      1817,
+      "conservative other wood sweep"
+    ],
+    [
+      1811,
+      "conservative other wood sweep"
+    ],
+    [
+      485,
+      "conservative other wood sweep"
+    ],
+    [
+      1833,
+      "conservative other wood sweep"
+    ],
+    [
+      2021,
+      "conservative other wood sweep"
+    ],
+    [
+      2854,
+      "conservative other wood sweep"
+    ],
+    [
+      652,
+      "conservative other wood sweep"
+    ],
+    [
+      2025,
+      "conservative other wood sweep"
+    ],
+    [
+      676,
+      "conservative other wood sweep"
+    ],
+    [
+      1999,
+      "conservative other wood sweep"
+    ],
+    [
+      2856,
+      "conservative other wood sweep"
+    ],
+    [
+      1843,
+      "conservative other wood sweep"
+    ],
+    [
+      2852,
+      "conservative other wood sweep"
+    ],
+    [
+      2858,
+      "conservative other wood sweep"
+    ],
+    [
+      1815,
+      "conservative other wood sweep"
+    ],
+    [
+      1998,
+      "conservative other wood sweep"
+    ],
+    [
+      2859,
+      "conservative other wood sweep"
+    ],
+    [
+      862,
+      "conservative other wood sweep"
+    ],
+    [
+      1841,
+      "conservative other wood sweep"
+    ],
+    [
+      1839,
+      "conservative other wood sweep"
+    ],
+    [
+      510,
+      "conservative other wood sweep"
+    ],
+    [
+      1845,
+      "conservative other wood sweep"
+    ],
+    [
+      493,
+      "conservative other wood sweep"
+    ],
+    [
+      1846,
+      "conservative other wood sweep"
+    ],
+    [
+      1825,
+      "conservative other wood sweep"
+    ],
+    [
+      1847,
+      "conservative other wood sweep"
+    ],
+    [
+      1794,
+      "conservative other wood sweep"
+    ],
+    [
+      1989,
+      "conservative other wood sweep"
+    ],
+    [
+      2961,
+      "conservative other wood sweep"
+    ],
+    [
+      1809,
+      "conservative other wood sweep"
+    ],
+    [
+      515,
+      "conservative other wood sweep"
+    ],
+    [
+      491,
+      "conservative other wood sweep"
+    ],
+    [
+      2845,
+      "conservative other wood sweep"
+    ],
+    [
+      644,
+      "conservative other wood sweep"
+    ],
+    [
+      1993,
+      "conservative other wood sweep"
+    ]
+  ],
+  "rows": [
+    {
+      "source_actor_id": 2864,
+      "actual_parent_axis": 517,
+      "actual_original_event_artist_frame": 654.0871363109685,
+      "actual_selected_reference_source_frame": 650.0,
+      "physical_seconds_not_artist_frames": 4.455,
+      "actual_source_estimated_mass_kg": 0.0007096866585314275,
+      "actual_exact_donor_lamina_area_m2": 0.007448848336935043,
+      "actual_conservative_sphere_radius_m": 0.1869248108299575,
+      "actual_initial_own_parent_clearance_steps": 1,
+      "actual_other_wood_capsule_sweeps": 1287,
+      "actual_no_other_wood_contact": true,
+      "actual_true_final_ground_contact_minimum_m": 0.0,
+      "actual_final_world_source_sha256": "6b539cffe99d58a68346115666466be0319bf049affdccd1ec0bf4154099bbc1",
+      "actual_final_xy_m": [
+        -1.2065979528037374,
+        5.284267413033549
+      ]
+    },
+    {
+      "source_actor_id": 500,
+      "actual_parent_axis": 181,
+      "actual_original_event_artist_frame": 655.5991813299777,
+      "actual_selected_reference_source_frame": 650.0,
+      "physical_seconds_not_artist_frames": 4.8149999999999995,
+      "actual_source_estimated_mass_kg": 0.0010561928825452923,
+      "actual_exact_donor_lamina_area_m2": 0.013748961500823498,
+      "actual_conservative_sphere_radius_m": 0.2431413577165321,
+      "actual_initial_own_parent_clearance_steps": 1,
+      "actual_other_wood_capsule_sweeps": 9951,
+      "actual_no_other_wood_contact": true,
+      "actual_true_final_ground_contact_minimum_m": 0.0,
+      "actual_final_world_source_sha256": "78ead8b520baf136c1ebde892b2ebb28f76eceacce6eae69084bffe0f4c722ad",
+      "actual_final_xy_m": [
+        -0.48346541367072055,
+        4.053064558214086
+      ]
+    },
+    {
+      "source_actor_id": 2029,
+      "actual_parent_axis": 245,
+      "actual_original_event_artist_frame": 642.8978752707825,
+      "actual_selected_reference_source_frame": 650.0,
+      "physical_seconds_not_artist_frames": 4.14,
+      "actual_source_estimated_mass_kg": 0.0006768146177753806,
+      "actual_exact_donor_lamina_area_m2": 0.006851174868643284,
+      "actual_conservative_sphere_radius_m": 0.17034742458496618,
+      "actual_initial_own_parent_clearance_steps": 2,
+      "actual_other_wood_capsule_sweeps": 1564,
+      "actual_no_other_wood_contact": true,
+      "actual_true_final_ground_contact_minimum_m": 0.0,
+      "actual_final_world_source_sha256": "3cb78950e9e1ec08fad90e5220bd5933781083751baa8df89ceebbd75b7f9e65",
+      "actual_final_xy_m": [
+        -4.470492154154666,
+        2.5934975738742043
+      ]
+    },
+    {
+      "source_actor_id": 503,
+      "actual_parent_axis": 182,
+      "actual_original_event_artist_frame": 648.4724100488797,
+      "actual_selected_reference_source_frame": 650.0,
+      "physical_seconds_not_artist_frames": 4.59,
+      "actual_source_estimated_mass_kg": 0.0006768146177753806,
+      "actual_exact_donor_lamina_area_m2": 0.006851174868643284,
+      "actual_conservative_sphere_radius_m": 0.1703090567433377,
+      "actual_initial_own_parent_clearance_steps": 8,
+      "actual_other_wood_capsule_sweeps": 9588,
+      "actual_no_other_wood_contact": true,
+      "actual_true_final_ground_contact_minimum_m": 0.0,
+      "actual_final_world_source_sha256": "23e591e5dcbd182a40f2296f90c01b639e01b881f3294c3e7401c0dece8b44e5",
+      "actual_final_xy_m": [
+        -0.5596034004060921,
+        3.883189250324549
+      ]
+    },
+    {
+      "source_actor_id": 2000,
+      "actual_parent_axis": 236,
+      "actual_original_event_artist_frame": 646.5210172002488,
+      "actual_selected_reference_source_frame": 650.0,
+      "physical_seconds_not_artist_frames": 3.96,
+      "actual_source_estimated_mass_kg": 0.0006768146177753806,
+      "actual_exact_donor_lamina_area_m2": 0.006851174868643284,
+      "actual_conservative_sphere_radius_m": 0.170322783703928,
+      "actual_initial_own_parent_clearance_steps": 1,
+      "actual_other_wood_capsule_sweeps": 440,
+      "actual_no_other_wood_contact": true,
+      "actual_true_final_ground_contact_minimum_m": -4.336808689942018e-19,
+      "actual_final_world_source_sha256": "a2bac9b967a14901274879be81ec14cb4835216ddb2cff3adbcf4b1594a0b1bf",
+      "actual_final_xy_m": [
+        -3.858531936917887,
+        2.8292964979302218
+      ]
+    },
+    {
+      "source_actor_id": 675,
+      "actual_parent_axis": 244,
+      "actual_original_event_artist_frame": 651.4228348195522,
+      "actual_selected_reference_source_frame": 650.0,
+      "physical_seconds_not_artist_frames": 4.2299999999999995,
+      "actual_source_estimated_mass_kg": 0.0007096866585314275,
+      "actual_exact_donor_lamina_area_m2": 0.007448848336935043,
+      "actual_conservative_sphere_radius_m": 0.1869416356348166,
+      "actual_initial_own_parent_clearance_steps": 2,
+      "actual_other_wood_capsule_sweeps": 3760,
+      "actual_no_other_wood_contact": true,
+      "actual_true_final_ground_contact_minimum_m": 1.734723475976807e-18,
+      "actual_final_world_source_sha256": "f512741ee80da89efa674f1ea7fd44945f2a0b50ea68109f944f1745c5a18f29",
+      "actual_final_xy_m": [
+        -3.572787978279994,
+        2.4634321820414793
+      ]
+    },
+    {
+      "source_actor_id": 1812,
+      "actual_parent_axis": 176,
+      "actual_original_event_artist_frame": 649.3840096378309,
+      "actual_selected_reference_source_frame": 650.0,
+      "physical_seconds_not_artist_frames": 4.185,
+      "actual_source_estimated_mass_kg": 0.0005959885890595615,
+      "actual_exact_donor_lamina_area_m2": 0.005381610710173845,
+      "actual_conservative_sphere_radius_m": 0.15452691963967283,
+      "actual_initial_own_parent_clearance_steps": 2,
+      "actual_other_wood_capsule_sweeps": 5301,
+      "actual_no_other_wood_contact": true,
+      "actual_true_final_ground_contact_minimum_m": 0.0,
+      "actual_final_world_source_sha256": "e14a6bb2b3b0c1975410d15d71eb71b2e9460cb6dba711d3faa2465cee94d7fc",
+      "actual_final_xy_m": [
+        -0.9747411328508915,
+        4.284924666384762
+      ]
+    },
+    {
+      "source_actor_id": 492,
+      "actual_parent_axis": 179,
+      "actual_original_event_artist_frame": 654.6531644977431,
+      "actual_selected_reference_source_frame": 650.0,
+      "physical_seconds_not_artist_frames": 4.32,
+      "actual_source_estimated_mass_kg": 0.0007466463765129446,
+      "actual_exact_donor_lamina_area_m2": 0.008120843209326267,
+      "actual_conservative_sphere_radius_m": 0.17992417846591313,
+      "actual_initial_own_parent_clearance_steps": 1,
+      "actual_other_wood_capsule_sweeps": 2016,
+      "actual_no_other_wood_contact": true,
+      "actual_true_final_ground_contact_minimum_m": 0.0,
+      "actual_final_world_source_sha256": "bed2e1feec170f63674e24261c1d318fb0bc9172f126cc6ac8a0fe6a20854dfc",
+      "actual_final_xy_m": [
+        -0.013565704482031886,
+        3.2211496778541515
+      ]
+    },
+    {
+      "source_actor_id": 861,
+      "actual_parent_axis": 309,
+      "actual_original_event_artist_frame": 646.4716976155888,
+      "actual_selected_reference_source_frame": 650.0,
+      "physical_seconds_not_artist_frames": 4.2749999999999995,
+      "actual_source_estimated_mass_kg": 0.0005959885890595615,
+      "actual_exact_donor_lamina_area_m2": 0.005381610710173845,
+      "actual_conservative_sphere_radius_m": 0.15450193600291764,
+      "actual_initial_own_parent_clearance_steps": 1,
+      "actual_other_wood_capsule_sweeps": 1330,
+      "actual_no_other_wood_contact": true,
+      "actual_true_final_ground_contact_minimum_m": 0.0,
+      "actual_final_world_source_sha256": "d938792a0f6b7235da0fb405f542ce7dce83c2dd97241a2bda8975ca7e6a8f01",
+      "actual_final_xy_m": [
+        -4.0520533922445,
+        -0.07091096236069239
+      ]
+    },
+    {
+      "source_actor_id": 647,
+      "actual_parent_axis": 235,
+      "actual_original_event_artist_frame": 653.4885698129585,
+      "actual_selected_reference_source_frame": 650.0,
+      "physical_seconds_not_artist_frames": 3.96,
+      "actual_source_estimated_mass_kg": 0.0006768146177753806,
+      "actual_exact_donor_lamina_area_m2": 0.006851174868643284,
+      "actual_conservative_sphere_radius_m": 0.17033638224597525,
+      "actual_initial_own_parent_clearance_steps": 1,
+      "actual_other_wood_capsule_sweeps": 1320,
+      "actual_no_other_wood_contact": true,
+      "actual_true_final_ground_contact_minimum_m": 0.0,
+      "actual_final_world_source_sha256": "ab4acd440bd63a98d967deaa26338708825dcd66fa162ec3b40c6fce7f744e6e",
+      "actual_final_xy_m": [
+        -1.9943902857702718,
+        2.965114757214108
+      ]
+    }
+  ],
+  "actual_archive_sha256": "5bec5f7dc61c607088b22b5b461fd1eb39f0ac9157c10a0cae6723586fd828ca",
+  "actual_archive_bytes": 3651393,
+  "actual_array_hashes": {
+    "actor_2864_time_seconds": "8346c5f186cab074795b7350a547df4ceac6b80b64ce843c7ff7c6fe1461c00f",
+    "actor_2864_center_world": "65d814483bd86c9ad1d6532aaf7a30d8befc0341cac0b1a286d5d46cebd86822",
+    "actor_2864_rotation": "86c3e56f51c2cc09112b1cacf750e6f19397600d5fb36c960c054dca920eb1de",
+    "actor_2864_final_world": "6b539cffe99d58a68346115666466be0319bf049affdccd1ec0bf4154099bbc1",
+    "actor_500_time_seconds": "ac510a82a5851fdf84858c3dc9b407e422a7100b785089249825def5f70ffe87",
+    "actor_500_center_world": "c22f7e26c21725c2080e54ac0ab36d0be84987777edeb86ade93999d56579582",
+    "actor_500_rotation": "254c6b4fd141d83e6c1e8bdad38ccc4079cccc3fd0d452b1d3dd06d158cd2372",
+    "actor_500_final_world": "78ead8b520baf136c1ebde892b2ebb28f76eceacce6eae69084bffe0f4c722ad",
+    "actor_2029_time_seconds": "0dfb38e568401587d5d2cd28df453df40154e0d6aed0796ca2fd4bb18dce28bb",
+    "actor_2029_center_world": "57ebec229c7569b18e3d59c6d9ef8654a3294c5c004a8d0eb3bd25e41fe025e5",
+    "actor_2029_rotation": "3e0eeb4fb447a33c1ddf4ebfd3e81f804d9c27015f9df079e58e0936a4c3d5fd",
+    "actor_2029_final_world": "3cb78950e9e1ec08fad90e5220bd5933781083751baa8df89ceebbd75b7f9e65",
+    "actor_503_time_seconds": "d0bc8c19ff71f24e3bc87951ab9986f135cf8ea7fdfd498319f8f9547f7aca8a",
+    "actor_503_center_world": "ec2b4975dd7be07a6c42ea6be4137362566be03556fa7a20181c9c8adbe2cc03",
+    "actor_503_rotation": "d26436923fdcd1e8bfd53928ed00968b364579e0ea42f24b7a097f1f29d70a7e",
+    "actor_503_final_world": "23e591e5dcbd182a40f2296f90c01b639e01b881f3294c3e7401c0dece8b44e5",
+    "actor_2000_time_seconds": "bb8e451c887f872e6d05d3b330d0fede16d859d065bee8271f41b70cf115f84b",
+    "actor_2000_center_world": "2dcdcbb9e9e8f240232e8077ad0826f22d2c806128790e5402b35af33f292bf6",
+    "actor_2000_rotation": "f7b8c984dca4dd4f208c6210198f50011034553a2fe57555999d942a59869291",
+    "actor_2000_final_world": "a2bac9b967a14901274879be81ec14cb4835216ddb2cff3adbcf4b1594a0b1bf",
+    "actor_675_time_seconds": "845461b1fbf7f53ad19d7b858fec3f8a5377ee2c500688fdbb9a40b97648f9fa",
+    "actor_675_center_world": "2c1310cc35ded7470141258c4e601820389b46bf874d6ab282115b49d9908671",
+    "actor_675_rotation": "2046b9a478e6378030f174616c6c739e4f14e229d16eb759c50189c2255af6ff",
+    "actor_675_final_world": "f512741ee80da89efa674f1ea7fd44945f2a0b50ea68109f944f1745c5a18f29",
+    "actor_1812_time_seconds": "c7a1f31c0e995692178bc40eb7f4cd2c5e6eb9513cd135580b20cd4ae117a0d3",
+    "actor_1812_center_world": "e8763c3f3ecd26d1768e853f76f76e25a84d4645381b984f5b1c54b56c002de8",
+    "actor_1812_rotation": "997d6b49a0bb6f734a4a9e5d816b8ad5858a7e733af25d5deccb2ec13925d111",
+    "actor_1812_final_world": "e14a6bb2b3b0c1975410d15d71eb71b2e9460cb6dba711d3faa2465cee94d7fc",
+    "actor_492_time_seconds": "d01c96f53e5174199d8cbf48f265d452904a82ad229c91834bb718c564b2b375",
+    "actor_492_center_world": "cdd45c4992b702576a9106809d8eb4956db3ad9c5b27ded5132a3704f1c5153e",
+    "actor_492_rotation": "e4a930db1f2175fd46f67b27bb1b183b05bec537b933ee3e387f1e6da0cd5492",
+    "actor_492_final_world": "bed2e1feec170f63674e24261c1d318fb0bc9172f126cc6ac8a0fe6a20854dfc",
+    "actor_861_time_seconds": "f968aadbeed50753d13fb15537f9fece89b04c844500488b4d732e18a79f9cc8",
+    "actor_861_center_world": "8d91b99e0fdd991b2a5b7db2a68154ce549a7ab1584a85c547eb1df89f05306b",
+    "actor_861_rotation": "22905b99b792dfd58cb16a49113745d2b880f201055ae96adbbfb957d373f7e2",
+    "actor_861_final_world": "d938792a0f6b7235da0fb405f542ce7dce83c2dd97241a2bda8975ca7e6a8f01",
+    "actor_647_time_seconds": "bb8e451c887f872e6d05d3b330d0fede16d859d065bee8271f41b70cf115f84b",
+    "actor_647_center_world": "e7f286267a0446fbd2a182e865dad29bee5586706e2fe5f88bdfa65f95321ea0",
+    "actor_647_rotation": "1ee6bf8128b7de96f7f5a7d1403515de032f54d01529b17cfa1ad3068a11c7f2",
+    "actor_647_final_world": "ab4acd440bd63a98d967deaa26338708825dcd66fa162ec3b40c6fce7f744e6e"
+  }
+}

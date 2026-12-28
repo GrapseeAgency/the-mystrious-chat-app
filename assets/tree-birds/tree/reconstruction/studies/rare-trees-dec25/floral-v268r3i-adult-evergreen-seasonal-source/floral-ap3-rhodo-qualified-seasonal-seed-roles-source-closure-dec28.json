@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "bytes": 9655,
+      "path": "floral_ap3_rhodo_qualified_seasonal_seed_roles_dec28.py",
+      "sha256": "584a07f6eb7a9b23a5dced335e208e7060da22b65ac16bca8104200c9775af3b"
+    },
+    {
+      "bytes": 2880,
+      "path": "audit_floral_ap3_rhodo_qualified_seasonal_seed_roles_dec28.py",
+      "sha256": "67981877800979ce34250634dc060759436dae4d3e54b6b474dc4553d0e1247d"
+    },
+    {
+      "bytes": 45246,
+      "path": "floral-ap3-rhodo-qualified-seasonal-seed-roles-dec28-proof.json",
+      "sha256": "ebf358a4c22a063e16128cd39fad742b3a523f8c256f7e9ad9fbd766f53e0fcb"
+    }
+  ],
+  "scope": "Eight qualified actual reproductive donor role partition and all175 original site clocks, explicit continuous local exit; timed world/ground/native not accepted."
+}

@@ -1,0 +1,245 @@
+{
+  "scope": "Provisional J. cuspidifolia only, distinct real sessile lanceolate long-acuminate pinnule and narrowly winged adult rachilla source; diagnostic species traits https://www.scielo.br/j/bn/a/s97KmZMzn3tybqrjc78mX6v/ and https://www.worldfloraonline.org/taxon/wfo-0000778852. Exact original variant lengths/counts and actual direct basal-two-strip parent material source contact screen for sessile leaflets, closed topology; distal interorgan not tested. No old native recovery, distal interorgan, art/native claim.",
+  "source_hashes": {
+    "cerrado-jacaranda-study/v2-publish-source/cerrado-jacaranda-native-v2-dry-living-crown.author.json": "539a4c6aabd79b877c3fb2915fd41cd50673c32e545f7c31eb651651fd06abd3",
+    "cerrado-jacaranda-study/specimen.json": "03dfda00ed5fc1269b7255455e7bd1b78a3453370a2580f85f0e4a139c2620b3"
+  },
+  "actual_source_pass": true,
+  "actual_held": [],
+  "actual_archive_sha256": "cb5ddb030302984ad5bae06034839703f42d4ab8ecb433dd040e694cdd969cbc",
+  "actual_archive_bytes": 3554832,
+  "actual_array_hashes": {
+    "donor_2_vertices": "8b6757dae7ba9644910f28b6462c619ad2fcbad43b3d2e8fd7102a474597490d",
+    "donor_2_triangles": "69535d6a219a4bf2a59bf75f25d2dfcee1ffaea3c957293f8c1da7b072d0cbb8",
+    "donor_2_material_indices": "6a936f6860ea6ee5b3f8d6d9490d658069963c9835144b1ca1bca9d9223c4869",
+    "donor_2_group_ranges": "92054767c4040ced22560d42b10610a066754a7c18334390395a61cd857127bb",
+    "donor_2_group_roles": "11dd59e22c7a9b73427163454277a69242f3325959a6550c40fb49b1e60aa67e",
+    "donor_3_vertices": "0efe0abf2486689a07e54db071d9de0922ece1283113b02e1d571e3e125c8e5f",
+    "donor_3_triangles": "69535d6a219a4bf2a59bf75f25d2dfcee1ffaea3c957293f8c1da7b072d0cbb8",
+    "donor_3_material_indices": "6a936f6860ea6ee5b3f8d6d9490d658069963c9835144b1ca1bca9d9223c4869",
+    "donor_3_group_ranges": "92054767c4040ced22560d42b10610a066754a7c18334390395a61cd857127bb",
+    "donor_3_group_roles": "11dd59e22c7a9b73427163454277a69242f3325959a6550c40fb49b1e60aa67e",
+    "donor_4_vertices": "16632ef18e731b33e1149be62c979c74c1338ea3cdb7a8be568f77a36e119610",
+    "donor_4_triangles": "000280337967c7bbb184d39f2f91d84dc4100939700b3edcccbe3d882861e2e0",
+    "donor_4_material_indices": "390e93e1dd2184cc53a1524384ca4d6b041f53655931f8db25636b33a1fef518",
+    "donor_4_group_ranges": "a77560e17b299731ae16e120eba00d892d1e436ff919780831977244549da68c",
+    "donor_4_group_roles": "d67ac6e065fdd06db53059f3cb7ef1dd6ccef30a66ae52f08e7e7604160d7178",
+    "donor_5_vertices": "67d4a33c80a61011ecd3c85c5ef2206628cb8c0296ade66f8091360497aee2d7",
+    "donor_5_triangles": "2b422bb903b947148bea12e1f5a54d71ce498e31f566b4f51da30bb1872a5111",
+    "donor_5_material_indices": "0f3e0d88b688c09c9cc56e84024db850539fff74bb566a5bb897feb945b9ce41",
+    "donor_5_group_ranges": "0eef2de1bb9215f3050c4d7f1d44654f0d6dd3833d7848c9e06fcc060976ffab",
+    "donor_5_group_roles": "e3207d3ffd91298bc18debfda5c9ae7bae9d53610fb311c65da5d833237d2da3",
+    "donor_6_vertices": "f82e96c401131d8f2c2130f68aaaad145be8d99dfd28e08df898cc73338fa0ae",
+    "donor_6_triangles": "e20bb4add16c06a909b4c19b5658bca5456a8f7464ebcad9644aff231f19e259",
+    "donor_6_material_indices": "f4ac84b8946ca8c2b468c72799876b7a1cccebd6a2dbf359b59110a937a2b825",
+    "donor_6_group_ranges": "7d663fcf95ed7b9bd2c11c805c44de567a761c3d896267724a36cf818f9f101c",
+    "donor_6_group_roles": "3c0107b3ad52c4195236fc5876c43b280132b4a383b83ef1b3dec13082739085"
+  },
+  "rows": [
+    {
+      "variant": 2,
+      "actual_old_source_traits": {
+        "pinna_pairs": 9,
+        "leaflet_pairs_per_pinna": 15,
+        "rachis_length_m": 0.2810110888972058
+      },
+      "actual_fresh_donor_leaflet_count": 540,
+      "actual_fresh_pinna_count": 18,
+      "actual_base_petiolar_radius_m": 0.0015455609889346317,
+      "actual_primary_petiole_length_m": 0.039849735708915444,
+      "actual_vertices": 49254,
+      "actual_triangles": 96272,
+      "actual_direct_parent_checks": {
+        "winged pinna to true primary rachis": [
+          18,
+          4505,
+          18
+        ],
+        "sessile leaflet to actual winged pinna": [
+          540,
+          244975,
+          540
+        ]
+      },
+      "actual_direct_parent_basal_two_strip_screen_only": true,
+      "actual_bounds_m": [
+        [
+          -0.1089140996336937,
+          -0.00011602584709180519,
+          -0.0015411997446790338
+        ],
+        [
+          0.10592448711395264,
+          0.30596086382865906,
+          0.029745128005743027
+        ]
+      ],
+      "actual_vertex_sha256": "8b6757dae7ba9644910f28b6462c619ad2fcbad43b3d2e8fd7102a474597490d",
+      "actual_face_sha256": "69535d6a219a4bf2a59bf75f25d2dfcee1ffaea3c957293f8c1da7b072d0cbb8"
+    },
+    {
+      "variant": 3,
+      "actual_old_source_traits": {
+        "pinna_pairs": 9,
+        "leaflet_pairs_per_pinna": 15,
+        "rachis_length_m": 0.3870867079114254
+      },
+      "actual_fresh_donor_leaflet_count": 540,
+      "actual_fresh_pinna_count": 18,
+      "actual_base_petiolar_radius_m": 0.0021289768935128395,
+      "actual_primary_petiole_length_m": 0.0386384586170555,
+      "actual_vertices": 49254,
+      "actual_triangles": 96272,
+      "actual_direct_parent_checks": {
+        "winged pinna to true primary rachis": [
+          18,
+          4311,
+          18
+        ],
+        "sessile leaflet to actual winged pinna": [
+          540,
+          247963,
+          540
+        ]
+      },
+      "actual_direct_parent_basal_two_strip_screen_only": true,
+      "actual_bounds_m": [
+        [
+          -0.1465873122215271,
+          -0.0001648038305575028,
+          -0.002122588688507676
+        ],
+        [
+          0.14081214368343353,
+          0.41750508546829224,
+          0.030033845454454422
+        ]
+      ],
+      "actual_vertex_sha256": "0efe0abf2486689a07e54db071d9de0922ece1283113b02e1d571e3e125c8e5f",
+      "actual_face_sha256": "69535d6a219a4bf2a59bf75f25d2dfcee1ffaea3c957293f8c1da7b072d0cbb8"
+    },
+    {
+      "variant": 4,
+      "actual_old_source_traits": {
+        "pinna_pairs": 10,
+        "leaflet_pairs_per_pinna": 13,
+        "rachis_length_m": 0.3968954138954931
+      },
+      "actual_fresh_donor_leaflet_count": 520,
+      "actual_fresh_pinna_count": 20,
+      "actual_base_petiolar_radius_m": 0.002182924776425212,
+      "actual_primary_petiole_length_m": 0.02344566261146979,
+      "actual_vertices": 47522,
+      "actual_triangles": 92880,
+      "actual_direct_parent_checks": {
+        "winged pinna to true primary rachis": [
+          20,
+          4997,
+          20
+        ],
+        "sessile leaflet to actual winged pinna": [
+          520,
+          238769,
+          520
+        ]
+      },
+      "actual_direct_parent_basal_two_strip_screen_only": true,
+      "actual_bounds_m": [
+        [
+          -0.14466021955013275,
+          -0.0002770582213997841,
+          -0.0021652712021023035
+        ],
+        [
+          0.15262219309806824,
+          0.42032426595687866,
+          0.03004153072834015
+        ]
+      ],
+      "actual_vertex_sha256": "16632ef18e731b33e1149be62c979c74c1338ea3cdb7a8be568f77a36e119610",
+      "actual_face_sha256": "000280337967c7bbb184d39f2f91d84dc4100939700b3edcccbe3d882861e2e0"
+    },
+    {
+      "variant": 5,
+      "actual_old_source_traits": {
+        "pinna_pairs": 8,
+        "leaflet_pairs_per_pinna": 12,
+        "rachis_length_m": 0.2852100827566676
+      },
+      "actual_fresh_donor_leaflet_count": 384,
+      "actual_fresh_pinna_count": 16,
+      "actual_base_petiolar_radius_m": 0.0015686554551616718,
+      "actual_primary_petiole_length_m": 0.031192850071522213,
+      "actual_vertices": 35146,
+      "actual_triangles": 68688,
+      "actual_direct_parent_checks": {
+        "winged pinna to true primary rachis": [
+          16,
+          4350,
+          16
+        ],
+        "sessile leaflet to actual winged pinna": [
+          384,
+          174426,
+          384
+        ]
+      },
+      "actual_direct_parent_basal_two_strip_screen_only": true,
+      "actual_bounds_m": [
+        [
+          -0.11134623736143112,
+          -0.00015017388795968145,
+          -0.0015614505391567945
+        ],
+        [
+          0.10850443691015244,
+          0.3103525936603546,
+          0.02955235354602337
+        ]
+      ],
+      "actual_vertex_sha256": "67d4a33c80a61011ecd3c85c5ef2206628cb8c0296ade66f8091360497aee2d7",
+      "actual_face_sha256": "2b422bb903b947148bea12e1f5a54d71ce498e31f566b4f51da30bb1872a5111"
+    },
+    {
+      "variant": 6,
+      "actual_old_source_traits": {
+        "pinna_pairs": 10,
+        "leaflet_pairs_per_pinna": 11,
+        "rachis_length_m": 0.29754127997950486
+      },
+      "actual_fresh_donor_leaflet_count": 440,
+      "actual_fresh_pinna_count": 20,
+      "actual_base_petiolar_radius_m": 0.0016364770398872765,
+      "actual_primary_petiole_length_m": 0.028932285136957937,
+      "actual_vertices": 40322,
+      "actual_triangles": 78800,
+      "actual_direct_parent_checks": {
+        "winged pinna to true primary rachis": [
+          20,
+          4840,
+          20
+        ],
+        "sessile leaflet to actual winged pinna": [
+          440,
+          202424,
+          440
+        ]
+      },
+      "actual_direct_parent_basal_two_strip_screen_only": true,
+      "actual_bounds_m": [
+        [
+          -0.11614448577165604,
+          -0.0001687820185907185,
+          -0.0016277498798444867
+        ],
+        [
+          0.11191481351852417,
+          0.3194539248943329,
+          0.029335252940654755
+        ]
+      ],
+      "actual_vertex_sha256": "f82e96c401131d8f2c2130f68aaaad145be8d99dfd28e08df898cc73338fa0ae",
+      "actual_face_sha256": "e20bb4add16c06a909b4c19b5658bca5456a8f7464ebcad9644aff231f19e259"
+    }
+  ]
+}

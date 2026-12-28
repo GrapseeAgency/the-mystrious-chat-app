@@ -1,0 +1,724 @@
+{
+  "scope": "Fresh adult leafy whole diagnostic; root/whole-collision/art hold, not whole seasonal native.",
+  "actual_fresh_native_author_pass": true,
+  "actual_master_sha256": "7897b1c0008fb378da84233b3815766255df66486fd7f4f40b89e1ee374895a4",
+  "actual_master_bytes": 9272898,
+  "actual_source_input_sha256": "2e07498581d99240b83be56bc81f0987ebae4f6ad33a14f9aeee4972164aff32",
+  "actual_source_receipt_sha256": "22c016ec120306390117e76bb739c3ce5348d08abe303ca8d5d92561cb238992",
+  "actual_original_camera_witness": [
+    {
+      "frame": 1,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 15,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 30,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 48,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 70,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 90,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 108,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 132,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 154,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 175,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 198,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 220,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 245,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 270,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 290,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 315,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 338,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 362,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 380,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 401,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 425,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 451,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 462,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 474,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 486,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 498,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 510,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 522,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 534,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 546,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 558,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 570,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 582,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 594,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 606,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 618,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 630,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 642,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 654,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 666,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 678,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 690,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 702,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 714,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 726,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 738,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 750,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 762,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 774,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 786,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 798,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 810,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 822,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 834,
+      "source_camera_stat_max_error_m": 0.0
+    },
+    {
+      "frame": 840,
+      "source_camera_stat_max_error_m": 0.0
+    }
+  ],
+  "actual_stock_observations": {
+    "actual_exact_wood_source_axes": 576,
+    "actual_hidden_original_basal_axis_count": 7,
+    "actual_diagnostic_prior_root_candidate": true,
+    "actual_exact_original_grade": true,
+    "actual_true_compound_leaf_instances": 2690,
+    "actual_shared_distal_mesh_count": 5,
+    "actual_unique_adaptive_root_patch_count": 2690,
+    "actual_pose_max_abs_error": 3.5762786865234375e-07,
+    "actual_camera_matrix": [
+      [
+        0.9975589513778687,
+        0.011006082408130169,
+        -0.06895631551742554,
+        -1.6580815315246582
+      ],
+      [
+        -0.06982913613319397,
+        0.15722975134849548,
+        -0.9850901961326599,
+        -19.29642677307129
+      ],
+      [
+        1.2395431348011243e-09,
+        0.9875007271766663,
+        0.15761449933052063,
+        6.218733787536621
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "actual_camera_ortho_m": 15.904711723327637,
+    "actual_original_camera_signature": [
+      {
+        "owner": "object",
+        "path": "location",
+        "index": 0,
+        "co": "1f81536989e706a34c8cb845c39e830c2e3fe6fae5b4ed825ae91e0d624d276f",
+        "left": "49d8b777cb38c1e7132cce4cf4eff9b019306517da0ca47b0bd2e2f28d9a49cb",
+        "right": "6e8e63713bbc8d79858e79200d0fb8aac2e17268075e8d1b97b488d08f40249b",
+        "interpolation": [
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER"
+        ]
+      },
+      {
+        "owner": "object",
+        "path": "location",
+        "index": 1,
+        "co": "2c1994ae9e16425acd4031c9e8e2a3b787f0d9b80252d217b552b559ccf64a9a",
+        "left": "c3f2dc12de58bdabc00877365bde748fd991df951c5616a06247c27a0f26074d",
+        "right": "725171d5c743bedb4a264e9fc8341becbf058a05447a5417260a2d1efea99d80",
+        "interpolation": [
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER"
+        ]
+      },
+      {
+        "owner": "object",
+        "path": "location",
+        "index": 2,
+        "co": "26cbf8e9f843b0153573a8c85ce788b39854f0e325cc95a4d523b3e00292fa95",
+        "left": "5af6842305f51d59ca1f737a8b8ef49e70f1343ed64b00f31d8c9fa246b8645c",
+        "right": "6613e9cba401c6af0849a86745f155af3c6c3325f968c2944a3cf6a63f6e44d2",
+        "interpolation": [
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER"
+        ]
+      },
+      {
+        "owner": "object",
+        "path": "rotation_euler",
+        "index": 0,
+        "co": "13ae38f51941172f97db2f98140d0089e7b939125187d6990e786ec2f3209f7f",
+        "left": "639c84fa578010fa55db3951c1d1449ffe0a376aeebcf9617ae44722de2d1c6c",
+        "right": "485616f63d6f5d0e641283181f26efd75ef98de95b86936e417fba203bc80a5b",
+        "interpolation": [
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER"
+        ]
+      },
+      {
+        "owner": "object",
+        "path": "rotation_euler",
+        "index": 1,
+        "co": "56bc685249e65c6bb6f61a34e75fa1b96273d5407bca664407af320467d8d3d3",
+        "left": "27b195e1642f769443257c53137ec9827c5fa82b67e4569fe8eb69395af96688",
+        "right": "8fe53baac52129552f47ea6e473f13320352d52f177250733a683da7fb1a1b54",
+        "interpolation": [
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER"
+        ]
+      },
+      {
+        "owner": "object",
+        "path": "rotation_euler",
+        "index": 2,
+        "co": "5bc9cc322087f9c6dc4c2eeb632998dfbc84a2f11dfc93cfcc32347558ee86a5",
+        "left": "6cf34c5a5be3bbca395831d2805233db7a758eae03b79b42e8ed1d74c8814ef6",
+        "right": "216b8d8ab426270562b442cee90e72ecb17537e34e0a71480a1dc002160ed49b",
+        "interpolation": [
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER"
+        ]
+      },
+      {
+        "owner": "data",
+        "path": "ortho_scale",
+        "index": 0,
+        "co": "64be2c7957b847319740cf3807b4a34e1e9388aff87ef4a3bf7935899f7661e3",
+        "left": "ec487681c3b82719eb62be001871b7ee4679170d561f8a0e440f7f49a1642331",
+        "right": "7a89712dfff79687f4739a69129511967ec4e4f841b611335f8a4ce1672b1eb6",
+        "interpolation": [
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER",
+          "BEZIER"
+        ]
+      }
+    ]
+  }
+}

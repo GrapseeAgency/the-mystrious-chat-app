@@ -1,0 +1,70 @@
+{
+  "scope": "f85 and f145 complete sample assembly qualified; prior f115 V4 separate; f188 final changed-only 150s source timeout exit124 no final receipt, prior V6 broad held retained; no native or continuous acceptance",
+  "files": [
+    {
+      "path": "floral_ap3_camellia_coherent_stage_final_assembly_dec28.py",
+      "bytes": 1908,
+      "sha256": "88b27a13ef6a233ae99079469941962812730ae8f3e86f1737a7f14ed19182bb"
+    },
+    {
+      "path": "audit_floral_ap3_camellia_coherent_stage_final_assembly_dec28.py",
+      "bytes": 4430,
+      "sha256": "df7f63c1249bd5ccdd05e37869671493f9c5ed137f1a3e413080121e08e1557a"
+    },
+    {
+      "path": "floral_ap3_camellia_coherent_stage_petiole_rest_dec28.py",
+      "bytes": 1914,
+      "sha256": "b0f1c3f62994443f354f2b1b04a4ee11df1c5fab58644df208f5eff7fa0bb377"
+    },
+    {
+      "path": "floral_ap3_camellia_pioneer_mixed_collar_mount_v2_dec28.py",
+      "bytes": 2966,
+      "sha256": "4dabcda0ac84e9faf83c0c02adf1a5cba4a7fd326a50ed3e2d6c947eeca91a22"
+    },
+    {
+      "path": "floral_ap3_camellia_coherent_young_stage_source_v6_dec28.py",
+      "bytes": 9391,
+      "sha256": "6edd1b9e3ea40d32ac7748491ec6ab8186212058b8f5e421f84f9126f074b759"
+    },
+    {
+      "path": "audit_floral_ap3_camellia_coherent_young_stage_v6_dec28.py",
+      "bytes": 5055,
+      "sha256": "1e9242b6ae07383c2a06094eaa82442246f20a17037559b4d0acb26f414715c0"
+    },
+    {
+      "path": "floral-ap3-camellia-coherent-stage-f85-site3802-rest-dec28-proof.json",
+      "bytes": 14272,
+      "sha256": "21933d7083cb316320f8ce434dc82c2a20d15507eceb92466232b14f805175a2"
+    },
+    {
+      "path": "floral-ap3-camellia-coherent-stage-f145-site3773-rest-dec28-proof.json",
+      "bytes": 29328,
+      "sha256": "5c2f09f153f77ed0c890564f47820d7c539fe7a8b110b1f600544fd2915a2574"
+    },
+    {
+      "path": "floral-ap3-camellia-coherent-stage-f85-final-assembly-dec28-proof.json",
+      "bytes": 7259,
+      "sha256": "0351ab33f76d7e9326d8087b96ca665ea18e18324c87029d8bd57bc06d2b4c0d"
+    },
+    {
+      "path": "floral-ap3-camellia-coherent-stage-f145-final-assembly-dec28-proof.json",
+      "bytes": 20200,
+      "sha256": "a6b188f2eb13136e6b34a0dfa8f849e13d10095bc00334d48af4efabdeaa72c4"
+    },
+    {
+      "path": "floral-ap3-camellia-coherent-stage-f85-final-site3802-dec28-proof.json",
+      "bytes": 429,
+      "sha256": "939b9d688bcabfe54370211cae8463e15edbc77547b4d872f9e4f6a5ce95b4a9"
+    },
+    {
+      "path": "floral-ap3-camellia-coherent-stage-f145-final-site3773-dec28-proof.json",
+      "bytes": 429,
+      "sha256": "5be370ab22f6d127488ad7a6e5162d50bac8ad7fbec531c1498f15c48883d757"
+    },
+    {
+      "path": "floral-ap3-camellia-coherent-stage-f188-v6-full-held-dec28.log",
+      "bytes": 426,
+      "sha256": "4d45cb294434814de424439100528bca3637ea741a1bf9142617517cfda54b0a"
+    }
+  ]
+}

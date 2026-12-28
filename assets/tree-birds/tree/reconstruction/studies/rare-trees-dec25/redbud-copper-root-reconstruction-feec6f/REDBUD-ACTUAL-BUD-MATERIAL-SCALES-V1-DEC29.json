@@ -1,0 +1,1507 @@
+{
+  "actualClosedScaleDirectedEdgeFaults": [],
+  "actualNewBudXYZSHA256": "2f85aced918b21eabb3293adc0148f1cc8b3580d64bc4d811f5b9f2acde454e6",
+  "actualNewFaceCount": 192,
+  "actualNewVertexCount": 140,
+  "actualOldDecorativeTubeVertexCount": 60,
+  "actualOriginalActorTimingUntouched": true,
+  "actualOriginalBodyExact": true,
+  "actualOriginalBodyFaceCount": 90,
+  "actualOriginalBodyVertexCount": 99,
+  "actualOriginalBudXYZSHA256": "2721e735abd0a15ba0bf781c3539512408655f88edf6ab8d296bb85d21768cda",
+  "actualRootMaterialStationCount": 15,
+  "actualScaleRows": [
+    {
+      "actualMaterialRows": [
+        {
+          "actualLowerLiftM": 0.0,
+          "actualMaterialWeights": [
+            0.2405343566642717,
+            0.7375597564371292,
+            0.02190588689859909
+          ],
+          "actualOriginalFacetIDs": [
+            32,
+            22,
+            33
+          ],
+          "actualScaleStation": [
+            0.00108,
+            10.759465643335728
+          ],
+          "actualUpperThicknessM": 6.48e-05
+        },
+        {
+          "actualLowerLiftM": 2.2032000000000005e-05,
+          "actualMaterialWeights": [
+            0.5345207925872693,
+            0.07886467537553565,
+            0.3866145320371951
+          ],
+          "actualOriginalFacetIDs": [
+            32,
+            22,
+            33
+          ],
+          "actualScaleStation": [
+            0.001505952,
+            10.46547920741273
+          ],
+          "actualUpperThicknessM": 6.48e-05
+        },
+        {
+          "actualLowerLiftM": 3.12924201484434e-05,
+          "actualMaterialWeights": [
+            0.4600922905048822,
+            0.0,
+            0.5399077094951178
+          ],
+          "actualOriginalFacetIDs": [
+            32,
+            22,
+            33
+          ],
+          "actualScaleStation": [
+            0.0016849867895365723,
+            10.539907709495118
+          ],
+          "actualUpperThicknessM": 6.48e-05
+        },
+        {
+          "actualLowerLiftM": 5.908653328374192e-05,
+          "actualMaterialWeights": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "actualOriginalFacetIDs": [
+            32,
+            22,
+            33
+          ],
+          "actualScaleStation": [
+            0.002222339643485677,
+            11.0
+          ],
+          "actualUpperThicknessM": 6.48e-05
+        },
+        {
+          "actualLowerLiftM": 0.0,
+          "actualMaterialWeights": [
+            0.0,
+            0.9780941131014009,
+            0.02190588689859909
+          ],
+          "actualOriginalFacetIDs": [
+            32,
+            22,
+            33
+          ],
+          "actualScaleStation": [
+            0.00108,
+            11.0
+          ],
+          "actualUpperThicknessM": 6.48e-05
+        },
+        {
+          "actualLowerLiftM": 4.7304000000000007e-05,
+          "actualMaterialWeights": [
+            0.19504319853912144,
+            0.6685971085958915,
+            0.13635969286498711
+          ],
+          "actualOriginalFacetIDs": [
+            32,
+            33,
+            43
+          ],
+          "actualScaleStation": [
+            0.001994544,
+            10.668597108595891
+          ],
+          "actualUpperThicknessM": 6.48e-05
+        },
+        {
+          "actualLowerLiftM": 5.908653328374192e-05,
+          "actualMaterialWeights": [
+            0.0,
+            0.8917775840358324,
+            0.10822241596416768
+          ],
+          "actualOriginalFacetIDs": [
+            32,
+            33,
+            43
+          ],
+          "actualScaleStation": [
+            0.002222339643485677,
+            10.891777584035832
+          ],
+          "actualUpperThicknessM": 6.48e-05
+        },
+        {
+          "actualLowerLiftM": 2.8046684759236322e-05,
+          "actualMaterialWeights": [
+            0.5138208560584461,
+            0.0,
+            0.48617914394155387
+          ],
+          "actualOriginalFacetIDs": [
+            22,
+            23,
+            34
+          ],
+          "actualScaleStation": [
+            0.0016222359053452355,
+            11.486179143941554
+          ],
+          "actualUpperThicknessM": 6.48e-05
+        },
+        {
+          "actualLowerLiftM": 2.2032000000000005e-05,
+          "actualMaterialWeights": [
+            0.4654792074127343,
+            0.1479062605500706,
+            0.3866145320371951
+          ],
+          "actualOriginalFacetIDs": [
+            22,
+            23,
+            34
+          ],
+          "actualScaleStation": [
+            0.001505952,
+            11.534520792587266
+          ],
+          "actualUpperThicknessM": 6.48e-05
+        },
+        {
+          "actualLowerLiftM": 0.0,
+          "actualMaterialWeights": [
+            0.7594656433357319,
+            0.21862846976566905,
+            0.02190588689859909
+          ],
+          "actualOriginalFacetIDs": [
+            22,
+            23,
+            34
+          ],
+          "actualScaleStation": [
+            0.00108,
+            11.240534356664268
+          ],
+          "actualUpperThicknessM": 6.48e-05
+        },
+        {
+          "actualLowerLiftM": 0.0,
+          "actualMaterialWeights": [
+            0.9780941131014009,
+            0.0,
+            0.021905886898599094
+          ],
+          "actualOriginalFacetIDs": [
+            22,
+            23,
+            34
+          ],
+          "actualScaleStation": [
+            0.00108,
+            11.0219058868986
+          ],
+          "actualUpperThicknessM": 6.48e-05
+        },
+        {
+          "actualLowerLiftM": 5.908653328374192e-05,
+          "actualMaterialWeights": [
+            0.0,
+            0.10822241596416404,
+            0.8917775840358361
+          ],
+          "actualOriginalFacetIDs": [
+            22,
+            34,
+            33
+          ],
+          "actualScaleStation": [
+            0.002222339643485677,
+            11.108222415964164
+          ],
+          "actualUpperThicknessM": 6.48e-05
+        },
+        {
+          "actualLowerLiftM": 4.7304000000000007e-05,
+          "actualMaterialWeights": [
+            0.19504319853912144,
+            0.33140289140410495,
+            0.47355391005677366
+          ],
+          "actualOriginalFacetIDs": [
+            22,
+            34,
+            33
+          ],
+          "actualScaleStation": [
+            0.001994544,
+            11.331402891404105
+          ],
+          "actualUpperThicknessM": 6.48e-05
+        },
+        {
+          "actualLowerLiftM": 6.48e-05,
+          "actualMaterialWeights": [
+            0.0,
+            0.919820327272969,
+            0.08017967272703097
+          ],
+          "actualOriginalFacetIDs": [
+            43,
+            33,
+            44
+          ],
+          "actualScaleStation": [
+            0.0023328,
+            10.999999999999998
+          ],
+          "actualUpperThicknessM": 6.48e-05
+        },
+        {
+          "actualLowerLiftM": 6.236847763934704e-05,
+          "actualMaterialWeights": [
+            0.9539429846345396,
+            0.0,
+            0.04605701536546036
+          ],
+          "actualOriginalFacetIDs": [
+            33,
+            34,
+            45
+          ],
+          "actualScaleStation": [
+            0.0022857905676940426,
+            11.046057015365461
+          ],
+          "actualUpperThicknessM": 6.48e-05
+        }
+      ],
+      "actualNewFaceRange": [
+        90,
+        132
+      ],
+      "actualNewVertexRange": [
+        99,
+        129
+      ],
+      "actualOriginalAxialLengthM": 0.0012527999999999999,
+      "actualOriginalDecorativeTubeVertexIDs": [
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "actualOriginalRootCenter": [
+        0.0012169464257517837,
+        -1.376428539288238e-20,
+        0.00108
+      ],
+      "actualOriginalTipCenter": [
+        0.0008808541348929856,
+        -7.424800345291228e-05,
+        0.0023328
+      ],
+      "actualOriginalTubeTipRadiusAsScaleThicknessM": 6.48e-05,
+      "actualScaleHalfChartWidth": 0.5345207925872683,
+      "actualSourceChartCoverageError": 0.0,
+      "scale": 0
+    },
+    {
+      "actualMaterialRows": [
+        {
+          "actualLowerLiftM": 1.614462781622741e-05,
+          "actualMaterialWeights": [
+            0.0,
+            0.29780204513934494,
+            0.7021979548606551
+          ],
+          "actualOriginalFacetIDs": [
+            25,
+            26,
+            37
+          ],
+          "actualScaleStation": [
+            0.00187452947111373,
+            4.0
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 2.2032e-05,
+          "actualMaterialWeights": [
+            0.07129924161336199,
+            0.12904567151026225,
+            0.7996550868763758
+          ],
+          "actualOriginalFacetIDs": [
+            25,
+            26,
+            37
+          ],
+          "actualScaleStation": [
+            0.001988352,
+            3.928700758386638
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 3.180631372615493e-05,
+          "actualMaterialWeights": [
+            0.0,
+            0.038544953236843815,
+            0.9614550467631562
+          ],
+          "actualOriginalFacetIDs": [
+            25,
+            26,
+            37
+          ],
+          "actualScaleStation": [
+            0.002177322065372329,
+            4.0
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 2.6195758600854862e-05,
+          "actualMaterialWeights": [
+            0.13141976978657072,
+            0.0,
+            0.8685802302134292
+          ],
+          "actualOriginalFacetIDs": [
+            26,
+            27,
+            38
+          ],
+          "actualScaleStation": [
+            0.002068851332949861,
+            4.868580230213429
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 2.2032e-05,
+          "actualMaterialWeights": [
+            0.10104701535904859,
+            0.09929789776457565,
+            0.7996550868763758
+          ],
+          "actualOriginalFacetIDs": [
+            26,
+            27,
+            38
+          ],
+          "actualScaleStation": [
+            0.001988352,
+            4.898952984640951
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 0.0,
+          "actualMaterialWeights": [
+            0.3678663775789843,
+            0.19718718068323593,
+            0.43494644173777974
+          ],
+          "actualOriginalFacetIDs": [
+            26,
+            27,
+            38
+          ],
+          "actualScaleStation": [
+            0.0015624,
+            4.632133622421016
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 0.0,
+          "actualMaterialWeights": [
+            0.5650535582622203,
+            0.0,
+            0.43494644173777974
+          ],
+          "actualOriginalFacetIDs": [
+            26,
+            27,
+            38
+          ],
+          "actualScaleStation": [
+            0.0015624,
+            4.43494644173778
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 0.0,
+          "actualMaterialWeights": [
+            0.5650535582622203,
+            0.19552012060657376,
+            0.239426321131206
+          ],
+          "actualOriginalFacetIDs": [
+            26,
+            38,
+            37
+          ],
+          "actualScaleStation": [
+            0.0015624,
+            4.195520120606574
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 3.413480914581086e-05,
+          "actualMaterialWeights": [
+            0.0,
+            0.016985331366784706,
+            0.9830146686332153
+          ],
+          "actualOriginalFacetIDs": [
+            26,
+            38,
+            37
+          ],
+          "actualScaleStation": [
+            0.002222339643485677,
+            4.016985331366785
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 3.413480914581086e-05,
+          "actualMaterialWeights": [
+            0.0,
+            0.8106684116608047,
+            0.18933158833919522
+          ],
+          "actualOriginalFacetIDs": [
+            26,
+            38,
+            37
+          ],
+          "actualScaleStation": [
+            0.002222339643485677,
+            4.810668411660805
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 3.665529863810158e-05,
+          "actualMaterialWeights": [
+            0.9646288264831013,
+            0.0,
+            0.035371173516898606
+          ],
+          "actualOriginalFacetIDs": [
+            37,
+            38,
+            49
+          ],
+          "actualScaleStation": [
+            0.0022710691070032974,
+            4.035371173516898
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 6.427119840295531e-05,
+          "actualMaterialWeights": [
+            0.5770823656088835,
+            0.0,
+            0.42291763439111657
+          ],
+          "actualOriginalFacetIDs": [
+            37,
+            38,
+            49
+          ],
+          "actualScaleStation": [
+            0.0028049765024571365,
+            4.4229176343911165
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 4.7303999999999986e-05,
+          "actualMaterialWeights": [
+            0.28539493834736795,
+            0.5297958266983008,
+            0.1848092349543312
+          ],
+          "actualOriginalFacetIDs": [
+            37,
+            38,
+            49
+          ],
+          "actualScaleStation": [
+            0.002476944,
+            4.714605061652632
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 4.7303999999999986e-05,
+          "actualMaterialWeights": [
+            0.8151907650456688,
+            0.11304868137495738,
+            0.07176055357937382
+          ],
+          "actualOriginalFacetIDs": [
+            37,
+            49,
+            48
+          ],
+          "actualScaleStation": [
+            0.002476944,
+            4.113048681374957
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 6.479999999999998e-05,
+          "actualMaterialWeights": [
+            0.5696614526861001,
+            0.4138268715137947,
+            0.0165116758001052
+          ],
+          "actualOriginalFacetIDs": [
+            37,
+            49,
+            48
+          ],
+          "actualScaleStation": [
+            0.0028152,
+            4.413826871513795
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        }
+      ],
+      "actualNewFaceRange": [
+        132,
+        173
+      ],
+      "actualNewVertexRange": [
+        129,
+        159
+      ],
+      "actualOriginalAxialLengthM": 0.0012527999999999999,
+      "actualOriginalDecorativeTubeVertexIDs": [
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122
+      ],
+      "actualOriginalRootCenter": [
+        -0.0011896197973152558,
+        0.0008500359545183247,
+        0.0015624
+      ],
+      "actualOriginalTipCenter": [
+        -0.0007646640564174397,
+        0.0007150480528879005,
+        0.0028152
+      ],
+      "actualOriginalTubeTipRadiusAsScaleThicknessM": 6.479999999999998e-05,
+      "actualScaleHalfChartWidth": 0.4851261131271567,
+      "actualSourceChartCoverageError": 8.673617379884035e-19,
+      "scale": 1
+    },
+    {
+      "actualMaterialRows": [
+        {
+          "actualLowerLiftM": 0.0,
+          "actualMaterialWeights": [
+            0.15201300342303936,
+            0.23464407153580957,
+            0.6133429250411511
+          ],
+          "actualOriginalFacetIDs": [
+            30,
+            42,
+            41
+          ],
+          "actualScaleStation": [
+            0.0020448000000000003,
+            8.23464407153581
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 9.183085007879821e-06,
+          "actualMaterialWeights": [
+            0.0,
+            0.1268941603224665,
+            0.8731058396775335
+          ],
+          "actualOriginalFacetIDs": [
+            30,
+            42,
+            41
+          ],
+          "actualScaleStation": [
+            0.002222339643485677,
+            8.126894160322466
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 9.183085007879821e-06,
+          "actualMaterialWeights": [
+            0.0,
+            0.7654151109991911,
+            0.2345848890008089
+          ],
+          "actualOriginalFacetIDs": [
+            30,
+            42,
+            41
+          ],
+          "actualScaleStation": [
+            0.002222339643485677,
+            8.765415110999191
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 0.0,
+          "actualMaterialWeights": [
+            0.15201300342303936,
+            0.657665199785848,
+            0.19032179679111255
+          ],
+          "actualOriginalFacetIDs": [
+            30,
+            42,
+            41
+          ],
+          "actualScaleStation": [
+            0.0020448000000000003,
+            8.657665199785848
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 1.9997756204568767e-05,
+          "actualMaterialWeights": [
+            0.0,
+            0.8482328085094951,
+            0.15176719149050488
+          ],
+          "actualOriginalFacetIDs": [
+            40,
+            41,
+            52
+          ],
+          "actualScaleStation": [
+            0.0024314232866216633,
+            8.0
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 2.2032000000000005e-05,
+          "actualMaterialWeights": [
+            0.023868840172548644,
+            0.7958165014722945,
+            0.18031465835515684
+          ],
+          "actualOriginalFacetIDs": [
+            40,
+            41,
+            52
+          ],
+          "actualScaleStation": [
+            0.0024707520000000005,
+            7.976131159827451
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 2.5409285558204344e-05,
+          "actualMaterialWeights": [
+            0.0,
+            0.772290359891996,
+            0.227709640108004
+          ],
+          "actualOriginalFacetIDs": [
+            40,
+            41,
+            52
+          ],
+          "actualScaleStation": [
+            0.0025360461874586178,
+            8.0
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 1.4107767285271722e-05,
+          "actualMaterialWeights": [
+            0.9308896974647126,
+            0.0,
+            0.06911030253528745
+          ],
+          "actualOriginalFacetIDs": [
+            41,
+            42,
+            53
+          ],
+          "actualScaleStation": [
+            0.0023175501675152537,
+            8.069110302535288
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 5.390563702563928e-05,
+          "actualMaterialWeights": [
+            0.37238812049122494,
+            0.0,
+            0.6276118795087752
+          ],
+          "actualOriginalFacetIDs": [
+            41,
+            42,
+            53
+          ],
+          "actualScaleStation": [
+            0.00308697564916236,
+            8.627611879508775
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 4.7303999999999986e-05,
+          "actualMaterialWeights": [
+            0.26243080932247764,
+            0.2026010811363218,
+            0.5349681095412006
+          ],
+          "actualOriginalFacetIDs": [
+            41,
+            42,
+            53
+          ],
+          "actualScaleStation": [
+            0.0029593440000000005,
+            8.737569190677522
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 2.2032000000000005e-05,
+          "actualMaterialWeights": [
+            0.08382188850579375,
+            0.7358634531390494,
+            0.18031465835515684
+          ],
+          "actualOriginalFacetIDs": [
+            41,
+            42,
+            53
+          ],
+          "actualScaleStation": [
+            0.0024707520000000005,
+            8.916178111494206
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 4.7303999999999986e-05,
+          "actualMaterialWeights": [
+            0.46503189045879945,
+            0.15474008064413525,
+            0.3802280288970653
+          ],
+          "actualOriginalFacetIDs": [
+            41,
+            53,
+            52
+          ],
+          "actualScaleStation": [
+            0.0029593440000000005,
+            8.154740080644135
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        },
+        {
+          "actualLowerLiftM": 6.479999999999998e-05,
+          "actualMaterialWeights": [
+            0.2195025780992308,
+            0.4461546356608288,
+            0.33434278623994046
+          ],
+          "actualOriginalFacetIDs": [
+            41,
+            53,
+            52
+          ],
+          "actualScaleStation": [
+            0.0032976000000000004,
+            8.446154635660829
+          ],
+          "actualUpperThicknessM": 6.479999999999998e-05
+        }
+      ],
+      "actualNewFaceRange": [
+        173,
+        208
+      ],
+      "actualNewVertexRange": [
+        159,
+        185
+      ],
+      "actualOriginalAxialLengthM": 0.0012528,
+      "actualOriginalDecorativeTubeVertexIDs": [
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134
+      ],
+      "actualOriginalRootCenter": [
+        0.00016916578680781433,
+        -0.0015035023050231524,
+        0.0020448000000000003
+      ],
+      "actualOriginalTipCenter": [
+        -4.807995161338821e-05,
+        -0.0011466860384195502,
+        0.0032976000000000004
+      ],
+      "actualOriginalTubeTipRadiusAsScaleThicknessM": 6.479999999999998e-05,
+      "actualScaleHalfChartWidth": 0.4700234758333771,
+      "actualSourceChartCoverageError": 1.734723475976807e-18,
+      "scale": 2
+    },
+    {
+      "actualMaterialRows": [
+        {
+          "actualLowerLiftM": 1.6108586586698918e-05,
+          "actualMaterialWeights": [
+            0.0,
+            0.5526524171145162,
+            0.44734758288548376
+          ],
+          "actualOriginalFacetIDs": [
+            33,
+            34,
+            45
+          ],
+          "actualScaleStation": [
+            0.002838632674009513,
+            1.0
+          ],
+          "actualUpperThicknessM": 6.479999999999992e-05
+        },
+        {
+          "actualLowerLiftM": 2.2031999999999978e-05,
+          "actualMaterialWeights": [
+            0.06768961195609369,
+            0.4018368551018807,
+            0.5304735329420256
+          ],
+          "actualOriginalFacetIDs": [
+            33,
+            34,
+            45
+          ],
+          "actualScaleStation": [
+            0.002953152,
+            0.9323103880439063
+          ],
+          "actualUpperThicknessM": 6.479999999999992e-05
+        },
+        {
+          "actualLowerLiftM": 3.186614997796495e-05,
+          "actualMaterialWeights": [
+            0.0,
+            0.3315193750523383,
+            0.6684806249476617
+          ],
+          "actualOriginalFacetIDs": [
+            33,
+            34,
+            45
+          ],
+          "actualScaleStation": [
+            0.0031432788995739897,
+            1.0
+          ],
+          "actualUpperThicknessM": 6.479999999999992e-05
+        },
+        {
+          "actualLowerLiftM": 3.720484805279587e-05,
+          "actualMaterialWeights": [
+            0.25659900084059895,
+            0.0,
+            0.743400999159401
+          ],
+          "actualOriginalFacetIDs": [
+            34,
+            35,
+            46
+          ],
+          "actualScaleStation": [
+            0.003246493729020721,
+            1.743400999159401
+          ],
+          "actualUpperThicknessM": 6.479999999999992e-05
+        },
+        {
+          "actualLowerLiftM": 2.2031999999999978e-05,
+          "actualMaterialWeights": [
+            0.1521625015738819,
+            0.3173639654840925,
+            0.5304735329420256
+          ],
+          "actualOriginalFacetIDs": [
+            34,
+            35,
+            46
+          ],
+          "actualScaleStation": [
+            0.002953152,
+            1.847837498426118
+          ],
+          "actualUpperThicknessM": 6.479999999999992e-05
+        },
+        {
+          "actualLowerLiftM": 0.0,
+          "actualMaterialWeights": [
+            0.40393245692899016,
+            0.37477907013733003,
+            0.22128847293367984
+          ],
+          "actualOriginalFacetIDs": [
+            34,
+            35,
+            46
+          ],
+          "actualScaleStation": [
+            0.0025272000000000003,
+            1.5960675430710098
+          ],
+          "actualUpperThicknessM": 6.479999999999992e-05
+        },
+        {
+          "actualLowerLiftM": 0.0,
+          "actualMaterialWeights": [
+            0.7787115270663202,
+            0.0,
+            0.22128847293367987
+          ],
+          "actualOriginalFacetIDs": [
+            34,
+            35,
+            46
+          ],
+          "actualScaleStation": [
+            0.0025272000000000003,
+            1.22128847293368
+          ],
+          "actualUpperThicknessM": 6.479999999999992e-05
+        },
+        {
+          "actualLowerLiftM": 0.0,
+          "actualMaterialWeights": [
+            0.7787115270663202,
+            0.18408034339901458,
+            0.03720812953466527
+          ],
+          "actualOriginalFacetIDs": [
+            34,
+            46,
+            45
+          ],
+          "actualScaleStation": [
+            0.0025272000000000003,
+            1.1840803433990146
+          ],
+          "actualUpperThicknessM": 6.479999999999992e-05
+        },
+        {
+          "actualLowerLiftM": 4.730399999999993e-05,
+          "actualMaterialWeights": [
+            0.11487301587193088,
+            0.10626053901652655,
+            0.7788664451115426
+          ],
+          "actualOriginalFacetIDs": [
+            34,
+            46,
+            45
+          ],
+          "actualScaleStation": [
+            0.0034417439999999996,
+            1.1062605390165265
+          ],
+          "actualUpperThicknessM": 6.479999999999992e-05
+        },
+        {
+          "actualLowerLiftM": 5.548965517241372e-05,
+          "actualMaterialWeights": [
+            0.0,
+            0.23904509892973036,
+            0.7609549010702698
+          ],
+          "actualOriginalFacetIDs": [
+            34,
+            46,
+            45
+          ],
+          "actualScaleStation": [
+            0.0035999999999999995,
+            1.2390450989297304
+          ],
+          "actualUpperThicknessM": 6.479999999999992e-05
+        },
+        {
+          "actualLowerLiftM": 5.548965517241372e-05,
+          "actualMaterialWeights": [
+            0.0,
+            0.5411027875402941,
+            0.45889721245970594
+          ],
+          "actualOriginalFacetIDs": [
+            34,
+            46,
+            45
+          ],
+          "actualScaleStation": [
+            0.0035999999999999995,
+            1.541102787540294
+          ],
+          "actualUpperThicknessM": 6.479999999999992e-05
+        },
+        {
+          "actualLowerLiftM": 4.730399999999993e-05,
+          "actualMaterialWeights": [
+            0.11487301587193088,
+            0.6738873474534979,
+            0.21123963667457119
+          ],
+          "actualOriginalFacetIDs": [
+            34,
+            46,
+            45
+          ],
+          "actualScaleStation": [
+            0.0034417439999999996,
+            1.6738873474534979
+          ],
+          "actualUpperThicknessM": 6.479999999999992e-05
+        },
+        {
+          "actualLowerLiftM": 6.479999999999992e-05,
+          "actualMaterialWeights": [
+            0.6099260567649878,
+            0.25941764674737466,
+            0.13065629648763752
+          ],
+          "actualOriginalFacetIDs": [
+            45,
+            46,
+            57
+          ],
+          "actualScaleStation": [
+            0.0037799999999999995,
+            1.3900739432350122
+          ],
+          "actualUpperThicknessM": 6.479999999999992e-05
+        }
+      ],
+      "actualNewFaceRange": [
+        208,
+        243
+      ],
+      "actualNewVertexRange": [
+        185,
+        211
+      ],
+      "actualOriginalAxialLengthM": 0.0012527999999999992,
+      "actualOriginalDecorativeTubeVertexIDs": [
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146
+      ],
+      "actualOriginalRootCenter": [
+        0.0013241027165087418,
+        0.0013471029432475775,
+        0.0025272000000000003
+      ],
+      "actualOriginalTipCenter": [
+        0.0011112037385857091,
+        0.0009373706481373965,
+        0.0037799999999999995
+      ],
+      "actualOriginalTubeTipRadiusAsScaleThicknessM": 6.479999999999992e-05,
+      "actualScaleHalfChartWidth": 0.45776355519110595,
+      "actualSourceChartCoverageError": 4.336808689942018e-19,
+      "scale": 3
+    },
+    {
+      "actualMaterialRows": [
+        {
+          "actualLowerLiftM": 3.053793103448274e-05,
+          "actualMaterialWeights": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "actualOriginalFacetIDs": [
+            38,
+            39,
+            50
+          ],
+          "actualScaleStation": [
+            0.0035999999999999995,
+            6.0
+          ],
+          "actualUpperThicknessM": 6.480000000000003e-05
+        },
+        {
+          "actualLowerLiftM": 5.228798532983839e-06,
+          "actualMaterialWeights": [
+            0.0,
+            0.35517454844022844,
+            0.6448254515597716
+          ],
+          "actualOriginalFacetIDs": [
+            38,
+            39,
+            50
+          ],
+          "actualScaleStation": [
+            0.0031106901049710207,
+            6.0
+          ],
+          "actualUpperThicknessM": 6.480000000000003e-05
+        },
+        {
+          "actualLowerLiftM": 0.0,
+          "actualMaterialWeights": [
+            0.05845336900818143,
+            0.37009928347126997,
+            0.5714473475205486
+          ],
+          "actualOriginalFacetIDs": [
+            38,
+            39,
+            50
+          ],
+          "actualScaleStation": [
+            0.0030096,
+            5.941546630991819
+          ],
+          "actualUpperThicknessM": 6.480000000000003e-05
+        },
+        {
+          "actualLowerLiftM": 0.0,
+          "actualMaterialWeights": [
+            0.4285526524794515,
+            0.0,
+            0.5714473475205485
+          ],
+          "actualOriginalFacetIDs": [
+            38,
+            39,
+            50
+          ],
+          "actualScaleStation": [
+            0.0030096,
+            5.571447347520548
+          ],
+          "actualUpperThicknessM": 6.480000000000003e-05
+        },
+        {
+          "actualLowerLiftM": 0.0,
+          "actualMaterialWeights": [
+            0.4285526524794514,
+            0.5385129126414343,
+            0.0329344348791143
+          ],
+          "actualOriginalFacetIDs": [
+            38,
+            50,
+            49
+          ],
+          "actualScaleStation": [
+            0.0030096,
+            5.538512912641434
+          ],
+          "actualUpperThicknessM": 6.480000000000003e-05
+        },
+        {
+          "actualLowerLiftM": 2.2032000000000015e-05,
+          "actualMaterialWeights": [
+            0.11936759247110529,
+            0.29221452920508906,
+            0.5884178783238057
+          ],
+          "actualOriginalFacetIDs": [
+            38,
+            50,
+            49
+          ],
+          "actualScaleStation": [
+            0.003435552,
+            5.292214529205089
+          ],
+          "actualUpperThicknessM": 6.480000000000003e-05
+        },
+        {
+          "actualLowerLiftM": 3.053793103448274e-05,
+          "actualMaterialWeights": [
+            0.0,
+            0.34948947841926614,
+            0.6505105215807339
+          ],
+          "actualOriginalFacetIDs": [
+            38,
+            50,
+            49
+          ],
+          "actualScaleStation": [
+            0.0035999999999999995,
+            5.349489478419266
+          ],
+          "actualUpperThicknessM": 6.480000000000003e-05
+        },
+        {
+          "actualLowerLiftM": 3.053793103448274e-05,
+          "actualMaterialWeights": [
+            0.0,
+            0.13057006521398673,
+            0.8694299347860133
+          ],
+          "actualOriginalFacetIDs": [
+            39,
+            51,
+            50
+          ],
+          "actualScaleStation": [
+            0.0035999999999999995,
+            6.130570065213987
+          ],
+          "actualUpperThicknessM": 6.480000000000003e-05
+        },
+        {
+          "actualLowerLiftM": 2.2032000000000015e-05,
+          "actualMaterialWeights": [
+            0.1193675924711054,
+            0.18784501442816381,
+            0.6927873931007308
+          ],
+          "actualOriginalFacetIDs": [
+            39,
+            51,
+            50
+          ],
+          "actualScaleStation": [
+            0.003435552,
+            6.187845014428164
+          ],
+          "actualUpperThicknessM": 6.480000000000003e-05
+        },
+        {
+          "actualLowerLiftM": 4.730400000000001e-05,
+          "actualMaterialWeights": [
+            0.5376156786025268,
+            0.22709846268253514,
+            0.23528585871493807
+          ],
+          "actualOriginalFacetIDs": [
+            49,
+            50,
+            61
+          ],
+          "actualScaleStation": [
+            0.003924144,
+            5.462384321397473
+          ],
+          "actualUpperThicknessM": 6.480000000000003e-05
+        },
+        {
+          "actualLowerLiftM": 6.480000000000003e-05,
+          "actualMaterialWeights": [
+            0.25997022818337356,
+            0.25921460074211977,
+            0.48081517107450666
+          ],
+          "actualOriginalFacetIDs": [
+            49,
+            50,
+            61
+          ],
+          "actualScaleStation": [
+            0.0042624,
+            5.740029771816626
+          ],
+          "actualUpperThicknessM": 6.480000000000003e-05
+        },
+        {
+          "actualLowerLiftM": 4.841781507519875e-05,
+          "actualMaterialWeights": [
+            0.0,
+            0.749083468587916,
+            0.25091653141208403
+          ],
+          "actualOriginalFacetIDs": [
+            49,
+            50,
+            61
+          ],
+          "actualScaleStation": [
+            0.003945677758120509,
+            6.0
+          ],
+          "actualUpperThicknessM": 6.480000000000003e-05
+        },
+        {
+          "actualLowerLiftM": 3.682531774938202e-05,
+          "actualMaterialWeights": [
+            0.911766247333796,
+            0.0,
+            0.0882337526662041
+          ],
+          "actualOriginalFacetIDs": [
+            50,
+            51,
+            62
+          ],
+          "actualScaleStation": [
+            0.003721556143154719,
+            6.088233752666204
+          ],
+          "actualUpperThicknessM": 6.480000000000003e-05
+        },
+        {
+          "actualLowerLiftM": 4.730400000000001e-05,
+          "actualMaterialWeights": [
+            0.764714141285062,
+            0.017675222235779664,
+            0.21761063647915838
+          ],
+          "actualOriginalFacetIDs": [
+            50,
+            62,
+            61
+          ],
+          "actualScaleStation": [
+            0.003924144,
+            6.01767522223578
+          ],
+          "actualUpperThicknessM": 6.480000000000003e-05
+        }
+      ],
+      "actualNewFaceRange": [
+        243,
+        282
+      ],
+      "actualNewVertexRange": [
+        211,
+        239
+      ],
+      "actualOriginalAxialLengthM": 0.0012528000000000005,
+      "actualOriginalDecorativeTubeVertexIDs": [
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158
+      ],
+      "actualOriginalRootCenter": [
+        -0.002296088059641907,
+        -0.00031679190812632134,
+        0.0030096
+      ],
+      "actualOriginalTipCenter": [
+        -0.0016978922518339037,
+        -9.9346797093751e-05,
+        0.0042624
+      ],
+      "actualOriginalTubeTipRadiusAsScaleThicknessM": 6.480000000000003e-05,
+      "actualScaleHalfChartWidth": 0.4478152426115372,
+      "actualSourceChartCoverageError": 3.469446951953614e-18,
+      "scale": 4
+    }
+  ],
+  "actualStrictSourceRows": [
+    {
+      "actualBroadphasePairs": 2145,
+      "actualDegenerateTriangleCount": 0,
+      "actualHeldByKind": {},
+      "actualHeldPairs": [],
+      "actualIntentionalRootContactPairs": 91,
+      "actualMinNewTriangleAreaM2": 4.834933363298021e-10,
+      "actualNewTriangleCount": 260,
+      "fan": 0
+    },
+    {
+      "actualBroadphasePairs": 2200,
+      "actualDegenerateTriangleCount": 0,
+      "actualHeldByKind": {},
+      "actualHeldPairs": [],
+      "actualIntentionalRootContactPairs": 74,
+      "actualMinNewTriangleAreaM2": 4.834566779294566e-10,
+      "actualNewTriangleCount": 260,
+      "fan": 1
+    }
+  ],
+  "fullHostAndSeasonNativeOpticsPending": true,
+  "held": false,
+  "kind": "Actual original winter bud body with physical thin protective scales placed on original measured source material facets; original actor clock untouched; no native",
+  "nativeStarted": false,
+  "species": "rising-sun-redbud"
+}

@@ -1,0 +1,62 @@
+{
+  "actualOpticReceiptSHA256": "dc1641bdf34ca9f592c58d93069b5c1152df5fb798c1a94d699b6a5ef2437da8",
+  "actualPNGBytes": 705318,
+  "actualPNGSHA256": "1d4ad45fbe867ac234807478cc4b712910f21a7ebe2c667e0b32257f4ef90206",
+  "artAccepted": false,
+  "guardLogSHA256": "6548a26e204411a40bccd60bb23768b2ff4bbcadb30a1ff904b263231e379b65",
+  "kind": "Actual f166 Redbud qualified terminal active source whole draft",
+  "nativeSceneSHA256": "8915b8b151d6f552f403ab859f591f249b9a97bb92c0ef8ef6daab64d2ed60e8",
+  "offlineChildProof": {
+    "capabilityRSSKiB": 9472,
+    "childFilters": 2,
+    "deniedNativeSyscalls": [
+      "socket",
+      "socketpair",
+      "connect",
+      "bind",
+      "listen",
+      "accept",
+      "accept4",
+      "sendto",
+      "sendmsg",
+      "sendmmsg",
+      "recvfrom",
+      "recvmsg",
+      "recvmmsg",
+      "shutdown",
+      "getsockname",
+      "getpeername",
+      "setsockopt",
+      "getsockopt",
+      "io_uring_setup",
+      "io_uring_enter",
+      "io_uring_register",
+      "pidfd_getfd",
+      "ptrace",
+      "bpf",
+      "setns",
+      "unshare"
+    ],
+    "environmentKeyCount": 21,
+    "nativeStarted": false,
+    "noNewPrivileges": 1,
+    "ordinarySocketProbesErrno": {
+      "AF_UNIX": 1,
+      "IPv4": 1,
+      "IPv6": 1,
+      "socketpair": 1
+    },
+    "outerFilters": 1,
+    "rawAddressLimitBytes": [
+      2684354560,
+      2684354560
+    ],
+    "seccompMode": 2,
+    "twoCPUIds": [
+      0,
+      1
+    ]
+  },
+  "stockSealSHA256": "86cb0a6b7f4b0b77ba1ddc07e6e5375e84cc48db140e2b646cb892ab14aa8e02",
+  "wholeMaster": false
+}

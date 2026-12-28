@@ -1,0 +1,32 @@
+{
+  "OIDNUsed": false,
+  "actualNativeRendered": true,
+  "actualPNGBytes": 705318,
+  "actualPNGSHA256": "1d4ad45fbe867ac234807478cc4b712910f21a7ebe2c667e0b32257f4ef90206",
+  "artAccepted": false,
+  "cameraEuler": [
+    1.2789182662963867,
+    -7.743048513475514e-08,
+    0.5833730101585388
+  ],
+  "cameraLocation": [
+    8.787931442260742,
+    -13.358678817749023,
+    6.131211757659912
+  ],
+  "cyclesSamples": 32,
+  "denoising": false,
+  "frame": 166,
+  "kind": "Actual reopened f166 Redbud qualified terminal source whole specimen draft, not whole lifecycle",
+  "lensMM": 48.0,
+  "masterSHA256": "8915b8b151d6f552f403ab859f591f249b9a97bb92c0ef8ef6daab64d2ed60e8",
+  "nativeSourceSavedOrChanged": false,
+  "originalCamera": "Actual f166 whole active Redbud portrait",
+  "resolution": [
+    640,
+    900
+  ],
+  "stockSealSHA256": "86cb0a6b7f4b0b77ba1ddc07e6e5375e84cc48db140e2b646cb892ab14aa8e02",
+  "twoCPUThreads": true,
+  "wholeMaster": false
+}

@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "bytes": 918,
+      "path": "floral_ap3_camellia_terminal_woody_neck_dec28.py",
+      "sha256": "99fb8113d094545b5d4cf67df08f993d5b2b7e8becddfa87c00c518330c0a02a"
+    },
+    {
+      "bytes": 10087,
+      "path": "audit_floral_ap3_camellia_live_terminal_evergreen_neck_taper_direct_dec28.py",
+      "sha256": "bb3d51a86d9b535fcada3b5405c94837ac8e314072bf48b6671212d2d2f027a2"
+    },
+    {
+      "bytes": 70989,
+      "path": "floral-ap3-camellia-live-terminal-evergreen-neck-taper-direct-dec28-proof.json",
+      "sha256": "4244fc01d371808d5a42af46b737ca78455a4c5143e9b8332ee49b11db7b4c07"
+    },
+    {
+      "bytes": 29564,
+      "path": "floral-ap3-camellia-live-terminal-neck-taper-direct-role3742-dec28-proof.json",
+      "sha256": "5ca5047a385b8d97d0e3a53e6ac0ccc6943e2a1b1533087b34ffe314897f797b"
+    },
+    {
+      "bytes": 30541,
+      "path": "floral-ap3-camellia-live-terminal-neck-taper-direct-role3746-dec28-proof.json",
+      "sha256": "0f4b84da4d8d5e4d2223de456ef4bd70272e1db28e8e439f64ada839e6da25a4"
+    },
+    {
+      "bytes": 101,
+      "path": "floral-ap3-camellia-live-terminal-neck-taper-first-180s-held-dec28.log",
+      "sha256": "3c0c371c1dfb1081d4ede7af5cd7696f3b9655ec14d1b7776f0273fe75418e1f"
+    },
+    {
+      "bytes": 118,
+      "path": "floral-ap3-camellia-live-terminal-neck-taper-sampled-120s-held-dec28.log",
+      "sha256": "1d917be79f6ef15f2ce5693ceccb6d6ff5320502d10cec47fb18322c8aa7a930"
+    }
+  ],
+  "scope": "Distinct final exact sampled physical source donor neck taper, 34 direct original stem and petiole checks pass. Old broad timeouts and actual baseline overthick neck held preserved; no full temporal peer/native acceptance."
+}

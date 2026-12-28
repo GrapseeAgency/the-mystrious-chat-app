@@ -1,0 +1,28 @@
+{
+  "actual_new_bark_patch_vertices": 14490,
+  "actual_original_source_vertices": 290461,
+  "actual_original_wood_geometry_outside_replaced_faces_immutable": true,
+  "actual_source_face_indices_sha256": "911ff5e12d36e8375233700fd3c6fa25c55351837b6355343ce744cffeda7c7c",
+  "actual_source_face_offsets_sha256": "3680379e767405c05f5570bc09c8f203665e620c8389bed178ab7637352a9d69",
+  "actual_source_face_roles_sha256": "73e3634c71ef4e489057962efad55ab24759bbf217d3b736f1e8d7d6e121208e",
+  "actual_source_geometry_sha256": "3ae3dec0287cab06b77374a7473eb7062ab6280abc82519a62d506ed91541fd9",
+  "actual_source_material_fields_sha256s": {
+    "Birth": "924ae9a98723496f20089225ddc2faac7409db5dcb2735509e9046ba4ed1e165",
+    "FineMicrograinDistance": "0e506af561bd73a47f3a187231063b3a13096025c34a717a9e07e698272f051f",
+    "GrainProjectorDiagonal": "3254cd9fd23afc81e05b86920572135629d885dbd30385d3f2aac3cb21963b5f",
+    "GrainProjectorOffDiagonal": "3b075e5bc9632d3fc465e7c0d97205b239214a8760befa19e5bb6858e8607750",
+    "GroundContact": "3a21f19380650838866d960121f32e5e8f8225fcafd87ac6b953e5a23fc15d5d",
+    "MatureFactor": "b6a781ad4b1e8142d34436135a473e43047a9e52ffbb24fc11db4f026f0e2e50",
+    "Order": "79a7b19f627acbce5562946b4c87613a82b7d0b99d404de83a55943b8aa5f860",
+    "PhysicalRootSite": "8c094e724399b9eaf6a657b1c2c5b3ab187111b457b1063713d03cea5a6bf664",
+    "PigmentLinear": "ac50aa0cef35671194b68edcd2eb56ec1cc7fa2a896d2237eb52b2560f0cebe2",
+    "Radius": "7ce79697572860a569e42c2dcda7ece5fb92816dd8b3623a0e443343c81191fd",
+    "Roughness": "5051bacfff423bcb82b9ca6107097643da3ab603599eb6cfb5ac792c004ccac0"
+  },
+  "actual_source_original_face_lineage_sha256": "181b38ff90ff10968189c774073313f32fe024536047c9c3b186edc93d508acb",
+  "actual_source_total_faces": 337813,
+  "actual_source_total_vertices": 304951,
+  "schema": "anuxeve.rare_trees.dec28.actual_mature_wood_bark_native_source_composition",
+  "scope": "Exact actual mature wood source with local physically checked lower trunk bark geometry, original all nodes/remaining faces/old explicit Sweetgum splits, current actual tissue material fields. Wood-only macro source, no full tree foliage, native execution, physical full contact, lifecycle or artist acceptance.",
+  "species": "sweetgum"
+}

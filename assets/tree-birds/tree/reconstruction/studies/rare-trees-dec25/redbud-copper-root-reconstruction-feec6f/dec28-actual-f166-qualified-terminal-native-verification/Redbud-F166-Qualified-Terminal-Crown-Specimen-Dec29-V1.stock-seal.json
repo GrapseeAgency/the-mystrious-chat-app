@@ -1,0 +1,68 @@
+{
+  "actualIndependentReopen": true,
+  "actualNativeAuthor": false,
+  "artAccepted": false,
+  "compositionSHA256": "c4cb23a5eaf025ae7b8b87665857f012285935472b2bf52a431323a6970aa65d",
+  "guardLogSHA256": "e2526d531dc5ce6ee101b314e91f6fc0ca9baf599f2b2f320ad5adbf38db313d",
+  "installedRuntimeSHA256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "kind": "Distinct actual f166 qualified terminal Redbud crown source specimen stock",
+  "nativeReportSHA256": "cd6693280dad5aa18f12befe1a75dfb3e58be683183b3411616a6b2c71031ee5",
+  "nativeSceneSHA256": "8915b8b151d6f552f403ab859f591f249b9a97bb92c0ef8ef6daab64d2ed60e8",
+  "nativeSourceScriptSHA256": "4024e7093ac45421c97bab441dc070dbcc115094d124c688043c2132eab6a2ea",
+  "offlineChildProof": {
+    "capabilityRSSKiB": 9472,
+    "childFilters": 2,
+    "deniedNativeSyscalls": [
+      "socket",
+      "socketpair",
+      "connect",
+      "bind",
+      "listen",
+      "accept",
+      "accept4",
+      "sendto",
+      "sendmsg",
+      "sendmmsg",
+      "recvfrom",
+      "recvmsg",
+      "recvmmsg",
+      "shutdown",
+      "getsockname",
+      "getpeername",
+      "setsockopt",
+      "getsockopt",
+      "io_uring_setup",
+      "io_uring_enter",
+      "io_uring_register",
+      "pidfd_getfd",
+      "ptrace",
+      "bpf",
+      "setns",
+      "unshare"
+    ],
+    "environmentKeyCount": 21,
+    "nativeStarted": false,
+    "noNewPrivileges": 1,
+    "ordinarySocketProbesErrno": {
+      "AF_UNIX": 1,
+      "IPv4": 1,
+      "IPv6": 1,
+      "socketpair": 1
+    },
+    "outerFilters": 1,
+    "rawAddressLimitBytes": [
+      2684354560,
+      2684354560
+    ],
+    "seccompMode": 2,
+    "twoCPUIds": [
+      0,
+      1
+    ]
+  },
+  "overrideBundleSHA256": "8cbae86ae52dccf0eb53308ab1bad877eb6bfbfb25eae1d83c678e4d0d5ded05",
+  "rendered": false,
+  "sourceBundleSHA256": "eb559887cf083f82b5b9131b0ef7202791711df398cfc73e6e2138fb5913fe32",
+  "sourceManifestSHA256": "79f522f437ba37a9839cb8eb42ee7f85b97edc47a428115d81b40c93627cfdec",
+  "wholeMaster": false
+}

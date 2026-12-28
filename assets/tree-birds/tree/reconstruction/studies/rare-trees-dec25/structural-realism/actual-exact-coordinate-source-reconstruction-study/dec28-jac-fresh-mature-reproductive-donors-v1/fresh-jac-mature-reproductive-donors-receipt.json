@@ -1,0 +1,605 @@
+{
+  "scope": "Provisional Jacaranda cuspidifolia adult source geometry. Real diagnostic deeply split reflexed calyx, curved hollow lilac corolla and five lobes, didynamous mono-theca fertile stamens and long staminode, terminal panicle and separate actual visible bud/full flower. Single flattened smooth-shell capsule variant dimensions from exact old source and species range; no Albizia pod. Source closed topology/face areas only; physical distal contacts, mature capsule valve/seed release, phenology actual physical growth and native/optics separate.",
+  "source_hashes": {
+    "cerrado-jacaranda-study/v2-publish-source/cerrado-jacaranda-native-v2-dry-living-crown.author.json": "539a4c6aabd79b877c3fb2915fd41cd50673c32e545f7c31eb651651fd06abd3",
+    "cerrado-jacaranda-study/specimen.json": "03dfda00ed5fc1269b7255455e7bd1b78a3453370a2580f85f0e4a139c2620b3",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/compose_dec28_silk_fresh_mature_reproductive_donors_v2.py": "ba8f0d57c91f440e1c7cbb100bae67df04a2713a209f006170180c7065b280dc"
+  },
+  "botanical_sources": [
+    "https://www.scielo.br/j/bn/a/s97KmZMzn3tybqrjc78mX6v/?format=html&lang=en&ilang=en (species section 12)",
+    "https://www.worldfloraonline.org/taxon/wfo-0000778852",
+    "https://revistas.ufpr.br/revsbau/article/view/90109",
+    "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1164063/1/Potencial-uso-arvores-nativas-2024.pdf#page=50"
+  ],
+  "actual_old_flower_anchors": 2644,
+  "actual_old_unique_capsule_sites": 160,
+  "actual_source_pass": true,
+  "flower_rows": [
+    {
+      "tag": "panicle_0_bud",
+      "vertices": 1598,
+      "triangles": 2800,
+      "actual_closed_component_count": 99,
+      "actual_min_face_area_m2": 2.9386006961118483e-09,
+      "actual_world_bounds_m": [
+        [
+          -0.04764424264431,
+          -0.04469066485762596,
+          -0.00010419875616207719
+        ],
+        [
+          0.04675067216157913,
+          0.05295097455382347,
+          0.14089030027389526
+        ]
+      ],
+      "actual_group_roles": {
+        "panicle_primary": 1,
+        "persistent_pedicel": 14,
+        "reflexed_calyx_lobe": 70,
+        "closed_corolla_bud": 14
+      },
+      "actual_vertices_sha256": "65d4a25b8bb1a69c1cbfa003f209f40e432711fb0f67ca7a53d46abc56551a83",
+      "actual_triangles_sha256": "aa881728f62c585739452085ea54b907352fd44f495a947432add0971b5f3b5e",
+      "actual_floret_count": 14,
+      "actual_stage": "bud",
+      "actual_peduncle_length_m": 0.125
+    },
+    {
+      "tag": "panicle_0_anthesis",
+      "vertices": 10362,
+      "triangles": 19824,
+      "actual_closed_component_count": 239,
+      "actual_min_face_area_m2": 4.75483430406598e-09,
+      "actual_world_bounds_m": [
+        [
+          -0.06888887286186218,
+          -0.0655827671289444,
+          -0.00010419875616207719
+        ],
+        [
+          0.06906414777040482,
+          0.07781638205051422,
+          0.16567362844944
+        ]
+      ],
+      "actual_group_roles": {
+        "panicle_primary": 1,
+        "persistent_pedicel": 14,
+        "reflexed_calyx_lobe": 70,
+        "hollow_fused_five_lobed_corolla": 14,
+        "fertile_filament": 56,
+        "monothecate_anther": 56,
+        "actual_long_staminode": 14,
+        "style_and_stigma": 14
+      },
+      "actual_vertices_sha256": "32f78876288cc8fa02c650f6e45eb5daa1a2a7e9d1e9d55c6a5edf09903b046b",
+      "actual_triangles_sha256": "5a1c97ec768e887eec7425c4d94e672433e8da23099534aefd0b7015f43f1071",
+      "actual_floret_count": 14,
+      "actual_stage": "anthesis",
+      "actual_peduncle_length_m": 0.125
+    },
+    {
+      "tag": "panicle_1_bud",
+      "vertices": 1710,
+      "triangles": 2996,
+      "actual_closed_component_count": 106,
+      "actual_min_face_area_m2": 2.938679077857387e-09,
+      "actual_world_bounds_m": [
+        [
+          -0.04134904220700264,
+          -0.045956261456012726,
+          -9.650654101278633e-05
+        ],
+        [
+          0.05207054689526558,
+          0.05054856091737747,
+          0.15185248851776123
+        ]
+      ],
+      "actual_group_roles": {
+        "panicle_primary": 1,
+        "persistent_pedicel": 15,
+        "reflexed_calyx_lobe": 75,
+        "closed_corolla_bud": 15
+      },
+      "actual_vertices_sha256": "cea81b719010070a8b9457c8a7a2ef47c7d263916880656ba26b90696f2df4d5",
+      "actual_triangles_sha256": "6828e5b5226636f9036d4d8d168aa91a2d653c94e777b46e675eb9b7373d5784",
+      "actual_floret_count": 15,
+      "actual_stage": "bud",
+      "actual_peduncle_length_m": 0.135
+    },
+    {
+      "tag": "panicle_1_anthesis",
+      "vertices": 11100,
+      "triangles": 21236,
+      "actual_closed_component_count": 256,
+      "actual_min_face_area_m2": 4.75480455008892e-09,
+      "actual_world_bounds_m": [
+        [
+          -0.06322554498910904,
+          -0.06629811972379684,
+          -9.650654101278633e-05
+        ],
+        [
+          0.07202284038066864,
+          0.07371015101671219,
+          0.17990528047084808
+        ]
+      ],
+      "actual_group_roles": {
+        "panicle_primary": 1,
+        "persistent_pedicel": 15,
+        "reflexed_calyx_lobe": 75,
+        "hollow_fused_five_lobed_corolla": 15,
+        "fertile_filament": 60,
+        "monothecate_anther": 60,
+        "actual_long_staminode": 15,
+        "style_and_stigma": 15
+      },
+      "actual_vertices_sha256": "6ed3a26ddeeb2203318333bcf8b9218efd94897a5eba2868f0ed65081f15b3d1",
+      "actual_triangles_sha256": "4d074fb16550997b08ed7280d14978eb889ddb71e8fda6174656119c40b4356c",
+      "actual_floret_count": 15,
+      "actual_stage": "anthesis",
+      "actual_peduncle_length_m": 0.135
+    },
+    {
+      "tag": "panicle_2_bud",
+      "vertices": 1822,
+      "triangles": 3192,
+      "actual_closed_component_count": 113,
+      "actual_min_face_area_m2": 2.9386739708314735e-09,
+      "actual_world_bounds_m": [
+        [
+          -0.0450449213385582,
+          -0.04331797733902931,
+          -8.987046021502465e-05
+        ],
+        [
+          0.04951024800539017,
+          0.051503416150808334,
+          0.16418179869651794
+        ]
+      ],
+      "actual_group_roles": {
+        "panicle_primary": 1,
+        "persistent_pedicel": 16,
+        "reflexed_calyx_lobe": 80,
+        "closed_corolla_bud": 16
+      },
+      "actual_vertices_sha256": "c426241a04e43d3e5aa732946106c14d552b1afc9efc3b79c093da309f733159",
+      "actual_triangles_sha256": "941761a2765de1aff03ec3b7732b962b44a57495b79d79a04f21bedcf6128e68",
+      "actual_floret_count": 16,
+      "actual_stage": "bud",
+      "actual_peduncle_length_m": 0.145
+    },
+    {
+      "tag": "panicle_2_anthesis",
+      "vertices": 11838,
+      "triangles": 22648,
+      "actual_closed_component_count": 273,
+      "actual_min_face_area_m2": 4.7547801251823785e-09,
+      "actual_world_bounds_m": [
+        [
+          -0.0702715814113617,
+          -0.06648464500904083,
+          -8.987046021502465e-05
+        ],
+        [
+          0.06963038444519043,
+          0.07516208291053772,
+          0.19770731031894684
+        ]
+      ],
+      "actual_group_roles": {
+        "panicle_primary": 1,
+        "persistent_pedicel": 16,
+        "reflexed_calyx_lobe": 80,
+        "hollow_fused_five_lobed_corolla": 16,
+        "fertile_filament": 64,
+        "monothecate_anther": 64,
+        "actual_long_staminode": 16,
+        "style_and_stigma": 16
+      },
+      "actual_vertices_sha256": "33988b6af16d54b4eac6065dee3b5d16cd2f9247df5650c7faadfe6efdf90b44",
+      "actual_triangles_sha256": "b499765f8b87a672c40d3fd920bce3cd61ff74296e0b33c9db310225a27eca94",
+      "actual_floret_count": 16,
+      "actual_stage": "anthesis",
+      "actual_peduncle_length_m": 0.145
+    },
+    {
+      "tag": "panicle_3_bud",
+      "vertices": 1934,
+      "triangles": 3388,
+      "actual_closed_component_count": 120,
+      "actual_min_face_area_m2": 2.9385607280829618e-09,
+      "actual_world_bounds_m": [
+        [
+          -0.04842834919691086,
+          -0.04830913618206978,
+          -8.40872380649671e-05
+        ],
+        [
+          0.048337098211050034,
+          0.05524687469005585,
+          0.1706937849521637
+        ]
+      ],
+      "actual_group_roles": {
+        "panicle_primary": 1,
+        "persistent_pedicel": 17,
+        "reflexed_calyx_lobe": 85,
+        "closed_corolla_bud": 17
+      },
+      "actual_vertices_sha256": "d32d03ebf7e7c325bb637c92a9a1e318e3e7a13c1d9274e1de1ed42863374069",
+      "actual_triangles_sha256": "b54abdb00546cdad8c3cb96705cdc26d232aa530db500eb58b8097c7874e27b5",
+      "actual_floret_count": 17,
+      "actual_stage": "bud",
+      "actual_peduncle_length_m": 0.155
+    },
+    {
+      "tag": "panicle_3_anthesis",
+      "vertices": 12576,
+      "triangles": 24060,
+      "actual_closed_component_count": 290,
+      "actual_min_face_area_m2": 4.754847626742276e-09,
+      "actual_world_bounds_m": [
+        [
+          -0.07051962614059448,
+          -0.07130099087953568,
+          -8.40872380649671e-05
+        ],
+        [
+          0.072051040828228,
+          0.083544060587883,
+          0.1970229595899582
+        ]
+      ],
+      "actual_group_roles": {
+        "panicle_primary": 1,
+        "persistent_pedicel": 17,
+        "reflexed_calyx_lobe": 85,
+        "hollow_fused_five_lobed_corolla": 17,
+        "fertile_filament": 68,
+        "monothecate_anther": 68,
+        "actual_long_staminode": 17,
+        "style_and_stigma": 17
+      },
+      "actual_vertices_sha256": "88c6ed570b77f0342dd1cb90d235825ae71c498a3946e601eb9ebb17e1395779",
+      "actual_triangles_sha256": "5bb509219cf7db94cb36d47d3f083fdbb95d81bf92344e0703e46d25566a5b5d",
+      "actual_floret_count": 17,
+      "actual_stage": "anthesis",
+      "actual_peduncle_length_m": 0.155
+    },
+    {
+      "tag": "panicle_4_bud",
+      "vertices": 1598,
+      "triangles": 2800,
+      "actual_closed_component_count": 99,
+      "actual_min_face_area_m2": 2.9385553990124436e-09,
+      "actual_world_bounds_m": [
+        [
+          -0.04562852531671524,
+          -0.0428885780274868,
+          -7.900255150161684e-05
+        ],
+        [
+          0.05130549147725105,
+          0.05303549766540527,
+          0.18370170891284943
+        ]
+      ],
+      "actual_group_roles": {
+        "panicle_primary": 1,
+        "persistent_pedicel": 14,
+        "reflexed_calyx_lobe": 70,
+        "closed_corolla_bud": 14
+      },
+      "actual_vertices_sha256": "7d0763f5f7bb5fa9cc06abdbdedc3e408ce60c6eb1ef13b2b8b156bf9118d7e5",
+      "actual_triangles_sha256": "aa881728f62c585739452085ea54b907352fd44f495a947432add0971b5f3b5e",
+      "actual_floret_count": 14,
+      "actual_stage": "bud",
+      "actual_peduncle_length_m": 0.165
+    },
+    {
+      "tag": "panicle_4_anthesis",
+      "vertices": 10362,
+      "triangles": 19824,
+      "actual_closed_component_count": 239,
+      "actual_min_face_area_m2": 4.754819649122055e-09,
+      "actual_world_bounds_m": [
+        [
+          -0.0711999163031578,
+          -0.06500270217657089,
+          -7.900255150161684e-05
+        ],
+        [
+          0.07486830651760101,
+          0.07838858664035797,
+          0.21572276949882507
+        ]
+      ],
+      "actual_group_roles": {
+        "panicle_primary": 1,
+        "persistent_pedicel": 14,
+        "reflexed_calyx_lobe": 70,
+        "hollow_fused_five_lobed_corolla": 14,
+        "fertile_filament": 56,
+        "monothecate_anther": 56,
+        "actual_long_staminode": 14,
+        "style_and_stigma": 14
+      },
+      "actual_vertices_sha256": "0bb8dae9a06e6ff7fb5d25a20b591c08a498f7ed8f996bed016290964b4c0a1e",
+      "actual_triangles_sha256": "5a1c97ec768e887eec7425c4d94e672433e8da23099534aefd0b7015f43f1071",
+      "actual_floret_count": 14,
+      "actual_stage": "anthesis",
+      "actual_peduncle_length_m": 0.165
+    },
+    {
+      "tag": "panicle_5_bud",
+      "vertices": 1710,
+      "triangles": 2996,
+      "actual_closed_component_count": 106,
+      "actual_min_face_area_m2": 2.938459919832326e-09,
+      "actual_world_bounds_m": [
+        [
+          -0.047902535647153854,
+          -0.04407311975955963,
+          -7.449716940755025e-05
+        ],
+        [
+          0.049719035625457764,
+          0.05451596528291702,
+          0.19101287424564362
+        ]
+      ],
+      "actual_group_roles": {
+        "panicle_primary": 1,
+        "persistent_pedicel": 15,
+        "reflexed_calyx_lobe": 75,
+        "closed_corolla_bud": 15
+      },
+      "actual_vertices_sha256": "75290cb9c49e9fdd2bd35c4ee12b47ec423a81798366bdb2e357f87d2e8a7506",
+      "actual_triangles_sha256": "6828e5b5226636f9036d4d8d168aa91a2d653c94e777b46e675eb9b7373d5784",
+      "actual_floret_count": 15,
+      "actual_stage": "bud",
+      "actual_peduncle_length_m": 0.175
+    },
+    {
+      "tag": "panicle_5_anthesis",
+      "vertices": 11100,
+      "triangles": 21236,
+      "actual_closed_component_count": 256,
+      "actual_min_face_area_m2": 4.754845850385436e-09,
+      "actual_world_bounds_m": [
+        [
+          -0.07293466478586197,
+          -0.07085912674665451,
+          -7.449716940755025e-05
+        ],
+        [
+          0.0681183710694313,
+          0.07752785086631775,
+          0.21953049302101135
+        ]
+      ],
+      "actual_group_roles": {
+        "panicle_primary": 1,
+        "persistent_pedicel": 15,
+        "reflexed_calyx_lobe": 75,
+        "hollow_fused_five_lobed_corolla": 15,
+        "fertile_filament": 60,
+        "monothecate_anther": 60,
+        "actual_long_staminode": 15,
+        "style_and_stigma": 15
+      },
+      "actual_vertices_sha256": "bccac003e04801d3a8de78b9349dc92c347622a658367db3856827301a5e10b1",
+      "actual_triangles_sha256": "4d074fb16550997b08ed7280d14978eb889ddb71e8fda6174656119c40b4356c",
+      "actual_floret_count": 15,
+      "actual_stage": "anthesis",
+      "actual_peduncle_length_m": 0.175
+    }
+  ],
+  "pod_rows": [
+    {
+      "tag": "capsule_0_single_closed",
+      "vertices": 1070,
+      "triangles": 2132,
+      "actual_closed_component_count": 2,
+      "actual_min_face_area_m2": 3.956749594635767e-08,
+      "actual_world_bounds_m": [
+        [
+          -0.01700790412724018,
+          -0.003000000026077032,
+          -0.0044999998062849045
+        ],
+        [
+          0.018197637051343918,
+          0.06156426668167114,
+          0.0044999998062849045
+        ]
+      ],
+      "actual_group_roles": {
+        "one_flattened_woody_capsule_shell": 1,
+        "capsule_stalk": 1
+      },
+      "actual_vertices_sha256": "13a329a79bfb6164e51ac35db344a74f18aab813717ae345e0350ac999f83fae",
+      "actual_triangles_sha256": "e9a75fe067d2858de2c8ef94bc2e764f43e237c22c8617ba5e6cc5645a2497de",
+      "actual_exact_old_source_length_m": 0.06156426539082283,
+      "actual_species_capsule_width_m": 0.038,
+      "actual_same_persistent_shell": true
+    },
+    {
+      "tag": "capsule_1_single_closed",
+      "vertices": 1070,
+      "triangles": 2132,
+      "actual_closed_component_count": 2,
+      "actual_min_face_area_m2": 4.3732484300562646e-08,
+      "actual_world_bounds_m": [
+        [
+          -0.018860826268792152,
+          -0.003000000026077032,
+          -0.0044999998062849045
+        ],
+        [
+          0.02005056105554104,
+          0.061817996203899384,
+          0.0044999998062849045
+        ]
+      ],
+      "actual_group_roles": {
+        "one_flattened_woody_capsule_shell": 1,
+        "capsule_stalk": 1
+      },
+      "actual_vertices_sha256": "cec9f91de4742561c61473375d4844b276e2f572263a9df773cdc24f34c49e44",
+      "actual_triangles_sha256": "e9a75fe067d2858de2c8ef94bc2e764f43e237c22c8617ba5e6cc5645a2497de",
+      "actual_exact_old_source_length_m": 0.061817996203899384,
+      "actual_species_capsule_width_m": 0.041999999999999996,
+      "actual_same_persistent_shell": true
+    },
+    {
+      "tag": "capsule_2_single_closed",
+      "vertices": 1070,
+      "triangles": 2132,
+      "actual_closed_component_count": 2,
+      "actual_min_face_area_m2": 4.7897476207481304e-08,
+      "actual_world_bounds_m": [
+        [
+          -0.020713750272989273,
+          -0.003000000026077032,
+          -0.0044999998062849045
+        ],
+        [
+          0.02190348319709301,
+          0.06240086257457733,
+          0.0044999998062849045
+        ]
+      ],
+      "actual_group_roles": {
+        "one_flattened_woody_capsule_shell": 1,
+        "capsule_stalk": 1
+      },
+      "actual_vertices_sha256": "84a9981b1c7b96b60eeda0e37403c291a6e4b09e13d4fe4ee0f20c92b31589bd",
+      "actual_triangles_sha256": "e9a75fe067d2858de2c8ef94bc2e764f43e237c22c8617ba5e6cc5645a2497de",
+      "actual_exact_old_source_length_m": 0.06240086368943527,
+      "actual_species_capsule_width_m": 0.046,
+      "actual_same_persistent_shell": true
+    },
+    {
+      "tag": "capsule_3_single_closed",
+      "vertices": 1070,
+      "triangles": 2132,
+      "actual_closed_component_count": 2,
+      "actual_min_face_area_m2": 5.2062485877968356e-08,
+      "actual_world_bounds_m": [
+        [
+          -0.022566672414541245,
+          -0.003000000026077032,
+          -0.0044999998062849045
+        ],
+        [
+          0.02375640720129013,
+          0.06265377998352051,
+          0.0044999998062849045
+        ]
+      ],
+      "actual_group_roles": {
+        "one_flattened_woody_capsule_shell": 1,
+        "capsule_stalk": 1
+      },
+      "actual_vertices_sha256": "fc78e47c5084edf1d40fdd37e32e9ecea16a64fce43f42c1bc548b68e8f1e61c",
+      "actual_triangles_sha256": "e9a75fe067d2858de2c8ef94bc2e764f43e237c22c8617ba5e6cc5645a2497de",
+      "actual_exact_old_source_length_m": 0.06265377998352051,
+      "actual_species_capsule_width_m": 0.05,
+      "actual_same_persistent_shell": true
+    }
+  ],
+  "actual_archive_sha256": "beb11b21952c64b5e161b7943131f1a72c28454eb67cbc29350cf208e09aac8c",
+  "actual_archive_bytes": 1445578,
+  "actual_array_hashes": {
+    "panicle_0_bud_vertices": "65d4a25b8bb1a69c1cbfa003f209f40e432711fb0f67ca7a53d46abc56551a83",
+    "panicle_0_bud_triangles": "aa881728f62c585739452085ea54b907352fd44f495a947432add0971b5f3b5e",
+    "panicle_0_bud_material_indices": "585e01ece8babb41fda4d49501af56714b9d2f9cf4a3a24e658c92500eba32c7",
+    "panicle_0_bud_group_faces": "b552db704d0651b0e0f2d37182ed4e19e43dec9956718abe2abde177a62aa6cb",
+    "panicle_0_bud_flower_group_ranges": "2fcd425e70b4c834305f363560bfad74025e2599d9c9ba15937719be829d7969",
+    "panicle_0_bud_ovary_points": "4682d786d756412f5e1e2ddb800e3cd223435f2badb2a10c98be10bbeca63412",
+    "panicle_0_anthesis_vertices": "32f78876288cc8fa02c650f6e45eb5daa1a2a7e9d1e9d55c6a5edf09903b046b",
+    "panicle_0_anthesis_triangles": "5a1c97ec768e887eec7425c4d94e672433e8da23099534aefd0b7015f43f1071",
+    "panicle_0_anthesis_material_indices": "298a1d1bae004c7f805cfb941acb087b8dcf969a9236eb9c765a9461c2a593ad",
+    "panicle_0_anthesis_group_faces": "a7b06ebc3b2dac0cb2da872218c2bf4534fbdb4f24ed1644b9bd5fc8ce6d2fe7",
+    "panicle_0_anthesis_flower_group_ranges": "0c3621179555136580e34d70f214abe1fdbc8d7679bfde42e1a5407e106f070b",
+    "panicle_0_anthesis_ovary_points": "4682d786d756412f5e1e2ddb800e3cd223435f2badb2a10c98be10bbeca63412",
+    "panicle_1_bud_vertices": "cea81b719010070a8b9457c8a7a2ef47c7d263916880656ba26b90696f2df4d5",
+    "panicle_1_bud_triangles": "6828e5b5226636f9036d4d8d168aa91a2d653c94e777b46e675eb9b7373d5784",
+    "panicle_1_bud_material_indices": "5679177ee55c991084aa12fb5976f247d338ad07260e416d755a7383efc97a82",
+    "panicle_1_bud_group_faces": "cfce4e89d57a20a9012a37acaf05d1e0886c301ff18e43830b31819deffe3be2",
+    "panicle_1_bud_flower_group_ranges": "5b69b8f2e52c206781d81dd491c9a7427d103b12bac303d0bd7584f3490169e4",
+    "panicle_1_bud_ovary_points": "ef844924a7d8ae3a9b6d7a94c19d901d9dfa7446c11c4e6a18d108e7181c8602",
+    "panicle_1_anthesis_vertices": "6ed3a26ddeeb2203318333bcf8b9218efd94897a5eba2868f0ed65081f15b3d1",
+    "panicle_1_anthesis_triangles": "4d074fb16550997b08ed7280d14978eb889ddb71e8fda6174656119c40b4356c",
+    "panicle_1_anthesis_material_indices": "9c9ac0eeb677a4dafe5b64183a239fd90ac638c22026500aa9de3f1b678f8989",
+    "panicle_1_anthesis_group_faces": "846e9abc2d06b7b0415b870a11a454c513d4e4fc31909ec60deeaa0624979e57",
+    "panicle_1_anthesis_flower_group_ranges": "3ab6c02f029d07366e1d3cc9f1e5c33c6a6f348c045f7ee7dce9d183a870e168",
+    "panicle_1_anthesis_ovary_points": "ef844924a7d8ae3a9b6d7a94c19d901d9dfa7446c11c4e6a18d108e7181c8602",
+    "panicle_2_bud_vertices": "c426241a04e43d3e5aa732946106c14d552b1afc9efc3b79c093da309f733159",
+    "panicle_2_bud_triangles": "941761a2765de1aff03ec3b7732b962b44a57495b79d79a04f21bedcf6128e68",
+    "panicle_2_bud_material_indices": "d3a17987249f98a81e4361ace8b9045f2bc20bc3d55e78b6d5b0c1ad528b1148",
+    "panicle_2_bud_group_faces": "f63dd2579f177499f3dada70fbf41ad8cba62fd914411fe734c8d745aeef0800",
+    "panicle_2_bud_flower_group_ranges": "dcf2ebb93f991570c30848949ef138fc96d7f7d81c0e369942e458ac266baa6f",
+    "panicle_2_bud_ovary_points": "644addecf39732fedcc798feb9e621316ce793e67c65b82dc622b8211a293ce3",
+    "panicle_2_anthesis_vertices": "33988b6af16d54b4eac6065dee3b5d16cd2f9247df5650c7faadfe6efdf90b44",
+    "panicle_2_anthesis_triangles": "b499765f8b87a672c40d3fd920bce3cd61ff74296e0b33c9db310225a27eca94",
+    "panicle_2_anthesis_material_indices": "e0eb2e0b3d70b7b7aa3dd6130d194fe42c4c6397c953c23d52ae9a3a02cd1b3a",
+    "panicle_2_anthesis_group_faces": "d96864d3e9b7ffd56a4e4ea027c6d508f414be80efc8a028924fe227729273dc",
+    "panicle_2_anthesis_flower_group_ranges": "c6193453bdd1a8600a79a18cc1b94b14b655cfb03396b812317dc0d09dc7f97e",
+    "panicle_2_anthesis_ovary_points": "644addecf39732fedcc798feb9e621316ce793e67c65b82dc622b8211a293ce3",
+    "panicle_3_bud_vertices": "d32d03ebf7e7c325bb637c92a9a1e318e3e7a13c1d9274e1de1ed42863374069",
+    "panicle_3_bud_triangles": "b54abdb00546cdad8c3cb96705cdc26d232aa530db500eb58b8097c7874e27b5",
+    "panicle_3_bud_material_indices": "e5cc6f07a8dd67f3aecabea011918ec640376753ab592fefebb90257589f223b",
+    "panicle_3_bud_group_faces": "201286dcc100013e9ae079a87b519ac379ac774f6d82f039111dea23a04cc4cf",
+    "panicle_3_bud_flower_group_ranges": "c0820dbf2613050d739a82df7d460f9dcafcd4f42c925eb83b8b1548d7d0bbc2",
+    "panicle_3_bud_ovary_points": "c06574b8df96357b9a192e672fd5ae248761e3d887c8270612eca525efdec355",
+    "panicle_3_anthesis_vertices": "88c6ed570b77f0342dd1cb90d235825ae71c498a3946e601eb9ebb17e1395779",
+    "panicle_3_anthesis_triangles": "5bb509219cf7db94cb36d47d3f083fdbb95d81bf92344e0703e46d25566a5b5d",
+    "panicle_3_anthesis_material_indices": "bd36e85bd9e1879cf51472d30e928037beca22b0a38b833ce1346e6b55f09953",
+    "panicle_3_anthesis_group_faces": "8d189a2ef355cddab3dc24c86a3a87f8836cc40f0fe7a50a894eb254c95f8ff4",
+    "panicle_3_anthesis_flower_group_ranges": "9b09a5088371d1948582097157aac0c7aa1e982d658f89e5e5d784e0992f30a9",
+    "panicle_3_anthesis_ovary_points": "c06574b8df96357b9a192e672fd5ae248761e3d887c8270612eca525efdec355",
+    "panicle_4_bud_vertices": "7d0763f5f7bb5fa9cc06abdbdedc3e408ce60c6eb1ef13b2b8b156bf9118d7e5",
+    "panicle_4_bud_triangles": "aa881728f62c585739452085ea54b907352fd44f495a947432add0971b5f3b5e",
+    "panicle_4_bud_material_indices": "585e01ece8babb41fda4d49501af56714b9d2f9cf4a3a24e658c92500eba32c7",
+    "panicle_4_bud_group_faces": "b552db704d0651b0e0f2d37182ed4e19e43dec9956718abe2abde177a62aa6cb",
+    "panicle_4_bud_flower_group_ranges": "2fcd425e70b4c834305f363560bfad74025e2599d9c9ba15937719be829d7969",
+    "panicle_4_bud_ovary_points": "a0f13b2347bce1e6e2241ef03697a8a3697b21d301eff3ecbc1f6ae65bb2a352",
+    "panicle_4_anthesis_vertices": "0bb8dae9a06e6ff7fb5d25a20b591c08a498f7ed8f996bed016290964b4c0a1e",
+    "panicle_4_anthesis_triangles": "5a1c97ec768e887eec7425c4d94e672433e8da23099534aefd0b7015f43f1071",
+    "panicle_4_anthesis_material_indices": "298a1d1bae004c7f805cfb941acb087b8dcf969a9236eb9c765a9461c2a593ad",
+    "panicle_4_anthesis_group_faces": "a7b06ebc3b2dac0cb2da872218c2bf4534fbdb4f24ed1644b9bd5fc8ce6d2fe7",
+    "panicle_4_anthesis_flower_group_ranges": "0c3621179555136580e34d70f214abe1fdbc8d7679bfde42e1a5407e106f070b",
+    "panicle_4_anthesis_ovary_points": "a0f13b2347bce1e6e2241ef03697a8a3697b21d301eff3ecbc1f6ae65bb2a352",
+    "panicle_5_bud_vertices": "75290cb9c49e9fdd2bd35c4ee12b47ec423a81798366bdb2e357f87d2e8a7506",
+    "panicle_5_bud_triangles": "6828e5b5226636f9036d4d8d168aa91a2d653c94e777b46e675eb9b7373d5784",
+    "panicle_5_bud_material_indices": "5679177ee55c991084aa12fb5976f247d338ad07260e416d755a7383efc97a82",
+    "panicle_5_bud_group_faces": "cfce4e89d57a20a9012a37acaf05d1e0886c301ff18e43830b31819deffe3be2",
+    "panicle_5_bud_flower_group_ranges": "5b69b8f2e52c206781d81dd491c9a7427d103b12bac303d0bd7584f3490169e4",
+    "panicle_5_bud_ovary_points": "90278011ac25bae62bc33a3c61258586713df583895d12a680a9f356dd5924b7",
+    "panicle_5_anthesis_vertices": "bccac003e04801d3a8de78b9349dc92c347622a658367db3856827301a5e10b1",
+    "panicle_5_anthesis_triangles": "4d074fb16550997b08ed7280d14978eb889ddb71e8fda6174656119c40b4356c",
+    "panicle_5_anthesis_material_indices": "9c9ac0eeb677a4dafe5b64183a239fd90ac638c22026500aa9de3f1b678f8989",
+    "panicle_5_anthesis_group_faces": "846e9abc2d06b7b0415b870a11a454c513d4e4fc31909ec60deeaa0624979e57",
+    "panicle_5_anthesis_flower_group_ranges": "3ab6c02f029d07366e1d3cc9f1e5c33c6a6f348c045f7ee7dce9d183a870e168",
+    "panicle_5_anthesis_ovary_points": "90278011ac25bae62bc33a3c61258586713df583895d12a680a9f356dd5924b7",
+    "capsule_0_single_closed_vertices": "13a329a79bfb6164e51ac35db344a74f18aab813717ae345e0350ac999f83fae",
+    "capsule_0_single_closed_triangles": "e9a75fe067d2858de2c8ef94bc2e764f43e237c22c8617ba5e6cc5645a2497de",
+    "capsule_0_single_closed_material_indices": "b6441b11f832e0e3d87bbedd6f745cef4de5388e3b5d797d30dd55d7f5bdbf5d",
+    "capsule_1_single_closed_vertices": "cec9f91de4742561c61473375d4844b276e2f572263a9df773cdc24f34c49e44",
+    "capsule_1_single_closed_triangles": "e9a75fe067d2858de2c8ef94bc2e764f43e237c22c8617ba5e6cc5645a2497de",
+    "capsule_1_single_closed_material_indices": "b6441b11f832e0e3d87bbedd6f745cef4de5388e3b5d797d30dd55d7f5bdbf5d",
+    "capsule_2_single_closed_vertices": "84a9981b1c7b96b60eeda0e37403c291a6e4b09e13d4fe4ee0f20c92b31589bd",
+    "capsule_2_single_closed_triangles": "e9a75fe067d2858de2c8ef94bc2e764f43e237c22c8617ba5e6cc5645a2497de",
+    "capsule_2_single_closed_material_indices": "b6441b11f832e0e3d87bbedd6f745cef4de5388e3b5d797d30dd55d7f5bdbf5d",
+    "capsule_3_single_closed_vertices": "fc78e47c5084edf1d40fdd37e32e9ecea16a64fce43f42c1bc548b68e8f1e61c",
+    "capsule_3_single_closed_triangles": "e9a75fe067d2858de2c8ef94bc2e764f43e237c22c8617ba5e6cc5645a2497de",
+    "capsule_3_single_closed_material_indices": "b6441b11f832e0e3d87bbedd6f745cef4de5388e3b5d797d30dd55d7f5bdbf5d"
+  }
+}
