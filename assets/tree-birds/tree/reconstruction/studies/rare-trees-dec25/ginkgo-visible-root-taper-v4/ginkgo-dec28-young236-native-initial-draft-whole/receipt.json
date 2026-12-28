@@ -1,0 +1,32 @@
+{
+  "actual_author_sha256": "e701f5291c87ca3f59e00c09cd0ce5324b676d227b0ae2219dc5cd160f014a0e",
+  "actual_independent_stock_sha256": "1599a48651016aef9884cca7442318892e2dae340a92de9a477b896bb273bdc2",
+  "actual_native_camera_name": "Whole juvenile",
+  "age": 0.236,
+  "camera": "whole",
+  "camera_lens_mm": 52.0,
+  "camera_location_m": [
+    2.799999952316284,
+    -3.5999999046325684,
+    1.3600000143051147
+  ],
+  "camera_rotation_euler": [
+    1.4616001844406128,
+    8.879908364178846e-09,
+    0.6610432863235474
+  ],
+  "denoising": false,
+  "dimensions": [
+    360,
+    540
+  ],
+  "image_bytes": 248570,
+  "image_sha256": "944f6c20c5c326e56f67b913e83de1c55142271c4c7cc640271ee0e58e92cbec",
+  "master_sha256": "4f0ea6fe7ebd0357cfb81cfca529b698630a3d6b410f14a815261c96f0656068",
+  "render_engine": "CYCLES CPU",
+  "samples": 16,
+  "schema": "anuxeve.ginkgo.dec28.independent-stock-matched-initial-native-static-draft-camera",
+  "scope": "Actual initial young Ginkgo independently stocked scene draft image; original authored whole/root/primary camera and lens retained; not yet post-initial projector or collar taper. No full lifecycle, native previous master recovery, photoreal acceptance, or app claim.",
+  "season": 0.5,
+  "source_master_untouched": true
+}

@@ -1,0 +1,28 @@
+{
+  "artist_source_contract_sha256": "e9b8318fc1b6943e4638eb0f16d4c7e06f5c1695d2c8662505d757ce92d35f64",
+  "baseline_native_author_receipt_sha256": "4640f7eebc0e1e71f2a1789efcf7f0a24426363fe19196f15827ccb456915682",
+  "candidate_source_proof_sha256": "8699fdfbcfd6bef34b121f322581930baf3737b06278e55ec95544a0f5a0b041",
+  "guard_proof": {
+    "guard": {
+      "as_bytes": 6442450944,
+      "blocked_syscalls": 21,
+      "cpus": [
+        0,
+        1
+      ],
+      "file_bytes": 100663296,
+      "socket_eperm_proofs": 3
+    },
+    "min_host_kib": 8672136,
+    "peak_rss_kib": 752540,
+    "rc": 0,
+    "seconds": 42.646
+  },
+  "native_receipt_sha256": "8e65a30d8ddf9410133ddef1a998aaeedeca0d3e714dade6289762ebb542e559",
+  "native_reopen_sha256": "c4049d730fb0df5488957f591305ff12d2921a0b6a3c8d44d34b08d7a2ead4d7",
+  "native_runtime_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "native_sha256": "04f750e575ffaca243f84d6214f6388243091f11b582164f72d2f1afea19bed6",
+  "scope": "distinct Dec28 Cam dual-root left rest pointed apex independent reopen; no art acceptance",
+  "source_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "species": "camellia-japonica"
+}

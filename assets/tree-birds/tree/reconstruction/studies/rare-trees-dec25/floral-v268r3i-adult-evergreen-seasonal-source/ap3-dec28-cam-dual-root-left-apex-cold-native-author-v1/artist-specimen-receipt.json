@@ -1,0 +1,1020 @@
+{
+  "actual_cam_changed_native_source_readback": [
+    {
+      "actual_face_count": 1012,
+      "actual_max_native_source_world_error_m": 8.494601618046265e-08,
+      "actual_native_faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "actual_native_world_f32_sha256": "de5e377dc7b46c128dec322079a5d559caecb30e0b0679932c9e7b8ff72167f9",
+      "actual_vertex_count": 1057,
+      "independent_source_world_f32_sha256": "c6eefd6f3c4386987f24b210446e4b8e011abe90b038b7f9dad620ef724c646c",
+      "name": "leaf-3771"
+    },
+    {
+      "actual_face_count": 956,
+      "actual_max_native_source_world_error_m": 8.224300192441507e-08,
+      "actual_native_faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "actual_native_world_f32_sha256": "4a28e9e1231110a3a84b1e2c83b8ba94bd62ef89bc0f09aee336de3791e87c51",
+      "actual_vertex_count": 993,
+      "independent_source_world_f32_sha256": "0aa1118e4822a5ceebbbd238ef57797d15bfdb32f6509cdf1947c91b800bf02c",
+      "name": "leaf-3772"
+    },
+    {
+      "actual_face_count": 1012,
+      "actual_max_native_source_world_error_m": 5.3157540806487244e-08,
+      "actual_native_faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "actual_native_world_f32_sha256": "61e65ebd75e4596ef7facb9f78996ed81eee38f0e4686f2ec7ab3c28bc6e4505",
+      "actual_vertex_count": 1057,
+      "independent_source_world_f32_sha256": "c87789caa6291c66846fae6c7a0cb2d6e3012643177fadd08631a6c41d109cce",
+      "name": "leaf-3773"
+    },
+    {
+      "actual_face_count": 1012,
+      "actual_max_native_source_world_error_m": 3.6303945217004154e-08,
+      "actual_native_faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "actual_native_world_f32_sha256": "cd67ae3ef6dfc87443055f359d9d95687f6267143e1fb1c8d33a769195ed2f0b",
+      "actual_vertex_count": 1057,
+      "independent_source_world_f32_sha256": "dc19b49c6f99df8fa6110b62e32689379e289b5a40297241a4ed539d9f5f1ee3",
+      "name": "leaf-3805"
+    },
+    {
+      "actual_face_count": 956,
+      "actual_max_native_source_world_error_m": 5.030722568284879e-08,
+      "actual_native_faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "actual_native_world_f32_sha256": "9015781d26920881d0e0cce3285e994b2dc254ad472a24cccdb9bc3b50341f2b",
+      "actual_vertex_count": 993,
+      "independent_source_world_f32_sha256": "a5971b3df5b2073e0bce5ae3b654433a35107543f760d75b6db86fb39e4a08f9",
+      "name": "leaf-3806"
+    },
+    {
+      "actual_face_count": 3050,
+      "actual_max_native_source_world_error_m": 4.496489131367418e-08,
+      "actual_native_faces_sha256": "c157ddda4b76151389b36fa0283b7792535403b87bbff8c903d4f28cabc4f56e",
+      "actual_native_world_f32_sha256": "a376136cc2495d1a8bafd8b5938267162f2a03e443b41939e680fd30df177486",
+      "actual_vertex_count": 3169,
+      "independent_source_world_f32_sha256": "9fa6b7852347bfbc201f9c703555c79838358962e494a0fcbfa6243dbce9f363",
+      "name": "main-meristem"
+    }
+  ],
+  "actual_cam_composed_source_proof_sha256": "500c1ab8ae389fc570abd5d2db553591dc320cb50187a864cca456942af771fb",
+  "actual_cam_dual_root_attribute_source_proof_sha256": "9967c5e50c11c08fc392755337f3eda804bcf08bba498be068d0a08e09f634e7",
+  "actual_cam_dual_root_source_proof_sha256": "ecdef93a8bfed73495093628912c788b96f4d8bf06c926bc1c9dd9b49fc8c868",
+  "actual_f115_artist_portrait_fit": {
+    "actual_input_point_count": 157108,
+    "lens_mm": 43.0,
+    "location": [
+      0.861125111579895,
+      -2.699949026107788,
+      0.9590566158294678
+    ],
+    "max_normalized_horizontal": 0.8373870361177608,
+    "max_normalized_vertical": 0.6041875506033285,
+    "resolution": [
+      384,
+      682
+    ],
+    "sensor_height_mm": 24.0,
+    "target": [
+      0.052897002547979355,
+      0.08035542070865631,
+      0.47411972284317017
+    ]
+  },
+  "actual_native_objects": 122,
+  "actual_prototype_count": 31,
+  "actual_raw_faces_sha256": "b7153c70f11090ff98615be2abd964c14aa4178c94bca142274b5b376773c08e",
+  "actual_raw_wood_sha256": "3948a7ffe7636692231848875950c498be9bc5712ea32e7f77f14caeca6ce316",
+  "actual_static_floor_grass_blades": 6645,
+  "actual_static_forest_litter_shells": 317,
+  "actual_static_moss_cushions": 82,
+  "actual_upper_count": 41,
+  "actual_visible_source_actors": [
+    {
+      "axis": 0,
+      "faces_sha256": "bb78127fa9734e95f9a9f10b79b0d972b12a7b6c3f2a1b53056d639f57f1cea7",
+      "kind": "foliage",
+      "location": [
+        0.03024337999522686,
+        0.027127809822559357,
+        0.21434152126312256
+      ],
+      "mesh_sha256": "623394599f87109a166bca3fdcbd880b08228b6201981c849e9c318ed378ac1e",
+      "roll": 0.0,
+      "scale": 1.0,
+      "site": 2159,
+      "source_flex": true,
+      "variant": 3
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "36dfe75d27eff748dac7af009f730b5777849cc0c4dd5518e99b87635c3adad0",
+      "kind": "foliage",
+      "location": [
+        0.049138400703668594,
+        0.04515926167368889,
+        0.3574155867099762
+      ],
+      "mesh_sha256": "e3bc95d1cb1e812f415850756d53b85768483768293fd385bff805e283efa747",
+      "roll": 0.0,
+      "scale": 1.0,
+      "site": 2160,
+      "source_flex": true,
+      "variant": 5
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "b3aa57ee94b3812f778feefaf1036f0c9a6696281e2a5f9e53bb8c0b03d572cb",
+      "kind": "foliage",
+      "location": [
+        0.06684708595275879,
+        0.06230863556265831,
+        0.5007493495941162
+      ],
+      "mesh_sha256": "cef7ff26987ce53063875806711d05341fb9e010b671ab74eb1fa8663aa70f0c",
+      "roll": 0.0,
+      "scale": 1.0,
+      "site": 2161,
+      "source_flex": true,
+      "variant": 6
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "36dfe75d27eff748dac7af009f730b5777849cc0c4dd5518e99b87635c3adad0",
+      "kind": "foliage",
+      "location": [
+        0.08867715299129486,
+        0.08236006647348404,
+        0.6923848986625671
+      ],
+      "mesh_sha256": "95cacd2e56916b4e8e629cb598a82785853f82e5712bd193ba8a571b590bcbaa",
+      "roll": 0.0,
+      "scale": 0.37330666666666673,
+      "site": 2162,
+      "source_flex": false,
+      "variant": 5
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "23febe39364e8efe128619ff8878c5e8ff3f848ba17bcbdcb2611d8b3ace5709",
+      "kind": "foliage",
+      "location": [
+        0.1121860221028328,
+        0.09947224706411362,
+        0.920064389705658
+      ],
+      "mesh_sha256": "106f17555c0aa4d92ee08b5c58a62512a1cc4519d1e292d42ec367f0229cf959",
+      "roll": 0.0,
+      "scale": 0.03188296296296296,
+      "site": 2163,
+      "source_flex": false,
+      "variant": 7
+    },
+    {
+      "axis": 2608,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "location": [
+        0.07974240183830261,
+        0.10384167730808258,
+        0.30561861395835876
+      ],
+      "mesh_sha256": "d9c35011b30a4087e303cacf430e0874da69d539af82472154576979a7e5e766",
+      "roll": 0.0,
+      "scale": 1.0,
+      "site": 3739,
+      "source_flex": false,
+      "variant": 0
+    },
+    {
+      "axis": 2608,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "location": [
+        0.12954948842525482,
+        0.17016369104385376,
+        0.3338482081890106
+      ],
+      "mesh_sha256": "5442a416579d55ab14d8cd6d3273cbfc87ba2549ecce41e51a227006f7e70339",
+      "roll": 0.0,
+      "scale": 1.0,
+      "site": 3740,
+      "source_flex": false,
+      "variant": 2
+    },
+    {
+      "axis": 2608,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "location": [
+        0.19575174152851105,
+        0.23033656179904938,
+        0.3731552064418793
+      ],
+      "mesh_sha256": "5ec06838a20769f96496a0a9b3c98e142f7ee3e5c1c6002d7e66d7d142100aa2",
+      "roll": 0.0,
+      "scale": 1.0,
+      "site": 3741,
+      "source_flex": false,
+      "variant": 4
+    },
+    {
+      "axis": 2608,
+      "faces_sha256": "e18c8baf5fe6bde5937732529824598df4e4cda2719e54c23603c1698cefebd5",
+      "kind": "foliage",
+      "location": [
+        0.24675501883029938,
+        0.2670724391937256,
+        0.405847430229187
+      ],
+      "mesh_sha256": "0949ad026336f9cdf27fb153b02a157a2ed1cc18521bdeaec06a1462111c127d",
+      "roll": 0.0,
+      "scale": 1.0,
+      "site": 3742,
+      "source_flex": false,
+      "variant": 1
+    },
+    {
+      "axis": 2609,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "location": [
+        -0.021274516358971596,
+        0.018567334860563278,
+        0.5177491307258606
+      ],
+      "mesh_sha256": "7c75a09d704fcf4b839383d0b855cdc774d6ff80ae17e35bf21dc88df4c291a6",
+      "roll": 0.0,
+      "scale": 0.69408,
+      "site": 3743,
+      "source_flex": false,
+      "variant": 3
+    },
+    {
+      "axis": 2609,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "location": [
+        -0.11721786111593246,
+        -0.01576964557170868,
+        0.5555604100227356
+      ],
+      "mesh_sha256": "836cd6c29a4adba05ead3f7a542ddb6706c0870c40f74b7e52de0a2ddd3e8b05",
+      "roll": 0.0,
+      "scale": 0.5410488888888889,
+      "site": 3744,
+      "source_flex": false,
+      "variant": 5
+    },
+    {
+      "axis": 2609,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "location": [
+        -0.22526128590106964,
+        -0.03266281634569168,
+        0.6078903675079346
+      ],
+      "mesh_sha256": "514ec156d6e78f35380c79f7720dbcd78698c81ae9c649b079d7a4f427a475ad",
+      "roll": 0.0,
+      "scale": 0.38148148148148153,
+      "site": 3745,
+      "source_flex": false,
+      "variant": 7
+    },
+    {
+      "axis": 2609,
+      "faces_sha256": "a6f86b2b27ca52766dca28276ffcbb9d2123e297a8d919421492dc934236ae1f",
+      "kind": "foliage",
+      "location": [
+        -0.3016887605190277,
+        -0.03590397536754608,
+        0.6511860489845276
+      ],
+      "mesh_sha256": "f49124f2adb13c85d12c52e2cb77f780ee4a3076841a7981aa56b4b99a616fd2",
+      "roll": -0.3,
+      "scale": 0.04876592592592593,
+      "site": 3746,
+      "source_flex": false,
+      "variant": 4
+    },
+    {
+      "axis": 2610,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "location": [
+        0.16129128634929657,
+        0.033724501729011536,
+        0.7147339582443237
+      ],
+      "mesh_sha256": "08b1af2c7cda3b51c8ff6d44c70f3b178d2c3d638f0283a45a00668560206eaa",
+      "roll": 0.0,
+      "scale": 0.06385185185185185,
+      "site": 3747,
+      "source_flex": false,
+      "variant": 6
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "location": [
+        0.044158995151519775,
+        0.01862817443907261,
+        0.1690988540649414
+      ],
+      "mesh_sha256": "78a00cb2b2c6f836e34040bca8adab32d5cd6fd343ef59af15581c2606de9338",
+      "roll": 6.141413166600231,
+      "scale": 1.0,
+      "site": 3751,
+      "source_flex": false,
+      "variant": 0
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "location": [
+        0.020577479153871536,
+        0.043615829199552536,
+        0.2603148818016052
+      ],
+      "mesh_sha256": "d9619bbc9dd2583fd02f8e3ac6650c0bc08b8cd6d56126d5a96613b58cf0f218",
+      "roll": 2.542585610599719,
+      "scale": 1.0,
+      "site": 3752,
+      "source_flex": false,
+      "variant": 4
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "location": [
+        0.04163629189133644,
+        0.02124744839966297,
+        0.309011310338974
+      ],
+      "mesh_sha256": "83350da4743e7991932a6cd678099753c174b64aa08a4c9024f56ac56187853c",
+      "roll": 4.656473005047038,
+      "scale": 1.0,
+      "site": 3753,
+      "source_flex": true,
+      "variant": 0
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "location": [
+        0.06411416083574295,
+        0.0667097195982933,
+        0.4077325165271759
+      ],
+      "mesh_sha256": "91e1b2e4def66dd1373ccaad270b57ec2b1cb04ded705a2f6896e39a8ae5a2b3",
+      "roll": 1.0609696315169295,
+      "scale": 1.0,
+      "site": 3754,
+      "source_flex": true,
+      "variant": 4
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "location": [
+        0.04501945525407791,
+        0.05831912159919739,
+        0.4724694490432739
+      ],
+      "mesh_sha256": "78a00cb2b2c6f836e34040bca8adab32d5cd6fd343ef59af15581c2606de9338",
+      "roll": 3.171609954658704,
+      "scale": 1.0,
+      "site": 3755,
+      "source_flex": false,
+      "variant": 0
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "location": [
+        0.08904905617237091,
+        0.06418763101100922,
+        0.5729619860649109
+      ],
+      "mesh_sha256": "d9619bbc9dd2583fd02f8e3ac6650c0bc08b8cd6d56126d5a96613b58cf0f218",
+      "roll": 5.862461412081085,
+      "scale": 1.0,
+      "site": 3756,
+      "source_flex": false,
+      "variant": 4
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "location": [
+        0.07968416064977646,
+        0.08778971433639526,
+        0.6241335868835449
+      ],
+      "mesh_sha256": "06015213509f04bb3c791a9d5dcd6695068a56ac699d76dffb63a57de0f87f53",
+      "roll": 1.686824877749327,
+      "scale": 1.0,
+      "site": 3757,
+      "source_flex": true,
+      "variant": 0
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "location": [
+        0.09241846203804016,
+        0.08108139038085938,
+        0.7474429607391357
+      ],
+      "mesh_sha256": "d9619bbc9dd2583fd02f8e3ac6650c0bc08b8cd6d56126d5a96613b58cf0f218",
+      "roll": 4.380689496519089,
+      "scale": 0.8855102040816327,
+      "site": 3758,
+      "source_flex": false,
+      "variant": 4
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "location": [
+        0.10237812995910645,
+        0.09060732275247574,
+        0.7773602604866028
+      ],
+      "mesh_sha256": "78a00cb2b2c6f836e34040bca8adab32d5cd6fd343ef59af15581c2606de9338",
+      "roll": 0.2021185947195825,
+      "scale": 0.8218367346938775,
+      "site": 3759,
+      "source_flex": false,
+      "variant": 0
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "location": [
+        0.0992024838924408,
+        0.09378127753734589,
+        0.8219919800758362
+      ],
+      "mesh_sha256": "d9619bbc9dd2583fd02f8e3ac6650c0bc08b8cd6d56126d5a96613b58cf0f218",
+      "roll": 2.8988383927333565,
+      "scale": 0.7368518518518519,
+      "site": 3760,
+      "source_flex": false,
+      "variant": 4
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "location": [
+        0.11121063679456711,
+        0.09806756675243378,
+        0.915669858455658
+      ],
+      "mesh_sha256": "78a00cb2b2c6f836e34040bca8adab32d5cd6fd343ef59af15581c2606de9338",
+      "roll": 4.280677190795308,
+      "scale": 0.45592592592592596,
+      "site": 3761,
+      "source_flex": false,
+      "variant": 0
+    },
+    {
+      "axis": 2608,
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "kind": "upper",
+      "location": [
+        0.07527078688144684,
+        0.10321357846260071,
+        0.3157872259616852
+      ],
+      "mesh_sha256": "5e1cddbc8f100c6897f70f92077f738c5a6803cffacaf29e9e01eadf8b003f07",
+      "roll": 3.253812915198317,
+      "scale": 1.0,
+      "site": 3768,
+      "source_flex": false,
+      "variant": 3
+    },
+    {
+      "axis": 2608,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "location": [
+        0.1458657681941986,
+        0.18348677456378937,
+        0.34991130232810974
+      ],
+      "mesh_sha256": "dc71549fec957ae210c737d112fc05e4d48a0600bd7cdd88b5b450cb25c81162",
+      "roll": 5.346165428558358,
+      "scale": 1.0,
+      "site": 3769,
+      "source_flex": false,
+      "variant": 7
+    },
+    {
+      "axis": 2608,
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "kind": "upper",
+      "location": [
+        0.21930958330631256,
+        0.24889633059501648,
+        0.39513251185417175
+      ],
+      "mesh_sha256": "5e1cddbc8f100c6897f70f92077f738c5a6803cffacaf29e9e01eadf8b003f07",
+      "roll": 1.7715553847097354,
+      "scale": 1.0,
+      "site": 3770,
+      "source_flex": false,
+      "variant": 3
+    },
+    {
+      "axis": 2609,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "location": [
+        -0.034280214458703995,
+        0.011433917097747326,
+        0.5200725793838501
+      ],
+      "mesh_sha256": "58da55dd5cb36c468e371678512748839c95a5803e2363b81c76078b1775d2d0",
+      "roll": 3.8619467373909515,
+      "scale": 1.0,
+      "site": 3771,
+      "source_flex": true,
+      "variant": 4
+    },
+    {
+      "axis": 2609,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "location": [
+        -0.14931558072566986,
+        -0.02243199571967125,
+        0.5739070773124695
+      ],
+      "mesh_sha256": "51ad67de21bc8ed5c49a04bd3e887ebbbe354fabb0ec287143233278b9a454d6",
+      "roll": 0.28921477765246806,
+      "scale": 0.9173469387755102,
+      "site": 3772,
+      "source_flex": true,
+      "variant": 0
+    },
+    {
+      "axis": 2609,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "location": [
+        -0.262305349111557,
+        -0.033948056399822235,
+        0.6295119524002075
+      ],
+      "mesh_sha256": "58da55dd5cb36c468e371678512748839c95a5803e2363b81c76078b1775d2d0",
+      "roll": 2.3778113751843932,
+      "scale": 0.6837037037037037,
+      "site": 3773,
+      "source_flex": true,
+      "variant": 4
+    },
+    {
+      "axis": 2610,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "location": [
+        0.1848054826259613,
+        0.01662745513021946,
+        0.7353019118309021
+      ],
+      "mesh_sha256": "c8b408c2a8897aebd1867f3f0313be3a7cb0e49f8b2f76affaf237c57906c205",
+      "roll": 5.089975907620179,
+      "scale": 0.06,
+      "site": 3774,
+      "source_flex": false,
+      "variant": 5
+    },
+    {
+      "axis": 2611,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "location": [
+        0.06991302967071533,
+        0.12968063354492188,
+        0.7793533802032471
+      ],
+      "mesh_sha256": "78a00cb2b2c6f836e34040bca8adab32d5cd6fd343ef59af15581c2606de9338",
+      "roll": 2.027271404356993,
+      "scale": 0.14,
+      "site": 3777,
+      "source_flex": false,
+      "variant": 0
+    },
+    {
+      "axis": 2611,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "location": [
+        0.04312778264284134,
+        0.180165633559227,
+        0.8103324770927429
+      ],
+      "mesh_sha256": "490bc10089222092be5f1c0092c761b897e28b77b30e4cd5046bf17a3d0d1aa9",
+      "roll": 4.263974858744394,
+      "scale": 0.06,
+      "site": 3778,
+      "source_flex": false,
+      "variant": 2
+    },
+    {
+      "axis": 2613,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "location": [
+        0.08737456798553467,
+        -0.002990681678056717,
+        0.4009150266647339
+      ],
+      "mesh_sha256": "78a00cb2b2c6f836e34040bca8adab32d5cd6fd343ef59af15581c2606de9338",
+      "roll": 5.390706665730129,
+      "scale": 1.0,
+      "site": 3787,
+      "source_flex": false,
+      "variant": 0
+    },
+    {
+      "axis": 2613,
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "kind": "upper",
+      "location": [
+        0.09501208364963531,
+        -0.014499999582767487,
+        0.41125234961509705
+      ],
+      "mesh_sha256": "5e1cddbc8f100c6897f70f92077f738c5a6803cffacaf29e9e01eadf8b003f07",
+      "roll": 1.1718862648041526,
+      "scale": 1.0,
+      "site": 3788,
+      "source_flex": false,
+      "variant": 3
+    },
+    {
+      "axis": 2613,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "location": [
+        0.10594584047794342,
+        -0.04334547370672226,
+        0.42491817474365234
+      ],
+      "mesh_sha256": "d0f007c049654e3a022a271e34aed34de7237e93d713e00ba30521880a57c7c6",
+      "roll": 3.7333679665805573,
+      "scale": 1.0,
+      "site": 3789,
+      "source_flex": false,
+      "variant": 6
+    },
+    {
+      "axis": 2613,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "location": [
+        0.11723430454730988,
+        -0.07056698948144913,
+        0.4415784180164337
+      ],
+      "mesh_sha256": "29c31bfb71bb44a96b951ff4367cc507eb24f21833f92a1247e163b04b4e4c29",
+      "roll": 5.926880817785186,
+      "scale": 1.0,
+      "site": 3790,
+      "source_flex": false,
+      "variant": 1
+    },
+    {
+      "axis": 2613,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "location": [
+        0.12366454303264618,
+        -0.10010739415884018,
+        0.462117075920105
+      ],
+      "mesh_sha256": "d9619bbc9dd2583fd02f8e3ac6650c0bc08b8cd6d56126d5a96613b58cf0f218",
+      "roll": 2.255432340151396,
+      "scale": 1.0,
+      "site": 3791,
+      "source_flex": false,
+      "variant": 4
+    },
+    {
+      "axis": 2613,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "location": [
+        0.12920528650283813,
+        -0.12862733006477356,
+        0.481918066740036
+      ],
+      "mesh_sha256": "dc71549fec957ae210c737d112fc05e4d48a0600bd7cdd88b5b450cb25c81162",
+      "roll": 4.478928724385376,
+      "scale": 1.0,
+      "site": 3792,
+      "source_flex": false,
+      "variant": 7
+    },
+    {
+      "axis": 2614,
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "kind": "upper",
+      "location": [
+        0.05932433158159256,
+        0.11986871063709259,
+        0.6022390127182007
+      ],
+      "mesh_sha256": "5e1cddbc8f100c6897f70f92077f738c5a6803cffacaf29e9e01eadf8b003f07",
+      "roll": 1.7527871082868662,
+      "scale": 0.79,
+      "site": 3793,
+      "source_flex": false,
+      "variant": 3
+    },
+    {
+      "axis": 2614,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "location": [
+        0.04910704493522644,
+        0.15043923258781433,
+        0.6231109499931335
+      ],
+      "mesh_sha256": "d0f007c049654e3a022a271e34aed34de7237e93d713e00ba30521880a57c7c6",
+      "roll": 4.135196217188465,
+      "scale": 0.6837037037037037,
+      "site": 3794,
+      "source_flex": false,
+      "variant": 6
+    },
+    {
+      "axis": 2614,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "location": [
+        0.0454874187707901,
+        0.18380768597126007,
+        0.6413559317588806
+      ],
+      "mesh_sha256": "29c31bfb71bb44a96b951ff4367cc507eb24f21833f92a1247e163b04b4e4c29",
+      "roll": 0.17641060478663118,
+      "scale": 0.6077777777777778,
+      "site": 3795,
+      "source_flex": false,
+      "variant": 1
+    },
+    {
+      "axis": 2614,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "location": [
+        0.04122116044163704,
+        0.21538561582565308,
+        0.662713348865509
+      ],
+      "mesh_sha256": "d9619bbc9dd2583fd02f8e3ac6650c0bc08b8cd6d56126d5a96613b58cf0f218",
+      "roll": 2.7305577291452217,
+      "scale": 0.45592592592592596,
+      "site": 3796,
+      "source_flex": false,
+      "variant": 4
+    },
+    {
+      "axis": 2614,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "location": [
+        0.04263605922460556,
+        0.24783499538898468,
+        0.6884183883666992
+      ],
+      "mesh_sha256": "dc71549fec957ae210c737d112fc05e4d48a0600bd7cdd88b5b450cb25c81162",
+      "roll": 4.927297766059533,
+      "scale": 0.3,
+      "site": 3797,
+      "source_flex": false,
+      "variant": 7
+    },
+    {
+      "axis": 2614,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "location": [
+        0.04477955028414726,
+        0.27872729301452637,
+        0.713496744632721
+      ],
+      "mesh_sha256": "490bc10089222092be5f1c0092c761b897e28b77b30e4cd5046bf17a3d0d1aa9",
+      "roll": 1.2573486484490797,
+      "scale": 0.06,
+      "site": 3798,
+      "source_flex": false,
+      "variant": 2
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "location": [
+        0.10236844420433044,
+        0.09615100175142288,
+        0.8363386988639832
+      ],
+      "mesh_sha256": "78a00cb2b2c6f836e34040bca8adab32d5cd6fd343ef59af15581c2606de9338",
+      "roll": 2.1790088269875127,
+      "scale": 0.6837037037037037,
+      "site": 3799,
+      "source_flex": false,
+      "variant": 0
+    },
+    {
+      "axis": 0,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "location": [
+        0.11169269680976868,
+        0.09840806573629379,
+        0.9186498522758484
+      ],
+      "mesh_sha256": "d9619bbc9dd2583fd02f8e3ac6650c0bc08b8cd6d56126d5a96613b58cf0f218",
+      "roll": 4.3713282248409655,
+      "scale": 0.38,
+      "site": 3800,
+      "source_flex": false,
+      "variant": 4
+    },
+    {
+      "axis": 2608,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "location": [
+        0.0638771653175354,
+        0.08612596988677979,
+        0.30891475081443787
+      ],
+      "mesh_sha256": "90adb914019a00c98ce5c78bc7c2c3c4170de72f6728c8a7267a268a6dec0ce4",
+      "roll": 3.0212093669348477,
+      "scale": 1.0,
+      "site": 3802,
+      "source_flex": true,
+      "variant": 1
+    },
+    {
+      "axis": 2608,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "location": [
+        0.12391337752342224,
+        0.159979447722435,
+        0.3373340964317322
+      ],
+      "mesh_sha256": "c8b408c2a8897aebd1867f3f0313be3a7cb0e49f8b2f76affaf237c57906c205",
+      "roll": 5.318260473339741,
+      "scale": 1.0,
+      "site": 3803,
+      "source_flex": false,
+      "variant": 5
+    },
+    {
+      "axis": 2608,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "location": [
+        0.22884270548820496,
+        0.2552713453769684,
+        0.4012777507305145
+      ],
+      "mesh_sha256": "29c31bfb71bb44a96b951ff4367cc507eb24f21833f92a1247e163b04b4e4c29",
+      "roll": 1.6630708056585206,
+      "scale": 1.0,
+      "site": 3804,
+      "source_flex": false,
+      "variant": 1
+    },
+    {
+      "axis": 2609,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "location": [
+        0.005442444235086441,
+        0.02933754026889801,
+        0.505937397480011
+      ],
+      "mesh_sha256": "ac5eca75f2738f3c049ee16fe2cd823f41129324b8b78641a3593ee1c110aa5e",
+      "roll": 3.862081105314388,
+      "scale": 1.0,
+      "site": 3805,
+      "source_flex": true,
+      "variant": 2
+    },
+    {
+      "axis": 2609,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "location": [
+        -0.11311094462871552,
+        -0.014740195125341415,
+        0.5576143860816956
+      ],
+      "mesh_sha256": "684c242bd2e932781d3cb679796c11acd4ba3e828b7cd0dc03ee043744329cc7",
+      "roll": 0.018606855524076593,
+      "scale": 0.9724489795918367,
+      "site": 3806,
+      "source_flex": true,
+      "variant": 6
+    },
+    {
+      "axis": 2609,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "location": [
+        -0.27539634704589844,
+        -0.034692563116550446,
+        0.6372056007385254
+      ],
+      "mesh_sha256": "490bc10089222092be5f1c0092c761b897e28b77b30e4cd5046bf17a3d0d1aa9",
+      "roll": 2.5665569663841623,
+      "scale": 0.6837037037037037,
+      "site": 3807,
+      "source_flex": false,
+      "variant": 2
+    },
+    {
+      "axis": 2610,
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "kind": "upper",
+      "location": [
+        0.129367858171463,
+        0.05385923385620117,
+        0.7031005024909973
+      ],
+      "mesh_sha256": "5e1cddbc8f100c6897f70f92077f738c5a6803cffacaf29e9e01eadf8b003f07",
+      "roll": 4.729572147723594,
+      "scale": 0.22,
+      "site": 3808,
+      "source_flex": false,
+      "variant": 3
+    }
+  ],
+  "actual_visible_source_site_count": 55,
+  "artist_source_contract_sha256": "e9b8318fc1b6943e4638eb0f16d4c7e06f5c1695d2c8662505d757ce92d35f64",
+  "baseline_native_author_receipt_sha256": "4640f7eebc0e1e71f2a1789efcf7f0a24426363fe19196f15827ccb456915682",
+  "file": "camellia-japonica-AP3-dec28-dual-root-left-apex-f115-artist-specimen.blend",
+  "not_animated_lifecycle": true,
+  "not_whole_tree_master": true,
+  "root_transition_source_proof_sha256": "8699fdfbcfd6bef34b121f322581930baf3737b06278e55ec95544a0f5a0b041",
+  "scope": "actual Cam f115 distinct dual-root compact source plus existing left leaf and pointed apex; prior fixed actual camera; native author only",
+  "sha256": "04f750e575ffaca243f84d6214f6388243091f11b582164f72d2f1afea19bed6",
+  "size_bytes": 10975195,
+  "source_frame": 115,
+  "source_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "source_sha256": {
+    "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "author.py": "28beab2cde6f9bcaba75434310eb836d8b4cdd8dbf02c562da1ceaa9cc0da472",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "camellia_crown_orientation.py": "6046cede33f7bb55e4908e59921563fff1f2032ffdeeac88f910c04d9295ebc9",
+    "camellia_flower_surface.py": "bd8f17c10837fd26985b9481b0cc531b4cc96f4143fb3f3522c8eb1f478deb77",
+    "camellia_forest_floor.py": "28db9906bd2d5f466fcab14add591df3b9bb7d9a13e5c813148a4180593627dc",
+    "camellia_grade_contact.py": "966e6202a6ee371604abdf338c0a94da45967de2b85e83756c560b7137b93d58",
+    "camellia_leaf_surface.py": "623fc677633b612988db1b9579bbe5af73d682b5b81ee3eafe87ebf7e2376338",
+    "camellia_wood_surface.py": "ff3d38a1127b70e10c6af9f729c10d4911b3393af5c62c2fe8973b738a7c0cf2",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "juvenile_arrangement.py": "1a9530564ef85752ceaa2f762c5fb309dfb08f76c38bb5752767f53c4496f968",
+    "juvenile_artist_camera.py": "b3bbc7a171e7f6c3e87f0af717ef01d046601cb40dfa7d5481f568389e7db869",
+    "juvenile_emergence_surface.py": "62ac7bb23c008ab6f938503b96c81c6d5833366668f72c887e405693f2e89489",
+    "juvenile_foliage_spacing.py": "6377b7e7f425bedb5546804818de70d767bfa625b89bfd1a7af6e1fb1bb259de",
+    "juvenile_photosynthetic_blade.py": "d6f5d7d18e7f9350033afb413d571e7f2f9bfa7ad30a23a8341ba7a3b4c3af80",
+    "leafy_shoot_transition.py": "ecaab5e34afa6d7b83ba8dca0b9a445d25b3242925feac8ce32a41103ef4e0f0",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "c3f72af5fec30cf7d59d9b4e6dce9faac63cfad4502f72618d8f1207c913e2a9",
+    "native_metric_source_cache.py": "5774e76cfefe0239ef2a7f55e633a9e35b6d962914255739f18e8c2b7be5671d",
+    "organs.py": "44847b84c143e6d3a0ef01118e4a80dd732290ce6b9ed07475a9a7cd802cf847",
+    "physical_bark_flakes.py": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517",
+    "plant_graph.py": "58d6ca0a49842916c7cec78d2389edd64375ce29ff664c54fd6b776fe0614686",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "rhododendron_crown_orientation.py": "f2f2f72e244974dab17506114502e6e53b554f3665bc9870ea7f4ad51931b714",
+    "rhododendron_flower_surface.py": "66e72209439633e35cab005ddfef8ba45cad338d8b27335da2a716941f7ac9d3",
+    "rhododendron_forest_floor.py": "309b7857a3fe22cab8c0649e724ee1f76b8a8d4e8c0bbc38ea3ad2b6b489cec7",
+    "rhododendron_grade_contact.py": "e757063b6ac84f1fa1726403dc7a67a26e2950d0c4e5118c299bdbaf46d634fa",
+    "rhododendron_mature_surface.py": "8ce89da519cee18ec3d65b25d47081cb968058464993d7f92ef6284b868e4ff3",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "seasonal_tip_renewal.py": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "3ef18c09a4ca868dea7a85df2baeadb7446fccf97e11886f276168311979cc4f"
+  },
+  "species": "camellia-japonica"
+}
