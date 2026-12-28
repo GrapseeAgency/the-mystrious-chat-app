@@ -1,0 +1,76 @@
+{
+  "actual_actor_geometry": [
+    {
+      "face_count": 3050,
+      "faces_sha256": "c157ddda4b76151389b36fa0283b7792535403b87bbff8c903d4f28cabc4f56e",
+      "name": "main-meristem",
+      "raw_f32_hash": "9fa6b7852347bfbc201f9c703555c79838358962e494a0fcbfa6243dbce9f363",
+      "vertex_count": 3169
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3771",
+      "raw_f32_hash": "c6eefd6f3c4386987f24b210446e4b8e011abe90b038b7f9dad620ef724c646c",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3772",
+      "raw_f32_hash": "0aa1118e4822a5ceebbbd238ef57797d15bfdb32f6509cdf1947c91b800bf02c",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3773",
+      "raw_f32_hash": "c87789caa6291c66846fae6c7a0cb2d6e3012643177fadd08631a6c41d109cce",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3805",
+      "raw_f32_hash": "dc19b49c6f99df8fa6110b62e32689379e289b5a40297241a4ed539d9f5f1ee3",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3806",
+      "raw_f32_hash": "a5971b3df5b2073e0bce5ae3b654433a35107543f760d75b6db86fb39e4a08f9",
+      "vertex_count": 993
+    }
+  ],
+  "actual_root_faces_sha256": "6b24a792bf6beb2331dce9a38ded5b5522c1446f7a0704f3d056da7e5605a268",
+  "actual_root_raw_sha256": "dbca6865f7fbf5aaecd0a77792e4dfae14f8d84bb38d136963eaa4454dcc9f6a",
+  "apex_direct_sha256": "2fbedff85909a63d9cb0da281cc7e8c4f60a26a78a53e178921e478b9ae47595",
+  "audit_sha256": "0b87ddc20483006f055860d5d2c8fc82bb29a21ba42342f2944c76a8cd1d3da0",
+  "external_checks": [
+    {
+      "actual_wood_pair_tests": 416063,
+      "diagonal": 0,
+      "nearby_existing_actor_pairs": {},
+      "new_foreign_pairs": 0,
+      "new_primordial_leaf_wood_pairs": [],
+      "new_wood_pairs": 10,
+      "old_wood_pairs": 71,
+      "pass_external": true
+    },
+    {
+      "actual_wood_pair_tests": 418808,
+      "diagonal": 1,
+      "nearby_existing_actor_pairs": {},
+      "new_foreign_pairs": 0,
+      "new_primordial_leaf_wood_pairs": [],
+      "new_wood_pairs": 10,
+      "old_wood_pairs": 71,
+      "pass_external": true
+    }
+  ],
+  "left_rest_sha256": "b0ed77d2b75696a6aef525bf83507e48a5358d6ea25f8557be75d35cd85877c2",
+  "native_acceptance": false,
+  "pass_compose": true,
+  "scope": "actual Cam current root transition + five qualified existing left leaves + V2 pointed existing apex; source external support only, prior crest hold untouched, no native/full life"
+}

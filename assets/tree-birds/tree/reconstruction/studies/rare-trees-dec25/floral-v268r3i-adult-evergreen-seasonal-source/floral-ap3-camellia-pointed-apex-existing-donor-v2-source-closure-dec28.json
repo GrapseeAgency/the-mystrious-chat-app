@@ -1,0 +1,20 @@
+{
+  "members": [
+    {
+      "path": "floral_ap3_camellia_pointed_apex_existing_donor_v2_dec28.py",
+      "sha256": "1649d4315ffc81f912f21d8590339a917b7941c8193c347229a6832b636e71e0",
+      "size_bytes": 1758
+    },
+    {
+      "path": "audit_floral_ap3_camellia_pointed_apex_existing_donor_v2_dec28.py",
+      "sha256": "e54fd9f8635dde880e0077a96f5a549dbbd6b68e6c6937346856a3616026b76e",
+      "size_bytes": 6646
+    },
+    {
+      "path": "floral-ap3-camellia-pointed-apex-existing-donor-v2-dec28-proof.json",
+      "sha256": "2fbedff85909a63d9cb0da281cc7e8c4f60a26a78a53e178921e478b9ae47595",
+      "size_bytes": 6440
+    }
+  ],
+  "scope": "actual Cam V2 pointed existing apex finite neck and all three original primordial leaf internal support/clearance pass; previous hold preserved; external source neighbor/native pending"
+}

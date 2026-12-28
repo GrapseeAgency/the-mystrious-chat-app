@@ -1,0 +1,20 @@
+{
+  "members": [
+    {
+      "path": "floral_ap3_camellia_pointed_apex_existing_donor_dec28.py",
+      "sha256": "d247933a0215bd6ca09efb7dad3937019a37809571b79feb8304dbc22f504959",
+      "size_bytes": 3340
+    },
+    {
+      "path": "audit_floral_ap3_camellia_pointed_apex_existing_donor_dec28.py",
+      "sha256": "55ac2af5dbb87147ab82ff254ce77e60e298b0790d9756751fbc9d57c44d0d12",
+      "size_bytes": 6393
+    },
+    {
+      "path": "floral-ap3-camellia-pointed-apex-existing-donor-dec28-proof.json",
+      "sha256": "848f7ea40535b5e1b8ea3597f024abeacc31605308618aef3bf5dd92df3d908b",
+      "size_bytes": 5850
+    }
+  ],
+  "scope": "Cam source actual existing pointed main apex donor geometry held on internal lamina-core contact, actual neck/leaf seat pass; no native"
+}

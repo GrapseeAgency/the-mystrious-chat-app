@@ -1,0 +1,254 @@
+{
+  "actual_new_world_sha256": "9fa6b7852347bfbc201f9c703555c79838358962e494a0fcbfa6243dbce9f363",
+  "actual_original_world_sha256": "88ad830f3290a9fc71ecfb3156e164dcdb341b62924fcb501f9cd5922d85e0c3",
+  "actual_pose": {
+    "actual_growth_front": 0.195,
+    "cap_radius_m": 7.000000553805372e-05,
+    "center": [
+      0.11343958613565476,
+      0.10014083674613887,
+      0.9329116795914315
+    ],
+    "live_radius_m": 0.0021194445940242346,
+    "tangent": [
+      0.09698194776837134,
+      0.05172587316396209,
+      0.9939411128696098
+    ]
+  },
+  "audit_sha256": "e54fd9f8635dde880e0077a96f5a549dbbd6b68e6c6937346856a3616026b76e",
+  "botanical_basis": [
+    "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=486",
+    "https://mro.massey.ac.nz/server/api/core/bitstreams/7cb9f026-9776-4cdd-b702-151b4c2acdc1/content"
+  ],
+  "checks": [
+    {
+      "diagonal": 0,
+      "finite_neck_vertices_inside": 10,
+      "leaf_rows": [
+        {
+          "lamina_core_contacts": 0,
+          "lamina_core_pair_tests": 210,
+          "other_shell": [
+            {
+              "contacts": 0,
+              "other": 1119,
+              "pair_tests": 0
+            },
+            {
+              "contacts": 0,
+              "other": 2144,
+              "pair_tests": 0
+            }
+          ],
+          "petiole_base_inside": 6,
+          "vertex_start": 62
+        },
+        {
+          "lamina_core_contacts": 0,
+          "lamina_core_pair_tests": 151,
+          "other_shell": [
+            {
+              "contacts": 0,
+              "other": 62,
+              "pair_tests": 0
+            },
+            {
+              "contacts": 0,
+              "other": 2144,
+              "pair_tests": 0
+            }
+          ],
+          "petiole_base_inside": 6,
+          "vertex_start": 1119
+        },
+        {
+          "lamina_core_contacts": 0,
+          "lamina_core_pair_tests": 13,
+          "other_shell": [
+            {
+              "contacts": 0,
+              "other": 62,
+              "pair_tests": 0
+            },
+            {
+              "contacts": 0,
+              "other": 1119,
+              "pair_tests": 0
+            }
+          ],
+          "petiole_base_inside": 6,
+          "vertex_start": 2144
+        }
+      ],
+      "neck_first_exit_m": [
+        7.349256070560268e-05,
+        7.347398500202993e-05,
+        7.346179619918707e-05,
+        7.346922233778353e-05,
+        7.34841929040978e-05,
+        7.350735821385109e-05,
+        7.352879933548392e-05,
+        7.353569014565556e-05,
+        7.353397092119325e-05,
+        7.351506436645457e-05
+      ],
+      "pass_direct": true
+    },
+    {
+      "diagonal": 1,
+      "finite_neck_vertices_inside": 10,
+      "leaf_rows": [
+        {
+          "lamina_core_contacts": 0,
+          "lamina_core_pair_tests": 206,
+          "other_shell": [
+            {
+              "contacts": 0,
+              "other": 1119,
+              "pair_tests": 0
+            },
+            {
+              "contacts": 0,
+              "other": 2144,
+              "pair_tests": 0
+            }
+          ],
+          "petiole_base_inside": 6,
+          "vertex_start": 62
+        },
+        {
+          "lamina_core_contacts": 0,
+          "lamina_core_pair_tests": 123,
+          "other_shell": [
+            {
+              "contacts": 0,
+              "other": 62,
+              "pair_tests": 0
+            },
+            {
+              "contacts": 0,
+              "other": 2144,
+              "pair_tests": 0
+            }
+          ],
+          "petiole_base_inside": 6,
+          "vertex_start": 1119
+        },
+        {
+          "lamina_core_contacts": 0,
+          "lamina_core_pair_tests": 11,
+          "other_shell": [
+            {
+              "contacts": 0,
+              "other": 62,
+              "pair_tests": 0
+            },
+            {
+              "contacts": 0,
+              "other": 1119,
+              "pair_tests": 0
+            }
+          ],
+          "petiole_base_inside": 6,
+          "vertex_start": 2144
+        }
+      ],
+      "neck_first_exit_m": [
+        7.349256070560268e-05,
+        7.347398500202993e-05,
+        7.346179619918707e-05,
+        7.346922233778353e-05,
+        7.34841929040978e-05,
+        7.350735821385109e-05,
+        7.352879933548392e-05,
+        7.353569014565556e-05,
+        7.353397092119325e-05,
+        7.351506436645457e-05
+      ],
+      "pass_direct": true
+    }
+  ],
+  "metadata": {
+    "actual_core_length_m": 0.009537500673109055,
+    "actual_core_radius_m": 0.001780333458980357,
+    "actual_existing_petiole_extensions": [
+      {
+        "actual_measured_radial_extension_m": 0.00027915873708330086,
+        "lo": 62,
+        "original_basal_ring_untouched": true
+      },
+      {
+        "actual_measured_radial_extension_m": 0.0003576717444132252,
+        "lo": 1119,
+        "original_basal_ring_untouched": true
+      },
+      {
+        "actual_measured_radial_extension_m": 0.0005958780775204133,
+        "lo": 2144,
+        "original_basal_ring_untouched": true
+      }
+    ],
+    "actual_seat_inset_m": 9.80000077532752e-05,
+    "core_face_count": 70,
+    "core_vertices": 62,
+    "leaves": [
+      {
+        "base": [
+          62,
+          63,
+          64,
+          65,
+          66,
+          67
+        ],
+        "hi": 1119,
+        "lo": 62
+      },
+      {
+        "base": [
+          1119,
+          1120,
+          1121,
+          1122,
+          1123,
+          1124
+        ],
+        "hi": 2144,
+        "lo": 1119
+      },
+      {
+        "base": [
+          2144,
+          2145,
+          2146,
+          2147,
+          2148,
+          2149
+        ],
+        "hi": 3169,
+        "lo": 2144
+      }
+    ],
+    "neck_ring": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "native_acceptance": false,
+  "original_actor_clock_scale": 1.0,
+  "original_leaf_faces_material_roles_exact": true,
+  "pass_direct": true,
+  "previous_internal_hold_sha256": "848f7ea40535b5e1b8ea3597f024abeacc31605308618aef3bf5dd92df3d908b",
+  "previous_native_author_receipt_sha256": "360ae912d758409a6a3f11c1000b4b751ec2fdcc7173838fe2a413bc3188ed65",
+  "scope": "actual Cam V2 existing central vegetative apex with measured petiole separation; local neck/leaf support/internal shell only; no native or full-life acceptance",
+  "source_sha256": "1649d4315ffc81f912f21d8590339a917b7941c8193c347229a6832b636e71e0"
+}
