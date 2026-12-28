@@ -1,0 +1,163 @@
+{
+  "actual_held_new_crossings": false,
+  "actual_older_key_rows": [
+    {
+      "actual_potential_active_wood_faces": 20947,
+      "actual_target_axes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "actual_target_material_vertex_count": 1860,
+      "age": 0.29,
+      "checks": [
+        {
+          "actual_corrected_crossing_pairs": [],
+          "actual_corrected_narrow_pairs": 5622,
+          "actual_corrected_target_triangles": 4145,
+          "actual_new_crossing_pairs": [],
+          "actual_original_crossing_pairs": [
+            [
+              7134,
+              7691
+            ],
+            [
+              7135,
+              7691
+            ]
+          ],
+          "actual_original_narrow_pairs": 5561,
+          "actual_original_target_triangles": 4145,
+          "actual_removed_crossing_pairs": [
+            [
+              7134,
+              7691
+            ],
+            [
+              7135,
+              7691
+            ]
+          ],
+          "diag": 0
+        },
+        {
+          "actual_corrected_crossing_pairs": [],
+          "actual_corrected_narrow_pairs": 5143,
+          "actual_corrected_target_triangles": 4145,
+          "actual_new_crossing_pairs": [],
+          "actual_original_crossing_pairs": [],
+          "actual_original_narrow_pairs": 4988,
+          "actual_original_target_triangles": 4145,
+          "actual_removed_crossing_pairs": [],
+          "diag": 1
+        }
+      ]
+    },
+    {
+      "actual_potential_active_wood_faces": 31178,
+      "actual_target_axes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18
+      ],
+      "actual_target_material_vertex_count": 2280,
+      "age": 0.345,
+      "checks": [
+        {
+          "actual_corrected_crossing_pairs": [
+            [
+              9410,
+              9977
+            ],
+            [
+              9410,
+              9978
+            ],
+            [
+              9411,
+              9977
+            ],
+            [
+              9411,
+              9978
+            ],
+            [
+              9977,
+              9978
+            ]
+          ],
+          "actual_corrected_narrow_pairs": 7360,
+          "actual_corrected_target_triangles": 5099,
+          "actual_new_crossing_pairs": [],
+          "actual_original_crossing_pairs": [
+            [
+              9410,
+              9977
+            ],
+            [
+              9410,
+              9978
+            ],
+            [
+              9411,
+              9977
+            ],
+            [
+              9411,
+              9978
+            ],
+            [
+              9977,
+              9978
+            ]
+          ],
+          "actual_original_narrow_pairs": 7508,
+          "actual_original_target_triangles": 5099,
+          "actual_removed_crossing_pairs": [],
+          "diag": 0
+        },
+        {
+          "actual_corrected_crossing_pairs": [],
+          "actual_corrected_narrow_pairs": 6575,
+          "actual_corrected_target_triangles": 5099,
+          "actual_new_crossing_pairs": [],
+          "actual_original_crossing_pairs": [],
+          "actual_original_narrow_pairs": 6548,
+          "actual_original_target_triangles": 5099,
+          "actual_removed_crossing_pairs": [],
+          "diag": 1
+        }
+      ]
+    }
+  ],
+  "actual_transport_source_sha256": "a574b1cc42ba7009e581083eb62273d433969e933e7fe284d942ed39416c6385",
+  "schema": "anuxeve.ginkgo.dec28.actual_transport_older_collar_contact_screen",
+  "scope": "Actual original and corrected later root shoulder and active first-primary collar/first-five shaft rings vs all active wood, both source triangulations. Strict transverse crossings only, no full source root/whole wood/leaf clearance or continuous/native claim."
+}

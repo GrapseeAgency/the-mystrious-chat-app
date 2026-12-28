@@ -1,0 +1,100 @@
+{
+  "scope": "Distinct static actual Silk f22 five juvenile with rounded living apex. Exact prior all13 four-leaf source, new qualified fifth original clock/parent path and apex. Strict changed upper float32 checked both fans, previous four and fifth existing seats independently witnessed. Not native, full lifecycle or historical restoration.",
+  "source_hashes": {
+    "dec28-silk-joint-all13-native-input-v1/joint-all13-native-source-input.npz": "aedfb6702b7539fee6c2d83dc662d2946224ca56c1f2f09ac92b70cffcf46be8",
+    "dec28-silk-early-green-one-pair-source-input-v1/early-specimen-green-one-pair-source-receipt.json": "2c447e68adb3578e376321e159211ba9798160d8a235972202f8261ce413672d",
+    "DEC28-SILK-f22-APEX-PRESERVED-192-MATERIAL-SPLIT-v2.json": "5dd2f09cb3d470546ea80cd312502eb35d1cc02e59b0b2a7fd0752c94384b3a4",
+    "DEC28-SILK-FIFTH-ORIGINAL-MATERIAL-PARENT-MOTION-PATH-v2.json": "b24b1fbae74cd7dc523239ef92426ec948b10d24579186ea61bf396b63d1fdd9",
+    "DEC28-SILK-FIFTH-JUVENILE-HETEROBLASTY-f22-v1.json": "e342618b8f2557f3f462e2aabde10b185920c06ac5f0d6bec2372a5ffcd17020"
+  },
+  "frame": 22,
+  "actual_original_growth": 0.24133333563804626,
+  "actual_fixed_ground_plane_m": -0.012000000104308128,
+  "actual_new_source_pass": false,
+  "actual_new_held": [
+    [
+      0,
+      4,
+      "new upper contacts"
+    ],
+    [
+      1,
+      4,
+      "new upper contacts"
+    ]
+  ],
+  "actual_source_rows": [
+    {
+      "fan": 0,
+      "actual_new_upper_self_narrow_pairs": 12190,
+      "actual_new_self_pairs": 0,
+      "actual_five_new_upper_source_contacts": [
+        {
+          "actor": 0,
+          "new_upper_narrow_pairs": 0,
+          "actual_new_upper_contacts": 0
+        },
+        {
+          "actor": 1,
+          "new_upper_narrow_pairs": 0,
+          "actual_new_upper_contacts": 0
+        },
+        {
+          "actor": 2,
+          "new_upper_narrow_pairs": 0,
+          "actual_new_upper_contacts": 0
+        },
+        {
+          "actor": 3,
+          "new_upper_narrow_pairs": 0,
+          "actual_new_upper_contacts": 0
+        },
+        {
+          "actor": 4,
+          "new_upper_narrow_pairs": 419827,
+          "actual_new_upper_contacts": 12
+        }
+      ],
+      "actual_compact_host_vertex_sha256": "b556387f87cef6d1d664e3c267eb414bfab0dc1bc90cf00305e82c2dd85ce3ae",
+      "actual_compact_host_faces_sha256": "9409b5d3b899254184437992ad4eadd1ea322607d7b3c1df8f7a5f9fc928efba",
+      "actual_compact_host_vertices": 4457,
+      "actual_compact_host_triangles": 8910
+    },
+    {
+      "fan": 1,
+      "actual_new_upper_self_narrow_pairs": 12202,
+      "actual_new_self_pairs": 0,
+      "actual_five_new_upper_source_contacts": [
+        {
+          "actor": 0,
+          "new_upper_narrow_pairs": 0,
+          "actual_new_upper_contacts": 0
+        },
+        {
+          "actor": 1,
+          "new_upper_narrow_pairs": 0,
+          "actual_new_upper_contacts": 0
+        },
+        {
+          "actor": 2,
+          "new_upper_narrow_pairs": 0,
+          "actual_new_upper_contacts": 0
+        },
+        {
+          "actor": 3,
+          "new_upper_narrow_pairs": 0,
+          "actual_new_upper_contacts": 0
+        },
+        {
+          "actor": 4,
+          "new_upper_narrow_pairs": 419505,
+          "actual_new_upper_contacts": 12
+        }
+      ],
+      "actual_compact_host_vertex_sha256": "7535ace330661d63fee2ef1a3666ede30a6478069987bc9975a575613a50949c",
+      "actual_compact_host_faces_sha256": "ae29e2a10389202e00f8b0362d6ca7e8cc2bcb1198d6f703429551f6cb6de20a",
+      "actual_compact_host_vertices": 4457,
+      "actual_compact_host_triangles": 8910
+    }
+  ]
+}

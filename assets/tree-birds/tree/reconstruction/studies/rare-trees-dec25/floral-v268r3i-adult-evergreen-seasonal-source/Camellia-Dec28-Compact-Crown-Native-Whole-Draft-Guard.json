@@ -1,0 +1,50 @@
+{
+  "artist_source_contract_sha256": "c18f93f509c1ab9b4a4358268cbffcf49d297322efe1929be79f46618cf42209",
+  "camera_fit": {
+    "actual_input_point_count": 157108,
+    "lens_mm": 43.0,
+    "location": [
+      0.861125111579895,
+      -2.699949026107788,
+      0.9590566158294678
+    ],
+    "max_normalized_horizontal": 0.8373870361177608,
+    "max_normalized_vertical": 0.6041875506033285,
+    "resolution": [
+      384,
+      682
+    ],
+    "sensor_height_mm": 24.0,
+    "target": [
+      0.052897002547979355,
+      0.08035542070865631,
+      0.47411972284317017
+    ]
+  },
+  "candidate_source_proof_sha256": "8699fdfbcfd6bef34b121f322581930baf3737b06278e55ec95544a0f5a0b041",
+  "guard_proof": {
+    "guard": {
+      "as_bytes": 6442450944,
+      "blocked_syscalls": 21,
+      "cpus": [
+        0,
+        1
+      ],
+      "file_bytes": 100663296,
+      "socket_eperm_proofs": 3
+    },
+    "min_host_kib": 8390136,
+    "peak_rss_kib": 1162100,
+    "rc": 0,
+    "seconds": 185.109
+  },
+  "native_author_receipt_sha256": "402e8a8bf15665506d5a23b1b1d8ae672a1a0a7861023dda435847043e7e1628",
+  "native_source_sha256": "e14c1f410e39d66799b7601b637bb06fa19b75dd5726a1a761345cc0959841a9",
+  "native_stock_receipt_sha256": "1a7ea397439a64ce6f06d4a7d5e8653a8684e66032b2ada5967c40a3d5cb11e7",
+  "optic_receipt_sha256": "e010ad93987bc69cdfab33e286360a23aa68859594c95ae0dfe6bd546fd58362",
+  "pixel_bytes": 543582,
+  "pixel_sha256": "335d373e90c875f656536c8d7fc6b3beaabf626e9dcadeb4472aa3abdfdbd025",
+  "runtime_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "scope": "distinct actual Cam compact crown un-denoised same-camera 24-sample geometry draft; not identical denoised quality, no full lifecycle or art acceptance",
+  "species": "camellia-japonica"
+}

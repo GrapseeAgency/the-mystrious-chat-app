@@ -1,0 +1,1529 @@
+{
+  "scope": "Distinct actual grounded provisional Jac f15 static source native-ready input, fresh apex and four true juvenile leaves, six physically buried source roots. Exact source arrays and derived material/diagnostic camera, no historical native/continuous/full-life claim. Original source portrait to be retained separately and never confused with new diagnostic.",
+  "source_hashes": {
+    "dec28-jac-f15-four-juvenile-apex-source-v1/fresh-jac-f15-four-juvenile-apex-source.npz": "4444f651da1f33fbbc1b47c5adacfdf7e5d882756f78be4fbb70c4dc5a833961",
+    "dec28-jac-f15-four-juvenile-apex-source-v1/fresh-jac-f15-four-juvenile-apex-source-receipt.json": "cba3b28d0177be0a2ef864e0ed4050ee8809ecb3160f1b0cb915afc32adff13b",
+    "dec28-jac-f15-four-juvenile-fresh-rooted-source-v2/fresh-jac-four-juvenile-rooted-f15-source-receipt.json": "1128245ca83e8b026d61c65195291aad0ff7f41c41f35cf1db13d65fe1b3249e",
+    "DEC28-JAC-FIRST-LEAF-ORIGINAL-CLOCK-SOURCE-v1.json": "d87681f05baf55533872eb4321985108312e93db2b51d1e0437c93fab680700c",
+    "DEC28-JAC-PROVISIONAL-SEEDLING-REFERENCE-AND-CLOCK-CONSTRAINT-v1.json": "2e23f9bf0e1838c99f4aeb8e6d559f5c87dc789b2b31b0c3446d197d51539bea",
+    "dec28-jac-f15-fresh-native-source-input-v1/fresh-jac-f15-native-source-input-receipt.json": "1fa734edd795599120d0e7aace2cb61d94c794fd5ba454b8c4407f3200d2fc87"
+  },
+  "source_frame": 15,
+  "source_original_clock_witness_sha256": "d87681f05baf55533872eb4321985108312e93db2b51d1e0437c93fab680700c",
+  "source_original_young_growth": 0.1599999964237213,
+  "source_fixed_initial_ground_plane": -0.012000000104308128,
+  "source_true_ground_pressure": 0.0016346722634666957,
+  "source_young_cortex_reference_min_actual_material_exit_m": 0.00030512089934392163,
+  "source_young_cortex_microrelief_distance_m": 1.5256044967196082e-05,
+  "source_young_cortex_color_rule": "Original Jac rachis green .100,.138,.032, exact mature brown root material preserved; abovegrade continuous mask by true actual soil distance. UNESP exact species seedling hypocotyl glabrous yellow-green, no coarse adult bark.",
+  "source_soil_material_rule": "Exact original warm oxidized Cerrado soil color palette and old ground geometry; fresh diagnostic mineral-grain texture scale 1400 per metre and 0.00018m bump distance within general mineral sand size context, not measured site-specific grain distribution. Original material on disk unchanged. USDA NRCS SSIR45 p111 sand 0.05\u20132mm: https://www.nrcs.usda.gov/sites/default/files/2022-10/SSIR45.pdf#page=111",
+  "source_soil_microtexture_scale_per_m": 1400.0,
+  "source_soil_microrelief_distance_m": 0.00018,
+  "source_diagnostic_camera": {
+    "azimuth_deg": 270,
+    "elevation_deg": 55,
+    "actual_view_plane_vertical_height_fraction": 1.042115136024097,
+    "orthographic_scale_m": 0.11670588818639714,
+    "camera_matrix_world": [
+      [
+        1.0,
+        1.504757893580287e-16,
+        -1.0536428202654814e-16,
+        0.01270425133407111
+      ],
+      [
+        -1.8369701987210297e-16,
+        0.8191520442889918,
+        -0.5735764363510462,
+        -0.24240212324565047
+      ],
+      [
+        0.0,
+        0.5735764363510462,
+        0.8191520442889918,
+        0.4164383716156054
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera_eye_m": [
+      0.01270425133407111,
+      -0.24240212324565047,
+      0.4164383716156054
+    ],
+    "camera_target_m": [
+      0.01270425133407116,
+      0.02535686654289886,
+      0.0340389040618065
+    ],
+    "unoccluded_projected_lamina_triangle_area_sum_px2": [
+      975.4919015398006,
+      2250.0802589577243,
+      617.9279204290183,
+      1.638750189144824
+    ],
+    "score": 3845.138831115688
+  },
+  "actual_source_plant_height_with_true_ground_intersection_m": 0.09490630320422769,
+  "actual_source_ground_contact_witnesses": 472,
+  "source_diagnostic_camera_candidates": [
+    {
+      "azimuth_deg": 0,
+      "elevation_deg": 35,
+      "actual_view_plane_vertical_height_fraction": 0.6009629346308935,
+      "orthographic_scale_m": 0.11712553088965554,
+      "camera_matrix_world": [
+        [
+          0.0,
+          -0.5735764363510462,
+          0.8191520442889919,
+          0.40275633266428856
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.023590731667354703
+        ],
+        [
+          0.0,
+          0.8191520442889919,
+          0.5735764363510462,
+          0.30278113901105547
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        0.40275633266428856,
+        0.023590731667354703,
+        0.30278113901105547
+      ],
+      "camera_target_m": [
+        0.018981860397509404,
+        0.023590731667354703,
+        0.0340593605574035
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        666.0178146184021,
+        1542.683837147235,
+        359.2892327840267,
+        1.0431785440759762
+      ],
+      "score": 2569.03406309374
+    },
+    {
+      "azimuth_deg": 0,
+      "elevation_deg": 45,
+      "actual_view_plane_vertical_height_fraction": 0.5416044820964868,
+      "orthographic_scale_m": 0.11712553088965554,
+      "camera_matrix_world": [
+        [
+          0.0,
+          -0.7071067811865475,
+          0.7071067811865476,
+          0.3472988944739512
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.023590731667354703
+        ],
+        [
+          0.0,
+          0.7071067811865476,
+          0.7071067811865475,
+          0.36872162210962556
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        0.3472988944739512,
+        0.023590731667354703,
+        0.36872162210962556
+      ],
+      "camera_target_m": [
+        0.0160178659053517,
+        0.023590731667354703,
+        0.03744059354102611
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        809.3239813396298,
+        1896.3283668872818,
+        464.5279058444657,
+        1.3095760452247172
+      ],
+      "score": 3171.489830116602
+    },
+    {
+      "azimuth_deg": 0,
+      "elevation_deg": 55,
+      "actual_view_plane_vertical_height_fraction": 0.4824782651981851,
+      "orthographic_scale_m": 0.11712553088965554,
+      "camera_matrix_world": [
+        [
+          0.0,
+          -0.8191520442889918,
+          0.5735764363510462,
+          0.28014957386980466
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.023590731667354703
+        ],
+        [
+          0.0,
+          0.5735764363510462,
+          0.8191520442889918,
+          0.4238333445721547
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        0.28014957386980466,
+        0.023590731667354703,
+        0.4238333445721547
+      ],
+      "camera_target_m": [
+        0.011427795416152688,
+        0.023590731667354703,
+        0.04005887230537561
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        928.1153455266476,
+        2192.499222987943,
+        555.6613172701202,
+        1.5361827409168933
+      ],
+      "score": 3677.8120685256276
+    },
+    {
+      "azimuth_deg": 45,
+      "elevation_deg": 35,
+      "actual_view_plane_vertical_height_fraction": 0.5798513915260456,
+      "orthographic_scale_m": 0.06493723133352579,
+      "camera_matrix_world": [
+        [
+          -0.7071067811865475,
+          -0.4055797876726389,
+          0.5792279653395693,
+          0.24560047202207802
+        ],
+        [
+          0.7071067811865476,
+          -0.40557978767263886,
+          0.5792279653395692,
+          0.25766884022555037
+        ],
+        [
+          0.0,
+          0.8191520442889919,
+          0.5735764363510462,
+          0.26831055438128987
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        0.24560047202207802,
+        0.25766884022555037,
+        0.26831055438128987
+      ],
+      "camera_target_m": [
+        0.013909285886250294,
+        0.025977654089722642,
+        0.038879979840871375
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        1932.8089117290306,
+        4836.99659610659,
+        1169.6072208283545,
+        3.3024938480585804
+      ],
+      "score": 7942.7152225120335
+    },
+    {
+      "azimuth_deg": 45,
+      "elevation_deg": 45,
+      "actual_view_plane_vertical_height_fraction": 0.5371650338441643,
+      "orthographic_scale_m": 0.0601568101358137,
+      "camera_matrix_world": [
+        [
+          -0.7071067811865475,
+          -0.5000000000000001,
+          0.5000000000000001,
+          0.21006083785264712
+        ],
+        [
+          0.7071067811865477,
+          -0.4999999999999999,
+          0.5,
+          0.2221292060561194
+        ],
+        [
+          0.0,
+          0.7071067811865477,
+          0.7071067811865475,
+          0.3261380021748082
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        0.21006083785264712,
+        0.2221292060561194,
+        0.3261380021748082
+      ],
+      "camera_target_m": [
+        0.010060837852647048,
+        0.0221292060561194,
+        0.0432952897001892
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        2832.9162980363853,
+        7006.746599709048,
+        1761.705718921181,
+        4.872624312616317
+      ],
+      "score": 11606.24124097923
+    },
+    {
+      "azimuth_deg": 45,
+      "elevation_deg": 55,
+      "actual_view_plane_vertical_height_fraction": 0.47815718842755034,
+      "orthographic_scale_m": 0.05354855470293962,
+      "camera_matrix_world": [
+        [
+          -0.7071067811865475,
+          -0.5792279653395692,
+          0.4055797876726389,
+          0.16760890656983202
+        ],
+        [
+          0.7071067811865476,
+          -0.5792279653395691,
+          0.40557978767263886,
+          0.17967727477330434
+        ],
+        [
+          0.0,
+          0.5735764363510462,
+          0.8191520442889918,
+          0.37324435690131375
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        0.16760890656983202,
+        0.17967727477330434,
+        0.37324435690131375
+      ],
+      "camera_target_m": [
+        0.005376991500776441,
+        0.017445359704248792,
+        0.04558353918571702
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        4199.72587196921,
+        10303.953895408973,
+        2659.1695203027894,
+        7.25545371803348
+      ],
+      "score": 17170.104741399005
+    },
+    {
+      "azimuth_deg": 90,
+      "elevation_deg": 35,
+      "actual_view_plane_vertical_height_fraction": 0.5299877180415633,
+      "orthographic_scale_m": 0.11133390532534879,
+      "camera_matrix_world": [
+        [
+          -1.0,
+          -3.512142734218271e-17,
+          5.0158596452676243e-17,
+          0.012704251334071184
+        ],
+        [
+          6.123233995736766e-17,
+          -0.5735764363510462,
+          0.8191520442889919,
+          0.39015445112664504
+        ],
+        [
+          0.0,
+          0.8191520442889919,
+          0.5735764363510462,
+          0.28947292270803976
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        0.012704251334071184,
+        0.39015445112664504,
+        0.28947292270803976
+      ],
+      "camera_target_m": [
+        0.012704251334071161,
+        0.025356866542898867,
+        0.034038904061806506
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        604.2503438811812,
+        1611.8802956019908,
+        436.28208765930054,
+        1.151948622510253
+      ],
+      "score": 2653.564675764983
+    },
+    {
+      "azimuth_deg": 90,
+      "elevation_deg": 45,
+      "actual_view_plane_vertical_height_fraction": 0.47321865784133793,
+      "orthographic_scale_m": 0.11133390532534879,
+      "camera_matrix_world": [
+        [
+          -1.0,
+          -4.329780281177466e-17,
+          4.329780281177467e-17,
+          0.01270425133407118
+        ],
+        [
+          6.123233995736766e-17,
+          -0.7071067811865475,
+          0.7071067811865476,
+          0.3366588511153392
+        ],
+        [
+          0.0,
+          0.7071067811865476,
+          0.7071067811865475,
+          0.35295998204710427
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        0.01270425133407118,
+        0.3366588511153392,
+        0.35295998204710427
+      ],
+      "camera_target_m": [
+        0.012704251334071161,
+        0.02175901338919836,
+        0.0380601443209635
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        781.1729246570944,
+        2016.729082732029,
+        547.410989361648,
+        1.4471368865662162
+      ],
+      "score": 3346.7601336373377
+    },
+    {
+      "azimuth_deg": 90,
+      "elevation_deg": 55,
+      "actual_view_plane_vertical_height_fraction": 0.40407816026047016,
+      "orthographic_scale_m": 0.11133390532534879,
+      "camera_matrix_world": [
+        [
+          -1.0,
+          -5.015859645267624e-17,
+          3.512142734218271e-17,
+          0.012704251334071177
+        ],
+        [
+          6.123233995736766e-17,
+          -0.8191520442889918,
+          0.5735764363510462,
+          0.272359107734615
+        ],
+        [
+          0.0,
+          0.5735764363510462,
+          0.8191520442889918,
+          0.4054609981418573
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        0.012704251334071177,
+        0.272359107734615,
+        0.4054609981418573
+      ],
+      "camera_target_m": [
+        0.012704251334071161,
+        0.016925089088381723,
+        0.04066341355811122
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        934.3712586464471,
+        2360.3005771974176,
+        641.9421125827532,
+        1.6983546286101314
+      ],
+      "score": 3938.3123030552283
+    },
+    {
+      "azimuth_deg": 135,
+      "elevation_deg": 35,
+      "actual_view_plane_vertical_height_fraction": 0.790253752243931,
+      "orthographic_scale_m": 0.16148834068787368,
+      "camera_matrix_world": [
+        [
+          -0.7071067811865476,
+          0.40557978767263886,
+          -0.5792279653395692,
+          -0.35896659117488916
+        ],
+        [
+          -0.7071067811865475,
+          -0.4055797876726389,
+          0.5792279653395693,
+          0.3952427402727193
+        ],
+        [
+          0.0,
+          0.8191520442889919,
+          0.5735764363510462,
+          0.4045112779094021
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        -0.35896659117488916,
+        0.3952427402727193,
+        0.4045112779094021
+      ],
+      "camera_target_m": [
+        0.01518766083591184,
+        0.021088488261918222,
+        0.034007650053425126
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        289.43350028078135,
+        773.1597665734644,
+        232.8705473218109,
+        0.5813963056230966
+      ],
+      "score": 1296.0452104816798
+    },
+    {
+      "azimuth_deg": 135,
+      "elevation_deg": 45,
+      "actual_view_plane_vertical_height_fraction": 0.6715647420599848,
+      "orthographic_scale_m": 0.16148834068787368,
+      "camera_matrix_world": [
+        [
+          -0.7071067811865477,
+          0.4999999999999999,
+          -0.5,
+          -0.30815594007232594
+        ],
+        [
+          -0.7071067811865475,
+          -0.5000000000000001,
+          0.5000000000000001,
+          0.34443208917015605
+        ],
+        [
+          0.0,
+          0.7071067811865477,
+          0.7071067811865475,
+          0.4906687115415438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        -0.30815594007232594,
+        0.34443208917015605,
+        0.4906687115415438
+      ],
+      "camera_target_m": [
+        0.014820741303421404,
+        0.021455407794408656,
+        0.03391070840970814
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        373.2166189511791,
+        964.5792868593462,
+        282.18675923329215,
+        0.7170682613002248
+      ],
+      "score": 1620.6997333051177
+    },
+    {
+      "azimuth_deg": 135,
+      "elevation_deg": 55,
+      "actual_view_plane_vertical_height_fraction": 0.5326465569958132,
+      "orthographic_scale_m": 0.16148834068787368,
+      "camera_matrix_world": [
+        [
+          -0.7071067811865476,
+          0.5792279653395691,
+          -0.40557978767263886,
+          -0.24753063574341183
+        ],
+        [
+          -0.7071067811865475,
+          -0.5792279653395692,
+          0.4055797876726389,
+          0.28380678484124194
+        ],
+        [
+          0.0,
+          0.5735764363510462,
+          0.8191520442889918,
+          0.5631406418423257
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        -0.24753063574341183,
+        0.28380678484124194,
+        0.5631406418423257
+      ],
+      "camera_target_m": [
+        0.014454991967766456,
+        0.021821157130063603,
+        0.03400662422909005
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        445.6677901808656,
+        1126.7083293983928,
+        322.9539350644094,
+        0.8309524665708651
+      ],
+      "score": 1896.1610071102386
+    },
+    {
+      "azimuth_deg": 180,
+      "elevation_deg": 35,
+      "actual_view_plane_vertical_height_fraction": 1.0758103912149015,
+      "orthographic_scale_m": 0.12047940087110229,
+      "camera_matrix_world": [
+        [
+          -1.2246467991473532e-16,
+          0.5735764363510462,
+          -0.8191520442889919,
+          -0.3833359946569529
+        ],
+        [
+          -1.0,
+          -7.024285468436542e-17,
+          1.0031719290535249e-16,
+          0.02359073166735475
+        ],
+        [
+          0.0,
+          0.8191520442889919,
+          0.5735764363510462,
+          0.31647545392679954
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        -0.3833359946569529,
+        0.02359073166735475,
+        0.31647545392679954
+      ],
+      "camera_target_m": [
+        0.011427795416152691,
+        0.023590731667354703,
+        0.040058872305375616
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        571.1677446119731,
+        1435.1097031211318,
+        450.26073893774753,
+        1.1063173763467802
+      ],
+      "score": 2457.6445040471995
+    },
+    {
+      "azimuth_deg": 180,
+      "elevation_deg": 45,
+      "actual_view_plane_vertical_height_fraction": 1.0235523961899466,
+      "orthographic_scale_m": 0.11712553088965556,
+      "camera_matrix_world": [
+        [
+          -1.2246467991473532e-16,
+          0.7071067811865475,
+          -0.7071067811865476,
+          -0.3152631626632479
+        ],
+        [
+          -1.0,
+          -8.659560562354932e-17,
+          8.659560562354934e-17,
+          0.023590731667354745
+        ],
+        [
+          0.0,
+          0.7071067811865476,
+          0.7071067811865475,
+          0.36872162210962567
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        -0.3152631626632479,
+        0.023590731667354745,
+        0.36872162210962567
+      ],
+      "camera_target_m": [
+        0.016017865905351703,
+        0.023590731667354703,
+        0.03744059354102611
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        756.129242781232,
+        1875.4813402118039,
+        565.6090736968911,
+        1.4195538622118813
+      ],
+      "score": 3198.639210552139
+    },
+    {
+      "azimuth_deg": 180,
+      "elevation_deg": 55,
+      "actual_view_plane_vertical_height_fraction": 0.940206474963359,
+      "orthographic_scale_m": 0.11712553088965556,
+      "camera_matrix_world": [
+        [
+          -1.2246467991473532e-16,
+          0.8191520442889918,
+          -0.5735764363510462,
+          -0.24973991805614268
+        ],
+        [
+          -1.0,
+          -1.0031719290535247e-16,
+          7.024285468436542e-17,
+          0.023590731667354734
+        ],
+        [
+          0.0,
+          0.5735764363510462,
+          0.8191520442889918,
+          0.41783383282418274
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        -0.24973991805614268,
+        0.023590731667354734,
+        0.41783383282418274
+      ],
+      "camera_target_m": [
+        0.018981860397509407,
+        0.023590731667354703,
+        0.034059360557403495
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        884.9901110854073,
+        2175.639812216579,
+        637.6412711229773,
+        1.6253926023038245
+      ],
+      "score": 3699.8965870272673
+    },
+    {
+      "azimuth_deg": 225,
+      "elevation_deg": 35,
+      "actual_view_plane_vertical_height_fraction": 1.224675015936826,
+      "orthographic_scale_m": 0.1371506664991885,
+      "camera_matrix_world": [
+        [
+          0.7071067811865474,
+          0.4055797876726389,
+          -0.5792279653395693,
+          -0.3123890145043867
+        ],
+        [
+          -0.7071067811865477,
+          0.40557978767263875,
+          -0.5792279653395691,
+          -0.30032064630091426
+        ],
+        [
+          0.0,
+          0.8191520442889918,
+          0.573576436351046,
+          0.36024910132081833
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        -0.3123890145043867,
+        -0.30032064630091426,
+        0.36024910132081833
+      ],
+      "camera_target_m": [
+        0.00537699150077644,
+        0.01744535970424879,
+        0.04558353918571702
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        493.1606764813312,
+        1147.2940728057367,
+        347.25042251721413,
+        0.8741569351347707
+      ],
+      "score": 1988.579328739417
+    },
+    {
+      "azimuth_deg": 225,
+      "elevation_deg": 45,
+      "actual_view_plane_vertical_height_fraction": 1.207051325471694,
+      "orthographic_scale_m": 0.13517699931237218,
+      "camera_matrix_world": [
+        [
+          0.7071067811865475,
+          0.5000000000000001,
+          -0.5000000000000001,
+          -0.26029316077209735
+        ],
+        [
+          -0.7071067811865477,
+          0.4999999999999999,
+          -0.5,
+          -0.24822479256862495
+        ],
+        [
+          0.0,
+          0.7071067811865477,
+          0.7071067811865475,
+          0.4256335811970997
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        -0.26029316077209735,
+        -0.24822479256862495,
+        0.4256335811970997
+      ],
+      "camera_target_m": [
+        0.010060837852647055,
+        0.022129206056119403,
+        0.04329528970018921
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        614.2107395326739,
+        1443.332518924082,
+        424.45956557703175,
+        1.083906409164999
+      ],
+      "score": 2483.0867304429526
+    },
+    {
+      "azimuth_deg": 225,
+      "elevation_deg": 55,
+      "actual_view_plane_vertical_height_fraction": 1.1527692120555082,
+      "orthographic_scale_m": 0.12909797594932967,
+      "camera_matrix_world": [
+        [
+          0.7071067811865475,
+          0.5792279653395693,
+          -0.40557978767263897,
+          -0.19552883281173603
+        ],
+        [
+          -0.7071067811865477,
+          0.5792279653395691,
+          -0.40557978767263886,
+          -0.18346046460826362
+        ],
+        [
+          0.0,
+          0.5735764363510463,
+          0.8191520442889918,
+          0.4618834634907294
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        -0.19552883281173603,
+        -0.18346046460826362,
+        0.4618834634907294
+      ],
+      "camera_target_m": [
+        0.01390928588625029,
+        0.02597765408972264,
+        0.038879979840871375
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        769.8312802012078,
+        1822.1774739029688,
+        524.7066598993711,
+        1.3540569825064066
+      ],
+      "score": 3118.069470986054
+    },
+    {
+      "azimuth_deg": 270,
+      "elevation_deg": 35,
+      "actual_view_plane_vertical_height_fraction": 1.1471675975434827,
+      "orthographic_scale_m": 0.1284706542894621,
+      "camera_matrix_world": [
+        [
+          1.0,
+          1.0536428202654814e-16,
+          -1.5047578935802872e-16,
+          0.012704251334071081
+        ],
+        [
+          -1.8369701987210297e-16,
+          0.5735764363510462,
+          -0.8191520442889919,
+          -0.4040229072810472
+        ],
+        [
+          0.0,
+          0.8191520442889919,
+          0.5735764363510462,
+          0.3354143738102589
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        0.012704251334071081,
+        -0.4040229072810472,
+        0.3354143738102589
+      ],
+      "camera_target_m": [
+        0.01270425133407116,
+        0.01692508908838172,
+        0.040663413558111226
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        601.3595930011472,
+        1330.8396908310222,
+        367.4712136384394,
+        0.9749071410288277
+      ],
+      "score": 2300.645404611638
+    },
+    {
+      "azimuth_deg": 270,
+      "elevation_deg": 45,
+      "actual_view_plane_vertical_height_fraction": 1.1115221073489072,
+      "orthographic_scale_m": 0.12447873588314384,
+      "camera_matrix_world": [
+        [
+          1.0,
+          1.2989340843532398e-16,
+          -1.29893408435324e-16,
+          0.012704251334071095
+        ],
+        [
+          -1.83697019872103e-16,
+          0.7071067811865475,
+          -0.7071067811865476,
+          -0.33032001963680263
+        ],
+        [
+          0.0,
+          0.7071067811865476,
+          0.7071067811865475,
+          0.3901391773469644
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        0.012704251334071095,
+        -0.33032001963680263,
+        0.3901391773469644
+      ],
+      "camera_target_m": [
+        0.01270425133407116,
+        0.02175901338919835,
+        0.0380601443209635
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        760.5513520892011,
+        1723.895999299646,
+        474.47304522282695,
+        1.258581123335945
+      ],
+      "score": 2960.17897773501
+    },
+    {
+      "azimuth_deg": 270,
+      "elevation_deg": 55,
+      "actual_view_plane_vertical_height_fraction": 1.042115136024097,
+      "orthographic_scale_m": 0.11670588818639714,
+      "camera_matrix_world": [
+        [
+          1.0,
+          1.504757893580287e-16,
+          -1.0536428202654814e-16,
+          0.01270425133407111
+        ],
+        [
+          -1.8369701987210297e-16,
+          0.8191520442889918,
+          -0.5735764363510462,
+          -0.24240212324565047
+        ],
+        [
+          0.0,
+          0.5735764363510462,
+          0.8191520442889918,
+          0.4164383716156054
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        0.01270425133407111,
+        -0.24240212324565047,
+        0.4164383716156054
+      ],
+      "camera_target_m": [
+        0.01270425133407116,
+        0.02535686654289886,
+        0.0340389040618065
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        975.4919015398006,
+        2250.0802589577243,
+        617.9279204290183,
+        1.638750189144824
+      ],
+      "score": 3845.138831115688
+    },
+    {
+      "azimuth_deg": 315,
+      "elevation_deg": 35,
+      "actual_view_plane_vertical_height_fraction": 0.8865764062964322,
+      "orthographic_scale_m": 0.16148834068787368,
+      "camera_matrix_world": [
+        [
+          0.7071067811865477,
+          -0.40557978767263875,
+          0.5792279653395691,
+          0.38860924397856733
+        ],
+        [
+          0.7071067811865474,
+          0.4055797876726389,
+          -0.5792279653395693,
+          -0.35233309488073744
+        ],
+        [
+          -0.0,
+          0.8191520442889918,
+          0.573576436351046,
+          0.40451025208506697
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        0.38860924397856733,
+        -0.35233309488073744,
+        0.40451025208506697
+      ],
+      "camera_target_m": [
+        0.01445499196776645,
+        0.021821157130063603,
+        0.03400662422909005
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        378.3840820786154,
+        836.5428342090804,
+        207.07162773503708,
+        0.5831343046220063
+      ],
+      "score": 1422.581678327355
+    },
+    {
+      "azimuth_deg": 315,
+      "elevation_deg": 45,
+      "actual_view_plane_vertical_height_fraction": 0.7903580080147449,
+      "orthographic_scale_m": 0.16148834068787368,
+      "camera_matrix_world": [
+        [
+          0.7071067811865477,
+          -0.49999999999999983,
+          0.49999999999999994,
+          0.33779742267916874
+        ],
+        [
+          0.7071067811865472,
+          0.5000000000000001,
+          -0.5000000000000002,
+          -0.3015212735813389
+        ],
+        [
+          -0.0,
+          0.7071067811865476,
+          0.7071067811865476,
+          0.4906687115415439
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        0.33779742267916874,
+        -0.3015212735813389,
+        0.4906687115415439
+      ],
+      "camera_target_m": [
+        0.0148207413034214,
+        0.02145540779440865,
+        0.03391070840970814
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        449.98224164266844,
+        1019.0534999673481,
+        259.9250864886943,
+        0.718568541289597
+      ],
+      "score": 1729.6793966400005
+    },
+    {
+      "azimuth_deg": 315,
+      "elevation_deg": 55,
+      "actual_view_plane_vertical_height_fraction": 0.670247082011965,
+      "orthographic_scale_m": 0.16148834068787368,
+      "camera_matrix_world": [
+        [
+          0.7071067811865477,
+          -0.5792279653395691,
+          0.4055797876726388,
+          0.2771732885470901
+        ],
+        [
+          0.7071067811865474,
+          0.5792279653395693,
+          -0.40557978767263897,
+          -0.24089713944926017
+        ],
+        [
+          -0.0,
+          0.573576436351046,
+          0.8191520442889918,
+          0.5631416676666607
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_eye_m": [
+        0.2771732885470901,
+        -0.24089713944926017,
+        0.5631416676666607
+      ],
+      "camera_target_m": [
+        0.01518766083591184,
+        0.021088488261918212,
+        0.03400765005342512
+      ],
+      "unoccluded_projected_lamina_triangle_area_sum_px2": [
+        507.929452991018,
+        1170.7733532093166,
+        304.90067732437916,
+        0.8321694364433396
+      ],
+      "score": 1984.435652961157
+    }
+  ],
+  "source_diagnostic_camera_scope": "New separate selected physically framed plant from actual abovegrade root, true stem-ground intersection witnesses and four source leaf bounds 18% margin; require view-plane vertical extent at least65% of actual plant height, then score actual unoccluded projected source lamina triangle area, not a native visibility claim. Preserve original source portrait separately.",
+  "source_array_sha256": "205e09dc2d55dec930970a100f29c70323db77bcc99d90f796d282d617f5b8da",
+  "source_array_bytes": 335565,
+  "source_array_members": {
+    "root_host_world": {
+      "shape": [
+        165,
+        3
+      ],
+      "sha256": "b83c3d04bb1edd99234ff79de413fb693087386fc3ac7b802974920283b83883"
+    },
+    "root_host_faces_flat": {
+      "shape": [
+        638
+      ],
+      "sha256": "21d008eef57b81f39be17c46a7d757fa4e4e72529534cdaeb68ad099dec73300"
+    },
+    "root_host_face_offsets": {
+      "shape": [
+        157
+      ],
+      "sha256": "192e0632fcd05be40de0d2b0e43dd301ac20823ebf6fd2c08c2b85b5481c44bd"
+    },
+    "six_active_roots_world": {
+      "shape": [
+        6,
+        33,
+        3
+      ],
+      "sha256": "e9878e70f9b7eac96f96005293b38a9519fb0f9af59d49f65530c60f4007ae63"
+    },
+    "ground_basis": {
+      "shape": [
+        3937,
+        3
+      ],
+      "sha256": "4ff49f43424f395fadb17106f3936a550aaba219cd6acb8f110b66617adb41b7"
+    },
+    "ground_pressure": {
+      "shape": [
+        3937,
+        3
+      ],
+      "sha256": "812a60fbb9e1d6cbfd99c8395fc649464b2793728eb3a53a43609782f4351b1f"
+    },
+    "ground_corners": {
+      "shape": [
+        15648
+      ],
+      "sha256": "85f8b3a2b622ef99b23fd6b9e01b65a684b1c76220586e1cb84ea9130fb265e6"
+    },
+    "ground_offsets": {
+      "shape": [
+        3937
+      ],
+      "sha256": "c4bad8c171119baeab00f3c5c56862ebf471afff61d8dac8d76d7501d901f345"
+    },
+    "leaf_0_local": {
+      "shape": [
+        2230,
+        3
+      ],
+      "sha256": "c836d4a86a088ae4f94db61b5904d1f9a8d5f95bdc73944f2fc8ccf813363b54"
+    },
+    "leaf_0_world": {
+      "shape": [
+        2230,
+        3
+      ],
+      "sha256": "bd0a742b42953ab2e06dd998a29c15a70f115eb7b8e68a4c3162bf5aef59efc0"
+    },
+    "leaf_0_triangles": {
+      "shape": [
+        4412,
+        3
+      ],
+      "sha256": "8e5c0951864d43a1eda4eadbe6eb5dbfa8cbf8de268a846e94b192149f9dc051"
+    },
+    "leaf_0_material_indices": {
+      "shape": [
+        4412
+      ],
+      "sha256": "9f51a257aaf92da32d39f8daf48c8f7e455d17fa9f315f253e09399aae8a8dcb"
+    },
+    "leaf_0_original_rotation_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "302b2f950ccd352eec015a97d36cbee33c5f3268d7ea06ea66bcf2d9069bbdf6"
+    },
+    "leaf_0_original_scale_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "3a5cce65d975b52f362fe9e62b2d7dd4b43d0746dea61b4cd520cbe496371890"
+    },
+    "leaf_0_fresh_carrier_location_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "feed213cc822f8e8bcef0cf01830fab843699b0ca19f682c56ca87a562740709"
+    },
+    "leaf_1_local": {
+      "shape": [
+        2230,
+        3
+      ],
+      "sha256": "f57f077ed6aecb74283ab056af65f30d689deb65f62a8e115f12df2fba521e63"
+    },
+    "leaf_1_world": {
+      "shape": [
+        2230,
+        3
+      ],
+      "sha256": "a4e0ef48d77923d19388344fd5539fbbe32dcfd33512de9dc96ecc292479c78e"
+    },
+    "leaf_1_triangles": {
+      "shape": [
+        4412,
+        3
+      ],
+      "sha256": "8e5c0951864d43a1eda4eadbe6eb5dbfa8cbf8de268a846e94b192149f9dc051"
+    },
+    "leaf_1_material_indices": {
+      "shape": [
+        4412
+      ],
+      "sha256": "9f51a257aaf92da32d39f8daf48c8f7e455d17fa9f315f253e09399aae8a8dcb"
+    },
+    "leaf_1_original_rotation_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "485047d1493702f37c28796319bd18c56b1253019420afb8a0224add59bb6ff5"
+    },
+    "leaf_1_original_scale_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "d4ca31de599c389f6a789a0191d1b0fd0db61600871ff0980083481344e94762"
+    },
+    "leaf_1_fresh_carrier_location_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "be8a7105214cd87aa0a9302a69cfc227c21f29027051b58b93bcbcef47844794"
+    },
+    "leaf_2_local": {
+      "shape": [
+        2230,
+        3
+      ],
+      "sha256": "3a3c2bc1d1e11ea596e1f89b4385a35d98006cd6bd2f08c7356609df3829ea6f"
+    },
+    "leaf_2_world": {
+      "shape": [
+        2230,
+        3
+      ],
+      "sha256": "faddd03c0f711110964a4a78bff1ae89f88c9daca2ce786dc230aa370435e1fd"
+    },
+    "leaf_2_triangles": {
+      "shape": [
+        4412,
+        3
+      ],
+      "sha256": "8e5c0951864d43a1eda4eadbe6eb5dbfa8cbf8de268a846e94b192149f9dc051"
+    },
+    "leaf_2_material_indices": {
+      "shape": [
+        4412
+      ],
+      "sha256": "9f51a257aaf92da32d39f8daf48c8f7e455d17fa9f315f253e09399aae8a8dcb"
+    },
+    "leaf_2_original_rotation_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "4ebccebd13908f1c3cacf808a84a86eec365b07daffc62f373dc590cd41f87aa"
+    },
+    "leaf_2_original_scale_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "37305f1c7108a77a1c63112145f5152d414771eaf54c55be9eb9328508c5cbcb"
+    },
+    "leaf_2_fresh_carrier_location_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "2b34e40f0d9b681779e66aafe020bec1bc1891a60c3061a4a342ff495cc862b5"
+    },
+    "leaf_3_local": {
+      "shape": [
+        2230,
+        3
+      ],
+      "sha256": "6741990d2d6f9b80842e5d3534b3ada9bff48bc9790f0c2eaae2ff504e202d44"
+    },
+    "leaf_3_world": {
+      "shape": [
+        2230,
+        3
+      ],
+      "sha256": "5e4e64f4643e8e2f9ad483d1d882c72c53cc9ca5d36d0887794be92421725f3a"
+    },
+    "leaf_3_triangles": {
+      "shape": [
+        4412,
+        3
+      ],
+      "sha256": "8e5c0951864d43a1eda4eadbe6eb5dbfa8cbf8de268a846e94b192149f9dc051"
+    },
+    "leaf_3_material_indices": {
+      "shape": [
+        4412
+      ],
+      "sha256": "9f51a257aaf92da32d39f8daf48c8f7e455d17fa9f315f253e09399aae8a8dcb"
+    },
+    "leaf_3_original_rotation_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "f75766d05901845c0ad95576462ec6551f2be00c0b25e426ee2c808d0bb619e8"
+    },
+    "leaf_3_original_scale_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "f4d8cfb63c0b0dc18c993f16d1813148850423bfb50b6034073c10f0f26b2d8b"
+    },
+    "leaf_3_fresh_carrier_location_xyz": {
+      "shape": [
+        3
+      ],
+      "sha256": "77d22b5a1e9858cd8c89f25e41130d0d43752ab92c0bad0300d0840eacd26d9b"
+    },
+    "apex_corrected_compact_host_world": {
+      "shape": [
+        243,
+        3
+      ],
+      "sha256": "244ff42af6cb94f9ff1e9d157b96db7872724c5eb47be12c6131b7be66b296d2"
+    },
+    "apex_corrected_compact_host_triangles": {
+      "shape": [
+        482,
+        3
+      ],
+      "sha256": "64b2647f53dbc618938083656d7c547096f37aa6088076967363cbb88f82bb68"
+    },
+    "apex_corrected_compact_source_row_map": {
+      "shape": [
+        243
+      ],
+      "sha256": "18654f12ca9dec233455e09353ead95631ef15fe8c2fd5821d1f09f020e40426"
+    },
+    "ground_f15_world": {
+      "shape": [
+        3937,
+        3
+      ],
+      "sha256": "6d4c01f5fde10956d17edd1381c74ffc71b6eccf455042219406e76053ffa504"
+    },
+    "fresh_young_cortex_mask": {
+      "shape": [
+        243
+      ],
+      "sha256": "e72834e09903db7aad60fea63d628d82561e1b335cf24cd6c27747443c39ade3"
+    },
+    "diagnostic_camera_matrix_world": {
+      "shape": [
+        4,
+        4
+      ],
+      "sha256": "fdbdd2581099f596b544beae74cd1d7db2c984069fc91fb284bd47f34d038768"
+    }
+  }
+}

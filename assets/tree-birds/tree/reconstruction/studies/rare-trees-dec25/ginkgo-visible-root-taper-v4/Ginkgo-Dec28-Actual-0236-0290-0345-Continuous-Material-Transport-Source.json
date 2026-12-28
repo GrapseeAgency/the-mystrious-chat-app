@@ -1,0 +1,627 @@
+{
+  "actual_correction_field_scope": "Constant additive original material displacement, evaluated only on actual source age positions, no geometry key fade or authored clock changes. Its time derivative is zero; original age velocity is conserved by construction. Outside .236\u2013.345 held.",
+  "actual_displaced_source_rows": 529292,
+  "actual_fixed_material_displacement_sha256": "e09436e6b52fe5cb3ad502849e9bd994d2c1abc3918e39e8f9dc22413a0446c1",
+  "actual_growth_structure_holds": [],
+  "actual_later_local_wood_and_leaf_contact_held_until_separate_screen": true,
+  "actual_mother_transition_rows": [
+    {
+      "actual_all_original_organ_host_increment_max_error_m": 5.960464477539063e-08,
+      "actual_living_axis_count_common": 6,
+      "actual_living_axis_length_reversals": [],
+      "actual_max_material_increment_error_m": 5.960464477539063e-08,
+      "actual_original_organ_host_count": 83128,
+      "actual_source_apex_growth_m": 0.6785424947738647,
+      "interval": [
+        0.236,
+        0.29
+      ]
+    },
+    {
+      "actual_all_original_organ_host_increment_max_error_m": 1.1920928955078125e-07,
+      "actual_living_axis_count_common": 12,
+      "actual_living_axis_length_reversals": [],
+      "actual_max_material_increment_error_m": 1.1920928955078125e-07,
+      "actual_original_organ_host_count": 83128,
+      "actual_source_apex_growth_m": 0.8227757215499878,
+      "interval": [
+        0.29,
+        0.345
+      ]
+    }
+  ],
+  "actual_older345_distinct_source_proof_sha256": "fd45a2261524c60e4d110e7949be673fccad06c8eb789218c2fd80fc01057ea1",
+  "actual_original_cache_manifest_sha256": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a",
+  "actual_prior_final_anchor_physical_sha256": "8fddc736a6376d248f6f7356cc39eea7f50f8e7b345e9e8097a0af8ecb7d5aca",
+  "actual_prior_final_anchor_sha256": "0e9bfb6030ec4e283d5c54b03c2485c66700fd9365781bed650c19ad7697ac12",
+  "actual_scoped_growth_structure_qualified": true,
+  "actual_source_rows": [
+    {
+      "actual_candidate_key": "Ginkgo-Dec28-Actual-Transport-Age-0p236.f32le",
+      "actual_candidate_key_bytes": 6359880,
+      "actual_candidate_key_sha256": "0e9bfb6030ec4e283d5c54b03c2485c66700fd9365781bed650c19ad7697ac12",
+      "actual_corrected_height_m": 1.1397526264190674,
+      "actual_corrected_leader_gap_m": [
+        0.05262047052383423,
+        0.05229097604751587,
+        0.05145031213760376,
+        0.052825331687927246,
+        0.05166900157928467,
+        0.07841646671295166,
+        0.05196434259414673,
+        0.05212235450744629,
+        0.05223798751831055
+      ],
+      "actual_dormant_axis_count": 19079,
+      "actual_dormant_excess_count": 0,
+      "actual_living_axis_rows": [
+        {
+          "actual_corrected_length_m": 1.16110008166462,
+          "actual_corrected_min_segment_m": 0.004708933315657153,
+          "actual_corrected_radius_extent_m": 1.158960126496825,
+          "actual_original_length_m": 1.6927160931409417,
+          "axis": 0,
+          "root_source_exempt": false,
+          "source_birth": 0
+        },
+        {
+          "actual_corrected_length_m": 0.36150520119121854,
+          "actual_corrected_min_segment_m": 0.0077652843371536955,
+          "actual_corrected_radius_extent_m": 0.36099943123381156,
+          "actual_original_length_m": 0.21558432191327118,
+          "axis": 8,
+          "root_source_exempt": false,
+          "source_birth": 0.12
+        },
+        {
+          "actual_corrected_length_m": 0.41175478646527974,
+          "actual_corrected_min_segment_m": 0.01138379673596721,
+          "actual_corrected_radius_extent_m": 0.41999715943864924,
+          "actual_original_length_m": 0.3157031166209425,
+          "axis": 9,
+          "root_source_exempt": false,
+          "source_birth": 0.13799999999999998
+        },
+        {
+          "actual_corrected_length_m": 0.41521483196403575,
+          "actual_corrected_min_segment_m": 0.010876609777029268,
+          "actual_corrected_radius_extent_m": 0.4302540202481614,
+          "actual_original_length_m": 0.28923679930572843,
+          "axis": 10,
+          "root_source_exempt": false,
+          "source_birth": 0.156
+        },
+        {
+          "actual_corrected_length_m": 0.3300888253876778,
+          "actual_corrected_min_segment_m": 0.007148772522236226,
+          "actual_corrected_radius_extent_m": 0.3438291488908762,
+          "actual_original_length_m": 0.19295893057814315,
+          "axis": 11,
+          "root_source_exempt": false,
+          "source_birth": 0.174
+        },
+        {
+          "actual_corrected_length_m": 0.004138722982634701,
+          "actual_corrected_min_segment_m": 0.0002453069315258855,
+          "actual_corrected_radius_extent_m": 0.00461888917278332,
+          "actual_original_length_m": 0.004138728629249261,
+          "axis": 32,
+          "root_source_exempt": false,
+          "source_birth": 0.22712289320632228
+        }
+      ],
+      "actual_min_monotonic_leader_ring_z_m": 0.004708855235505672,
+      "actual_original_height_m": 1.673061490058899,
+      "actual_original_key_sha256": "4a0e81e01f3f1d07ce92de9946fa4903121340ea625f646786f7ede04659ce96",
+      "actual_original_leader_gap_m": [
+        0.07831621170043945,
+        0.0779869556427002,
+        0.07714617252349854,
+        0.0785212516784668,
+        0.07736480236053467,
+        0.11696028709411621,
+        0.0776602029800415,
+        0.07781827449798584,
+        0.07793378829956055
+      ],
+      "age": 0.236
+    },
+    {
+      "actual_candidate_key": "Ginkgo-Dec28-Actual-Transport-Age-0p290.f32le",
+      "actual_candidate_key_bytes": 6359880,
+      "actual_candidate_key_sha256": "6972cc7f452729389f8916e01a9422dffd06f94ec58fabb7e9f0aa01dc60c5bf",
+      "actual_corrected_height_m": 1.8182951211929321,
+      "actual_corrected_leader_gap_m": [
+        0.08465152978897095,
+        0.08400958776473999,
+        0.08238494396209717,
+        0.08504772186279297,
+        0.08279728889465332,
+        0.12598419189453125,
+        0.08337485790252686,
+        0.08368241786956787,
+        0.08391058444976807
+      ],
+      "actual_dormant_axis_count": 19073,
+      "actual_dormant_excess_count": 0,
+      "actual_living_axis_rows": [
+        {
+          "actual_corrected_length_m": 1.8483882391577855,
+          "actual_corrected_min_segment_m": 0.00661508339477136,
+          "actual_corrected_radius_extent_m": 1.8453897081886674,
+          "actual_original_length_m": 2.3798772663173584,
+          "axis": 0,
+          "root_source_exempt": false,
+          "source_birth": 0
+        },
+        {
+          "actual_corrected_length_m": 0.5266995493689369,
+          "actual_corrected_min_segment_m": 0.013732062101278036,
+          "actual_corrected_radius_extent_m": 0.5270624372578346,
+          "actual_original_length_m": 0.38071802632755053,
+          "axis": 8,
+          "root_source_exempt": false,
+          "source_birth": 0.12
+        },
+        {
+          "actual_corrected_length_m": 0.7104727253106535,
+          "actual_corrected_min_segment_m": 0.022155621022628712,
+          "actual_corrected_radius_extent_m": 0.7215987401154914,
+          "actual_original_length_m": 0.6144226466708086,
+          "axis": 9,
+          "root_source_exempt": false,
+          "source_birth": 0.13799999999999998
+        },
+        {
+          "actual_corrected_length_m": 0.7665229320310177,
+          "actual_corrected_min_segment_m": 0.02401810636246375,
+          "actual_corrected_radius_extent_m": 0.7894739168169309,
+          "actual_original_length_m": 0.6405474024507389,
+          "axis": 10,
+          "root_source_exempt": false,
+          "source_birth": 0.156
+        },
+        {
+          "actual_corrected_length_m": 0.6513670640546015,
+          "actual_corrected_min_segment_m": 0.019050031010226617,
+          "actual_corrected_radius_extent_m": 0.6733735863266789,
+          "actual_original_length_m": 0.5142383023308036,
+          "axis": 11,
+          "root_source_exempt": false,
+          "source_birth": 0.174
+        },
+        {
+          "actual_corrected_length_m": 0.05257483087697649,
+          "actual_corrected_min_segment_m": 0.0015672770045912865,
+          "actual_corrected_radius_extent_m": 0.05683795161681652,
+          "actual_original_length_m": 0.05257483379362925,
+          "axis": 12,
+          "root_source_exempt": false,
+          "source_birth": 0.2671915119951236
+        },
+        {
+          "actual_corrected_length_m": 0.0011805396899313043,
+          "actual_corrected_min_segment_m": 3.2583271743838616e-05,
+          "actual_corrected_radius_extent_m": 0.0013156345643131181,
+          "actual_original_length_m": 0.0011805396899313043,
+          "axis": 13,
+          "root_source_exempt": false,
+          "source_birth": 0.28697743950891014
+        },
+        {
+          "actual_corrected_length_m": 0.0004924453325000322,
+          "actual_corrected_min_segment_m": 1.6581954769058647e-05,
+          "actual_corrected_radius_extent_m": 0.0005282667495288704,
+          "actual_original_length_m": 0.0004924453325000322,
+          "axis": 14,
+          "root_source_exempt": false,
+          "source_birth": 0.28863056579532337
+        },
+        {
+          "actual_corrected_length_m": 0.09788230566271502,
+          "actual_corrected_min_segment_m": 0.005801816823260761,
+          "actual_corrected_radius_extent_m": 0.10539332171292688,
+          "actual_original_length_m": 0.09788231083476068,
+          "axis": 32,
+          "root_source_exempt": false,
+          "source_birth": 0.22712289320632228
+        },
+        {
+          "actual_corrected_length_m": 0.05766434912437877,
+          "actual_corrected_min_segment_m": 0.00335448262509519,
+          "actual_corrected_radius_extent_m": 0.06374239890961157,
+          "actual_original_length_m": 0.057664347786163604,
+          "axis": 33,
+          "root_source_exempt": false,
+          "source_birth": 0.2447492789416046
+        },
+        {
+          "actual_corrected_length_m": 0.009160887994194587,
+          "actual_corrected_min_segment_m": 0.0005100953550679575,
+          "actual_corrected_radius_extent_m": 0.009632183737768802,
+          "actual_original_length_m": 0.009160887994194587,
+          "axis": 41,
+          "root_source_exempt": false,
+          "source_birth": 0.2769070865710471
+        },
+        {
+          "actual_corrected_length_m": 0.06011719991191854,
+          "actual_corrected_min_segment_m": 0.004134346241488385,
+          "actual_corrected_radius_extent_m": 0.061678400343243615,
+          "actual_original_length_m": 0.06011720007283797,
+          "axis": 42,
+          "root_source_exempt": false,
+          "source_birth": 0.25397399961094924
+        }
+      ],
+      "actual_min_monotonic_leader_ring_z_m": 0.006614917379227422,
+      "actual_original_height_m": 2.3516039848327637,
+      "actual_original_key_sha256": "84b738787c5a026b4c467445cbc9a13af72d526cd8f6f3f7ffb488a8a54cce6e",
+      "actual_original_leader_gap_m": [
+        0.11034727096557617,
+        0.10970556735992432,
+        0.10808074474334717,
+        0.11074364185333252,
+        0.10849308967590332,
+        0.16452813148498535,
+        0.10907065868377686,
+        0.10937833786010742,
+        0.10960638523101807
+      ],
+      "age": 0.29
+    },
+    {
+      "actual_candidate_key": "Ginkgo-Dec28-Actual-Transport-Age-0p345.f32le",
+      "actual_candidate_key_bytes": 6359880,
+      "actual_candidate_key_sha256": "58c1d8868db59ccfeff251c584fcb611bdadb09a85e582a2b77afb1e914fabb5",
+      "actual_corrected_height_m": 2.64107084274292,
+      "actual_corrected_leader_gap_m": [
+        0.12355029582977295,
+        0.12248802185058594,
+        0.11982440948486328,
+        0.12420034408569336,
+        0.12048101425170898,
+        0.183699369430542,
+        0.12144041061401367,
+        0.12195014953613281,
+        0.12233209609985352
+      ],
+      "actual_dormant_axis_count": 19050,
+      "actual_dormant_excess_count": 0,
+      "actual_living_axis_rows": [
+        {
+          "actual_corrected_length_m": 2.68195544159375,
+          "actual_corrected_min_segment_m": 0.008924106671918643,
+          "actual_corrected_radius_extent_m": 2.6778917765390586,
+          "actual_original_length_m": 3.213286351562603,
+          "axis": 0,
+          "root_source_exempt": false,
+          "source_birth": 0
+        },
+        {
+          "actual_corrected_length_m": 0.7105032699452131,
+          "actual_corrected_min_segment_m": 0.020367328073130873,
+          "actual_corrected_radius_extent_m": 0.7129764774211064,
+          "actual_original_length_m": 0.5645283219460842,
+          "axis": 8,
+          "root_source_exempt": false,
+          "source_birth": 0.12
+        },
+        {
+          "actual_corrected_length_m": 1.0534630020022517,
+          "actual_corrected_min_segment_m": 0.03452414810725237,
+          "actual_corrected_radius_extent_m": 1.0692771572870585,
+          "actual_original_length_m": 0.9574137090699575,
+          "axis": 9,
+          "root_source_exempt": false,
+          "source_birth": 0.13799999999999998
+        },
+        {
+          "actual_corrected_length_m": 1.1858718017531005,
+          "actual_corrected_min_segment_m": 0.036784486288703115,
+          "actual_corrected_radius_extent_m": 1.219122926610882,
+          "actual_original_length_m": 1.059897436889875,
+          "axis": 10,
+          "root_source_exempt": false,
+          "source_birth": 0.156
+        },
+        {
+          "actual_corrected_length_m": 1.0543478532957398,
+          "actual_corrected_min_segment_m": 0.033751094588710645,
+          "actual_corrected_radius_extent_m": 1.0849698352757509,
+          "actual_original_length_m": 0.9172196198469055,
+          "axis": 11,
+          "root_source_exempt": false,
+          "source_birth": 0.174
+        },
+        {
+          "actual_corrected_length_m": 0.3804895619442591,
+          "actual_corrected_min_segment_m": 0.011342634933964037,
+          "actual_corrected_radius_extent_m": 0.40398923433334977,
+          "actual_original_length_m": 0.3804895619442591,
+          "axis": 12,
+          "root_source_exempt": false,
+          "source_birth": 0.2671915119951236
+        },
+        {
+          "actual_corrected_length_m": 0.15057154803501963,
+          "actual_corrected_min_segment_m": 0.004154727721148825,
+          "actual_corrected_radius_extent_m": 0.15953252336350132,
+          "actual_original_length_m": 0.15057154439395573,
+          "axis": 13,
+          "root_source_exempt": false,
+          "source_birth": 0.28697743950891014
+        },
+        {
+          "actual_corrected_length_m": 0.2228418007017159,
+          "actual_corrected_min_segment_m": 0.007492857109972121,
+          "actual_corrected_radius_extent_m": 0.23021826731152709,
+          "actual_original_length_m": 0.22284180624451697,
+          "axis": 14,
+          "root_source_exempt": false,
+          "source_birth": 0.28863056579532337
+        },
+        {
+          "actual_corrected_length_m": 0.018457394890895575,
+          "actual_corrected_min_segment_m": 0.0006207697158245747,
+          "actual_corrected_radius_extent_m": 0.02033539183488432,
+          "actual_original_length_m": 0.018457394890895575,
+          "axis": 15,
+          "root_source_exempt": false,
+          "source_birth": 0.33445739719996315
+        },
+        {
+          "actual_corrected_length_m": 0.13334593571904552,
+          "actual_corrected_min_segment_m": 0.004401808714664192,
+          "actual_corrected_radius_extent_m": 0.1324229915193697,
+          "actual_original_length_m": 0.13334594174754996,
+          "axis": 16,
+          "root_source_exempt": false,
+          "source_birth": 0.3037928496556865
+        },
+        {
+          "actual_corrected_length_m": 0.020526584276161247,
+          "actual_corrected_min_segment_m": 0.0006949172293690529,
+          "actual_corrected_radius_extent_m": 0.02177741642162097,
+          "actual_original_length_m": 0.020526584276161247,
+          "axis": 18,
+          "root_source_exempt": false,
+          "source_birth": 0.33151780921067975
+        },
+        {
+          "actual_corrected_length_m": 0.2518109873007468,
+          "actual_corrected_min_segment_m": 0.014925703933197934,
+          "actual_corrected_radius_extent_m": 0.2688787896304668,
+          "actual_original_length_m": 0.25181098973335664,
+          "axis": 32,
+          "root_source_exempt": false,
+          "source_birth": 0.22712289320632228
+        },
+        {
+          "actual_corrected_length_m": 0.19644196615467385,
+          "actual_corrected_min_segment_m": 0.011427505310177496,
+          "actual_corrected_radius_extent_m": 0.21426716122015174,
+          "actual_original_length_m": 0.19644196627972824,
+          "axis": 33,
+          "root_source_exempt": false,
+          "source_birth": 0.2447492789416046
+        },
+        {
+          "actual_corrected_length_m": 0.07053968091284982,
+          "actual_corrected_min_segment_m": 0.004584097257600187,
+          "actual_corrected_radius_extent_m": 0.07612910957639088,
+          "actual_original_length_m": 0.07053967863565644,
+          "axis": 34,
+          "root_source_exempt": false,
+          "source_birth": 0.2911747793318738
+        },
+        {
+          "actual_corrected_length_m": 0.00025037016858199133,
+          "actual_corrected_min_segment_m": 1.4627021818200405e-05,
+          "actual_corrected_radius_extent_m": 0.0002834289622220511,
+          "actual_original_length_m": 0.00025037016858199133,
+          "axis": 35,
+          "root_source_exempt": false,
+          "source_birth": 0.3433362635167636
+        },
+        {
+          "actual_corrected_length_m": 0.07969029135478167,
+          "actual_corrected_min_segment_m": 0.004868955910321146,
+          "actual_corrected_radius_extent_m": 0.08481338790376729,
+          "actual_original_length_m": 0.0796902897623058,
+          "axis": 36,
+          "root_source_exempt": false,
+          "source_birth": 0.29890758740595363
+        },
+        {
+          "actual_corrected_length_m": 0.0850673610124272,
+          "actual_corrected_min_segment_m": 0.005846038757689634,
+          "actual_corrected_radius_extent_m": 0.08796804276968646,
+          "actual_original_length_m": 0.08506735767088741,
+          "axis": 37,
+          "root_source_exempt": false,
+          "source_birth": 0.29784928342206274
+        },
+        {
+          "actual_corrected_length_m": 0.002051370811753452,
+          "actual_corrected_min_segment_m": 0.00012098282593275314,
+          "actual_corrected_radius_extent_m": 0.0022969613283184915,
+          "actual_original_length_m": 0.0020513758583071817,
+          "axis": 38,
+          "root_source_exempt": false,
+          "source_birth": 0.3391481023832822
+        },
+        {
+          "actual_corrected_length_m": 0.008124287392959298,
+          "actual_corrected_min_segment_m": 0.0005172559473725826,
+          "actual_corrected_radius_extent_m": 0.008696140674689528,
+          "actual_original_length_m": 0.008124284332082649,
+          "axis": 39,
+          "root_source_exempt": false,
+          "source_birth": 0.3316674116827225
+        },
+        {
+          "actual_corrected_length_m": 0.12943238044865182,
+          "actual_corrected_min_segment_m": 0.007207006873356744,
+          "actual_corrected_radius_extent_m": 0.1340914121980279,
+          "actual_original_length_m": 0.12943238044865177,
+          "axis": 41,
+          "root_source_exempt": false,
+          "source_birth": 0.2769070865710471
+        },
+        {
+          "actual_corrected_length_m": 0.2551907407392752,
+          "actual_corrected_min_segment_m": 0.01754979059330475,
+          "actual_corrected_radius_extent_m": 0.2604412025207703,
+          "actual_original_length_m": 0.2551907428136176,
+          "axis": 42,
+          "root_source_exempt": false,
+          "source_birth": 0.25397399961094924
+        },
+        {
+          "actual_corrected_length_m": 0.026084047188925104,
+          "actual_corrected_min_segment_m": 0.0014781850735787042,
+          "actual_corrected_radius_extent_m": 0.026979194261527662,
+          "actual_original_length_m": 0.02608404909261306,
+          "axis": 43,
+          "root_source_exempt": false,
+          "source_birth": 0.326075126563135
+        },
+        {
+          "actual_corrected_length_m": 0.11088357422689735,
+          "actual_corrected_min_segment_m": 0.007034479437387821,
+          "actual_corrected_radius_extent_m": 0.11406403717184459,
+          "actual_original_length_m": 0.11088357635609151,
+          "axis": 44,
+          "root_source_exempt": false,
+          "source_birth": 0.29637720109152593
+        },
+        {
+          "actual_corrected_length_m": 0.002158373743786651,
+          "actual_corrected_min_segment_m": 0.00013292007380008946,
+          "actual_corrected_radius_extent_m": 0.0023834797052060307,
+          "actual_original_length_m": 0.0021584030778975913,
+          "axis": 46,
+          "root_source_exempt": false,
+          "source_birth": 0.33912009191254094
+        },
+        {
+          "actual_corrected_length_m": 0.009410316157722913,
+          "actual_corrected_min_segment_m": 0.0006438074521341384,
+          "actual_corrected_radius_extent_m": 0.010250441032063394,
+          "actual_original_length_m": 0.009410316157722863,
+          "axis": 49,
+          "root_source_exempt": false,
+          "source_birth": 0.33081175261524554
+        },
+        {
+          "actual_corrected_length_m": 0.0011454661491337112,
+          "actual_corrected_min_segment_m": 6.843268260350986e-05,
+          "actual_corrected_radius_extent_m": 0.0012973366860396204,
+          "actual_original_length_m": 0.0011454723110802527,
+          "axis": 50,
+          "root_source_exempt": false,
+          "source_birth": 0.3410553740345964
+        },
+        {
+          "actual_corrected_length_m": 0.0783210762078267,
+          "actual_corrected_min_segment_m": 0.0053445538760131615,
+          "actual_corrected_radius_extent_m": 0.08014535442988674,
+          "actual_original_length_m": 0.07832107573516586,
+          "axis": 51,
+          "root_source_exempt": false,
+          "source_birth": 0.3019869017489946
+        },
+        {
+          "actual_corrected_length_m": 0.005807334697946058,
+          "actual_corrected_min_segment_m": 0.0003252285683360478,
+          "actual_corrected_radius_extent_m": 0.0061648487341670315,
+          "actual_original_length_m": 0.005807334697946058,
+          "axis": 52,
+          "root_source_exempt": false,
+          "source_birth": 0.3358857714354858
+        },
+        {
+          "actual_corrected_length_m": 0.057339233979582065,
+          "actual_corrected_min_segment_m": 0.0038318688951659657,
+          "actual_corrected_radius_extent_m": 0.06100271209751975,
+          "actual_original_length_m": 0.057339228265535475,
+          "axis": 57,
+          "root_source_exempt": false,
+          "source_birth": 0.30496939128182193
+        },
+        {
+          "actual_corrected_length_m": 0.03969097528727368,
+          "actual_corrected_min_segment_m": 0.0021866920373242093,
+          "actual_corrected_radius_extent_m": 0.04176567466059191,
+          "actual_original_length_m": 0.03969097813825907,
+          "axis": 58,
+          "root_source_exempt": false,
+          "source_birth": 0.31871852202606094
+        },
+        {
+          "actual_corrected_length_m": 0.0006589657374021648,
+          "actual_corrected_min_segment_m": 0.00014898712071725932,
+          "actual_corrected_radius_extent_m": 0.000738931590592353,
+          "actual_original_length_m": 0.0006589657374021648,
+          "axis": 208,
+          "root_source_exempt": false,
+          "source_birth": 0.34090338281647786
+        },
+        {
+          "actual_corrected_length_m": 0.006123821246593162,
+          "actual_corrected_min_segment_m": 0.0028710427922109946,
+          "actual_corrected_radius_extent_m": 0.006717246623099077,
+          "actual_original_length_m": 0.006123800888252994,
+          "axis": 1016,
+          "root_source_exempt": false,
+          "source_birth": 0.33473366206221455
+        },
+        {
+          "actual_corrected_length_m": 0.014833945281884791,
+          "actual_corrected_min_segment_m": 0.007157694494763927,
+          "actual_corrected_radius_extent_m": 0.01645054156586408,
+          "actual_original_length_m": 0.014833942348018433,
+          "axis": 1021,
+          "root_source_exempt": false,
+          "source_birth": 0.325857678681879
+        },
+        {
+          "actual_corrected_length_m": 2.5495836750918814e-06,
+          "actual_corrected_min_segment_m": 1.266819570005473e-06,
+          "actual_corrected_radius_extent_m": 3.0622883273458834e-06,
+          "actual_original_length_m": 2.5303853218100354e-06,
+          "axis": 1146,
+          "root_source_exempt": false,
+          "source_birth": 0.34490417990701827
+        },
+        {
+          "actual_corrected_length_m": 0.01532498469756658,
+          "actual_corrected_min_segment_m": 0.0023981787191913245,
+          "actual_corrected_radius_extent_m": 0.015785979909190298,
+          "actual_original_length_m": 0.01532498469756658,
+          "axis": 3542,
+          "root_source_exempt": false,
+          "source_birth": 0.3320172301434537
+        }
+      ],
+      "actual_min_monotonic_leader_ring_z_m": 0.008923835608930814,
+      "actual_original_height_m": 3.174379825592041,
+      "actual_original_key_sha256": "3d91f625d9cbf884e82c2f3d4ac37828b45192b07f2c2d62a7adb8b848d4ef44",
+      "actual_original_leader_gap_m": [
+        0.14924609661102295,
+        0.1481839418411255,
+        0.14552032947540283,
+        0.14989614486694336,
+        0.14617681503295898,
+        0.2222433090209961,
+        0.14713621139526367,
+        0.14764618873596191,
+        0.14802765846252441
+      ],
+      "age": 0.345
+    }
+  ],
+  "schema": "anuxeve.ginkgo.dec28.actual_0236_0290_0345_continuous_material_transport",
+  "scope": "Exact original .236/.290/.345 source mother keys and exact .236 corrected anchor, new deterministic later corrected candidate geometry. Axis collapse, growth structure, original stable host increments only. No unprovided intermediate source evaluation, native or artistic acceptance; later physical contact and root grade not qualified."
+}

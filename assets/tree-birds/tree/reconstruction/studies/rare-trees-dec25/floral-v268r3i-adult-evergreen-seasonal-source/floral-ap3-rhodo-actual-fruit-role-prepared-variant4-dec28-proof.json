@@ -1,0 +1,432 @@
+{
+  "actual_original_site_clocks": [
+    [
+      107,
+      436
+    ],
+    [
+      120,
+      443
+    ],
+    [
+      271,
+      440
+    ],
+    [
+      393,
+      444
+    ],
+    [
+      448,
+      439
+    ],
+    [
+      485,
+      438
+    ],
+    [
+      569,
+      438
+    ],
+    [
+      616,
+      437
+    ],
+    [
+      679,
+      441
+    ],
+    [
+      813,
+      440
+    ],
+    [
+      1078,
+      444
+    ],
+    [
+      1151,
+      437
+    ],
+    [
+      1161,
+      441
+    ],
+    [
+      1307,
+      439
+    ],
+    [
+      1313,
+      443
+    ],
+    [
+      1350,
+      443
+    ],
+    [
+      1410,
+      444
+    ],
+    [
+      1467,
+      434
+    ],
+    [
+      1497,
+      440
+    ],
+    [
+      1632,
+      439
+    ],
+    [
+      1751,
+      441
+    ],
+    [
+      1892,
+      440
+    ],
+    [
+      2068,
+      445
+    ],
+    [
+      3939,
+      441
+    ]
+  ],
+  "actual_original_site_count": 24,
+  "actual_selected_site": 1161,
+  "poses": [
+    {
+      "actual_body_f32_sha256": "e59a8663ca449f332ca40841ac79991069724588631f3a8063a0340795813da9",
+      "actual_mature_targets_f32_sha256": "d455c07d18ee33ff8b03ee1530f40ab8ce1a7fa74a233d11ee08ccfc7d5eac50",
+      "actual_roles": [
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "82084ca8fa743f6aa92e821a6711a3f237d28db2fb6cf23b87bcd796f8cacc93",
+          "actual_stigma_f32_sha256": "88c5175b66b6ab73cd8a65a4a637f4e4e5d8e8f3c95086e2ac279f2fa281888c",
+          "actual_style_f32_sha256": "5221e37908c2f078b7fd898a457cbda92efae1511600b6ec0a7e1707c9e2bcb0",
+          "flower": 1,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 0
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "98b9b9f5083a6be05ce49e16fbd9dc2d03de4e05a5fcea92af07dd9bda8e5b6e",
+          "actual_stigma_f32_sha256": "212d99e5ff533d95241eb9c5edcd6dd4ac42f9d64943fa0adf453e3ca894de25",
+          "actual_style_f32_sha256": "34ab3f0990bfebaaa894e7ad1d8deaa6559b35f128211212052b019902d6b2fb",
+          "flower": 8,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 1
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "3d1d9ce774e039f81860e99da69b76cd2dae857777f2cd8f8adef5b5d2b5761f",
+          "actual_stigma_f32_sha256": "90abbd944ae8e01b71401003b62d1ef436cc2e694ca41340813ce6c920545d14",
+          "actual_style_f32_sha256": "e74c42973e367697ab7a33cc8572b07da1123ddc1a975a7bd6c872b23e05d39d",
+          "flower": 2,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 2
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "29ba32a77dcccf274c46d4f35595fa8e502814c8368958054b7c957c276cfe43",
+          "actual_stigma_f32_sha256": "ef77f9e7d7ae2c5c38dcfd00b1f03d8589432ad9cab6941b2d50f0aee7274ea0",
+          "actual_style_f32_sha256": "f68d6075bcafdb611ce0c1ec8f63c8afe1fd5e0e0f907a70756c22ba727a2fb1",
+          "flower": 3,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 3
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "ed7e5fbda59d0342ea97f35c620dcadcfdfcd9e62c39af3792025bdd383ce124",
+          "actual_stigma_f32_sha256": "4afbf78be8ee479557d33c13bd0d2ba628ae0b258c0f6e69d56be65117f5cd4a",
+          "actual_style_f32_sha256": "f16fbc8d887d02ed120feede5f05cc4a85a4b0044cd21d97cc29447cdd564ef0",
+          "flower": 4,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 4
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "642089e9a55850644905791403746de1f590a1e72b04493ee90c3cdbac194a23",
+          "actual_stigma_f32_sha256": "7b0a634081138a545041699cc78060b5367c078e1200d4e7909fe991f55f1a34",
+          "actual_style_f32_sha256": "3a920da706b989e97c7aac641b048850e9b4e9f11b10854afd7a706fb8da6bfc",
+          "flower": 13,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 5
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "fa84f801d085c409cdc8988b8a16ccbb35332195c0bacf25bb854c2743f165c7",
+          "actual_stigma_f32_sha256": "c4070898b9805a52dbb94110d8bb08a70a8a2452186e6ebf55af46bd1188deb9",
+          "actual_style_f32_sha256": "20510bf40146495e3ced8e68cbbcbe155cc2fc26cb39b5e30ff2aa81954ab716",
+          "flower": 14,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 6
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "dedb42c5810a61d861490324da4eb285f34492b3c7b1278de7c5a24a3cb8b2d8",
+          "actual_stigma_f32_sha256": "4e0363ec37e49ff4cddac896e555c4d530dd976be24e1a304c29ba4cf2a31efb",
+          "actual_style_f32_sha256": "4eb5a049e8fcaa6d20265db5b2905253eadc09996f1c20951a5937bcb2428b45",
+          "flower": 5,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 7
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "bb864a6be5927be7ccd968c37163e2798d8ade0c97a13f4eb8c83f383981c67d",
+          "actual_stigma_f32_sha256": "21629fd8674ba1b1879be13631511684e7266a80bcf14449e696c7c2d5611f62",
+          "actual_style_f32_sha256": "fc43b82f411035bce0cb801ba9ea3cf0dab9aa64ca06d4cd7261b843bff5cc38",
+          "flower": 6,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 8
+        }
+      ],
+      "actual_support_faces": 155,
+      "frame": 441,
+      "maturity": 0.0,
+      "original_scale": 0.045
+    },
+    {
+      "actual_body_f32_sha256": "05bc1685968fb1de12934fedcc43be44c1aa23c1f162dc31561b691f178ba824",
+      "actual_mature_targets_f32_sha256": "d455c07d18ee33ff8b03ee1530f40ab8ce1a7fa74a233d11ee08ccfc7d5eac50",
+      "actual_roles": [
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "82084ca8fa743f6aa92e821a6711a3f237d28db2fb6cf23b87bcd796f8cacc93",
+          "actual_stigma_f32_sha256": "790af102c7194df4b2aa93be9540038e1a6f1ae52cbd408bf8bd9dad6c92eb18",
+          "actual_style_f32_sha256": "067990fdd5531615454b53972238f43172fa0c288e0ed2a1a801549b76703af2",
+          "flower": 1,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 0
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "98b9b9f5083a6be05ce49e16fbd9dc2d03de4e05a5fcea92af07dd9bda8e5b6e",
+          "actual_stigma_f32_sha256": "1e030d747cd0467d0128af7767e4c78506e3d7d3f143158adcb72c646492c3b6",
+          "actual_style_f32_sha256": "94ffae8bf783073496c362815c639ec625b711ef8a6d7bf05fb1afe610ee0624",
+          "flower": 8,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 1
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "3d1d9ce774e039f81860e99da69b76cd2dae857777f2cd8f8adef5b5d2b5761f",
+          "actual_stigma_f32_sha256": "cc5d51151c14f03507d8e450bd65f95e2a985eccdd246ecbe74bd7d28d236b5a",
+          "actual_style_f32_sha256": "95283818bfc6dc49f20bfc1bcfe10e48035e8102f441926550b8863b7290bfb7",
+          "flower": 2,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 2
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "29ba32a77dcccf274c46d4f35595fa8e502814c8368958054b7c957c276cfe43",
+          "actual_stigma_f32_sha256": "95c42a950dcfeceffbf1304e149b22932a6e20215cb6555936ffc5696bfbc8e7",
+          "actual_style_f32_sha256": "38fa31e0e063d9bf94ecd1a6988fe47304a583691cbc11dc4d203850d84dfa39",
+          "flower": 3,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 3
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "ed7e5fbda59d0342ea97f35c620dcadcfdfcd9e62c39af3792025bdd383ce124",
+          "actual_stigma_f32_sha256": "0802a996fe31f6c935e8769b1777eb9160f7c8969b17a22a3194a0c0aff230d6",
+          "actual_style_f32_sha256": "ffd0fc367427ef8e36c50befd101abe5998c186fdb5be3b166b46b119133cc44",
+          "flower": 4,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 4
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "642089e9a55850644905791403746de1f590a1e72b04493ee90c3cdbac194a23",
+          "actual_stigma_f32_sha256": "79ce090770b7e317d866b4ffd8884abde111be10907f27b7db3867baa95581f4",
+          "actual_style_f32_sha256": "b4f8605506c91c86c9fe7c8c4d17085e48d5a8f031447bca21241ffb74bff863",
+          "flower": 13,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 5
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "fa84f801d085c409cdc8988b8a16ccbb35332195c0bacf25bb854c2743f165c7",
+          "actual_stigma_f32_sha256": "ee4707bc1f461c45c5730ae1b92d4e5f5bf6e9d20bdd9237e35483cf86b18aab",
+          "actual_style_f32_sha256": "9391aa965b6c4e6006d35ac92cbdce27136a2359a83aca4b00bb6ee7a2c7553b",
+          "flower": 14,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 6
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "dedb42c5810a61d861490324da4eb285f34492b3c7b1278de7c5a24a3cb8b2d8",
+          "actual_stigma_f32_sha256": "93428aadeeb824dab0731d598358154ff9a8cc89a9e5ea991e3ce39733e0197c",
+          "actual_style_f32_sha256": "4c51be57435e246c6cb27be5a6536a727608566cbad499fdfafdc325effcce62",
+          "flower": 5,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 7
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "bb864a6be5927be7ccd968c37163e2798d8ade0c97a13f4eb8c83f383981c67d",
+          "actual_stigma_f32_sha256": "e7d0454301d2894b5b8a0c40980e46ad752aa9bb824d0bf20de2f1032b41ae8b",
+          "actual_style_f32_sha256": "e9a1f5c8217af4ea7fe6cf9e39850f4fa8284bf2abca86b881633749796175b2",
+          "flower": 6,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 8
+        }
+      ],
+      "actual_support_faces": 155,
+      "frame": 486,
+      "maturity": 0.569430404863296,
+      "original_scale": 0.5888060366444476
+    },
+    {
+      "actual_body_f32_sha256": "cb0cf5da78bd75b3668779504dce64fa99f4f89c255c7ae6fecc92ce538d5ea3",
+      "actual_mature_targets_f32_sha256": "d455c07d18ee33ff8b03ee1530f40ab8ce1a7fa74a233d11ee08ccfc7d5eac50",
+      "actual_roles": [
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "82084ca8fa743f6aa92e821a6711a3f237d28db2fb6cf23b87bcd796f8cacc93",
+          "actual_stigma_f32_sha256": null,
+          "actual_style_f32_sha256": "76671914ae4f40bb21efbb45f94b46d3f1ccbfc79467ff3d2d9e57e903968e02",
+          "flower": 1,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 0
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "98b9b9f5083a6be05ce49e16fbd9dc2d03de4e05a5fcea92af07dd9bda8e5b6e",
+          "actual_stigma_f32_sha256": null,
+          "actual_style_f32_sha256": "5aefdbeb4382c0dc2e2c619c2fbf4415914ce4dc58e7a4f52843aefd1964b548",
+          "flower": 8,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 1
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "3d1d9ce774e039f81860e99da69b76cd2dae857777f2cd8f8adef5b5d2b5761f",
+          "actual_stigma_f32_sha256": null,
+          "actual_style_f32_sha256": "5812e8f6437636ec4c8d94b165b08a7823716386ce9f3d8985100d62af13c39c",
+          "flower": 2,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 2
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "29ba32a77dcccf274c46d4f35595fa8e502814c8368958054b7c957c276cfe43",
+          "actual_stigma_f32_sha256": null,
+          "actual_style_f32_sha256": "283a52feb03dc3f79c047174666d574284129973f4fdb1e722e264a98929156f",
+          "flower": 3,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 3
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "ed7e5fbda59d0342ea97f35c620dcadcfdfcd9e62c39af3792025bdd383ce124",
+          "actual_stigma_f32_sha256": null,
+          "actual_style_f32_sha256": "7a78075dc206df5b6de067c559f961e935ccc6c3fa10748431f9ccec08210f3f",
+          "flower": 4,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 4
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "642089e9a55850644905791403746de1f590a1e72b04493ee90c3cdbac194a23",
+          "actual_stigma_f32_sha256": null,
+          "actual_style_f32_sha256": "c6f22210243a9155774dd053f3c72b030dd3fe2595ee55f7fc8af3172bb4085f",
+          "flower": 13,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 5
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "fa84f801d085c409cdc8988b8a16ccbb35332195c0bacf25bb854c2743f165c7",
+          "actual_stigma_f32_sha256": null,
+          "actual_style_f32_sha256": "8c444c57fc0f0a89f92b6df8da566edb877c615c519d25fb011af77cdaf4fa93",
+          "flower": 14,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 6
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "dedb42c5810a61d861490324da4eb285f34492b3c7b1278de7c5a24a3cb8b2d8",
+          "actual_stigma_f32_sha256": null,
+          "actual_style_f32_sha256": "6c6a94de54bafc2ebfe1be678eef251d13dd8f61c2038d29a5b157540d313a89",
+          "flower": 5,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 7
+        },
+        {
+          "actual_body_face_count": 735,
+          "actual_bridge_f32_sha256": "bb864a6be5927be7ccd968c37163e2798d8ade0c97a13f4eb8c83f383981c67d",
+          "actual_stigma_f32_sha256": null,
+          "actual_style_f32_sha256": "ebfbf2ffb47a5c36fff66572cf1c2c5cb3f315845f28fa7b9f34988ee2c307f6",
+          "flower": 6,
+          "original_replaced_style_face_count": 7,
+          "original_seeds": 15,
+          "original_valves": 5,
+          "role": 8
+        }
+      ],
+      "actual_support_faces": 155,
+      "frame": 548,
+      "maturity": 1.0,
+      "original_scale": 1.0
+    }
+  ],
+  "variant": 4
+}
