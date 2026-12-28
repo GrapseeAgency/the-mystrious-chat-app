@@ -1,0 +1,23 @@
+{
+  "actual_Cam_runtime_author_and_independent_reopen_prerequisite": true,
+  "actual_author_source_sha256": "f30b1251a62237f103f7688ccfcb61068474f3e54a66e2ac839fab36d2413ac2",
+  "actual_composed_source_proof_sha256": "8c6f4e711be9cf4d70b820113dc568bbada5ef635ee4e3f5f88617f1652b6480",
+  "actual_native_world_error_max_m": 1e-06,
+  "actual_reopen_source_sha256": "065f65feac98ced51f5444f6e3c75b0eccf04ab505a104aa5e345af38e606a6f",
+  "actual_source_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "all_source_pins_verified": true,
+  "cam_prerequisite_not_run_or_assumed": true,
+  "candidate_contract_sha256": "413024389a7b8db59608b404521ee3b7d707a748e194b46672b150a19d1e1461",
+  "expected_candidate_faces": "6a22d11a42f32ecfc8b0d0eab00c2a223338dde5523056d495653d96aedf2315",
+  "expected_candidate_raw_wood": "716faa250747e7f420c8841ed0704d04b197270064f287de9321e559146bbb3a",
+  "independent_source_double_margin_m": 3e-06,
+  "installed_runtime_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "kind": "distinct installed-runtime Rhodo compact actual composed source author/reopen static review, no native run",
+  "native_execution": false,
+  "original_camera_reconstruction_not_candidate_reframing": true,
+  "original_security_resource_functions_ast_identical": true,
+  "outer_guard_sha256": "a77d738c432cad3f329ed80127d7754d97313b5ea3d437939104dda8c0350ea7",
+  "shared_original_security_core_sha256": "ef2fbe083e137e25ee0ba791cdfc88244c0735a2d64cfac0eaac2f51ff749899",
+  "source_compile_pass": true,
+  "source_qualified_changed_actor_count": 5
+}

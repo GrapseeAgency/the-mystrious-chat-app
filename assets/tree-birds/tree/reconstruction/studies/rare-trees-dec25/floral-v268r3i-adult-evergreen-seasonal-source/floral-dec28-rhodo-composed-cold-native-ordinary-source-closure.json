@@ -1,0 +1,54 @@
+{
+  "actual_composed_source_proof_sha256": "8c6f4e711be9cf4d70b820113dc568bbada5ef635ee4e3f5f88617f1652b6480",
+  "kind": "actual compact f115 Rhodo source composition native author/reopen recipe; mandatory successful Cam installed-runtime proof first",
+  "members": [
+    {
+      "bytes": 4035,
+      "path": "floral_ap3_rhodo_native_double_readback_dec28.py",
+      "sha256": "1991af8ef1e4146f6ba32ca2aef1abc9741142cb4da7afa976abc199c57a2f3b"
+    },
+    {
+      "bytes": 6396,
+      "path": "prepare_floral_ap3_rhodo_composed_author_dec28.py",
+      "sha256": "90e71a5b9faeaa4dd606c894af0c69475f3c23dd248c67de09241fa3cc5ecf3b"
+    },
+    {
+      "bytes": 17377,
+      "path": "ap3_dec28_rhodo_composed_artist_author.py",
+      "sha256": "f30b1251a62237f103f7688ccfcb61068474f3e54a66e2ac839fab36d2413ac2"
+    },
+    {
+      "bytes": 6745,
+      "path": "prepare_floral_ap3_rhodo_composed_reopen_dec28.py",
+      "sha256": "06e67400a8ec9a0321c1a36bd63935090a22ae742097750d786df4fa4223abf4"
+    },
+    {
+      "bytes": 12066,
+      "path": "ap3_dec28_rhodo_composed_artist_reopen.py",
+      "sha256": "065f65feac98ced51f5444f6e3c75b0eccf04ab505a104aa5e345af38e606a6f"
+    },
+    {
+      "bytes": 3087,
+      "path": "ap3-dec28-rhodo-composed-candidate-source-contract.json",
+      "sha256": "413024389a7b8db59608b404521ee3b7d707a748e194b46672b150a19d1e1461"
+    },
+    {
+      "bytes": 11535,
+      "path": "guard_floral_dec28_rhodo_composed_cold_native.py",
+      "sha256": "a77d738c432cad3f329ed80127d7754d97313b5ea3d437939104dda8c0350ea7"
+    },
+    {
+      "bytes": 2902,
+      "path": "audit_floral_dec28_rhodo_composed_cold_native_source.py",
+      "sha256": "ad3f628d232d29d05f6440f0546f46d01f6ec02f052fe30ee05c1f4172767cca"
+    },
+    {
+      "bytes": 1615,
+      "path": "floral-dec28-rhodo-composed-cold-native-static-source-audit.json",
+      "sha256": "379788d572e364526c375d87f64ccdb12b04cfd646b2a3b267741f9a559e551b"
+    }
+  ],
+  "native_execution": false,
+  "security_resource_caps_unchanged": true,
+  "static_source_audit_sha256": "379788d572e364526c375d87f64ccdb12b04cfd646b2a3b267741f9a559e551b"
+}

@@ -1,0 +1,424 @@
+{
+  "artAccepted": false,
+  "factoryAndBaseStockOnly": true,
+  "historicalBlendRecovered": false,
+  "immutableGitHubMain": "9c34115ae2722fca7a66640d63c0547e462189b1",
+  "installedRuntimeBytesRootObserved": 94967000,
+  "installedRuntimePath": "/usr/bin/blender",
+  "installedRuntimeSHA256RootObserved": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "installedRuntimeVersionRootObserved": "4.3.2",
+  "kind": "Minimal mandatory original source execution-pin closure plus unmodified independent base stock probe; exact GitHub source restored/readback; distinct installed-runtime native replay staged, never run",
+  "laterPhysicalRootAndBarkRefinementsNotIncluded": true,
+  "members": [
+    {
+      "bytes": 17251,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/DISTAL-HOST-SEAT-POLICY.json",
+      "sha256": "5c4786b4ecc33d7546e1a9f1980656e48f7a6c23b323cc9fac78780da9c32911"
+    },
+    {
+      "bytes": 36071,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/DISTAL-HOST-STATION-EXPECTATIONS.json",
+      "sha256": "d20dcbe25f14dfa054846e399ea844e5f36460d253a963410e9c9dd20ff662ac"
+    },
+    {
+      "bytes": 86104,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/PERSISTENT-ANNUAL-SPRAY-EXPECTATIONS.json",
+      "sha256": "4edf538a988769b04c262354229cf0e379ea8ee3f96c7a7f131d8febe2f8a5a5"
+    },
+    {
+      "bytes": 4280,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/TRUE-HOST-WIND-MOTION-POLICY.json",
+      "sha256": "bbfed18e6e76fdc151b7e16bf0ef23478012ace999e5c588d7faff85d9e5ea19"
+    },
+    {
+      "bytes": 6442,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/apical_growth.py",
+      "sha256": "acef106c6b35e322754a8da2d14c2747bb9ef17792c1db36548dbb841bbeb08c"
+    },
+    {
+      "bytes": 2732,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/bark_age_fields.py",
+      "sha256": "5020e0f34f335609c20f131694937b03452b460a7cc1d39760d22c1b5c2ff3b9"
+    },
+    {
+      "bytes": 6544,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/botanical_primitives.py",
+      "sha256": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6"
+    },
+    {
+      "bytes": 59597,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/build_species.py",
+      "sha256": "5cd10de6f4a7028f0d0068aba9465d69ed3b14199291c0caaf8c2e7c1b13ae85"
+    },
+    {
+      "bytes": 28655,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/cambial_wood.py",
+      "sha256": "dbfef2c55b099894153bebb5cfe76841e896520ecd16c6bb5749ec11d3970a2d"
+    },
+    {
+      "bytes": 4374,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/fast_exact_author.py",
+      "sha256": "5f0d148240031a78e368cd3b92cbf2c0d937bb2cc9cf5edbc7d6935d11a20479"
+    },
+    {
+      "bytes": 3225,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/host_wind_routes.py",
+      "sha256": "4de2e753a335e5804a0357a76f676a181a20392b282872af394b0ffceae27e26"
+    },
+    {
+      "bytes": 3855,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/juvenile_node_coverage.py",
+      "sha256": "484ddf3450f9f168099e371d2418e3fa247c5704df6b0c6dc15ab63e1b74c54f"
+    },
+    {
+      "bytes": 1795,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/leader_sync.py",
+      "sha256": "deafbc865690984d62140b7aa04f306a7e8b040f8dfe37aae53534583a660528"
+    },
+    {
+      "bytes": 1075,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/leaf_fold_clock.py",
+      "sha256": "f72674321fe666e1505562555d8dd0bd0277d2e6fdb135ccec6ba03be39fc6ad"
+    },
+    {
+      "bytes": 4900,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/offline_blender_child.py",
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    {
+      "bytes": 10093,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/persistent_spray_wood.py",
+      "sha256": "d781f69e5ecdd1c0f6f8a1e4e97497d5ca15e3548c3f0b41fc4d93b0bedd23c3"
+    },
+    {
+      "bytes": 24096,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/plant_model.py",
+      "sha256": "cd436c7d069fe4904f4cbf76b64166db2062315f079d1ac4af9ad71f636d6c69"
+    },
+    {
+      "bytes": 4050,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/probe_species.py",
+      "sha256": "3d3b28e584a4a7a74c62a7caa0930c094be5ecff9d95d68a3100eb6ff6958637"
+    },
+    {
+      "bytes": 3668,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/season_handoff.py",
+      "sha256": "98ef93a1fba0f090b97e29ef96bf9dd7913213443679a641af859204b0d900f5"
+    },
+    {
+      "bytes": 26351,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/species_anatomy.py",
+      "sha256": "94585e800745fd2baf2a07361d44dc8b1a7d68a6e8eef0475aad3045642c032f"
+    },
+    {
+      "bytes": 950,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/spray_shedding.py",
+      "sha256": "09758ee9b86e682f82cc611f058ff2b937e01ec10ac4d19d1df74b265aea76ff"
+    },
+    {
+      "bytes": 9915,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/true_host_seats.py",
+      "sha256": "c2f85d52278eedb79a8b92da676ea0ca9d94e2840be598bc9868cc9164b2902a"
+    },
+    {
+      "bytes": 2190,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/EXECUTION-PINS.json",
+      "sha256": "fcfddf04a35ef9af53004cb5476b3e2586105f683ac5ec80aa3c1db9d2e34cd1"
+    },
+    {
+      "bytes": 8006,
+      "path": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/bounded_native_entry.py",
+      "sha256": "d58bfba1c3b3cef70a6ca5017a72aabf36cee7c4df639f9d96e1d1c7d2239fab"
+    },
+    {
+      "bytes": 13255,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/DISTAL-HOST-SEAT-POLICY.json",
+      "sha256": "ec315d12cb7f0d386d1a55913b7b6c3b4f0ef267b2a52867a5fcd132fce42650"
+    },
+    {
+      "bytes": 55578,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/DISTAL-HOST-STATION-EXPECTATIONS.json",
+      "sha256": "244f6ba2dc2404d7072b5d953ee2f17c6c0fba27b7db6b60faa8e11372b29f08"
+    },
+    {
+      "bytes": 7059,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/ROOT-PLATE-COLLAR-CONTINUITY-POLICY.json",
+      "sha256": "315e28d31fd5777da899ea0d70e66d31fa926ae316380924b5bf366ea1d5fb9e"
+    },
+    {
+      "bytes": 6442,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/apical_growth.py",
+      "sha256": "acef106c6b35e322754a8da2d14c2747bb9ef17792c1db36548dbb841bbeb08c"
+    },
+    {
+      "bytes": 2732,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/bark_age_fields.py",
+      "sha256": "5020e0f34f335609c20f131694937b03452b460a7cc1d39760d22c1b5c2ff3b9"
+    },
+    {
+      "bytes": 1602,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/bark_axis_texture.py",
+      "sha256": "d49c0289bcf18cf558f98eb17f4775601f9d47989f2edca3d977f0f4a99414a9"
+    },
+    {
+      "bytes": 6544,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/botanical_primitives.py",
+      "sha256": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6"
+    },
+    {
+      "bytes": 55804,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/build_species.py",
+      "sha256": "5684c83e5eecf3a60a11aca3bad18e31cc58cdade40827b829024f0326c35c25"
+    },
+    {
+      "bytes": 31758,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/cambial_wood.py",
+      "sha256": "78ee28a7f3f4419933693d9e919f396cf5277a9d5473ec297ee340f162684b38"
+    },
+    {
+      "bytes": 1072,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/cultivar_leaf_pigment.py",
+      "sha256": "f5b251ecc3e5f4b5148630bf058ae1e70fce5af86e98c44d3b457c6542d4409c"
+    },
+    {
+      "bytes": 3490,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/fast_exact_author.py",
+      "sha256": "c5bdfc93307da20bb4d9f58ae9fafe0670a00fd7ed59b3e4c2a2b6893d0feea3"
+    },
+    {
+      "bytes": 2561,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/fruit_node_continuity.py",
+      "sha256": "9a7527136735c84751e52e8446cdff1c58e4d990760b7ddf89e06653ab522c5c"
+    },
+    {
+      "bytes": 3855,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/juvenile_node_coverage.py",
+      "sha256": "484ddf3450f9f168099e371d2418e3fa247c5704df6b0c6dc15ab63e1b74c54f"
+    },
+    {
+      "bytes": 1603,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/late_leaf_fall.py",
+      "sha256": "e5fea4ce2ca25697ee7e742f4b69ddb4703d8c26f07843257eb14cb2d02cd61b"
+    },
+    {
+      "bytes": 1075,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/leaf_fold_clock.py",
+      "sha256": "f72674321fe666e1505562555d8dd0bd0277d2e6fdb135ccec6ba03be39fc6ad"
+    },
+    {
+      "bytes": 4900,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/offline_blender_child.py",
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    {
+      "bytes": 20583,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/plant_model.py",
+      "sha256": "a946771981e1dab924cdad04fc0969a81bce80a3234692e66e3047a4bb2056e3"
+    },
+    {
+      "bytes": 4044,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/probe_species.py",
+      "sha256": "e3b330bc1a16c5bb34851afc3d35e1d57fc8219f9c5804471943300d7edc4a5e"
+    },
+    {
+      "bytes": 7917,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/root_collar_fairing.py",
+      "sha256": "5a83283ed4c33c00ad571ebce74eb401318195d2d3d0c3091cd1a0e1b80568c4"
+    },
+    {
+      "bytes": 1716,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/root_continuity_author_source.py",
+      "sha256": "3b760ac5174527a225d7b4e4de5d9e39aaab983e8ff7f60f0086904e548c48c6"
+    },
+    {
+      "bytes": 4682,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/root_loft.py",
+      "sha256": "85c67f0ed05ef4d16ccb63980bdfbc359161652cf1be50aadb5d20f6baa4ac7d"
+    },
+    {
+      "bytes": 3131,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/root_mapped_loft.py",
+      "sha256": "a85b6ff4554eb6832d850d47560fdff15e77c77be31147e56d262a22111e92a4"
+    },
+    {
+      "bytes": 3668,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/season_handoff.py",
+      "sha256": "98ef93a1fba0f090b97e29ef96bf9dd7913213443679a641af859204b0d900f5"
+    },
+    {
+      "bytes": 29157,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/species_anatomy.py",
+      "sha256": "a09ff08034c62ccfa022ec45d1b985fe483f9eb2aa96afecfd78054c418f2334"
+    },
+    {
+      "bytes": 9915,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/true_host_seats.py",
+      "sha256": "c2f85d52278eedb79a8b92da676ea0ca9d94e2840be598bc9868cc9164b2902a"
+    },
+    {
+      "bytes": 2486,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/EXECUTION-PINS.json",
+      "sha256": "d2cd2588ee2051f1aad4955328548737e9a0d3068391bc5fc6ccf34992e7f7f0"
+    },
+    {
+      "bytes": 8082,
+      "path": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/bounded_native_entry.py",
+      "sha256": "0d50474b6bf85dc1311fd26630598dfe2b2d3ccff802eb19ef0c6e7bf6e0171e"
+    },
+    {
+      "bytes": 22230,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_reconstructed_native_stock_v6_3_float_input_candidate.py",
+      "sha256": "5e35c44d54dda72a4e8516ea0847340ed55ff580ea27362156bfc005ea593852"
+    }
+  ],
+  "nativeStarted": false,
+  "newRunnerBytes": 11268,
+  "newRunnerPath": "redbud-copper-root-reconstruction-feec6f/run_installed_432_cold_factory_and_base_stock_dec28_v1.py",
+  "newRunnerSHA256": "084e19fd0af12524c9dcc172ee0cdb5fd6e64118ac502e45590f79049ee593bb",
+  "originalHistoricalRuntimeSHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "originalHistoricalRuntimeUnavailable": true,
+  "readableSourceOnly": true,
+  "resourceLimits": {
+    "CPUs": 2,
+    "addressSpaceBytes": 2684354560,
+    "authorWallSeconds": 260,
+    "fileBytes": 134217728,
+    "minimumDiskFreeBytesStrictGreater": 629145600,
+    "minimumHostAvailableBytes": 5368709120,
+    "offlineChildUnchanged": true,
+    "sharedNonblockingLane": true,
+    "stockWallSeconds": 165
+  },
+  "sameSourceCompatibilityNotYetTested": true,
+  "species": [
+    {
+      "authorAndBaseStockInputPaths": [
+        "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/DISTAL-HOST-SEAT-POLICY.json",
+        "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/DISTAL-HOST-STATION-EXPECTATIONS.json",
+        "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/PERSISTENT-ANNUAL-SPRAY-EXPECTATIONS.json",
+        "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/TRUE-HOST-WIND-MOTION-POLICY.json",
+        "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/apical_growth.py",
+        "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/bark_age_fields.py",
+        "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/botanical_primitives.py",
+        "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/build_species.py",
+        "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/cambial_wood.py",
+        "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/fast_exact_author.py",
+        "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/host_wind_routes.py",
+        "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/juvenile_node_coverage.py",
+        "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/leader_sync.py",
+        "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/leaf_fold_clock.py",
+        "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/offline_blender_child.py",
+        "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/persistent_spray_wood.py",
+        "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/plant_model.py",
+        "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/probe_species.py",
+        "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/season_handoff.py",
+        "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/species_anatomy.py",
+        "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/spray_shedding.py",
+        "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/true_host_seats.py"
+      ],
+      "authorCommand": "/usr/bin/python3 -I -B /workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/run_installed_432_cold_factory_and_base_stock_dec28_v1.py copper-beech author --permit ROOT_COORDINATED_INSTALLED432_FRESH_TREE_FACTORY_AUTHOR_ONLY",
+      "exactOriginalManifestMatchesOriginalGuardLiteralRoster": true,
+      "executionPinsPath": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/EXECUTION-PINS.json",
+      "localImports": [
+        "apical_growth",
+        "bark_age_fields",
+        "botanical_primitives",
+        "cambial_wood",
+        "fast_exact_author",
+        "host_wind_routes",
+        "juvenile_node_coverage",
+        "leader_sync",
+        "leaf_fold_clock",
+        "persistent_spray_wood",
+        "plant_model",
+        "season_handoff",
+        "species_anatomy",
+        "spray_shedding",
+        "true_host_seats"
+      ],
+      "mandatoryOriginalPinRosterCount": 22,
+      "originalGuardPath": "copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/src/bounded_native_entry.py",
+      "originalPinRosterBytes": 346023,
+      "planCommandWithoutNative": "/usr/bin/python3 -I -B /workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/run_installed_432_cold_factory_and_base_stock_dec28_v1.py copper-beech plan",
+      "revision": "revision-c2-9-persistent-spray-wood-node-leaves",
+      "runtimeModuleImports": [
+        "_cycles",
+        "bpy",
+        "bpy_extras",
+        "mathutils",
+        "numpy"
+      ],
+      "species": "copper-beech",
+      "stockCommandAfterVerifiedFreshAuthor": "/usr/bin/python3 -I -B /workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/run_installed_432_cold_factory_and_base_stock_dec28_v1.py copper-beech stock --permit ROOT_COORDINATED_INSTALLED432_FRESH_TREE_BASE_STOCK_ONLY"
+    },
+    {
+      "authorAndBaseStockInputPaths": [
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/DISTAL-HOST-SEAT-POLICY.json",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/DISTAL-HOST-STATION-EXPECTATIONS.json",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/ROOT-PLATE-COLLAR-CONTINUITY-POLICY.json",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/apical_growth.py",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/bark_age_fields.py",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/bark_axis_texture.py",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/botanical_primitives.py",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/build_species.py",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/cambial_wood.py",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/cultivar_leaf_pigment.py",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/fast_exact_author.py",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/fruit_node_continuity.py",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/juvenile_node_coverage.py",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/late_leaf_fall.py",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/leaf_fold_clock.py",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/offline_blender_child.py",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/plant_model.py",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/probe_species.py",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/root_collar_fairing.py",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/root_continuity_author_source.py",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/root_loft.py",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/root_mapped_loft.py",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/season_handoff.py",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/species_anatomy.py",
+        "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/true_host_seats.py"
+      ],
+      "authorCommand": "/usr/bin/python3 -I -B /workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/run_installed_432_cold_factory_and_base_stock_dec28_v1.py rising-sun-redbud author --permit ROOT_COORDINATED_INSTALLED432_FRESH_TREE_FACTORY_AUTHOR_ONLY",
+      "exactOriginalManifestMatchesOriginalGuardLiteralRoster": true,
+      "executionPinsPath": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/EXECUTION-PINS.json",
+      "localImports": [
+        "apical_growth",
+        "bark_age_fields",
+        "bark_axis_texture",
+        "botanical_primitives",
+        "cambial_wood",
+        "cultivar_leaf_pigment",
+        "fast_exact_author",
+        "fruit_node_continuity",
+        "juvenile_node_coverage",
+        "late_leaf_fall",
+        "leaf_fold_clock",
+        "plant_model",
+        "root_collar_fairing",
+        "root_continuity_author_source",
+        "root_loft",
+        "root_mapped_loft",
+        "season_handoff",
+        "species_anatomy",
+        "true_host_seats"
+      ],
+      "mandatoryOriginalPinRosterCount": 25,
+      "originalGuardPath": "rising-sun-redbud/revision-c3-9-true-root-collar-continuity/src/bounded_native_entry.py",
+      "originalPinRosterBytes": 284143,
+      "planCommandWithoutNative": "/usr/bin/python3 -I -B /workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/run_installed_432_cold_factory_and_base_stock_dec28_v1.py rising-sun-redbud plan",
+      "revision": "revision-c3-9-true-root-collar-continuity",
+      "runtimeModuleImports": [
+        "_cycles",
+        "bpy",
+        "bpy_extras",
+        "mathutils",
+        "numpy"
+      ],
+      "species": "rising-sun-redbud",
+      "stockCommandAfterVerifiedFreshAuthor": "/usr/bin/python3 -I -B /workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/run_installed_432_cold_factory_and_base_stock_dec28_v1.py rising-sun-redbud stock --permit ROOT_COORDINATED_INSTALLED432_FRESH_TREE_BASE_STOCK_ONLY"
+    }
+  ],
+  "verifiedOrdinaryInputBytes": 673160,
+  "verifiedOrdinaryInputMembers": 52
+}
