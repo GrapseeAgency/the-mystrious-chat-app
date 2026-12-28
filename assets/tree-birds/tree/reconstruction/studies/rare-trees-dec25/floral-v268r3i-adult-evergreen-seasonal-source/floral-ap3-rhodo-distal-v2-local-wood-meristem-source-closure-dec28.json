@@ -1,0 +1,25 @@
+{
+  "members": [
+    {
+      "path": "audit_floral_ap3_rhodo_distal_v2_local_wood_meristem_dec28.py",
+      "sha256": "4028e22cb54f3f6f76ea74015c3b0ab540d25d320cc3a979000d0bb4decec671",
+      "size_bytes": 8475
+    },
+    {
+      "path": "floral-ap3-rhodo-distal-v2-local-wood-meristem-dec28-proof.json",
+      "sha256": "489d0f83cd29c95e9639c35539f590bd00f4b5db33e5082071480b34655180b7",
+      "size_bytes": 7645
+    },
+    {
+      "path": "audit_floral_ap3_rhodo_distal_v2_closed_seed_seat_dec28.py",
+      "sha256": "9007e3b9837e9697b8b3774a63c2ff59ea263960fb6573140094361d5975f5b5",
+      "size_bytes": 5140
+    },
+    {
+      "path": "floral-ap3-rhodo-distal-v2-closed-seed-seat-dec28-proof.json",
+      "sha256": "c7965c2272099585b1005629503c5f07f017b7f6abe49bb25119cde076ca3f65",
+      "size_bytes": 4836
+    }
+  ],
+  "scope": "six local nonrigid wood self-pair scopes pass, old main-meristem true support retained, original seed seven finite seats on closed host pass; old limited local seed hold preserved, no native/full life acceptance"
+}

@@ -1,0 +1,281 @@
+{
+  "actual_local_wood_pairs": [
+    {
+      "actual_immediate_ring_neighbors": 428,
+      "actual_nonrigid_band_faces": 96,
+      "actual_pair_tests": 22925,
+      "axis": 0,
+      "borderline_scalar": 0,
+      "diagonal": 0,
+      "new_nonadjacent_contact_pairs": 312,
+      "new_pairs": [],
+      "old_nonadjacent_contact_pairs": 312,
+      "pass_local_no_new_pair": true
+    },
+    {
+      "actual_immediate_ring_neighbors": 428,
+      "actual_nonrigid_band_faces": 96,
+      "actual_pair_tests": 23024,
+      "axis": 0,
+      "borderline_scalar": 0,
+      "diagonal": 1,
+      "new_nonadjacent_contact_pairs": 312,
+      "new_pairs": [],
+      "old_nonadjacent_contact_pairs": 312,
+      "pass_local_no_new_pair": true
+    },
+    {
+      "actual_immediate_ring_neighbors": 216,
+      "actual_nonrigid_band_faces": 72,
+      "actual_pair_tests": 16038,
+      "axis": 3448,
+      "borderline_scalar": 0,
+      "diagonal": 0,
+      "new_nonadjacent_contact_pairs": 144,
+      "new_pairs": [],
+      "old_nonadjacent_contact_pairs": 144,
+      "pass_local_no_new_pair": true
+    },
+    {
+      "actual_immediate_ring_neighbors": 216,
+      "actual_nonrigid_band_faces": 72,
+      "actual_pair_tests": 16042,
+      "axis": 3448,
+      "borderline_scalar": 0,
+      "diagonal": 1,
+      "new_nonadjacent_contact_pairs": 144,
+      "new_pairs": [],
+      "old_nonadjacent_contact_pairs": 144,
+      "pass_local_no_new_pair": true
+    },
+    {
+      "actual_immediate_ring_neighbors": 264,
+      "actual_nonrigid_band_faces": 120,
+      "actual_pair_tests": 21693,
+      "axis": 3449,
+      "borderline_scalar": 0,
+      "diagonal": 0,
+      "new_nonadjacent_contact_pairs": 144,
+      "new_pairs": [],
+      "old_nonadjacent_contact_pairs": 144,
+      "pass_local_no_new_pair": true
+    },
+    {
+      "actual_immediate_ring_neighbors": 264,
+      "actual_nonrigid_band_faces": 120,
+      "actual_pair_tests": 21709,
+      "axis": 3449,
+      "borderline_scalar": 0,
+      "diagonal": 1,
+      "new_nonadjacent_contact_pairs": 144,
+      "new_pairs": [],
+      "old_nonadjacent_contact_pairs": 144,
+      "pass_local_no_new_pair": true
+    }
+  ],
+  "actual_main_meristem_cap_shift": [
+    -0.014852822791378645,
+    -0.010260678422812225,
+    -0.14554852189015977
+  ],
+  "audit_sha256": "4028e22cb54f3f6f76ea74015c3b0ab540d25d320cc3a979000d0bb4decec671",
+  "candidate_main_meristem_location": [
+    0.16002271991227227,
+    0.1441175127886228,
+    1.292582674262343
+  ],
+  "direct_proof_sha256": "03e637e251c289e238853c00b91ee1936a6c97119f90947f981f2dc404e57a0c",
+  "full_lifecycle_or_native_acceptance": false,
+  "main_meristem": {
+    "candidate_world_sha256": "3da0cb09a38694635602a6e603f96a64dd1b197d74169a79c1d0f380ee2bdf08",
+    "checks": [
+      {
+        "baseline": {
+          "actual_contact_pairs": 60,
+          "actual_host_faces": 2675,
+          "actual_pair_tests": 17775,
+          "base_vertices": 11,
+          "base_vertices_inside": 1,
+          "first_exit_m": [
+            0.0011083051552899245,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "candidate": {
+          "actual_contact_pairs": 58,
+          "actual_host_faces": 2675,
+          "actual_pair_tests": 17603,
+          "base_vertices": 11,
+          "base_vertices_inside": 1,
+          "first_exit_m": [
+            0.0011083051552899245,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "diagonal": 0,
+        "pass_direct": true
+      },
+      {
+        "baseline": {
+          "actual_contact_pairs": 60,
+          "actual_host_faces": 2675,
+          "actual_pair_tests": 17773,
+          "base_vertices": 11,
+          "base_vertices_inside": 1,
+          "first_exit_m": [
+            0.0011083051552899245,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "candidate": {
+          "actual_contact_pairs": 58,
+          "actual_host_faces": 2675,
+          "actual_pair_tests": 17601,
+          "base_vertices": 11,
+          "base_vertices_inside": 1,
+          "first_exit_m": [
+            0.0011083051552899245,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "diagonal": 1,
+        "pass_direct": true
+      }
+    ],
+    "name": "old-source-advancing-main-meristem",
+    "old_world_sha256": "3029865de08948cfb9e8e0e9efde206f11c1d2e70158befabc286a60500002fc",
+    "pass_direct": true
+  },
+  "moved_leaf_proof_sha256": "b537116737ae9acc5a361e05be24420156b1ac2621332d415d15287f96afd0b2",
+  "new_raw_sha256": "0007b76552874b0bf371f63b15d8a2b1baeab912a4650e0b131ce2c140a528a2",
+  "old_raw_sha256": "b906784d772b6c700a1474d1583cef8214777fc37c2495bd307d9245f533d44c",
+  "original_main_meristem_location": [
+    0.1748755427036509,
+    0.15437819121143503,
+    1.4381311961525027
+  ],
+  "original_seed_location": [
+    0.013136802164320628,
+    0.011594712966014636,
+    0.09176658460687988
+  ],
+  "pass_local": false,
+  "scope": "actual f115 V2 local nonrigid changed wood band self-clearance and exact source original central seed/main meristem host support, no broad contacts/native",
+  "seed": {
+    "candidate_world_sha256": "a8a3b2b562ee126bb5dae2f5247313ae8706bd2106c696e22ac49080286055af",
+    "checks": [
+      {
+        "baseline": {
+          "actual_contact_pairs": 60,
+          "actual_host_faces": 20,
+          "actual_pair_tests": 2882,
+          "base_vertices": 7,
+          "base_vertices_inside": 0,
+          "first_exit_m": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "candidate": {
+          "actual_contact_pairs": 60,
+          "actual_host_faces": 20,
+          "actual_pair_tests": 2882,
+          "base_vertices": 7,
+          "base_vertices_inside": 0,
+          "first_exit_m": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "diagonal": 0,
+        "pass_direct": false
+      },
+      {
+        "baseline": {
+          "actual_contact_pairs": 60,
+          "actual_host_faces": 20,
+          "actual_pair_tests": 2777,
+          "base_vertices": 7,
+          "base_vertices_inside": 0,
+          "first_exit_m": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "candidate": {
+          "actual_contact_pairs": 60,
+          "actual_host_faces": 20,
+          "actual_pair_tests": 2777,
+          "base_vertices": 7,
+          "base_vertices_inside": 0,
+          "first_exit_m": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "diagonal": 1,
+        "pass_direct": false
+      }
+    ],
+    "name": "old-source-initial-seed",
+    "old_world_sha256": "a8a3b2b562ee126bb5dae2f5247313ae8706bd2106c696e22ac49080286055af",
+    "pass_direct": false
+  },
+  "source_sha256": "1f5104cabaf04c98e2d6972904e57f59b9183ebd8b9402a4e13c075e47e90f83"
+}
