@@ -1,0 +1,135 @@
+{
+  "scope": "Exact source donor partition for whole adult native instancing. Adaptive first root ring only per actual physical canopy seat; shared distal pulvinus/nectary/whole real bipinnate leaf unchanged, both open seam boundaries coincide exactly, combined prior donor closed. No scene collisions/native/visual claim.",
+  "source_hashes": {
+    "dec28-silk-fresh-mature-bipinnate-leaf-donors-v5/fresh-silk-mature-bipinnate-leaf-donors.npz": "43cd810e756e7b5c5f3bad2173a645c23fb18a4465e082d4bf8e337295f76f85",
+    "dec28-silk-fresh-mature-bipinnate-leaf-donors-v5/fresh-silk-mature-bipinnate-leaf-donors-receipt.json": "aedc3f1b96f3d290b3d577efc7a2ad41c37408ca33d3745a17f73acdbfe86aab"
+  },
+  "source_canopy_sha256": "f2d0528b4d8a043c7b444ec685b51db640dbe19988fef5e5bc54d1d13c15a90a",
+  "actual_source_pass": true,
+  "rows": [
+    {
+      "variant": 2,
+      "actual_original_donor_faces": 63838,
+      "actual_exact_distal_mesh_faces": 63817,
+      "actual_unique_small_adaptive_root_faces": 21,
+      "actual_exact_seam_vertices": 7,
+      "actual_source_actor_count": 547,
+      "actual_root_adaptive_size_range": [
+        0.07591857016086578,
+        1.0
+      ],
+      "actual_distal_vertices_exact_sha256": "218701d175d9a62da71829208e6820ad349ad4b0ddb635632718a69cead2d69b",
+      "actual_small_root_vertices_sha256": "437708f297d33dcf2dd251cdc95119d0e39435ce9015bdcdf2687e40da33c0e0"
+    },
+    {
+      "variant": 3,
+      "actual_original_donor_faces": 95422,
+      "actual_exact_distal_mesh_faces": 95401,
+      "actual_unique_small_adaptive_root_faces": 21,
+      "actual_exact_seam_vertices": 7,
+      "actual_source_actor_count": 537,
+      "actual_root_adaptive_size_range": [
+        0.07108896970748901,
+        1.0
+      ],
+      "actual_distal_vertices_exact_sha256": "b235f08ff72591a60a07232305b45e42ecc7043a75385d6aab5c99cdd5c2728c",
+      "actual_small_root_vertices_sha256": "635081120d7af5bfc39401cb6d0a08642b0f37236b8e8822708e8daf1cbd0601"
+    },
+    {
+      "variant": 4,
+      "actual_original_donor_faces": 60702,
+      "actual_exact_distal_mesh_faces": 60681,
+      "actual_unique_small_adaptive_root_faces": 21,
+      "actual_exact_seam_vertices": 7,
+      "actual_source_actor_count": 531,
+      "actual_root_adaptive_size_range": [
+        0.04855134338140488,
+        1.0
+      ],
+      "actual_distal_vertices_exact_sha256": "185df64c0cab17697119a22e5c1f15857c7e8285e0d0dd30ad7ab722d95f16bd",
+      "actual_small_root_vertices_sha256": "10cf014d9451627add91b6e742d3245c61e128c562ad412e052c764d8ef65f05"
+    },
+    {
+      "variant": 5,
+      "actual_original_donor_faces": 85902,
+      "actual_exact_distal_mesh_faces": 85881,
+      "actual_unique_small_adaptive_root_faces": 21,
+      "actual_exact_seam_vertices": 7,
+      "actual_source_actor_count": 556,
+      "actual_root_adaptive_size_range": [
+        0.06336155533790588,
+        1.0
+      ],
+      "actual_distal_vertices_exact_sha256": "a8b19a8315687d07338249f8e2ff2789c8f55953e3e114b6210bdf39c0191692",
+      "actual_small_root_vertices_sha256": "fedae69520c5cd294562ce5070ff8d5f76f7f499022890b7a7c5875d2fd54359"
+    },
+    {
+      "variant": 6,
+      "actual_original_donor_faces": 71790,
+      "actual_exact_distal_mesh_faces": 71769,
+      "actual_unique_small_adaptive_root_faces": 21,
+      "actual_exact_seam_vertices": 7,
+      "actual_source_actor_count": 519,
+      "actual_root_adaptive_size_range": [
+        0.06514105200767517,
+        1.0
+      ],
+      "actual_distal_vertices_exact_sha256": "c75d3f94315db79aeccfbca92630df03de9fbb4ff129423264656b09c5053dde",
+      "actual_small_root_vertices_sha256": "db33948e1b5c9a57e1187fef254ffb6a437e456f73d81d88a7286e3727fb559d"
+    }
+  ],
+  "actual_archive_sha256": "0cf2581967b60fd42c3dcbe01844de931ae2411f63897e6aed592a231093b83a",
+  "actual_archive_bytes": 3166788,
+  "actual_array_hashes": {
+    "donor_2_root_vertices": "437708f297d33dcf2dd251cdc95119d0e39435ce9015bdcdf2687e40da33c0e0",
+    "donor_2_root_triangles": "0fe7ba2a1f11ce53c778f472b144761242368e57bd12f69a0e8cbdddc1036233",
+    "donor_2_root_material_indices": "bde57b604b7af96a3a9c36372c47614eb74a2f26a9933f07c6bcd5ed8f3c7b5c",
+    "donor_2_root_adaptive_vertex_indices": "e1a613aa4b331588d97b5feef1faabe8e8138d8c488ee9122b8533bfdda3c189",
+    "donor_2_root_center_vertex_index": "01b4f6bd5d6a06a7b74a8565ceb4f845afe0ae96a0ac05cf5e86066bf7b538ec",
+    "donor_2_distal_vertices": "218701d175d9a62da71829208e6820ad349ad4b0ddb635632718a69cead2d69b",
+    "donor_2_distal_triangles": "ccbac6cb0a61659131af042339b3b529eda53348c02bc90408d0287b75534ad8",
+    "donor_2_distal_material_indices": "df0f8ac37dd4fa942c3b454de355f149a86411f68630b52d6d4f65a8cf212db7",
+    "donor_2_root_seam_indices": "863562e9f63c88e6f0c28ff4a84ecbfb17db03a076c5f0959e0371c10438d33c",
+    "donor_2_distal_seam_indices": "e1a613aa4b331588d97b5feef1faabe8e8138d8c488ee9122b8533bfdda3c189",
+    "donor_3_root_vertices": "635081120d7af5bfc39401cb6d0a08642b0f37236b8e8822708e8daf1cbd0601",
+    "donor_3_root_triangles": "0fe7ba2a1f11ce53c778f472b144761242368e57bd12f69a0e8cbdddc1036233",
+    "donor_3_root_material_indices": "bde57b604b7af96a3a9c36372c47614eb74a2f26a9933f07c6bcd5ed8f3c7b5c",
+    "donor_3_root_adaptive_vertex_indices": "e1a613aa4b331588d97b5feef1faabe8e8138d8c488ee9122b8533bfdda3c189",
+    "donor_3_root_center_vertex_index": "01b4f6bd5d6a06a7b74a8565ceb4f845afe0ae96a0ac05cf5e86066bf7b538ec",
+    "donor_3_distal_vertices": "b235f08ff72591a60a07232305b45e42ecc7043a75385d6aab5c99cdd5c2728c",
+    "donor_3_distal_triangles": "dba9e70e9bb4c61350510bfedb9ca9e89be3b63abdba455403efa322a5abf0c2",
+    "donor_3_distal_material_indices": "8da7dc5474b3ec9e02e4135819c6b53ae88bfdccb5af9415eaef550345019873",
+    "donor_3_root_seam_indices": "863562e9f63c88e6f0c28ff4a84ecbfb17db03a076c5f0959e0371c10438d33c",
+    "donor_3_distal_seam_indices": "e1a613aa4b331588d97b5feef1faabe8e8138d8c488ee9122b8533bfdda3c189",
+    "donor_4_root_vertices": "10cf014d9451627add91b6e742d3245c61e128c562ad412e052c764d8ef65f05",
+    "donor_4_root_triangles": "0fe7ba2a1f11ce53c778f472b144761242368e57bd12f69a0e8cbdddc1036233",
+    "donor_4_root_material_indices": "bde57b604b7af96a3a9c36372c47614eb74a2f26a9933f07c6bcd5ed8f3c7b5c",
+    "donor_4_root_adaptive_vertex_indices": "e1a613aa4b331588d97b5feef1faabe8e8138d8c488ee9122b8533bfdda3c189",
+    "donor_4_root_center_vertex_index": "01b4f6bd5d6a06a7b74a8565ceb4f845afe0ae96a0ac05cf5e86066bf7b538ec",
+    "donor_4_distal_vertices": "185df64c0cab17697119a22e5c1f15857c7e8285e0d0dd30ad7ab722d95f16bd",
+    "donor_4_distal_triangles": "760034cd55127e3adf119803d7fed4187b6e8428feb4b8378e5e4790e256dca9",
+    "donor_4_distal_material_indices": "a2adc69edc9bd36d84c4e8de59f6928a01ccad21218ea8a085ae03f3163877e6",
+    "donor_4_root_seam_indices": "863562e9f63c88e6f0c28ff4a84ecbfb17db03a076c5f0959e0371c10438d33c",
+    "donor_4_distal_seam_indices": "e1a613aa4b331588d97b5feef1faabe8e8138d8c488ee9122b8533bfdda3c189",
+    "donor_5_root_vertices": "fedae69520c5cd294562ce5070ff8d5f76f7f499022890b7a7c5875d2fd54359",
+    "donor_5_root_triangles": "0fe7ba2a1f11ce53c778f472b144761242368e57bd12f69a0e8cbdddc1036233",
+    "donor_5_root_material_indices": "bde57b604b7af96a3a9c36372c47614eb74a2f26a9933f07c6bcd5ed8f3c7b5c",
+    "donor_5_root_adaptive_vertex_indices": "e1a613aa4b331588d97b5feef1faabe8e8138d8c488ee9122b8533bfdda3c189",
+    "donor_5_root_center_vertex_index": "01b4f6bd5d6a06a7b74a8565ceb4f845afe0ae96a0ac05cf5e86066bf7b538ec",
+    "donor_5_distal_vertices": "a8b19a8315687d07338249f8e2ff2789c8f55953e3e114b6210bdf39c0191692",
+    "donor_5_distal_triangles": "1b64d8ff1a141fae3993c59f74551961011a3d7ca22ce9883b77d8bc5dd5ae09",
+    "donor_5_distal_material_indices": "2d9ad4b115a1d5a573f5c35ea8bec144edcce60899d78ac0f0f4ee3b3fa9200e",
+    "donor_5_root_seam_indices": "863562e9f63c88e6f0c28ff4a84ecbfb17db03a076c5f0959e0371c10438d33c",
+    "donor_5_distal_seam_indices": "e1a613aa4b331588d97b5feef1faabe8e8138d8c488ee9122b8533bfdda3c189",
+    "donor_6_root_vertices": "db33948e1b5c9a57e1187fef254ffb6a437e456f73d81d88a7286e3727fb559d",
+    "donor_6_root_triangles": "0fe7ba2a1f11ce53c778f472b144761242368e57bd12f69a0e8cbdddc1036233",
+    "donor_6_root_material_indices": "bde57b604b7af96a3a9c36372c47614eb74a2f26a9933f07c6bcd5ed8f3c7b5c",
+    "donor_6_root_adaptive_vertex_indices": "e1a613aa4b331588d97b5feef1faabe8e8138d8c488ee9122b8533bfdda3c189",
+    "donor_6_root_center_vertex_index": "01b4f6bd5d6a06a7b74a8565ceb4f845afe0ae96a0ac05cf5e86066bf7b538ec",
+    "donor_6_distal_vertices": "c75d3f94315db79aeccfbca92630df03de9fbb4ff129423264656b09c5053dde",
+    "donor_6_distal_triangles": "1f0599ebdcb2e006d1188377f803e15126ea308b1507f23b41af2a4a5248f2f3",
+    "donor_6_distal_material_indices": "0353ff78df1a3eb91bed1dcf912fffd85d2de95fbe01a29489cba6ffd46d4397",
+    "donor_6_root_seam_indices": "863562e9f63c88e6f0c28ff4a84ecbfb17db03a076c5f0959e0371c10438d33c",
+    "donor_6_distal_seam_indices": "e1a613aa4b331588d97b5feef1faabe8e8138d8c488ee9122b8533bfdda3c189"
+  }
+}

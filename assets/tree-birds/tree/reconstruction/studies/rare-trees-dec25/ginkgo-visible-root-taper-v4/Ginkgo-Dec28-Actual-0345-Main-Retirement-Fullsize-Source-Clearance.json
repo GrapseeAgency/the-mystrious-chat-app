@@ -1,0 +1,68 @@
+{
+  "actual_age_retirement_source_sha256": "3f7d1740869053cc329fed38a2fb27183c1c29ce7f0937804ae8483cb9691731",
+  "actual_fullsize_held": false,
+  "actual_geometry_sha256": "58c1d8868db59ccfeff251c584fcb611bdadb09a85e582a2b77afb1e914fabb5",
+  "actual_prior_native_ready_source_sha256": "279de7185bea3748117a7a25cb40fc5c18e71809e1357ac0e43ad5bd7c414a70",
+  "actual_source_checks": [
+    {
+      "actual_source_wood_triangles": 44139,
+      "comparisons": [
+        {
+          "actual_intentional_proximal_hits": 104,
+          "actual_target_peer_held": {},
+          "actual_target_peer_pair_count": 1281,
+          "actual_target_wood_held": {},
+          "state": "original_shrink"
+        },
+        {
+          "actual_intentional_proximal_hits": 104,
+          "actual_target_peer_held": {},
+          "actual_target_peer_pair_count": 1281,
+          "actual_target_wood_held": {},
+          "state": "actual_fullsize"
+        }
+      ],
+      "diag": 0
+    },
+    {
+      "actual_source_wood_triangles": 44139,
+      "comparisons": [
+        {
+          "actual_intentional_proximal_hits": 103,
+          "actual_target_peer_held": {},
+          "actual_target_peer_pair_count": 1281,
+          "actual_target_wood_held": {},
+          "state": "original_shrink"
+        },
+        {
+          "actual_intentional_proximal_hits": 103,
+          "actual_target_peer_held": {},
+          "actual_target_peer_pair_count": 1281,
+          "actual_target_wood_held": {},
+          "state": "actual_fullsize"
+        }
+      ],
+      "diag": 1
+    }
+  ],
+  "actual_source_face_count": 30478,
+  "actual_target_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    83128,
+    83129,
+    83130,
+    83131
+  ],
+  "actual_total_current_peers": 99,
+  "schema": "anuxeve.ginkgo.dec28.actual_0345_main_fullsize_retirement_source",
+  "scope": "Actual only target 14 same-source full-sized .345 senescing main fans vs original current source wood/all99 visible actor peers. Prior 43-target shrinking-source composition remains immutable. No native, wider contact, later age or artistic qualification."
+}

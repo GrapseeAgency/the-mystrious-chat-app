@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "bytes": 7933,
+      "path": "floral_ap3_rhodo_coherent_young_stage_source_dec28.py",
+      "sha256": "f435b4d654429be7fbc409a445805aef429ffad2ef3514ded71adba7d2d55039"
+    },
+    {
+      "bytes": 4208,
+      "path": "audit_floral_ap3_rhodo_coherent_young_stage_dec28.py",
+      "sha256": "8a79d3d02102ac6a63a91fae7e56c866dbeafaf1d2165225d0a299d84bb982a7"
+    },
+    {
+      "bytes": 23247,
+      "path": "floral-ap3-rhodo-coherent-young-stage-f85-dec28-proof.json",
+      "sha256": "332f7928ac5dab3fe8d0577072c110547368e3da590c91622506429922a714f7"
+    },
+    {
+      "bytes": 53766,
+      "path": "floral-ap3-rhodo-coherent-young-stage-f115-dec28-proof.json",
+      "sha256": "5b330b2c5010a87fe1609064023ebf18ce97b64a48023398e7e1e9c111ae5bc7"
+    },
+    {
+      "bytes": 44738,
+      "path": "floral-ap3-rhodo-coherent-young-stage-f145-dec28-proof.json",
+      "sha256": "2178871bad87d46e116ff53fd3ef3c3bb56ec4cc76c97daaec9ecb4450e5e69e"
+    }
+  ],
+  "scope": "Actual full visible source Rhodo young stages with six-axis monotonic source; f145 80 visible/8 changed actors exact full local pass; earlier original detached petiole/main woody spray holds documented. Native separate."
+}

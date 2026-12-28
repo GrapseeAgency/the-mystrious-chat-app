@@ -1,0 +1,2487 @@
+{
+  "actual_bound_visible_material_rows": 30506,
+  "actual_inherited_dormant_direct_source_rows": 3087,
+  "actual_initial_unbound_visible_rows": 5535,
+  "actual_live_axis_source_rows": [
+    {
+      "actual_shaft_reach_m": 2.6733746553447557,
+      "actual_visible_ring_material_rows": 3580,
+      "axis": 0,
+      "source_birth": 0
+    },
+    {
+      "actual_shaft_reach_m": 0.37258270385962716,
+      "actual_visible_ring_material_rows": 182,
+      "axis": 1,
+      "source_birth": 0.055266647498376634
+    },
+    {
+      "actual_shaft_reach_m": 0.237184679263586,
+      "actual_visible_ring_material_rows": 182,
+      "axis": 2,
+      "source_birth": 0.07132296862649062
+    },
+    {
+      "actual_shaft_reach_m": 0.48752522301510154,
+      "actual_visible_ring_material_rows": 182,
+      "axis": 3,
+      "source_birth": 0.06347206445998536
+    },
+    {
+      "actual_shaft_reach_m": 0.267232830531433,
+      "actual_visible_ring_material_rows": 182,
+      "axis": 4,
+      "source_birth": 0.0840103597629801
+    },
+    {
+      "actual_shaft_reach_m": 0.42544435942907594,
+      "actual_visible_ring_material_rows": 182,
+      "axis": 5,
+      "source_birth": 0.06725948205849253
+    },
+    {
+      "actual_shaft_reach_m": 0.2732704495151275,
+      "actual_visible_ring_material_rows": 182,
+      "axis": 6,
+      "source_birth": 0.07760624395768581
+    },
+    {
+      "actual_shaft_reach_m": 0.2228967423113353,
+      "actual_visible_ring_material_rows": 182,
+      "axis": 7,
+      "source_birth": 0.08074719841188902
+    },
+    {
+      "actual_shaft_reach_m": 0.7093678976113809,
+      "actual_visible_ring_material_rows": 564,
+      "axis": 8,
+      "source_birth": 0.12
+    },
+    {
+      "actual_shaft_reach_m": 1.0534630020022517,
+      "actual_visible_ring_material_rows": 580,
+      "axis": 9,
+      "source_birth": 0.13799999999999998
+    },
+    {
+      "actual_shaft_reach_m": 1.1858718017531005,
+      "actual_visible_ring_material_rows": 580,
+      "axis": 10,
+      "source_birth": 0.156
+    },
+    {
+      "actual_shaft_reach_m": 1.0543478532957398,
+      "actual_visible_ring_material_rows": 580,
+      "axis": 11,
+      "source_birth": 0.174
+    },
+    {
+      "actual_shaft_reach_m": 0.3804895619442591,
+      "actual_visible_ring_material_rows": 580,
+      "axis": 12,
+      "source_birth": 0.2671915119951236
+    },
+    {
+      "actual_shaft_reach_m": 0.15057154803501963,
+      "actual_visible_ring_material_rows": 580,
+      "axis": 13,
+      "source_birth": 0.28697743950891014
+    },
+    {
+      "actual_shaft_reach_m": 0.2228418007017159,
+      "actual_visible_ring_material_rows": 580,
+      "axis": 14,
+      "source_birth": 0.28863056579532337
+    },
+    {
+      "actual_shaft_reach_m": 0.018457394890895575,
+      "actual_visible_ring_material_rows": 580,
+      "axis": 15,
+      "source_birth": 0.33445739719996315
+    },
+    {
+      "actual_shaft_reach_m": 0.13334593571904552,
+      "actual_visible_ring_material_rows": 580,
+      "axis": 16,
+      "source_birth": 0.3037928496556865
+    },
+    {
+      "actual_shaft_reach_m": 0.020526584276161247,
+      "actual_visible_ring_material_rows": 580,
+      "axis": 18,
+      "source_birth": 0.33151780921067975
+    },
+    {
+      "actual_shaft_reach_m": 0.2518109873007468,
+      "actual_visible_ring_material_rows": 210,
+      "axis": 32,
+      "source_birth": 0.22712289320632228
+    },
+    {
+      "actual_shaft_reach_m": 0.19644196615467385,
+      "actual_visible_ring_material_rows": 210,
+      "axis": 33,
+      "source_birth": 0.2447492789416046
+    },
+    {
+      "actual_shaft_reach_m": 0.07053968091284982,
+      "actual_visible_ring_material_rows": 210,
+      "axis": 34,
+      "source_birth": 0.2911747793318738
+    },
+    {
+      "actual_shaft_reach_m": 0.00025037016858199133,
+      "actual_visible_ring_material_rows": 210,
+      "axis": 35,
+      "source_birth": 0.3433362635167636
+    },
+    {
+      "actual_shaft_reach_m": 0.07969029135478167,
+      "actual_visible_ring_material_rows": 210,
+      "axis": 36,
+      "source_birth": 0.29890758740595363
+    },
+    {
+      "actual_shaft_reach_m": 0.0850673610124272,
+      "actual_visible_ring_material_rows": 210,
+      "axis": 37,
+      "source_birth": 0.29784928342206274
+    },
+    {
+      "actual_shaft_reach_m": 0.002051370811753452,
+      "actual_visible_ring_material_rows": 210,
+      "axis": 38,
+      "source_birth": 0.3391481023832822
+    },
+    {
+      "actual_shaft_reach_m": 0.008124287392959298,
+      "actual_visible_ring_material_rows": 210,
+      "axis": 39,
+      "source_birth": 0.3316674116827225
+    },
+    {
+      "actual_shaft_reach_m": 0.12943238044865182,
+      "actual_visible_ring_material_rows": 210,
+      "axis": 41,
+      "source_birth": 0.2769070865710471
+    },
+    {
+      "actual_shaft_reach_m": 0.2551907407392752,
+      "actual_visible_ring_material_rows": 210,
+      "axis": 42,
+      "source_birth": 0.25397399961094924
+    },
+    {
+      "actual_shaft_reach_m": 0.026084047188925104,
+      "actual_visible_ring_material_rows": 210,
+      "axis": 43,
+      "source_birth": 0.326075126563135
+    },
+    {
+      "actual_shaft_reach_m": 0.11088357422689735,
+      "actual_visible_ring_material_rows": 210,
+      "axis": 44,
+      "source_birth": 0.29637720109152593
+    },
+    {
+      "actual_shaft_reach_m": 0.002158373743786651,
+      "actual_visible_ring_material_rows": 210,
+      "axis": 46,
+      "source_birth": 0.33912009191254094
+    },
+    {
+      "actual_shaft_reach_m": 0.009410316157722913,
+      "actual_visible_ring_material_rows": 210,
+      "axis": 49,
+      "source_birth": 0.33081175261524554
+    },
+    {
+      "actual_shaft_reach_m": 0.0011454661491337112,
+      "actual_visible_ring_material_rows": 210,
+      "axis": 50,
+      "source_birth": 0.3410553740345964
+    },
+    {
+      "actual_shaft_reach_m": 0.0783210762078267,
+      "actual_visible_ring_material_rows": 210,
+      "axis": 51,
+      "source_birth": 0.3019869017489946
+    },
+    {
+      "actual_shaft_reach_m": 0.005807334697946058,
+      "actual_visible_ring_material_rows": 210,
+      "axis": 52,
+      "source_birth": 0.3358857714354858
+    },
+    {
+      "actual_shaft_reach_m": 0.057339233979582065,
+      "actual_visible_ring_material_rows": 210,
+      "axis": 57,
+      "source_birth": 0.30496939128182193
+    },
+    {
+      "actual_shaft_reach_m": 0.03969097528727368,
+      "actual_visible_ring_material_rows": 210,
+      "axis": 58,
+      "source_birth": 0.31871852202606094
+    },
+    {
+      "actual_shaft_reach_m": 0.0006589657374021648,
+      "actual_visible_ring_material_rows": 60,
+      "axis": 208,
+      "source_birth": 0.34090338281647786
+    },
+    {
+      "actual_shaft_reach_m": 0.006123821246593162,
+      "actual_visible_ring_material_rows": 15,
+      "axis": 1016,
+      "source_birth": 0.33473366206221455
+    },
+    {
+      "actual_shaft_reach_m": 0.014833945281884791,
+      "actual_visible_ring_material_rows": 15,
+      "axis": 1021,
+      "source_birth": 0.325857678681879
+    },
+    {
+      "actual_shaft_reach_m": 2.5495836750918814e-06,
+      "actual_visible_ring_material_rows": 15,
+      "axis": 1146,
+      "source_birth": 0.34490417990701827
+    },
+    {
+      "actual_shaft_reach_m": 0.01532498469756658,
+      "actual_visible_ring_material_rows": 35,
+      "axis": 3542,
+      "source_birth": 0.3320172301434537
+    }
+  ],
+  "actual_native_projector_attribute_contract": {
+    "source_grain_projector_diag": [
+      "xx",
+      "yy",
+      "zz"
+    ],
+    "source_grain_projector_offdiag": [
+      "xy",
+      "xz",
+      "yz"
+    ]
+  },
+  "actual_new_age_visible_birth_updated_rows": 20166,
+  "actual_new_age_visible_order_updated_rows": 19758,
+  "actual_original_bark_source_sha256": "0f1614e9f707feff2dc90cb3e933fc3a09d8566ec4df6a91e13eeaf1cb844d0d",
+  "actual_original_root_site_rows": 1622,
+  "actual_primary_skin_edge_rows": [
+    {
+      "actual_skin_longitudinal_material_rows": 535,
+      "axis": 8
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 556,
+      "axis": 9
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 551,
+      "axis": 10
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 559,
+      "axis": 11
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 546,
+      "axis": 12
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 545,
+      "axis": 13
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 554,
+      "axis": 14
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 546,
+      "axis": 15
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 559,
+      "axis": 16
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 547,
+      "axis": 18
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 215,
+      "axis": 32
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 215,
+      "axis": 33
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 211,
+      "axis": 34
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 215,
+      "axis": 35
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 212,
+      "axis": 36
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 212,
+      "axis": 37
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 215,
+      "axis": 38
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 213,
+      "axis": 39
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 215,
+      "axis": 41
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 214,
+      "axis": 42
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 215,
+      "axis": 43
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 212,
+      "axis": 44
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 209,
+      "axis": 46
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 210,
+      "axis": 49
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 217,
+      "axis": 50
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 216,
+      "axis": 51
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 212,
+      "axis": 52
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 215,
+      "axis": 57
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 215,
+      "axis": 58
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 72,
+      "axis": 208
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 15,
+      "axis": 1016
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 15,
+      "axis": 1021
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 15,
+      "axis": 1146
+    },
+    {
+      "actual_skin_longitudinal_material_rows": 30,
+      "axis": 3542
+    }
+  ],
+  "actual_projector_fit_projection_max_error": 3.3007116373440226e-08,
+  "actual_projector_trace_max_error": 4.470348358154297e-08,
+  "actual_rebound_flow_rows": 30506,
+  "actual_scoped_43_target_source_clearance_sha256": [
+    "a95677a981a1bdd94ecb6a585e9db1f008bc4ce0fc88e4c08c42b507ca583322",
+    "9a5d4645dd3bfc9dea4fc4392ceb1e53026ea4bd1c9d40959e437537f4ff96e2"
+  ],
+  "actual_scoped_collar_source_clearance_sha256": "6f53db89f38113fb4fd9e3108c40e2ac299edf9921ec772f6e577a173276ea14",
+  "actual_source_key_sha256": "58c1d8868db59ccfeff251c584fcb611bdadb09a85e582a2b77afb1e914fabb5",
+  "actual_true_parent_hierarchy_material_rows": [
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 112,
+      "actual_original_birth": 0.4050024280968184,
+      "actual_parent_axis": 0,
+      "actual_parent_material_ring": 48,
+      "axis": 19
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 155,
+      "actual_original_birth": 0.5415854044569038,
+      "actual_parent_axis": 0,
+      "actual_parent_material_ring": 65,
+      "axis": 25
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 141,
+      "actual_original_birth": 0.609776887455543,
+      "actual_parent_axis": 0,
+      "actual_parent_material_ring": 83,
+      "axis": 31
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 28,
+      "actual_original_birth": 0.3874815404990617,
+      "actual_parent_axis": 11,
+      "actual_parent_material_ring": 15,
+      "axis": 60
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 0,
+      "actual_original_birth": 0.3825853791871478,
+      "actual_parent_axis": 11,
+      "actual_parent_material_ring": 20,
+      "axis": 62
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 28,
+      "actual_original_birth": 0.4462711724797238,
+      "actual_parent_axis": 12,
+      "actual_parent_material_ring": 14,
+      "axis": 67
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 34,
+      "actual_original_birth": 0.4683958804843388,
+      "actual_parent_axis": 13,
+      "actual_parent_material_ring": 8,
+      "axis": 72
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 48,
+      "actual_original_birth": 0.4201680314425457,
+      "actual_parent_axis": 13,
+      "actual_parent_material_ring": 10,
+      "axis": 73
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 0,
+      "actual_original_birth": 0.5138549941537336,
+      "actual_parent_axis": 13,
+      "actual_parent_material_ring": 19,
+      "axis": 77
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 0,
+      "actual_original_birth": 0.4191254340204802,
+      "actual_parent_axis": 14,
+      "actual_parent_material_ring": 9,
+      "axis": 81
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 50,
+      "actual_original_birth": 0.5274135411081782,
+      "actual_parent_axis": 14,
+      "actual_parent_material_ring": 19,
+      "axis": 85
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 36,
+      "actual_original_birth": 0.5248816441414341,
+      "actual_parent_axis": 14,
+      "actual_parent_material_ring": 23,
+      "axis": 86
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 50,
+      "actual_original_birth": 0.5726833288178836,
+      "actual_parent_axis": 14,
+      "actual_parent_material_ring": 24,
+      "axis": 87
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 36,
+      "actual_original_birth": 0.41532519695110903,
+      "actual_parent_axis": 16,
+      "actual_parent_material_ring": 5,
+      "axis": 94
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 38,
+      "actual_original_birth": 0.5700314588509154,
+      "actual_parent_axis": 16,
+      "actual_parent_material_ring": 21,
+      "axis": 100
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 0,
+      "actual_original_birth": 0.4649361904215949,
+      "actual_parent_axis": 18,
+      "actual_parent_material_ring": 11,
+      "axis": 110
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 76,
+      "actual_original_birth": 0.5192225751133003,
+      "actual_parent_axis": 19,
+      "actual_parent_material_ring": 0,
+      "axis": 117
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 54,
+      "actual_original_birth": 0.6137623155978,
+      "actual_parent_axis": 19,
+      "actual_parent_material_ring": 0,
+      "axis": 118
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 72,
+      "actual_original_birth": 0.6202474242490347,
+      "actual_parent_axis": 19,
+      "actual_parent_material_ring": 0,
+      "axis": 119
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 52,
+      "actual_original_birth": 0.6057904455149421,
+      "actual_parent_axis": 19,
+      "actual_parent_material_ring": 0,
+      "axis": 120
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 76,
+      "actual_original_birth": 0.6576330588916085,
+      "actual_parent_axis": 19,
+      "actual_parent_material_ring": 0,
+      "axis": 121
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 66,
+      "actual_original_birth": 0.6470583105848062,
+      "actual_parent_axis": 19,
+      "actual_parent_material_ring": 0,
+      "axis": 122
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 34,
+      "actual_original_birth": 0.7129250080091886,
+      "actual_parent_axis": 25,
+      "actual_parent_material_ring": 0,
+      "axis": 159
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 36,
+      "actual_original_birth": 0.7274224497490448,
+      "actual_parent_axis": 25,
+      "actual_parent_material_ring": 0,
+      "axis": 160
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 44,
+      "actual_original_birth": 0.6880805979609542,
+      "actual_parent_axis": 25,
+      "actual_parent_material_ring": 0,
+      "axis": 161
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 62,
+      "actual_original_birth": 0.7132877154520586,
+      "actual_parent_axis": 25,
+      "actual_parent_material_ring": 0,
+      "axis": 162
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 36,
+      "actual_original_birth": 0.7715582170465644,
+      "actual_parent_axis": 25,
+      "actual_parent_material_ring": 0,
+      "axis": 163
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 51,
+      "actual_original_birth": 0.8155074192322492,
+      "actual_parent_axis": 25,
+      "actual_parent_material_ring": 0,
+      "axis": 164
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 68,
+      "actual_original_birth": 0.7331662147318653,
+      "actual_parent_axis": 31,
+      "actual_parent_material_ring": 0,
+      "axis": 200
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 56,
+      "actual_original_birth": 0.7209382201950953,
+      "actual_parent_axis": 31,
+      "actual_parent_material_ring": 0,
+      "axis": 201
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 76,
+      "actual_original_birth": 0.8313415434800144,
+      "actual_parent_axis": 31,
+      "actual_parent_material_ring": 0,
+      "axis": 202
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 74,
+      "actual_original_birth": 0.8189934257223674,
+      "actual_parent_axis": 31,
+      "actual_parent_material_ring": 0,
+      "axis": 203
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 77,
+      "actual_original_birth": 0.8139184647487742,
+      "actual_parent_axis": 31,
+      "actual_parent_material_ring": 0,
+      "axis": 204
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 66,
+      "actual_original_birth": 0.8009072560792954,
+      "actual_parent_axis": 31,
+      "actual_parent_material_ring": 0,
+      "axis": 205
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 75,
+      "actual_original_birth": 0.8475730030666132,
+      "actual_parent_axis": 31,
+      "actual_parent_material_ring": 0,
+      "axis": 206
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.4758848255278332,
+      "actual_parent_axis": 60,
+      "actual_parent_material_ring": 0,
+      "axis": 317
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.5384899110718401,
+      "actual_parent_axis": 60,
+      "actual_parent_material_ring": 0,
+      "axis": 318
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.5598537243137537,
+      "actual_parent_axis": 60,
+      "actual_parent_material_ring": 0,
+      "axis": 319
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.511048474187224,
+      "actual_parent_axis": 62,
+      "actual_parent_material_ring": 0,
+      "axis": 324
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.47907801789342774,
+      "actual_parent_axis": 62,
+      "actual_parent_material_ring": 0,
+      "axis": 325
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.5365485013012594,
+      "actual_parent_axis": 62,
+      "actual_parent_material_ring": 0,
+      "axis": 326
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.5526688869592877,
+      "actual_parent_axis": 62,
+      "actual_parent_material_ring": 0,
+      "axis": 327
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.5253867446972699,
+      "actual_parent_axis": 62,
+      "actual_parent_material_ring": 0,
+      "axis": 328
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.5356346035745911,
+      "actual_parent_axis": 67,
+      "actual_parent_material_ring": 0,
+      "axis": 347
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.6047669279125447,
+      "actual_parent_axis": 67,
+      "actual_parent_material_ring": 0,
+      "axis": 348
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.5720417145992244,
+      "actual_parent_axis": 67,
+      "actual_parent_material_ring": 0,
+      "axis": 349
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.5550519771795676,
+      "actual_parent_axis": 72,
+      "actual_parent_material_ring": 0,
+      "axis": 363
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.6099487884445934,
+      "actual_parent_axis": 72,
+      "actual_parent_material_ring": 0,
+      "axis": 364
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.6136044228399623,
+      "actual_parent_axis": 72,
+      "actual_parent_material_ring": 0,
+      "axis": 365
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.6436006091656485,
+      "actual_parent_axis": 72,
+      "actual_parent_material_ring": 0,
+      "axis": 366
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.5545922996563666,
+      "actual_parent_axis": 73,
+      "actual_parent_material_ring": 0,
+      "axis": 367
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.5576896349709454,
+      "actual_parent_axis": 73,
+      "actual_parent_material_ring": 0,
+      "axis": 368
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.5510472776474588,
+      "actual_parent_axis": 73,
+      "actual_parent_material_ring": 0,
+      "axis": 369
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.5825187308371321,
+      "actual_parent_axis": 73,
+      "actual_parent_material_ring": 0,
+      "axis": 370
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.5898869849589723,
+      "actual_parent_axis": 73,
+      "actual_parent_material_ring": 0,
+      "axis": 371
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.6411552900446306,
+      "actual_parent_axis": 77,
+      "actual_parent_material_ring": 0,
+      "axis": 384
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.6464989749404866,
+      "actual_parent_axis": 77,
+      "actual_parent_material_ring": 0,
+      "axis": 385
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.6698788620409382,
+      "actual_parent_axis": 77,
+      "actual_parent_material_ring": 0,
+      "axis": 386
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.6816243131210715,
+      "actual_parent_axis": 77,
+      "actual_parent_material_ring": 0,
+      "axis": 387
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.6805592497455165,
+      "actual_parent_axis": 77,
+      "actual_parent_material_ring": 0,
+      "axis": 388
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.5097611660720326,
+      "actual_parent_axis": 81,
+      "actual_parent_material_ring": 0,
+      "axis": 402
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.5210310132569491,
+      "actual_parent_axis": 81,
+      "actual_parent_material_ring": 0,
+      "axis": 403
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.5306141191700102,
+      "actual_parent_axis": 81,
+      "actual_parent_material_ring": 0,
+      "axis": 404
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.5671754703258859,
+      "actual_parent_axis": 81,
+      "actual_parent_material_ring": 0,
+      "axis": 405
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.6235888179627828,
+      "actual_parent_axis": 85,
+      "actual_parent_material_ring": 0,
+      "axis": 420
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.6360373800515786,
+      "actual_parent_axis": 85,
+      "actual_parent_material_ring": 0,
+      "axis": 421
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.63245875256116,
+      "actual_parent_axis": 85,
+      "actual_parent_material_ring": 0,
+      "axis": 422
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.684644018193339,
+      "actual_parent_axis": 85,
+      "actual_parent_material_ring": 0,
+      "axis": 423
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.6861165507216886,
+      "actual_parent_axis": 85,
+      "actual_parent_material_ring": 0,
+      "axis": 424
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.656963601671872,
+      "actual_parent_axis": 86,
+      "actual_parent_material_ring": 0,
+      "axis": 425
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.6517709446447936,
+      "actual_parent_axis": 86,
+      "actual_parent_material_ring": 0,
+      "axis": 426
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.6822809059352619,
+      "actual_parent_axis": 86,
+      "actual_parent_material_ring": 0,
+      "axis": 427
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.6643970192051252,
+      "actual_parent_axis": 86,
+      "actual_parent_material_ring": 0,
+      "axis": 428
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.685651765943268,
+      "actual_parent_axis": 87,
+      "actual_parent_material_ring": 0,
+      "axis": 429
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.7093055826830361,
+      "actual_parent_axis": 87,
+      "actual_parent_material_ring": 0,
+      "axis": 430
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.7075187031278488,
+      "actual_parent_axis": 87,
+      "actual_parent_material_ring": 0,
+      "axis": 431
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.7017930837572796,
+      "actual_parent_axis": 87,
+      "actual_parent_material_ring": 0,
+      "axis": 432
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.7145532469975208,
+      "actual_parent_axis": 87,
+      "actual_parent_material_ring": 0,
+      "axis": 433
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.5360639992305848,
+      "actual_parent_axis": 94,
+      "actual_parent_material_ring": 0,
+      "axis": 457
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.510793649791865,
+      "actual_parent_axis": 94,
+      "actual_parent_material_ring": 0,
+      "axis": 458
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.5348981992933868,
+      "actual_parent_axis": 94,
+      "actual_parent_material_ring": 0,
+      "axis": 459
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.5473975692956494,
+      "actual_parent_axis": 94,
+      "actual_parent_material_ring": 0,
+      "axis": 460
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.699447757501472,
+      "actual_parent_axis": 100,
+      "actual_parent_material_ring": 0,
+      "axis": 481
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.6987001255481256,
+      "actual_parent_axis": 100,
+      "actual_parent_material_ring": 0,
+      "axis": 482
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.6902847850428261,
+      "actual_parent_axis": 100,
+      "actual_parent_material_ring": 0,
+      "axis": 483
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.6919846191215312,
+      "actual_parent_axis": 100,
+      "actual_parent_material_ring": 0,
+      "axis": 484
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 36,
+      "actual_original_birth": 0.5555865105557758,
+      "actual_parent_axis": 110,
+      "actual_parent_material_ring": 0,
+      "axis": 518
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 36,
+      "actual_original_birth": 0.6077051455718195,
+      "actual_parent_axis": 110,
+      "actual_parent_material_ring": 0,
+      "axis": 519
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 36,
+      "actual_original_birth": 0.6132048694831488,
+      "actual_parent_axis": 110,
+      "actual_parent_material_ring": 0,
+      "axis": 520
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.6121802651015916,
+      "actual_parent_axis": 117,
+      "actual_parent_material_ring": 0,
+      "axis": 543
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.622300193560676,
+      "actual_parent_axis": 117,
+      "actual_parent_material_ring": 0,
+      "axis": 544
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.6729079798075203,
+      "actual_parent_axis": 117,
+      "actual_parent_material_ring": 0,
+      "axis": 545
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.6581062468785814,
+      "actual_parent_axis": 117,
+      "actual_parent_material_ring": 0,
+      "axis": 546
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.6878038282167839,
+      "actual_parent_axis": 117,
+      "actual_parent_material_ring": 0,
+      "axis": 547
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.728345280226155,
+      "actual_parent_axis": 118,
+      "actual_parent_material_ring": 0,
+      "axis": 548
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.7499556097795492,
+      "actual_parent_axis": 118,
+      "actual_parent_material_ring": 0,
+      "axis": 549
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.7570928353232731,
+      "actual_parent_axis": 118,
+      "actual_parent_material_ring": 0,
+      "axis": 550
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.7046947251791973,
+      "actual_parent_axis": 119,
+      "actual_parent_material_ring": 0,
+      "axis": 551
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.7392081112869033,
+      "actual_parent_axis": 119,
+      "actual_parent_material_ring": 0,
+      "axis": 552
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.7419427779937816,
+      "actual_parent_axis": 119,
+      "actual_parent_material_ring": 0,
+      "axis": 553
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.7762556997450463,
+      "actual_parent_axis": 119,
+      "actual_parent_material_ring": 0,
+      "axis": 554
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.7514188512490481,
+      "actual_parent_axis": 119,
+      "actual_parent_material_ring": 0,
+      "axis": 555
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.7431854854201465,
+      "actual_parent_axis": 120,
+      "actual_parent_material_ring": 0,
+      "axis": 556
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.7302755796771825,
+      "actual_parent_axis": 120,
+      "actual_parent_material_ring": 0,
+      "axis": 557
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.7391944856099509,
+      "actual_parent_axis": 120,
+      "actual_parent_material_ring": 0,
+      "axis": 558
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.7765942558532983,
+      "actual_parent_axis": 121,
+      "actual_parent_material_ring": 0,
+      "axis": 559
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.8072815691254479,
+      "actual_parent_axis": 121,
+      "actual_parent_material_ring": 0,
+      "axis": 560
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.7798867017328203,
+      "actual_parent_axis": 121,
+      "actual_parent_material_ring": 0,
+      "axis": 561
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.7995126679011884,
+      "actual_parent_axis": 121,
+      "actual_parent_material_ring": 0,
+      "axis": 562
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.8089493934617475,
+      "actual_parent_axis": 121,
+      "actual_parent_material_ring": 0,
+      "axis": 563
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.7805286281770943,
+      "actual_parent_axis": 122,
+      "actual_parent_material_ring": 0,
+      "axis": 564
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.7654646983118482,
+      "actual_parent_axis": 122,
+      "actual_parent_material_ring": 0,
+      "axis": 565
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.7564966839370717,
+      "actual_parent_axis": 122,
+      "actual_parent_material_ring": 0,
+      "axis": 566
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.8158366646304809,
+      "actual_parent_axis": 122,
+      "actual_parent_material_ring": 0,
+      "axis": 567
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.8242026528393395,
+      "actual_parent_axis": 159,
+      "actual_parent_material_ring": 0,
+      "axis": 717
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.8312081265820175,
+      "actual_parent_axis": 159,
+      "actual_parent_material_ring": 0,
+      "axis": 718
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.8652025910602782,
+      "actual_parent_axis": 159,
+      "actual_parent_material_ring": 0,
+      "axis": 719
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.8301236460532458,
+      "actual_parent_axis": 160,
+      "actual_parent_material_ring": 0,
+      "axis": 720
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.8718273861309406,
+      "actual_parent_axis": 160,
+      "actual_parent_material_ring": 0,
+      "axis": 721
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.8605637009039305,
+      "actual_parent_axis": 160,
+      "actual_parent_material_ring": 0,
+      "axis": 722
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.81931598120708,
+      "actual_parent_axis": 161,
+      "actual_parent_material_ring": 0,
+      "axis": 723
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.7964331625764214,
+      "actual_parent_axis": 161,
+      "actual_parent_material_ring": 0,
+      "axis": 724
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.8264153213259701,
+      "actual_parent_axis": 161,
+      "actual_parent_material_ring": 0,
+      "axis": 725
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.8444689640381573,
+      "actual_parent_axis": 162,
+      "actual_parent_material_ring": 0,
+      "axis": 726
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.81827623929885,
+      "actual_parent_axis": 162,
+      "actual_parent_material_ring": 0,
+      "axis": 727
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.8452747010236938,
+      "actual_parent_axis": 162,
+      "actual_parent_material_ring": 0,
+      "axis": 728
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.8826492997105024,
+      "actual_parent_axis": 162,
+      "actual_parent_material_ring": 0,
+      "axis": 729
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.8721530871100304,
+      "actual_parent_axis": 162,
+      "actual_parent_material_ring": 0,
+      "axis": 730
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.904966082557616,
+      "actual_parent_axis": 163,
+      "actual_parent_material_ring": 0,
+      "axis": 731
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.8878636794282085,
+      "actual_parent_axis": 163,
+      "actual_parent_material_ring": 0,
+      "axis": 732
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.9174192803813006,
+      "actual_parent_axis": 163,
+      "actual_parent_material_ring": 0,
+      "axis": 733
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 164,
+      "actual_parent_material_ring": 0,
+      "axis": 734
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.9388782558944632,
+      "actual_parent_axis": 164,
+      "actual_parent_material_ring": 0,
+      "axis": 735
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 164,
+      "actual_parent_material_ring": 0,
+      "axis": 736
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 12,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 164,
+      "actual_parent_material_ring": 0,
+      "axis": 737
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.8573559174628886,
+      "actual_parent_axis": 200,
+      "actual_parent_material_ring": 0,
+      "axis": 871
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.8359181498663475,
+      "actual_parent_axis": 200,
+      "actual_parent_material_ring": 0,
+      "axis": 872
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.8991901218629261,
+      "actual_parent_axis": 200,
+      "actual_parent_material_ring": 0,
+      "axis": 873
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.8869729792140442,
+      "actual_parent_axis": 200,
+      "actual_parent_material_ring": 0,
+      "axis": 874
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.8275201807047317,
+      "actual_parent_axis": 201,
+      "actual_parent_material_ring": 0,
+      "axis": 875
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.8679158575964219,
+      "actual_parent_axis": 201,
+      "actual_parent_material_ring": 0,
+      "axis": 876
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.8897216656384271,
+      "actual_parent_axis": 201,
+      "actual_parent_material_ring": 0,
+      "axis": 877
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 202,
+      "actual_parent_material_ring": 0,
+      "axis": 878
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 202,
+      "actual_parent_material_ring": 0,
+      "axis": 879
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 202,
+      "actual_parent_material_ring": 0,
+      "axis": 880
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 202,
+      "actual_parent_material_ring": 0,
+      "axis": 881
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 202,
+      "actual_parent_material_ring": 0,
+      "axis": 882
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.9328685888951653,
+      "actual_parent_axis": 203,
+      "actual_parent_material_ring": 0,
+      "axis": 883
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.9159943488805606,
+      "actual_parent_axis": 203,
+      "actual_parent_material_ring": 0,
+      "axis": 884
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 203,
+      "actual_parent_material_ring": 0,
+      "axis": 885
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 203,
+      "actual_parent_material_ring": 0,
+      "axis": 886
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 203,
+      "actual_parent_material_ring": 0,
+      "axis": 887
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.9132219824743888,
+      "actual_parent_axis": 204,
+      "actual_parent_material_ring": 0,
+      "axis": 888
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 204,
+      "actual_parent_material_ring": 0,
+      "axis": 889
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 204,
+      "actual_parent_material_ring": 0,
+      "axis": 890
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 204,
+      "actual_parent_material_ring": 0,
+      "axis": 891
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 204,
+      "actual_parent_material_ring": 0,
+      "axis": 892
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.8883986349931965,
+      "actual_parent_axis": 205,
+      "actual_parent_material_ring": 0,
+      "axis": 893
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 205,
+      "actual_parent_material_ring": 0,
+      "axis": 894
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 205,
+      "actual_parent_material_ring": 0,
+      "axis": 895
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 205,
+      "actual_parent_material_ring": 0,
+      "axis": 896
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 206,
+      "actual_parent_material_ring": 0,
+      "axis": 897
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 206,
+      "actual_parent_material_ring": 0,
+      "axis": 898
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 206,
+      "actual_parent_material_ring": 0,
+      "axis": 899
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 206,
+      "actual_parent_material_ring": 0,
+      "axis": 900
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 24,
+      "actual_original_birth": 0.94,
+      "actual_parent_axis": 206,
+      "actual_parent_material_ring": 0,
+      "axis": 901
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 6,
+      "actual_original_birth": 0.4885571652995752,
+      "actual_parent_axis": 1016,
+      "actual_parent_material_ring": 1,
+      "axis": 1017
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 6,
+      "actual_original_birth": 0.49771790499465235,
+      "actual_parent_axis": 1016,
+      "actual_parent_material_ring": 0,
+      "axis": 1018
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 6,
+      "actual_original_birth": 0.5001174545439392,
+      "actual_parent_axis": 1016,
+      "actual_parent_material_ring": 1,
+      "axis": 1019
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 6,
+      "actual_original_birth": 0.49481322326492283,
+      "actual_parent_axis": 1016,
+      "actual_parent_material_ring": 2,
+      "axis": 1020
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 6,
+      "actual_original_birth": 0.48958185244174873,
+      "actual_parent_axis": 1021,
+      "actual_parent_material_ring": 1,
+      "axis": 1022
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 6,
+      "actual_original_birth": 0.4882037770765985,
+      "actual_parent_axis": 1021,
+      "actual_parent_material_ring": 0,
+      "axis": 1023
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 6,
+      "actual_original_birth": 0.4774402927462928,
+      "actual_parent_axis": 1021,
+      "actual_parent_material_ring": 1,
+      "axis": 1024
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 6,
+      "actual_original_birth": 0.494921178712755,
+      "actual_parent_axis": 1021,
+      "actual_parent_material_ring": 1,
+      "axis": 1025
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 6,
+      "actual_original_birth": 0.5141396773746745,
+      "actual_parent_axis": 1146,
+      "actual_parent_material_ring": 0,
+      "axis": 1147
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 6,
+      "actual_original_birth": 0.5076843952448681,
+      "actual_parent_axis": 1146,
+      "actual_parent_material_ring": 1,
+      "axis": 1148
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 6,
+      "actual_original_birth": 0.5023587437325169,
+      "actual_parent_axis": 1146,
+      "actual_parent_material_ring": 1,
+      "axis": 1149
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 6,
+      "actual_original_birth": 0.49781212505340494,
+      "actual_parent_axis": 1146,
+      "actual_parent_material_ring": 2,
+      "axis": 1150
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 6,
+      "actual_original_birth": 0.3870172301434537,
+      "actual_parent_axis": 3542,
+      "actual_parent_material_ring": 1,
+      "axis": 3543
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 6,
+      "actual_original_birth": 0.3870172301434537,
+      "actual_parent_axis": 3542,
+      "actual_parent_material_ring": 3,
+      "axis": 3544
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 6,
+      "actual_original_birth": 0.3870172301434537,
+      "actual_parent_axis": 3542,
+      "actual_parent_material_ring": 4,
+      "axis": 3545
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.35032643019132714,
+      "actual_parent_axis": 33,
+      "actual_parent_material_ring": 8,
+      "axis": 3546
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.39556489819378826,
+      "actual_parent_axis": 34,
+      "actual_parent_material_ring": 7,
+      "axis": 3551
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.40854704373343215,
+      "actual_parent_axis": 34,
+      "actual_parent_material_ring": 9,
+      "axis": 3555
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.4441071329753904,
+      "actual_parent_axis": 35,
+      "actual_parent_material_ring": 7,
+      "axis": 3559
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.45438192301961616,
+      "actual_parent_axis": 35,
+      "actual_parent_material_ring": 10,
+      "axis": 3563
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.3998649467425324,
+      "actual_parent_axis": 36,
+      "actual_parent_material_ring": 7,
+      "axis": 3568
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.41016460643514835,
+      "actual_parent_axis": 36,
+      "actual_parent_material_ring": 8,
+      "axis": 3572
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.39947958879259254,
+      "actual_parent_axis": 37,
+      "actual_parent_material_ring": 7,
+      "axis": 3577
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.41576627824439605,
+      "actual_parent_axis": 37,
+      "actual_parent_material_ring": 11,
+      "axis": 3582
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.4399172229586837,
+      "actual_parent_axis": 38,
+      "actual_parent_material_ring": 6,
+      "axis": 3586
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.4506932662126856,
+      "actual_parent_axis": 38,
+      "actual_parent_material_ring": 9,
+      "axis": 3590
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.37813336317673507,
+      "actual_parent_axis": 41,
+      "actual_parent_material_ring": 6,
+      "axis": 3599
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.3905477983473776,
+      "actual_parent_axis": 41,
+      "actual_parent_material_ring": 9,
+      "axis": 3604
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.3536916213456356,
+      "actual_parent_axis": 42,
+      "actual_parent_material_ring": 5,
+      "axis": 3609
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.36676540350580344,
+      "actual_parent_axis": 42,
+      "actual_parent_material_ring": 9,
+      "axis": 3613
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.4293084668166012,
+      "actual_parent_axis": 43,
+      "actual_parent_material_ring": 6,
+      "axis": 3617
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.39797175833643694,
+      "actual_parent_axis": 44,
+      "actual_parent_material_ring": 6,
+      "axis": 3621
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.41165114007663073,
+      "actual_parent_axis": 44,
+      "actual_parent_material_ring": 10,
+      "axis": 3626
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.4365185262297801,
+      "actual_parent_axis": 46,
+      "actual_parent_material_ring": 4,
+      "axis": 3639
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.4501406238783161,
+      "actual_parent_axis": 46,
+      "actual_parent_material_ring": 8,
+      "axis": 3643
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.4354846937740457,
+      "actual_parent_axis": 49,
+      "actual_parent_material_ring": 8,
+      "axis": 3667
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.44381534250026583,
+      "actual_parent_axis": 50,
+      "actual_parent_material_ring": 7,
+      "axis": 3672
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.4042098559143089,
+      "actual_parent_axis": 51,
+      "actual_parent_material_ring": 7,
+      "axis": 3677
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.4192132122767919,
+      "actual_parent_axis": 51,
+      "actual_parent_material_ring": 11,
+      "axis": 3681
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.43993247169267874,
+      "actual_parent_axis": 52,
+      "actual_parent_material_ring": 7,
+      "axis": 3686
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.4081727779298924,
+      "actual_parent_axis": 57,
+      "actual_parent_material_ring": 7,
+      "axis": 3727
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.41595394534988817,
+      "actual_parent_axis": 57,
+      "actual_parent_material_ring": 9,
+      "axis": 3731
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.42341970281693764,
+      "actual_parent_axis": 58,
+      "actual_parent_material_ring": 8,
+      "axis": 3736
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.43555723101307003,
+      "actual_parent_axis": 58,
+      "actual_parent_material_ring": 11,
+      "axis": 3740
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.44217181301519526,
+      "actual_parent_axis": 208,
+      "actual_parent_material_ring": 1,
+      "axis": 4744
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.42778826376530144,
+      "actual_parent_axis": 1021,
+      "actual_parent_material_ring": 1,
+      "axis": 10199
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.4397250419255746,
+      "actual_parent_axis": 1021,
+      "actual_parent_material_ring": 2,
+      "axis": 10203
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 28,
+      "actual_original_birth": 0.5674941501055738,
+      "actual_parent_axis": 19,
+      "actual_parent_material_ring": 0,
+      "axis": 13027
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 28,
+      "actual_original_birth": 0.5511188077193029,
+      "actual_parent_axis": 19,
+      "actual_parent_material_ring": 0,
+      "axis": 13028
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 28,
+      "actual_original_birth": 0.5887626717151493,
+      "actual_parent_axis": 19,
+      "actual_parent_material_ring": 0,
+      "axis": 13029
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 28,
+      "actual_original_birth": 0.6147683013841132,
+      "actual_parent_axis": 19,
+      "actual_parent_material_ring": 0,
+      "axis": 13030
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 28,
+      "actual_original_birth": 0.5873066088333121,
+      "actual_parent_axis": 19,
+      "actual_parent_material_ring": 0,
+      "axis": 13031
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 14,
+      "actual_original_birth": 0.6572042487303913,
+      "actual_parent_axis": 25,
+      "actual_parent_material_ring": 0,
+      "axis": 13063
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 14,
+      "actual_original_birth": 0.6983664866968158,
+      "actual_parent_axis": 25,
+      "actual_parent_material_ring": 0,
+      "axis": 13064
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 14,
+      "actual_original_birth": 0.7272401099390242,
+      "actual_parent_axis": 25,
+      "actual_parent_material_ring": 0,
+      "axis": 13065
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 14,
+      "actual_original_birth": 0.7183577793396994,
+      "actual_parent_axis": 25,
+      "actual_parent_material_ring": 0,
+      "axis": 13066
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 14,
+      "actual_original_birth": 0.7505673281230159,
+      "actual_parent_axis": 25,
+      "actual_parent_material_ring": 0,
+      "axis": 13067
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 14,
+      "actual_original_birth": 0.7282054240232112,
+      "actual_parent_axis": 25,
+      "actual_parent_material_ring": 0,
+      "axis": 13068
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 14,
+      "actual_original_birth": 0.723175630369407,
+      "actual_parent_axis": 25,
+      "actual_parent_material_ring": 0,
+      "axis": 13069
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 28,
+      "actual_original_birth": 0.7379753931260877,
+      "actual_parent_axis": 31,
+      "actual_parent_material_ring": 0,
+      "axis": 13088
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 28,
+      "actual_original_birth": 0.7607636187460483,
+      "actual_parent_axis": 31,
+      "actual_parent_material_ring": 0,
+      "axis": 13089
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 28,
+      "actual_original_birth": 0.8121928563717357,
+      "actual_parent_axis": 31,
+      "actual_parent_material_ring": 0,
+      "axis": 13090
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 28,
+      "actual_original_birth": 0.7898441471489526,
+      "actual_parent_axis": 31,
+      "actual_parent_material_ring": 0,
+      "axis": 13091
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 28,
+      "actual_original_birth": 0.800950844080669,
+      "actual_parent_axis": 31,
+      "actual_parent_material_ring": 0,
+      "axis": 13092
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 32,
+      "actual_parent_material_ring": 4,
+      "axis": 17862
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 32,
+      "actual_parent_material_ring": 8,
+      "axis": 17867
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 33,
+      "actual_parent_material_ring": 5,
+      "axis": 17872
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 34,
+      "actual_parent_material_ring": 5,
+      "axis": 17879
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 35,
+      "actual_parent_material_ring": 5,
+      "axis": 17886
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 36,
+      "actual_parent_material_ring": 6,
+      "axis": 17893
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 37,
+      "actual_parent_material_ring": 7,
+      "axis": 17900
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 38,
+      "actual_parent_material_ring": 3,
+      "axis": 17906
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 38,
+      "actual_parent_material_ring": 7,
+      "axis": 17912
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 39,
+      "actual_parent_material_ring": 4,
+      "axis": 17917
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 39,
+      "actual_parent_material_ring": 6,
+      "axis": 17922
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 41,
+      "actual_parent_material_ring": 6,
+      "axis": 17934
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 42,
+      "actual_parent_material_ring": 6,
+      "axis": 17939
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 43,
+      "actual_parent_material_ring": 5,
+      "axis": 17944
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 44,
+      "actual_parent_material_ring": 4,
+      "axis": 17951
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 46,
+      "actual_parent_material_ring": 7,
+      "axis": 17963
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 49,
+      "actual_parent_material_ring": 6,
+      "axis": 17981
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 50,
+      "actual_parent_material_ring": 6,
+      "axis": 17986
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 51,
+      "actual_parent_material_ring": 4,
+      "axis": 17993
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 51,
+      "actual_parent_material_ring": 8,
+      "axis": 17999
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 52,
+      "actual_parent_material_ring": 6,
+      "axis": 18005
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 57,
+      "actual_parent_material_ring": 5,
+      "axis": 18035
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 58,
+      "actual_parent_material_ring": 3,
+      "axis": 18042
+    },
+    {
+      "actual_finite_geometry_rows": 0,
+      "actual_inherited_true_parent_rows": 5,
+      "actual_original_birth": 0.47,
+      "actual_parent_axis": 58,
+      "actual_parent_material_ring": 6,
+      "axis": 18048
+    }
+  ],
+  "actual_unchanged_prior_flow_rows": 499484,
+  "actual_visible_material_rows": 30506,
+  "actual_visible_source_faces": 30478,
+  "members": {
+    "AxisBirth.f32le": {
+      "bytes": 2119960,
+      "sha256": "8b3f4fedb0804a73ff776ed4ccbeb439ffed8abeb70fb583d4c32b790ebb881a"
+    },
+    "Flow.f32le": {
+      "bytes": 6359880,
+      "sha256": "8a07c03435ed5976d70e3988490fcfe967e8f0be317338a13bb3203d490cf809"
+    },
+    "GrainProjectorDiagonal.f32le": {
+      "bytes": 6359880,
+      "sha256": "2f7a2e267f8c460da60bd8c2d3b07fd4a20a3fcfda7194a9f4a3f4e8f6aade84"
+    },
+    "GrainProjectorOffDiagonal.f32le": {
+      "bytes": 6359880,
+      "sha256": "0ad273fe3fec5efdcc2e6b4afea35d87540daebf6127d9eaf2c9a78331c21bff"
+    },
+    "RootSite.f32le": {
+      "bytes": 2119960,
+      "sha256": "ec059af2a3aca8b3141a3ff285d71ce487f6d812ed79002409f7a5880f0fdeea"
+    },
+    "SourceOrder.f32le": {
+      "bytes": 2119960,
+      "sha256": "1acd22073589d6324a64390a74a8e203fbb85a5cc4900c081ebfde425a2874ac"
+    }
+  },
+  "schema": "anuxeve.ginkgo.dec28.actual_0345_larger_geometry_bound_bark_metrics",
+  "scope": "Actual current larger .345 Ginkgo metric grain lines from true material ring/loft geometry, including actual living root/base geometry. Actual current source birth and order bound by original real axis onset/parent hierarchy; unchanged outside currently visible material. Symmetric sign-invariant compact projector fields. No native graph, visual or continuous-age acceptance yet."
+}

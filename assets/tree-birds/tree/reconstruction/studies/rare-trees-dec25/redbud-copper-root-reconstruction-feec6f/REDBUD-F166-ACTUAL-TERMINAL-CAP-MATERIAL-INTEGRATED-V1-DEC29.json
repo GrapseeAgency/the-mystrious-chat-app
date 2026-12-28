@@ -1,0 +1,136 @@
+{
+  "actualArraySHA256": {
+    "actor_clocks_birth_open_exit_drop_end_scale_reach_seat": "da4592411de847d7ece8451b7842b7b8c33b32d02fcb43d96556dac2de620d7c",
+    "actor_dry_tint": "bd746b493f586b0b8da96b9b66eb053c20c8e5ef151d5a0945970affa853a86c",
+    "actor_exact_morph_mesh_index": "5e30e0d693c0cafb5892f697d3d4d538be472304ab14ec7405bc77954468f3df",
+    "actor_fold": "b5da15b00393dd34ba71c06b5728d8dc5977fe63397deec920b61aebc024a82a",
+    "actor_group": "b9b55bd9422e8f1e9f03f5df3ba4c50ab78df421ffeb0dd3fa15520ed970f6f9",
+    "actor_matrix": "81d98de29a7250b2d62c8681271690748014d84c258f886fad3f9d9b08ba0cf9",
+    "actor_opening_tint": "b5da15b00393dd34ba71c06b5728d8dc5977fe63397deec920b61aebc024a82a",
+    "actor_original_group_index": "2698699e624c3b2cae20e4d292d647ed184f5341d10759884551157a30ef91b0",
+    "actor_receipt_index": "ea76907e2f45c7a994426d0c288ec67d2818425c875437d45f5f99798d8a77b1",
+    "bark_current_axial": "99ac153265fcf3678e614fa0fbdf94257ffd73ab799d89789613b0c9daa0a582",
+    "bark_root": "ef54485e5dc1480920d8566a95466bbcc74e8700a1b21b17b1ddee3801bda33d",
+    "bark_span": "58746ad05bfd2957217052a6da58aaf58b3f2c24d111d834fec9285ecca09de5",
+    "bark_start": "1d3214fd2e230c65f702ff7f52f711ccc3cb438a5c009e0589a04332ad17faea",
+    "donor_body_tint": "5732b398d760d68256038bbabb52bd6f9bef4aa32351f11d551f58dfecde2583",
+    "donor_faces": "37395f1cb85bc6adeaa2948de7bff6ca3a85d72f9c95a5deaf573c19ee568b54",
+    "donor_fold": "b04921a7e18aecc70b9c848d5a9c3b4cc5321926afe8ecd16073b9b3e2f97967",
+    "donor_material_tissue": "f56ad6c4c641fa5e080b338807d678ffef7ab4c6acc4cccf27e21abbece3581d",
+    "donor_offsets": "cdefa828280842826933623402c4ea5ab7fdd02edf3e79e402cf5e15484dc883",
+    "donor_open": "c7c122e6760105f0c171b3287247a6d736de9722fc9ef347117ca4b6a27d6eb8",
+    "exact_unique_morph_weights": "17bcac12fa1fe91a299c9aad773a2907bc34f3b9d862d226d95c46c249882812",
+    "terrain_offsets": "3fe656d50da84f44a23d8d5e33f790b2b10d29c30eca6ca160bb71b7a376d890",
+    "terrain_vertices": "c14e509882664a34a15439e716d766c4d39654f6d7ebb00d1f83666a608f8ddb",
+    "terrain_xyz": "543f0799fe2ef141b49f39a1a0871ebe2848c7b387d5f40b8c224189a7d9849b",
+    "wood_face_ids": "8a31c99bebd0a5c1dece406a9b06e4741ea1a99f70d9536b541eb6f29be658f1",
+    "wood_material": "6abd9c66478497ce7f120dfc7b3e8a3693950abf6f8e37d72f25665c3919c43a",
+    "wood_offsets": "5376ea1b12694e5ffc0e29b1c3ac74bacc66960a9881feac19be5f2268976906",
+    "wood_original_face_end": "24bc4758c51b03539fa0845dd2a307d0f83d848b3c873bdc088542a3ba21f0fc",
+    "wood_original_face_start": "20caa6a7fb16f3e9f3b4f2a70da5213ba9bbfaa05e037d940708f73a5316d158",
+    "wood_original_ids": "f729a00cc5485d5fc702073bec1281297497d4dd52e400b8218d5a95ba2e8a95",
+    "wood_poly_vertices": "2ce3b8f8f637619a8b200908f73920fd086442658c9b72623daea5ee5baa518f",
+    "wood_xyz": "268b25a25a20af9fbbcc7d87e6485f60f5be5b0a8a84a6c259a96ea4e913519e"
+  },
+  "actualNewBundleBytes": 1486760,
+  "actualNewBundleSHA256": "eb559887cf083f82b5b9131b0ef7202791711df398cfc73e6e2138fb5913fe32",
+  "actualNewCapFaceCount": 18,
+  "actualNewCapVertexCount": 13,
+  "actualOriginalBarkFieldProof": {
+    "bark_current_axial": {
+      "actualNewActualSectorRowsSHA256": "2e1e68ae9bdace93f2d97ccd3feb64da4a465fe02aef333b39a61e0a2ea4c49e",
+      "actualOriginalRowsExact": true,
+      "actualRange": [
+        -0.07719571143388748,
+        4.208817481994629
+      ]
+    },
+    "bark_root": {
+      "actualNewActualSectorRowsSHA256": "7955cb2de90dd9efc6df9fdbf5f5d10c114f4135a9a6b52db1003be749e32f7a",
+      "actualOriginalRowsExact": true,
+      "actualRange": [
+        0.0,
+        0.0
+      ]
+    },
+    "bark_span": {
+      "actualNewActualSectorRowsSHA256": "32f0771bf6d0f2bc0a5d500c4ec7bde287610c2eed982635042e9297e91a2039",
+      "actualOriginalRowsExact": true,
+      "actualRange": [
+        94.0,
+        94.0
+      ]
+    },
+    "bark_start": {
+      "actualNewActualSectorRowsSHA256": "69ac79ecba914ead38b3a0de383d8402c4e7844a3766a786c9c49188d575977c",
+      "actualOriginalRowsExact": true,
+      "actualRange": [
+        151.0,
+        151.0
+      ]
+    }
+  },
+  "actualOriginalCapFaceID": 32894,
+  "actualOriginalCapMaterialClock": [
+    1,
+    108.0,
+    674.0
+  ],
+  "actualOriginalCapSourceReceiptSHA256": "55664531c1783a48e585714b3644fc0dd68feb228fd327b7404f5ffc50d77137",
+  "actualOriginalMaterialBundleSHA256": "e0f0ffce71c96669a085a2f525b7653e190844c5ced34d35c1a0e1b289a5026e",
+  "actualTrueActorHostSourceUpdates": [
+    {
+      "actualChangedHostDisplacementM": 0.0,
+      "originalGroup": "age-fill leaf",
+      "originalGroupIndex": 96,
+      "payloadRowIndex": 56
+    },
+    {
+      "actualChangedHostDisplacementM": 0.0,
+      "originalGroup": "age-fill leaf",
+      "originalGroupIndex": 97,
+      "payloadRowIndex": 57
+    },
+    {
+      "actualChangedHostDisplacementM": 0.0005074309734615899,
+      "originalGroup": "age-fill leaf",
+      "originalGroupIndex": 98,
+      "payloadRowIndex": 58
+    },
+    {
+      "actualChangedHostDisplacementM": 0.0,
+      "originalGroup": "juvenile node leaf",
+      "originalGroupIndex": 285,
+      "payloadRowIndex": 558
+    },
+    {
+      "actualChangedHostDisplacementM": 0.0,
+      "originalGroup": "juvenile node leaf",
+      "originalGroupIndex": 286,
+      "payloadRowIndex": 559
+    },
+    {
+      "actualChangedHostDisplacementM": 0.0,
+      "originalGroup": "juvenile node leaf",
+      "originalGroupIndex": 287,
+      "payloadRowIndex": 560
+    },
+    {
+      "actualChangedHostDisplacementM": 0.0,
+      "originalGroup": "juvenile node leaf",
+      "originalGroupIndex": 288,
+      "payloadRowIndex": 561
+    },
+    {
+      "actualChangedHostDisplacementM": 0.0,
+      "originalGroup": "juvenile node leaf",
+      "originalGroupIndex": 289,
+      "payloadRowIndex": 562
+    }
+  ],
+  "actualUnrelatedOriginalActorDonorTerrainExact": true,
+  "continuousMatureActorsNativeAndOpticsPending": true,
+  "kind": "Actual f166 source locally-qualified original terminal cap plus measured leaf host update integrated original raw material payload, held bridge excluded",
+  "nativeStarted": false,
+  "priorHeldBridgeNotApplied": true
+}

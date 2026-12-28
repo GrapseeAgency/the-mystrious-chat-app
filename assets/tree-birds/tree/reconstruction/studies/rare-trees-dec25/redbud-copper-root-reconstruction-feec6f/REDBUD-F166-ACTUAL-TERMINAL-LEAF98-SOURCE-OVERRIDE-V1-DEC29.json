@@ -1,0 +1,28 @@
+{
+  "actualActorPayloadIndex": 58,
+  "actualArraySHA256": {
+    "actual_actor_local_override_xyz": "814aed26e2ea0114516e3400e9ee5d297ba0431cf58009e4955b57edf26e9d68",
+    "actual_actor_payload_index": "ede2d8b56206c63b527986f4a6058aff91d29e810acd8f7b5f653141625b5b0d",
+    "actual_original_actor_matrix": "9e8baa4f4a6645494c423f1f6b1da6f6aebf524a4a5512ade47b6a411fa36b3d",
+    "actual_original_donor_body_tint": "5732b398d760d68256038bbabb52bd6f9bef4aa32351f11d551f58dfecde2583",
+    "actual_original_donor_faces": "37395f1cb85bc6adeaa2948de7bff6ca3a85d72f9c95a5deaf573c19ee568b54",
+    "actual_original_donor_material_tissue": "f56ad6c4c641fa5e080b338807d678ffef7ab4c6acc4cccf27e21abbece3581d",
+    "actual_original_donor_offsets": "cdefa828280842826933623402c4ea5ab7fdd02edf3e79e402cf5e15484dc883"
+  },
+  "actualIntegratedTerminalMaterialBundleSHA256": "eb559887cf083f82b5b9131b0ef7202791711df398cfc73e6e2138fb5913fe32",
+  "actualLocal64BitToNative32MaxErrorM": 4.636958146830157e-09,
+  "actualLocalSourceQualificationSHA256": "1514637c216f644f25a81a6f86ed8e05b728308e17ffc96dc06b51ecefd02f8b",
+  "actualOriginalSharedMeshIndex": 0,
+  "actualOriginalSourceActorGroupAndIndex": [
+    "age-fill leaf",
+    98
+  ],
+  "actualOverrideBundleBytes": 52472,
+  "actualOverrideBundleSHA256": "8cbae86ae52dccf0eb53308ab1bad877eb6bfbfb25eae1d83c678e4d0d5ded05",
+  "actualOverrideVertexCount": 2039,
+  "actualPreservedPriorContactHoldSHA256": "3e53045fd90eff7c5d64ffdeb827c1d0c5044fa2509600b57bbdf77c5dcbac0e",
+  "float32NativeContactNotVerified": true,
+  "kind": "Actual qualified f166 leaf98 isolated donor source override, explicitly not native; original base payload unaltered",
+  "nativeStarted": false,
+  "requiresDistinctNativeActorOverrideBeforeAllocation": true
+}

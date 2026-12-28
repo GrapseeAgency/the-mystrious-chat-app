@@ -1,0 +1,331 @@
+{
+  "scope": "New five compact complete closed adult bipinnate source leaf donors, anchored on exact formerly measured variant morphology counts/lengths. Botanical species asymmetrical leaflets, no old native mesh restoration. Source templates only; canopy physical actor seating and full distal neighbor geometry/optical acceptance separate.",
+  "source_hashes": {
+    "persian-silk-tree/v4-structural-clean-native-source/persian-silk-tree-native-v4-living-junctions.author.json": "0a3e26294e3e515e4f386295730d66b7a4dd160e7cdacc31755472db6c856dbe",
+    "persian-silk-tree/specimen.json": "33ab9d24ab8fcbfc092c5dd90f73427e82f6cca03d02cd85b7dd24c75d473b67"
+  },
+  "source_botanical_reference": "https://w3.biosci.utexas.edu/prc/K12/pages/Albizia%20julibrissin.html (A.C. Gibson: adult pulvinus, craterlike nectary, eccentric cleaver leaflets)",
+  "actual_source_pass": true,
+  "actual_component_parent_holds": [],
+  "actual_archive_sha256": "43cd810e756e7b5c5f3bad2173a645c23fb18a4465e082d4bf8e337295f76f85",
+  "actual_archive_bytes": 3203782,
+  "actual_source_array_hashes": {
+    "donor_2_vertices": "a5f2a97913efedadfd11df9d4227c9910f9b61760d34f2838b8566e3dc741478",
+    "donor_2_triangles": "0e8c2360da8f4a3aa1cf614ad07cb2dc9874d4c94d9e737206415b7e18f96e7d",
+    "donor_2_material_indices": "a73abea14b19fe8213df8d2b5b20f29c170e4d3f820329fc15f00cfa7e5274b8",
+    "donor_2_group_ranges": "fa854152c65cdfea334c123ec006e9fd1cf585c1afba48f1f5a3b16651028c78",
+    "donor_2_group_roles": "09c0c0cfbc167c2322bf09b35a2b183a1dff10fb1830d7a776e6a68cf7f1caa6",
+    "donor_3_vertices": "be64c99679c71d1a49a1eadfed5310af6963908af7187da8226a476c97a4162d",
+    "donor_3_triangles": "f482423995f78caee4d2c012e42b81c349a4788d9f32ba51079d31916b91e3eb",
+    "donor_3_material_indices": "aa2a03f0548bdb6305bb84a3fa0c684d400164a0e335583098675116babbe5e8",
+    "donor_3_group_ranges": "89af049d5bb519e5a8f65d3933aa3ff574d56b74ba5051388abb842514fa789f",
+    "donor_3_group_roles": "be88ec244998393af396d7ade04642d6ae42665a5e37abaadbd0cade3e5a5609",
+    "donor_4_vertices": "ec15951968f632c3eeb9dde77cfb538a810bb21ce5d9d38f38602f9874fda173",
+    "donor_4_triangles": "bded55039896bd2d0a1561b1c4183c0accdd4c06948f3e09071995617898f084",
+    "donor_4_material_indices": "6964231185a728c5b6006ffc63ffc4af995492bbeab9d30873c726e4fa020fc6",
+    "donor_4_group_ranges": "6ff01bd85de975150729902cbc2c5379e64a8f584d30c38c0e50caec0042aa00",
+    "donor_4_group_roles": "ddf80ad2cf09d68f894a2233c8e71f62d9a69fa0e68e08e34cbf14af9892c4f7",
+    "donor_5_vertices": "11cd8a8a883f3c9c78e804de873be1615c3fee3c9c61b1c914f7f2d1edef512d",
+    "donor_5_triangles": "029bb51f1888a3d91de0a125fda493f27baff7a240a0acf7e9cdcf1912513093",
+    "donor_5_material_indices": "c8ffa2b84d495378ccf749bb0325faf4fb90ac5b48f982baf1f1446fcca049f3",
+    "donor_5_group_ranges": "cd9afb54f6e251c41dfb778721d5e8c355c7dd60982a6f3513314064ab8d9a50",
+    "donor_5_group_roles": "b80bdcba5f848b4bc7f69ed1669b919c50d3f7566373a3ebce69182510909d62",
+    "donor_6_vertices": "2b1e8f026c66875df56e490f08e44f94b76327918d3555055ba23430cd10a891",
+    "donor_6_triangles": "bdd3a41a34cfd28acac1c053e2549f7900dc0afb91f288768ca56090ecc9a3fc",
+    "donor_6_material_indices": "c5e533993737f9dda5aee613c28716f1f391253611acd8e1973133afd43520ce",
+    "donor_6_group_ranges": "8650ed1c9bef0e7bc67a150221117301fe3b5617cb9a877fdf41b26ba90bb7a5",
+    "donor_6_group_roles": "b674b4d22d81e31b56326e8da2585d8b40ffd61708956fee75de5e54c5929a9e"
+  },
+  "rows": [
+    {
+      "variant": 2,
+      "actual_prior_species_variant_traits": {
+        "pinna_pairs": 8,
+        "leaflet_pairs_per_pinna": 20,
+        "rachis_length_m": 0.24609389513306773
+      },
+      "actual_fresh_donor_leaflet_count": 640,
+      "actual_pinna_count": 16,
+      "actual_closed_component_count": 1298,
+      "actual_vertices": 34515,
+      "actual_triangles": 63838,
+      "actual_min_triangle_area_m2": 7.097390730681497e-11,
+      "actual_lamina_area_both_sides_m2": 0.01076322142034769,
+      "actual_base_petiolar_radius_m": 0.0014765633707984065,
+      "actual_fresh_pulvinus_dimensions_m": [
+        0.008,
+        0.005
+      ],
+      "actual_fresh_extrafloral_nectary_diameter_m": 0.00224,
+      "actual_component_parent_material_contacts": {
+        "nectary to exact primary petiole": [
+          1,
+          210,
+          1
+        ],
+        "pinna to exact main rachis": [
+          16,
+          2691,
+          16
+        ],
+        "petiolule to actual pinna material": [
+          640,
+          350786,
+          640
+        ],
+        "lamina to actual petiolule": [
+          640,
+          67888,
+          640
+        ]
+      },
+      "actual_donor_bounds_m": [
+        [
+          -0.08758030831813812,
+          -0.00010766333434730768,
+          -0.0020819215569645166
+        ],
+        [
+          0.08847136795520782,
+          0.24858905375003815,
+          0.03194376826286316
+        ]
+      ],
+      "actual_vertex_sha256": "a5f2a97913efedadfd11df9d4227c9910f9b61760d34f2838b8566e3dc741478",
+      "actual_triangle_sha256": "0e8c2360da8f4a3aa1cf614ad07cb2dc9874d4c94d9e737206415b7e18f96e7d",
+      "actual_material_sha256": "a73abea14b19fe8213df8d2b5b20f29c170e4d3f820329fc15f00cfa7e5274b8"
+    },
+    {
+      "variant": 3,
+      "actual_prior_species_variant_traits": {
+        "pinna_pairs": 10,
+        "leaflet_pairs_per_pinna": 24,
+        "rachis_length_m": 0.27151354338126227
+      },
+      "actual_fresh_donor_leaflet_count": 960,
+      "actual_pinna_count": 20,
+      "actual_closed_component_count": 1942,
+      "actual_vertices": 51595,
+      "actual_triangles": 95422,
+      "actual_min_triangle_area_m2": 3.962977862537187e-11,
+      "actual_lamina_area_both_sides_m2": 0.013702349737286568,
+      "actual_base_petiolar_radius_m": 0.0016290812602875737,
+      "actual_fresh_pulvinus_dimensions_m": [
+        0.008,
+        0.005
+      ],
+      "actual_fresh_extrafloral_nectary_diameter_m": 0.00224,
+      "actual_component_parent_material_contacts": {
+        "nectary to exact primary petiole": [
+          1,
+          210,
+          1
+        ],
+        "pinna to exact main rachis": [
+          20,
+          3797,
+          20
+        ],
+        "petiolule to actual pinna material": [
+          960,
+          524751,
+          960
+        ],
+        "lamina to actual petiolule": [
+          960,
+          97079,
+          960
+        ]
+      },
+      "actual_donor_bounds_m": [
+        [
+          -0.09837082028388977,
+          -0.0001187841480714269,
+          -0.0020819215569645166
+        ],
+        [
+          0.09890498965978622,
+          0.27153846621513367,
+          0.03193381056189537
+        ]
+      ],
+      "actual_vertex_sha256": "be64c99679c71d1a49a1eadfed5310af6963908af7187da8226a476c97a4162d",
+      "actual_triangle_sha256": "f482423995f78caee4d2c012e42b81c349a4788d9f32ba51079d31916b91e3eb",
+      "actual_material_sha256": "aa2a03f0548bdb6305bb84a3fa0c684d400164a0e335583098675116babbe5e8"
+    },
+    {
+      "variant": 4,
+      "actual_prior_species_variant_traits": {
+        "pinna_pairs": 8,
+        "leaflet_pairs_per_pinna": 19,
+        "rachis_length_m": 0.3897383088170823
+      },
+      "actual_fresh_donor_leaflet_count": 608,
+      "actual_pinna_count": 16,
+      "actual_closed_component_count": 1234,
+      "actual_vertices": 32819,
+      "actual_triangles": 60702,
+      "actual_min_triangle_area_m2": 1.7324255918715892e-10,
+      "actual_lamina_area_both_sides_m2": 0.027497923001646996,
+      "actual_base_petiolar_radius_m": 0.002338429852902494,
+      "actual_fresh_pulvinus_dimensions_m": [
+        0.008,
+        0.005
+      ],
+      "actual_fresh_extrafloral_nectary_diameter_m": 0.00224,
+      "actual_component_parent_material_contacts": {
+        "nectary to exact primary petiole": [
+          1,
+          210,
+          1
+        ],
+        "pinna to exact main rachis": [
+          16,
+          2635,
+          16
+        ],
+        "petiolule to actual pinna material": [
+          608,
+          321502,
+          608
+        ],
+        "lamina to actual petiolule": [
+          608,
+          63984,
+          608
+        ]
+      },
+      "actual_donor_bounds_m": [
+        [
+          -0.141479954123497,
+          -0.00017050615861080587,
+          -0.0022734154481440783
+        ],
+        [
+          0.141566202044487,
+          0.3898507356643677,
+          0.03291218727827072
+        ]
+      ],
+      "actual_vertex_sha256": "ec15951968f632c3eeb9dde77cfb538a810bb21ce5d9d38f38602f9874fda173",
+      "actual_triangle_sha256": "bded55039896bd2d0a1561b1c4183c0accdd4c06948f3e09071995617898f084",
+      "actual_material_sha256": "6964231185a728c5b6006ffc63ffc4af995492bbeab9d30873c726e4fa020fc6"
+    },
+    {
+      "variant": 5,
+      "actual_prior_species_variant_traits": {
+        "pinna_pairs": 9,
+        "leaflet_pairs_per_pinna": 24,
+        "rachis_length_m": 0.2983710832164374
+      },
+      "actual_fresh_donor_leaflet_count": 864,
+      "actual_pinna_count": 18,
+      "actual_closed_component_count": 1748,
+      "actual_vertices": 46447,
+      "actual_triangles": 85902,
+      "actual_min_triangle_area_m2": 6.719343137451261e-11,
+      "actual_lamina_area_both_sides_m2": 0.014897696673870087,
+      "actual_base_petiolar_radius_m": 0.0017902264992986244,
+      "actual_fresh_pulvinus_dimensions_m": [
+        0.008,
+        0.005
+      ],
+      "actual_fresh_extrafloral_nectary_diameter_m": 0.00224,
+      "actual_component_parent_material_contacts": {
+        "nectary to exact primary petiole": [
+          1,
+          210,
+          1
+        ],
+        "pinna to exact main rachis": [
+          18,
+          3147,
+          18
+        ],
+        "petiolule to actual pinna material": [
+          864,
+          471131,
+          864
+        ],
+        "lamina to actual petiolule": [
+          864,
+          86839,
+          864
+        ]
+      },
+      "actual_donor_bounds_m": [
+        [
+          -0.10719435662031174,
+          -0.00013053402653895319,
+          -0.0020819215569645166
+        ],
+        [
+          0.10790184885263443,
+          0.30282828211784363,
+          0.03218663111329079
+        ]
+      ],
+      "actual_vertex_sha256": "11cd8a8a883f3c9c78e804de873be1615c3fee3c9c61b1c914f7f2d1edef512d",
+      "actual_triangle_sha256": "029bb51f1888a3d91de0a125fda493f27baff7a240a0acf7e9cdcf1912513093",
+      "actual_material_sha256": "c8ffa2b84d495378ccf749bb0325faf4fb90ac5b48f982baf1f1446fcca049f3"
+    },
+    {
+      "variant": 6,
+      "actual_prior_species_variant_traits": {
+        "pinna_pairs": 9,
+        "leaflet_pairs_per_pinna": 20,
+        "rachis_length_m": 0.2875521752263779
+      },
+      "actual_fresh_donor_leaflet_count": 720,
+      "actual_pinna_count": 18,
+      "actual_closed_component_count": 1460,
+      "actual_vertices": 38815,
+      "actual_triangles": 71790,
+      "actual_min_triangle_area_m2": 8.673647911017213e-11,
+      "actual_lamina_area_both_sides_m2": 0.016241686418652534,
+      "actual_base_petiolar_radius_m": 0.0017253130513582673,
+      "actual_fresh_pulvinus_dimensions_m": [
+        0.008,
+        0.005
+      ],
+      "actual_fresh_extrafloral_nectary_diameter_m": 0.00224,
+      "actual_component_parent_material_contacts": {
+        "nectary to exact primary petiole": [
+          1,
+          210,
+          1
+        ],
+        "pinna to exact main rachis": [
+          18,
+          3161,
+          18
+        ],
+        "petiolule to actual pinna material": [
+          720,
+          392551,
+          720
+        ],
+        "lamina to actual petiolule": [
+          720,
+          75328,
+          720
+        ]
+      },
+      "actual_donor_bounds_m": [
+        [
+          -0.10323799401521683,
+          -0.00012580087059177458,
+          -0.0020819215569645166
+        ],
+        [
+          0.10384874045848846,
+          0.2911992371082306,
+          0.03211766108870506
+        ]
+      ],
+      "actual_vertex_sha256": "2b1e8f026c66875df56e490f08e44f94b76327918d3555055ba23430cd10a891",
+      "actual_triangle_sha256": "bdd3a41a34cfd28acac1c053e2549f7900dc0afb91f288768ca56090ecc9a3fc",
+      "actual_material_sha256": "c5e533993737f9dda5aee613c28716f1f391253611acd8e1973133afd43520ce"
+    }
+  ]
+}

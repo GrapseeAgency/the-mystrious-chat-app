@@ -1,0 +1,90 @@
+{
+  "files": [
+    {
+      "bytes": 8873,
+      "path": "floral_ap3_camellia_coherent_young_stage_source_dec28.py",
+      "sha256": "b380c4152496284452a2d56fb432222b55f5944ba6b8b04362ee1aed9ff6e973"
+    },
+    {
+      "bytes": 4725,
+      "path": "audit_floral_ap3_camellia_coherent_young_stage_dec28.py",
+      "sha256": "c061d372a3761ff54608eaa08dcdc12ab3a990740dcb66a182305be54eb2a480"
+    },
+    {
+      "bytes": 24790,
+      "path": "floral-ap3-camellia-coherent-young-stage-f85-dec28-proof.json",
+      "sha256": "5f4b05225c39041347a316e8e3557d2b5cea3e8ee73ecc1925640d44f04d6653"
+    },
+    {
+      "bytes": 53045,
+      "path": "floral-ap3-camellia-coherent-young-stage-f145-dec28-proof.json",
+      "sha256": "5fe2338554a8b0355fb6696adcad891ba89d2c219f2ba85f9789139b4dda6770"
+    },
+    {
+      "bytes": 118873,
+      "path": "floral-ap3-camellia-coherent-young-stage-f188-dec28-proof.json",
+      "sha256": "04dca4d16dc7115643ed982851e3a414577ca03321560704b36e897de3b1c30c"
+    },
+    {
+      "bytes": 3678,
+      "path": "floral-ap3-camellia-coherent-stage-f115-first-harness-held-dec28.log",
+      "sha256": "c433a7b17842e042ad6e3ad67836892cd3ac2b87ae485ca1d2514802a7661e34"
+    },
+    {
+      "bytes": 8890,
+      "path": "floral_ap3_camellia_coherent_young_stage_source_v2_dec28.py",
+      "sha256": "765978804f4fe65f6e0f3a6c38a63757cb1989bff4a1059185eb3845b3048beb"
+    },
+    {
+      "bytes": 4734,
+      "path": "audit_floral_ap3_camellia_coherent_young_stage_v2_dec28.py",
+      "sha256": "d1251ef59b6a067edaba8c334fb32c80109e4be7387547ea13548b104e9fbd40"
+    },
+    {
+      "bytes": 43929,
+      "path": "floral-ap3-camellia-coherent-young-stage-f115-v2-dec28-proof.json",
+      "sha256": "a0f621a80eafa6a628fd6fc9dba9ea2cf56ee2bcd77747e72929947a8b8cc3a0"
+    },
+    {
+      "bytes": 1293,
+      "path": "floral_ap3_camellia_pioneer_true_station_mount_dec28.py",
+      "sha256": "5a3646ef911484ec7ce9ed436878e06d888f4c0e8a749b3100c1b3db37deb4f5"
+    },
+    {
+      "bytes": 1700,
+      "path": "floral_ap3_camellia_pioneer_true_station_mount_v2_dec28.py",
+      "sha256": "450ddbf183db0dbab22fd249d80dfb3994743e7ee7c9fe669896e942d707ecce"
+    },
+    {
+      "bytes": 9086,
+      "path": "floral_ap3_camellia_coherent_young_stage_source_v4_dec28.py",
+      "sha256": "7b2d6fd8a7de616edca84ecd7a63a6f0967310d2972b6dcf17230b6b52c5a524"
+    },
+    {
+      "bytes": 4858,
+      "path": "audit_floral_ap3_camellia_coherent_young_stage_v4_dec28.py",
+      "sha256": "5e28fcc607137c73c4c80120d2baf6bc925f9e35dce2dd68ebe94cef6f2be055"
+    },
+    {
+      "bytes": 23272,
+      "path": "floral-ap3-camellia-coherent-young-stage-f85-v4-dec28-proof.json",
+      "sha256": "c31f8eafe25bea6ee3707367894c9e777d362780f63fd3301e50543252539572"
+    },
+    {
+      "bytes": 42623,
+      "path": "floral-ap3-camellia-coherent-young-stage-f115-v4-dec28-proof.json",
+      "sha256": "e9d221c05dc83c597a5686ed156c2494a2d4a90952374c5631b9a315dd391306"
+    },
+    {
+      "bytes": 53466,
+      "path": "floral-ap3-camellia-coherent-young-stage-f145-v4-dec28-proof.json",
+      "sha256": "87fe25427cc64e4b7f014462e3eb75adf4a748d5950d8869476fb9141cf30542"
+    },
+    {
+      "bytes": 119303,
+      "path": "floral-ap3-camellia-coherent-young-stage-f188-v4-dec28-proof.json",
+      "sha256": "4fd98b1ea134da2beb313504e31fc5050b3724767a1812aed0638f42da5661f0"
+    }
+  ],
+  "scope": "Actual all old visible coherent young source stage assembly at85/115/145/188. True original persistent source station solves cap-sliding; f115 all57 visible,20 changed actor complete current host/peers pass; other stage concrete holds preserved."
+}
