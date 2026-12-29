@@ -1,0 +1,254 @@
+{
+  "actual_all_accepted_current_actor_changes_so_far": [
+    {
+      "actual_current_source_host": 21011,
+      "actual_current_source_world_bounds_m": [
+        [
+          -0.27719441056251526,
+          0.6844055652618408,
+          1.6706299781799316
+        ],
+        [
+          -0.19854459166526794,
+          0.7497814297676086,
+          1.699175238609314
+        ]
+      ],
+      "actual_current_world_sha256": "0758e28b3636238b71b1957929c9f1a2b3ac3a69dc4dc89e1a017e4562e5490a",
+      "actual_curve_axis": "x",
+      "actual_curve_donor_sha256": "fa7cf97ee853f15588d9197587bb19028d686b39585ff9038fd01c2345906327",
+      "actual_curve_source_file": "Ginkgo-Short-Fan-V0-Petiole-x-18.f64le",
+      "actual_curve_tip_bend_degrees": 18.0,
+      "actual_exact_source_root_world_sha256": "531683710976ae8079c782baa1321898712578611b2c88b6f07c26e4700e8e84",
+      "actual_final_checks": [
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 16,
+          "actual_narrow_peer_pairs": 100,
+          "actual_narrow_wood_pairs": 104,
+          "diag": 0
+        },
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 14,
+          "actual_narrow_peer_pairs": 100,
+          "actual_narrow_wood_pairs": 110,
+          "diag": 1
+        }
+      ],
+      "actual_original_donor_sha256": "d938499258ce605d29b6c89f562646a185fbdc525a8b06cdbc303af1cbea3100",
+      "actual_original_source_actor": {
+        "age": 0.31534728639702114,
+        "branch": 42,
+        "host": 21000,
+        "index": 118,
+        "kind": "leaf",
+        "phase": 0.3959008393242689,
+        "roll": -0.2796656563345359,
+        "scale": 0.8558639480622219,
+        "spin": 1.447359502354189,
+        "spur": 420001,
+        "tilt": -0.3618882163395876,
+        "variant": 0
+      },
+      "actual_source_rest_matrix": [
+        [
+          0.07952053439894727,
+          -0.8660838234901236,
+          -0.4935334794090812
+        ],
+        [
+          0.9627065390032428,
+          0.19516357785913016,
+          -0.18736941489373557
+        ],
+        [
+          0.25859737889101553,
+          -0.4602281918417769,
+          0.849304072205441
+        ]
+      ],
+      "actual_source_weight": 0.8558639480622219,
+      "source_id": 118
+    },
+    {
+      "actual_current_source_host": 21125,
+      "actual_current_source_world_bounds_m": [
+        [
+          -0.45583322644233704,
+          0.3416881263256073,
+          1.6995689868927002
+        ],
+        [
+          -0.4046553671360016,
+          0.4041459560394287,
+          1.718885064125061
+        ]
+      ],
+      "actual_current_world_sha256": "d7e9096d4811c12a14e182779f1b8fc87bc140114f674934f195898c5e2d612e",
+      "actual_curve_axis": "x",
+      "actual_curve_donor_sha256": "11c89d3da4135171b8d85f1c0879a6f2e1c88be1c867d1f44675eee6590e9c94",
+      "actual_curve_source_file": "Ginkgo-Short-Fan-V2-Petiole-x-m30.f64le",
+      "actual_curve_tip_bend_degrees": -30.0,
+      "actual_exact_source_root_world_sha256": "1bb13a2ad5731b5d7ad099fb92a79831ee7064414ac4a52e88c696cff54ca452",
+      "actual_final_checks": [
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 9,
+          "actual_narrow_peer_pairs": 100,
+          "actual_narrow_wood_pairs": 107,
+          "diag": 0
+        },
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 10,
+          "actual_narrow_peer_pairs": 100,
+          "actual_narrow_wood_pairs": 110,
+          "diag": 1
+        }
+      ],
+      "actual_original_donor_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+      "actual_original_source_actor": {
+        "age": 0.3661430325309693,
+        "branch": 43,
+        "host": 21130,
+        "index": 123,
+        "kind": "leaf",
+        "phase": 0.680095753401499,
+        "roll": 0.5323704509849977,
+        "scale": 1.084435528920727,
+        "spin": 3.519244632319167,
+        "spur": 430000,
+        "tilt": 0.7492010317597004,
+        "variant": 2
+      },
+      "actual_source_rest_matrix": [
+        [
+          -0.7386961871195696,
+          0.40405932890005297,
+          -0.5395034771564022
+        ],
+        [
+          -0.5953371363032609,
+          -0.7664431629650328,
+          0.2411194145696035
+        ],
+        [
+          -0.3160722026266186,
+          0.49930044729901313,
+          0.8067201658901079
+        ]
+      ],
+      "actual_source_weight": 0.5961379813947774,
+      "source_id": 123
+    },
+    {
+      "actual_current_source_host": 21186,
+      "actual_current_source_world_bounds_m": [
+        [
+          -0.5316510796546936,
+          0.396725058555603,
+          1.7433549165725708
+        ],
+        [
+          -0.5097357034683228,
+          0.4249646067619324,
+          1.7480865716934204
+        ]
+      ],
+      "actual_current_world_sha256": "29ff328b73d5bd69ae6b49610e7fb5861f23bbc036c642baeb43b9fdd5696118",
+      "actual_curve_axis": "x",
+      "actual_curve_donor_sha256": "ada0d2e1995c9a5fd4a09598848433ff4ed6ff846a18a181fbd50c0b33f2acc3",
+      "actual_curve_source_file": "Ginkgo-Short-Fan-V2-Petiole-x-m18.f64le",
+      "actual_curve_tip_bend_degrees": -18.0,
+      "actual_exact_source_root_world_sha256": "409a94e795923e0c00acd20dad7807f082c1550bebbc846444b90e1990e92fc4",
+      "actual_final_checks": [
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 8,
+          "actual_narrow_peer_pairs": 81,
+          "actual_narrow_wood_pairs": 59,
+          "diag": 0
+        },
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 8,
+          "actual_narrow_peer_pairs": 81,
+          "actual_narrow_wood_pairs": 67,
+          "diag": 1
+        }
+      ],
+      "actual_original_donor_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+      "actual_original_source_actor": {
+        "age": 0.3788432097865696,
+        "branch": 43,
+        "host": 21186,
+        "index": 131,
+        "kind": "leaf",
+        "phase": 0.1948813564986619,
+        "roll": -0.01953955559858158,
+        "scale": 0.8302412039811756,
+        "spin": 6.705318305609526,
+        "spur": 430001,
+        "tilt": 0.7324381271550897,
+        "variant": 2
+      },
+      "actual_source_rest_matrix": [
+        [
+          0.978464783517526,
+          -0.10593273717238932,
+          0.17715790304461798
+        ],
+        [
+          0.15569700901952888,
+          0.942253772704912,
+          -0.29650677767250555
+        ],
+        [
+          -0.13551792795926873,
+          0.31770439565502606,
+          0.9384555440632768
+        ]
+      ],
+      "actual_source_weight": 0.2388311635642172,
+      "source_id": 131
+    }
+  ],
+  "actual_batch": 0,
+  "actual_candidate_attempts_for_current_actor": [
+    {
+      "actual_candidate_checks": [
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 8,
+          "actual_narrow_peer_pairs": 81,
+          "actual_narrow_wood_pairs": 59,
+          "diag": 0
+        },
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 8,
+          "actual_narrow_peer_pairs": 81,
+          "actual_narrow_wood_pairs": 67,
+          "diag": 1
+        }
+      ],
+      "actual_curve_axis": "x",
+      "actual_curve_donor_sha256": "ada0d2e1995c9a5fd4a09598848433ff4ed6ff846a18a181fbd50c0b33f2acc3",
+      "actual_curve_source_file": "Ginkgo-Short-Fan-V2-Petiole-x-m18.f64le",
+      "actual_curve_tip_bend_degrees": -18.0,
+      "source_id": 131
+    }
+  ],
+  "actual_predecessor_batch_sha256s": [],
+  "actual_source_actor": 131,
+  "actual_source_lineage_sha256": "155ec104da47f9ce1f761b9a811251d2094e9b320368dadccff72258d0c8d013"
+}

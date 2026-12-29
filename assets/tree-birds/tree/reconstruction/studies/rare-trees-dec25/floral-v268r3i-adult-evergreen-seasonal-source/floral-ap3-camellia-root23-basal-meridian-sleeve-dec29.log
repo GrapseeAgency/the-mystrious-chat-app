@@ -1,0 +1,4 @@
+combined root2/3 complete source topology {'vertices': 35609, 'faces': 35869, 'edges': 71476, 'euler': 2, 'connected': True} root3 growth span 0.10957987823109673
+0 pass True outside 0 0 self 604 0
+1 pass True outside 0 0 self 599 0
+743fecdf3f2d7deab7cb23fe662d0e7c8f77d957371bfbd9800e683f3a35e1d3 True
