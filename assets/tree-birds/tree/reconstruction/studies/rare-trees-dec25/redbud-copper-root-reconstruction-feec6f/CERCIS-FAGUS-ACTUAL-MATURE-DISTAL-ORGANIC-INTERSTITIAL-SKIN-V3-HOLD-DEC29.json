@@ -1,0 +1,9 @@
+{
+  "copperNarrowScopeCandidate": true,
+  "copperResultSHA256": "7b2f2055e3487424f9a4962cc1156b2e612ad04a9130de5dc12d9a30df1cc57b",
+  "kind": "V3 Redbud timed out at original 15s, no complete output. Copper V3 independent local source strict PASS, but just 3/2 deformed vertices on distal02; other two distal shafts unchanged, new local source not full crown/native.",
+  "nativeStarted": false,
+  "redbudExit": 124,
+  "redbudHeld": true,
+  "sourceSHA256": "817f5c30668d3613994c6b17b6809faa215d50c61a93c420811600fb135bb6ab"
+}

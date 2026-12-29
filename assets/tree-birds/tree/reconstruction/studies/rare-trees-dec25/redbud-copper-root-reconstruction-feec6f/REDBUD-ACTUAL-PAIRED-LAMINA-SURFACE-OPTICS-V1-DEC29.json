@@ -1,0 +1,256 @@
+{
+  "actualRows": [
+    {
+      "actualOneSidedAreaM2AtOriginalSourceFoldInterpolation": [
+        0.01730787362612106,
+        0.014955866028943113,
+        0.012772021775425954,
+        0.010787891508815263,
+        0.00905088918076668
+      ],
+      "actualOriginalClockKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          370,
+          1.0
+        ],
+        [
+          382,
+          0.76
+        ],
+        [
+          397,
+          0.26
+        ],
+        [
+          424,
+          0.0
+        ],
+        [
+          548,
+          0.0
+        ],
+        [
+          584,
+          0.12
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "actualOriginalSurfaceRoleCounts": [
+        150,
+        150,
+        50,
+        12
+      ],
+      "actualSourceOriginalBodyTintSHA256": "86f4aa6d177d99e4f36d981c02122a3d04a8e1caf3a8d19783947e4cd84c9953",
+      "actualSourceOriginalFoldSHA256": "07254181701e4d355046ba7b776a595e4d118129c75432864caa679dca446c85",
+      "actualSourceOriginalOpenSHA256": "d983d144f79e4a973da6b7af43478cfbb3840be39811859acce0875348ddaf41",
+      "actualSourceRoleSHA256": "f8600c9fa2a7a1d3d76e0258e0529a12c0b81bf15899bc194c856c5bf01ea9a7",
+      "blade": 0,
+      "group": "adult leaf 0"
+    },
+    {
+      "actualOneSidedAreaM2AtOriginalSourceFoldInterpolation": [
+        0.013648131888872423,
+        0.011797264688122209,
+        0.010086450680736395,
+        0.008542857987489487,
+        0.007206236931220816
+      ],
+      "actualOriginalClockKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          370,
+          1.0
+        ],
+        [
+          382,
+          0.76
+        ],
+        [
+          408,
+          0.26
+        ],
+        [
+          431,
+          0.0
+        ],
+        [
+          548,
+          0.0
+        ],
+        [
+          584,
+          0.12
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "actualOriginalSurfaceRoleCounts": [
+        150,
+        150,
+        50,
+        12
+      ],
+      "actualSourceOriginalBodyTintSHA256": "6eed8ce8bf7f20c0433726b321f9c453221161c1463eff2373a5e77d365a72a3",
+      "actualSourceOriginalFoldSHA256": "c65949c8b7c91d4ebabaea2621860d9a7b4ffbb87606b47fee56a31eef0c8850",
+      "actualSourceOriginalOpenSHA256": "22b7f9ea5ba8c8a6b8f654d3618917a999e775e7ea64d8a4a1299012cc367c8e",
+      "actualSourceRoleSHA256": "f8600c9fa2a7a1d3d76e0258e0529a12c0b81bf15899bc194c856c5bf01ea9a7",
+      "blade": 0,
+      "group": "adult leaf 1"
+    },
+    {
+      "actualOneSidedAreaM2AtOriginalSourceFoldInterpolation": [
+        0.009974690773872722,
+        0.008622220235564778,
+        0.0073710353783297084,
+        0.006240561159961222,
+        0.005259357905458114
+      ],
+      "actualOriginalClockKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          370,
+          1.0
+        ],
+        [
+          382,
+          0.76
+        ],
+        [
+          416,
+          0.26
+        ],
+        [
+          437,
+          0.0
+        ],
+        [
+          548,
+          0.0
+        ],
+        [
+          584,
+          0.12
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "actualOriginalSurfaceRoleCounts": [
+        150,
+        150,
+        50,
+        12
+      ],
+      "actualSourceOriginalBodyTintSHA256": "b8e98be07a9d3416e6339c203fb3628eb1293e0ca53bc99e6e284a774ba370a1",
+      "actualSourceOriginalFoldSHA256": "e15570f815b6a53e5f8ba32edbbdafb6945d91b2f872c590ac80d3a5f8c4ba0b",
+      "actualSourceOriginalOpenSHA256": "113183e0f2be49da4930d95704356a6f5e730dcba38ee0fdd3c2a698d11c4c61",
+      "actualSourceRoleSHA256": "f8600c9fa2a7a1d3d76e0258e0529a12c0b81bf15899bc194c856c5bf01ea9a7",
+      "blade": 0,
+      "group": "adult leaf 2"
+    },
+    {
+      "actualOneSidedAreaM2AtOriginalSourceFoldInterpolation": [
+        0.014950666771367171,
+        0.012921237250557332,
+        0.0110378916703377,
+        0.009327896004790698,
+        0.007832029443837036
+      ],
+      "actualOriginalClockKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          370,
+          1.0
+        ],
+        [
+          382,
+          0.76
+        ],
+        [
+          421,
+          0.26
+        ],
+        [
+          441,
+          0.0
+        ],
+        [
+          548,
+          0.0
+        ],
+        [
+          584,
+          0.12
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "actualOriginalSurfaceRoleCounts": [
+        150,
+        150,
+        50,
+        12
+      ],
+      "actualSourceOriginalBodyTintSHA256": "b0b7813f39b41ec8acad0b45e03d3e71dd09ed415d901ce56e4fe99122f206e9",
+      "actualSourceOriginalFoldSHA256": "901c9bb7d1288a18ac1406947feb31fcd752d6da87429412c4ec535654677080",
+      "actualSourceOriginalOpenSHA256": "39c3eb33bdcf6f5ddbe7193cd6356f5d581e908bf2dbce69a9b1920bad42a948",
+      "actualSourceRoleSHA256": "f8600c9fa2a7a1d3d76e0258e0529a12c0b81bf15899bc194c856c5bf01ea9a7",
+      "blade": 0,
+      "group": "adult leaf 3"
+    }
+  ],
+  "actualWholeHostPeerVeinWindAndNativeHeld": true,
+  "artisticOpticalControl": {
+    "abaxialCoat": 0.035,
+    "abaxialLinearGain": 1.075,
+    "abaxialNeutralMix": 0.1,
+    "abaxialRoughness": 0.58
+  },
+  "kind": "Actual paired lamina surface role and restrained underside optical material copy. Original growth/season pigment and all original geometry/actor identities unchanged; no new foliage or production optics.",
+  "nativeStarted": false,
+  "pins": {
+    "actualPairedSourceSHA256": "2746ffca33798db9c91173dd88e33dac1568c19b17b0bb2390cf309bf6de6acb",
+    "actualPetioleContactSHA256": "9a58af3965d127c38711e1c1aa3f2896e598f26685d01a96bd6a42ce605fd1c3",
+    "originalAnatomySHA256": "a09ff08034c62ccfa022ec45d1b985fe483f9eb2aa96afecfd78054c418f2334",
+    "originalFoldClockSHA256": "f72674321fe666e1505562555d8dd0bd0277d2e6fdb135ccec6ba03be39fc6ad"
+  },
+  "species": "rising-sun-redbud"
+}

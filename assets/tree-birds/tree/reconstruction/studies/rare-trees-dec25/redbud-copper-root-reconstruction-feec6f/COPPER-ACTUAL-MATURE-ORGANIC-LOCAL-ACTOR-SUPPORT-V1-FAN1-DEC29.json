@@ -1,0 +1,48 @@
+{
+  "actualLocalSeatProof": {
+    "actualChangedTriangleCount": 4601,
+    "actualFiveAxisProofSHA256": "e31563defc698fbfd6ce4f2560254898ef603b2a77e00679a5a81d05c886ada8",
+    "actualOriginalSupportAndGeometryUnmodified": true,
+    "actualRowChecks": [
+      {
+        "actualChangedMaterialTriangleCount": 4233,
+        "actualMinimumOriginalProtectionMarginM": 8.641317707218377e-05,
+        "actualOldAndNewSeatDistancePairs": 33864,
+        "actualOriginalSeatCount": 8,
+        "actualOwner": "arm/00/02"
+      },
+      {
+        "actualChangedMaterialTriangleCount": 90,
+        "actualMinimumOriginalProtectionMarginM": 0.0027671459611365475,
+        "actualOldAndNewSeatDistancePairs": 900,
+        "actualOriginalSeatCount": 10,
+        "actualOwner": "arm/00/02/03"
+      },
+      {
+        "actualChangedMaterialTriangleCount": 59,
+        "actualMinimumOriginalProtectionMarginM": 0.0031706127936397925,
+        "actualOldAndNewSeatDistancePairs": 531,
+        "actualOriginalSeatCount": 9,
+        "actualOwner": "arm/00/02/03/00"
+      },
+      {
+        "actualChangedMaterialTriangleCount": 152,
+        "actualMinimumOriginalProtectionMarginM": 0.00011677726040010532,
+        "actualOldAndNewSeatDistancePairs": 1216,
+        "actualOriginalSeatCount": 8,
+        "actualOwner": "arm/00/02/03/01"
+      },
+      {
+        "actualChangedMaterialTriangleCount": 67,
+        "actualMinimumOriginalProtectionMarginM": 0.00013433135870010316,
+        "actualOldAndNewSeatDistancePairs": 469,
+        "actualOriginalSeatCount": 7,
+        "actualOwner": "arm/00/02/03/02"
+      }
+    ],
+    "actualSupportNeighborhoodHolds": [],
+    "held": false
+  },
+  "kind": "Actual local original f282/f506 visible actor seat neighborhood vs original and new static material subfacets. Not full persistent annual or body/peer/native acceptance.",
+  "nativeStarted": false
+}
