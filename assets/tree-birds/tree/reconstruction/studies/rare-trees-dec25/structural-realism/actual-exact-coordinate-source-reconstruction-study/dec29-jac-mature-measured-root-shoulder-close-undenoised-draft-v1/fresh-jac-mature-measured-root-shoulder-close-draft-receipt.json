@@ -1,0 +1,103 @@
+{
+  "scope": "Actual provisional Jac mature f451 measured basal close diagnostic with distinct source-bounds camera, deliberately undenoised 6spp; exact old source geometry retained, actual local root proven; full lifecycle unchanged held. No native save or art acceptance.",
+  "actual_native_master_sha256": "afe4c102d7330bb7dafc615040aabbca078fde45fde5466c6a1288cf0cd835fe",
+  "actual_native_author_sha256": "704e7c7e48d54cb9aefa0fad03b9efa9bc5137ebac37a0cbb99964a0b6037a17",
+  "actual_native_stock_sha256": "b955847a4cff8aa5204f0e328105a266de418b48ce86b4e93127fa71dd58bc4a",
+  "actual_root_source_sha256": "8ddbc5109a3bc0d9a2437acc95f4d88688ee1056547bdd2feb4fa27b6609eabf",
+  "actual_root_contact_receipt_sha256": "0186254d2f2a4f1ae0fdeaeb591b8a3a76fe856b8071768f83598e6d38b33efb",
+  "actual_camera_plan_sha256": "eddd95d5b5a4fa35f2b44be27116c2de8d6c1be4f0830808b51a93c80397934d",
+  "actual_source_world_verification": {
+    "actual_previous_raw_whole_stock_exact": {
+      "actual_raw_exact_wood_axes": 802,
+      "actual_source_merged_root_held": true,
+      "actual_whole_compound_leaf_actors": 5304,
+      "actual_shared_full_distal_meshes": 5,
+      "actual_per_actor_adaptive_root_vertex_count": 90168,
+      "actual_root_identifier_hash": "4959dd56d70a85e86cc411e53b8d31e0aeaac49c168d9c2e5a521b76dd8da80a",
+      "actual_actor_pose_max_abs_error": 4.0978193283081055e-07,
+      "actual_exact_original_grade": true,
+      "actual_source_material_fields": true,
+      "actual_camera_matrix": [
+        [
+          -0.4226183295249939,
+          0.29506492614746094,
+          -0.8569308519363403,
+          -27.894460678100586
+        ],
+        [
+          -0.9063077569007874,
+          -0.13759110867977142,
+          0.3995934724807739,
+          13.099427223205566
+        ],
+        [
+          -4.536026665391546e-08,
+          0.9455185532569885,
+          0.32556813955307007,
+          14.614035606384277
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "actual_camera_ortho": 21.868371963500977
+    },
+    "actual_new_local_basal_root_geometry_exact": true,
+    "actual_original_raw_hidden_axes_count": 7,
+    "actual_new_root_vertex_count": 4225,
+    "actual_new_root_polygon_count": 4357,
+    "actual_exact_root_bark_material_fields": true,
+    "actual_full_old_merged_root_and_lifecycle_held": true
+  },
+  "actual_previous_rejected_draft_png_sha256": "0dc0651c177cde4ba32fb685a2217db89ff9c8403a12878e80ab176d66f1144e",
+  "actual_previous_rejected_draft_receipt_sha256": "6f1e6481da10880f4620869808f5e5dfb8feb1a8689b250fc98db541fe08d073",
+  "settings": {
+    "frame": 451,
+    "camera_name": "Mature provisional Jac measured basal close",
+    "camera_matrix_world": [
+      [
+        -0.4226183295249939,
+        0.2649785876274109,
+        -0.8667064309120178,
+        -4.539371490478516
+      ],
+      [
+        -0.9063077569007874,
+        -0.12356148660182953,
+        0.404151976108551,
+        2.038480281829834
+      ],
+      [
+        8.557108088780296e-08,
+        0.9563047289848328,
+        0.292371541261673,
+        2.1707887649536133
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera_ortho_scale": 2.167356252670288,
+    "clip_start": 0.004000000189989805,
+    "clip_end": 450.0,
+    "dimensions": [
+      384,
+      682
+    ],
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 6,
+    "seed": 579,
+    "denoising": false,
+    "compositing": false,
+    "sequencer": false
+  },
+  "actual_png_sha256": "6f2bdb4e2b38729dba06c803bb5fc9098ba3c7e85a7f4212f7186e5486e5715f",
+  "actual_png_bytes": 533299
+}

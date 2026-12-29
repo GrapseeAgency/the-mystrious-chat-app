@@ -1,0 +1,37 @@
+"""First actual full provisional Jac mature static f451 diagnostic.
+Exact native author/independent stock, saved source camera, no save.
+Raw separate roots, global source and artistic holds retained."""
+from pathlib import Path
+import hashlib,json,importlib.util,sys
+import numpy as np
+import bpy
+D=Path(__file__).resolve().parent;O=D/'dec29-jac-mature-measured-root-shoulder-native-v1'
+MASTER=O/'Provisional-Jac-Mature-Measured-Root-Shoulder-v1.blend';AUTHOR=O/'fresh-native-author-receipt.json';STOCK=O/'fresh-native-stock-receipt.json'
+P=D/'native_dec29_jac_mature_measured_root_shoulder_author_stock_v1.py';PH='9b3cd7bf1ef12f9461133ea68d405e67c083a8fbc9b84d7d19214e128bb3be14'
+PERMIT='ROOT_COORDINATED_DEC29_JAC_MATURE_MEASURED_ROOT_SHOULDER_WHOLE_UNDENOISED_DRAFT_V1_ONLY'
+def sha(p):
+ with p.open('rb')as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def main(out,ms,ars,ss,permit):
+ assert (ms,ars,ss)==('afe4c102d7330bb7dafc615040aabbca078fde45fde5466c6a1288cf0cd835fe','704e7c7e48d54cb9aefa0fad03b9efa9bc5137ebac37a0cbb99964a0b6037a17','b955847a4cff8aa5204f0e328105a266de418b48ce86b4e93127fa71dd58bc4a')
+ assert permit==PERMIT and out==D/'dec29-jac-mature-measured-root-shoulder-whole-undenoised-draft-v1'and out.is_dir()and not any(out.iterdir());assert bpy.app.version[:3]==(4,3,2)and Path(bpy.data.filepath).resolve()==MASTER
+ def check():assert all(p.is_file()and not p.is_symlink()and sha(p)==h for p,h in((P,PH),(MASTER,ms),(AUTHOR,ars),(STOCK,ss)))
+ check();spec=importlib.util.spec_from_file_location('actual_stocked_jac_whole_verifier',P);N=importlib.util.module_from_spec(spec);spec.loader.exec_module(N)
+ A=json.loads(AUTHOR.read_bytes());R=json.loads(STOCK.read_bytes());assert A['actual_fresh_native_author_pass']and R['actual_fresh_native_stock_pass']and A['actual_master_sha256']==ms==R['actual_master_sha256']and R['actual_author_receipt_sha256']==ars and A['actual_root_source_sha256']==N.HPS==R['actual_root_source_sha256'] and A['actual_root_contact_receipt_sha256']==N.CPS==R['actual_root_contact_receipt_sha256']
+ inputs=N.inputs();proof=N.verify(*inputs);assert proof==A['actual_stock_observations']==R['actual_stock_observations']
+ S=bpy.context.scene;cam=S.camera;oldmat=[list(x)for x in cam.matrix_world];oldortho=float(cam.data.ortho_scale);assert cam.name==N.N.CAM and S.frame_current==451
+ settings=dict(frame=451,camera_name=cam.name,camera_matrix_world=oldmat,camera_ortho_scale=oldortho,clip_start=float(cam.data.clip_start),clip_end=float(cam.data.clip_end),dimensions=[384,682],engine='CYCLES',device='CPU',samples=6,seed=579,denoising=False,compositing=False,sequencer=False)
+ S.render.resolution_x=384;S.render.resolution_y=682;S.render.resolution_percentage=100;S.render.pixel_aspect_x=S.render.pixel_aspect_y=1.
+ S.render.engine='CYCLES';S.cycles.device='CPU';S.cycles.samples=6;S.cycles.use_denoising=False;S.cycles.use_animated_seed=False;S.cycles.use_adaptive_sampling=False;S.cycles.seed=579
+ for layer in S.view_layers:
+  if hasattr(layer.cycles,'use_denoising'):layer.cycles.use_denoising=False
+ S.use_nodes=False;S.render.use_compositing=False;S.render.use_sequencer=False;S.render.use_motion_blur=False;S.render.film_transparent=False
+ assert not S.cycles.use_denoising and S.cycles.device=='CPU' and S.cycles.samples==6
+ prior=D/'dec29-jac-fresh-mature-whole-specimen-undenoised-draft-v2';oldpng=prior/'Provisional-Jac-Mature-Whole-Specimen-Draft.png';oldrec=prior/'fresh-jac-mature-whole-specimen-draft-receipt.json';assert sha(oldpng)=='0dc0651c177cde4ba32fb685a2217db89ff9c8403a12878e80ab176d66f1144e'and sha(oldrec)=='6f1e6481da10880f4620869808f5e5dfb8feb1a8689b250fc98db541fe08d073'
+ assert settings==json.loads(oldrec.read_bytes())['settings']
+ assert np.max(abs(np.asarray(oldmat)-inputs[-1][1]['actual_camera_world']))<3e-6 and abs(oldortho-float(inputs[-1][1]['actual_camera_ortho']))<3e-6
+ png=out/'Provisional-Jac-Mature-Measured-Root-Whole-Draft.png';rec=out/'fresh-jac-mature-measured-root-whole-draft-receipt.json';assert not png.exists()and not rec.exists()
+ S.render.image_settings.file_format='PNG';S.render.image_settings.color_mode='RGB';S.render.image_settings.color_depth='8';S.render.use_file_extension=True;S.render.filepath=str(png);bpy.ops.render.render(write_still=True)
+ assert png.is_file()and png.stat().st_size>100 and png.read_bytes()[:8]==b'\x89PNG\r\n\x1a\n';assert S.camera==cam and [list(x)for x in cam.matrix_world]==oldmat and float(cam.data.ortho_scale)==oldortho;check()
+ rec.write_text(json.dumps(dict(scope='Actual measured root mature provisional Jac f451 matched whole diagnostic, 6spp undenoised; original raw roots hidden preserved, full historic merge, continuous and art held. No native save.',actual_native_master_sha256=ms,actual_native_author_sha256=ars,actual_native_stock_sha256=ss,actual_root_source_sha256=N.HPS,actual_root_contact_receipt_sha256=N.CPS,actual_source_world_verification=proof,settings=settings,actual_png_sha256=sha(png),actual_png_bytes=png.stat().st_size),indent=2)+'\n')
+if __name__=='__main__':
+ out,ms,ars,ss,permit=sys.argv[sys.argv.index('--')+1:];main(Path(out).resolve(),ms,ars,ss,permit)
