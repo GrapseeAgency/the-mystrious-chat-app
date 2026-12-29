@@ -1,0 +1,1094 @@
+{
+  "actual_source_axes": [
+    {
+      "actual_chart_annulus_area": 2.9572779393490034,
+      "actual_chart_footprint_area": 0.042722060650996596,
+      "actual_chart_min_positive_triangle_area": 0.0060816836718244685,
+      "actual_first_free_radius_m": 0.0014897101857021325,
+      "actual_first_free_ring_u": 0.04826044676157438,
+      "actual_material_samples": [
+        [
+          [
+            0.002883118714003695,
+            [
+              7,
+              2
+            ]
+          ],
+          [
+            0.002880514346505175,
+            [
+              7,
+              2
+            ]
+          ]
+        ],
+        [
+          [
+            0.0029206704504021993,
+            [
+              7,
+              2
+            ]
+          ],
+          [
+            0.0029180713589697146,
+            [
+              7,
+              2
+            ]
+          ]
+        ],
+        [
+          [
+            0.002907707726959002,
+            [
+              7,
+              3
+            ]
+          ],
+          [
+            0.0029148803898242704,
+            [
+              7,
+              3
+            ]
+          ]
+        ],
+        [
+          [
+            0.0028890688859951543,
+            [
+              7,
+              3
+            ]
+          ],
+          [
+            0.0029010935437057124,
+            [
+              7,
+              3
+            ]
+          ]
+        ],
+        [
+          [
+            0.0027654195065144427,
+            [
+              7,
+              3
+            ]
+          ],
+          [
+            0.002777682494483089,
+            [
+              7,
+              3
+            ]
+          ]
+        ],
+        [
+          [
+            0.002550893766515265,
+            [
+              7,
+              3
+            ]
+          ],
+          [
+            0.0025634354556763553,
+            [
+              7,
+              3
+            ]
+          ]
+        ],
+        [
+          [
+            0.002278151265231921,
+            [
+              7,
+              3
+            ]
+          ],
+          [
+            0.0022909695967896866,
+            [
+              7,
+              3
+            ]
+          ]
+        ],
+        [
+          [
+            0.001988714576068017,
+            [
+              7,
+              3
+            ]
+          ],
+          [
+            0.0020017653749295726,
+            [
+              7,
+              3
+            ]
+          ]
+        ],
+        [
+          [
+            0.0017542834986842841,
+            [
+              7,
+              2
+            ]
+          ],
+          [
+            0.0017538154204210041,
+            [
+              7,
+              2
+            ]
+          ]
+        ],
+        [
+          [
+            0.001716731762285783,
+            [
+              7,
+              2
+            ]
+          ],
+          [
+            0.0017138151221491298,
+            [
+              7,
+              2
+            ]
+          ]
+        ],
+        [
+          [
+            0.0017708244016544118,
+            [
+              7,
+              2
+            ]
+          ],
+          [
+            0.0017679266574075333,
+            [
+              7,
+              2
+            ]
+          ]
+        ],
+        [
+          [
+            0.0019674080393807963,
+            [
+              7,
+              1
+            ]
+          ],
+          [
+            0.0019614355654614577,
+            [
+              7,
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            0.002331637118436102,
+            [
+              7,
+              1
+            ]
+          ],
+          [
+            0.0023152759255945198,
+            [
+              7,
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            0.0026009171756420464,
+            [
+              7,
+              1
+            ]
+          ],
+          [
+            0.002584927719345106,
+            [
+              7,
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            0.0027342527633183555,
+            [
+              7,
+              1
+            ]
+          ],
+          [
+            0.002718590699236677,
+            [
+              7,
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            0.0027576935557031496,
+            [
+              7,
+              2
+            ]
+          ],
+          [
+            0.0027570065010101125,
+            [
+              7,
+              2
+            ]
+          ]
+        ]
+      ],
+      "actual_new_annulus_count": 24,
+      "actual_old_distal_faces_unchanged": 176,
+      "actual_original_outer_points_u": [
+        0.04826044676157438,
+        0.0852971120398966,
+        0.1710226925891651,
+        0.2583875469794366,
+        0.3480791413239102,
+        0.4429114910955919,
+        0.5426242352354042,
+        0.649844864496608,
+        0.7621860963205772,
+        0.8800133831045478,
+        1.0
+      ],
+      "actual_original_tip_m": [
+        0.7726701225155427,
+        -0.49860943204707847,
+        2.2413245980065453
+      ],
+      "actual_patch_face_ids": [
+        6761,
+        6762,
+        6763
+      ],
+      "actual_patch_material_keys": [
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "actual_positive_chart_start": 5,
+      "actual_projected_rim": [
+        {
+          "actual_distance_m": 0.002883118714003695,
+          "actual_parent_chart": [
+            2.4101237525561245,
+            7.230152213282618
+          ],
+          "actual_triangle": 2,
+          "original_child_sector": 0
+        },
+        {
+          "actual_distance_m": 0.0029206704504021993,
+          "actual_parent_chart": [
+            2.7655038200015434,
+            7.2296859587019595
+          ],
+          "actual_triangle": 2,
+          "original_child_sector": 1
+        },
+        {
+          "actual_distance_m": 0.002907707726959002,
+          "actual_parent_chart": [
+            3.1397152039043132,
+            7.231125491429551
+          ],
+          "actual_triangle": 5,
+          "original_child_sector": 2
+        },
+        {
+          "actual_distance_m": 0.0028890688859951543,
+          "actual_parent_chart": [
+            3.4461426240783797,
+            7.2342264700655505
+          ],
+          "actual_triangle": 4,
+          "original_child_sector": 3
+        },
+        {
+          "actual_distance_m": 0.0027654195065144427,
+          "actual_parent_chart": [
+            3.6252744654959823,
+            7.238868868743792
+          ],
+          "actual_triangle": 4,
+          "original_child_sector": 4
+        },
+        {
+          "actual_distance_m": 0.002550893766515265,
+          "actual_parent_chart": [
+            3.667678759039339,
+            7.244297646683251
+          ],
+          "actual_triangle": 4,
+          "original_child_sector": 5
+        },
+        {
+          "actual_distance_m": 0.002278151265231921,
+          "actual_parent_chart": [
+            3.566899835412091,
+            7.249686321654641
+          ],
+          "actual_triangle": 4,
+          "original_child_sector": 6
+        },
+        {
+          "actual_distance_m": 0.001988714576068017,
+          "actual_parent_chart": [
+            3.3382803721733683,
+            7.254214516742027
+          ],
+          "actual_triangle": 4,
+          "original_child_sector": 7
+        },
+        {
+          "actual_distance_m": 0.0017542834986842841,
+          "actual_parent_chart": [
+            2.9673733216596596,
+            7.257282002215322
+          ],
+          "actual_triangle": 2,
+          "original_child_sector": 8
+        },
+        {
+          "actual_distance_m": 0.001716731762285783,
+          "actual_parent_chart": [
+            2.6119932542142585,
+            7.25774825679598
+          ],
+          "actual_triangle": 2,
+          "original_child_sector": 9
+        },
+        {
+          "actual_distance_m": 0.0017708244016544118,
+          "actual_parent_chart": [
+            2.2682984828010015,
+            7.256078396126914
+          ],
+          "actual_triangle": 2,
+          "original_child_sector": 10
+        },
+        {
+          "actual_distance_m": 0.0019674080393807963,
+          "actual_parent_chart": [
+            1.9268786036178733,
+            7.252499365052463
+          ],
+          "actual_triangle": 0,
+          "original_child_sector": 11
+        },
+        {
+          "actual_distance_m": 0.002331637118436102,
+          "actual_parent_chart": [
+            1.7330397913266669,
+            7.247070738478064
+          ],
+          "actual_triangle": 0,
+          "original_child_sector": 12
+        },
+        {
+          "actual_distance_m": 0.0026009171756420464,
+          "actual_parent_chart": [
+            1.6891131463913112,
+            7.241457136615824
+          ],
+          "actual_triangle": 0,
+          "original_child_sector": 13
+        },
+        {
+          "actual_distance_m": 0.0027342527633183555,
+          "actual_parent_chart": [
+            1.8017861023078217,
+            7.236513179461837
+          ],
+          "actual_triangle": 0,
+          "original_child_sector": 14
+        },
+        {
+          "actual_distance_m": 0.0027576935557031496,
+          "actual_parent_chart": [
+            2.0607161463768433,
+            7.232801776118801
+          ],
+          "actual_triangle": 3,
+          "original_child_sector": 15
+        }
+      ],
+      "actual_ray_exit_m": [
+        [
+          0.004183909853148316,
+          [
+            7,
+            2
+          ]
+        ],
+        [
+          0.004186659829209425,
+          [
+            7,
+            2
+          ]
+        ]
+      ],
+      "native_depth_scalar": 0.6614455083422373,
+      "original_axis": 12,
+      "original_clock": [
+        169,
+        181
+      ],
+      "original_path_sha256": "391c86e06d5b1ce6105142510a963f0993b7154c086d9fe4b2fb692876e53a38",
+      "original_station": 0.6,
+      "parent": 11
+    },
+    {
+      "actual_chart_annulus_area": 2.8993266737001453,
+      "actual_chart_footprint_area": 0.10067332629985493,
+      "actual_chart_min_positive_triangle_area": 0.004657105998972032,
+      "actual_first_free_radius_m": 0.002947872752017669,
+      "actual_first_free_ring_u": 0.022580181092062068,
+      "actual_material_boundary": [
+        7203,
+        7204,
+        7205,
+        7206,
+        7222,
+        7221,
+        7220,
+        7219
+      ],
+      "actual_material_face_chart": [
+        {
+          "chart": [
+            [
+              -1,
+              4
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              -1,
+              5
+            ]
+          ],
+          "face": 6714,
+          "vertices": [
+            7203,
+            7204,
+            7220,
+            7219
+          ]
+        },
+        {
+          "chart": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "face": 6715,
+          "vertices": [
+            7204,
+            7205,
+            7221,
+            7220
+          ]
+        },
+        {
+          "chart": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "face": 6716,
+          "vertices": [
+            7205,
+            7206,
+            7222,
+            7221
+          ]
+        }
+      ],
+      "actual_material_first_free_tangent": [
+        -0.7603646550293625,
+        -0.5641347472532926,
+        0.3218657768753031
+      ],
+      "actual_material_samples": [
+        [
+          [
+            0.005386699965625437,
+            [
+              4,
+              3
+            ]
+          ],
+          [
+            0.005297076897025604,
+            [
+              4,
+              3
+            ]
+          ]
+        ],
+        [
+          [
+            0.0054283290447448675,
+            [
+              4,
+              3
+            ]
+          ],
+          [
+            0.005387503075715032,
+            [
+              4,
+              3
+            ]
+          ]
+        ],
+        [
+          [
+            0.0055552246417433495,
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            0.005629885981138836,
+            [
+              4,
+              4
+            ]
+          ]
+        ],
+        [
+          [
+            0.005664671382993948,
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            0.0057732917585975735,
+            [
+              4,
+              4
+            ]
+          ]
+        ],
+        [
+          [
+            0.005569561813942766,
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            0.005629866620526633,
+            [
+              4,
+              4
+            ]
+          ]
+        ],
+        [
+          [
+            0.005223965238877929,
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            0.005288822538299899,
+            [
+              4,
+              4
+            ]
+          ]
+        ],
+        [
+          [
+            0.004680495603511999,
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            0.004802080381863856,
+            [
+              4,
+              4
+            ]
+          ]
+        ],
+        [
+          [
+            0.004114957617552252,
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            0.004168622109065883,
+            [
+              4,
+              4
+            ]
+          ]
+        ],
+        [
+          [
+            0.0038070000111362725,
+            [
+              4,
+              3
+            ]
+          ],
+          [
+            0.0037461113926304038,
+            [
+              4,
+              3
+            ]
+          ]
+        ],
+        [
+          [
+            0.0037313065532369578,
+            [
+              4,
+              3
+            ]
+          ],
+          [
+            0.0036641505771064804,
+            [
+              4,
+              3
+            ]
+          ]
+        ],
+        [
+          [
+            0.003909468342045528,
+            [
+              4,
+              2
+            ]
+          ],
+          [
+            0.003935978632191999,
+            [
+              4,
+              2
+            ]
+          ]
+        ],
+        [
+          [
+            0.004431097776040659,
+            [
+              4,
+              2
+            ]
+          ],
+          [
+            0.004515984000489702,
+            [
+              4,
+              2
+            ]
+          ]
+        ],
+        [
+          [
+            0.004907256669028813,
+            [
+              4,
+              2
+            ]
+          ],
+          [
+            0.0049647938556252645,
+            [
+              4,
+              2
+            ]
+          ]
+        ],
+        [
+          [
+            0.005208653594020383,
+            [
+              4,
+              2
+            ]
+          ],
+          [
+            0.005270008385583493,
+            [
+              4,
+              2
+            ]
+          ]
+        ],
+        [
+          [
+            0.005304633004825775,
+            [
+              4,
+              2
+            ]
+          ],
+          [
+            0.005379980894964239,
+            [
+              4,
+              2
+            ]
+          ]
+        ],
+        [
+          [
+            0.005217297954575568,
+            [
+              4,
+              2
+            ]
+          ],
+          [
+            0.005229041363387968,
+            [
+              4,
+              2
+            ]
+          ]
+        ]
+      ],
+      "actual_new_annulus_count": 24,
+      "actual_old_distal_faces_unchanged": 176,
+      "actual_original_outer_points_u": [
+        0.022580181092062068,
+        0.0889722662680298,
+        0.1784387988736267,
+        0.26946860674608775,
+        0.3624100890915152,
+        0.45917413891824116,
+        0.5593718570832249,
+        0.6647130350049308,
+        0.7735218084417397,
+        0.8860328408482125,
+        1.0
+      ],
+      "actual_original_tip_m": [
+        0.40753162185527575,
+        -0.45751112995488336,
+        2.2947585018533143
+      ],
+      "actual_patch_face_ids": [
+        6714,
+        6715,
+        6716
+      ],
+      "actual_patch_material_keys": [
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "actual_positive_chart_start": 13,
+      "actual_projected_rim": [
+        {
+          "actual_distance_m": 0.005386699965625437,
+          "actual_parent_chart": [
+            0.4066189892855192,
+            4.514966362426264
+          ],
+          "actual_triangle": 3,
+          "original_child_sector": 0
+        },
+        {
+          "actual_distance_m": 0.0054283290447448675,
+          "actual_parent_chart": [
+            0.8456568578010655,
+            4.515367597368403
+          ],
+          "actual_triangle": 2,
+          "original_child_sector": 1
+        },
+        {
+          "actual_distance_m": 0.0055552246417433495,
+          "actual_parent_chart": [
+            1.2867427850229365,
+            4.518952891218299
+          ],
+          "actual_triangle": 5,
+          "original_child_sector": 2
+        },
+        {
+          "actual_distance_m": 0.005664671382993948,
+          "actual_parent_chart": [
+            1.6321303561503793,
+            4.525649087798136
+          ],
+          "actual_triangle": 4,
+          "original_child_sector": 3
+        },
+        {
+          "actual_distance_m": 0.005569561813942766,
+          "actual_parent_chart": [
+            1.795762925720525,
+            4.535067188539424
+          ],
+          "actual_triangle": 4,
+          "original_child_sector": 4
+        },
+        {
+          "actual_distance_m": 0.005223965238877929,
+          "actual_parent_chart": [
+            1.7803447879202683,
+            4.545573673958657
+          ],
+          "actual_triangle": 4,
+          "original_child_sector": 5
+        },
+        {
+          "actual_distance_m": 0.004680495603511999,
+          "actual_parent_chart": [
+            1.5882232144634847,
+            4.5555690268922895
+          ],
+          "actual_triangle": 4,
+          "original_child_sector": 6
+        },
+        {
+          "actual_distance_m": 0.004114957617552252,
+          "actual_parent_chart": [
+            1.20610272837418,
+            4.563839196253286
+          ],
+          "actual_triangle": 5,
+          "original_child_sector": 7
+        },
+        {
+          "actual_distance_m": 0.0038070000111362725,
+          "actual_parent_chart": [
+            0.7698097331754569,
+            4.567984372398651
+          ],
+          "actual_triangle": 2,
+          "original_child_sector": 8
+        },
+        {
+          "actual_distance_m": 0.0037313065532369578,
+          "actual_parent_chart": [
+            0.3046860095875649,
+            4.567900094272127
+          ],
+          "actual_triangle": 3,
+          "original_child_sector": 9
+        },
+        {
+          "actual_distance_m": 0.003909468342045528,
+          "actual_parent_chart": [
+            -0.13897311660739975,
+            4.563601031087375
+          ],
+          "actual_triangle": 0,
+          "original_child_sector": 10
+        },
+        {
+          "actual_distance_m": 0.004431097776040659,
+          "actual_parent_chart": [
+            -0.44708063416719557,
+            4.555006636912594
+          ],
+          "actual_triangle": 1,
+          "original_child_sector": 11
+        },
+        {
+          "actual_distance_m": 0.004907256669028813,
+          "actual_parent_chart": [
+            -0.6348414786169594,
+            4.5448674375459355
+          ],
+          "actual_triangle": 1,
+          "original_child_sector": 12
+        },
+        {
+          "actual_distance_m": 0.005208653594020383,
+          "actual_parent_chart": [
+            -0.6106131305287832,
+            4.53439116142487
+          ],
+          "actual_triangle": 1,
+          "original_child_sector": 13
+        },
+        {
+          "actual_distance_m": 0.005304633004825775,
+          "actual_parent_chart": [
+            -0.3949911926449521,
+            4.525262781057466
+          ],
+          "actual_triangle": 0,
+          "original_child_sector": 14
+        },
+        {
+          "actual_distance_m": 0.005217297954575568,
+          "actual_parent_chart": [
+            -0.061561684660168314,
+            4.5190891128554425
+          ],
+          "actual_triangle": 0,
+          "original_child_sector": 15
+        }
+      ],
+      "actual_ray_exit_m": [
+        [
+          0.006503287899585113,
+          [
+            4,
+            3
+          ]
+        ],
+        [
+          0.006610809888024693,
+          [
+            4,
+            3
+          ]
+        ]
+      ],
+      "native_depth_scalar": 0.6616344619272304,
+      "original_axis": 13,
+      "original_clock": [
+        165,
+        180
+      ],
+      "original_path_sha256": "bb0246e58278079b4cbe230fa6d3f3c6681d5c6d41c6b33e11c0e10eec0adf6b",
+      "original_station": 0.31300878771676516,
+      "parent": 11
+    }
+  ],
+  "actual_topology": {
+    "connected": true,
+    "edges": 76482,
+    "euler": 2,
+    "faces": 38480,
+    "vertices": 38004
+  },
+  "checks": [
+    {
+      "combined_patch": {
+        "outside_face_contact_ids": [],
+        "outside_pair_tests": 5194,
+        "self_contacts": 0,
+        "self_pair_tests": 9604
+      },
+      "diagonal": 0,
+      "minimum_double_area_m2": 2.618128689245334e-10,
+      "pass_local": true
+    },
+    {
+      "combined_patch": {
+        "outside_face_contact_ids": [],
+        "outside_pair_tests": 5184,
+        "self_contacts": 0,
+        "self_pair_tests": 9618
+      },
+      "diagonal": 1,
+      "minimum_double_area_m2": 2.618128689245334e-10,
+      "pass_local": true
+    }
+  ],
+  "combined_faces_sha256": "3f78b1337b21544e9e38312299e095b2a445afe2416360f7973e168ae8f78b2b",
+  "combined_world_sha256": "33dbac23b24a574234fed87f38bf77ca90432a3207c158af65b425f7bce4fbbb",
+  "native_acceptance": false,
+  "original_core_faces_sha256": "896a0ccca69946e950df4e42e22d7205f673f3dc9449ace5fce83f8266b3df52",
+  "original_core_world_sha256": "41be6d9e0a0567e79110648c04bbaeac876ba6939e37fd980d87ef98a28f53af",
+  "pass_local": true,
+  "qualified_axis12_faces_sha256": "63fed2a9335e7177f6036db51b1fcbdccf3b64bc4be68dde59da044fb8f499af",
+  "qualified_axis12_world_sha256": "24d04b745c24d8e8ef3bc7478294f405bdc5ce79ef938ed4da27dc0da80e9bd0",
+  "scope": "Actual original legacy axis12+13 same material parent11 at f188; same-date combined physical core/peer geometry check only, other legacy surfaces, leaf and temporality held"
+}
