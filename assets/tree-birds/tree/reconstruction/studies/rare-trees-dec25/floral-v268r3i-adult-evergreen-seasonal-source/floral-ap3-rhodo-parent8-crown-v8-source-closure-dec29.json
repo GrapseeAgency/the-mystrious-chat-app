@@ -1,0 +1,60 @@
+{
+  "files": [
+    {
+      "bytes": 6231,
+      "path": "floral-ap3-rhodo-parent8-crown-v6-source-closure-dec29.json",
+      "sha256": "775bbcd6301461b34d6e39045038adf04f5008b0748c3f15663d676062b7c5c8"
+    },
+    {
+      "bytes": 4424,
+      "path": "floral_ap3_rhodo_actual_triangle_overlay_dec29.py",
+      "sha256": "6ebd74e29c0c909f1fe6da03cdb7e35370ff26bdb4b61cca6501dbae7745cee9"
+    },
+    {
+      "bytes": 8358,
+      "path": "floral_ap3_rhodo_axis9_bridge_aperture_v5_dec29.py",
+      "sha256": "840ec87a45f294027c90f268e077b4912f02ae76488b8b491e15ad74421ce8e0"
+    },
+    {
+      "bytes": 15785,
+      "path": "floral_ap3_rhodo_parent8_living_crown_v7_dec29.py",
+      "sha256": "d9defd8744466f104750092b4dc5552d6bebdb51af3c242ff61ec515a92d9bce"
+    },
+    {
+      "bytes": 4192,
+      "path": "audit_floral_ap3_rhodo_parent8_living_crown_v7_dec29.py",
+      "sha256": "3bb573ecd3daa7c87414ef5c6985a1293ade91008545f155dc59fcd2dd053700"
+    },
+    {
+      "bytes": 341,
+      "path": "floral-ap3-rhodo-parent8-crown-v7-f188-dec29.log",
+      "sha256": "185c927d64545c92db241df0ceb17e3d948caeb34cbf03aafe83f2d5dfa4637d"
+    },
+    {
+      "bytes": 58850,
+      "path": "floral-ap3-rhodo-parent8-crown-v7-f188-dec29-proof.json",
+      "sha256": "46af2d91c1abec3a8c902d9e3130e14776e2fb87d6849589498f0b7bac793a77"
+    },
+    {
+      "bytes": 17980,
+      "path": "floral_ap3_rhodo_parent8_living_crown_v8_dec29.py",
+      "sha256": "1725706834f5c6a231b3626d02651d5b6f7f149c176d1cb026e381e2b8a1afaf"
+    },
+    {
+      "bytes": 4192,
+      "path": "audit_floral_ap3_rhodo_parent8_living_crown_v8_dec29.py",
+      "sha256": "c1ee51e7a72a0b57e0b93379db056242d70db9383950cdfb710ed1556f1d41af"
+    },
+    {
+      "bytes": 337,
+      "path": "floral-ap3-rhodo-parent8-crown-v8-f188-dec29.log",
+      "sha256": "87a45beef1ddaa383575a84c08b310a80ae56fed3637bad6580737180a098224"
+    },
+    {
+      "bytes": 54693,
+      "path": "floral-ap3-rhodo-parent8-crown-v8-f188-dec29-proof.json",
+      "sha256": "e6a4a827603b71b24a09d41e049d59d25632164b1e0dadbc2aba4134d36baefc"
+    }
+  ],
+  "scope": "Exact source plane overlay and original same-station intact lateral leaf seat; HOLD. Preserve previous source closure."
+}

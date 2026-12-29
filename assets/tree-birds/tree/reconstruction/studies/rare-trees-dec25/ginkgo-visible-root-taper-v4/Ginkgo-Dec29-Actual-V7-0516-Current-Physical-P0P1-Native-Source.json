@@ -1,0 +1,70 @@
+{
+  "actual_all_body_bounds_sha256": "05badc974ba20ec29bdad329f07faad100ce4c1d3a2e2fb24fcdc915968cf601",
+  "actual_current_actor_count": 1628,
+  "actual_current_local_source_contact_qualified_ids": [
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    17,
+    18,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    48,
+    53
+  ],
+  "actual_current_source_camera": {
+    "actual_camera_lens_mm": 52.0,
+    "actual_camera_location_m": [
+      6.039231333444319,
+      -7.935575241343939,
+      5.288641278472065
+    ],
+    "actual_camera_sensor_fit": "VERTICAL",
+    "actual_camera_sensor_height_mm": 36.0,
+    "actual_camera_target_m": [
+      -0.15830574010137266,
+      0.032686710357666016,
+      2.1898727416992188
+    ],
+    "actual_conservative_normalized_screen_bounds_ppb": [
+      [
+        -880000001,
+        -681785768
+      ],
+      [
+        789361904,
+        641645523
+      ]
+    ]
+  },
+  "actual_latest_actor_bank_sha256": "42e23c80718e9e7b13f9e980070ac6a1b98a5c1e826d26a02682e9b77a783c25",
+  "actual_prior_packed_wood_source_sha256": "feed3e5c5bd545c805d5d13fc93086f709f14018057ee443ea7b0188d5087a78",
+  "schema": "anuxeve.ginkgo.actual.0516.current.physical.p0p1.native.source",
+  "scope": "Actual coherent original all1628 material bodies, exact 35 physically scoped current source actors including 8 newly corrected same source rings. Packed wood, bark, rooted yard unchanged. Other full canopy contact/native/visual held."
+}

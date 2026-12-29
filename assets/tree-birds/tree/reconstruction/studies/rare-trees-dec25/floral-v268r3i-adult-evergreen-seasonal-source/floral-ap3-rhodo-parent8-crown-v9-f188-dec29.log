@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/floral-v268r3i-adult-evergreen-seasonal-source/audit_floral_ap3_rhodo_parent8_living_crown_v9_dec29.py", line 16, in <module>
+    C,H,V,F,G,R,host,old,new,mounts,meta=source();used=sorted({i for x in F for i in x});remap={i:j for j,i in enumerate(used)};T=topology(Candidate(list(V[used]),[tuple(remap[i]for i in x)for x in F],(),{},(),{}));print('parent8 full five branch source',T,len(new),flush=True);checks=[]
+                                         ^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/floral-v268r3i-adult-evergreen-seasonal-source/floral_ap3_rhodo_parent8_living_crown_v9_dec29.py", line 114, in source
+    Z,J,R,m=attach9(C,H,axes,skin,f) if aid==9 else attach(C,H,axes,aid,parent_ring,u,f);assert not R&removed,('overlapping actual original material cells',aid);assert np.array_equal(C,Z[:len(C)]);shift=size-len(C);parts.append(Z[len(C):]);G.extend(tuple(i if i<len(C)else i+shift for i in x)for x in J);size+=len(Z)-len(C);removed|=R;meta.append(m)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/floral-v268r3i-adult-evergreen-seasonal-source/floral_ap3_rhodo_axis9_bridge_aperture_v6_dec29.py", line 97, in attach
+    V0=np.asarray(points);rim_ids=[v for z in sectors for v in z[:-1]];rim_axial=(V0[rim_ids]-Q)@T;assert max(rim_axial)<1e-10
+                                                                                                          ^^^^^^^^^^^^^^^^^^^^
+AssertionError

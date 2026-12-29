@@ -1,0 +1,35 @@
+{
+  "files": [
+    {
+      "bytes": 2077,
+      "path": "floral-ap3-rhodo-parent8-crown-v10-source-closure-dec29.json",
+      "sha256": "2c338727ada7fceacfc467fcc4d052faee3f68c85cf8ae32d28d3073ee5d1711"
+    },
+    {
+      "bytes": 84085,
+      "path": "floral-ap3-rhodo-rooted-crown-parent41-f188-dec29-proof.json",
+      "sha256": "af35ad94ec911d64fb69812df6546536f13a41e78a64fa413ab8c1dbe9290079"
+    },
+    {
+      "bytes": 2458,
+      "path": "floral_ap3_rhodo_rooted_crown_parent8_dec29.py",
+      "sha256": "ff1f26172b0f3c12acbe1d003d98727893b1a10bee75779fbdbf63f7793c445f"
+    },
+    {
+      "bytes": 4106,
+      "path": "audit_floral_ap3_rhodo_rooted_crown_parent8_dec29.py",
+      "sha256": "f7a1e23b5d787ff217bdcfc94b1d48208172ff8909af9307b860feef12b102cd"
+    },
+    {
+      "bytes": 232,
+      "path": "floral-ap3-rhodo-rooted-crown-parent8-f188-dec29.log",
+      "sha256": "b22418c1406251c8a36f66bf006d5389760e1de4b6eddd36c7249051be4d1ff3"
+    },
+    {
+      "bytes": 61856,
+      "path": "floral-ap3-rhodo-rooted-crown-parent8-f188-dec29-proof.json",
+      "sha256": "e6fdae08874a5cc00b5283737f0c62b41dde07e6cfb5a04176d65f7d975f815b"
+    }
+  ],
+  "scope": "Same-date actual roots5/6, 19 unchanged developmental branch patches and 35 distinct original actor identities; qualified cross source only, broader crown and whole optical lifecycle held."
+}

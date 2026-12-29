@@ -1,0 +1,1992 @@
+{
+  "actual_actors": [
+    {
+      "faces_sha256": "ab74a648a1fb992da67285b5fd2f2a6625fc9727c3d627dd53aeb6ead2b5dd14",
+      "name": "leaf-2",
+      "world_sha256": "e5b04bcc700317f6a68d8d9978b0fbf51501fb16e355dd1fcb41364f1fda3f00"
+    },
+    {
+      "faces_sha256": "4340c88bd82440917aebe506163f724ac0f495a00ec333098ec5f1704d834ffc",
+      "name": "leaf-2316",
+      "world_sha256": "7997debcd9412c91d045843d85c3a26a64b18ed54f9e91e3541bd451d82eff49"
+    },
+    {
+      "faces_sha256": "7bc641c06cbef8f8315c29a77796fd6aa5ce6110d560c488f04e878298990960",
+      "name": "leaf-2317",
+      "world_sha256": "3ada3013a556812a6ae29867bb122ee2af8967489d2ccc97f254ca807d98be26"
+    },
+    {
+      "faces_sha256": "d7ef677d82c17c2199fb49d4715a5caebd8bf374d9af7e2f3695326814b03991",
+      "name": "leaf-2318",
+      "world_sha256": "eff600cc0668a60c4ddca632d9adfacd6c3cab63990ef6129330726118e23ab2"
+    },
+    {
+      "faces_sha256": "c52d0bc324fe166851d9da3587902da556cffbbdc806e31e2d72c8e098ecda28",
+      "name": "leaf-2319",
+      "world_sha256": "a1acb9a6dd39fc97f371ce2666d9142429e10bef6c523edac066c51b6d0fa9a4"
+    },
+    {
+      "faces_sha256": "f7dfcbed76f1b7b7cc8e6933323a9167dc2c8d21750963ac5a62d278c7211838",
+      "name": "leaf-2320",
+      "world_sha256": "a0bfc212ee8357c7356fed2d8d0444988c7d2b510d36081e5ead1fec11463e57"
+    },
+    {
+      "faces_sha256": "4340c88bd82440917aebe506163f724ac0f495a00ec333098ec5f1704d834ffc",
+      "name": "leaf-2321",
+      "world_sha256": "278d64c9ded29251a9f264795486fe67323c57695998b5d0acf87baa42a5c07e"
+    },
+    {
+      "faces_sha256": "f7dfcbed76f1b7b7cc8e6933323a9167dc2c8d21750963ac5a62d278c7211838",
+      "name": "leaf-2322",
+      "world_sha256": "35210d2b57e1dcfe14fa810baf1ab7834d13525c5c242a392a8762668c2256ac"
+    },
+    {
+      "faces_sha256": "7bc641c06cbef8f8315c29a77796fd6aa5ce6110d560c488f04e878298990960",
+      "name": "leaf-2323",
+      "world_sha256": "9eb8055613b8981b08b696037c7c59d2ee32e3e4ba6d26ffb41d2d9f178fde98"
+    },
+    {
+      "faces_sha256": "848dc3dd7e7f11eb5b39a1774d53c6ca6af8baf7a815453e32a2cf06927f1bd5",
+      "name": "leaf-3940",
+      "world_sha256": "83072cd2d55cc951875ed412a57e7260a8cea0159e70f63121e194b9ffed41c7"
+    },
+    {
+      "faces_sha256": "4340c88bd82440917aebe506163f724ac0f495a00ec333098ec5f1704d834ffc",
+      "name": "leaf-2336",
+      "world_sha256": "c860170e66c92b89e327a0e45891a71fde7506d22255b98fad5d96b8d596c25f"
+    },
+    {
+      "faces_sha256": "f7dfcbed76f1b7b7cc8e6933323a9167dc2c8d21750963ac5a62d278c7211838",
+      "name": "leaf-2337",
+      "world_sha256": "8867599500c168ebee1abb339f31bfdbd49986b02f1ab4440fcaaea680802e36"
+    },
+    {
+      "faces_sha256": "7bc641c06cbef8f8315c29a77796fd6aa5ce6110d560c488f04e878298990960",
+      "name": "leaf-2338",
+      "world_sha256": "ff0cee00652b1bce0f4d765ea82fffe3d618010bbec360665bdca1f11e3d6102"
+    },
+    {
+      "faces_sha256": "d7ef677d82c17c2199fb49d4715a5caebd8bf374d9af7e2f3695326814b03991",
+      "name": "leaf-2339",
+      "world_sha256": "9afb4b4c8914b192d3536ad43805e9c723d966c4b373f70e440dce38b176c248"
+    },
+    {
+      "faces_sha256": "d7ef677d82c17c2199fb49d4715a5caebd8bf374d9af7e2f3695326814b03991",
+      "name": "leaf-2340",
+      "world_sha256": "83b14ef3593f013c367f90ed41d11901a93dcb279fd0eb15f1ce756b9ee69ab1"
+    },
+    {
+      "faces_sha256": "6b82131f2eb04de237af652a2d3965240b38a34f01d5d0c33e91c67905a57f8b",
+      "name": "leaf-2341",
+      "world_sha256": "96c384ad90cf9f6f36728a55ab7bbb16fad0b6de42587161bd19c78df1e70bc9"
+    },
+    {
+      "faces_sha256": "6b82131f2eb04de237af652a2d3965240b38a34f01d5d0c33e91c67905a57f8b",
+      "name": "leaf-2342",
+      "world_sha256": "cc96a717820d7334fbb0589f1cafafe7194ca1593f77e47be1f11957717ab83f"
+    },
+    {
+      "faces_sha256": "7bc641c06cbef8f8315c29a77796fd6aa5ce6110d560c488f04e878298990960",
+      "name": "leaf-2343",
+      "world_sha256": "b28c83f56768f310993b0c23b8b8c4cc2e3e84d9a9fd2ae0c35bba5bf6cc07ea"
+    },
+    {
+      "faces_sha256": "7bc641c06cbef8f8315c29a77796fd6aa5ce6110d560c488f04e878298990960",
+      "name": "leaf-2344",
+      "world_sha256": "4bba3d9be3c4f1176125ce7e33f1c2decbf384359a99607d8eef600085b9e451"
+    },
+    {
+      "faces_sha256": "4216a7dd799e73aa793e84193d6e39d2bec3557d8c5c910da9ed228724b481f4",
+      "name": "leaf-2345",
+      "world_sha256": "8ef0f72dae572b8d064843e521f7fa97e14c5078b798c5ab5f371fc33ae0bbd9"
+    },
+    {
+      "faces_sha256": "c52d0bc324fe166851d9da3587902da556cffbbdc806e31e2d72c8e098ecda28",
+      "name": "leaf-2346",
+      "world_sha256": "45d998801bdc4b567ed450b5f594019f12af7cc9757d526046e4dba27f3a7fd8"
+    },
+    {
+      "faces_sha256": "d7ef677d82c17c2199fb49d4715a5caebd8bf374d9af7e2f3695326814b03991",
+      "name": "leaf-2348",
+      "world_sha256": "44e00f06a70e9de414bb00cb1ed46292148f99bdfdaaa808ef6a61ab4705969c"
+    },
+    {
+      "faces_sha256": "b1a6a27e976deda59ac75152353496a7ff112988632165569c0732daca61f7e6",
+      "name": "leaf-3944",
+      "world_sha256": "3b441433460bcaa0ffbe8ec127427bd4b69821df78040d1a77d05f4b0569d565"
+    },
+    {
+      "faces_sha256": "bfcc89bd0857056cca831fa272dd4ed78f3de9ce7d299a17db85457bf3ef8a9f",
+      "name": "leaf-3945",
+      "world_sha256": "36f057b39caac693fa1c0e690024474cb9d8b389d082d96f61bc21651a9d9756"
+    },
+    {
+      "faces_sha256": "ab74a648a1fb992da67285b5fd2f2a6625fc9727c3d627dd53aeb6ead2b5dd14",
+      "name": "leaf-0",
+      "world_sha256": "7c5283ec7181f588d389c94e5ae66ac9968ced31da162566a39702344a8a0da0"
+    },
+    {
+      "faces_sha256": "ff683aefedf2c45ea2ac4d4a31ed20c9bc48c9307f0079600f154440b870b64d",
+      "name": "leaf-1",
+      "world_sha256": "85efab0ae1300ed3b90b51255eaa6de06abef04679bad7091b85398e1b03c435"
+    },
+    {
+      "faces_sha256": "f7dfcbed76f1b7b7cc8e6933323a9167dc2c8d21750963ac5a62d278c7211838",
+      "name": "leaf-2310",
+      "world_sha256": "a3b0ae82bd03464a6103831fc09d90ea0ab9d7eed350a2815e38be4bab0e0255"
+    },
+    {
+      "faces_sha256": "4340c88bd82440917aebe506163f724ac0f495a00ec333098ec5f1704d834ffc",
+      "name": "leaf-2311",
+      "world_sha256": "bfc32b5d586d6cbff2e55100947800719ce3bc3bc1991f5ed0d01ee230dbda23"
+    },
+    {
+      "faces_sha256": "6b82131f2eb04de237af652a2d3965240b38a34f01d5d0c33e91c67905a57f8b",
+      "name": "leaf-2312",
+      "world_sha256": "c5e790c33796f9ef5412c17c14fd6d1d474b71618a09b7366c166b7122881952"
+    },
+    {
+      "faces_sha256": "4216a7dd799e73aa793e84193d6e39d2bec3557d8c5c910da9ed228724b481f4",
+      "name": "leaf-2313",
+      "world_sha256": "fc9e59ed2645eb8b32e6b1c9d44f4924792449b3952bbb9be1f1749be0155ecf"
+    },
+    {
+      "faces_sha256": "7bc641c06cbef8f8315c29a77796fd6aa5ce6110d560c488f04e878298990960",
+      "name": "leaf-2314",
+      "world_sha256": "d328ec8dad0184f5e8d3a05b628a830697e567d768e530a905994b0832deb615"
+    },
+    {
+      "faces_sha256": "c52d0bc324fe166851d9da3587902da556cffbbdc806e31e2d72c8e098ecda28",
+      "name": "leaf-2315",
+      "world_sha256": "691e86419cbdbdef4cf2eb61731c72a9a04cbd258738f957bfa1137f7e9b4c0f"
+    },
+    {
+      "faces_sha256": "9db1c43dcde6ae1cd17b590ddf60e99fa87c56438b3fb7e5d94a09577f2051d7",
+      "name": "leaf-3934",
+      "world_sha256": "42063e91ef04c3d0b0448dc150fb0c89ebef7e7995dcba2126c97f9006ef7751"
+    },
+    {
+      "faces_sha256": "9db1c43dcde6ae1cd17b590ddf60e99fa87c56438b3fb7e5d94a09577f2051d7",
+      "name": "leaf-3935",
+      "world_sha256": "bf11783ed94f4fffdc4c603fe21034869ef35bb2717f56f44e38a3f1f9d5e17f"
+    },
+    {
+      "faces_sha256": "91a95684479f6eff24e1e44bf09045ee42588df93681ebe03f85bcf1f22bfb90",
+      "name": "leaf-3936",
+      "world_sha256": "6527b95352fd095cde9db37141773011137abe0058fd9d660eac144a3136a2ad"
+    }
+  ],
+  "actual_predicates": {
+    "conservatively_separated": 252,
+    "scalar_pairs": 0,
+    "vector_pairs": 252
+  },
+  "actual_source": {
+    "actual_exact_position_cache": {
+      "hits": 4,
+      "misses": 4
+    },
+    "actual_exact_skin_cache": {
+      "hits": 11,
+      "misses": 1
+    },
+    "actual_graph_alias_modules": [
+      "plant_graph",
+      "floral_ap3_rhodo_multi_legacy_material_source_dec29",
+      "floral_ap3_rhodo_root6_developmental_material_dec29",
+      "floral_ap3_rhodo_root5_developmental_material_v3_dec29",
+      "floral_ap3_rhodo_root5_active_frontier_v3_dec29",
+      "floral_ap3_rhodo_root6_active_frontier_dec29",
+      "floral_ap3_rhodo_root56_combined_active_frontier_v3_dec29",
+      "floral_ap3_rhodo_root56_basal_meridian_sleeve_v3_dec29",
+      "floral_ap3_rhodo_root56_temporal_material_v3_dec29",
+      "floral_ap3_rhodo_coherent_young_stage_source_v3_dec28",
+      "floral_ap3_rhodo_real_legacy12_material_junction_dec29",
+      "floral_ap3_rhodo_legacy12_projected_material_rim_v2_dec29",
+      "floral_ap3_rhodo_multi_legacy_projected_rim_dec29",
+      "floral_ap3_rhodo_two_legacy_living_foliage_dec29",
+      "floral_ap3_rhodo_legacy2768_third_level_crown_dec29",
+      "floral_ap3_rhodo_larger_three_legacy_crown_v3_dec29",
+      "floral_ap3_rhodo_larger_three_legacy_crown_v4_dec29",
+      "floral_ap3_rhodo_parent41_living_crown_dec29",
+      "floral_ap3_rhodo_parent8_living_crown_v10_dec29"
+    ],
+    "actual_graph_replay_cache": {
+      "currsize": 1,
+      "hits": 15,
+      "maxsize": null,
+      "misses": 1
+    },
+    "actual_material_faces_replaced": 39,
+    "actual_new_11_donors_exact": true,
+    "actual_parent8_faces": "273bc9768bf228fab683408df0faa9545a84580c99c4d29c2305d348b414db6b",
+    "actual_parent8_original_material_vertices_exact": 59,
+    "actual_parent8_world": "90d6983d7009b0e0bb76f87a1f87d197018625fa090abad21a7ffb14d39d6c6b",
+    "actual_previous_rooted_faces": "725dd6c0393ba9511586eb39ed2dadc3a1b87705154f8944a3c4b2ff473a9cbc",
+    "actual_previous_rooted_world": "d8a231ec95cb7743af6b20c92c71548bb3d87a83d2abe8e06864cdbe51bb6f60",
+    "actual_prior_24_donors_exact": true,
+    "actual_prior_material_overlap": 0,
+    "new_branch_meta": [
+      {
+        "actual_actual_parent_outer_boundary_count": 20,
+        "actual_bridge_count": 72,
+        "actual_bridge_material_axis": 41,
+        "actual_connected_material_neck_radius_m": 0.004241445086067851,
+        "actual_current_growth_front": 1.0,
+        "actual_depth": 0.6666418092788984,
+        "actual_exact_boundary_edges": 58,
+        "actual_far_side_material_excluded": [
+          6277,
+          6278,
+          6300,
+          6301,
+          6302,
+          6303,
+          6319,
+          6320
+        ],
+        "actual_first_free_start": 37674,
+        "actual_free_station": 0.6465494374119425,
+        "actual_free_stations": [
+          0.6465494374119425,
+          0.6516508380497917,
+          0.7636746064430527,
+          0.8808301545708146,
+          1.0
+        ],
+        "actual_full_section_axial_margin_m": 1.8041124150158794e-16,
+        "actual_material_max_axial_support_m": 0.08209207999131975,
+        "actual_material_support_capacities_m": [
+          0.0055174997418383715,
+          0.004430173031233602,
+          0.004261445086067851,
+          0.0061295021216375,
+          0.0061295021216375,
+          0.0061295021216375,
+          0.0061295021216375,
+          0.0061295021216375,
+          0.0061295021216375,
+          0.0061295021216375,
+          0.0061295021216375,
+          0.0061295021216375,
+          0.0061295021216375,
+          0.0061295021216375,
+          0.0061295021216375,
+          0.0061295021216375
+        ],
+        "actual_neck_collar_axial_m": 0.00024854021412784913,
+        "actual_neck_extra_length_m": 0.08722363097253973,
+        "actual_original_downstream_stations_preserved": [
+          0.6516508380497917,
+          0.7636746064430527,
+          0.8808301545708146,
+          1.0
+        ],
+        "actual_original_first_station": 0.22026013634649597,
+        "actual_original_full_free_ring_radius_m": 0.0061295021216375,
+        "actual_original_path_sha256": "a079440be525b579d4d834e4df652d823252f47ff9f9cf3470769ebef5b1be40",
+        "actual_original_source_radii_sha256": "37407e510804c2c3671f8cd25270b4aefbe6e131b4c0213b325c25178d1fdeb9",
+        "actual_overlay_ring_nodes": 28,
+        "actual_overlay_source_planes": 30,
+        "actual_parent": 8,
+        "actual_ray_exits_m": [
+          [
+            0.03521226395848946,
+            35017
+          ],
+          [
+            0.03521226395848946,
+            35017
+          ]
+        ],
+        "actual_removed_parent_faces": [
+          6287,
+          6288,
+          6289,
+          6290,
+          6836,
+          6837,
+          6838,
+          6839,
+          6840,
+          6853,
+          35013,
+          35014,
+          35015,
+          35016,
+          35017,
+          35018,
+          35019,
+          35020,
+          35021,
+          35022
+        ],
+        "actual_retained_original_interior_material_nodes": [
+          6753,
+          6754,
+          6755,
+          7343,
+          7344
+        ],
+        "actual_rim_max_axial_m": 9.854021412784916e-05,
+        "original_axis": 9,
+        "original_clock": [
+          159,
+          171
+        ]
+      },
+      {
+        "actual_annulus_area": 7.59824504354699,
+        "actual_center_chart": [
+          0.8314668693004288,
+          17.06460995512189
+        ],
+        "actual_constrained_chart_flips": 0,
+        "actual_current_child_tip_m": [
+          1.2112839941196463,
+          0.08810869845952851,
+          2.2805024198642596
+        ],
+        "actual_current_growth_front": 1.0,
+        "actual_depth": 0.6614455083422373,
+        "actual_developmental_neck_radius_m": 0.00488621535100055,
+        "actual_exact_boundary_edges": 28,
+        "actual_first_ring_radius_m": 0.00488621535100055,
+        "actual_footprint_area": 0.4017549564530065,
+        "actual_material_keys": [
+          [
+            16,
+            2
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            16,
+            4
+          ],
+          [
+            16,
+            5
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            17,
+            4
+          ],
+          [
+            17,
+            5
+          ]
+        ],
+        "actual_min_chart_area": 0.007658888827243018,
+        "actual_neck_sector_witnesses": [
+          {
+            "actual_material_q": [
+              0.35758241770732524,
+              16.992213988423696
+            ],
+            "actual_projected_neck_radius_m": 0.004886215351000925,
+            "actual_sector": 0
+          },
+          {
+            "actual_material_q": [
+              0.9558553914949531,
+              16.989074433602926
+            ],
+            "actual_projected_neck_radius_m": 0.004886215351000835,
+            "actual_sector": 1
+          },
+          {
+            "actual_material_q": [
+              1.560313581971246,
+              16.993108299350407
+            ],
+            "actual_projected_neck_radius_m": 0.004886215351000761,
+            "actual_sector": 2
+          },
+          {
+            "actual_material_q": [
+              2.119696872624777,
+              17.008431172372635
+            ],
+            "actual_projected_neck_radius_m": 0.004886215351000682,
+            "actual_sector": 3
+          },
+          {
+            "actual_material_q": [
+              2.4712373758263366,
+              17.035975423461444
+            ],
+            "actual_projected_neck_radius_m": 0.004886215351000644,
+            "actual_sector": 4
+          },
+          {
+            "actual_material_q": [
+              2.525966804398621,
+              17.06891363616552
+            ],
+            "actual_projected_neck_radius_m": 0.0048862153510006575,
+            "actual_sector": 5
+          },
+          {
+            "actual_material_q": [
+              2.302223041590393,
+              17.099829364804176
+            ],
+            "actual_projected_neck_radius_m": 0.004886215351000672,
+            "actual_sector": 6
+          },
+          {
+            "actual_material_q": [
+              1.8742155051302494,
+              17.12396299183755
+            ],
+            "actual_projected_neck_radius_m": 0.004886215351000635,
+            "actual_sector": 7
+          },
+          {
+            "actual_material_q": [
+              1.3215049458140449,
+              17.13947373288219
+            ],
+            "actual_projected_neck_radius_m": 0.004886215351000751,
+            "actual_sector": 8
+          },
+          {
+            "actual_material_q": [
+              0.7004463860705666,
+              17.144172766511815
+            ],
+            "actual_projected_neck_radius_m": 0.004886215351000632,
+            "actual_sector": 9
+          },
+          {
+            "actual_material_q": [
+              0.09659307501842429,
+              17.136702882428498
+            ],
+            "actual_projected_neck_radius_m": 0.0048862153510005535,
+            "actual_sector": 10
+          },
+          {
+            "actual_material_q": [
+              -0.38260074244415376,
+              17.11755456938107
+            ],
+            "actual_projected_neck_radius_m": 0.004886215351000579,
+            "actual_sector": 11
+          },
+          {
+            "actual_material_q": [
+              -0.6985370008106495,
+              17.09132768427054
+            ],
+            "actual_projected_neck_radius_m": 0.004886215351000884,
+            "actual_sector": 12
+          },
+          {
+            "actual_material_q": [
+              -0.8117336035785963,
+              17.06043656415295
+            ],
+            "actual_projected_neck_radius_m": 0.004886215351000559,
+            "actual_sector": 13
+          },
+          {
+            "actual_material_q": [
+              -0.6562589999277055,
+              17.028984181203366
+            ],
+            "actual_projected_neck_radius_m": 0.004886215351000609,
+            "actual_sector": 14
+          },
+          {
+            "actual_material_q": [
+              -0.22751851807516554,
+              17.004332725865936
+            ],
+            "actual_projected_neck_radius_m": 0.004886215351000582,
+            "actual_sector": 15
+          }
+        ],
+        "actual_original_child_radius_m": 0.00488621535100055,
+        "actual_original_path_sha256": "7d3c3c3427f92927db8fa6a8a193a72e9c8c12a6d8839d1b07ee8b373995ad15",
+        "actual_original_source_radii_sha256": "300a8557cdfa0b9bae74189364c49455079a382dbe06fddc1cc5872fdbb97388",
+        "actual_parent": 8,
+        "actual_parent_child_neck_ratio": 0.4349490327973621,
+        "actual_parent_removed_face_ids": [
+          6451,
+          6452,
+          6453,
+          6454,
+          6475,
+          6476,
+          6477,
+          6478
+        ],
+        "actual_parent_support_radius_m": 0.011233995209909992,
+        "actual_ray_exits_m": [
+          [
+            0.012011276990853371,
+            [
+              17,
+              3
+            ]
+          ],
+          [
+            0.0120114409970961,
+            [
+              17,
+              3
+            ]
+          ]
+        ],
+        "original_axis": 10,
+        "original_child_tip_m": [
+          1.2112839941196463,
+          0.08810869845952851,
+          2.2805024198642596
+        ],
+        "original_clock": [
+          169,
+          181
+        ],
+        "original_station": 0.73
+      },
+      {
+        "actual_annulus_area": 3.7794686661910335,
+        "actual_center_chart": [
+          0.9333630111323581,
+          3.098743868810834
+        ],
+        "actual_constrained_chart_flips": 0,
+        "actual_current_child_tip_m": [
+          0.5706249613569311,
+          0.0726345390991887,
+          2.1273508757597317
+        ],
+        "actual_current_growth_front": 1.0,
+        "actual_depth": 0.671809963326606,
+        "actual_developmental_neck_radius_m": 0.00449027364346453,
+        "actual_exact_boundary_edges": 24,
+        "actual_first_ring_radius_m": 0.00449027364346453,
+        "actual_footprint_area": 0.22053133380896617,
+        "actual_material_keys": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "actual_min_chart_area": 0.008015758338493753,
+        "actual_neck_sector_witnesses": [
+          {
+            "actual_material_q": [
+              1.1953252981399727,
+              2.971220405878705
+            ],
+            "actual_projected_neck_radius_m": 0.004490273643464554,
+            "actual_sector": 0
+          },
+          {
+            "actual_material_q": [
+              1.3773630077826207,
+              3.0079263630032385
+            ],
+            "actual_projected_neck_radius_m": 0.004490273643464532,
+            "actual_sector": 1
+          },
+          {
+            "actual_material_q": [
+              1.5009383406745584,
+              3.05463101753917
+            ],
+            "actual_projected_neck_radius_m": 0.004490273643464633,
+            "actual_sector": 2
+          },
+          {
+            "actual_material_q": [
+              1.507317774788001,
+              3.1078255546858617
+            ],
+            "actual_projected_neck_radius_m": 0.004490273643464648,
+            "actual_sector": 3
+          },
+          {
+            "actual_material_q": [
+              1.4227730305359125,
+              3.1539349350888233
+            ],
+            "actual_projected_neck_radius_m": 0.004490273643464532,
+            "actual_sector": 4
+          },
+          {
+            "actual_material_q": [
+              1.2852370470558157,
+              3.1888429298279024
+            ],
+            "actual_projected_neck_radius_m": 0.004490273643464615,
+            "actual_sector": 5
+          },
+          {
+            "actual_material_q": [
+              1.1127061921459076,
+              3.2126769057241784
+            ],
+            "actual_projected_neck_radius_m": 0.004490273643464606,
+            "actual_sector": 6
+          },
+          {
+            "actual_material_q": [
+              0.9101935691783017,
+              3.22186828070055
+            ],
+            "actual_projected_neck_radius_m": 0.004490273643464534,
+            "actual_sector": 7
+          },
+          {
+            "actual_material_q": [
+              0.706372531705191,
+              3.2092430262270892
+            ],
+            "actual_projected_neck_radius_m": 0.004490273643464533,
+            "actual_sector": 8
+          },
+          {
+            "actual_material_q": [
+              0.537108737051049,
+              3.179795276714359
+            ],
+            "actual_projected_neck_radius_m": 0.004490273643464563,
+            "actual_sector": 9
+          },
+          {
+            "actual_material_q": [
+              0.4281710635718444,
+              3.13800818508116
+            ],
+            "actual_projected_neck_radius_m": 0.00449027364346455,
+            "actual_sector": 10
+          },
+          {
+            "actual_material_q": [
+              0.39614428453231365,
+              3.0902434572277167
+            ],
+            "actual_projected_neck_radius_m": 0.004490273643464792,
+            "actual_sector": 11
+          },
+          {
+            "actual_material_q": [
+              0.4459041867177827,
+              3.0437728399813824
+            ],
+            "actual_projected_neck_radius_m": 0.0044902736434646266,
+            "actual_sector": 12
+          },
+          {
+            "actual_material_q": [
+              0.5698752760950907,
+              3.0056710635607113
+            ],
+            "actual_projected_neck_radius_m": 0.004490273643464534,
+            "actual_sector": 13
+          },
+          {
+            "actual_material_q": [
+              0.7322580007489478,
+              2.9709859889629215
+            ],
+            "actual_projected_neck_radius_m": 0.004490273643464637,
+            "actual_sector": 14
+          },
+          {
+            "actual_material_q": [
+              0.9598527069875178,
+              2.957975341464709
+            ],
+            "actual_projected_neck_radius_m": 0.004490273643464543,
+            "actual_sector": 15
+          }
+        ],
+        "actual_original_child_radius_m": 0.00449027364346453,
+        "actual_original_path_sha256": "8feab76896820040d49881488de8da70b74405ad5c1551aa30f6d93af9c7030b",
+        "actual_original_source_radii_sha256": "28fca7880ca30a308d77bfd358b0552194ebbbba55cba31b8ac6a357de127506",
+        "actual_parent": 8,
+        "actual_parent_child_neck_ratio": 0.14516016748890945,
+        "actual_parent_removed_face_ids": [
+          6135,
+          6136,
+          6159,
+          6160
+        ],
+        "actual_parent_support_radius_m": 0.030933235481473226,
+        "actual_ray_exits_m": [
+          [
+            0.03467155576644843,
+            [
+              3,
+              2
+            ]
+          ],
+          [
+            0.034691966428853825,
+            [
+              3,
+              2
+            ]
+          ]
+        ],
+        "original_axis": 2762,
+        "original_child_tip_m": [
+          0.5706249613569311,
+          0.0726345390991887,
+          2.1273508757597317
+        ],
+        "original_clock": [
+          152,
+          164
+        ],
+        "original_station": 0.2
+      },
+      {
+        "actual_annulus_area": 2.833295755711192,
+        "actual_center_chart": [
+          0.595840269247073,
+          7.12552689740609
+        ],
+        "actual_constrained_chart_flips": 1,
+        "actual_current_child_tip_m": [
+          0.7400980508355898,
+          0.24247888046756727,
+          2.1695944148307325
+        ],
+        "actual_current_growth_front": 1.0,
+        "actual_depth": 0.668944076371421,
+        "actual_developmental_neck_radius_m": 0.005566471813906708,
+        "actual_exact_boundary_edges": 24,
+        "actual_first_ring_radius_m": 0.005566471813906708,
+        "actual_footprint_area": 0.16670424428880837,
+        "actual_material_keys": [
+          [
+            7,
+            19
+          ],
+          [
+            7,
+            20
+          ],
+          [
+            7,
+            21
+          ]
+        ],
+        "actual_min_chart_area": 0.005404383110372056,
+        "actual_neck_sector_witnesses": [
+          {
+            "actual_material_q": [
+              0.6046249589141611,
+              7.189806297730916
+            ],
+            "actual_projected_neck_radius_m": 0.0055664718139068385,
+            "actual_sector": 0
+          },
+          {
+            "actual_material_q": [
+              0.2853252753124881,
+              7.1849746839515785
+            ],
+            "actual_projected_neck_radius_m": 0.005566471813906784,
+            "actual_sector": 1
+          },
+          {
+            "actual_material_q": [
+              0.007023998818644683,
+              7.171583482855445
+            ],
+            "actual_projected_neck_radius_m": 0.005566471813906916,
+            "actual_sector": 2
+          },
+          {
+            "actual_material_q": [
+              -0.18689283014829106,
+              7.150818206370185
+            ],
+            "actual_projected_neck_radius_m": 0.005566471813906758,
+            "actual_sector": 3
+          },
+          {
+            "actual_material_q": [
+              -0.26404484702253617,
+              7.125692500200883
+            ],
+            "actual_projected_neck_radius_m": 0.005566471813906811,
+            "actual_sector": 4
+          },
+          {
+            "actual_material_q": [
+              -0.2005470649931257,
+              7.100323746541993
+            ],
+            "actual_projected_neck_radius_m": 0.005566471813906751,
+            "actual_sector": 5
+          },
+          {
+            "actual_material_q": [
+              -0.006319439748722178,
+              7.07963961551542
+            ],
+            "actual_projected_neck_radius_m": 0.005566471813906763,
+            "actual_sector": 6
+          },
+          {
+            "actual_material_q": [
+              0.2690932853467098,
+              7.066201839307166
+            ],
+            "actual_projected_neck_radius_m": 0.005566471813906858,
+            "actual_sector": 7
+          },
+          {
+            "actual_material_q": [
+              0.5870555795799848,
+              7.061247497081263
+            ],
+            "actual_projected_neck_radius_m": 0.0055664718139067345,
+            "actual_sector": 8
+          },
+          {
+            "actual_material_q": [
+              0.9063552631816578,
+              7.066079110860601
+            ],
+            "actual_projected_neck_radius_m": 0.005566471813906784,
+            "actual_sector": 9
+          },
+          {
+            "actual_material_q": [
+              1.181960241065096,
+              7.0796812135801845
+            ],
+            "actual_projected_neck_radius_m": 0.00556647181390671,
+            "actual_sector": 10
+          },
+          {
+            "actual_material_q": [
+              1.3655121346965284,
+              7.100657616976924
+            ],
+            "actual_projected_neck_radius_m": 0.005566471813906721,
+            "actual_sector": 11
+          },
+          {
+            "actual_material_q": [
+              1.4308060671537617,
+              7.125366093750957
+            ],
+            "actual_projected_neck_radius_m": 0.005566471813906714,
+            "actual_sector": 12
+          },
+          {
+            "actual_material_q": [
+              1.3720190614623644,
+              7.1500905115629845
+            ],
+            "actual_projected_neck_radius_m": 0.005566471813906722,
+            "actual_sector": 13
+          },
+          {
+            "actual_material_q": [
+              1.1973119567942665,
+              7.171361748963599
+            ],
+            "actual_projected_neck_radius_m": 0.0055664718139067145,
+            "actual_sector": 14
+          },
+          {
+            "actual_material_q": [
+              0.922587253147438,
+              7.184851955505013
+            ],
+            "actual_projected_neck_radius_m": 0.005566471813906732,
+            "actual_sector": 15
+          }
+        ],
+        "actual_original_child_radius_m": 0.005566471813906708,
+        "actual_original_path_sha256": "a3d17cbd8bbfdbe2cc75b7867b4ae1cbc5df9894a4001b3b5e5c54ad32a54b87",
+        "actual_original_source_radii_sha256": "b2862129d1c61da2c8d824452aff74ef285b637c1b3e8d057771016b9d5d7f29",
+        "actual_parent": 8,
+        "actual_parent_child_neck_ratio": 0.22533037663609445,
+        "actual_parent_removed_face_ids": [
+          6264,
+          6265,
+          6266
+        ],
+        "actual_parent_support_radius_m": 0.024703601427412004,
+        "actual_ray_exits_m": [
+          [
+            0.02567663031080556,
+            [
+              7,
+              20
+            ]
+          ],
+          [
+            0.025622623472584857,
+            [
+              7,
+              20
+            ]
+          ]
+        ],
+        "original_axis": 2763,
+        "original_child_tip_m": [
+          0.7400980508355898,
+          0.24247888046756727,
+          2.1695944148307325
+        ],
+        "original_clock": [
+          156,
+          168
+        ],
+        "original_station": 0.33
+      },
+      {
+        "actual_annulus_area": 3.7204677314276333,
+        "actual_center_chart": [
+          0.9642522942244796,
+          12.697356036065386
+        ],
+        "actual_constrained_chart_flips": 2,
+        "actual_current_child_tip_m": [
+          1.049570915836645,
+          0.26926691650919155,
+          2.1385381325601647
+        ],
+        "actual_current_growth_front": 1.0,
+        "actual_depth": 0.6638264806216432,
+        "actual_developmental_neck_radius_m": 0.005576828308568285,
+        "actual_exact_boundary_edges": 26,
+        "actual_first_ring_radius_m": 0.005576828308568285,
+        "actual_footprint_area": 0.2795322685723698,
+        "actual_material_keys": [
+          [
+            12,
+            16
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            12,
+            19
+          ]
+        ],
+        "actual_min_chart_area": 0.01234229028985884,
+        "actual_neck_sector_witnesses": [
+          {
+            "actual_material_q": [
+              0.6008100356658383,
+              12.7597769043227
+            ],
+            "actual_projected_neck_radius_m": 0.005576828308568352,
+            "actual_sector": 0
+          },
+          {
+            "actual_material_q": [
+              0.14249650451638574,
+              12.746549783342951
+            ],
+            "actual_projected_neck_radius_m": 0.005576828308568301,
+            "actual_sector": 1
+          },
+          {
+            "actual_material_q": [
+              -0.2172256784953397,
+              12.725310961789896
+            ],
+            "actual_projected_neck_radius_m": 0.0055768283085686045,
+            "actual_sector": 2
+          },
+          {
+            "actual_material_q": [
+              -0.4278176632941808,
+              12.698387352442722
+            ],
+            "actual_projected_neck_radius_m": 0.00557682830856852,
+            "actual_sector": 3
+          },
+          {
+            "actual_material_q": [
+              -0.37536379337848547,
+              12.670196003809105
+            ],
+            "actual_projected_neck_radius_m": 0.005576828308568487,
+            "actual_sector": 4
+          },
+          {
+            "actual_material_q": [
+              -0.07586976411015911,
+              12.648284425933182
+            ],
+            "actual_projected_neck_radius_m": 0.005576828308568478,
+            "actual_sector": 5
+          },
+          {
+            "actual_material_q": [
+              0.3487436330288035,
+              12.635019039080314
+            ],
+            "actual_projected_neck_radius_m": 0.005576828308568369,
+            "actual_sector": 6
+          },
+          {
+            "actual_material_q": [
+              0.8314925543776429,
+              12.630311001385875
+            ],
+            "actual_projected_neck_radius_m": 0.00557682830856838,
+            "actual_sector": 7
+          },
+          {
+            "actual_material_q": [
+              1.3380485896129468,
+              12.633156871658777
+            ],
+            "actual_projected_neck_radius_m": 0.005576828308568317,
+            "actual_sector": 8
+          },
+          {
+            "actual_material_q": [
+              1.828985852493251,
+              12.645589459351623
+            ],
+            "actual_projected_neck_radius_m": 0.005576828308568316,
+            "actual_sector": 9
+          },
+          {
+            "actual_material_q": [
+              2.183289961967322,
+              12.668512411178602
+            ],
+            "actual_projected_neck_radius_m": 0.005576828308568462,
+            "actual_sector": 10
+          },
+          {
+            "actual_material_q": [
+              2.3109405032498866,
+              12.69635834080041
+            ],
+            "actual_projected_neck_radius_m": 0.005576828308568549,
+            "actual_sector": 11
+          },
+          {
+            "actual_material_q": [
+              2.2029069688041325,
+              12.722469127216879
+            ],
+            "actual_projected_neck_radius_m": 0.0055768283085683166,
+            "actual_sector": 12
+          },
+          {
+            "actual_material_q": [
+              1.9363910306155345,
+              12.743220281212707
+            ],
+            "actual_projected_neck_radius_m": 0.005576828308568592,
+            "actual_sector": 13
+          },
+          {
+            "actual_material_q": [
+              1.5600904578723847,
+              12.757700860033838
+            ],
+            "actual_projected_neck_radius_m": 0.0055768283085683825,
+            "actual_sector": 14
+          },
+          {
+            "actual_material_q": [
+              1.096153347766515,
+              12.763967425325355
+            ],
+            "actual_projected_neck_radius_m": 0.005576828308568372,
+            "actual_sector": 15
+          }
+        ],
+        "actual_original_child_radius_m": 0.005576828308568285,
+        "actual_original_path_sha256": "1deb511703b9a20f4a83b369e81245d9b8a4043c03ea45046d00740a1f047f1b",
+        "actual_original_source_radii_sha256": "b0f83dc87dc1f6a33418552317b273d36148aa47aa4a619e8a3255e97f644838",
+        "actual_parent": 8,
+        "actual_parent_child_neck_ratio": 0.3499551423779163,
+        "actual_parent_removed_face_ids": [
+          6375,
+          6376,
+          6377,
+          6378
+        ],
+        "actual_parent_support_radius_m": 0.01593583757813701,
+        "actual_ray_exits_m": [
+          [
+            0.018012226375291568,
+            [
+              12,
+              17
+            ]
+          ],
+          [
+            0.01802830491152805,
+            [
+              12,
+              17
+            ]
+          ]
+        ],
+        "original_axis": 2764,
+        "original_child_tip_m": [
+          1.049570915836645,
+          0.26926691650919155,
+          2.1385381325601647
+        ],
+        "original_clock": [
+          164,
+          176
+        ],
+        "original_station": 0.57
+      }
+    ],
+    "new_mounts": {
+      "leaf-0": {
+        "actual_original_site": 0,
+        "actual_terminal_neck": {
+          "actual_new_neck_radius_m": 7.751646245798374e-05,
+          "actual_new_ratio": 0.9000000000000001,
+          "actual_old_neck_radius_m": 0.0018559360000001246,
+          "actual_original_donor_translation_m": [
+            -1.3259177293223345e-05,
+            -1.1810541047763135e-05,
+            -2.436070410416491e-05
+          ],
+          "actual_original_four_center_offsets_exact": true,
+          "actual_parent_cap_radius_m": 8.612940273109304e-05
+        },
+        "host_axis": 9,
+        "kind": "foliage",
+        "original_axis": 9,
+        "original_birth": 174,
+        "original_scale": 0.38665333333333335,
+        "original_station": 1.0
+      },
+      "leaf-1": {
+        "actual_original_site": 1,
+        "actual_terminal_neck": {
+          "actual_new_neck_radius_m": 6.804390487872184e-05,
+          "actual_new_ratio": 0.9,
+          "actual_old_neck_radius_m": 0.0003961528888889323,
+          "actual_original_donor_translation_m": [
+            -9.188530197601352e-06,
+            1.1462462128158935e-05,
+            -2.200897179482908e-05
+          ],
+          "actual_original_four_center_offsets_exact": true,
+          "actual_parent_cap_radius_m": 7.560433875413537e-05
+        },
+        "host_axis": 10,
+        "kind": "foliage",
+        "original_axis": 10,
+        "original_birth": 184,
+        "original_scale": 0.08253185185185186,
+        "original_station": 1.0
+      },
+      "leaf-2310": {
+        "actual_bracket": [
+          0,
+          1,
+          0.8970507
+        ],
+        "actual_individual_perimeter_seats": [
+          {
+            "actual_host_radius_m": 0.034869059698594114,
+            "actual_inset_m": 0.0007800000000000476,
+            "actual_petiole_radius_m": 0.0012000000000000732,
+            "actual_seat_m": [
+              0.43931341897747844,
+              0.17476689072830204,
+              1.957845462559023
+            ],
+            "first_vertex": 0,
+            "shape_error_m": 4.163336342344337e-17
+          },
+          {
+            "actual_host_radius_m": 0.03565783101809247,
+            "actual_inset_m": 0.0007800000000000062,
+            "actual_petiole_radius_m": 0.0012000000000000094,
+            "actual_seat_m": [
+              0.4370602211954399,
+              0.1395860712221924,
+              2.011825168276373
+            ],
+            "first_vertex": 1245,
+            "shape_error_m": 1.97758476261356e-16
+          },
+          {
+            "actual_host_radius_m": 0.03819948303707681,
+            "actual_inset_m": 0.0007800000000000401,
+            "actual_petiole_radius_m": 0.0012000000000000617,
+            "actual_seat_m": [
+              0.435805849952373,
+              0.1289159160782024,
+              1.9451694701511013
+            ],
+            "first_vertex": 2426,
+            "shape_error_m": 0.0
+          }
+        ],
+        "actual_original_site": 2310,
+        "host_axis": 8,
+        "kind": "pioneer",
+        "original_axis": 8,
+        "original_birth": 150,
+        "original_scale": 1.0,
+        "original_station": 0.16
+      },
+      "leaf-2311": {
+        "actual_bracket": [
+          6,
+          7,
+          0.9010195295148881
+        ],
+        "actual_individual_perimeter_seats": [
+          {
+            "actual_host_radius_m": 0.02683900772563162,
+            "actual_inset_m": 0.0007800000000000415,
+            "actual_petiole_radius_m": 0.0012000000000000639,
+            "actual_seat_m": [
+              0.6517904119957375,
+              0.11893054112160976,
+              1.9740739979856141
+            ],
+            "first_vertex": 0,
+            "shape_error_m": 0.0
+          },
+          {
+            "actual_host_radius_m": 0.025276633954024772,
+            "actual_inset_m": 0.00078000000000003,
+            "actual_petiole_radius_m": 0.001200000000000046,
+            "actual_seat_m": [
+              0.6498678114185776,
+              0.16288853634126862,
+              1.9933380497635511
+            ],
+            "first_vertex": 1149,
+            "shape_error_m": 4.85722573273506e-17
+          },
+          {
+            "actual_host_radius_m": 0.025761042980083828,
+            "actual_inset_m": 0.0007800000000000545,
+            "actual_petiole_radius_m": 0.0012000000000000838,
+            "actual_seat_m": [
+              0.647495360321235,
+              0.12058593508115248,
+              2.0084524510382926
+            ],
+            "first_vertex": 2298,
+            "shape_error_m": 1.5916087892087205e-16
+          }
+        ],
+        "actual_original_site": 2311,
+        "host_axis": 8,
+        "kind": "pioneer",
+        "original_axis": 8,
+        "original_birth": 156,
+        "original_scale": 1.0,
+        "original_station": 0.32
+      },
+      "leaf-2312": {
+        "actual_bracket": [
+          11,
+          12,
+          0.2978422520597358
+        ],
+        "actual_individual_perimeter_seats": [
+          {
+            "actual_host_radius_m": 0.01858663159461775,
+            "actual_inset_m": 0.0007410624000000938,
+            "actual_petiole_radius_m": 0.0011400960000001444,
+            "actual_seat_m": [
+              0.8596742172328736,
+              0.12631510743565444,
+              2.034245714675533
+            ],
+            "first_vertex": 0,
+            "shape_error_m": 0.0
+          },
+          {
+            "actual_host_radius_m": 0.019512783102340565,
+            "actual_inset_m": 0.000741062400000111,
+            "actual_petiole_radius_m": 0.0011400960000001706,
+            "actual_seat_m": [
+              0.861445872499383,
+              0.1569656248696285,
+              2.021018801509552
+            ],
+            "first_vertex": 1277,
+            "shape_error_m": 0.0
+          },
+          {
+            "actual_host_radius_m": 0.019712563921334497,
+            "actual_inset_m": 0.0007410624000000026,
+            "actual_petiole_radius_m": 0.001140096000000004,
+            "actual_seat_m": [
+              0.8520637304098853,
+              0.1449240608224875,
+              2.052230157538373
+            ],
+            "first_vertex": 2554,
+            "shape_error_m": 0.0
+          }
+        ],
+        "actual_original_site": 2312,
+        "host_axis": 8,
+        "kind": "pioneer",
+        "original_axis": 8,
+        "original_birth": 161,
+        "original_scale": 0.95008,
+        "original_station": 0.48
+      },
+      "leaf-2313": {
+        "actual_bracket": [
+          14,
+          15,
+          0.37829074538424157
+        ],
+        "actual_individual_perimeter_seats": [
+          {
+            "actual_host_radius_m": 0.015168418040041926,
+            "actual_inset_m": 0.0005764373333333634,
+            "actual_petiole_radius_m": 0.0008868266666667129,
+            "actual_seat_m": [
+              1.050927601980353,
+              0.1602504977028759,
+              2.0892744583261784
+            ],
+            "first_vertex": 0,
+            "shape_error_m": 0.0
+          },
+          {
+            "actual_host_radius_m": 0.015038258737374504,
+            "actual_inset_m": 0.0005764373333334191,
+            "actual_petiole_radius_m": 0.0008868266666667987,
+            "actual_seat_m": [
+              1.0393093049872462,
+              0.1723428344668442,
+              2.111679126398733
+            ],
+            "first_vertex": 1213,
+            "shape_error_m": 0.0
+          },
+          {
+            "actual_host_radius_m": 0.014532600054134379,
+            "actual_inset_m": 0.0005764373333333787,
+            "actual_neighbor_axis": 71,
+            "actual_original_sector_departure_radians": 0.5235987755982988,
+            "actual_petiole_radius_m": 0.0008868266666667364,
+            "actual_seat_m": [
+              1.049325656870324,
+              0.15143348076266647,
+              2.0956139555000877
+            ],
+            "first_vertex": 2362,
+            "shape_error_m": 1.848564704087785e-16
+          }
+        ],
+        "actual_original_site": 2313,
+        "host_axis": 8,
+        "kind": "pioneer",
+        "original_axis": 8,
+        "original_birth": 166,
+        "original_scale": 0.7390222222222222,
+        "original_station": 0.63
+      },
+      "leaf-2314": {
+        "actual_bracket": [
+          18,
+          19,
+          0.051811560862307954
+        ],
+        "actual_individual_perimeter_seats": [
+          {
+            "actual_host_radius_m": 0.0104780138051368,
+            "actual_inset_m": 0.00043843626666667746,
+            "actual_petiole_radius_m": 0.0006745173333333499,
+            "actual_seat_m": [
+              1.2173367559720734,
+              0.19210781267991187,
+              2.1986233432738773
+            ],
+            "first_vertex": 0,
+            "shape_error_m": 0.0
+          },
+          {
+            "actual_host_radius_m": 0.010123990299791987,
+            "actual_inset_m": 0.0004384362666668554,
+            "actual_petiole_radius_m": 0.0006745173333336236,
+            "actual_seat_m": [
+              1.2261720115675092,
+              0.18418923195196696,
+              2.184728742329715
+            ],
+            "first_vertex": 1181,
+            "shape_error_m": 0.0
+          },
+          {
+            "actual_host_radius_m": 0.01009310068650113,
+            "actual_inset_m": 0.00043843626666675124,
+            "actual_neighbor_axis": 101,
+            "actual_original_sector_departure_radians": -0.5235987755982988,
+            "actual_petiole_radius_m": 0.0006745173333334634,
+            "actual_seat_m": [
+              1.223033243551483,
+              0.1998586552456875,
+              2.185343453389265
+            ],
+            "first_vertex": 2394,
+            "shape_error_m": 2.0296264668928643e-16
+          }
+        ],
+        "actual_original_site": 2314,
+        "host_axis": 8,
+        "kind": "pioneer",
+        "original_axis": 8,
+        "original_birth": 171,
+        "original_scale": 0.5620977777777778,
+        "original_station": 0.78
+      },
+      "leaf-2315": {
+        "actual_bracket": [
+          21,
+          22,
+          0.9631710721932675
+        ],
+        "actual_individual_perimeter_seats": [
+          {
+            "actual_host_radius_m": 0.0062036411776197455,
+            "actual_inset_m": 0.0003312977777778527,
+            "actual_petiole_radius_m": 0.0005096888888890041,
+            "actual_seat_m": [
+              1.38874078306066,
+              0.2311090767134559,
+              2.293107553889868
+            ],
+            "first_vertex": 0,
+            "shape_error_m": 2.7755575615628914e-17
+          },
+          {
+            "actual_host_radius_m": 0.006137212921272513,
+            "actual_inset_m": 0.00033129777777787274,
+            "actual_petiole_radius_m": 0.000509688888889035,
+            "actual_seat_m": [
+              1.3920671491703753,
+              0.22081592106299835,
+              2.291170060342564
+            ],
+            "first_vertex": 1213,
+            "shape_error_m": 0.0
+          },
+          {
+            "actual_host_radius_m": 0.006283718699287523,
+            "actual_inset_m": 0.0003312977777778309,
+            "actual_petiole_radius_m": 0.0005096888888889706,
+            "actual_seat_m": [
+              1.3929022547435708,
+              0.23053594534312902,
+              2.2863717823523415
+            ],
+            "first_vertex": 2426,
+            "shape_error_m": 2.42861286636753e-17
+          }
+        ],
+        "actual_original_site": 2315,
+        "host_axis": 8,
+        "kind": "pioneer",
+        "original_axis": 8,
+        "original_birth": 177,
+        "original_scale": 0.4247407407407408,
+        "original_station": 0.93
+      },
+      "leaf-3934": {
+        "actual_original_site": 3934,
+        "actual_terminal_neck": {
+          "actual_new_neck_radius_m": 5.755823054906178e-05,
+          "actual_new_ratio": 0.8999999999999999,
+          "actual_old_neck_radius_m": 0.002964480000000063,
+          "actual_original_donor_translation_m": [
+            -1.0860051816719007e-05,
+            3.784868153708376e-06,
+            -1.9203296456549168e-05
+          ],
+          "actual_original_four_center_offsets_exact": true,
+          "actual_parent_cap_radius_m": 6.395358949895754e-05
+        },
+        "host_axis": 2762,
+        "kind": "foliage",
+        "original_axis": 2762,
+        "original_birth": 167,
+        "original_scale": 0.6176,
+        "original_station": 1.0
+      },
+      "leaf-3935": {
+        "actual_original_site": 3935,
+        "actual_terminal_neck": {
+          "actual_new_neck_radius_m": 6.356737633211754e-05,
+          "actual_new_ratio": 0.9,
+          "actual_old_neck_radius_m": 0.0021725866666667338,
+          "actual_original_donor_translation_m": [
+            -1.2410939724150083e-05,
+            -5.312163417731108e-06,
+            -2.0708931672608344e-05
+          ],
+          "actual_original_four_center_offsets_exact": true,
+          "actual_parent_cap_radius_m": 7.063041814679726e-05
+        },
+        "host_axis": 2763,
+        "kind": "foliage",
+        "original_axis": 2763,
+        "original_birth": 171,
+        "original_scale": 0.45262222222222226,
+        "original_station": 1.0
+      },
+      "leaf-3936": {
+        "actual_original_site": 3936,
+        "actual_terminal_neck": {
+          "actual_new_neck_radius_m": 6.622250010106718e-05,
+          "actual_new_ratio": 0.9,
+          "actual_old_neck_radius_m": 0.0012481493333333926,
+          "actual_original_donor_translation_m": [
+            -1.778504373595169e-05,
+            -1.141853347680355e-05,
+            -1.4715173755952549e-05
+          ],
+          "actual_original_four_center_offsets_exact": true,
+          "actual_parent_cap_radius_m": 7.358055566785243e-05
+        },
+        "host_axis": 2764,
+        "kind": "foliage",
+        "original_axis": 2764,
+        "original_birth": 179,
+        "original_scale": 0.2600311111111111,
+        "original_station": 1.0
+      }
+    }
+  },
+  "actual_topology": {
+    "connected": true,
+    "edges": 83060,
+    "euler": 2,
+    "faces": 41954,
+    "vertices": 41108
+  },
+  "checks": [
+    {
+      "actual_cross_wood_hits": 0,
+      "actual_cross_wood_sample": [],
+      "actual_cross_wood_tests": 0,
+      "actual_new_actor_rows": {
+        "leaf-0": {
+          "actual_prior_peer_contacts": {},
+          "actual_tests": 126,
+          "prior_changed_wood_hits": 0
+        },
+        "leaf-1": {
+          "actual_prior_peer_contacts": {},
+          "actual_tests": 0,
+          "prior_changed_wood_hits": 0
+        },
+        "leaf-2310": {
+          "actual_prior_peer_contacts": {},
+          "actual_tests": 0,
+          "prior_changed_wood_hits": 0
+        },
+        "leaf-2311": {
+          "actual_prior_peer_contacts": {},
+          "actual_tests": 0,
+          "prior_changed_wood_hits": 0
+        },
+        "leaf-2312": {
+          "actual_prior_peer_contacts": {},
+          "actual_tests": 0,
+          "prior_changed_wood_hits": 0
+        },
+        "leaf-2313": {
+          "actual_prior_peer_contacts": {},
+          "actual_tests": 0,
+          "prior_changed_wood_hits": 0
+        },
+        "leaf-2314": {
+          "actual_prior_peer_contacts": {},
+          "actual_tests": 0,
+          "prior_changed_wood_hits": 0
+        },
+        "leaf-2315": {
+          "actual_prior_peer_contacts": {},
+          "actual_tests": 0,
+          "prior_changed_wood_hits": 0
+        },
+        "leaf-3934": {
+          "actual_prior_peer_contacts": {},
+          "actual_tests": 0,
+          "prior_changed_wood_hits": 0
+        },
+        "leaf-3935": {
+          "actual_prior_peer_contacts": {},
+          "actual_tests": 0,
+          "prior_changed_wood_hits": 0
+        },
+        "leaf-3936": {
+          "actual_prior_peer_contacts": {},
+          "actual_tests": 0,
+          "prior_changed_wood_hits": 0
+        }
+      },
+      "actual_old_actor_rows": {
+        "leaf-2": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2316": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2317": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2318": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2319": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2320": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2321": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2322": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2323": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2336": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2337": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2338": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2339": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2340": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2341": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2342": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2343": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2344": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2345": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2346": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2348": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-3940": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-3944": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-3945": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        }
+      },
+      "diagonal": 0,
+      "pass_local": true
+    },
+    {
+      "actual_cross_wood_hits": 0,
+      "actual_cross_wood_sample": [],
+      "actual_cross_wood_tests": 0,
+      "actual_new_actor_rows": {
+        "leaf-0": {
+          "actual_prior_peer_contacts": {},
+          "actual_tests": 126,
+          "prior_changed_wood_hits": 0
+        },
+        "leaf-1": {
+          "actual_prior_peer_contacts": {},
+          "actual_tests": 0,
+          "prior_changed_wood_hits": 0
+        },
+        "leaf-2310": {
+          "actual_prior_peer_contacts": {},
+          "actual_tests": 0,
+          "prior_changed_wood_hits": 0
+        },
+        "leaf-2311": {
+          "actual_prior_peer_contacts": {},
+          "actual_tests": 0,
+          "prior_changed_wood_hits": 0
+        },
+        "leaf-2312": {
+          "actual_prior_peer_contacts": {},
+          "actual_tests": 0,
+          "prior_changed_wood_hits": 0
+        },
+        "leaf-2313": {
+          "actual_prior_peer_contacts": {},
+          "actual_tests": 0,
+          "prior_changed_wood_hits": 0
+        },
+        "leaf-2314": {
+          "actual_prior_peer_contacts": {},
+          "actual_tests": 0,
+          "prior_changed_wood_hits": 0
+        },
+        "leaf-2315": {
+          "actual_prior_peer_contacts": {},
+          "actual_tests": 0,
+          "prior_changed_wood_hits": 0
+        },
+        "leaf-3934": {
+          "actual_prior_peer_contacts": {},
+          "actual_tests": 0,
+          "prior_changed_wood_hits": 0
+        },
+        "leaf-3935": {
+          "actual_prior_peer_contacts": {},
+          "actual_tests": 0,
+          "prior_changed_wood_hits": 0
+        },
+        "leaf-3936": {
+          "actual_prior_peer_contacts": {},
+          "actual_tests": 0,
+          "prior_changed_wood_hits": 0
+        }
+      },
+      "actual_old_actor_rows": {
+        "leaf-2": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2316": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2317": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2318": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2319": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2320": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2321": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2322": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2323": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2336": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2337": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2338": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2339": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2340": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2341": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2342": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2343": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2344": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2345": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2346": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-2348": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-3940": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-3944": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        },
+        "leaf-3945": {
+          "actual_tests": 0,
+          "new_patch_hits": 0,
+          "removed_material_hits": 0
+        }
+      },
+      "diagonal": 1,
+      "pass_local": true
+    }
+  ],
+  "faces_sha256": "9a4689f0ab220e9d16a2c6cb692491506384c5d41439fff8971e170d7d405a2f",
+  "native_acceptance": false,
+  "pass_local": true,
+  "scope": "Actual same Rhododendron f188 rooted crown: roots5/6 + original 19 branch patches + 35 real leaf donor identities. Prior exact independent qualification and cross checks, remaining 132 leaf donors/legacy/lifecycle/native held.",
+  "world_sha256": "bc62cfb7d73651865068624bb5fc0e2abb39d407b6dceb1467e3d3b729369733"
+}

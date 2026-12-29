@@ -1,0 +1,55 @@
+{
+  "files": [
+    {
+      "bytes": 2212,
+      "path": "floral-ap3-rhodo-parent8-crown-v8-source-closure-dec29.json",
+      "sha256": "77fef93f38f1cc9ca3425cbac109be604d6f9e3e6ba35205c600520854ce12a2"
+    },
+    {
+      "bytes": 10539,
+      "path": "floral_ap3_rhodo_axis9_bridge_aperture_v6_dec29.py",
+      "sha256": "fcb6529c1ffd6349c2adadd20959650be0dc2cd7d0cf0a0be746101756c82094"
+    },
+    {
+      "bytes": 18016,
+      "path": "floral_ap3_rhodo_parent8_living_crown_v9_dec29.py",
+      "sha256": "1b54ebdf4092ac44b86a7affe016e0978326a2fdde625fc16393e3c3b9f523c2"
+    },
+    {
+      "bytes": 4192,
+      "path": "audit_floral_ap3_rhodo_parent8_living_crown_v9_dec29.py",
+      "sha256": "fd2e3343b4aa4f20d745f32c6c78652bb5c353322d453246ab28ecc8ecdb668e"
+    },
+    {
+      "bytes": 1522,
+      "path": "floral-ap3-rhodo-parent8-crown-v9-f188-dec29.log",
+      "sha256": "bf3430a971a5e449477209dd6378df7d162d96e516cd8a4125d294ba09915bf1"
+    },
+    {
+      "bytes": 10709,
+      "path": "floral_ap3_rhodo_axis9_bridge_aperture_v7_dec29.py",
+      "sha256": "ff793cef745043052e317956a452bdcc6a570dfd95176ac485ef24b5a159b785"
+    },
+    {
+      "bytes": 18016,
+      "path": "floral_ap3_rhodo_parent8_living_crown_v10_dec29.py",
+      "sha256": "18425de25d33111ccea255e34ce2812262aa61a2d9e49ec9614a3b44be2daf0e"
+    },
+    {
+      "bytes": 4194,
+      "path": "audit_floral_ap3_rhodo_parent8_living_crown_v10_dec29.py",
+      "sha256": "0d5d3924fe3042cbe712303ee3670e67e2d3c48124ca4e5fe44fd311fdfbf488"
+    },
+    {
+      "bytes": 252,
+      "path": "floral-ap3-rhodo-parent8-crown-v10-f188-dec29.log",
+      "sha256": "73ff2d26e91b6cf447b5329b09d49ec3543a00b62d615d8ed278ff49b2023999"
+    },
+    {
+      "bytes": 48836,
+      "path": "floral-ap3-rhodo-parent8-crown-v10-f188-dec29-proof.json",
+      "sha256": "9f844a1f0950548e4423bf893b84143eca1ba61baa2134703148b271ca7d7940"
+    }
+  ],
+  "scope": "Actual original same-station rooted developmental material sleeve and all eleven donors; V9 prior held and V10 qualified local only; preserve previous source closure."
+}
