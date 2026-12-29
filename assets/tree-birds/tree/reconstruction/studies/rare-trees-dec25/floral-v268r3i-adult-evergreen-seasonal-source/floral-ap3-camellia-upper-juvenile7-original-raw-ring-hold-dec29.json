@@ -1,0 +1,9 @@
+{
+  "audit_sha256": "d6b235f709d2af02c631a3ed67bc84c358de54fa8d4d37a5f0f93291e48b8466",
+  "complete_receipt_exists": false,
+  "exit": 1,
+  "log_bytes": 961,
+  "log_sha256": "96ca9f30f7cd404a2f4ce4397cffb0f3af23133ad4bbd403d68d91e7291f4e2a",
+  "scope": "Original raw-ring source preflight held before contacts because actual rooted185 source retains some corrected juvenile ring coordinates; raw substitution not allowed. Distinct source now reads actual existing full V ring vertex IDs only; no threshold/runtimes changed or source overwrite.",
+  "source_sha256": "fec1901c4d0e5f5d53759596323fc3b7d6d3aa47f7c7b15ebf5906d893823953"
+}

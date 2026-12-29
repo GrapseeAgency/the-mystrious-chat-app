@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "bytes": 6548,
+      "path": "floral_ap3_camellia_rooted28_225_compact_dec29.py",
+      "sha256": "d02efaa2ab7ce9d1343ea94c95242533d3878d911334b558c55f49c04ea12218"
+    },
+    {
+      "bytes": 97786,
+      "path": "floral-ap3-camellia-rooted28-225-compact-dec29-proof.json",
+      "sha256": "d4cf8410908ac20329e70df44f6038db4870cf7814e38bd2d24c6e3891a7cb5e"
+    },
+    {
+      "bytes": 1505,
+      "path": "floral-ap3-camellia-upper-juvenile7-actualrings-source-closure-dec29.json",
+      "sha256": "1c47e68e84a7e7d7840d735387f7296a0962491fb57501c4754996511f758635"
+    },
+    {
+      "bytes": 869,
+      "path": "floral-ap3-camellia-rooted28-185-independent-material-ordinary-closure-dec29.json",
+      "sha256": "026ff3214a307171f3583378f9ecf82a96cb7f81b6b874eaa866bc3999778cd0"
+    }
+  ],
+  "scope": "Root28/225 same-date compact exact original source geometry and authentic material/leaf fields; earlier185 world raw64 exactly preserved, all original held2186 source unchanged. Ordinary reconstructive recipe and compact proof only; no large generated material file published, no native/whole canopy claim."
+}

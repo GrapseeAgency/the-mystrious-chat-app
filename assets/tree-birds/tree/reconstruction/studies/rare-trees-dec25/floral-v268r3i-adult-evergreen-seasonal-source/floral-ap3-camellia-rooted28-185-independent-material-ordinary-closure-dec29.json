@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "bytes": 3163,
+      "path": "floral_ap3_camellia_rooted28_185_material_dec29.py",
+      "sha256": "63bfa1e771e6c4f6d145068115b9aa8ae15f1d33d1c3a88ec0e8f99c525f36de"
+    },
+    {
+      "bytes": 1525,
+      "path": "audit_floral_ap3_camellia_rooted28_185_independent_material_dec29.py",
+      "sha256": "c1ba140cffd38c8946d59ea7788c9a404744574504021d7488ae92851f451929"
+    },
+    {
+      "bytes": 23395,
+      "path": "floral-ap3-camellia-rooted28-185-independent-material-dec29-proof.json",
+      "sha256": "dc0b77460b8faca35baea3b75e3f247455ea5e92560eb67c2eeb38f83f12ca1c"
+    }
+  ],
+  "scope": "Independent ordinary recipe closure only; complete 256860-byte original generated material JSON independently regenerated exact hash without reading original large proof. No fragments/alternate transfer; prior source dependencies unchanged."
+}

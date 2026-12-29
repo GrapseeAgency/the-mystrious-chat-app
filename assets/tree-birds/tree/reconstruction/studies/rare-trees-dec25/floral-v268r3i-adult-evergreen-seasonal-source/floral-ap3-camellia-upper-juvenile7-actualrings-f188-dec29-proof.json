@@ -1,0 +1,2224 @@
+{
+  "actual_actors": [
+    {
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "name": "leaf-3768",
+      "original_world": "836bf1a21e8b1b02bf93064ce694b7a62ef5193646945ad9f9a085a142459d2b",
+      "world_sha256": "f9375669f605ce5beded53bea4b8fa89e1d4027559d37d3a3582f464520313cc"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3769",
+      "original_world": "19af6db365b0fb2182e7b1cbf72ed96a9f11b418fdae0a0845b53782da36f9f8",
+      "world_sha256": "91f79f7af6591f11370d984b5b7d0bff4071ab0a7aba6320f6d9c0b57ad68667"
+    },
+    {
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "name": "leaf-3770",
+      "original_world": "48e643f64a27d1af0cdaaf6303d979e542275fa135398a7a58ce9d91d88c5fcc",
+      "world_sha256": "1268d2660a1ed1edf484964d4651671cec83fc6531a7fea9c537aa9374d26570"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3802",
+      "original_world": "5187fb95da7d0918ea7f116c24f9ca0c6ead7ac1b65eceb512b0d86ace23dbb1",
+      "world_sha256": "3b062a5f24ee923fac389c88bbdba54fa3127dc5fa12148ded2ed8735e6f9015"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3803",
+      "original_world": "0086b4fd0b5b9b6debe8f9022837abc5abee2796707dc6137839b8996ef93a49",
+      "world_sha256": "8bf48ff8de54b4399bbc182694de3086f763d041702db21f9216898796624e0d"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3804",
+      "original_world": "d5b038318441768981222d2a1cdc9616d4dcdcc31a9e45d4ca36768e675ce7ad",
+      "world_sha256": "01e2c05a253a05563af87fa62ac72e0bc0f4d726146d37b532cdf17d06726e5e"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3771",
+      "original_world": "f84d7f1216b7f18deb40a52967a8caf2b62015c0ced8ff9d0eed8af60a40db4f",
+      "world_sha256": "6b253322dbfdfe1fd66947feacef4d3ee342558f989e164b194bb01392d855b8"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3772",
+      "original_world": "ea18713cd195287991fbfdfc9bcfc42bd0bfe36aca88813d8bda192d69942382",
+      "world_sha256": "63df14a58f4567d4a29c2a1a692872be6114e6a33dd47df39d80bf9abb140293"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3773",
+      "original_world": "e74781b76d06782c1ecd456ff65b38520dd79c6b248129d061c18ae7e2f44285",
+      "world_sha256": "666bd2f14b735e04bc4fe2e94f3d7f0ab491860c429b2e969b05f7c7e9b5ae12"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3805",
+      "original_world": "b65713cd99ae27bc2a521410e9702179ec2303d8cdb19008f0cafe23af5d00ab",
+      "world_sha256": "876facb1debf6d79b6e00c12ff74974a61e84afa8416bf3c0f761298c1a08486"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3806",
+      "original_world": "ddd65534f494b6f9c2a94e7f73470ee37610824ec623701eb81e4573feb0c6ce",
+      "world_sha256": "78f33600005d6a383279195460549707af40720523ff4e39b35c1fa9eb38cea9"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3807",
+      "original_world": "9976499e79fe1f86a1f23731d66ae9954adc5e2b4ab8e5ef8d56475e9ab7d564",
+      "world_sha256": "be045fd060f3820ae2e9f5b0cd242d5c2f4228ed62f9e0e37dca000b7bb59f9c"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3774",
+      "original_world": "fafb2d8fed309e5452eb84247512192d2037788d4fa16406170e503fc8cfcb94",
+      "world_sha256": "eca7cfbd124aa4c73328ccb007de823ee8f28984cf8cb399a21f70ad6b20af31"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3775",
+      "original_world": "56819988a11854cbff1ea59571d8bf4b9be5602a5b96920a4b753ac71136f1a4",
+      "world_sha256": "aba3821e22e88384d4a39faac95adc3f207af1d830d496a0e4db1b7f4a30413d"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3776",
+      "original_world": "7d69fa722dc81f55745ad5a2b4f638e53e8d87bc9064fee81e50e4de2f29a0a3",
+      "world_sha256": "bae57a92e805758916a4c44fe34d498245f3292e2e8b2b43a3da17e82a40f9ca"
+    },
+    {
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "name": "leaf-3808",
+      "original_world": "409a386db4c5de0362145726d204364a4c0261824cf92569f8db76d1a4891d33",
+      "world_sha256": "6c73f6d09a82f2481c644e3876198be4f3941690987f50adc7636e3c25712e0e"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3809",
+      "original_world": "1e0bf064b4adaee97c1cd8e74ab380f0f744a059cabeb4497225e825d92d1a2c",
+      "world_sha256": "d3f995b2d4dcd593eb87cafdc71e65ae225d701f2650c7db06c1aeed2b56cd16"
+    },
+    {
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "name": "leaf-3810",
+      "original_world": "33c71e04aa6d80f0de844ed94e65ec1be4df2998490b2c8ba482eabaf05fca57",
+      "world_sha256": "fad1a0b0af92ed001d8b8cbf74043ac972a1a32b8dd94f02a0cb7117e30100a9"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3777",
+      "original_world": "d3888df954c859fc31a0c8d9dd097ec205d9281f1dba460d02a36a9352a9e5ce",
+      "world_sha256": "3c4c220033f5e4365cc7ee8a4b3b2267335c7e3099199571bc8d5cd99b8a06b0"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3778",
+      "original_world": "5ceed9d9849b5543acc780bf0005a5f6153fab2ea91da8be3462859bcfa860c2",
+      "world_sha256": "5eef84fd0764f12584fbedcd23711de919edacbd95d42999044b547595ace940"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3779",
+      "original_world": "b34b3f0d5a653722f0ca083fb2b8714f3f84c06e52ede3d42d455896a392dc28",
+      "world_sha256": "76a1b133150c9fa98cf8f9721d43831de6a21066d11aabed8c882d5fb6a5fd82"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3780",
+      "original_world": "e8bc7ca063916b43ec0200b7164e2380f577e4f03e976532117215f7b4cfbd77",
+      "world_sha256": "d39b95e1f1d658dc9c0d277a715f0b896cb5b8b111cf8d2e525b97a7bdef6d95"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3781",
+      "original_world": "48cb43d526816308246ab73b46b37da7deb9bd1b7ca48d8d924644e4e7ece10c",
+      "world_sha256": "9b87a5239ca42c13781fb4cb2e2be0b2f7295beba599096068d7c62fe1b00442"
+    },
+    {
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "name": "leaf-3782",
+      "original_world": "acf6b4d2bbf3d643c35c58e8a9b78faa460cba82cba5c500533ebd3553adde73",
+      "world_sha256": "0471634c28996950091bc1de99ee78f34228dac7d7398999a9e5595eb8c7e09a"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3783",
+      "original_world": "8a971f2cd4781958dfa223a1f22d30db230304a900b817d2f5b0b98d9955a2f7",
+      "world_sha256": "84a906ed08a398c1c3fa820af7b1a72bfe098c4bcc647a3b3e369433f2821290"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3784",
+      "original_world": "e414e8e84ca1667d057816ca455b0d2bc19ce85b2e9043a64131f5171cb1c658",
+      "world_sha256": "f75ae92ec410000389f5808f670c60d2399139650924d44a7bfb2af0ac0e32cc"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3785",
+      "original_world": "fbd48ef42e27558b04dbd6f5fba6e5905971b43805f50bd38c5ccab2c378cba7",
+      "world_sha256": "4d47fc6b9bfa6a10c5ba35bbd8e3a0da8588ae4b289f9ef752604160c2df7dfc"
+    },
+    {
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "name": "leaf-3786",
+      "original_world": "d426e7c8c24aafeb4bfa5cc48263e3e5a9faebac1d43dc4aa08ec7637a2ac56a",
+      "world_sha256": "27d8a281d9f0dba0993d7658e770a79c887a5cb74f5b42b1404691e5fa5b1d11"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3787",
+      "original_world": "02f101ad2257348f11f5cb7e0ece1288a9683737cb5644e0e7019472d7c58826",
+      "world_sha256": "db4c01519f0ec8c9a7d4344cdf35d0e709e4acf9da998d92688261c4aeb24fea"
+    },
+    {
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "name": "leaf-3788",
+      "original_world": "3cd32b972ee5614ffbf1f591a43414995b36761961cd95bd9d50fddd224ecf94",
+      "world_sha256": "dddbd8167b3f2e86dabb55e123b71ff3a037c5c2eadf3f293f560ccea43e206f"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3789",
+      "original_world": "96e644e39e3f8986eb7a78296ab542d965a6eff4c30b8f589be52101ec275f96",
+      "world_sha256": "2026b63293a584e8c280f17489b08849df9156f046dbe275f39352eec8497083"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3790",
+      "original_world": "c0795944d573679b0147f302fd849b4a252b9f987d8ecda7692ab989f303607c",
+      "world_sha256": "7855dd40ba191191e859dd474a665b1713e25c6f10fb8f854144ad1e17a88859"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3791",
+      "original_world": "6fc56a85145906e86439f416c88ffdb3cef42d34dc83987fa91a6ee7fcf22e8b",
+      "world_sha256": "645f6087e7ff6ca6622cbc22457b40288bbd7133b445b0fde2e5ef0d122ee332"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3792",
+      "original_world": "c575a2c95362d656b33b3fddd1e04a3a0753b4b1a040fd56a01be7fb38741b18",
+      "world_sha256": "ef6681b9ca61b3535c7599a56c6f7a2a384b3b27eb4f24a25aace641204befbd"
+    },
+    {
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "name": "leaf-3793",
+      "original_world": "b5614929386b2925dbe4f645bda9f01b940201de2e7ff0714fe2d23df3463e76",
+      "world_sha256": "79aec6c92e5201acbb67a15d339cc24d2ce8835640b5c714ecdd01435c3b3963"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3794",
+      "original_world": "6608252315e31c446d15536efd46ec07339b10b353a8c39f43ba134cdaab92db",
+      "world_sha256": "853a706bc56a019958e9e00ffb05450350b84641219a9149b470fd4b514c925d"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3795",
+      "original_world": "3414e92a970cbad896a47a8203681abeb145b540cca8793334fb32adb992a262",
+      "world_sha256": "103dc9cadd537b73a1a7ea4f3c78cbdf2465253503fe894df7fcd117bc812f58"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3796",
+      "original_world": "d9040f8356160d8d04fd98105920cc60015d7b7c7fc64499f6d8059d5a8ccc3c",
+      "world_sha256": "b71a076b37c897ade933853366d0ebc312c69503e050d12ead79888367581296"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3797",
+      "original_world": "de1ef879473ea52fbf68fd04892f0ba8976d5b194189e1753208c45c271462cc",
+      "world_sha256": "a8a6ac9de5b97290e6e79171e22e63bfa0576be8cc6d62bb5ab1ffdbf958daed"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3798",
+      "original_world": "06ea2cfc9804fdeebe218208dbd1e69245a09b5cc1c939fbe25309ada0ece8ea",
+      "world_sha256": "ec1af7e5d3acbfefa0e9f0e197fe9c9a3862a7e89fba893b532a0ba14fd72aa1"
+    }
+  ],
+  "actual_new_mounts": {
+    "leaf-3768": {
+      "actual_branch_birth": 53,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 78,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 9.624915706445571e-09,
+      "actual_material_mount": {
+        "actual_center": [
+          0.10934473779484463,
+          0.14584632358544308,
+          0.3220763069512578
+        ],
+        "bracket": [
+          2,
+          3
+        ],
+        "fraction": 0.847058823565398,
+        "inset_m": 0.00065,
+        "radial": [
+          -0.7071725235229113,
+          0.25354700440800637,
+          0.6600158623320835
+        ],
+        "radius_m": 0.006936044486238025
+      },
+      "old_candidate_world_sha256": "f9375669f605ce5beded53bea4b8fa89e1d4027559d37d3a3582f464520313cc",
+      "original_axis": 2608,
+      "original_birth": 65,
+      "original_scale": 1.0,
+      "original_site": 3768,
+      "original_station": 0.4
+    },
+    "leaf-3769": {
+      "actual_branch_birth": 53,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 78,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 9.624915706445571e-09,
+      "actual_material_mount": {
+        "actual_center": [
+          0.16505930382190442,
+          0.20505387242765705,
+          0.35466815588482165
+        ],
+        "bracket": [
+          8,
+          9
+        ],
+        "fraction": 0.5000000000000011,
+        "inset_m": 0.00065,
+        "radial": [
+          0.6335789993405841,
+          -0.7690064437773739,
+          0.08489252631098189
+        ],
+        "radius_m": 0.0039320241554229455
+      },
+      "old_candidate_world_sha256": "91f79f7af6591f11370d984b5b7d0bff4071ab0a7aba6320f6d9c0b57ad68667",
+      "original_axis": 2608,
+      "original_birth": 70,
+      "original_scale": 1.0,
+      "original_site": 3769,
+      "original_station": 0.66
+    },
+    "leaf-3770": {
+      "actual_branch_birth": 53,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 78,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 9.624915706445571e-09,
+      "actual_material_mount": {
+        "actual_center": [
+          0.2248032394855452,
+          0.2516920367614023,
+          0.391568192609052
+        ],
+        "bracket": [
+          13,
+          14
+        ],
+        "fraction": 0.2794117644528548,
+        "inset_m": 0.0006029027233199509,
+        "radial": [
+          -0.3747916520389022,
+          0.8556827276011033,
+          -0.35684490643287387
+        ],
+        "radius_m": 0.0017225792094855742
+      },
+      "old_candidate_world_sha256": "1268d2660a1ed1edf484964d4651671cec83fc6531a7fea9c537aa9374d26570",
+      "original_axis": 2608,
+      "original_birth": 75,
+      "original_scale": 1.0,
+      "original_site": 3770,
+      "original_station": 0.91
+    },
+    "leaf-3771": {
+      "actual_branch_birth": 83,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 110,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 1.5504121501299655e-08,
+      "actual_material_mount": {
+        "actual_center": [
+          -0.0800755365647998,
+          -0.004479219612680771,
+          0.539927810071025
+        ],
+        "bracket": [
+          4,
+          5
+        ],
+        "fraction": 0.546850424046473,
+        "inset_m": 0.00065,
+        "radial": [
+          -0.19685009788976096,
+          -0.47381150033560965,
+          -0.8583429973562492
+        ],
+        "radius_m": 0.006660251065125628
+      },
+      "old_candidate_world_sha256": "6b253322dbfdfe1fd66947feacef4d3ee342558f989e164b194bb01392d855b8",
+      "original_axis": 2609,
+      "original_birth": 96,
+      "original_scale": 1.0,
+      "original_site": 3771,
+      "original_station": 0.4
+    },
+    "leaf-3772": {
+      "actual_branch_birth": 83,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 110,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 1.5504121501299655e-08,
+      "actual_material_mount": {
+        "actual_center": [
+          -0.17700273100602348,
+          -0.027665801227251798,
+          0.5832566556116346
+        ],
+        "bracket": [
+          9,
+          10
+        ],
+        "fraction": 0.07654857461357618,
+        "inset_m": 0.00065,
+        "radial": [
+          0.4134797130894713,
+          0.20624129236402552,
+          0.8868478201966024
+        ],
+        "radius_m": 0.0035557862595756457
+      },
+      "old_candidate_world_sha256": "63df14a58f4567d4a29c2a1a692872be6114e6a33dd47df39d80bf9abb140293",
+      "original_axis": 2609,
+      "original_birth": 101,
+      "original_scale": 1.0,
+      "original_site": 3772,
+      "original_station": 0.66
+    },
+    "leaf-3773": {
+      "actual_branch_birth": 83,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 110,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 1.5504121501299655e-08,
+      "actual_material_mount": {
+        "actual_center": [
+          -0.26910207021950644,
+          -0.0349406513593484,
+          0.6322961369185199
+        ],
+        "bracket": [
+          13,
+          14
+        ],
+        "fraction": 0.4320275638683005,
+        "inset_m": 0.0005987000803899579,
+        "radial": [
+          -0.3722905308171129,
+          0.703778241521071,
+          -0.6050586313948604
+        ],
+        "radius_m": 0.0017105716582570228
+      },
+      "old_candidate_world_sha256": "666bd2f14b735e04bc4fe2e94f3d7f0ab491860c429b2e969b05f7c7e9b5ae12",
+      "original_axis": 2609,
+      "original_birth": 107,
+      "original_scale": 1.0,
+      "original_site": 3773,
+      "original_station": 0.91
+    },
+    "leaf-3774": {
+      "actual_branch_birth": 101,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 130,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.20563574644042626,
+          -0.00040644336303586985,
+          0.7448612677622951
+        ],
+        "bracket": [
+          4,
+          5
+        ],
+        "fraction": 0.1951675411999023,
+        "inset_m": 0.00065,
+        "radial": [
+          0.04073765457931625,
+          -0.649789082458404,
+          -0.7590221286742841
+        ],
+        "radius_m": 0.006378419348456333
+      },
+      "old_candidate_world_sha256": "fafb2d8fed309e5452eb84247512192d2037788d4fa16406170e503fc8cfcb94",
+      "original_axis": 2610,
+      "original_birth": 115,
+      "original_scale": 1.0,
+      "original_site": 3774,
+      "original_station": 0.4
+    },
+    "leaf-3775": {
+      "actual_branch_birth": 101,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 130,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.26562063087190885,
+          -0.06186343109251757,
+          0.8020756534792021
+        ],
+        "bracket": [
+          8,
+          9
+        ],
+        "fraction": 0.8772616069800789,
+        "inset_m": 0.00065,
+        "radial": [
+          0.6747907519888361,
+          0.720061555445885,
+          0.16176772669229694
+        ],
+        "radius_m": 0.0035158610851786024
+      },
+      "old_candidate_world_sha256": "56819988a11854cbff1ea59571d8bf4b9be5602a5b96920a4b753ac71136f1a4",
+      "original_axis": 2610,
+      "original_birth": 120,
+      "original_scale": 1.0,
+      "original_site": 3775,
+      "original_station": 0.66
+    },
+    "leaf-3776": {
+      "actual_branch_birth": 101,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 130,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.31085291950812266,
+          -0.12456379931212208,
+          0.8644186923881815
+        ],
+        "bracket": [
+          13,
+          14
+        ],
+        "fraction": 0.3792751309471865,
+        "inset_m": 0.0005756406291264647,
+        "radial": [
+          -0.8710751047301589,
+          -0.4830887486197376,
+          0.0886195400369401
+        ],
+        "radius_m": 0.001644687511789899
+      },
+      "old_candidate_world_sha256": "7d69fa722dc81f55745ad5a2b4f638e53e8d87bc9064fee81e50e4de2f29a0a3",
+      "original_axis": 2610,
+      "original_birth": 126,
+      "original_scale": 1.0,
+      "original_site": 3776,
+      "original_station": 0.91
+    },
+    "leaf-3777": {
+      "actual_branch_birth": 105,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 123,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.04641575815779284,
+          0.17154688410976165,
+          0.7981264936062609
+        ],
+        "bracket": [
+          1,
+          2
+        ],
+        "fraction": 0.7761194035642686,
+        "inset_m": 0.00065,
+        "radial": [
+          -0.22686598902883176,
+          0.43507192011165235,
+          -0.8713462270259337
+        ],
+        "radius_m": 0.0047278300736029845
+      },
+      "old_candidate_world_sha256": "d3888df954c859fc31a0c8d9dd097ec205d9281f1dba460d02a36a9352a9e5ce",
+      "original_axis": 2611,
+      "original_birth": 114,
+      "original_scale": 1.0,
+      "original_site": 3777,
+      "original_station": 0.37
+    },
+    "leaf-3778": {
+      "actual_branch_birth": 105,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 123,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.035016137629710516,
+          0.19887780487371653,
+          0.8158356112085573
+        ],
+        "bracket": [
+          5,
+          6
+        ],
+        "fraction": 0.2500000004779407,
+        "inset_m": 0.00065,
+        "radial": [
+          -0.5454128295912032,
+          -0.5947689241793567,
+          0.590571563951269
+        ],
+        "radius_m": 0.003858124248677709
+      },
+      "old_candidate_world_sha256": "5ceed9d9849b5543acc780bf0005a5f6153fab2ea91da8be3462859bcfa860c2",
+      "original_axis": 2611,
+      "original_birth": 115,
+      "original_scale": 1.0,
+      "original_site": 3778,
+      "original_station": 0.49
+    },
+    "leaf-3779": {
+      "actual_branch_birth": 105,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 123,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.023990286453699584,
+          0.23531752279311224,
+          0.8416469102258551
+        ],
+        "bracket": [
+          8,
+          9
+        ],
+        "fraction": 0.3088235297491358,
+        "inset_m": 0.00065,
+        "radial": [
+          0.9152894058613473,
+          0.3581128197306606,
+          -0.18439227712281567
+        ],
+        "radius_m": 0.0026276611552296025
+      },
+      "old_candidate_world_sha256": "b34b3f0d5a653722f0ca083fb2b8714f3f84c06e52ede3d42d455896a392dc28",
+      "original_axis": 2611,
+      "original_birth": 117,
+      "original_scale": 1.0,
+      "original_site": 3779,
+      "original_station": 0.65
+    },
+    "leaf-3780": {
+      "actual_branch_birth": 105,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 123,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.01641594763212304,
+          0.2734023573956136,
+          0.8713293633459174
+        ],
+        "bracket": [
+          11,
+          12
+        ],
+        "fraction": 0.5588235289057084,
+        "inset_m": 0.0005363358868454102,
+        "radial": [
+          -0.9391463722345167,
+          0.11198822856830339,
+          -0.32475025508978445
+        ],
+        "radius_m": 0.0015323882481297435
+      },
+      "old_candidate_world_sha256": "e8bc7ca063916b43ec0200b7164e2380f577e4f03e976532117215f7b4cfbd77",
+      "original_axis": 2611,
+      "original_birth": 120,
+      "original_scale": 1.0,
+      "original_site": 3780,
+      "original_station": 0.82
+    },
+    "leaf-3781": {
+      "actual_branch_birth": 105,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 123,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.01140379818333726,
+          0.3092607050442592,
+          0.9020021758966299
+        ],
+        "bracket": [
+          14,
+          15
+        ],
+        "fraction": 0.7132352940754755,
+        "inset_m": 0.0002959631279637075,
+        "radial": [
+          0.4057272305960296,
+          -0.5679596737456827,
+          0.716105595112602
+        ],
+        "radius_m": 0.0008456089370391643
+      },
+      "old_candidate_world_sha256": "48cb43d526816308246ab73b46b37da7deb9bd1b7ca48d8d924644e4e7ece10c",
+      "original_axis": 2611,
+      "original_birth": 123,
+      "original_scale": 1.0,
+      "original_site": 3781,
+      "original_station": 0.985
+    },
+    "leaf-3782": {
+      "actual_branch_birth": 127,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 148,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.0926435073660423,
+          -0.006077206692765147,
+          1.1182045779955971
+        ],
+        "bracket": [
+          3,
+          4
+        ],
+        "fraction": 0.35157970700450425,
+        "inset_m": 0.00065,
+        "radial": [
+          -0.16027929858403203,
+          -0.4567754399605358,
+          -0.8750238533287362
+        ],
+        "radius_m": 0.004539445530457323
+      },
+      "old_candidate_world_sha256": "acf6b4d2bbf3d643c35c58e8a9b78faa460cba82cba5c500533ebd3553adde73",
+      "original_axis": 2612,
+      "original_birth": 137,
+      "original_scale": 1.0,
+      "original_site": 3782,
+      "original_station": 0.37
+    },
+    "leaf-3783": {
+      "actual_branch_birth": 127,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 148,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.07786766448053903,
+          -0.03865844228445872,
+          1.1388118192003234
+        ],
+        "bracket": [
+          5,
+          6
+        ],
+        "fraction": 0.8462344814395872,
+        "inset_m": 0.00065,
+        "radial": [
+          0.8244722480703455,
+          -0.026771875013800735,
+          0.565268766933108
+        ],
+        "radius_m": 0.0033469065194453368
+      },
+      "old_candidate_world_sha256": "8a971f2cd4781958dfa223a1f22d30db230304a900b817d2f5b0b98d9955a2f7",
+      "original_axis": 2612,
+      "original_birth": 139,
+      "original_scale": 1.0,
+      "original_site": 3783,
+      "original_station": 0.49
+    },
+    "leaf-3784": {
+      "actual_branch_birth": 127,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 148,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.054732794374449556,
+          -0.07851294431535015,
+          1.1689040926419647
+        ],
+        "bracket": [
+          8,
+          9
+        ],
+        "fraction": 0.718004055889914,
+        "inset_m": 0.00065,
+        "radial": [
+          -0.8947227535371133,
+          0.3753315425768469,
+          -0.2420690551265291
+        ],
+        "radius_m": 0.0023902841723658468
+      },
+      "old_candidate_world_sha256": "e414e8e84ca1667d057816ca455b0d2bc19ce85b2e9043a64131f5171cb1c658",
+      "original_axis": 2612,
+      "original_birth": 141,
+      "original_scale": 1.0,
+      "original_site": 3784,
+      "original_station": 0.65
+    },
+    "leaf-3785": {
+      "actual_branch_birth": 127,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 148,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.02721995721023914,
+          -0.11674181017138968,
+          1.2035847996219244
+        ],
+        "bracket": [
+          11,
+          12
+        ],
+        "fraction": 0.7692592287433833,
+        "inset_m": 0.0005516425779192779,
+        "radial": [
+          0.4962090125265281,
+          -0.7705357619367741,
+          -0.40006406419967644
+        ],
+        "radius_m": 0.0015761216511979371
+      },
+      "old_candidate_world_sha256": "fbd48ef42e27558b04dbd6f5fba6e5905971b43805f50bd38c5ccab2c378cba7",
+      "original_axis": 2612,
+      "original_birth": 144,
+      "original_scale": 1.0,
+      "original_site": 3785,
+      "original_station": 0.82
+    },
+    "leaf-3786": {
+      "actual_branch_birth": 127,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 148,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          -0.000516553747648867,
+          -0.15082699126064347,
+          1.2395545738538924
+        ],
+        "bracket": [
+          14,
+          15
+        ],
+        "fraction": 0.7307716023952818,
+        "inset_m": 0.0002972616805423896,
+        "radial": [
+          0.04776394609400531,
+          0.7136609762986752,
+          0.6988609420778575
+        ],
+        "radius_m": 0.0008493190872639703
+      },
+      "old_candidate_world_sha256": "d426e7c8c24aafeb4bfa5cc48263e3e5a9faebac1d43dc4aa08ec7637a2ac56a",
+      "original_axis": 2612,
+      "original_birth": 148,
+      "original_scale": 1.0,
+      "original_site": 3786,
+      "original_station": 0.985
+    },
+    "leaf-3787": {
+      "actual_branch_birth": 71,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 89,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.09959872160923876,
+          -0.028493789518251673,
+          0.4115015667513152
+        ],
+        "bracket": [
+          4,
+          5
+        ],
+        "fraction": 0.10294117677984449,
+        "inset_m": 0.00065,
+        "radial": [
+          0.399368237400253,
+          -0.30944201591971,
+          -0.8629893682655431
+        ],
+        "radius_m": 0.0033922571649133318
+      },
+      "old_candidate_world_sha256": "02f101ad2257348f11f5cb7e0ece1288a9683737cb5644e0e7019472d7c58826",
+      "original_axis": 2613,
+      "original_birth": 81,
+      "original_scale": 1.0,
+      "original_site": 3787,
+      "original_station": 0.43
+    },
+    "leaf-3788": {
+      "actual_branch_birth": 71,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 89,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.10457407560890059,
+          -0.0394132530687473,
+          0.41767327787415853
+        ],
+        "bracket": [
+          5,
+          6
+        ],
+        "fraction": 0.2500000004779407,
+        "inset_m": 0.00065,
+        "radial": [
+          0.5346718461677821,
+          0.5795119347875107,
+          0.6150544157669071
+        ],
+        "radius_m": 0.0029219724295897758
+      },
+      "old_candidate_world_sha256": "3cd32b972ee5614ffbf1f591a43414995b36761961cd95bd9d50fddd224ecf94",
+      "original_axis": 2613,
+      "original_birth": 81,
+      "original_scale": 1.0,
+      "original_site": 3788,
+      "original_station": 0.49
+    },
+    "leaf-3789": {
+      "actual_branch_birth": 71,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 89,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.11286738194092583,
+          -0.06146553699624442,
+          0.43082485782469465
+        ],
+        "bracket": [
+          7,
+          8
+        ],
+        "fraction": 0.544117647874135,
+        "inset_m": 0.00065,
+        "radial": [
+          -0.8718649062624186,
+          -0.4326108163928921,
+          -0.22956364426428524
+        ],
+        "radius_m": 0.0022193863158745395
+      },
+      "old_candidate_world_sha256": "96e644e39e3f8986eb7a78296ab542d965a6eff4c30b8f589be52101ec275f96",
+      "original_axis": 2613,
+      "original_birth": 83,
+      "original_scale": 1.0,
+      "original_site": 3789,
+      "original_station": 0.61
+    },
+    "leaf-3790": {
+      "actual_branch_birth": 71,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 89,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.11929276796538009,
+          -0.08357051797180642,
+          0.4448987152109209
+        ],
+        "bracket": [
+          9,
+          10
+        ],
+        "fraction": 0.8382352933585644,
+        "inset_m": 0.0005769756319400083,
+        "radial": [
+          0.8707064098318227,
+          -0.08559210971438899,
+          -0.4842977788844565
+        ],
+        "radius_m": 0.001648501805542881
+      },
+      "old_candidate_world_sha256": "c0795944d573679b0147f302fd849b4a252b9f987d8ecda7692ab989f303607c",
+      "original_axis": 2613,
+      "original_birth": 84,
+      "original_scale": 1.0,
+      "original_site": 3790,
+      "original_station": 0.73
+    },
+    "leaf-3791": {
+      "actual_branch_birth": 71,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 89,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.12462307386899484,
+          -0.10729597154636783,
+          0.46112811337119053
+        ],
+        "bracket": [
+          12,
+          13
+        ],
+        "fraction": 0.3235294113711063,
+        "inset_m": 0.00039647177773682765,
+        "radial": [
+          -0.5594461424604271,
+          0.40669045304130436,
+          0.7222346496057954
+        ],
+        "radius_m": 0.0011327765078195076
+      },
+      "old_candidate_world_sha256": "6fc56a85145906e86439f416c88ffdb3cef42d34dc83987fa91a6ee7fcf22e8b",
+      "original_axis": 2613,
+      "original_birth": 86,
+      "original_scale": 1.0,
+      "original_site": 3791,
+      "original_station": 0.86
+    },
+    "leaf-3792": {
+      "actual_branch_birth": 71,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 89,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.12876895754419426,
+          -0.1297509796131529,
+          0.4775353980958499
+        ],
+        "bracket": [
+          14,
+          15
+        ],
+        "fraction": 0.7132352940754755,
+        "inset_m": 0.0002495279512573152,
+        "radial": [
+          -0.29875648955878176,
+          -0.5995876369148612,
+          -0.7424548643556497
+        ],
+        "radius_m": 0.0007129370035923292
+      },
+      "old_candidate_world_sha256": "c575a2c95362d656b33b3fddd1e04a3a0753b4b1a040fd56a01be7fb38741b18",
+      "original_axis": 2613,
+      "original_birth": 89,
+      "original_scale": 1.0,
+      "original_site": 3792,
+      "original_station": 0.985
+    },
+    "leaf-3793": {
+      "actual_branch_birth": 96,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 115,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.048839863213482125,
+          0.15240781677177553,
+          0.6154139124727233
+        ],
+        "bracket": [
+          1,
+          2
+        ],
+        "fraction": 0.7761194035642686,
+        "inset_m": 0.00065,
+        "radial": [
+          -0.06740413365104389,
+          0.4835238023494844,
+          -0.8727321555484528
+        ],
+        "radius_m": 0.0035294750784878566
+      },
+      "old_candidate_world_sha256": "b5614929386b2925dbe4f645bda9f01b940201de2e7ff0714fe2d23df3463e76",
+      "original_axis": 2614,
+      "original_birth": 105,
+      "original_scale": 1.0,
+      "original_site": 3793,
+      "original_station": 0.37
+    },
+    "leaf-3794": {
+      "actual_branch_birth": 96,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 115,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.04399922849060421,
+          0.1782412345206134,
+          0.6309850738331009
+        ],
+        "bracket": [
+          5,
+          6
+        ],
+        "fraction": 0.2500000004779407,
+        "inset_m": 0.00065,
+        "radial": [
+          -0.5952382346010315,
+          -0.4873872950490599,
+          0.6388623237394797
+        ],
+        "radius_m": 0.002860369670426821
+      },
+      "old_candidate_world_sha256": "6608252315e31c446d15536efd46ec07339b10b353a8c39f43ba134cdaab92db",
+      "original_axis": 2614,
+      "original_birth": 107,
+      "original_scale": 1.0,
+      "original_site": 3794,
+      "original_station": 0.49
+    },
+    "leaf-3795": {
+      "actual_branch_birth": 96,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 115,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.041553538038796176,
+          0.20360028760376775,
+          0.6478434993006131
+        ],
+        "bracket": [
+          7,
+          8
+        ],
+        "fraction": 0.544117647874135,
+        "inset_m": 0.00065,
+        "radial": [
+          0.9875194842639456,
+          0.12513534191530526,
+          -0.09563688829531347
+        ],
+        "radius_m": 0.002267023572074043
+      },
+      "old_candidate_world_sha256": "3414e92a970cbad896a47a8203681abeb145b540cca8793334fb32adb992a262",
+      "original_axis": 2614,
+      "original_birth": 108,
+      "original_scale": 1.0,
+      "original_site": 3795,
+      "original_station": 0.61
+    },
+    "leaf-3796": {
+      "actual_branch_birth": 96,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 115,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.04105001999445607,
+          0.2283360640955912,
+          0.6657596790059457
+        ],
+        "bracket": [
+          9,
+          10
+        ],
+        "fraction": 0.8382352933585644,
+        "inset_m": 0.0005623999188735089,
+        "radial": [
+          -0.9188146984803538,
+          0.2380096111044711,
+          -0.3148507184021578
+        ],
+        "radius_m": 0.0016068569110671681
+      },
+      "old_candidate_world_sha256": "d9040f8356160d8d04fd98105920cc60015d7b7c7fc64499f6d8059d5a8ccc3c",
+      "original_axis": 2614,
+      "original_birth": 110,
+      "original_scale": 1.0,
+      "original_site": 3796,
+      "original_station": 0.73
+    },
+    "leaf-3797": {
+      "actual_branch_birth": 96,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 115,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.04206611084855372,
+          0.25429230498963046,
+          0.6862691171997382
+        ],
+        "bracket": [
+          12,
+          13
+        ],
+        "fraction": 0.3235294113711063,
+        "inset_m": 0.0003630421597450529,
+        "radial": [
+          0.23542545229268305,
+          -0.6303135451896392,
+          0.7397835434525792
+        ],
+        "radius_m": 0.0010372633135572941
+      },
+      "old_candidate_world_sha256": "de1ef879473ea52fbf68fd04892f0ba8976d5b194189e1753208c45c271462cc",
+      "original_axis": 2614,
+      "original_birth": 112,
+      "original_scale": 1.0,
+      "original_site": 3797,
+      "original_station": 0.86
+    },
+    "leaf-3798": {
+      "actual_branch_birth": 96,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 115,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.04391210599378895,
+          0.27850342995705935,
+          0.7068525327920638
+        ],
+        "bracket": [
+          14,
+          15
+        ],
+        "fraction": 0.7132352940754755,
+        "inset_m": 0.00023015794686727034,
+        "radial": [
+          0.28113102615661356,
+          0.6107961654380278,
+          -0.7401982102236745
+        ],
+        "radius_m": 0.0006575941339064868
+      },
+      "old_candidate_world_sha256": "06ea2cfc9804fdeebe218208dbd1e69245a09b5cc1c939fbe25309ada0ece8ea",
+      "original_axis": 2614,
+      "original_birth": 115,
+      "original_scale": 1.0,
+      "original_site": 3798,
+      "original_station": 0.985
+    },
+    "leaf-3802": {
+      "actual_branch_birth": 53,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 78,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 9.624915706445571e-09,
+      "actual_material_mount": {
+        "actual_center": [
+          0.09971940886839345,
+          0.1331423497941057,
+          0.3165455267272063
+        ],
+        "bracket": [
+          0,
+          1
+        ],
+        "fraction": 0.7142857142857139,
+        "inset_m": 0.00065,
+        "radial": [
+          -0.7960635518593805,
+          0.38825903121608035,
+          0.46426042915606985
+        ],
+        "radius_m": 0.0074738310784015875
+      },
+      "old_candidate_world_sha256": "3b062a5f24ee923fac389c88bbdba54fa3127dc5fa12148ded2ed8735e6f9015",
+      "original_axis": 2608,
+      "original_birth": 64,
+      "original_scale": 1.0,
+      "original_site": 3802,
+      "original_station": 0.35
+    },
+    "leaf-3803": {
+      "actual_branch_birth": 53,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 78,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 9.624915706445571e-09,
+      "actual_material_mount": {
+        "actual_center": [
+          0.1469601159524087,
+          0.18813538495909873,
+          0.34396850936739337
+        ],
+        "bracket": [
+          6,
+          7
+        ],
+        "fraction": 0.9705882360250859,
+        "inset_m": 0.00065,
+        "radial": [
+          0.6558586601858861,
+          -0.736508319667751,
+          0.16554429292295197
+        ],
+        "radius_m": 0.004676858720631962
+      },
+      "old_candidate_world_sha256": "8bf48ff8de54b4399bbc182694de3086f763d041702db21f9216898796624e0d",
+      "original_axis": 2608,
+      "original_birth": 68,
+      "original_scale": 1.0,
+      "original_site": 3803,
+      "original_station": 0.58
+    },
+    "leaf-3804": {
+      "actual_branch_birth": 53,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 78,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 9.624915706445571e-09,
+      "actual_material_mount": {
+        "actual_center": [
+          0.23212002280371205,
+          0.25682082356543456,
+          0.39632653436809934
+        ],
+        "bracket": [
+          13,
+          14
+        ],
+        "fraction": 0.8529411763019018,
+        "inset_m": 0.0005394577841634747,
+        "radial": [
+          -0.3110583017412734,
+          0.8421445579332658,
+          -0.44049435463036213
+        ],
+        "radius_m": 0.001541307954752785
+      },
+      "old_candidate_world_sha256": "01e2c05a253a05563af87fa62ac72e0bc0f4d726146d37b532cdf17d06726e5e",
+      "original_axis": 2608,
+      "original_birth": 76,
+      "original_scale": 1.0,
+      "original_site": 3804,
+      "original_station": 0.94
+    },
+    "leaf-3805": {
+      "actual_branch_birth": 83,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 110,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 1.5504121501299655e-08,
+      "actual_material_mount": {
+        "actual_center": [
+          -0.04687979378363129,
+          0.007604540741132772,
+          0.5268533971143622
+        ],
+        "bracket": [
+          1,
+          2
+        ],
+        "fraction": 0.9212686405833354,
+        "inset_m": 0.00065,
+        "radial": [
+          -0.15795123991647675,
+          -0.4214481951724841,
+          -0.8929909431761911
+        ],
+        "radius_m": 0.007875684943254592
+      },
+      "old_candidate_world_sha256": "876facb1debf6d79b6e00c12ff74974a61e84afa8416bf3c0f761298c1a08486",
+      "original_axis": 2609,
+      "original_birth": 94,
+      "original_scale": 1.0,
+      "original_site": 3805,
+      "original_station": 0.31
+    },
+    "leaf-3806": {
+      "actual_branch_birth": 83,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 110,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 1.5504121501299655e-08,
+      "actual_material_mount": {
+        "actual_center": [
+          -0.14712354128647714,
+          -0.02240157038919649,
+          0.5690880666430698
+        ],
+        "bracket": [
+          7,
+          8
+        ],
+        "fraction": 0.6827952980520637,
+        "inset_m": 0.00065,
+        "radial": [
+          0.43212665718793136,
+          -0.0943516307247609,
+          0.8968636027441198
+        ],
+        "radius_m": 0.004344972771582904
+      },
+      "old_candidate_world_sha256": "78f33600005d6a383279195460549707af40720523ff4e39b35c1fa9eb38cea9",
+      "original_axis": 2609,
+      "original_birth": 99,
+      "original_scale": 1.0,
+      "original_site": 3806,
+      "original_station": 0.58
+    },
+    "leaf-3807": {
+      "actual_branch_birth": 83,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 110,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 1.5504121501299655e-08,
+      "actual_material_mount": {
+        "actual_center": [
+          -0.2799653658184347,
+          -0.035264495238473276,
+          0.6385907890398576
+        ],
+        "bracket": [
+          13,
+          14
+        ],
+        "fraction": 0.9546850425788657,
+        "inset_m": 0.0005286498961482494,
+        "radial": [
+          -0.4284463957601186,
+          0.5562500073869304,
+          -0.7120530986114755
+        ],
+        "radius_m": 0.001510428274709284
+      },
+      "old_candidate_world_sha256": "be045fd060f3820ae2e9f5b0cd242d5c2f4228ed62f9e0e37dca000b7bb59f9c",
+      "original_axis": 2609,
+      "original_birth": 107,
+      "original_scale": 1.0,
+      "original_site": 3807,
+      "original_station": 0.94
+    },
+    "leaf-3808": {
+      "actual_branch_birth": 101,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 130,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.18146440292611765,
+          0.019169638711615672,
+          0.7271988398877238
+        ],
+        "bracket": [
+          0,
+          1
+        ],
+        "fraction": 0.7595049642857146,
+        "inset_m": 0.00065,
+        "radial": [
+          -0.2411435886529067,
+          -0.8040468716839159,
+          -0.5434688563173664
+        ],
+        "radius_m": 0.007646682246342141
+      },
+      "old_candidate_world_sha256": "409a386db4c5de0362145726d204364a4c0261824cf92569f8db76d1a4891d33",
+      "original_axis": 2610,
+      "original_birth": 113,
+      "original_scale": 1.0,
+      "original_site": 3808,
+      "original_station": 0.31
+    },
+    "leaf-3809": {
+      "actual_branch_birth": 101,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 130,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.24870628782166848,
+          -0.04229866645736652,
+          0.7835862166775249
+        ],
+        "bracket": [
+          7,
+          8
+        ],
+        "fraction": 0.43661727895407093,
+        "inset_m": 0.00065,
+        "radial": [
+          0.6084571899131355,
+          0.760820574177873,
+          0.22568097383399888
+        ],
+        "radius_m": 0.0041833894554668075
+      },
+      "old_candidate_world_sha256": "1e0bf064b4adaee97c1cd8e74ab380f0f744a059cabeb4497225e825d92d1a2c",
+      "original_axis": 2610,
+      "original_birth": 119,
+      "original_scale": 1.0,
+      "original_site": 3809,
+      "original_station": 0.58
+    },
+    "leaf-3810": {
+      "actual_branch_birth": 101,
+      "actual_branch_current_front": 1.0,
+      "actual_branch_end": 130,
+      "actual_current_material_root185_exact": true,
+      "actual_current_raw_ring_count": 16,
+      "actual_current_raw_source_max_delta_m": 0.0,
+      "actual_material_mount": {
+        "actual_center": [
+          0.3157628642516229,
+          -0.13207465497367074,
+          0.8722739774038405
+        ],
+        "bracket": [
+          13,
+          14
+        ],
+        "fraction": 0.9195167533645204,
+        "inset_m": 0.0005159906332111166,
+        "radial": [
+          -0.9035653784460966,
+          -0.3674380777608618,
+          0.22036076303408658
+        ],
+        "radius_m": 0.0014742589520317618
+      },
+      "old_candidate_world_sha256": "33c71e04aa6d80f0de844ed94e65ec1be4df2998490b2c8ba482eabaf05fca57",
+      "original_axis": 2610,
+      "original_birth": 127,
+      "original_scale": 1.0,
+      "original_site": 3810,
+      "original_station": 0.94
+    }
+  },
+  "checks": [
+    {
+      "actual_actor_rows": {
+        "leaf-3768": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 16,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3769": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 20,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3770": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 28,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3771": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 18,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3772": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 20,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3773": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 30,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3774": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 16,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3775": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 20,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3776": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 28,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3777": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 20,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3778": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 20,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3779": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 22,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3780": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 32,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3781": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 44,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3782": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 18,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3783": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 20,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3784": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 24,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3785": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 32,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3786": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 42,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3787": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 20,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3788": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 22,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3789": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 26,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3790": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 30,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3791": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 40,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3792": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 44,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3793": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 22,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3794": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 22,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3795": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 26,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3796": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 28,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3797": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 39,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3798": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 48,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3802": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 16,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3803": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 22,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3804": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 32,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3805": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 18,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3806": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 20,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3807": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 34,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3808": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 16,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3809": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 18,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3810": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 32,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        }
+      },
+      "diagonal": 0,
+      "pass_local": true
+    },
+    {
+      "actual_actor_rows": {
+        "leaf-3768": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 16,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3769": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 20,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3770": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 28,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3771": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 18,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3772": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 20,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3773": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 30,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3774": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 16,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3775": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 20,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3776": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 30,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3777": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 18,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3778": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 20,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3779": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 24,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3780": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 32,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3781": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 42,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3782": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 18,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3783": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 20,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3784": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 24,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3785": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 32,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3786": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 42,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3787": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 20,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3788": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 24,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3789": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 26,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3790": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 28,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3791": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 42,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3792": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 44,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3793": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 22,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3794": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 20,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3795": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 26,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3796": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 30,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3797": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 39,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3798": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 46,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3802": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 16,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3803": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 22,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3804": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 32,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3805": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 18,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3806": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 18,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3807": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 34,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3808": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 16,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3809": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 18,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        },
+        "leaf-3810": {
+          "actual_forbidden_sample": [],
+          "actual_forbidden_wood": 0,
+          "actual_intended_root": 32,
+          "actual_new_peer_contacts": {},
+          "actual_prior_peer_contacts": {},
+          "pass_local": true
+        }
+      },
+      "diagonal": 1,
+      "pass_local": true
+    }
+  ],
+  "faces_sha256": "bae1ca8907e0deb9f6c2cc3632f2972389afea61f643996e3d595ad4ce8ef1e3",
+  "pass_local": true,
+  "scope": "Actual remaining original upper individual foliage on seven original living juvenile axes2608..2614 at same source stations and physical material rings, intact donors, full prior rooted185 plus original held2186 wood/peer and new peers; any holds retained, not whole stage/native claim.",
+  "world_sha256": "abb127fb301db40301f90fa030d262d756bde51444ceb820c5cc59a0d35a3877"
+}
