@@ -1,0 +1,42 @@
+{
+  "scope": "Actual explicit source host aperture and child exterior seam triangles vs actual entire connected mesh and other original branches, both source fans. No coordinate changes, root/leaf/global lifecycle held.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-branch583-exact-host-aperture-v1/actual-jac-branch583-exact-host-aperture.npz": "ea3dbda27e7d756b5225a19409e4f544d16340ec2edf3b82f70f66bc490e37fa",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-branch583-exact-host-aperture-v1/actual-jac-branch583-exact-host-aperture-receipt.json": "993463ff5dcae59d0ae0b93715d4e389b36fd856f1650882e5939d1dfb8f2ebc",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-measured-root-shoulder-v3/jac-mature-measured-root-shoulder.npz": "9d3b486c20e0afc636d70142afad98c44370dce17296eaba38f232ccc0bd0533",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-static-canopy-seasonal-v3/fresh-jac-mature-static-canopy-seasonal-source.npz": "5a66fdd6077f9d450cd1822ebb696dd606e4640fb386d7162f9f9ef002d96c5c",
+    "structural-realism/native-upper-cambium-source-study/native_changed_triangle_collision_kernel.py": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8"
+  },
+  "actual_new_union_vertices": 24,
+  "actual_changed_triangle_count": 63,
+  "actual_self_broad_pairs": 1655,
+  "actual_nonincident_strict_self_contacts": 0,
+  "actual_first_self_pairs": [],
+  "actual_other_axes_rows": [
+    {
+      "fan": 0,
+      "actual_other_original_axes_culled": 793,
+      "actual_other_source_rows": [
+        {
+          "axis": 587,
+          "actual_broad_pairs": 0,
+          "actual_strict_contacts": 0,
+          "actual_first_pairs": []
+        }
+      ]
+    },
+    {
+      "fan": 1,
+      "actual_other_original_axes_culled": 793,
+      "actual_other_source_rows": [
+        {
+          "axis": 587,
+          "actual_broad_pairs": 0,
+          "actual_strict_contacts": 0,
+          "actual_first_pairs": []
+        }
+      ]
+    }
+  ],
+  "actual_local_aperture_contacts_pass": true
+}

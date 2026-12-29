@@ -1,0 +1,22 @@
+{
+  "scope": "Fresh connected actual original lowest mature provisional Jac lateral junction583. Exact surviving parent/child old 4291 vertices immutable. V2 orientation-aware line search of 12mm seam neighborhood refinement with cumulative movement max1.5mm, true closed union fillet candidate; global/changed strict contact audit pending, no optic/lifecycle/branch other junction claim.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-branch583-exact-host-aperture-v1/actual-jac-branch583-exact-host-aperture.npz": "ea3dbda27e7d756b5225a19409e4f544d16340ec2edf3b82f70f66bc490e37fa",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-branch583-exact-host-aperture-v1/actual-jac-branch583-exact-host-aperture-receipt.json": "993463ff5dcae59d0ae0b93715d4e389b36fd856f1650882e5939d1dfb8f2ebc",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-measured-root-shoulder-v3/jac-mature-measured-root-shoulder.npz": "9d3b486c20e0afc636d70142afad98c44370dce17296eaba38f232ccc0bd0533",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-static-canopy-seasonal-v3/fresh-jac-mature-static-canopy-seasonal-source.npz": "5a66fdd6077f9d450cd1822ebb696dd606e4640fb386d7162f9f9ef002d96c5c"
+  },
+  "actual_source_closed_collar_candidate": true,
+  "actual_old_exterior_vertices_exact_retained": 4291,
+  "actual_new_union_intersection_vertices": 24,
+  "actual_new_editable_vertices": 128,
+  "actual_accepted_local_line_search_steps": 344,
+  "actual_vertices": 4465,
+  "actual_triangles": 8926,
+  "actual_changed_triangle_count": 363,
+  "actual_max_displacement_m": 0.0015000000000000551,
+  "actual_min_triangle_area_m2": 6.635056798555417e-08,
+  "actual_min_original_local_triangle_normal_dot": 0.7223659543663821,
+  "actual_archive_sha256": "8596314d7a1a546f8641b3e030ffa0e0a0475fba822b3f5ecec33203b73fde81",
+  "actual_archive_bytes": 82167
+}

@@ -1,0 +1,358 @@
+{
+  "scope": "Actual explicit branch583 source host aperture on two real parent triangles, actual 22 outer child triangles reconstructed along true 24-point intersection line, exact old source vertices retained; interior child tissue archived separately. Closed oriented Euler2. Global changed strict contacts, continuity and optic still held.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-measured-root-shoulder-v3/jac-mature-measured-root-shoulder.npz": "9d3b486c20e0afc636d70142afad98c44370dce17296eaba38f232ccc0bd0533",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-measured-root-shoulder-contacts-v3-unique-v1/jac-mature-measured-root-shoulder-contact-receipt.json": "3756f02360117d9a317a2af34d5e0b453577012d1b80b0f6a40542c1fd18adee",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-static-canopy-seasonal-v3/fresh-jac-mature-static-canopy-seasonal-source.npz": "5a66fdd6077f9d450cd1822ebb696dd606e4640fb386d7162f9f9ef002d96c5c"
+  },
+  "actual_source_closed_aperture_candidate": true,
+  "actual_original_parent_vertices_retained": 4225,
+  "actual_original_child_outer_vertices_retained": 66,
+  "actual_new_seam_vertices": 24,
+  "actual_old_parent_triangles_replaced": 2,
+  "actual_old_child_triangles_replaced": 22,
+  "actual_source_rows": [
+    {
+      "scope": "parent",
+      "actual_old_triangle": [
+        0,
+        12,
+        11
+      ],
+      "actual_aperture_path": [
+        23,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        14,
+        15,
+        22
+      ],
+      "actual_replacement_triangles": 11
+    },
+    {
+      "scope": "parent",
+      "actual_old_triangle": [
+        11,
+        12,
+        23
+      ],
+      "actual_aperture_path": [
+        22,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        23
+      ],
+      "actual_replacement_triangles": 17
+    },
+    {
+      "scope": "child",
+      "actual_old_triangle": [
+        66,
+        67,
+        78
+      ],
+      "actual_aperture_path": [
+        2,
+        1
+      ],
+      "actual_replacement_triangles": 1
+    },
+    {
+      "scope": "child",
+      "actual_old_triangle": [
+        66,
+        78,
+        77
+      ],
+      "actual_aperture_path": [
+        1,
+        0
+      ],
+      "actual_replacement_triangles": 2
+    },
+    {
+      "scope": "child",
+      "actual_old_triangle": [
+        67,
+        68,
+        79
+      ],
+      "actual_aperture_path": [
+        4,
+        3
+      ],
+      "actual_replacement_triangles": 1
+    },
+    {
+      "scope": "child",
+      "actual_old_triangle": [
+        67,
+        79,
+        78
+      ],
+      "actual_aperture_path": [
+        3,
+        2
+      ],
+      "actual_replacement_triangles": 2
+    },
+    {
+      "scope": "child",
+      "actual_old_triangle": [
+        68,
+        69,
+        80
+      ],
+      "actual_aperture_path": [
+        6,
+        5
+      ],
+      "actual_replacement_triangles": 1
+    },
+    {
+      "scope": "child",
+      "actual_old_triangle": [
+        68,
+        80,
+        79
+      ],
+      "actual_aperture_path": [
+        5,
+        4
+      ],
+      "actual_replacement_triangles": 2
+    },
+    {
+      "scope": "child",
+      "actual_old_triangle": [
+        69,
+        70,
+        81
+      ],
+      "actual_aperture_path": [
+        8,
+        7
+      ],
+      "actual_replacement_triangles": 1
+    },
+    {
+      "scope": "child",
+      "actual_old_triangle": [
+        69,
+        81,
+        80
+      ],
+      "actual_aperture_path": [
+        7,
+        6
+      ],
+      "actual_replacement_triangles": 2
+    },
+    {
+      "scope": "child",
+      "actual_old_triangle": [
+        70,
+        71,
+        82
+      ],
+      "actual_aperture_path": [
+        10,
+        9
+      ],
+      "actual_replacement_triangles": 1
+    },
+    {
+      "scope": "child",
+      "actual_old_triangle": [
+        70,
+        82,
+        81
+      ],
+      "actual_aperture_path": [
+        9,
+        8
+      ],
+      "actual_replacement_triangles": 2
+    },
+    {
+      "scope": "child",
+      "actual_old_triangle": [
+        71,
+        72,
+        83
+      ],
+      "actual_aperture_path": [
+        12,
+        11
+      ],
+      "actual_replacement_triangles": 1
+    },
+    {
+      "scope": "child",
+      "actual_old_triangle": [
+        71,
+        83,
+        82
+      ],
+      "actual_aperture_path": [
+        11,
+        10
+      ],
+      "actual_replacement_triangles": 2
+    },
+    {
+      "scope": "child",
+      "actual_old_triangle": [
+        72,
+        73,
+        84
+      ],
+      "actual_aperture_path": [
+        16,
+        23,
+        13
+      ],
+      "actual_replacement_triangles": 2
+    },
+    {
+      "scope": "child",
+      "actual_old_triangle": [
+        72,
+        84,
+        83
+      ],
+      "actual_aperture_path": [
+        13,
+        12
+      ],
+      "actual_replacement_triangles": 2
+    },
+    {
+      "scope": "child",
+      "actual_old_triangle": [
+        73,
+        74,
+        85
+      ],
+      "actual_aperture_path": [
+        18,
+        17
+      ],
+      "actual_replacement_triangles": 1
+    },
+    {
+      "scope": "child",
+      "actual_old_triangle": [
+        73,
+        85,
+        84
+      ],
+      "actual_aperture_path": [
+        17,
+        16
+      ],
+      "actual_replacement_triangles": 2
+    },
+    {
+      "scope": "child",
+      "actual_old_triangle": [
+        74,
+        75,
+        86
+      ],
+      "actual_aperture_path": [
+        20,
+        19
+      ],
+      "actual_replacement_triangles": 1
+    },
+    {
+      "scope": "child",
+      "actual_old_triangle": [
+        74,
+        86,
+        85
+      ],
+      "actual_aperture_path": [
+        19,
+        18
+      ],
+      "actual_replacement_triangles": 2
+    },
+    {
+      "scope": "child",
+      "actual_old_triangle": [
+        75,
+        76,
+        87
+      ],
+      "actual_aperture_path": [
+        14,
+        21
+      ],
+      "actual_replacement_triangles": 1
+    },
+    {
+      "scope": "child",
+      "actual_old_triangle": [
+        75,
+        87,
+        86
+      ],
+      "actual_aperture_path": [
+        21,
+        20
+      ],
+      "actual_replacement_triangles": 2
+    },
+    {
+      "scope": "child",
+      "actual_old_triangle": [
+        76,
+        66,
+        77
+      ],
+      "actual_aperture_path": [
+        0,
+        22,
+        15
+      ],
+      "actual_replacement_triangles": 2
+    },
+    {
+      "scope": "child",
+      "actual_old_triangle": [
+        76,
+        77,
+        87
+      ],
+      "actual_aperture_path": [
+        15,
+        14
+      ],
+      "actual_replacement_triangles": 2
+    }
+  ],
+  "actual_vertices": 4315,
+  "actual_triangles": 8626,
+  "actual_min_triangle_area_m2": 2.511449640343841e-08,
+  "actual_signed_volume_m3": 0.36211414084290466,
+  "actual_archive_sha256": "ea3dbda27e7d756b5225a19409e4f544d16340ec2edf3b82f70f66bc490e37fa",
+  "actual_archive_bytes": 72842
+}

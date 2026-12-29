@@ -1,0 +1,305 @@
+{
+  "actual_actor_rows": [
+    {
+      "faces": "b3aa57ee94b3812f778feefaf1036f0c9a6696281e2a5f9e53bb8c0b03d572cb",
+      "name": "leaf-2",
+      "new": "0cf6d7ac03a55fccba457f5fffe254f192b2c959b6df8d9a2ce509aece419954",
+      "original": "9cfb9bf30607d8b9e64032eb57492e224a268ba87bdcfe8d41c69d1e0effbd13",
+      "previous": "a87bff5371720571ac58a30434c368b56fda3805a65089f587c48eb93b48532d"
+    },
+    {
+      "faces": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2189",
+      "new": "c454a50b1ca2c0e2c58c11eb22320764da9fd75c8300c057ce397877cbaaa078",
+      "original": "d939a0dfb49c7cdd7a295e5377461b0f801bbcdfe32116557b2f3fc81c3126f3",
+      "previous": "e9df2916fbb2d3bf38733bd6f134768d7db153c7740d0a4b18ef90245e286ac1"
+    },
+    {
+      "faces": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2190",
+      "new": "649f79641253eec0ba31b012610659cb4f8e4cbe941d74bacc0a3e8cf4d606ea",
+      "original": "2814bf69b1d8539eaedc43e1cf959114213748a30dffbf6b70f6d6f38c2e99f0",
+      "previous": "649f79641253eec0ba31b012610659cb4f8e4cbe941d74bacc0a3e8cf4d606ea"
+    },
+    {
+      "faces": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2191",
+      "new": "b59eba80802aba5bea378bb2ca22ef4eb7f6a28c7ae68c31852b2842990520f7",
+      "original": "80d57b224f5f1e649bf0d53403c5b62eaa4908924ade328097100f4e1249f651",
+      "previous": "b59eba80802aba5bea378bb2ca22ef4eb7f6a28c7ae68c31852b2842990520f7"
+    },
+    {
+      "faces": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2192",
+      "new": "b6ba8c13b37f7d4e6a9bd0e9e319b712596f8da7aa0cf519060c5efd4113378d",
+      "original": "d567517ef57a2cefb67c44cb9d9fe5522c98bef4f0eb3fb82b8b07de92c438b8",
+      "previous": "b6ba8c13b37f7d4e6a9bd0e9e319b712596f8da7aa0cf519060c5efd4113378d"
+    },
+    {
+      "faces": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-2193",
+      "new": "b4253a1409801febc989a829c5153c6cd992235e96cec155915569c8915e08e1",
+      "original": "1512e964b5a087cf5d0d9b8ae4ea91e55d7d9ae84d9129b0ddcc2bd99be8788f",
+      "previous": "b4253a1409801febc989a829c5153c6cd992235e96cec155915569c8915e08e1"
+    },
+    {
+      "faces": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-2194",
+      "new": "9aee591fa61711f77e33e58426467acef3a2a846adaa690c1742e30f43252e45",
+      "original": "a9e1d0424cf9ee69b2c215339745a8efdee8acce611a67cc74523348727d71fb",
+      "previous": "9aee591fa61711f77e33e58426467acef3a2a846adaa690c1742e30f43252e45"
+    },
+    {
+      "faces": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2195",
+      "new": "48b6754242bfd4dcd7aa6cb96d553b1020552126ccd89c31c302a62fa0882ac7",
+      "original": "7ec668238e77db6f1910420d4a0fa7e5475ed1896bdc3a99cda0c9317a046681",
+      "previous": "48b6754242bfd4dcd7aa6cb96d553b1020552126ccd89c31c302a62fa0882ac7"
+    },
+    {
+      "faces": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2196",
+      "new": "2af01c01001bdc8eb3be641aef014aa7edf7ebabe99cfedf22688efa3b19ef77",
+      "original": "fc9ae1bf5e312d4fa2857215edc09eae1bda427cecaf0a26b1467415fefc7f2a",
+      "previous": "2af01c01001bdc8eb3be641aef014aa7edf7ebabe99cfedf22688efa3b19ef77"
+    },
+    {
+      "faces": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2197",
+      "new": "4aef3354876c6a1ec53091423e1890ce4b1cb5d2856881557690985d46b38943",
+      "original": "b524d0b4d7389a521fb41b3d33755a30e766d2ac056b5d2f71b6eec46ce5263b",
+      "previous": "4aef3354876c6a1ec53091423e1890ce4b1cb5d2856881557690985d46b38943"
+    },
+    {
+      "faces": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-2198",
+      "new": "7849e9d963da1adf78e255a8b4e5a9027c92b44d3ea2efe67337982abc62cbbb",
+      "original": "a0471057d1b14b9b8188f0b4f5761de313c29aeb067ebeeeb222f1dc58ce7a56",
+      "previous": "7849e9d963da1adf78e255a8b4e5a9027c92b44d3ea2efe67337982abc62cbbb"
+    },
+    {
+      "faces": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2199",
+      "new": "166e40dbbdd01d4dcebc9f3a8e79919470398e9cbc62f15244dad4642e6ba572",
+      "original": "cbffe006a71022eaf3f69b77529339ed81b2156494b6e79c1c2fcab411032a67",
+      "previous": "166e40dbbdd01d4dcebc9f3a8e79919470398e9cbc62f15244dad4642e6ba572"
+    },
+    {
+      "faces": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2200",
+      "new": "7f2865e56f51266784eab8a9b21459edaa4cc47e089e4da9ffdefdb734744e74",
+      "original": "7cd265e7bd8675e25f9a0d90fa3529ffb7c9356b656af9b28359d5260473d3b4",
+      "previous": "7f2865e56f51266784eab8a9b21459edaa4cc47e089e4da9ffdefdb734744e74"
+    },
+    {
+      "faces": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2201",
+      "new": "0a4de92a1e5229979eb3b83cefdbc9b9a9d7eddd5aa9627d59e803fb43c0bd92",
+      "original": "44f267b94ea29d3d9591ff866e25737f840f9fca19e4222cc2b6a21e456e1110",
+      "previous": "0a4de92a1e5229979eb3b83cefdbc9b9a9d7eddd5aa9627d59e803fb43c0bd92"
+    },
+    {
+      "faces": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2202",
+      "new": "4166ea1095b7ea003fbdd8507eefb260e94acb51fded4282cd7f982dcae122f7",
+      "original": "51ba839042001b0fc38a9aaf68883983e94633b1661a28c1d26c95db8c318e7b",
+      "previous": "4166ea1095b7ea003fbdd8507eefb260e94acb51fded4282cd7f982dcae122f7"
+    },
+    {
+      "faces": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2203",
+      "new": "882349b806c9943c6f51a5189cf25eecb9f18066a16b9dc2855593647500ee13",
+      "original": "e10cdc3c713d048ea8e5f9927ed607e4dcb4cb94102b93d45407063d55fe77c6",
+      "previous": "882349b806c9943c6f51a5189cf25eecb9f18066a16b9dc2855593647500ee13"
+    },
+    {
+      "faces": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2204",
+      "new": "1470d2b0aee7b433bcc2781393d4363960f87d9009d32192a005ad95eaf08a71",
+      "original": "6e2dc00b7953135a58534ce1fc261eeeddf3938807254d0e400b64d97f78a881",
+      "previous": "1470d2b0aee7b433bcc2781393d4363960f87d9009d32192a005ad95eaf08a71"
+    },
+    {
+      "faces": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2205",
+      "new": "b6bbe32c6ee5aa31bbc164c844d14d2f40e987a01446cbcb4c314f05eb217ed7",
+      "original": "3dd592151cb83e6b44b9ff6a1da7505a0dfbbe1e819da3eab4266612db8e9e10",
+      "previous": "b6bbe32c6ee5aa31bbc164c844d14d2f40e987a01446cbcb4c314f05eb217ed7"
+    },
+    {
+      "faces": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-2206",
+      "new": "14b615ce9ab0faaf95ea0b670e8a485eafa25bd5905a7213d46d5a3962f4e48e",
+      "original": "2be7d587c593f13349e4e84cc8977bd6e5b17b4dbe3e3e397b64eb49df71bd67",
+      "previous": "14b615ce9ab0faaf95ea0b670e8a485eafa25bd5905a7213d46d5a3962f4e48e"
+    },
+    {
+      "faces": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-2207",
+      "new": "fbb868346234b92921f8b632fcdf7a025ae2a181338278160e2838c373380234",
+      "original": "6211757f8ca5cce7a7a856e63514440c9784a0f2a63e136885d7aeb8044badd0",
+      "previous": "fbb868346234b92921f8b632fcdf7a025ae2a181338278160e2838c373380234"
+    },
+    {
+      "faces": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-2208",
+      "new": "9805287b0b0d72590b739d025706d1fa6adf9e4e547a3b10722a396ce71fadfd",
+      "original": "8a5bc814a1e3f66057d028982c5192fdebba301baaee4611cb3bcbe5493a2da1",
+      "previous": "9805287b0b0d72590b739d025706d1fa6adf9e4e547a3b10722a396ce71fadfd"
+    }
+  ],
+  "actual_hinge_axis": [
+    0.6124816109346263,
+    0.6894128095656828,
+    -0.38675089434114635
+  ],
+  "actual_predicate_counts": {
+    "conservatively_separated": 306519,
+    "scalar_pairs": 2540,
+    "vector_pairs": 309059
+  },
+  "actual_selected_angle_rad": -0.4,
+  "actual_trajectory": [
+    {
+      "actual_whole_member_axis26_contacts": [
+        72,
+        74
+      ],
+      "angle_rad": -0.05
+    },
+    {
+      "actual_whole_member_axis26_contacts": [
+        72,
+        72
+      ],
+      "angle_rad": 0.05
+    },
+    {
+      "actual_whole_member_axis26_contacts": [
+        72,
+        72
+      ],
+      "angle_rad": -0.1
+    },
+    {
+      "actual_whole_member_axis26_contacts": [
+        94,
+        92
+      ],
+      "angle_rad": 0.1
+    },
+    {
+      "actual_whole_member_axis26_contacts": [
+        74,
+        74
+      ],
+      "angle_rad": -0.15000000000000002
+    },
+    {
+      "actual_whole_member_axis26_contacts": [
+        144,
+        144
+      ],
+      "angle_rad": 0.15000000000000002
+    },
+    {
+      "actual_whole_member_axis26_contacts": [
+        92,
+        94
+      ],
+      "angle_rad": -0.2
+    },
+    {
+      "actual_whole_member_axis26_contacts": [
+        94,
+        90
+      ],
+      "angle_rad": 0.2
+    },
+    {
+      "actual_whole_member_axis26_contacts": [
+        68,
+        68
+      ],
+      "angle_rad": -0.25
+    },
+    {
+      "actual_whole_member_axis26_contacts": [
+        72,
+        72
+      ],
+      "angle_rad": 0.25
+    },
+    {
+      "actual_whole_member_axis26_contacts": [
+        76,
+        74
+      ],
+      "angle_rad": -0.30000000000000004
+    },
+    {
+      "actual_whole_member_axis26_contacts": [
+        76,
+        76
+      ],
+      "angle_rad": 0.30000000000000004
+    },
+    {
+      "actual_whole_member_axis26_contacts": [
+        20,
+        20
+      ],
+      "angle_rad": -0.35000000000000003
+    },
+    {
+      "actual_whole_member_axis26_contacts": [
+        72,
+        72
+      ],
+      "angle_rad": 0.35000000000000003
+    },
+    {
+      "actual_whole_member_axis26_contacts": [
+        0,
+        0
+      ],
+      "angle_rad": -0.4
+    },
+    {
+      "actual_whole_member_axis26_contacts": [
+        72,
+        72
+      ],
+      "angle_rad": 0.4
+    }
+  ],
+  "checks": [
+    {
+      "actual_new_forbidden_own_donor_pairs": 0,
+      "actual_new_own_donor_root_contacts": 34,
+      "actual_old_own_donor_root_contacts": 36,
+      "actual_wood_seat_contacts": 32,
+      "diagonal": 0,
+      "forbidden_wood": 0,
+      "forbidden_wood_sample": [],
+      "pass_local": true,
+      "peer_contacts": {}
+    },
+    {
+      "actual_new_forbidden_own_donor_pairs": 0,
+      "actual_new_own_donor_root_contacts": 34,
+      "actual_old_own_donor_root_contacts": 36,
+      "actual_wood_seat_contacts": 32,
+      "diagonal": 1,
+      "forbidden_wood": 0,
+      "forbidden_wood_sample": [],
+      "pass_local": true,
+      "peer_contacts": {}
+    }
+  ],
+  "faces_sha256": "30f9a6108b3433ef20c1fa6ba82ca67bec8454f7991d342dbd5f792f1eaa05a5",
+  "native_acceptance": false,
+  "pass_local": true,
+  "scope": "Actual original Cam terminal leaf2 complete rigid member against full axis26 physical trajectory; previous V2-qualified leaf2189 exact, previous 19 original qualified donors exact, both actual full wood/peer/own-donor contact checks. Other crown/native/life held.",
+  "wood_sha256": "36080468b7c6d90c427d1142a088c91e4f629cb07b7e338d2af3a3ffd2c3efe6"
+}

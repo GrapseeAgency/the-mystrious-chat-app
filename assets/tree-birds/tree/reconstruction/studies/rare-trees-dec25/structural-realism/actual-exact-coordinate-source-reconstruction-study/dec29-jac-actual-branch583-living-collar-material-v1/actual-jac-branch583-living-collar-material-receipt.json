@@ -1,0 +1,24 @@
+{
+  "scope": "Actual local physically qualified provisional Jac branch583 collar source exact surviving original mature basal+child material, new collar source field blended, complete smooth connected geometry normals. Actual geometry unchanged and original candidate preserved. No native optics or lifecycle acceptance.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-branch583-local-collar-v1/actual-jac-branch583-local-collar.npz": "8596314d7a1a546f8641b3e030ffa0e0a0475fba822b3f5ecec33203b73fde81",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-branch583-local-collar-v1/actual-jac-branch583-local-collar-receipt.json": "62e9bc0c9877e0419ed4fadd3f4fc253c67196cebc604cf075c865df578caddc",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-branch583-local-collar-contacts-v1/actual-jac-branch583-local-collar-contact-receipt.json": "3c8e10021fb617ae16c6021c8d4b2b020cc611fd4a58e57947e41d9e73aec96c",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-measured-root-shoulder-v3/jac-mature-measured-root-shoulder.npz": "9d3b486c20e0afc636d70142afad98c44370dce17296eaba38f232ccc0bd0533",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-measured-root-bark-v3/jac-mature-measured-root-bark.npz": "e5135c02e4091f1a696f4cce8458da9b0bec015c2740cba734461b0783a198cc",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-static-canopy-seasonal-v3/fresh-jac-mature-static-canopy-seasonal-source.npz": "5a66fdd6077f9d450cd1822ebb696dd606e4640fb386d7162f9f9ef002d96c5c",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-fresh-mature-whole-specimen-source-v1/fresh-jac-mature-whole-specimen-source.npz": "3da08d91419e8973bf87980a9b08714864cf90145d748c8f07fa2ceec39b33f9"
+  },
+  "actual_source_material_pass": true,
+  "actual_exact_old_material_points": 4291,
+  "actual_new_interpolated_material_points": 174,
+  "actual_archive_sha256": "cdc10cde231f581d8a8ca3dc80dc6d29d78fdbab54f9d689a9b2e1b17bb29466",
+  "actual_archive_bytes": 115141,
+  "actual_array_hashes": {
+    "actual_wood_bark_color_linear": "1392514cc247f6ef47f638547c1bd42c4c019e360404015ba334251ed062737c",
+    "actual_wood_roughness": "89c29e6eefee61b0f5bb8acc4399faa1b603424911965f670dfa34eeda309358",
+    "actual_wood_relief_cap_m": "853eec311af3540951d9707d1af7bbc6a69cc4e009baaf7a9fae8d40e91b6bf5",
+    "actual_wood_old_cortex_weight": "ce0a285af8d0b9c5c6a1124d72359ea10c636bd11086bf6e8e1617b0dcae30ed",
+    "actual_continuous_vertex_normals": "b72592f74625c4435a80e91e67227f5dffd9a24629a6d08896d652a6ac00b945"
+  }
+}
