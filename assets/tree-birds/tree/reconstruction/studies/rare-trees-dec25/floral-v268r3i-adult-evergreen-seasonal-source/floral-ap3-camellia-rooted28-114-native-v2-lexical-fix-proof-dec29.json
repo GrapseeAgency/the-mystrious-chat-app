@@ -1,0 +1,24 @@
+{
+  "all_original_bounds_unchanged": true,
+  "author_unique_lexical_binding_not_in_AP_source": true,
+  "exact_files": {
+    "ap3-dec29-camellia-typed-rooted28-114-native-source-contract-v2.json": "56803702453c0d3f3f83b37daf1d9a5477597a8b11836ea24d9fda05a20d1ba2",
+    "ap3_dec29_camellia_typed_rooted28_114_artist_author_v2.py": "dc2f23b5bbb4f86783f2d519a396f519e9bf009278026e23becef0e5f12b3aed",
+    "ap3_dec29_camellia_typed_rooted28_114_artist_stock_v2.py": "c3d618a70de892f84dda6e4875caa938832a40f48d7eae95c8314e2a99b94dd1",
+    "guard_floral_dec29_cam_typed_rooted28_114_native_v2.py": "310aaace41208595bb631d87bb903857e090d73a999a113fc9897b99f90f5789"
+  },
+  "no_geometry_material_or_camera_scope_changes": true,
+  "old_argument_shadow_actual_source_lines": [
+    561,
+    574,
+    604
+  ],
+  "prior_hold": {
+    "old_author_sha256": "86ffaa1d8bc309a63e4d83552c3f966eb8712a079a6e73e31fefc5ed42ba3b31",
+    "old_contract_sha256": "8ecfc96d30adb21e49c5a946e75b20a186da4ea4a80dd089ad924dec0683c545",
+    "old_guard_sha256": "6dc84ab7595849925992a9b765106bab2da81c6333525b21083377863826e803",
+    "old_native_log_sha256": "673f41868c2f8ceba113991c8cba969190aaa473f502eb57ce68489f19a0e425",
+    "reason": "global a from exact AP habitat displaced argparse Namespace; unique native_cli name not assigned in any exact executed AP segment"
+  },
+  "scope": "Static exact source change; no native launch or acceptance"
+}

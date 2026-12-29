@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "bytes": 7219,
+      "path": "ap3_dec29_camellia_typed_rooted28_114_artist_author_v2.py",
+      "sha256": "dc2f23b5bbb4f86783f2d519a396f519e9bf009278026e23becef0e5f12b3aed"
+    },
+    {
+      "bytes": 3169,
+      "path": "ap3_dec29_camellia_typed_rooted28_114_artist_stock_v2.py",
+      "sha256": "c3d618a70de892f84dda6e4875caa938832a40f48d7eae95c8314e2a99b94dd1"
+    },
+    {
+      "bytes": 8778,
+      "path": "guard_floral_dec29_cam_typed_rooted28_114_native_v2.py",
+      "sha256": "310aaace41208595bb631d87bb903857e090d73a999a113fc9897b99f90f5789"
+    },
+    {
+      "bytes": 22813,
+      "path": "ap3-dec29-camellia-typed-rooted28-114-native-source-contract-v2.json",
+      "sha256": "56803702453c0d3f3f83b37daf1d9a5477597a8b11836ea24d9fda05a20d1ba2"
+    },
+    {
+      "bytes": 1417,
+      "path": "floral-ap3-camellia-rooted28-114-native-v2-lexical-fix-proof-dec29.json",
+      "sha256": "07b829ba44701f6ba9c3cda13adf73ec4fc5750f83c80cfb38663b759238239b"
+    }
+  ],
+  "scope": "Distinct corrected root-only source; original native failure and geometry preserved; no native launch"
+}

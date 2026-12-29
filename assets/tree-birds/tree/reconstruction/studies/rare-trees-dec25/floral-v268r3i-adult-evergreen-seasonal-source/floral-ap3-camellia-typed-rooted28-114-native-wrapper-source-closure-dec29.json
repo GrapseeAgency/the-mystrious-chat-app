@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "bytes": 6913,
+      "path": "ap3_dec29_camellia_typed_rooted28_114_artist_author.py",
+      "sha256": "86ffaa1d8bc309a63e4d83552c3f966eb8712a079a6e73e31fefc5ed42ba3b31"
+    },
+    {
+      "bytes": 3080,
+      "path": "ap3_dec29_camellia_typed_rooted28_114_artist_stock.py",
+      "sha256": "45ed0bb648ecf0f4cfaeb880e0076658daf133baa1b58b282debc6767b9c5135"
+    },
+    {
+      "bytes": 8654,
+      "path": "guard_floral_dec29_cam_typed_rooted28_114_native.py",
+      "sha256": "6dc84ab7595849925992a9b765106bab2da81c6333525b21083377863826e803"
+    },
+    {
+      "bytes": 22216,
+      "path": "ap3-dec29-camellia-typed-rooted28-114-native-source-contract.json",
+      "sha256": "8ecfc96d30adb21e49c5a946e75b20a186da4ea4a80dd089ad924dec0683c545"
+    },
+    {
+      "bytes": 5896,
+      "path": "floral-ap3-camellia-typed-ordinary-source-native-adapter-closure-dec29.json",
+      "sha256": "d6102261e062115b75c9aca3f8af85679d8bae6fb94867b0e1393ce4939594fc"
+    }
+  ],
+  "scope": "Static source root-only guard check passed. Original AP native material/habitat, exact adapter and independent stock; original supervisor caps/no network/lock unchanged; separate root author/stock authorization, no native launch or visual claim."
+}
