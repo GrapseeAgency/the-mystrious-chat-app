@@ -1,0 +1,100 @@
+{
+  "files": [
+    {
+      "bytes": 1948,
+      "path": "diagnose_floral_ap3_rhodo_axis2779_contact_source_dec29.py",
+      "sha256": "d941fcf0fda83b1fc818b959787dd73840c865e6a7cb79acb1eed699ddc6bd6d"
+    },
+    {
+      "bytes": 4121,
+      "path": "floral-ap3-rhodo-axis2779-contact-source-dec29.log",
+      "sha256": "3a2f42a605380fadfc3209e7a99a30e2f37f88e565a4f9be9eedb749301d1eaa"
+    },
+    {
+      "bytes": 5844,
+      "path": "floral-ap3-rhodo-axis2779-contact-source-dec29-proof.json",
+      "sha256": "60f08f2c7716ed04ffbdf0642b1e574a843128d3ddc197db199eafc7451b9b43"
+    },
+    {
+      "bytes": 3038,
+      "path": "diagnose_floral_ap3_rhodo_leaf2356_cross_member_dec29.py",
+      "sha256": "5a3a4e9b542339e09b1841be46a2391c233a959783b6a725190b0453930088f5"
+    },
+    {
+      "bytes": 986,
+      "path": "floral-ap3-rhodo-leaf2356-cross-member-dec29.log",
+      "sha256": "afc74223e181061cad18f476d0e64ebc6e46a6b082964315981b2490f85b3ae2"
+    },
+    {
+      "bytes": 3490,
+      "path": "floral-ap3-rhodo-leaf2356-cross-member-dec29-proof.json",
+      "sha256": "aa994f94a8e583be74a360b8d6003f444f90a5d7e346615ac57047499e6c1bb1"
+    },
+    {
+      "bytes": 4523,
+      "path": "floral_ap3_rhodo_axis2779_contact_deflection_dec29.py",
+      "sha256": "0a65eef7630d4cc2b26e466f74f854bff027df9d008c2962937862a46cf8172a"
+    },
+    {
+      "bytes": 2893,
+      "path": "floral_ap3_rhodo_leaf2356_isometric_blade_flex_dec29.py",
+      "sha256": "1a5fdba369402da933039622228796c24055b14b613b59e27427dbbe2987d942"
+    },
+    {
+      "bytes": 1606,
+      "path": "floral_ap3_rhodo_parent71_contact_deflected_source_dec29.py",
+      "sha256": "c6a3c79121d8be2d6fe7596173217aeadc434782f7951a5b842e8780af40d361"
+    },
+    {
+      "bytes": 5034,
+      "path": "audit_floral_ap3_rhodo_parent71_contact_deflected_dec29.py",
+      "sha256": "60d309c923f013503cd0bf3cf0a89e7a56b33d69cc0435ce0637811b97a1180a"
+    },
+    {
+      "bytes": 1623,
+      "path": "floral-ap3-rhodo-parent71-contact-deflected-dec29.log",
+      "sha256": "3ac71ad1e5fd74f30e5e5080f199528b15c19c9e3fbe58a198320a442254a7a2"
+    },
+    {
+      "bytes": 2966,
+      "path": "floral_ap3_rhodo_leaf2356_physical_petiole_joint_dec29.py",
+      "sha256": "89773d75c4e8a8f0497e30344edf8294038b6da68c1fb82db604fab93e42708c"
+    },
+    {
+      "bytes": 1608,
+      "path": "floral_ap3_rhodo_parent71_contact_deflected_source_v2_dec29.py",
+      "sha256": "ca5b559af07cd5d68b935058c953a705037e0705cf8b6324edcf327455af5e3e"
+    },
+    {
+      "bytes": 5040,
+      "path": "audit_floral_ap3_rhodo_parent71_contact_deflected_v2_dec29.py",
+      "sha256": "86178101b9656a4d286cc90664e5f45e810e89e0cff1171d082dc35a06e40771"
+    },
+    {
+      "bytes": 1771,
+      "path": "floral-ap3-rhodo-parent71-contact-deflected-v2-dec29.log",
+      "sha256": "0226320114eb2a63080c9bd245cf95f3c43d8dcc00935bfc6cdea05d64d4fa49"
+    },
+    {
+      "bytes": 1367,
+      "path": "floral_ap3_rhodo_parent71_axis2779_only_source_dec29.py",
+      "sha256": "1e609afd127fd47df3bc5db70bf6d2dd47d964dff39df35c1b0014a8fc3e693c"
+    },
+    {
+      "bytes": 5148,
+      "path": "audit_floral_ap3_rhodo_parent71_axis2779_only_dec29.py",
+      "sha256": "531d03eb1bb214f800e3d012b18830bd79af45df0f0ee7e2440b6e73b4f23e4b"
+    },
+    {
+      "bytes": 1485,
+      "path": "floral-ap3-rhodo-parent71-axis2779-only-dec29.log",
+      "sha256": "22f994222aa04ccb3854a8780b540ed09015e122392ed1d32393762bb47a8df9"
+    },
+    {
+      "bytes": 9171,
+      "path": "floral-ap3-rhodo-parent71-axis2779-only-dec29-proof.json",
+      "sha256": "2e4f0384707c73d4f412c599bacfc629028fb74ba6d3e62059b9ccaa7af5a925"
+    }
+  ],
+  "scope": "Actual physically curved original shoot2779 independently passes exact changed local two-group wood checks; all original chronology, material and segment lengths/radii retained. Original leaf2356 remains held and both distinct biological flex candidates failed preflight; prior full rooted held unchanged."
+}
