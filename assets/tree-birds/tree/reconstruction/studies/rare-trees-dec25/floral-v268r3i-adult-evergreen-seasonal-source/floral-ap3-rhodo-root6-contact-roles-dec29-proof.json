@@ -1,0 +1,931 @@
+{
+  "actual_faces": "bb08c34d5ac2d79e68e8e9035194b9846f5fc96b4799d02b8ad677accd5a8124",
+  "actual_prior": "4c389134cb77ade456f2e381a692c0de2b7696e2fce343a06a711185d1c15a61",
+  "actual_world": "fc66cab1cd017f6cba971ae907d629aeb001fafbb1fb40881a581c134e34b4e2",
+  "rows": [
+    {
+      "actual_sample_roles": [
+        {
+          "actual_outside_axes": [
+            5
+          ],
+          "outside_descriptors": [
+            [
+              5,
+              0,
+              11
+            ],
+            [
+              5,
+              0,
+              12
+            ],
+            [
+              5,
+              1,
+              12
+            ],
+            [
+              5,
+              1,
+              11
+            ]
+          ],
+          "outside_face": 5273,
+          "patch_descriptors": [
+            [
+              6,
+              0,
+              3
+            ],
+            [
+              6,
+              0,
+              4
+            ],
+            [
+              6,
+              1,
+              4
+            ]
+          ],
+          "patch_triangle": 6
+        },
+        {
+          "actual_outside_axes": [
+            5
+          ],
+          "outside_descriptors": [
+            [
+              5,
+              0,
+              12
+            ],
+            [
+              5,
+              0,
+              13
+            ],
+            [
+              5,
+              1,
+              13
+            ],
+            [
+              5,
+              1,
+              12
+            ]
+          ],
+          "outside_face": 5274,
+          "patch_descriptors": [
+            [
+              6,
+              0,
+              3
+            ],
+            [
+              6,
+              0,
+              4
+            ],
+            [
+              6,
+              1,
+              4
+            ]
+          ],
+          "patch_triangle": 6
+        },
+        {
+          "actual_outside_axes": [
+            5
+          ],
+          "outside_descriptors": [
+            [
+              5,
+              0,
+              12
+            ],
+            [
+              5,
+              0,
+              13
+            ],
+            [
+              5,
+              1,
+              13
+            ],
+            [
+              5,
+              1,
+              12
+            ]
+          ],
+          "outside_face": 5274,
+          "patch_descriptors": [
+            [
+              6,
+              0,
+              3
+            ],
+            [
+              6,
+              0,
+              4
+            ],
+            [
+              6,
+              1,
+              4
+            ]
+          ],
+          "patch_triangle": 6
+        },
+        {
+          "actual_outside_axes": [
+            5
+          ],
+          "outside_descriptors": [
+            [
+              5,
+              0,
+              11
+            ],
+            [
+              5,
+              0,
+              12
+            ],
+            [
+              5,
+              1,
+              12
+            ],
+            [
+              5,
+              1,
+              11
+            ]
+          ],
+          "outside_face": 5273,
+          "patch_descriptors": [
+            [
+              6,
+              0,
+              4
+            ],
+            [
+              6,
+              0,
+              5
+            ],
+            [
+              6,
+              1,
+              5
+            ]
+          ],
+          "patch_triangle": 8
+        },
+        {
+          "actual_outside_axes": [
+            5
+          ],
+          "outside_descriptors": [
+            [
+              5,
+              0,
+              12
+            ],
+            [
+              5,
+              0,
+              13
+            ],
+            [
+              5,
+              1,
+              13
+            ],
+            [
+              5,
+              1,
+              12
+            ]
+          ],
+          "outside_face": 5274,
+          "patch_descriptors": [
+            [
+              6,
+              0,
+              4
+            ],
+            [
+              6,
+              0,
+              5
+            ],
+            [
+              6,
+              1,
+              5
+            ]
+          ],
+          "patch_triangle": 8
+        },
+        {
+          "actual_outside_axes": [
+            5
+          ],
+          "outside_descriptors": [
+            [
+              5,
+              0,
+              13
+            ],
+            [
+              5,
+              0,
+              14
+            ],
+            [
+              5,
+              1,
+              14
+            ],
+            [
+              5,
+              1,
+              13
+            ]
+          ],
+          "outside_face": 5275,
+          "patch_descriptors": [
+            [
+              6,
+              0,
+              4
+            ],
+            [
+              6,
+              0,
+              5
+            ],
+            [
+              6,
+              1,
+              5
+            ]
+          ],
+          "patch_triangle": 8
+        },
+        {
+          "actual_outside_axes": [
+            5
+          ],
+          "outside_descriptors": [
+            [
+              5,
+              0,
+              13
+            ],
+            [
+              5,
+              0,
+              14
+            ],
+            [
+              5,
+              1,
+              14
+            ],
+            [
+              5,
+              1,
+              13
+            ]
+          ],
+          "outside_face": 5275,
+          "patch_descriptors": [
+            [
+              6,
+              0,
+              4
+            ],
+            [
+              6,
+              0,
+              5
+            ],
+            [
+              6,
+              1,
+              5
+            ]
+          ],
+          "patch_triangle": 8
+        },
+        {
+          "actual_outside_axes": [
+            0,
+            5
+          ],
+          "outside_descriptors": [
+            [
+              0,
+              11,
+              28
+            ],
+            [
+              5,
+              0,
+              14
+            ],
+            [
+              5,
+              0,
+              13
+            ]
+          ],
+          "outside_face": 34582,
+          "patch_descriptors": [
+            [
+              6,
+              0,
+              4
+            ],
+            [
+              6,
+              0,
+              5
+            ],
+            [
+              6,
+              1,
+              5
+            ]
+          ],
+          "patch_triangle": 8
+        },
+        {
+          "actual_outside_axes": [
+            5
+          ],
+          "outside_descriptors": [
+            [
+              5,
+              0,
+              11
+            ],
+            [
+              5,
+              0,
+              12
+            ],
+            [
+              5,
+              1,
+              12
+            ],
+            [
+              5,
+              1,
+              11
+            ]
+          ],
+          "outside_face": 5273,
+          "patch_descriptors": [
+            [
+              6,
+              0,
+              4
+            ],
+            [
+              6,
+              1,
+              5
+            ],
+            [
+              6,
+              1,
+              4
+            ]
+          ],
+          "patch_triangle": 9
+        },
+        {
+          "actual_outside_axes": [
+            5
+          ],
+          "outside_descriptors": [
+            [
+              5,
+              0,
+              12
+            ],
+            [
+              5,
+              0,
+              13
+            ],
+            [
+              5,
+              1,
+              13
+            ],
+            [
+              5,
+              1,
+              12
+            ]
+          ],
+          "outside_face": 5274,
+          "patch_descriptors": [
+            [
+              6,
+              0,
+              4
+            ],
+            [
+              6,
+              1,
+              5
+            ],
+            [
+              6,
+              1,
+              4
+            ]
+          ],
+          "patch_triangle": 9
+        }
+      ],
+      "actual_total": 45,
+      "diagonal": 0
+    },
+    {
+      "actual_sample_roles": [
+        {
+          "actual_outside_axes": [
+            5
+          ],
+          "outside_descriptors": [
+            [
+              5,
+              0,
+              11
+            ],
+            [
+              5,
+              0,
+              12
+            ],
+            [
+              5,
+              1,
+              12
+            ],
+            [
+              5,
+              1,
+              11
+            ]
+          ],
+          "outside_face": 5273,
+          "patch_descriptors": [
+            [
+              6,
+              0,
+              4
+            ],
+            [
+              6,
+              1,
+              4
+            ],
+            [
+              6,
+              1,
+              3
+            ]
+          ],
+          "patch_triangle": 7
+        },
+        {
+          "actual_outside_axes": [
+            5
+          ],
+          "outside_descriptors": [
+            [
+              5,
+              0,
+              11
+            ],
+            [
+              5,
+              0,
+              12
+            ],
+            [
+              5,
+              1,
+              12
+            ],
+            [
+              5,
+              1,
+              11
+            ]
+          ],
+          "outside_face": 5273,
+          "patch_descriptors": [
+            [
+              6,
+              0,
+              4
+            ],
+            [
+              6,
+              1,
+              4
+            ],
+            [
+              6,
+              1,
+              3
+            ]
+          ],
+          "patch_triangle": 7
+        },
+        {
+          "actual_outside_axes": [
+            5
+          ],
+          "outside_descriptors": [
+            [
+              5,
+              0,
+              12
+            ],
+            [
+              5,
+              0,
+              13
+            ],
+            [
+              5,
+              1,
+              13
+            ],
+            [
+              5,
+              1,
+              12
+            ]
+          ],
+          "outside_face": 5274,
+          "patch_descriptors": [
+            [
+              6,
+              0,
+              4
+            ],
+            [
+              6,
+              1,
+              4
+            ],
+            [
+              6,
+              1,
+              3
+            ]
+          ],
+          "patch_triangle": 7
+        },
+        {
+          "actual_outside_axes": [
+            5
+          ],
+          "outside_descriptors": [
+            [
+              5,
+              0,
+              11
+            ],
+            [
+              5,
+              0,
+              12
+            ],
+            [
+              5,
+              1,
+              12
+            ],
+            [
+              5,
+              1,
+              11
+            ]
+          ],
+          "outside_face": 5273,
+          "patch_descriptors": [
+            [
+              6,
+              0,
+              4
+            ],
+            [
+              6,
+              0,
+              5
+            ],
+            [
+              6,
+              1,
+              4
+            ]
+          ],
+          "patch_triangle": 8
+        },
+        {
+          "actual_outside_axes": [
+            5
+          ],
+          "outside_descriptors": [
+            [
+              5,
+              0,
+              12
+            ],
+            [
+              5,
+              0,
+              13
+            ],
+            [
+              5,
+              1,
+              13
+            ],
+            [
+              5,
+              1,
+              12
+            ]
+          ],
+          "outside_face": 5274,
+          "patch_descriptors": [
+            [
+              6,
+              0,
+              4
+            ],
+            [
+              6,
+              0,
+              5
+            ],
+            [
+              6,
+              1,
+              4
+            ]
+          ],
+          "patch_triangle": 8
+        },
+        {
+          "actual_outside_axes": [
+            5
+          ],
+          "outside_descriptors": [
+            [
+              5,
+              0,
+              12
+            ],
+            [
+              5,
+              0,
+              13
+            ],
+            [
+              5,
+              1,
+              13
+            ],
+            [
+              5,
+              1,
+              12
+            ]
+          ],
+          "outside_face": 5274,
+          "patch_descriptors": [
+            [
+              6,
+              0,
+              4
+            ],
+            [
+              6,
+              0,
+              5
+            ],
+            [
+              6,
+              1,
+              4
+            ]
+          ],
+          "patch_triangle": 8
+        },
+        {
+          "actual_outside_axes": [
+            5
+          ],
+          "outside_descriptors": [
+            [
+              5,
+              0,
+              13
+            ],
+            [
+              5,
+              0,
+              14
+            ],
+            [
+              5,
+              1,
+              14
+            ],
+            [
+              5,
+              1,
+              13
+            ]
+          ],
+          "outside_face": 5275,
+          "patch_descriptors": [
+            [
+              6,
+              0,
+              4
+            ],
+            [
+              6,
+              0,
+              5
+            ],
+            [
+              6,
+              1,
+              4
+            ]
+          ],
+          "patch_triangle": 8
+        },
+        {
+          "actual_outside_axes": [
+            0,
+            5
+          ],
+          "outside_descriptors": [
+            [
+              0,
+              11,
+              28
+            ],
+            [
+              5,
+              0,
+              14
+            ],
+            [
+              5,
+              0,
+              13
+            ]
+          ],
+          "outside_face": 34582,
+          "patch_descriptors": [
+            [
+              6,
+              0,
+              4
+            ],
+            [
+              6,
+              0,
+              5
+            ],
+            [
+              6,
+              1,
+              4
+            ]
+          ],
+          "patch_triangle": 8
+        },
+        {
+          "actual_outside_axes": [
+            5
+          ],
+          "outside_descriptors": [
+            [
+              5,
+              0,
+              11
+            ],
+            [
+              5,
+              0,
+              12
+            ],
+            [
+              5,
+              1,
+              12
+            ],
+            [
+              5,
+              1,
+              11
+            ]
+          ],
+          "outside_face": 5273,
+          "patch_descriptors": [
+            [
+              6,
+              0,
+              5
+            ],
+            [
+              6,
+              1,
+              5
+            ],
+            [
+              6,
+              1,
+              4
+            ]
+          ],
+          "patch_triangle": 9
+        },
+        {
+          "actual_outside_axes": [
+            5
+          ],
+          "outside_descriptors": [
+            [
+              5,
+              0,
+              11
+            ],
+            [
+              5,
+              0,
+              12
+            ],
+            [
+              5,
+              1,
+              12
+            ],
+            [
+              5,
+              1,
+              11
+            ]
+          ],
+          "outside_face": 5273,
+          "patch_descriptors": [
+            [
+              6,
+              0,
+              5
+            ],
+            [
+              6,
+              0,
+              6
+            ],
+            [
+              6,
+              1,
+              5
+            ]
+          ],
+          "patch_triangle": 10
+        }
+      ],
+      "actual_total": 42,
+      "diagonal": 1
+    }
+  ]
+}

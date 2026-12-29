@@ -1,0 +1,142 @@
+{
+  "scope": "Actual provisional Jac mature f451 V4 moving-ray root, four real collars, physical directional bark and litter habitat matched basal close diagnostic with distinct source-bounds camera, deliberately undenoised 6spp; exact old source geometry retained, actual local root proven; full lifecycle unchanged held. No native save or art acceptance.",
+  "actual_native_master_sha256": "2b1f7b0a57c3fa2a1ab15b26bdd1ceb7456275462bb7ddd131095f5f0df6cce3",
+  "actual_native_author_sha256": "366779d6e821b3ce69716e55fb86bf9908f4cde3fe4fe13258e76e5043e1e004",
+  "actual_native_stock_sha256": "ed203c69b4e67e932a3443b03fc3a770052df78a530ae4a3c31c3912d67f61e8",
+  "actual_source_geometry_sha256": "f1df90752c4971c4eb636d39dd53c3f814d14dfb16c24a38cf60a83b32ecbc55",
+  "actual_source_bark_sha256": "cc721667f0c19608adacf7a5368ddde20eb8b9ceafacd05348e3e6f4d5822b0a",
+  "actual_source_litter_sha256": "ae8c62c4043830f9f34e2b19a83f408c4b837b81900b9a4c4887c8b8d144ec36",
+  "actual_camera_plan_sha256": "eddd95d5b5a4fa35f2b44be27116c2de8d6c1be4f0830808b51a93c80397934d",
+  "actual_source_world_verification": {
+    "actual_previous_stock_exact": {
+      "actual_previous_root_habitat_stock_exact": {
+        "actual_previous_habitat_stock_exact": {
+          "actual_previous_measured_root_stock_exact": {
+            "actual_previous_raw_whole_stock_exact": {
+              "actual_raw_exact_wood_axes": 802,
+              "actual_source_merged_root_held": true,
+              "actual_whole_compound_leaf_actors": 5304,
+              "actual_shared_full_distal_meshes": 5,
+              "actual_per_actor_adaptive_root_vertex_count": 90168,
+              "actual_root_identifier_hash": "4959dd56d70a85e86cc411e53b8d31e0aeaac49c168d9c2e5a521b76dd8da80a",
+              "actual_actor_pose_max_abs_error": 4.0978193283081055e-07,
+              "actual_exact_original_grade": true,
+              "actual_source_material_fields": true,
+              "actual_camera_matrix": [
+                [
+                  -0.4226183295249939,
+                  0.29506492614746094,
+                  -0.8569308519363403,
+                  -27.894460678100586
+                ],
+                [
+                  -0.9063077569007874,
+                  -0.13759110867977142,
+                  0.3995934724807739,
+                  13.099427223205566
+                ],
+                [
+                  -4.536026665391546e-08,
+                  0.9455185532569885,
+                  0.32556813955307007,
+                  14.614035606384277
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "actual_camera_ortho": 21.868371963500977
+            },
+            "actual_new_local_basal_root_geometry_exact": true,
+            "actual_original_raw_hidden_axes_count": 7,
+            "actual_new_root_vertex_count": 4225,
+            "actual_new_root_polygon_count": 4357,
+            "actual_exact_root_bark_material_fields": true,
+            "actual_full_old_merged_root_and_lifecycle_held": true
+          },
+          "actual_physical_grass_blades": 8432,
+          "actual_grass_tuft_count": 1400,
+          "actual_grass_vertices": 236096,
+          "actual_grass_triangles": 438464,
+          "actual_exact_source_material_and_grade": true,
+          "actual_full_seasonal_native_and_artist_held": true
+        },
+        "actual_new_C1_basal_geometry_exact": true,
+        "actual_previous_basal_candidate_hidden": true,
+        "actual_original_root_material_and_normal_fields_exact": true,
+        "actual_continuous_corner_normals_min_dot": 0.9999998211860657,
+        "actual_f451_grass_root_broad_overlap_count": 0,
+        "actual_continuous_and_artist_held": true
+      },
+      "actual_new_four_joint_root_geometry_exact": true,
+      "actual_four_integrated_original_axes": [
+        583,
+        585,
+        587,
+        589
+      ],
+      "actual_prior_root_and_four_raw_axes_hidden": true,
+      "actual_exact_source_material_and_continuous_normals": true,
+      "actual_continuous_corner_normals_min_dot": 0.9999608993530273,
+      "actual_full_existing_grass_broad_overlap_count": 0,
+      "actual_continuous_and_artist_held": true
+    },
+    "actual_v4_root_four_existing_collars_exact": true,
+    "actual_directional_bark_source_fields_exact": true,
+    "actual_older_proposed_ground_fragments": 700,
+    "actual_root_habitat_broad_separation": true,
+    "actual_previous_root_hidden_preserved": true,
+    "actual_continuous_native_art_held": true
+  },
+  "actual_previous_rejected_draft_png_sha256": "6f2bdb4e2b38729dba06c803bb5fc9098ba3c7e85a7f4212f7186e5486e5715f",
+  "actual_previous_rejected_draft_receipt_sha256": "70d3117660cb4fa3fcb77d0780fb6f266d096787d21fa3689db239a1f2e38117",
+  "settings": {
+    "frame": 451,
+    "camera_name": "Mature provisional Jac measured basal close",
+    "camera_matrix_world": [
+      [
+        -0.4226183295249939,
+        0.2649785876274109,
+        -0.8667064309120178,
+        -4.539371490478516
+      ],
+      [
+        -0.9063077569007874,
+        -0.12356148660182953,
+        0.404151976108551,
+        2.038480281829834
+      ],
+      [
+        8.557108088780296e-08,
+        0.9563047289848328,
+        0.292371541261673,
+        2.1707887649536133
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera_ortho_scale": 2.167356252670288,
+    "clip_start": 0.004000000189989805,
+    "clip_end": 450.0,
+    "dimensions": [
+      384,
+      682
+    ],
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 6,
+    "seed": 579,
+    "denoising": false,
+    "compositing": false,
+    "sequencer": false
+  },
+  "actual_png_sha256": "d81f248783372eec22fcc77db3db94e589bca1690bf62a0fff4bbfcddae21877",
+  "actual_png_bytes": 526884
+}
