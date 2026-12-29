@@ -1,0 +1,7 @@
+{
+  "actual_source_actor": 37,
+  "held": "actual actor37 source search did not produce complete bounded receipt before timeout; no original source mutation; old hold retained",
+  "schema": "anuxeve.ginkgo.actual.0460.radial_contact.held",
+  "source_sha256": "cee17b55b0acc295b827f15f476fdbb6c9c38670afe00e288837397847c12591",
+  "wall_limit_seconds": 140
+}
