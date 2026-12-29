@@ -1,0 +1,12 @@
+{
+  "actual_master_sha256": "d01d08b8ccdcff44f5f72d622ad30dbc4d94b86e2cbbc22c86356bc6b3bd7aa0",
+  "actual_native_matched_draft_pass": true,
+  "actual_prior_render_hold_log_sha256": "a932b3ec08d40e3528a1649fe662fd9936f2475dac1844aede68399a38ae9961",
+  "actual_same_geometry_stock_contact_reused": true,
+  "art_accepted": false,
+  "draft_log_sha256": "b7603b04881385dfc30389db293f8ff28a889b052efe38010f2deb8862d1094f",
+  "draft_png_sha256": "69237b6c4c1e5e19fb634e68e9ba0f8863559ef8a9244c72b7099d25fe95b531",
+  "draft_receipt_sha256": "4a881944feeb8e5be328153927a361faf02e87584ecd0b463ffbd790cf956eae",
+  "same_date_only": true,
+  "stock_seal_sha256": "dcd5bbd4183ed08a073b38cbc4e57e0bda9755f03be2c2ef9f3f4a0868f41c05"
+}

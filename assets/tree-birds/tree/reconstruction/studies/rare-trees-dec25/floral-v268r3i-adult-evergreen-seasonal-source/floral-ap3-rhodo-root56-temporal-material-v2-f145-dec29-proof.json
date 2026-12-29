@@ -1,0 +1,354 @@
+{
+  "actual_developmental_material": {
+    "actual_basal_plane_exact": true,
+    "actual_cap_clearance_m": 0.0003199631187228158,
+    "actual_original_grade_limit_m": 0.01906777563273665,
+    "actual_rigid_sleeve_tilt_deg": 19.0,
+    "actual_root_clocks": [
+      {
+        "actual_current_max_radius_m": 0.02112938530047986,
+        "actual_effective_living_radius_without_nominal_threshold": true,
+        "actual_f115_reference_max_radius_m": 0.015601298173018353,
+        "actual_first_living_station": 0.11175656249999996,
+        "actual_radius_m": [
+          0.010746086302391492,
+          0.012686227299273545,
+          0.01575649448862325,
+          0.01949419011560155,
+          0.020644715347477832,
+          0.020521653021833668,
+          0.01723690099688937,
+          0.013136258486114596,
+          0.011051940612753348,
+          0.012508740687029658,
+          0.016613203777568343,
+          0.01913460874548215,
+          0.02112938530047986,
+          0.01983693055949248,
+          0.01707636062105664,
+          0.013113458361280615
+        ],
+        "actual_root_front": 0.5168518518518518,
+        "actual_root_path_span_m": 0.3229178750007809,
+        "axis": 6,
+        "clock": [
+          1,
+          256
+        ],
+        "material_rim_ids": [
+          37645,
+          37646,
+          37647,
+          37648,
+          37649,
+          37650,
+          37651,
+          37652,
+          37653,
+          37654,
+          37655,
+          37656,
+          37657,
+          37658,
+          37659,
+          37660
+        ],
+        "rings": [
+          {
+            "actual_radius_m": 0.01759889720837442,
+            "actual_station": 0.13677715390114373,
+            "grade_shift_m": 0.017124562300316264,
+            "original_ring": 1
+          },
+          {
+            "actual_radius_m": 0.017558153593950777,
+            "actual_station": 0.13876291510359914,
+            "grade_shift_m": 0.01651332238829934,
+            "original_ring": 2
+          },
+          {
+            "actual_radius_m": 0.017070442491287904,
+            "actual_station": 0.16239347366898144,
+            "grade_shift_m": 0.00969835519130519,
+            "original_ring": 3
+          },
+          {
+            "actual_radius_m": 0.017000152938004123,
+            "actual_station": 0.16576926776677114,
+            "grade_shift_m": 0.008861843468523263,
+            "original_ring": 4
+          },
+          {
+            "actual_radius_m": 0.01643783651545506,
+            "actual_station": 0.19277562037037033,
+            "grade_shift_m": 0.0027618631254009976,
+            "original_ring": 5
+          },
+          {
+            "actual_radius_m": 0.015868750257447554,
+            "actual_station": 0.21978197297396948,
+            "grade_shift_m": 0.0,
+            "original_ring": 6
+          },
+          {
+            "actual_radius_m": 0.015297622537219634,
+            "actual_station": 0.2467883256371415,
+            "grade_shift_m": 0.0,
+            "original_ring": 7
+          },
+          {
+            "actual_radius_m": 0.014721904785960452,
+            "actual_station": 0.27379467824074066,
+            "grade_shift_m": 0.0,
+            "original_ring": 8
+          },
+          {
+            "actual_radius_m": 0.014146822213334943,
+            "actual_station": 0.30080103084433985,
+            "grade_shift_m": 0.0,
+            "original_ring": 9
+          },
+          {
+            "actual_radius_m": 0.013572563704979288,
+            "actual_station": 0.3278073835075118,
+            "grade_shift_m": 0.0,
+            "original_ring": 10
+          },
+          {
+            "actual_radius_m": 0.013005772755966543,
+            "actual_station": 0.35481373611111106,
+            "grade_shift_m": 0.0,
+            "original_ring": 11
+          },
+          {
+            "actual_radius_m": 0.01244206259398024,
+            "actual_station": 0.3818200887147102,
+            "grade_shift_m": 0.0,
+            "original_ring": 12
+          },
+          {
+            "actual_radius_m": 0.011893571351213801,
+            "actual_station": 0.40882644137788227,
+            "grade_shift_m": 0.0,
+            "original_ring": 13
+          },
+          {
+            "actual_radius_m": 0.01037952100866264,
+            "actual_station": 0.43583279398148145,
+            "grade_shift_m": 0.0,
+            "original_ring": 14
+          },
+          {
+            "actual_radius_m": 0.006493211250296296,
+            "actual_station": 0.4628391465850805,
+            "grade_shift_m": 0.0,
+            "original_ring": 15
+          },
+          {
+            "actual_radius_m": 0.002614225212538587,
+            "actual_station": 0.4898454992482526,
+            "grade_shift_m": 0.0,
+            "original_ring": 16
+          },
+          {
+            "actual_radius_m": 0.00088399818753243,
+            "actual_station": 0.5168518518518518,
+            "grade_shift_m": 0.0,
+            "original_ring": 17
+          }
+        ]
+      },
+      {
+        "actual_current_max_radius_m": 0.03186389982391693,
+        "actual_effective_living_radius_without_nominal_threshold": true,
+        "actual_f115_reference_max_radius_m": 0.023324705695651458,
+        "actual_first_living_station": 0.07820043393066582,
+        "actual_radius_m": [
+          0.017517028806191454,
+          0.020323625487656052,
+          0.027013669098823332,
+          0.030459003844259928,
+          0.03176311713992119,
+          0.030257284923041822,
+          0.026160840441601586,
+          0.021415188618358835,
+          0.017958122326141773,
+          0.02156806357542773,
+          0.026342725876233847,
+          0.031123223417858382,
+          0.03186389982391693,
+          0.029998227952805774,
+          0.02563517828307063,
+          0.019625890494919782
+        ],
+        "actual_root_front": 0.5168518518518518,
+        "actual_root_path_span_m": 0.5776832195997181,
+        "axis": 5,
+        "clock": [
+          1,
+          254
+        ],
+        "material_rim_ids": [
+          37673,
+          37674,
+          37675,
+          37676,
+          37677,
+          37678,
+          37679,
+          37680,
+          37681,
+          37682,
+          37683,
+          37684,
+          37685,
+          37686,
+          37687,
+          37688
+        ],
+        "rings": [
+          {
+            "actual_radius_m": 0.025447753774583484,
+            "actual_station": 0.10114800460872031,
+            "grade_shift_m": 0.02372297274451802,
+            "original_ring": 1
+          },
+          {
+            "actual_radius_m": 0.02522324252624044,
+            "actual_station": 0.10744386179936316,
+            "grade_shift_m": 0.02209020401223699,
+            "original_ring": 2
+          },
+          {
+            "actual_radius_m": 0.02460995616348828,
+            "actual_station": 0.12464194601720471,
+            "grade_shift_m": 0.017762849803042664,
+            "original_ring": 3
+          },
+          {
+            "actual_radius_m": 0.024180417332176497,
+            "actual_station": 0.1366872896680605,
+            "grade_shift_m": 0.014728911029515922,
+            "original_ring": 4
+          },
+          {
+            "actual_radius_m": 0.023175602841957587,
+            "actual_station": 0.1659307175367578,
+            "grade_shift_m": 0.006637193690323732,
+            "original_ring": 5
+          },
+          {
+            "actual_radius_m": 0.022195746632810927,
+            "actual_station": 0.1951741454054552,
+            "grade_shift_m": 0.0,
+            "original_ring": 6
+          },
+          {
+            "actual_radius_m": 0.021250691224534546,
+            "actual_station": 0.22441757327415252,
+            "grade_shift_m": 0.0,
+            "original_ring": 7
+          },
+          {
+            "actual_radius_m": 0.02032880143535487,
+            "actual_station": 0.2536610010882128,
+            "grade_shift_m": 0.0,
+            "original_ring": 8
+          },
+          {
+            "actual_radius_m": 0.019423504755134966,
+            "actual_station": 0.28290442895691015,
+            "grade_shift_m": 0.0,
+            "original_ring": 9
+          },
+          {
+            "actual_radius_m": 0.01853700151336746,
+            "actual_station": 0.3121478568256074,
+            "grade_shift_m": 0.0,
+            "original_ring": 10
+          },
+          {
+            "actual_radius_m": 0.01766332962896497,
+            "actual_station": 0.3413912846943048,
+            "grade_shift_m": 0.0,
+            "original_ring": 11
+          },
+          {
+            "actual_radius_m": 0.016796360171355905,
+            "actual_station": 0.3706347125630021,
+            "grade_shift_m": 0.0,
+            "original_ring": 12
+          },
+          {
+            "actual_radius_m": 0.015939812314204306,
+            "actual_station": 0.3998781404316995,
+            "grade_shift_m": 0.0,
+            "original_ring": 13
+          },
+          {
+            "actual_radius_m": 0.014523220124961735,
+            "actual_station": 0.42912156824575975,
+            "grade_shift_m": 0.0,
+            "original_ring": 14
+          },
+          {
+            "actual_radius_m": 0.009403751262771837,
+            "actual_station": 0.45836499611445713,
+            "grade_shift_m": 0.0,
+            "original_ring": 15
+          },
+          {
+            "actual_radius_m": 0.003732342678306767,
+            "actual_station": 0.4876084239831544,
+            "grade_shift_m": 0.0,
+            "original_ring": 16
+          },
+          {
+            "actual_radius_m": 0.0011357836565831169,
+            "actual_station": 0.5168518518518518,
+            "grade_shift_m": 0.0,
+            "original_ring": 17
+          }
+        ]
+      }
+    ],
+    "actual_sleeve_grade_max_m": 0.019063748398838704,
+    "exact_original_qualified_face_hash": "d6b29bab616aff7c384d917409b52e3493c5f69584a0c0a0afd6da429d5550de",
+    "material_meridian_sleeve_length_m": 0.007731703884277414,
+    "original_other_geometry_exact": true
+  },
+  "actual_faces": "d6b29bab616aff7c384d917409b52e3493c5f69584a0c0a0afd6da429d5550de",
+  "actual_predicates": {
+    "conservatively_separated": 16131,
+    "scalar_pairs": 36463,
+    "vector_pairs": 52594
+  },
+  "actual_world": "d9b561ee9e3e38fa633b1aee8a7596c47012027ead6a00c2b38b6a67b188f95f",
+  "checks": [
+    {
+      "actual_min_area_m2": 1.178524716770588e-08,
+      "actual_new_internal_pairs": 0,
+      "actual_new_internal_sample": [],
+      "actual_new_outside_count": 0,
+      "actual_new_outside_sample": [],
+      "actual_pair_tests": 26333,
+      "diagonal": 0,
+      "pass_local": true
+    },
+    {
+      "actual_min_area_m2": 1.178524716770588e-08,
+      "actual_new_internal_pairs": 0,
+      "actual_new_internal_sample": [],
+      "actual_new_outside_count": 0,
+      "actual_new_outside_sample": [],
+      "actual_pair_tests": 26261,
+      "diagonal": 1,
+      "pass_local": true
+    }
+  ],
+  "exact_f115_qualified_faces": "d6b29bab616aff7c384d917409b52e3493c5f69584a0c0a0afd6da429d5550de",
+  "exact_f115_qualified_world": "ce64117c2662851675b977fdd69126af70603bb87045b4d1e01f78025425a9f0",
+  "frame": 145,
+  "native_acceptance": false,
+  "pass_local": true
+}

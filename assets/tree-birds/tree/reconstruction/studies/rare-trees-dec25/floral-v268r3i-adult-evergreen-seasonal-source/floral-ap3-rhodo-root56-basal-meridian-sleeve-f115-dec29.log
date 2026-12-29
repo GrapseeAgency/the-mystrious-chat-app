@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/floral-v268r3i-adult-evergreen-seasonal-source/audit_floral_ap3_rhodo_root56_basal_meridian_sleeve_dec29.py", line 12, in <module>
+    cache,mods=install();W,F,V,H,m=source(f);print('actual temporal roots',f,m,flush=True)
+                                   ^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/floral-v268r3i-adult-evergreen-seasonal-source/floral_ap3_rhodo_root56_basal_meridian_sleeve_dec29.py", line 25, in source
+    S=I+M*length;grade=lambda X:max(z-s.root_grade.low(x,y)for x,y,z in X);assert grade(S)<=max(-.002,grade(I))+1e-12
+                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
