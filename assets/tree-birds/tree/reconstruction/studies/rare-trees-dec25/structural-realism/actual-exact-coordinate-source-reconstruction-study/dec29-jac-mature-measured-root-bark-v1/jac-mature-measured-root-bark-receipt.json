@@ -1,0 +1,25 @@
+{
+  "scope": "Exact proven mature local new basal geometry material only. Original upper trunk rings1\u201312 exact prior numeric field, new root/collar physically radius-calibrated material and grade contact, no geometry changes.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-measured-root-shoulder-v2/jac-mature-measured-root-shoulder.npz": "8ddbc5109a3bc0d9a2437acc95f4d88688ee1056547bdd2feb4fa27b6609eabf",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-measured-root-shoulder-v2/jac-mature-measured-root-shoulder-receipt.json": "84e717ea128d95a6e1882bf7109f3fb9ef7e9538e5f379f29b1716e5dbc41f46",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-measured-root-shoulder-contacts-v1/jac-mature-measured-root-shoulder-contact-receipt.json": "0186254d2f2a4f1ae0fdeaeb591b8a3a76fe856b8071768f83598e6d38b33efb",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-fresh-mature-whole-specimen-source-v1/fresh-jac-mature-whole-specimen-source.npz": "3da08d91419e8973bf87980a9b08714864cf90145d748c8f07fa2ceec39b33f9",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-actual-grade-root-v1/fresh-jac-mature-actual-grade-root.npz": "c4ee70e1485351318b3f80aa67d1a03117c287b663091495d3b70837cd703f7f"
+  },
+  "actual_source_pass": true,
+  "actual_old_upper_132_material_points_exact": true,
+  "actual_new_root_material_vertices": 4093,
+  "actual_relief_range_m": [
+    6.500000017695129e-05,
+    0.0011650000233203173
+  ],
+  "actual_archive_sha256": "fa35a9b2ea271aba868f896578feed8183cc6f33b6a62d323a8e648af10a59fb",
+  "actual_archive_bytes": 61252,
+  "actual_array_hashes": {
+    "actual_wood_bark_color_linear": "664d6874158ca8bce154c0d1e342298019f79f1e395e6657cd9c10735aa50ee3",
+    "actual_wood_roughness": "7ec863c1d5ed39913a48beff1cafaf198edfb0706b01a559988acf9289fc4068",
+    "actual_wood_relief_cap_m": "32fa20418f2abd0a2c545f1fc4f05e9d98e71df826c1ca182b9da64b8d0d08e6",
+    "actual_wood_old_cortex_weight": "b7f8440ca93ec1e69c0b420d0c807ce221f9bdb182885929dcd247a959c6b80f"
+  }
+}

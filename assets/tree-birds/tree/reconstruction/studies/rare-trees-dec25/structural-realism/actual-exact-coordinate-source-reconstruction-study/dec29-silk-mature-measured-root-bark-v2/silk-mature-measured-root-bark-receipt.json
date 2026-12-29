@@ -1,0 +1,27 @@
+{
+  "scope": "Exact physical root local qualified material; original upper bark field byte exact. Root source grade contact and actual radius, no geometry changes, previous root candidate preserved.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-measured-root-shoulder-v2/silk-mature-measured-root-shoulder.npz": "e4f16f34a4d187c4840fd609bb0154cd6e6213ab10a75f03fbfb93202de615a8",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-measured-root-shoulder-v2/silk-mature-measured-root-shoulder-receipt.json": "3b08eed94b5e178cb5a1399e8b60ccd0f6efbaede7e5e4840ea29def541a03a8",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-measured-root-shoulder-contacts-v1/silk-mature-measured-root-shoulder-contact-receipt.json": "4b37f47a682a72f874c88726f99fc5dcf206328d68aed40a5df2027444fa0f57",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-actual-bole-bark-field-v1/silk-mature-actual-bole-bark-field.npz": "d3f2752e3172dedd9bb4c964df27bdb1c1f5733bca8209442f5dc22d6b0938e1",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-complete-adult-seasonal-source-assembly-v3/fresh-silk-complete-adult-seasonal-source-assembly.npz": "2e07498581d99240b83be56bc81f0987ebae4f6ad33a14f9aeee4972164aff32",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-adult-canopy-original-terminal-recovery-v1/fresh-silk-adult-canopy-original-terminal-recovery.npz": "ace1c6a06327d3a08828ec56fd2bdae58639cfb405370f1bd6e9aaf5ff7d45b9"
+  },
+  "actual_source_pass": true,
+  "actual_old_upper_132_material_points_exact": true,
+  "actual_new_root_material_vertices": 4093,
+  "actual_relief_range_m": [
+    7.031594577711076e-05,
+    0.0013000000035390258
+  ],
+  "actual_archive_sha256": "60491c740b004196f92a12cbbdf9e0659f7d1ca39891026b9783a155d7c39a16",
+  "actual_archive_bytes": 73947,
+  "actual_array_hashes": {
+    "color_linear": "8c0abb5c9ab458fa409e40dbdd97f5202a9a94b91720cc046d25114e6f624310",
+    "roughness": "0a13e320e584712334b1a326faaca46d983bbc3bc2b123b0da350e5efe75e38e",
+    "relief_m": "8e33b7221299020ee8330e0b2604d5231a48bb0585a88741f0af55f1368bf279",
+    "old_cortex_weight": "52ab4a1384ff061da757e05b427231e06b7a7bc7453cd10e5c8a42cef0634020",
+    "above_grade_m": "c83bf25e74acc304f48bb38a078b23aa9e1c80d31ba1a4dfd66cd1d71dd96dd0"
+  }
+}

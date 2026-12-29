@@ -1,0 +1,45 @@
+{
+  "scope": "Independent native stock no save/render; original root/realism held.",
+  "actual_fresh_native_stock_pass": true,
+  "actual_master_sha256": "e93738fae54360444661bd5fcec6c34f516d26c6327c510b0d2af48831fe4c4b",
+  "actual_author_receipt_sha256": "5114a5233daaa630c97ce6f9e1cf62735eccbe12ecc0ebcc4ae0461220fa877f",
+  "actual_whole_source_sha256": "3da08d91419e8973bf87980a9b08714864cf90145d748c8f07fa2ceec39b33f9",
+  "actual_stock_observations": {
+    "actual_raw_exact_wood_axes": 802,
+    "actual_source_merged_root_held": true,
+    "actual_whole_compound_leaf_actors": 5304,
+    "actual_shared_full_distal_meshes": 5,
+    "actual_per_actor_adaptive_root_vertex_count": 90168,
+    "actual_root_identifier_hash": "4959dd56d70a85e86cc411e53b8d31e0aeaac49c168d9c2e5a521b76dd8da80a",
+    "actual_actor_pose_max_abs_error": 4.0978193283081055e-07,
+    "actual_exact_original_grade": true,
+    "actual_source_material_fields": true,
+    "actual_camera_matrix": [
+      [
+        -0.4226183295249939,
+        0.29506492614746094,
+        -0.8569308519363403,
+        -27.894460678100586
+      ],
+      [
+        -0.9063077569007874,
+        -0.13759110867977142,
+        0.3995934724807739,
+        13.099427223205566
+      ],
+      [
+        -4.536026665391546e-08,
+        0.9455185532569885,
+        0.32556813955307007,
+        14.614035606384277
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "actual_camera_ortho": 21.868371963500977
+  }
+}

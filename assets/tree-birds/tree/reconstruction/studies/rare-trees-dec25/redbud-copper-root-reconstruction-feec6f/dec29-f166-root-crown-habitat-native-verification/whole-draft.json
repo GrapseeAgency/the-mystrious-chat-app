@@ -1,0 +1,34 @@
+{
+  "OIDNUsed": false,
+  "actualHabitatPolygons": 15600,
+  "actualHabitatVertices": 36400,
+  "actualNativeRendered": true,
+  "actualPNGBytes": 709218,
+  "actualPNGSHA256": "812d9a75ca0d6541c4f17d6fcdbf6d21d98da26c12e0ccf7fb5a9a6bda46e72d",
+  "artAccepted": false,
+  "cameraEuler": [
+    1.2789182662963867,
+    -7.743048513475514e-08,
+    0.5833730101585388
+  ],
+  "cameraLocation": [
+    8.787931442260742,
+    -13.358678817749023,
+    6.131211757659912
+  ],
+  "cyclesSamples": 32,
+  "denoising": false,
+  "frame": 166,
+  "kind": "Actual reopened f166 Redbud qualified actual root crown habitat whole specimen draft, not whole lifecycle",
+  "lensMM": 48.0,
+  "masterSHA256": "15034abfc1f66fe442c32d713e090f62c7d7489bdb5e8e68bc77b30a1cdb2ffe",
+  "nativeSourceSavedOrChanged": false,
+  "originalCamera": "Actual f166 whole active Redbud portrait",
+  "resolution": [
+    640,
+    900
+  ],
+  "stockSealSHA256": "8763a8d565db79a5ad2ba2119099d05d5e3514953f1f9ebd6a60db5428aef28c",
+  "twoCPUThreads": true,
+  "wholeMaster": false
+}
