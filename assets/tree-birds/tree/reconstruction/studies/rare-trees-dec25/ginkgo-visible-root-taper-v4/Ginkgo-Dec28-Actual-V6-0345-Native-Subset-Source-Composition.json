@@ -1,0 +1,2457 @@
+{
+  "actual_fullsize_retirement_pigment_count": 12,
+  "actual_held_internode_unavailable_actor_ids": [
+    83130,
+    83131
+  ],
+  "actual_original_retained_source_actor_count": 99,
+  "actual_other_peer_not_globally_certified_count": 56,
+  "actual_scope_physically_source_checked_target_count": 41,
+  "actual_source_bark_manifest_sha256": "06215a0aa37613c73f79549f1d214f57764fcc5aebb162d6927232f44b0b0ce5",
+  "actual_source_display_actor_count": 97,
+  "actual_source_fan_rows": [
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.782212473016934,
+      "actual_source_world_sha256": "b1b8598eca315e08a7b033db034d216b0dcd3a1a8d00f7796f7034e5b0619dac",
+      "source_host": 320,
+      "source_id": 0,
+      "source_rest_matrix": [
+        [
+          0.5317990114106104,
+          0.8400539493478989,
+          0.1072341999909325
+        ],
+        [
+          -0.6338474542787269,
+          0.4788003980991543,
+          -0.6074434817202903
+        ],
+        [
+          -0.5616290734702708,
+          0.255067718390801,
+          0.787091635623093
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.8126221932267026,
+      "actual_source_world_sha256": "0cf03dd796086ea347924cd5c82c6e09f66ff10df2993c967ba84e4049534dec",
+      "source_host": 377,
+      "source_id": 1,
+      "source_rest_matrix": [
+        [
+          -0.13045311065466092,
+          -0.9182981625689882,
+          0.3737786384251286
+        ],
+        [
+          0.9343436081390663,
+          -0.23997275179722596,
+          -0.2634674559116139
+        ],
+        [
+          0.3316383690862594,
+          0.31486753249150223,
+          0.8893112105064901
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.9592903967398401,
+      "actual_source_world_sha256": "5574495d6fa3f5efee60542e96abed3e2670032bccaa29757ab68edf83080028",
+      "source_host": 434,
+      "source_id": 2,
+      "source_rest_matrix": [
+        [
+          -0.5290111109688275,
+          0.819261478301675,
+          0.2212642642689536
+        ],
+        [
+          -0.8234381084552974,
+          -0.5586006973413302,
+          0.09957380415220239
+        ],
+        [
+          0.20517535430720868,
+          -0.12952177848043117,
+          0.9701170975115206
+        ]
+      ],
+      "source_unchanged_body_sha256": "76a7b0316c3c8c1612bd768c78565750bd31c61ca7f111ce15b70b7d93179be5"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.864105450615461,
+      "actual_source_world_sha256": "9db135e4aa8aa1436aca2161fc42f3968f65b7fcdad0b981cceee0fc46b27da2",
+      "source_host": 452,
+      "source_id": 3,
+      "source_rest_matrix": [
+        [
+          0.9497544961649197,
+          0.10012950704765101,
+          0.2965475996074063
+        ],
+        [
+          -0.12038108364102983,
+          0.9914277021108422,
+          0.05078883921322736
+        ],
+        [
+          -0.288920043811314,
+          -0.08393564978964559,
+          0.9536666162650649
+        ]
+      ],
+      "source_unchanged_body_sha256": "3cae79a51c92a3463f14e2cc351cd217a0a406cec35d4a733d71185cd59f48b8"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.8826135439983809,
+      "actual_source_world_sha256": "6a8510c0959aafd3a367f65455a1020d7e2accc2094e726464fbd35c3775b02c",
+      "source_host": 509,
+      "source_id": 4,
+      "source_rest_matrix": [
+        [
+          -0.8480947553819044,
+          -0.4328984314958207,
+          -0.3055065202285641
+        ],
+        [
+          0.5032724927436458,
+          -0.838474122431159,
+          -0.20899268901302545
+        ],
+        [
+          -0.16568670417780984,
+          -0.33099863144997455,
+          0.9289713784810264
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.8021548116669784,
+      "actual_source_world_sha256": "f675f6b8b13acbeeeb9f3d8558881bf491e74c1e5df26287a39bcb057a92a0fa",
+      "source_host": 566,
+      "source_id": 5,
+      "source_rest_matrix": [
+        [
+          0.25779730339452717,
+          0.9618572531501905,
+          0.09149412508396595
+        ],
+        [
+          -0.9525086097104394,
+          0.2688869129623118,
+          -0.14292367356419333
+        ],
+        [
+          -0.16207374491260468,
+          -0.05030360424431276,
+          0.9854956360177529
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.8783283259428062,
+      "actual_source_world_sha256": "a38f6e4bb5c7083c4e097c77ecf7c05e2db67f0935c03c94138eafab5763d464",
+      "source_host": 584,
+      "source_id": 6,
+      "source_rest_matrix": [
+        [
+          0.38680323709358316,
+          -0.6695218468895282,
+          0.6341322829753747
+        ],
+        [
+          0.5806437110050948,
+          0.7110519990016851,
+          0.39655760689455855
+        ],
+        [
+          -0.7164050088072786,
+          0.2148151560140546,
+          0.6637908647326354
+        ]
+      ],
+      "source_unchanged_body_sha256": "76a7b0316c3c8c1612bd768c78565750bd31c61ca7f111ce15b70b7d93179be5"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.9271303338066523,
+      "actual_source_world_sha256": "07eecef27b9cacf9d2d1e53bb45140ea4878eb8b149062f18398be723ffc7182",
+      "source_host": 641,
+      "source_id": 7,
+      "source_rest_matrix": [
+        [
+          -0.994806482959034,
+          -0.10176318124674526,
+          0.002077596019303855
+        ],
+        [
+          0.10116613899960639,
+          -0.9863115939023067,
+          0.13021079852993572
+        ],
+        [
+          -0.011201508049800612,
+          0.1297447288965266,
+          0.9914841559707229
+        ]
+      ],
+      "source_unchanged_body_sha256": "3cae79a51c92a3463f14e2cc351cd217a0a406cec35d4a733d71185cd59f48b8"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.997502331408549,
+      "actual_source_world_sha256": "bd973c5aeee09b1a6371b18882226ecfa2ca7bc40a8f4d56edaaec3415c2d980",
+      "source_host": 656,
+      "source_id": 8,
+      "source_rest_matrix": [
+        [
+          0.004303805692963836,
+          0.99987173634686,
+          0.015426863299853565
+        ],
+        [
+          -0.967830128659027,
+          0.00028392293796050444,
+          0.2516043748578643
+        ],
+        [
+          0.2515677231212475,
+          -0.016013439433190366,
+          0.9677072131802629
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.8276978930994241,
+      "actual_source_world_sha256": "fb9e4471e07e95d0ef15c12ce9f61123021b5feec49673342d60a22a5f6dc7c4",
+      "source_host": 714,
+      "source_id": 9,
+      "source_rest_matrix": [
+        [
+          0.43401730631170476,
+          -0.9008611939628509,
+          -0.008836686808894254
+        ],
+        [
+          0.9000283130386505,
+          0.4340068234246715,
+          -0.039838586190117695
+        ],
+        [
+          0.039724218692548226,
+          0.009337367544041568,
+          0.9991670531080447
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.9260379580854339,
+      "actual_source_world_sha256": "463b4b8a7d234ed63a11e3e5d9ef1555cf1a763b6e010c3d7804b02e82c6bcaa",
+      "source_host": 18816,
+      "source_id": 10,
+      "source_rest_matrix": [
+        [
+          0.43249508556227134,
+          -0.7473289439645701,
+          0.5044278446688726
+        ],
+        [
+          0.8904342742150361,
+          0.26610870098271205,
+          -0.3692058539140945
+        ],
+        [
+          0.14168558242681462,
+          0.6088395591402502,
+          0.7805380112193642
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.9783011316887047,
+      "actual_source_world_sha256": "0f5e965dea62268a5bf2bd23d3c07137265b5873466511b15d1d9346877f3223",
+      "source_host": 18816,
+      "source_id": 11,
+      "source_rest_matrix": [
+        [
+          -0.8315529683800301,
+          0.06616055222916056,
+          0.5514911079129863
+        ],
+        [
+          0.4038956974405837,
+          -0.6095610127927933,
+          0.6821316861662479
+        ],
+        [
+          0.381297687335427,
+          0.7899735141204143,
+          0.48016030721093383
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.869507572122074,
+      "actual_source_world_sha256": "56e0a33264305b69f584d689f232e5442f7404ca6f67810a3bedbe55d619d970",
+      "source_host": 18816,
+      "source_id": 12,
+      "source_rest_matrix": [
+        [
+          -0.39902574760632586,
+          0.6814543260898414,
+          -0.6135132062153618
+        ],
+        [
+          -0.8215265648649624,
+          0.031495334327686086,
+          0.5692996988728889
+        ],
+        [
+          0.4072745461827775,
+          0.7311826347562062,
+          0.5472653822987391
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 1.0318570296508591,
+      "actual_source_world_sha256": "4dc427429fdad5a2ba93d38555bbba0a3c9eb4f551641b61a56cf44196d0ecd1",
+      "source_host": 18816,
+      "source_id": 13,
+      "source_rest_matrix": [
+        [
+          0.7849319831364784,
+          0.612266424160746,
+          -0.09492948801531043
+        ],
+        [
+          -0.38125130067173485,
+          0.35652008418339987,
+          -0.8529600666560961
+        ],
+        [
+          -0.4883945409047339,
+          0.7057076274345313,
+          0.5132713872749767
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.7459346541759383,
+      "actual_source_world_sha256": "37778c9ad1028af3944d5f4b723f398f9d94a84c1d8ba8220013d1ba30b77b58",
+      "source_host": 18900,
+      "source_id": 15,
+      "source_rest_matrix": [
+        [
+          0.009266599238374586,
+          -0.6844588322419267,
+          -0.7289926180041698
+        ],
+        [
+          0.8692340543129254,
+          -0.35486848992172054,
+          0.3442390356763624
+        ],
+        [
+          -0.49431395788635135,
+          -0.6368551340977756,
+          0.5916665016815087
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.8774911432823359,
+      "actual_source_world_sha256": "ddccf432f5b452667183ec24ec09e81471d848f3c982d442d28f56d63d65ae84",
+      "source_host": 18900,
+      "source_id": 16,
+      "source_rest_matrix": [
+        [
+          -0.8999780852420591,
+          0.3043220640681,
+          -0.31213382931904127
+        ],
+        [
+          0.009594350564014621,
+          -0.7020090672399611,
+          -0.7121033758873317
+        ],
+        [
+          -0.43582954755419223,
+          -0.6438721541068623,
+          0.6288730035901503
+        ]
+      ],
+      "source_unchanged_body_sha256": "76a7b0316c3c8c1612bd768c78565750bd31c61ca7f111ce15b70b7d93179be5"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.8104467148775811,
+      "actual_source_world_sha256": "abd24bd67e1d583ff972b548af8efe7d932bfd5f331a855f8509f252f4091f71",
+      "source_host": 18900,
+      "source_id": 17,
+      "source_rest_matrix": [
+        [
+          -0.009537383593959803,
+          0.8930526358308583,
+          -0.4498511175375006
+        ],
+        [
+          -0.8946344171854971,
+          -0.20858610861609728,
+          -0.395121620364616
+        ],
+        [
+          -0.44669709860412987,
+          0.3986838658987221,
+          0.8009449901027549
+        ]
+      ],
+      "source_unchanged_body_sha256": "76a7b0316c3c8c1612bd768c78565750bd31c61ca7f111ce15b70b7d93179be5"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.8279656733732246,
+      "actual_source_world_sha256": "3489a99f2d0fb088a891069015992d264c41101483d55e1b1e21b65c7cc47c0c",
+      "source_host": 18900,
+      "source_id": 18,
+      "source_rest_matrix": [
+        [
+          0.9187792007325338,
+          -0.16708312984167045,
+          -0.3576702504033539
+        ],
+        [
+          -0.009794782658938456,
+          0.8960905982403472,
+          -0.4437631147109017
+        ],
+        [
+          0.3946502787709018,
+          0.4112236222149309,
+          0.82167286069243
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.7809258917530043,
+      "actual_source_world_sha256": "aba84d24e46f7f59963c15a242fa88a1799c5343bac0f73d2f2b3aace4e2e27e",
+      "source_host": 19036,
+      "source_id": 20,
+      "source_rest_matrix": [
+        [
+          0.903574813601351,
+          0.22723161185363377,
+          -0.3632056590964456
+        ],
+        [
+          -0.053154386618408225,
+          0.9006671314487866,
+          0.43124625159070634
+        ],
+        [
+          0.42512017995915546,
+          -0.3703572773717475,
+          0.825898492364093
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.9969481047656384,
+      "actual_source_world_sha256": "8c0accff147eea23c0893edb5e86544aa1e9e03d01f6c2e4560e32c229342062",
+      "source_host": 19036,
+      "source_id": 21,
+      "source_rest_matrix": [
+        [
+          0.04884323885330752,
+          -0.8449509396517717,
+          -0.532608906797386
+        ],
+        [
+          0.830289337348489,
+          -0.2620572106303594,
+          0.4918796952935164
+        ],
+        [
+          -0.5551882152060919,
+          -0.4662444937350182,
+          0.6887540328434025
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 1.000113514683163,
+      "actual_source_world_sha256": "4feaf16374fd6f8f1af62d297553f25bf1913a9c6bb2299d2d751f283b1549ca",
+      "source_host": 19036,
+      "source_id": 22,
+      "source_rest_matrix": [
+        [
+          -0.99132236004929,
+          -0.007439518295718775,
+          -0.13124264563713023
+        ],
+        [
+          0.05831629124268717,
+          -0.9196638944458684,
+          -0.3883523289853643
+        ],
+        [
+          -0.11780996834735062,
+          -0.39263593164684535,
+          0.9121172274098379
+        ]
+      ],
+      "source_unchanged_body_sha256": "76a7b0316c3c8c1612bd768c78565750bd31c61ca7f111ce15b70b7d93179be5"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.9615323091121408,
+      "actual_source_world_sha256": "72d9b52101130516731e8b8b287dc33a1ad449b379db9f7bae4df2b681c9eaa4",
+      "source_host": 19036,
+      "source_id": 23,
+      "source_rest_matrix": [
+        [
+          -0.05814256188684055,
+          0.5453293698195688,
+          0.8362029185009023
+        ],
+        [
+          -0.9883691236315099,
+          -0.1493463176194663,
+          0.028673208146048144
+        ],
+        [
+          0.14052016918975022,
+          -0.8248100119577219,
+          0.5476700888538524
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.7059500527501703,
+      "actual_source_world_sha256": "809f1e6725c582deb57cb428680f7f9a8eab0ab3ea47474c91f710cb591a0f6d",
+      "source_host": 19064,
+      "source_id": 24,
+      "source_rest_matrix": [
+        [
+          0.9748872219250673,
+          0.10879273787382818,
+          0.19431686677471177
+        ],
+        [
+          -0.17636725946860574,
+          0.9099336396775457,
+          0.3753869485886636
+        ],
+        [
+          -0.13597607993598754,
+          -0.40023107271811237,
+          0.9062701551503012
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.6716049491948671,
+      "actual_source_world_sha256": "93c7825290a52a1ee9de9709f10c610aef1c09eae0ae584246954735077745c9",
+      "source_host": 19064,
+      "source_id": 25,
+      "source_rest_matrix": [
+        [
+          0.15021000870637494,
+          -0.6935890838056075,
+          -0.7045361141276781
+        ],
+        [
+          0.8303004680931988,
+          -0.298346313102205,
+          0.47073411831153256
+        ],
+        [
+          -0.5366917979330834,
+          -0.6556856413587375,
+          0.5310727386595318
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.7959622166946497,
+      "actual_source_world_sha256": "ceceece91166d8fab57a7e149fd71ba2feaf28a991978e8cf77a23cff79ea465",
+      "source_host": 19064,
+      "source_id": 26,
+      "source_rest_matrix": [
+        [
+          -0.902776291010273,
+          -0.4078883345628967,
+          0.13646272354471473
+        ],
+        [
+          0.16332164047068862,
+          -0.6186015575511309,
+          -0.7685428776257561
+        ],
+        [
+          0.39789572772737575,
+          -0.6715349726729214,
+          0.6250758116688573
+        ]
+      ],
+      "source_unchanged_body_sha256": "76a7b0316c3c8c1612bd768c78565750bd31c61ca7f111ce15b70b7d93179be5"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.7799898214557405,
+      "actual_source_world_sha256": "e53856bbfaa3abeb141e73a4b3c9682eaa0adfec26e5695ffbbe4115c67df070",
+      "source_host": 19064,
+      "source_id": 27,
+      "source_rest_matrix": [
+        [
+          -0.16876050312420457,
+          0.9365740907948912,
+          -0.307162603578281
+        ],
+        [
+          -0.9328401345983284,
+          -0.05112082417215402,
+          0.35664540459472105
+        ],
+        [
+          0.31832244009469063,
+          0.3467212623818773,
+          0.88230107692583
+        ]
+      ],
+      "source_unchanged_body_sha256": "76a7b0316c3c8c1612bd768c78565750bd31c61ca7f111ce15b70b7d93179be5"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.5184020694826643,
+      "actual_source_world_sha256": "4a23c2ac9d405610a737d2706d3c4eb85b58cfece4dfe9655f0c8a0d6371af8b",
+      "source_host": 19120,
+      "source_id": 29,
+      "source_rest_matrix": [
+        [
+          0.81950953512834,
+          -0.33920411348432966,
+          -0.4618925104708261
+        ],
+        [
+          -0.194491962964058,
+          0.5935339152739774,
+          -0.7809547795883771
+        ],
+        [
+          0.5390519438571014,
+          0.7298342694165938,
+          0.42043422911203027
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.46437035781488517,
+      "actual_source_world_sha256": "2dfa9ab1a6f4a33953dcca3407588c7678a26aa4290e6ecd46ac03f0281c0199",
+      "source_host": 19120,
+      "source_id": 30,
+      "source_rest_matrix": [
+        [
+          0.44504300604753166,
+          -0.37945375176627005,
+          -0.8111421410817458
+        ],
+        [
+          0.7305058746801992,
+          0.6777518259563773,
+          0.08374741470943231
+        ],
+        [
+          0.5179747965160987,
+          -0.6298153004518852,
+          0.5788219048125319
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.521761902708638,
+      "actual_source_world_sha256": "5c401bfb7507c1b65da2682eab1ef3c76631129da7668e5120f8a5f4a2a35e02",
+      "source_host": 19120,
+      "source_id": 31,
+      "source_rest_matrix": [
+        [
+          -0.5854564270758059,
+          -0.8107036324750644,
+          -0.0006263284820178794
+        ],
+        [
+          0.6818790545689531,
+          -0.4920065085819113,
+          -0.5412675405501316
+        ],
+        [
+          0.4384994035751728,
+          -0.3173156406557569,
+          0.8408501990601205
+        ]
+      ],
+      "source_unchanged_body_sha256": "76a7b0316c3c8c1612bd768c78565750bd31c61ca7f111ce15b70b7d93179be5"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.4944854553698196,
+      "actual_source_world_sha256": "02bd362ef6d2fcbde7bd45a513b7ecd9d986c026bb7bbdefc4e66c0af94a0c1d",
+      "source_host": 19120,
+      "source_id": 32,
+      "source_rest_matrix": [
+        [
+          -0.9060148296126129,
+          0.17330241536833718,
+          -0.3861390958573455
+        ],
+        [
+          -0.37804977472507323,
+          -0.7415716454170491,
+          0.5542110270860475
+        ],
+        [
+          -0.19030369505700445,
+          0.6481032074762095,
+          0.7373918470573837
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.4616904490418182,
+      "actual_source_world_sha256": "e8ebe332ee41a5afda95e2e70111e9db6e5bf69ab13893eabc355dacd7ac8e0b",
+      "source_host": 19120,
+      "source_id": 33,
+      "source_rest_matrix": [
+        [
+          0.07196091029903505,
+          0.666772893617983,
+          -0.741778629865566
+        ],
+        [
+          -0.88489368036712,
+          0.3858236790206394,
+          0.26096601915443296
+        ],
+        [
+          0.46020082772118903,
+          0.6376158695039519,
+          0.617787342959899
+        ]
+      ],
+      "source_unchanged_body_sha256": "76a7b0316c3c8c1612bd768c78565750bd31c61ca7f111ce15b70b7d93179be5"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.09580747464699028,
+      "actual_source_world_sha256": "f040afec67ada55c04f37348a6177a00c9fe9b32e6fd4f5a36da1e438edf1de1",
+      "source_host": 19234,
+      "source_id": 34,
+      "source_rest_matrix": [
+        [
+          0.6346277220205166,
+          -0.7212931101708978,
+          -0.2774597334083684
+        ],
+        [
+          0.7343328910881161,
+          0.45093520426542055,
+          0.5073584991111044
+        ],
+        [
+          -0.2408378282355554,
+          -0.5257315767329337,
+          0.8158452363755547
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.10528384861082743,
+      "actual_source_world_sha256": "aa7263b933d72a54052fc323249e1f4b16fdf021f8f6433e30699be4b2a2b648",
+      "source_host": 19234,
+      "source_id": 35,
+      "source_rest_matrix": [
+        [
+          -0.8199049699828546,
+          -0.5616774663760741,
+          -0.11078927729148103
+        ],
+        [
+          0.1569146743556433,
+          -0.40658487980370833,
+          0.9000369550673275
+        ],
+        [
+          -0.5505757215581494,
+          0.7205603092596471,
+          0.42149640040024644
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.12371016287151111,
+      "actual_source_world_sha256": "e06fa85b4876c36582dc8a8e45071688b5df20a7e2126cf45a6cab100839aa8e",
+      "source_host": 19234,
+      "source_id": 36,
+      "source_rest_matrix": [
+        [
+          0.30245702956695186,
+          0.5957995459002925,
+          0.7440044666334613
+        ],
+        [
+          -0.8702175717379008,
+          -0.14586899441089402,
+          0.470577957737234
+        ],
+        [
+          0.38889731691556756,
+          -0.7897753715928093,
+          0.4743561313204592
+        ]
+      ],
+      "source_unchanged_body_sha256": "76a7b0316c3c8c1612bd768c78565750bd31c61ca7f111ce15b70b7d93179be5"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.04055377045238269,
+      "actual_source_world_sha256": "fd8d958cc71981e6363dcedf9e89a7ac9902ddf68ef855bd422fca42c95d7579",
+      "source_host": 19656,
+      "source_id": 49,
+      "source_rest_matrix": [
+        [
+          0.024861427768122633,
+          -0.639855295816653,
+          -0.7680931648079637
+        ],
+        [
+          0.9685569440793835,
+          0.20567356166999454,
+          -0.13998511387138562
+        ],
+        [
+          0.24754667334653535,
+          -0.7404617386775378,
+          0.6248496283664585
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.030404735863861363,
+      "actual_source_world_sha256": "d864abfee00a5d2fc51f94066262883927674f905d726f0d9cfe18f20bf67d2e",
+      "source_host": 19656,
+      "source_id": 50,
+      "source_rest_matrix": [
+        [
+          -0.9358672211854617,
+          -0.3032922966426842,
+          0.17934973406115828
+        ],
+        [
+          0.33086349480403615,
+          -0.5813906488645856,
+          0.7433130304379681
+        ],
+        [
+          -0.12116885786645708,
+          0.7549825800705751,
+          0.6444528001904531
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.03139746655525411,
+      "actual_source_world_sha256": "4da91d97ae6b9282d9e69e6aab7632f99cdfdc4e09e14afcc5d5081fb1885d47",
+      "source_host": 19656,
+      "source_id": 51,
+      "source_rest_matrix": [
+        [
+          -0.6076838943933648,
+          0.44093612821239836,
+          -0.6605267710940816
+        ],
+        [
+          -0.7927974846814543,
+          -0.38584146359183774,
+          0.4718034688893966
+        ],
+        [
+          -0.04682342125126195,
+          0.8103713320511579,
+          0.5840426965658924
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.03180136631574188,
+      "actual_source_world_sha256": "b7c789d9f200580c070e32d7f84d006154d4db41978788b66180eca56bfaf18f",
+      "source_host": 19656,
+      "source_id": 52,
+      "source_rest_matrix": [
+        [
+          0.5632271623522422,
+          0.6502530794315791,
+          0.5098490916716333
+        ],
+        [
+          -0.8185935527530949,
+          0.5231782762621314,
+          0.23704237308644
+        ],
+        [
+          -0.11260443587935164,
+          -0.5508678824701377,
+          0.8269611944239944
+        ]
+      ],
+      "source_unchanged_body_sha256": "76a7b0316c3c8c1612bd768c78565750bd31c61ca7f111ce15b70b7d93179be5"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.03623118852057544,
+      "actual_source_world_sha256": "b38590212ef884e7758544adc8ff81fa4dd9ad3b861189d3b449f4054d2882b3",
+      "source_host": 19656,
+      "source_id": 53,
+      "source_rest_matrix": [
+        [
+          0.8539345493213921,
+          0.12227437540083227,
+          -0.5058109949334904
+        ],
+        [
+          0.25342727784228464,
+          0.7512293635197554,
+          0.609449799598911
+        ],
+        [
+          0.4545001653692994,
+          -0.6486165435032009,
+          0.61051304586654
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.030755686357638375,
+      "actual_source_world_sha256": "d362a25a95f9b131bb00abfd2ed582fc8d8964351191fa9ed9f3e639b2a00aa6",
+      "source_host": 19874,
+      "source_id": 58,
+      "source_rest_matrix": [
+        [
+          -0.0034983500104180075,
+          0.534088362729598,
+          0.8454214229270641
+        ],
+        [
+          -0.9581754449571834,
+          0.24013849964811773,
+          -0.15567054206835204
+        ],
+        [
+          -0.28616005701059716,
+          -0.8106066381319414,
+          0.5109102660821404
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.03217952194447155,
+      "actual_source_world_sha256": "3e680372a57d6df0e72f6d195d3f528b4161673e5eadfb71bda587d323933b4f",
+      "source_host": 19874,
+      "source_id": 59,
+      "source_rest_matrix": [
+        [
+          0.9662890295771545,
+          -0.18379411308688723,
+          -0.1802920833354748
+        ],
+        [
+          -0.0035279731436231457,
+          0.6907547325447209,
+          -0.723080530005178
+        ],
+        [
+          0.25743555450702443,
+          0.6993408492728532,
+          0.6668202994915385
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.03194852275670804,
+      "actual_source_world_sha256": "6e6dc5ed93e6f73ecc06f48aadc34584a334c1b0140eab5f9e57ac6b8d947701",
+      "source_host": 19874,
+      "source_id": 60,
+      "source_rest_matrix": [
+        [
+          0.00352147742883038,
+          -0.9187877447831693,
+          0.3947362147472362
+        ],
+        [
+          0.9645098953014545,
+          -0.10110011804684545,
+          -0.24392504585731098
+        ],
+        [
+          0.2640232206876804,
+          0.3815859617008621,
+          0.8858238497413199
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.02471410844606559,
+      "actual_source_world_sha256": "dd73c76d269587783c571bc082d8cdde4c5c9e0da41dc386489c416011fac0df",
+      "source_host": 19874,
+      "source_id": 61,
+      "source_rest_matrix": [
+        [
+          -0.9715216196460988,
+          -0.20804412130947084,
+          0.11341686888990951
+        ],
+        [
+          0.003547077610992519,
+          -0.4913668053800127,
+          -0.8709455096681206
+        ],
+        [
+          0.23692437780997194,
+          -0.8457400937399213,
+          0.47811142324791484
+        ]
+      ],
+      "source_unchanged_body_sha256": "76a7b0316c3c8c1612bd768c78565750bd31c61ca7f111ce15b70b7d93179be5"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.3131941579084242,
+      "actual_source_world_sha256": "7fa8b6f1f363773d1770fd04574ca0f6d40de7743537c406de84f70d5217e8c1",
+      "source_host": 20708,
+      "source_id": 100,
+      "source_rest_matrix": [
+        [
+          -0.6709896997824413,
+          -0.4013657642955434,
+          0.6234407317759433
+        ],
+        [
+          0.6211788015936683,
+          -0.7633986656629622,
+          0.1770857806676266
+        ],
+        [
+          0.404857653054161,
+          0.5060909014351701,
+          0.7615525459533398
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.3406909597796438,
+      "actual_source_world_sha256": "4d3d919ad493d6a54d92d822a42e86b36b2bea529b664ad06914c0faf604c9b4",
+      "source_host": 20708,
+      "source_id": 101,
+      "source_rest_matrix": [
+        [
+          -0.6771311443277511,
+          0.4837702389550922,
+          0.5544905493177709
+        ],
+        [
+          -0.7314287320819123,
+          -0.3598849296168343,
+          -0.5792191703662202
+        ],
+        [
+          -0.08065620414101084,
+          -0.7977776590855494,
+          0.597532746715646
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.35645199383455156,
+      "actual_source_world_sha256": "dccb182f05a8b31ce557f68ec1acd881f463b73bc47758bab17adc770f5e7068",
+      "source_host": 20708,
+      "source_id": 102,
+      "source_rest_matrix": [
+        [
+          0.7000267290111294,
+          0.7023847419884175,
+          -0.12891180276391712
+        ],
+        [
+          -0.6480602679171682,
+          0.5490092513146331,
+          -0.5278321050467413
+        ],
+        [
+          -0.29996744459542085,
+          0.4530391993997984,
+          0.8395087944685766
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.3841879288753542,
+      "actual_source_world_sha256": "0fff51c50b014898b758c2c89774bd5afbf16d395bc74ad0d47f6b5d1d694132",
+      "source_host": 20708,
+      "source_id": 103,
+      "source_rest_matrix": [
+        [
+          0.6024926643800954,
+          -0.29025248763859224,
+          0.743475677334358
+        ],
+        [
+          0.6508051642399187,
+          0.717900294355183,
+          -0.24712710406467772
+        ],
+        [
+          -0.4620121508865608,
+          0.6327500776644365,
+          0.621427478993988
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.14523766051365514,
+      "actual_source_world_sha256": "1212d7eb0d3a5beb08a6531ccd09cba79849c2020d1d81755766386c46ffcc4a",
+      "source_host": 20736,
+      "source_id": 104,
+      "source_rest_matrix": [
+        [
+          -0.8303428650531016,
+          -0.5570008349855197,
+          0.01675697707943355
+        ],
+        [
+          0.4841143913096808,
+          -0.7359280593640073,
+          -0.4733319633910047
+        ],
+        [
+          0.2759782284569997,
+          -0.38491552484429636,
+          0.8807247334732776
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.13686450623309238,
+      "actual_source_world_sha256": "4e387e4df4350de8f8d7b79e9a0ab43e123e6b602407f09afc4a60e8a8fb82fb",
+      "source_host": 20736,
+      "source_id": 105,
+      "source_rest_matrix": [
+        [
+          -0.6617539576691647,
+          0.4108614779964899,
+          0.6271160541779626
+        ],
+        [
+          -0.5907739788414903,
+          -0.8007683804023648,
+          -0.09877300679622936
+        ],
+        [
+          0.4615926834699526,
+          -0.43584727468037865,
+          0.7726379150162739
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.14173956556668493,
+      "actual_source_world_sha256": "8ae01bc15d228d9c3f41e67ceee594297f0b313f1da1cbc2dfbd3afeabf96a7d",
+      "source_host": 20736,
+      "source_id": 106,
+      "source_rest_matrix": [
+        [
+          0.3936772091287123,
+          0.8223000966480922,
+          -0.41090242888691486
+        ],
+        [
+          -0.8944220098861506,
+          0.239463222503006,
+          -0.37771236847592704
+        ],
+        [
+          -0.21219689734736177,
+          0.5162169273871343,
+          0.8297545182975139
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.1795585785328635,
+      "actual_source_world_sha256": "472968d9a722addd3dbcce0c1db6e4f0e8d752d9d0a4b334f5e7cef772b7626b",
+      "source_host": 20736,
+      "source_id": 107,
+      "source_rest_matrix": [
+        [
+          0.9751298363461802,
+          -0.2173543445617497,
+          0.04334617823527262
+        ],
+        [
+          0.09830306840440743,
+          0.5994393893922089,
+          0.7943607021922562
+        ],
+        [
+          -0.19864115638444677,
+          -0.7703437592044399,
+          0.6058978326789276
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.16480964895201275,
+      "actual_source_world_sha256": "cb6f5eeff8ce57deb88c623f12b3b2249c2d99067fe7058932d7dff6a81161ee",
+      "source_host": 20736,
+      "source_id": 108,
+      "source_rest_matrix": [
+        [
+          0.20588865568751533,
+          -0.8180254250471847,
+          -0.5370700749767767
+        ],
+        [
+          0.9487889777021209,
+          0.0324910761855208,
+          0.3142352713481906
+        ],
+        [
+          -0.23960245668638724,
+          -0.574263644979098,
+          0.7828230507625388
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.6765599035331427,
+      "actual_source_world_sha256": "0502f672c8670c8be10ca920aba177b1a62f0f2b750ca70daab26eb022a31b00",
+      "source_host": 20916,
+      "source_id": 113,
+      "source_rest_matrix": [
+        [
+          0.14093348801832722,
+          -0.8857813375948916,
+          0.4421868088529922
+        ],
+        [
+          0.8519822828921758,
+          0.3360029415421808,
+          0.4015323310928254
+        ],
+        [
+          -0.5042459138087532,
+          0.3201459748983368,
+          0.8020240726833385
+        ]
+      ],
+      "source_unchanged_body_sha256": "76a7b0316c3c8c1612bd768c78565750bd31c61ca7f111ce15b70b7d93179be5"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.8236764942202175,
+      "actual_source_world_sha256": "357a13e3bfbd570827b3bd25b51531034f99570c3e55951012f9b429255690aa",
+      "source_host": 20916,
+      "source_id": 114,
+      "source_rest_matrix": [
+        [
+          -0.9762426150266876,
+          -0.06070499844371867,
+          0.20800302827075062
+        ],
+        [
+          0.16148842487755855,
+          -0.8438837937090035,
+          0.5116460019836618
+        ],
+        [
+          0.14447091484592905,
+          0.5330807123496856,
+          0.8336384761299901
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.7470512610064234,
+      "actual_source_world_sha256": "c86c894c63852dd29e7538972b0d7c9b978d9559de2dbcd787400e50cd9c838c",
+      "source_host": 20916,
+      "source_id": 115,
+      "source_rest_matrix": [
+        [
+          -0.16269491136044514,
+          0.5913274505568554,
+          0.7898494869501066
+        ],
+        [
+          -0.9835361626598415,
+          -0.16101144877346318,
+          -0.08204834004551455
+        ],
+        [
+          0.0786573744652772,
+          -0.7901943808847289,
+          0.6077876749823321
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.7377157772981262,
+      "actual_source_world_sha256": "e5280f27f1845aaec99583c5d93639b1ccb1c7c951febbccfd192adde376081b",
+      "source_host": 20916,
+      "source_id": 116,
+      "source_rest_matrix": [
+        [
+          0.8699432203876623,
+          -0.24775285544931186,
+          -0.42640041735234696
+        ],
+        [
+          -0.14390455633764157,
+          0.6994787858691304,
+          -0.7000149332580798
+        ],
+        [
+          0.47168874479555883,
+          0.670334208239263,
+          0.5728540628270262
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.3231596319220386,
+      "actual_source_world_sha256": "68d721ccd1a2c82f93256c093e02a6a786c29842c25e876231dbf8e9d7e5a2b6",
+      "source_host": 21000,
+      "source_id": 118,
+      "source_rest_matrix": [
+        [
+          0.1183399775472917,
+          -0.9160815920559595,
+          -0.3831320482683809
+        ],
+        [
+          0.9538347389548386,
+          0.2121327133186155,
+          -0.21260057079659225
+        ],
+        [
+          0.2760343103258384,
+          -0.3402855104706936,
+          0.8988942267512002
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.39333638787875497,
+      "actual_source_world_sha256": "d0d99fb35926faf8c8d58915d15ce84b8f87dcd2b3e68021e1950a5723bff476",
+      "source_host": 21000,
+      "source_id": 119,
+      "source_rest_matrix": [
+        [
+          -0.9015640449987984,
+          -0.1974450185582307,
+          0.38496459241330827
+        ],
+        [
+          0.42179416197550096,
+          -0.5991588943041846,
+          0.6805132653369601
+        ],
+        [
+          0.09629100523304057,
+          0.775902109819742,
+          0.6234612724848944
+        ]
+      ],
+      "source_unchanged_body_sha256": "76a7b0316c3c8c1612bd768c78565750bd31c61ca7f111ce15b70b7d93179be5"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.33357329906492844,
+      "actual_source_world_sha256": "2fcb8c7053749169e3bff0ed860de44e99d4431fb771fe545864c659b1a88527",
+      "source_host": 21000,
+      "source_id": 120,
+      "source_rest_matrix": [
+        [
+          -0.6358017967869309,
+          0.256212163798101,
+          0.7280874963384587
+        ],
+        [
+          -0.6800887602868101,
+          -0.6320520120555015,
+          -0.3714694229517982
+        ],
+        [
+          0.36501418237386324,
+          -0.7313450493293076,
+          0.5761068177755344
+        ]
+      ],
+      "source_unchanged_body_sha256": "76a7b0316c3c8c1612bd768c78565750bd31c61ca7f111ce15b70b7d93179be5"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.3648317989076755,
+      "actual_source_world_sha256": "f0c9dee146b3028c5924f00d298948df097eef4402e98a46f052b2fc8ebc195a",
+      "source_host": 21000,
+      "source_id": 121,
+      "source_rest_matrix": [
+        [
+          0.43742452689822503,
+          0.6766055193037932,
+          -0.5923383783915307
+        ],
+        [
+          -0.7914920777080867,
+          -0.022983715391148574,
+          -0.6107471160408002
+        ],
+        [
+          -0.4268490063162851,
+          0.7359869021079539,
+          0.5254742674311816
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.3314335735515085,
+      "actual_source_world_sha256": "4e65419151545d9af84d69b8e86549763fe2a497ee62ecaba016fb10f67cd322",
+      "source_host": 21000,
+      "source_id": 122,
+      "source_rest_matrix": [
+        [
+          0.9293741460368566,
+          -0.35742840485133603,
+          0.09224224674026926
+        ],
+        [
+          0.17943343325763797,
+          0.6558012625914837,
+          0.733299629764527
+        ],
+        [
+          -0.322594698821354,
+          -0.6649583741775458,
+          0.6736193442171289
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.07433928402267069,
+      "actual_source_world_sha256": "aa6210e0e5cc3fd482fcc961589cc5011205378fa8e7bb1c03b4c36a943709ba",
+      "source_host": 21338,
+      "source_id": 138,
+      "source_rest_matrix": [
+        [
+          -0.2706773991191893,
+          -0.7259248365860766,
+          0.6322712054439527
+        ],
+        [
+          0.9277546227800305,
+          -0.371989847036613,
+          -0.029915106751617543
+        ],
+        [
+          0.25691458797887384,
+          0.5784951904114286,
+          0.7741693672281863
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.0662118341987725,
+      "actual_source_world_sha256": "c954b31357be8c7ebf07a92397694d755efbc68db4907e74b6bcce96c20e3655",
+      "source_host": 21338,
+      "source_id": 139,
+      "source_rest_matrix": [
+        [
+          -0.9361006773716353,
+          0.11138325087420256,
+          -0.3336304741013026
+        ],
+        [
+          0.028356983424339694,
+          -0.9215489975800335,
+          -0.3872251625996264
+        ],
+        [
+          -0.35058722640084483,
+          -0.3719424908287972,
+          0.859504147867032
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.05541562464159065,
+      "actual_source_world_sha256": "3fe8a4cac635e4b1e97c359e8a42d2ffb5a0107ac768e7840090bf3818ae9494",
+      "source_host": 21338,
+      "source_id": 140,
+      "source_rest_matrix": [
+        [
+          -0.292412836632065,
+          0.6715074522146902,
+          -0.6808615678630457
+        ],
+        [
+          -0.8151031383063996,
+          0.197320354658413,
+          0.5446756388535625
+        ],
+        [
+          0.5001015965739839,
+          0.7142425493189367,
+          0.48964882706541696
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.05330893723418086,
+      "actual_source_world_sha256": "e700f33dd65d484acd69a206a0b1e131b76fb4343b13702b002e926bfe17cf31",
+      "source_host": 21338,
+      "source_id": 141,
+      "source_rest_matrix": [
+        [
+          0.7908402428340577,
+          0.5388574203759701,
+          -0.2901799283546739
+        ],
+        [
+          -0.6120052958787086,
+          0.6998476019396824,
+          -0.36832438403625967
+        ],
+        [
+          0.0046073995467003975,
+          0.468877398223705,
+          0.8832512424584447
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": false,
+      "actual_source_weight": 0.0711030475232309,
+      "actual_source_world_sha256": "7cfee7ccbeeca83f5cc13dd6a714f1c9de5f6a05618b04e4630733e138ba96c3",
+      "source_host": 21338,
+      "source_id": 142,
+      "source_rest_matrix": [
+        [
+          0.7874194072537481,
+          -0.5987415629964514,
+          0.14655789920956885
+        ],
+        [
+          0.5364343210599974,
+          0.5484740696926138,
+          -0.6414159446597202
+        ],
+        [
+          0.30365917781133417,
+          0.5836820501055244,
+          0.753064650687812
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.9054271801297276,
+      "actual_source_world_sha256": "d541cb4b336f822c23b4e96ae4b77474559667542e81f928d2b15b335f6d8ff5",
+      "source_host": 5107,
+      "source_id": 59648,
+      "source_rest_matrix": [
+        [
+          0.952389937780518,
+          0.3029084801149981,
+          0.034638982214302144
+        ],
+        [
+          -0.24590757242591788,
+          0.6960277401196637,
+          0.6745923589898611
+        ],
+        [
+          0.18023005364814407,
+          -0.6509929628331903,
+          0.7373773051183848
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.8328069873596499,
+      "actual_source_world_sha256": "eb53197da6db6ad3cc63f7f1750c663f5325fdda046427d1c656cf4ff933d005",
+      "source_host": 5132,
+      "source_id": 59649,
+      "source_rest_matrix": [
+        [
+          -0.7863957242752437,
+          -0.6175543591725454,
+          -0.01443531463467061
+        ],
+        [
+          0.42649453582629865,
+          -0.5597077604969531,
+          0.7105136407907984
+        ],
+        [
+          -0.44686035374815397,
+          0.5525883063424997,
+          0.703535349461278
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.8226753184848191,
+      "actual_source_world_sha256": "9b95045fd00168ae3d173fcac3574d9bd0ef989578072103b0aca969ed562af5",
+      "source_host": 5212,
+      "source_id": 59650,
+      "source_rest_matrix": [
+        [
+          -0.6675784696319668,
+          0.7315373283050659,
+          0.13853564227348694
+        ],
+        [
+          -0.6958673267484514,
+          -0.5468702747539413,
+          -0.4655121546796741
+        ],
+        [
+          -0.2647784931745879,
+          -0.40716831886436733,
+          0.8741317461717998
+        ]
+      ],
+      "source_unchanged_body_sha256": "76a7b0316c3c8c1612bd768c78565750bd31c61ca7f111ce15b70b7d93179be5"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.9499662223712191,
+      "actual_source_world_sha256": "7bc54461181685f02dbea020855ba8615f920e6d37d9412a3d44c633307da90a",
+      "source_host": 5240,
+      "source_id": 59651,
+      "source_rest_matrix": [
+        [
+          0.8531311817041201,
+          -0.5185537101818157,
+          -0.057177237261040265
+        ],
+        [
+          0.520785515261302,
+          0.840037278368169,
+          0.15205202414246152
+        ],
+        [
+          -0.03081613048635311,
+          -0.15949740000537005,
+          0.9867172571174455
+        ]
+      ],
+      "source_unchanged_body_sha256": "3cae79a51c92a3463f14e2cc351cd217a0a406cec35d4a733d71185cd59f48b8"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.856019194501813,
+      "actual_source_world_sha256": "4137fb5d29fb0f4d3ff6abc990a358c97eaeaad3d40a8b4314a4748f5dd36657",
+      "source_host": 5326,
+      "source_id": 59652,
+      "source_rest_matrix": [
+        [
+          -0.9731696766546258,
+          -0.22460784539170123,
+          0.04992089971574255
+        ],
+        [
+          0.21247749906289162,
+          -0.7940274934118298,
+          0.5695381041669694
+        ],
+        [
+          -0.08828415957526294,
+          0.5648642805972286,
+          0.8204475922772064
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.9781943936424514,
+      "actual_source_world_sha256": "7d4b375035af280793f37f065b57fc81b519ec1d4d20baee31a59e25ddafd8cf",
+      "source_host": 5664,
+      "source_id": 59653,
+      "source_rest_matrix": [
+        [
+          -0.7468985166762832,
+          -0.2868522499257854,
+          0.5998819821425568
+        ],
+        [
+          0.6068186345328052,
+          -0.6629105911109463,
+          0.4385438324462878
+        ],
+        [
+          0.27187083435063414,
+          0.6915673032362438,
+          0.6691942278023918
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.9862673554467214,
+      "actual_source_world_sha256": "f443c9105e8fffe150be6b9650652b71c316297ac692597f78353fdb62752f8a",
+      "source_host": 5712,
+      "source_id": 59654,
+      "source_rest_matrix": [
+        [
+          0.13632146013914911,
+          0.7060791446275121,
+          0.6948875455982869
+        ],
+        [
+          -0.9214324274107194,
+          0.34798523136560466,
+          -0.1728252309919357
+        ],
+        [
+          -0.3638388945969352,
+          -0.6167321300804002,
+          0.6980420750248316
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.8278904578235455,
+      "actual_source_world_sha256": "953cefc7e4a26d8116fa55a06a267a4c57ec31e9abf11f4a49fc42897c5c2c2c",
+      "source_host": 5780,
+      "source_id": 59655,
+      "source_rest_matrix": [
+        [
+          0.4763020169754745,
+          -0.8075026943935533,
+          0.3479594619668308
+        ],
+        [
+          0.7041131170284031,
+          0.11325225282264473,
+          -0.7009983207249089
+        ],
+        [
+          0.5266508397920212,
+          0.578889735422686,
+          0.622515515604721
+        ]
+      ],
+      "source_unchanged_body_sha256": "76a7b0316c3c8c1612bd768c78565750bd31c61ca7f111ce15b70b7d93179be5"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.962243226113884,
+      "actual_source_world_sha256": "6c2244439bcd0fa2f7d45dc6691a46428a3fee382e99798571300a8055d8776e",
+      "source_host": 5828,
+      "source_id": 59656,
+      "source_rest_matrix": [
+        [
+          -0.14418155242338243,
+          0.9778374740201531,
+          -0.15180762280817706
+        ],
+        [
+          -0.43573993866110794,
+          0.07499921789961221,
+          0.8969424859878476
+        ],
+        [
+          0.8884494278215262,
+          0.19547120431493947,
+          0.41526933728276877
+        ]
+      ],
+      "source_unchanged_body_sha256": "3cae79a51c92a3463f14e2cc351cd217a0a406cec35d4a733d71185cd59f48b8"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.810108605786064,
+      "actual_source_world_sha256": "2030332b66e8c25e4b793bdff729f675afd7a06b10125d380f73bdfa9c5f7846",
+      "source_host": 5916,
+      "source_id": 59657,
+      "source_rest_matrix": [
+        [
+          0.41731889511127584,
+          -0.8440057489021189,
+          -0.33689647609210377
+        ],
+        [
+          0.873277709166044,
+          0.2698693785673001,
+          0.40565571755542373
+        ],
+        [
+          -0.2514577150473024,
+          -0.4634919787136265,
+          0.849672997812286
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.8127951154095788,
+      "actual_source_world_sha256": "8ab98899de2b54c36b1f6297ead6ea4728ce13ffd93f62e9d6b188c51aec0f3b",
+      "source_host": 6250,
+      "source_id": 59658,
+      "source_rest_matrix": [
+        [
+          -0.6482164620109042,
+          -0.574393100159813,
+          -0.49988797231666326
+        ],
+        [
+          0.6812611588246661,
+          -0.7307310139454118,
+          -0.043765497085987315
+        ],
+        [
+          -0.34014504531881573,
+          -0.3689237749821898,
+          0.8649835815771022
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.891106031504003,
+      "actual_source_world_sha256": "4b6439c495b7c5272bf1d4f51efbec888a8d189dc8bff65e3983d7190a341238",
+      "source_host": 6278,
+      "source_id": 59659,
+      "source_rest_matrix": [
+        [
+          0.5648584392063115,
+          0.6975569259282095,
+          -0.44085063087966214
+        ],
+        [
+          -0.7750703041779174,
+          0.2651442773121474,
+          -0.5735543006465643
+        ],
+        [
+          -0.2831977528847292,
+          0.6656672196362124,
+          0.6904246414076154
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.9050174715432139,
+      "actual_source_world_sha256": "17a122099d2c5fe370268843319757640117ffd83afab275c114ac579e4c37c3",
+      "source_host": 6366,
+      "source_id": 59660,
+      "source_rest_matrix": [
+        [
+          -0.6103524983208427,
+          -0.5808247367339291,
+          0.5386208805750736
+        ],
+        [
+          0.5049311873183614,
+          0.2386402364380715,
+          0.829515119588577
+        ],
+        [
+          -0.6103395152427669,
+          0.7782631063790337,
+          0.14762185943308395
+        ]
+      ],
+      "source_unchanged_body_sha256": "76a7b0316c3c8c1612bd768c78565750bd31c61ca7f111ce15b70b7d93179be5"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.9038470218483045,
+      "actual_source_world_sha256": "2e219f757e249e14fbacf5a2fbab29f03680210e55b53aa6332f6ec0f3197617",
+      "source_host": 6412,
+      "source_id": 59661,
+      "source_rest_matrix": [
+        [
+          0.06274708813742712,
+          0.6499047021736769,
+          0.7574210724708009
+        ],
+        [
+          -0.9959978027022598,
+          0.08917652813201357,
+          0.0059936501892065355
+        ],
+        [
+          -0.0636488801358228,
+          -0.754765807997994,
+          0.6528992228013379
+        ]
+      ],
+      "source_unchanged_body_sha256": "3cae79a51c92a3463f14e2cc351cd217a0a406cec35d4a733d71185cd59f48b8"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.8592823728322276,
+      "actual_source_world_sha256": "3b7fb1568620470f62d84173958be207c387f248700fcad9441f2edfe37cb9ca",
+      "source_host": 6480,
+      "source_id": 59662,
+      "source_rest_matrix": [
+        [
+          0.3464340976851975,
+          0.8134470570310653,
+          -0.46721226585840164
+        ],
+        [
+          0.8409835614706763,
+          -0.04865643550880225,
+          0.5388684446315957
+        ],
+        [
+          0.4156080669298184,
+          -0.5796002386913557,
+          -0.7009518514218955
+        ]
+      ],
+      "source_unchanged_body_sha256": "03e0b6b5725ca4e8346b16088243babd27abf229346d2de05f38d0ef481c88df"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.998990165141044,
+      "actual_source_world_sha256": "feeb919d4a2de1abbd36b14c251a30cc2c7d0db8b333076e69858ef74253da8d",
+      "source_host": 6820,
+      "source_id": 59663,
+      "source_rest_matrix": [
+        [
+          0.6843495980528759,
+          -0.21532699548342074,
+          0.6966347053233495
+        ],
+        [
+          0.6229976194712873,
+          0.6690965002260103,
+          -0.4051960507191719
+        ],
+        [
+          -0.37886619508472413,
+          0.7112975174998065,
+          0.5920441265823319
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.8806891767365731,
+      "actual_source_world_sha256": "534afe4972eb3ad4771ac6cd97b2b23d8c918466dee165ca259632235432c4a3",
+      "source_host": 6866,
+      "source_id": 59664,
+      "source_rest_matrix": [
+        [
+          -0.9819658233497173,
+          0.14905277555317628,
+          0.11630301747163048
+        ],
+        [
+          0.003069103662904964,
+          -0.6025206702487924,
+          0.7980973765936412
+        ],
+        [
+          0.1890336011819546,
+          0.7840612935369532,
+          0.5911972476266625
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.8286646981587076,
+      "actual_source_world_sha256": "00ba160e9e52b5a6ef7aeec54a63cc60894234df875e3ca8bca427ce33459c06",
+      "source_host": 6954,
+      "source_id": 59665,
+      "source_rest_matrix": [
+        [
+          0.7345381178923303,
+          0.5120096128963595,
+          0.4453087801345413
+        ],
+        [
+          -0.677131615568726,
+          0.5104009393171851,
+          0.5300789152017104
+        ],
+        [
+          0.044119480510090174,
+          -0.690895822426113,
+          0.7216068417037526
+        ]
+      ],
+      "source_unchanged_body_sha256": "76a7b0316c3c8c1612bd768c78565750bd31c61ca7f111ce15b70b7d93179be5"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.8123804785236582,
+      "actual_source_world_sha256": "19c0edf12bc46a0d373da3b88cf40fb64baacab241f0f937cc90e3e097cd3e42",
+      "source_host": 6982,
+      "source_id": 59666,
+      "source_rest_matrix": [
+        [
+          -0.08423222617127317,
+          -0.8005213402957624,
+          0.593355303174504
+        ],
+        [
+          0.9954988434234135,
+          -0.0416466475721368,
+          0.08513289310629718
+        ],
+        [
+          -0.04343943849634194,
+          0.5978554511561122,
+          0.8004260582377638
+        ]
+      ],
+      "source_unchanged_body_sha256": "3cae79a51c92a3463f14e2cc351cd217a0a406cec35d4a733d71185cd59f48b8"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.8010273923283611,
+      "actual_source_world_sha256": "340e38c97ea546dfc4a01aab54ea141c054bbda55de80f0c6fe5193f45818a40",
+      "source_host": 7070,
+      "source_id": 59667,
+      "source_rest_matrix": [
+        [
+          -0.6080965733737717,
+          0.695052161313478,
+          0.38356361989185045
+        ],
+        [
+          -0.7880411658155607,
+          -0.5869107396682733,
+          -0.18581416695745281
+        ],
+        [
+          0.09596706951412536,
+          -0.41525688039513936,
+          0.9046281251726412
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.782212473016934,
+      "actual_source_world_sha256": "632d732ad2b70f397e5c81cd874bde9a89de0557aa068f84ad6429deb5a204e5",
+      "source_host": 1152,
+      "source_id": 83128,
+      "source_rest_matrix": [
+        [
+          -0.11208955450438818,
+          -0.9886535334644855,
+          0.10000061269409838
+        ],
+        [
+          0.816643291689724,
+          -0.14898611722728444,
+          -0.5575812685265796
+        ],
+        [
+          0.5661533943280563,
+          0.01916579353236182,
+          0.8240770634164593
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.8126221932267026,
+      "actual_source_world_sha256": "d0daa7bd1124ea4f185d8928beacfa9d9aad2e5d2a971954de45c8ecaf9dbcb3",
+      "source_host": 1292,
+      "source_id": 83129,
+      "source_rest_matrix": [
+        [
+          0.021177665811579063,
+          0.9996804824369858,
+          -0.0137999820771048
+        ],
+        [
+          0.5490394863808971,
+          -9.342917787219046e-05,
+          0.8357964068273981
+        ],
+        [
+          0.8355280658753326,
+          -0.02527695206198839,
+          -0.548866037234116
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.9054271801297276,
+      "actual_source_world_sha256": "319888a9b6c6763d0f3780bf08a8f3b6e1a2aef941f80f07f1519d31e19504cb",
+      "source_host": 7388,
+      "source_id": 83132,
+      "source_rest_matrix": [
+        [
+          -0.7916431551792982,
+          -0.34082084975655796,
+          -0.507091967229795
+        ],
+        [
+          -0.3195289478482883,
+          0.9383587876170238,
+          -0.13184853881964406
+        ],
+        [
+          0.5207709346197535,
+          0.057653569474291955,
+          -0.8517474388468343
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.8328069873596499,
+      "actual_source_world_sha256": "55b2efb1d8314fd8e1ce53458469a1598714d06f65f6172a6421296b67a4bd7a",
+      "source_host": 7456,
+      "source_id": 83133,
+      "source_rest_matrix": [
+        [
+          0.5573103471641935,
+          0.06580675570608026,
+          0.8276923630475072
+        ],
+        [
+          -0.46427673016447085,
+          -0.8017502367905407,
+          0.37635578331427155
+        ],
+        [
+          0.6883693011541937,
+          -0.5940252761539293,
+          -0.4162711574427595
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.8226753184848191,
+      "actual_source_world_sha256": "2e3f2b883ed0710c92fc2ec916adcc5c01d3df2edca2654ce3225a50ca3bf2c4",
+      "source_host": 7523,
+      "source_id": 83134,
+      "source_rest_matrix": [
+        [
+          -0.3159142153536255,
+          0.34890107163927037,
+          0.8823073448331212
+        ],
+        [
+          0.9475909885033426,
+          0.06933296625847098,
+          0.3118721826278516
+        ],
+        [
+          0.04763955336441973,
+          0.934591344919677,
+          -0.352518780998216
+        ]
+      ],
+      "source_unchanged_body_sha256": "76a7b0316c3c8c1612bd768c78565750bd31c61ca7f111ce15b70b7d93179be5"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.7452132517293173,
+      "actual_source_world_sha256": "9a93fb11b385a41d858c8acb16efcc183e03cc2e469a1f4bc97d997bfdfcbe90",
+      "source_host": 7591,
+      "source_id": 83135,
+      "source_rest_matrix": [
+        [
+          -0.3899698104286236,
+          -0.49244903860803213,
+          0.7780857866124328
+        ],
+        [
+          -0.8623858935682268,
+          0.49154916146842503,
+          -0.12111974419647423
+        ],
+        [
+          -0.32282211437383673,
+          -0.7182432500439621,
+          -0.6163704375109925
+        ]
+      ],
+      "source_unchanged_body_sha256": "3cae79a51c92a3463f14e2cc351cd217a0a406cec35d4a733d71185cd59f48b8"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.1852966693871109,
+      "actual_source_world_sha256": "842691687e4c315398945f3eb76d82539c08e49b2504bb5d133c52520dac6893",
+      "source_host": 7639,
+      "source_id": 83136,
+      "source_rest_matrix": [
+        [
+          0.27772954531658056,
+          0.5624265249137523,
+          0.77880851544631
+        ],
+        [
+          0.3889079788212859,
+          -0.8071236614772218,
+          0.44418687406624796
+        ],
+        [
+          0.8784172605700477,
+          0.17952102706101855,
+          -0.44289425055600967
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.7577650490510438,
+      "actual_source_world_sha256": "c4218ba5e2791113d46eb7d47e0abeb9ef1f991ec5b9f0296cd5062d7d25934f",
+      "source_host": 7958,
+      "source_id": 83137,
+      "source_rest_matrix": [
+        [
+          0.9544948265450623,
+          -0.2761424965528905,
+          -0.11262747309714496
+        ],
+        [
+          0.2821360646781585,
+          0.958498891802418,
+          0.04097701088975028
+        ],
+        [
+          0.09663781406174941,
+          -0.07088861693582107,
+          0.9927919907424179
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.2278184215213308,
+      "actual_source_world_sha256": "04567fe4488c1a9f36f79010533fbc710e2e71cd60333fd9e5d25c61c3b29a44",
+      "source_host": 8025,
+      "source_id": 83138,
+      "source_rest_matrix": [
+        [
+          -0.9102948635370143,
+          -0.05873238858409365,
+          -0.40977282480581256
+        ],
+        [
+          -0.30682948474965566,
+          -0.5687602412869495,
+          0.7631300382107049
+        ],
+        [
+          -0.27788294065377417,
+          0.8204037386935886,
+          0.499718697700209
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.6470477141412708,
+      "actual_source_world_sha256": "b4b17cb3cf2a52cd25c60699eddb99e3b784e728908072516e55a4000c5a36c3",
+      "source_host": 8542,
+      "source_id": 83142,
+      "source_rest_matrix": [
+        [
+          -0.6161992621015271,
+          -0.31808547773655615,
+          0.7204998946832958
+        ],
+        [
+          0.7436178773395482,
+          -0.5363690136575363,
+          0.39917506646716566
+        ],
+        [
+          0.25948202613390825,
+          0.781747983714156,
+          0.5670442381968918
+        ]
+      ],
+      "source_unchanged_body_sha256": "bf37baa066c0518e17bb5d9de5364913f6bf73b890eb898cfde82644f253d154"
+    },
+    {
+      "actual_physical_scoped_target": true,
+      "actual_source_weight": 0.1276562055259767,
+      "actual_source_world_sha256": "3a5e27a495ae6345c47dfd2687211f1758e417c1b948e4802e52fae5b90629f0",
+      "source_host": 8610,
+      "source_id": 83143,
+      "source_rest_matrix": [
+        [
+          -0.3003609665993296,
+          0.7980006517247039,
+          0.5224732046626548
+        ],
+        [
+          -0.6703612929301245,
+          0.2130556890070257,
+          -0.7107904123739945
+        ],
+        [
+          -0.6785271009212293,
+          -0.563739508309192,
+          0.470955135959618
+        ]
+      ],
+      "source_unchanged_body_sha256": "af0416be1719578353196e54fb4ed8bd1536292b727becb4935aa3476cca2431"
+    }
+  ],
+  "actual_source_geometry_sha256": "e9e17fcf5d7b1b179034934d180c3754c8a06fab956bb8e7d2d41b494d026874",
+  "actual_source_grass_manifest_sha256": "852d6e6d5d285f4c355365d7c6f19e9cb9da50324e82547d4b572803ac1d76a2",
+  "actual_source_material_availability_sha256": "9fd57d5d231dfbc3da749d01410fe1e74b359f29f449ae0f66e542bd846ac6d8",
+  "actual_source_material_field_hashes": {
+    "physical_root_site": "ec059af2a3aca8b3141a3ff285d71ce487f6d812ed79002409f7a5880f0fdeea",
+    "source_axial_direction": "d8ad689b8ccb09b8f807f389286edf0e2755f72454885bce9efdd00d5de22f80",
+    "source_axis_birth": "5aabe3c07c67bca524c822a2d678d393d957126abcbc5e5f6b1606102bf339e7",
+    "source_axis_order": "4af2ea57488a4ba0fa9d50dd7704f40f0c7d39e0c311045f57beabeb0183a8eb",
+    "source_grain_projector_diag": "f4b572718b7f59261f828694780c61da9a98cd11b4cc872c5d41026930bfba50",
+    "source_grain_projector_offdiag": "26deb41c66393d1490cd973498df4feb111b1fdca812f0ed93d2e5f68dd5b722"
+  },
+  "actual_source_topology_hashes": {
+    "flat": "eb6124021c990159e63947d8b1af46b566d709110a5d741c56d477ce0ca66fbd",
+    "off": "39f7b930efd1ceb276293c0878477020da91ecd12bb843da42adc04baf8712dd",
+    "roles": "ce98bb9420b34b6eaab7c92f10395dce57ea596256fd130d9e2024a880dddfa3"
+  },
+  "schema": "anuxeve.ginkgo.dec28.actual_v6_0345_native_subset_source_composition",
+  "scope": "Actual V6 .345 source static 97 visible material-supported subset; two early unavailable old actors fully retained in source but non-display, 41 scoped physical targets and 56 other peers not globally qualified, earlier/later/continuous/whole collision and realistic art not certified."
+}

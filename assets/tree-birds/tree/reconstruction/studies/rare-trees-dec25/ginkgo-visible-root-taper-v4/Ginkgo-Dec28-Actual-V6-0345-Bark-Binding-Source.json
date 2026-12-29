@@ -1,0 +1,1195 @@
+{
+  "actual_bound_visible_rows": 32926,
+  "actual_current_geometry_bound_flow_stage_rows": [
+    {
+      "actual_current_visible_material_rows": 3580,
+      "actual_geometry_bound_modified_flow_rows": 3428,
+      "actual_new_visible_parent_inherited_rows": 0,
+      "actual_old_visible_material_rows": 3580,
+      "actual_source_birth": 0,
+      "axis": 0
+    },
+    {
+      "actual_current_visible_material_rows": 604,
+      "actual_geometry_bound_modified_flow_rows": 604,
+      "actual_new_visible_parent_inherited_rows": 0,
+      "actual_old_visible_material_rows": 604,
+      "actual_source_birth": 0.12,
+      "axis": 8
+    },
+    {
+      "actual_current_visible_material_rows": 60,
+      "actual_geometry_bound_modified_flow_rows": 60,
+      "actual_new_visible_parent_inherited_rows": 0,
+      "actual_old_visible_material_rows": 60,
+      "actual_source_birth": 0.36482777159390706,
+      "axis": 17
+    },
+    {
+      "actual_current_visible_material_rows": 620,
+      "actual_geometry_bound_modified_flow_rows": 620,
+      "actual_new_visible_parent_inherited_rows": 0,
+      "actual_old_visible_material_rows": 620,
+      "actual_source_birth": 0.33151780921067975,
+      "axis": 18
+    },
+    {
+      "actual_current_visible_material_rows": 60,
+      "actual_geometry_bound_modified_flow_rows": 60,
+      "actual_new_visible_parent_inherited_rows": 0,
+      "actual_old_visible_material_rows": 172,
+      "actual_source_birth": 0.4050024280968184,
+      "axis": 19
+    },
+    {
+      "actual_current_visible_material_rows": 220,
+      "actual_geometry_bound_modified_flow_rows": 220,
+      "actual_new_visible_parent_inherited_rows": 160,
+      "actual_old_visible_material_rows": 60,
+      "actual_source_birth": 0.4430380816273812,
+      "axis": 20
+    },
+    {
+      "actual_current_visible_material_rows": 60,
+      "actual_geometry_bound_modified_flow_rows": 60,
+      "actual_new_visible_parent_inherited_rows": 0,
+      "actual_old_visible_material_rows": 60,
+      "actual_source_birth": 0.4561447379532702,
+      "axis": 21
+    },
+    {
+      "actual_current_visible_material_rows": 60,
+      "actual_geometry_bound_modified_flow_rows": 60,
+      "actual_new_visible_parent_inherited_rows": 0,
+      "actual_old_visible_material_rows": 60,
+      "actual_source_birth": 0.4692278706477102,
+      "axis": 22
+    },
+    {
+      "actual_current_visible_material_rows": 60,
+      "actual_geometry_bound_modified_flow_rows": 60,
+      "actual_new_visible_parent_inherited_rows": 0,
+      "actual_old_visible_material_rows": 60,
+      "actual_source_birth": 0.4799786661987519,
+      "axis": 23
+    },
+    {
+      "actual_current_visible_material_rows": 60,
+      "actual_geometry_bound_modified_flow_rows": 60,
+      "actual_new_visible_parent_inherited_rows": 0,
+      "actual_old_visible_material_rows": 60,
+      "actual_source_birth": 0.5300211836939553,
+      "axis": 24
+    },
+    {
+      "actual_current_visible_material_rows": 215,
+      "actual_geometry_bound_modified_flow_rows": 215,
+      "actual_new_visible_parent_inherited_rows": 0,
+      "actual_old_visible_material_rows": 215,
+      "actual_source_birth": 0.5415854044569038,
+      "axis": 25
+    },
+    {
+      "actual_current_visible_material_rows": 60,
+      "actual_geometry_bound_modified_flow_rows": 60,
+      "actual_new_visible_parent_inherited_rows": 0,
+      "actual_old_visible_material_rows": 60,
+      "actual_source_birth": 0.5422677290379025,
+      "axis": 26
+    },
+    {
+      "actual_current_visible_material_rows": 60,
+      "actual_geometry_bound_modified_flow_rows": 60,
+      "actual_new_visible_parent_inherited_rows": 0,
+      "actual_old_visible_material_rows": 60,
+      "actual_source_birth": 0.5630922771279042,
+      "axis": 27
+    },
+    {
+      "actual_current_visible_material_rows": 60,
+      "actual_geometry_bound_modified_flow_rows": 60,
+      "actual_new_visible_parent_inherited_rows": 0,
+      "actual_old_visible_material_rows": 60,
+      "actual_source_birth": 0.5946702481249588,
+      "axis": 28
+    },
+    {
+      "actual_current_visible_material_rows": 191,
+      "actual_geometry_bound_modified_flow_rows": 191,
+      "actual_new_visible_parent_inherited_rows": 131,
+      "actual_old_visible_material_rows": 60,
+      "actual_source_birth": 0.6043800980431018,
+      "axis": 29
+    },
+    {
+      "actual_current_visible_material_rows": 60,
+      "actual_geometry_bound_modified_flow_rows": 60,
+      "actual_new_visible_parent_inherited_rows": 0,
+      "actual_old_visible_material_rows": 60,
+      "actual_source_birth": 0.5810670211861348,
+      "axis": 30
+    },
+    {
+      "actual_current_visible_material_rows": 201,
+      "actual_geometry_bound_modified_flow_rows": 201,
+      "actual_new_visible_parent_inherited_rows": 0,
+      "actual_old_visible_material_rows": 201,
+      "actual_source_birth": 0.609776887455543,
+      "axis": 31
+    },
+    {
+      "actual_current_visible_material_rows": 72,
+      "actual_geometry_bound_modified_flow_rows": 72,
+      "actual_new_visible_parent_inherited_rows": 72,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.6169525875664025,
+      "axis": 123
+    },
+    {
+      "actual_current_visible_material_rows": 74,
+      "actual_geometry_bound_modified_flow_rows": 74,
+      "actual_new_visible_parent_inherited_rows": 74,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.5959782771893383,
+      "axis": 124
+    },
+    {
+      "actual_current_visible_material_rows": 75,
+      "actual_geometry_bound_modified_flow_rows": 75,
+      "actual_new_visible_parent_inherited_rows": 75,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.5909739024562259,
+      "axis": 125
+    },
+    {
+      "actual_current_visible_material_rows": 52,
+      "actual_geometry_bound_modified_flow_rows": 52,
+      "actual_new_visible_parent_inherited_rows": 52,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.5960343422098353,
+      "axis": 126
+    },
+    {
+      "actual_current_visible_material_rows": 73,
+      "actual_geometry_bound_modified_flow_rows": 73,
+      "actual_new_visible_parent_inherited_rows": 73,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.6019205479141697,
+      "axis": 127
+    },
+    {
+      "actual_current_visible_material_rows": 63,
+      "actual_geometry_bound_modified_flow_rows": 63,
+      "actual_new_visible_parent_inherited_rows": 63,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.6751452971195246,
+      "axis": 128
+    },
+    {
+      "actual_current_visible_material_rows": 56,
+      "actual_geometry_bound_modified_flow_rows": 56,
+      "actual_new_visible_parent_inherited_rows": 56,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.6644620463006692,
+      "axis": 129
+    },
+    {
+      "actual_current_visible_material_rows": 64,
+      "actual_geometry_bound_modified_flow_rows": 64,
+      "actual_new_visible_parent_inherited_rows": 64,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.65239096606311,
+      "axis": 130
+    },
+    {
+      "actual_current_visible_material_rows": 74,
+      "actual_geometry_bound_modified_flow_rows": 74,
+      "actual_new_visible_parent_inherited_rows": 74,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7183594433720141,
+      "axis": 131
+    },
+    {
+      "actual_current_visible_material_rows": 48,
+      "actual_geometry_bound_modified_flow_rows": 14,
+      "actual_new_visible_parent_inherited_rows": 14,
+      "actual_old_visible_material_rows": 34,
+      "actual_source_birth": 0.7129250080091886,
+      "axis": 159
+    },
+    {
+      "actual_current_visible_material_rows": 50,
+      "actual_geometry_bound_modified_flow_rows": 14,
+      "actual_new_visible_parent_inherited_rows": 14,
+      "actual_old_visible_material_rows": 36,
+      "actual_source_birth": 0.7274224497490448,
+      "axis": 160
+    },
+    {
+      "actual_current_visible_material_rows": 58,
+      "actual_geometry_bound_modified_flow_rows": 14,
+      "actual_new_visible_parent_inherited_rows": 14,
+      "actual_old_visible_material_rows": 44,
+      "actual_source_birth": 0.6880805979609542,
+      "axis": 161
+    },
+    {
+      "actual_current_visible_material_rows": 76,
+      "actual_geometry_bound_modified_flow_rows": 14,
+      "actual_new_visible_parent_inherited_rows": 14,
+      "actual_old_visible_material_rows": 62,
+      "actual_source_birth": 0.7132877154520586,
+      "axis": 162
+    },
+    {
+      "actual_current_visible_material_rows": 50,
+      "actual_geometry_bound_modified_flow_rows": 14,
+      "actual_new_visible_parent_inherited_rows": 14,
+      "actual_old_visible_material_rows": 36,
+      "actual_source_birth": 0.7715582170465644,
+      "axis": 163
+    },
+    {
+      "actual_current_visible_material_rows": 65,
+      "actual_geometry_bound_modified_flow_rows": 14,
+      "actual_new_visible_parent_inherited_rows": 14,
+      "actual_old_visible_material_rows": 51,
+      "actual_source_birth": 0.8155074192322492,
+      "axis": 164
+    },
+    {
+      "actual_current_visible_material_rows": 66,
+      "actual_geometry_bound_modified_flow_rows": 66,
+      "actual_new_visible_parent_inherited_rows": 66,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7079256554428411,
+      "axis": 186
+    },
+    {
+      "actual_current_visible_material_rows": 66,
+      "actual_geometry_bound_modified_flow_rows": 66,
+      "actual_new_visible_parent_inherited_rows": 66,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7811510940353453,
+      "axis": 187
+    },
+    {
+      "actual_current_visible_material_rows": 50,
+      "actual_geometry_bound_modified_flow_rows": 50,
+      "actual_new_visible_parent_inherited_rows": 50,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8053269446867656,
+      "axis": 188
+    },
+    {
+      "actual_current_visible_material_rows": 70,
+      "actual_geometry_bound_modified_flow_rows": 70,
+      "actual_new_visible_parent_inherited_rows": 70,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7522723491357147,
+      "axis": 189
+    },
+    {
+      "actual_current_visible_material_rows": 56,
+      "actual_geometry_bound_modified_flow_rows": 56,
+      "actual_new_visible_parent_inherited_rows": 56,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8359421765136318,
+      "axis": 190
+    },
+    {
+      "actual_current_visible_material_rows": 68,
+      "actual_geometry_bound_modified_flow_rows": 68,
+      "actual_new_visible_parent_inherited_rows": 68,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8212843841473436,
+      "axis": 191
+    },
+    {
+      "actual_current_visible_material_rows": 56,
+      "actual_geometry_bound_modified_flow_rows": 56,
+      "actual_new_visible_parent_inherited_rows": 56,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8653748097864705,
+      "axis": 192
+    },
+    {
+      "actual_current_visible_material_rows": 52,
+      "actual_geometry_bound_modified_flow_rows": 52,
+      "actual_new_visible_parent_inherited_rows": 52,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8359343289864414,
+      "axis": 193
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7392475075201586,
+      "axis": 568
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.76666459572916,
+      "axis": 569
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.746338767393618,
+      "axis": 570
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.760713353048738,
+      "axis": 571
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7446836791788005,
+      "axis": 572
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7320962460995901,
+      "axis": 573
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7101150985765905,
+      "axis": 574
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7118350213389157,
+      "axis": 575
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7101648088452406,
+      "axis": 576
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7495303469285525,
+      "axis": 577
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7304081743867695,
+      "axis": 578
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.6941461370010956,
+      "axis": 579
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7377392495608418,
+      "axis": 580
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7513213036029607,
+      "axis": 581
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7689891237803822,
+      "axis": 582
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7337712735310971,
+      "axis": 583
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7271290258858191,
+      "axis": 584
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7130423207911205,
+      "axis": 585
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.6859552673342413,
+      "axis": 586
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7067202726443192,
+      "axis": 587
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7233169643756121,
+      "axis": 588
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7366104079027384,
+      "axis": 589
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.757760757606919,
+      "axis": 590
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7906701165087202,
+      "axis": 591
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8121304495230738,
+      "axis": 592
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.836173668581989,
+      "axis": 593
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.814080072101664,
+      "axis": 594
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7671862085221535,
+      "axis": 595
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7924215401659542,
+      "axis": 596
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8054208504799725,
+      "axis": 597
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7823078569993128,
+      "axis": 598
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8047025958701786,
+      "axis": 599
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7889581100119615,
+      "axis": 600
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.788123809991348,
+      "axis": 601
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8538672461085927,
+      "axis": 602
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8379084585169522,
+      "axis": 603
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8575649235603258,
+      "axis": 604
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8901761790430858,
+      "axis": 605
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8481805167231798,
+      "axis": 606
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 12,
+      "actual_new_visible_parent_inherited_rows": 12,
+      "actual_old_visible_material_rows": 12,
+      "actual_source_birth": 0.8242026528393395,
+      "axis": 717
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 12,
+      "actual_new_visible_parent_inherited_rows": 12,
+      "actual_old_visible_material_rows": 12,
+      "actual_source_birth": 0.8312081265820175,
+      "axis": 718
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 12,
+      "actual_new_visible_parent_inherited_rows": 12,
+      "actual_old_visible_material_rows": 12,
+      "actual_source_birth": 0.8652025910602782,
+      "axis": 719
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 12,
+      "actual_new_visible_parent_inherited_rows": 12,
+      "actual_old_visible_material_rows": 12,
+      "actual_source_birth": 0.8301236460532458,
+      "axis": 720
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 12,
+      "actual_new_visible_parent_inherited_rows": 12,
+      "actual_old_visible_material_rows": 12,
+      "actual_source_birth": 0.8718273861309406,
+      "axis": 721
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 12,
+      "actual_new_visible_parent_inherited_rows": 12,
+      "actual_old_visible_material_rows": 12,
+      "actual_source_birth": 0.8605637009039305,
+      "axis": 722
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 12,
+      "actual_new_visible_parent_inherited_rows": 12,
+      "actual_old_visible_material_rows": 12,
+      "actual_source_birth": 0.81931598120708,
+      "axis": 723
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 12,
+      "actual_new_visible_parent_inherited_rows": 12,
+      "actual_old_visible_material_rows": 12,
+      "actual_source_birth": 0.7964331625764214,
+      "axis": 724
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 12,
+      "actual_new_visible_parent_inherited_rows": 12,
+      "actual_old_visible_material_rows": 12,
+      "actual_source_birth": 0.8264153213259701,
+      "axis": 725
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 12,
+      "actual_new_visible_parent_inherited_rows": 12,
+      "actual_old_visible_material_rows": 12,
+      "actual_source_birth": 0.8444689640381573,
+      "axis": 726
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 12,
+      "actual_new_visible_parent_inherited_rows": 12,
+      "actual_old_visible_material_rows": 12,
+      "actual_source_birth": 0.81827623929885,
+      "axis": 727
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 12,
+      "actual_new_visible_parent_inherited_rows": 12,
+      "actual_old_visible_material_rows": 12,
+      "actual_source_birth": 0.8452747010236938,
+      "axis": 728
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 12,
+      "actual_new_visible_parent_inherited_rows": 12,
+      "actual_old_visible_material_rows": 12,
+      "actual_source_birth": 0.8826492997105024,
+      "axis": 729
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 12,
+      "actual_new_visible_parent_inherited_rows": 12,
+      "actual_old_visible_material_rows": 12,
+      "actual_source_birth": 0.8721530871100304,
+      "axis": 730
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 12,
+      "actual_new_visible_parent_inherited_rows": 12,
+      "actual_old_visible_material_rows": 12,
+      "actual_source_birth": 0.904966082557616,
+      "axis": 731
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 12,
+      "actual_new_visible_parent_inherited_rows": 12,
+      "actual_old_visible_material_rows": 12,
+      "actual_source_birth": 0.8878636794282085,
+      "axis": 732
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 12,
+      "actual_new_visible_parent_inherited_rows": 12,
+      "actual_old_visible_material_rows": 12,
+      "actual_source_birth": 0.9174192803813006,
+      "axis": 733
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 12,
+      "actual_new_visible_parent_inherited_rows": 12,
+      "actual_old_visible_material_rows": 12,
+      "actual_source_birth": 0.94,
+      "axis": 734
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 12,
+      "actual_new_visible_parent_inherited_rows": 12,
+      "actual_old_visible_material_rows": 12,
+      "actual_source_birth": 0.9388782558944632,
+      "axis": 735
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 12,
+      "actual_new_visible_parent_inherited_rows": 12,
+      "actual_old_visible_material_rows": 12,
+      "actual_source_birth": 0.94,
+      "axis": 736
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 12,
+      "actual_new_visible_parent_inherited_rows": 12,
+      "actual_old_visible_material_rows": 12,
+      "actual_source_birth": 0.94,
+      "axis": 737
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8016324232967633,
+      "axis": 821
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8230741067539553,
+      "axis": 822
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8686534097688533,
+      "axis": 823
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8844217580515015,
+      "axis": 824
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8924430267995527,
+      "axis": 825
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.9150565293321505,
+      "axis": 826
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.9316200824426958,
+      "axis": 827
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.9292543216742896,
+      "axis": 828
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.9010616279956487,
+      "axis": 829
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.94,
+      "axis": 830
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.94,
+      "axis": 831
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8442881226362954,
+      "axis": 832
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8474493225306458,
+      "axis": 833
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8736681900199946,
+      "axis": 834
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8923476763812465,
+      "axis": 835
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.9261568869285802,
+      "axis": 836
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.94,
+      "axis": 837
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.94,
+      "axis": 838
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.94,
+      "axis": 839
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.94,
+      "axis": 840
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.94,
+      "axis": 841
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.94,
+      "axis": 842
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.94,
+      "axis": 843
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.94,
+      "axis": 844
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.94,
+      "axis": 845
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.94,
+      "axis": 846
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.9303625761036123,
+      "axis": 847
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.94,
+      "axis": 848
+    },
+    {
+      "actual_current_visible_material_rows": 24,
+      "actual_geometry_bound_modified_flow_rows": 24,
+      "actual_new_visible_parent_inherited_rows": 24,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.94,
+      "axis": 849
+    },
+    {
+      "actual_current_visible_material_rows": 28,
+      "actual_geometry_bound_modified_flow_rows": 28,
+      "actual_new_visible_parent_inherited_rows": 28,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.5884595848796881,
+      "axis": 13032
+    },
+    {
+      "actual_current_visible_material_rows": 28,
+      "actual_geometry_bound_modified_flow_rows": 28,
+      "actual_new_visible_parent_inherited_rows": 28,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.5957951444110998,
+      "axis": 13033
+    },
+    {
+      "actual_current_visible_material_rows": 28,
+      "actual_geometry_bound_modified_flow_rows": 28,
+      "actual_new_visible_parent_inherited_rows": 28,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.6011510875658758,
+      "axis": 13034
+    },
+    {
+      "actual_current_visible_material_rows": 28,
+      "actual_geometry_bound_modified_flow_rows": 28,
+      "actual_new_visible_parent_inherited_rows": 28,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.604261137313162,
+      "axis": 13035
+    },
+    {
+      "actual_current_visible_material_rows": 28,
+      "actual_geometry_bound_modified_flow_rows": 28,
+      "actual_new_visible_parent_inherited_rows": 28,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.6207886974854299,
+      "axis": 13036
+    },
+    {
+      "actual_current_visible_material_rows": 28,
+      "actual_geometry_bound_modified_flow_rows": 14,
+      "actual_new_visible_parent_inherited_rows": 14,
+      "actual_old_visible_material_rows": 14,
+      "actual_source_birth": 0.6572042487303913,
+      "axis": 13063
+    },
+    {
+      "actual_current_visible_material_rows": 28,
+      "actual_geometry_bound_modified_flow_rows": 14,
+      "actual_new_visible_parent_inherited_rows": 14,
+      "actual_old_visible_material_rows": 14,
+      "actual_source_birth": 0.6983664866968158,
+      "axis": 13064
+    },
+    {
+      "actual_current_visible_material_rows": 28,
+      "actual_geometry_bound_modified_flow_rows": 14,
+      "actual_new_visible_parent_inherited_rows": 14,
+      "actual_old_visible_material_rows": 14,
+      "actual_source_birth": 0.7272401099390242,
+      "axis": 13065
+    },
+    {
+      "actual_current_visible_material_rows": 28,
+      "actual_geometry_bound_modified_flow_rows": 14,
+      "actual_new_visible_parent_inherited_rows": 14,
+      "actual_old_visible_material_rows": 14,
+      "actual_source_birth": 0.7183577793396994,
+      "axis": 13066
+    },
+    {
+      "actual_current_visible_material_rows": 28,
+      "actual_geometry_bound_modified_flow_rows": 14,
+      "actual_new_visible_parent_inherited_rows": 14,
+      "actual_old_visible_material_rows": 14,
+      "actual_source_birth": 0.7505673281230159,
+      "axis": 13067
+    },
+    {
+      "actual_current_visible_material_rows": 28,
+      "actual_geometry_bound_modified_flow_rows": 14,
+      "actual_new_visible_parent_inherited_rows": 14,
+      "actual_old_visible_material_rows": 14,
+      "actual_source_birth": 0.7282054240232112,
+      "axis": 13068
+    },
+    {
+      "actual_current_visible_material_rows": 28,
+      "actual_geometry_bound_modified_flow_rows": 14,
+      "actual_new_visible_parent_inherited_rows": 14,
+      "actual_old_visible_material_rows": 14,
+      "actual_source_birth": 0.723175630369407,
+      "axis": 13069
+    },
+    {
+      "actual_current_visible_material_rows": 28,
+      "actual_geometry_bound_modified_flow_rows": 28,
+      "actual_new_visible_parent_inherited_rows": 28,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7502943451493292,
+      "axis": 13082
+    },
+    {
+      "actual_current_visible_material_rows": 28,
+      "actual_geometry_bound_modified_flow_rows": 28,
+      "actual_new_visible_parent_inherited_rows": 28,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.7535666888043336,
+      "axis": 13083
+    },
+    {
+      "actual_current_visible_material_rows": 28,
+      "actual_geometry_bound_modified_flow_rows": 28,
+      "actual_new_visible_parent_inherited_rows": 28,
+      "actual_old_visible_material_rows": 0,
+      "actual_source_birth": 0.8179338021736223,
+      "axis": 13084
+    }
+  ],
+  "actual_current_source_projector_projection_error": 3.308996920914353e-08,
+  "actual_current_source_projector_trace_error": 4.470348358154297e-08,
+  "actual_material_availability_source_sha256": "9fd57d5d231dfbc3da749d01410fe1e74b359f29f449ae0f66e542bd846ac6d8",
+  "actual_new_visible_material_rows": 3668,
+  "actual_new_visible_parent_source_bindings": 3668,
+  "actual_original_bark_flow_rows_unchanged": 520592,
+  "actual_previous_material_source_sha256": "04b55bbc0713eb5f308e10786c381ce514c80c3f658a83790b5a80e0bb148007",
+  "actual_protected_original_root_base_field_rows": 1622,
+  "actual_v6_source_key_sha256": "e9e17fcf5d7b1b179034934d180c3754c8a06fab956bb8e7d2d41b494d026874",
+  "actual_visible_source_rows": 32926,
+  "members": {
+    "AxisBirth.f32le": {
+      "bytes": 2119960,
+      "sha256": "5aabe3c07c67bca524c822a2d678d393d957126abcbc5e5f6b1606102bf339e7"
+    },
+    "Flow.f32le": {
+      "bytes": 6359880,
+      "sha256": "d8ad689b8ccb09b8f807f389286edf0e2755f72454885bce9efdd00d5de22f80"
+    },
+    "GrainProjectorDiagonal.f32le": {
+      "bytes": 6359880,
+      "sha256": "f4b572718b7f59261f828694780c61da9a98cd11b4cc872c5d41026930bfba50"
+    },
+    "GrainProjectorOffDiagonal.f32le": {
+      "bytes": 6359880,
+      "sha256": "26deb41c66393d1490cd973498df4feb111b1fdca812f0ed93d2e5f68dd5b722"
+    },
+    "RootSite.f32le": {
+      "bytes": 2119960,
+      "sha256": "ec059af2a3aca8b3141a3ff285d71ce487f6d812ed79002409f7a5880f0fdeea"
+    },
+    "SourceOrder.f32le": {
+      "bytes": 2119960,
+      "sha256": "4af2ea57488a4ba0fa9d50dd7704f40f0c7d39e0c311045f57beabeb0183a8eb"
+    }
+  },
+  "schema": "anuxeve.ginkgo.dec28.actual_v6_0345_geometry_bound_bark_material",
+  "scope": "Actual current V6 material geometry and original material hierarchy; preserve exact root/low support field and all existing source clocks, new dormant material inherited from actual parent. No full contact, native, or artistic source acceptance."
+}

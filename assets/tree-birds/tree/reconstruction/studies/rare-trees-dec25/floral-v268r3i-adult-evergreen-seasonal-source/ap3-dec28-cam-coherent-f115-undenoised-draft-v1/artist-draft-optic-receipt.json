@@ -1,0 +1,58 @@
+{
+  "actual_camera_matrix": [
+    0.9602497220039368,
+    -0.04611004516482353,
+    0.2753077745437622,
+    0.861125111579895,
+    0.27914243936538696,
+    0.1586185246706009,
+    -0.9470584392547607,
+    -2.699949026107788,
+    -5.876326092391082e-09,
+    0.9862626791000366,
+    0.16518466174602509,
+    0.9590566158294678,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "artist_source_contract_sha256": "6ba9f07dea580deb159f0d898794fbabfc7cd4e2060b0a84691880d82bdd060b",
+  "dimensions": [
+    384,
+    682
+  ],
+  "draft_undenoised": true,
+  "identical_denoised_optic_claim": false,
+  "native_receipt_sha256": "eef9b6202f391136c210ad16c30833b0fb1c08dd83de1bbbee0b78ac55e6eb50",
+  "native_source_sha256": "14f70c8b9ddd9200383131e7499654257531f821042460fb6c22f20d4306a4f5",
+  "not_full_lifecycle_master": true,
+  "optical_review_pending": true,
+  "pixel_bytes": 543102,
+  "pixel_sha256": "ea1e86badb6f7361479d630ddfdfb5ca04c59193dc42519ef1bcefd25f712dfb",
+  "samples": 24,
+  "source_camera_fit": {
+    "actual_input_point_count": 157108,
+    "lens_mm": 43.0,
+    "location": [
+      0.861125111579895,
+      -2.699949026107788,
+      0.9590566158294678
+    ],
+    "max_normalized_horizontal": 0.8373870361177608,
+    "max_normalized_vertical": 0.6041875506033285,
+    "resolution": [
+      384,
+      682
+    ],
+    "sensor_height_mm": 24.0,
+    "target": [
+      0.052897002547979355,
+      0.08035542070865631,
+      0.47411972284317017
+    ]
+  },
+  "source_frame": 115,
+  "source_proof_sha256": "e9d221c05dc83c597a5686ed156c2494a2d4a90952374c5631b9a315dd391306",
+  "species": "camellia-japonica"
+}
