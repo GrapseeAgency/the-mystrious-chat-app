@@ -1,0 +1,1642 @@
+{
+  "actual_donor_rows": [
+    {
+      "actual_axis": "x",
+      "actual_body_terminal_shift_m": [
+        0.0,
+        0.0007133178989317465,
+        -0.0077883935551673915
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02198135794031651,
+        0.01678477737489683,
+        0.008409467980641813
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V0-Petiole-x-m30.f64le",
+      "actual_curved_vertex_sha256": "734eb3970cb1c68a4073c708ed12e7c9bc644b4c48f1dd935e3619330844a70c",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 1543,
+      "actual_max_radius_change_m": 1.0299920638612292e-18,
+      "actual_max_rigid_body_roundtrip_m": 1.3877787807814457e-17,
+      "actual_min_changed_petiole_double_area_m2": 9.472948874565324e-08,
+      "actual_original_and_current_small_vein_face_count": 45,
+      "actual_original_source_face_sha256": "b8d6567b38dde2896c064c96151063e829ed7227eff475945b720f389c2046fd",
+      "actual_original_source_vertex_sha256": "d938499258ce605d29b6c89f562646a185fbdc525a8b06cdbc303af1cbea3100",
+      "actual_source_body_vertex_count": 10752,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02198135794031651,
+        0.01678477737489683,
+        0.008409467980641808
+      ],
+      "actual_source_variant": 0,
+      "actual_tip_bend_degrees": -30.0
+    },
+    {
+      "actual_axis": "x",
+      "actual_body_terminal_shift_m": [
+        0.0,
+        0.0007561221129585086,
+        -0.004642270020363646
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02198135794031651,
+        0.016784777374896826,
+        0.008409467980641808
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V0-Petiole-x-m18.f64le",
+      "actual_curved_vertex_sha256": "24c01e93fc781a395b544f60e911c2935b30da42b7adea08ffbc10b399a3073b",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 1306,
+      "actual_max_radius_change_m": 9.215718466126788e-19,
+      "actual_max_rigid_body_roundtrip_m": 2.7755575615628914e-17,
+      "actual_min_changed_petiole_double_area_m2": 9.472948874565246e-08,
+      "actual_original_and_current_small_vein_face_count": 45,
+      "actual_original_source_face_sha256": "b8d6567b38dde2896c064c96151063e829ed7227eff475945b720f389c2046fd",
+      "actual_original_source_vertex_sha256": "d938499258ce605d29b6c89f562646a185fbdc525a8b06cdbc303af1cbea3100",
+      "actual_source_body_vertex_count": 10752,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02198135794031651,
+        0.01678477737489683,
+        0.008409467980641808
+      ],
+      "actual_source_variant": 0,
+      "actual_tip_bend_degrees": -18.0
+    },
+    {
+      "actual_axis": "x",
+      "actual_body_terminal_shift_m": [
+        0.0,
+        -0.001695408367929363,
+        0.004351232868715817
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02198135794031651,
+        0.01678477737489683,
+        0.00840946798064181
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V0-Petiole-x-18.f64le",
+      "actual_curved_vertex_sha256": "fa7cf97ee853f15588d9197587bb19028d686b39585ff9038fd01c2345906327",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 1052,
+      "actual_max_radius_change_m": 9.215718466126788e-19,
+      "actual_max_rigid_body_roundtrip_m": 2.7755575615628914e-17,
+      "actual_min_changed_petiole_double_area_m2": 9.472948874565338e-08,
+      "actual_original_and_current_small_vein_face_count": 45,
+      "actual_original_source_face_sha256": "b8d6567b38dde2896c064c96151063e829ed7227eff475945b720f389c2046fd",
+      "actual_original_source_vertex_sha256": "d938499258ce605d29b6c89f562646a185fbdc525a8b06cdbc303af1cbea3100",
+      "actual_source_body_vertex_count": 10752,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02198135794031651,
+        0.01678477737489683,
+        0.008409467980641808
+      ],
+      "actual_source_variant": 0,
+      "actual_tip_bend_degrees": 18.0
+    },
+    {
+      "actual_axis": "x",
+      "actual_body_terminal_shift_m": [
+        0.0,
+        -0.0033002079416360533,
+        0.006987986382851462
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02198135794031651,
+        0.01678477737489683,
+        0.008409467980641808
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V0-Petiole-x-30.f64le",
+      "actual_curved_vertex_sha256": "267fa32d7713d0a7377a6941f5b4cec0617564da1f5f2619ccfa18f1cf59c715",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 1080,
+      "actual_max_radius_change_m": 1.1384122811097797e-18,
+      "actual_max_rigid_body_roundtrip_m": 1.3877787807814457e-17,
+      "actual_min_changed_petiole_double_area_m2": 9.472948874565342e-08,
+      "actual_original_and_current_small_vein_face_count": 45,
+      "actual_original_source_face_sha256": "b8d6567b38dde2896c064c96151063e829ed7227eff475945b720f389c2046fd",
+      "actual_original_source_vertex_sha256": "d938499258ce605d29b6c89f562646a185fbdc525a8b06cdbc303af1cbea3100",
+      "actual_source_body_vertex_count": 10752,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02198135794031651,
+        0.01678477737489683,
+        0.008409467980641808
+      ],
+      "actual_source_variant": 0,
+      "actual_tip_bend_degrees": 30.0
+    },
+    {
+      "actual_axis": "z",
+      "actual_body_terminal_shift_m": [
+        0.007388189969009427,
+        -0.0012934450213521603,
+        5.421010862427522e-20
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02198135794031651,
+        0.01678477737489683,
+        0.008409467980641806
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V0-Petiole-z-m30.f64le",
+      "actual_curved_vertex_sha256": "1bfc54e98af2533dc20bdbf0b4d345fbdf6e65f95fcb091a4a62b0b321991188",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 838,
+      "actual_max_radius_change_m": 8.131516293641283e-19,
+      "actual_max_rigid_body_roundtrip_m": 1.3877787807814457e-17,
+      "actual_min_changed_petiole_double_area_m2": 9.47294887456522e-08,
+      "actual_original_and_current_small_vein_face_count": 45,
+      "actual_original_source_face_sha256": "b8d6567b38dde2896c064c96151063e829ed7227eff475945b720f389c2046fd",
+      "actual_original_source_vertex_sha256": "d938499258ce605d29b6c89f562646a185fbdc525a8b06cdbc303af1cbea3100",
+      "actual_source_body_vertex_count": 10752,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02198135794031651,
+        0.01678477737489683,
+        0.008409467980641808
+      ],
+      "actual_source_variant": 0,
+      "actual_tip_bend_degrees": -30.0
+    },
+    {
+      "actual_axis": "z",
+      "actual_body_terminal_shift_m": [
+        0.004496751444539732,
+        -0.0004696431274854307,
+        -3.7947076036992655e-19
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02198135794031651,
+        0.01678477737489683,
+        0.008409467980641806
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V0-Petiole-z-m18.f64le",
+      "actual_curved_vertex_sha256": "b8b1ac96fe3d496ca50105ae498a1f9f2b43ff45614dc71311ad6ef0108ebb52",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 1082,
+      "actual_max_radius_change_m": 1.0299920638612292e-18,
+      "actual_max_rigid_body_roundtrip_m": 1.3877787807814457e-17,
+      "actual_min_changed_petiole_double_area_m2": 9.472948874565153e-08,
+      "actual_original_and_current_small_vein_face_count": 45,
+      "actual_original_source_face_sha256": "b8d6567b38dde2896c064c96151063e829ed7227eff475945b720f389c2046fd",
+      "actual_original_source_vertex_sha256": "d938499258ce605d29b6c89f562646a185fbdc525a8b06cdbc303af1cbea3100",
+      "actual_source_body_vertex_count": 10752,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02198135794031651,
+        0.01678477737489683,
+        0.008409467980641808
+      ],
+      "actual_source_variant": 0,
+      "actual_tip_bend_degrees": -18.0
+    },
+    {
+      "actual_axis": "z",
+      "actual_body_terminal_shift_m": [
+        -0.004496751444539732,
+        -0.0004696431274854307,
+        -3.7947076036992655e-19
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02198135794031651,
+        0.01678477737489683,
+        0.008409467980641806
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V0-Petiole-z-18.f64le",
+      "actual_curved_vertex_sha256": "5548c0e8790fa05955091bc56074d64b8a1d8d59355f6cc85724a04242d1622a",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 1099,
+      "actual_max_radius_change_m": 1.0299920638612292e-18,
+      "actual_max_rigid_body_roundtrip_m": 1.3877787807814457e-17,
+      "actual_min_changed_petiole_double_area_m2": 9.472948874565338e-08,
+      "actual_original_and_current_small_vein_face_count": 45,
+      "actual_original_source_face_sha256": "b8d6567b38dde2896c064c96151063e829ed7227eff475945b720f389c2046fd",
+      "actual_original_source_vertex_sha256": "d938499258ce605d29b6c89f562646a185fbdc525a8b06cdbc303af1cbea3100",
+      "actual_source_body_vertex_count": 10752,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02198135794031651,
+        0.01678477737489683,
+        0.008409467980641808
+      ],
+      "actual_source_variant": 0,
+      "actual_tip_bend_degrees": 18.0
+    },
+    {
+      "actual_axis": "z",
+      "actual_body_terminal_shift_m": [
+        -0.007388189969009427,
+        -0.0012934450213521603,
+        5.421010862427522e-20
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02198135794031651,
+        0.01678477737489683,
+        0.008409467980641806
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V0-Petiole-z-30.f64le",
+      "actual_curved_vertex_sha256": "933dacb2d00b5a4be8bd0bb3e788f62bb23052d939bef0a3f6c590d640cde872",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 1150,
+      "actual_max_radius_change_m": 8.131516293641283e-19,
+      "actual_max_rigid_body_roundtrip_m": 1.3877787807814457e-17,
+      "actual_min_changed_petiole_double_area_m2": 9.472948874565188e-08,
+      "actual_original_and_current_small_vein_face_count": 45,
+      "actual_original_source_face_sha256": "b8d6567b38dde2896c064c96151063e829ed7227eff475945b720f389c2046fd",
+      "actual_original_source_vertex_sha256": "d938499258ce605d29b6c89f562646a185fbdc525a8b06cdbc303af1cbea3100",
+      "actual_source_body_vertex_count": 10752,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02198135794031651,
+        0.01678477737489683,
+        0.008409467980641808
+      ],
+      "actual_source_variant": 0,
+      "actual_tip_bend_degrees": 30.0
+    },
+    {
+      "actual_axis": "x",
+      "actual_body_terminal_shift_m": [
+        0.0,
+        0.0006008444188141601,
+        -0.008430844856820387
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02375783022290368,
+        0.018207008307924957,
+        0.009048288444389018
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V1-Petiole-x-m30.f64le",
+      "actual_curved_vertex_sha256": "00d9f9eb67fcc7f194d485d487581278c5d153da0820974b0297fa3b0541730b",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 886,
+      "actual_max_radius_change_m": 1.3010426069826053e-18,
+      "actual_max_rigid_body_roundtrip_m": 1.3877787807814457e-17,
+      "actual_min_changed_petiole_double_area_m2": 2.7132844503977773e-08,
+      "actual_original_and_current_small_vein_face_count": 32,
+      "actual_original_source_face_sha256": "5a36f4fa0c33cf151ec6ae1874d036378f978f2e9e280abaa2b912d61ea49c50",
+      "actual_original_source_vertex_sha256": "ed43f5a3c619fcf59181633adea2055664b7584fecd3f5b32d0e6f700f54f7de",
+      "actual_source_body_vertex_count": 10554,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02375783022290368,
+        0.01820700830792496,
+        0.009048288444389015
+      ],
+      "actual_source_variant": 1,
+      "actual_tip_bend_degrees": -30.0
+    },
+    {
+      "actual_axis": "x",
+      "actual_body_terminal_shift_m": [
+        0.0,
+        0.0007152835801336882,
+        -0.005033291885106232
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02375783022290368,
+        0.018207008307924957,
+        0.009048288444389017
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V1-Petiole-x-m18.f64le",
+      "actual_curved_vertex_sha256": "78a161b9b0b76234302665c6bf309535bd5770bd7a7e101ec5f26653d0e24150",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 884,
+      "actual_max_radius_change_m": 1.0299920638612292e-18,
+      "actual_max_rigid_body_roundtrip_m": 2.7755575615628914e-17,
+      "actual_min_changed_petiole_double_area_m2": 2.7132844503975047e-08,
+      "actual_original_and_current_small_vein_face_count": 32,
+      "actual_original_source_face_sha256": "5a36f4fa0c33cf151ec6ae1874d036378f978f2e9e280abaa2b912d61ea49c50",
+      "actual_original_source_vertex_sha256": "ed43f5a3c619fcf59181633adea2055664b7584fecd3f5b32d0e6f700f54f7de",
+      "actual_source_body_vertex_count": 10554,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02375783022290368,
+        0.01820700830792496,
+        0.009048288444389015
+      ],
+      "actual_source_variant": 1,
+      "actual_tip_bend_degrees": -18.0
+    },
+    {
+      "actual_axis": "x",
+      "actual_body_terminal_shift_m": [
+        0.0,
+        -0.0017362469007541834,
+        0.004742254733458402
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02375783022290368,
+        0.018207008307924957,
+        0.009048288444389018
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V1-Petiole-x-18.f64le",
+      "actual_curved_vertex_sha256": "88aae4e318e1d6704c3f7c513efafd29efe8835f2b9ca175d9502a03685664cf",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 944,
+      "actual_max_radius_change_m": 1.0299920638612292e-18,
+      "actual_max_rigid_body_roundtrip_m": 2.7755575615628914e-17,
+      "actual_min_changed_petiole_double_area_m2": 2.7132844503974203e-08,
+      "actual_original_and_current_small_vein_face_count": 32,
+      "actual_original_source_face_sha256": "5a36f4fa0c33cf151ec6ae1874d036378f978f2e9e280abaa2b912d61ea49c50",
+      "actual_original_source_vertex_sha256": "ed43f5a3c619fcf59181633adea2055664b7584fecd3f5b32d0e6f700f54f7de",
+      "actual_source_body_vertex_count": 10554,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02375783022290368,
+        0.01820700830792496,
+        0.009048288444389015
+      ],
+      "actual_source_variant": 1,
+      "actual_tip_bend_degrees": 18.0
+    },
+    {
+      "actual_axis": "x",
+      "actual_body_terminal_shift_m": [
+        0.0,
+        -0.003412681421753626,
+        0.007630437684504456
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02375783022290368,
+        0.01820700830792496,
+        0.009048288444389018
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V1-Petiole-x-30.f64le",
+      "actual_curved_vertex_sha256": "8ccecf3b6ff8d14f90bf41dcd2a25a07c8cc465a7b3d43e17207bf6dea06101e",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 924,
+      "actual_max_radius_change_m": 1.1926223897340549e-18,
+      "actual_max_rigid_body_roundtrip_m": 1.3877787807814457e-17,
+      "actual_min_changed_petiole_double_area_m2": 2.7132844503975196e-08,
+      "actual_original_and_current_small_vein_face_count": 32,
+      "actual_original_source_face_sha256": "5a36f4fa0c33cf151ec6ae1874d036378f978f2e9e280abaa2b912d61ea49c50",
+      "actual_original_source_vertex_sha256": "ed43f5a3c619fcf59181633adea2055664b7584fecd3f5b32d0e6f700f54f7de",
+      "actual_source_body_vertex_count": 10554,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02375783022290368,
+        0.01820700830792496,
+        0.009048288444389015
+      ],
+      "actual_source_variant": 1,
+      "actual_tip_bend_degrees": 30.0
+    },
+    {
+      "actual_axis": "z",
+      "actual_body_terminal_shift_m": [
+        0.008030641270662421,
+        -0.0014059185014697329,
+        1.3552527156068805e-19
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02375783022290368,
+        0.018207008307924957,
+        0.009048288444389018
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V1-Petiole-z-m30.f64le",
+      "actual_curved_vertex_sha256": "6bf2144bb1fbd3e6f0b89982bf2033cae1193b895226d0fe1542d34572394e0b",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 719,
+      "actual_max_radius_change_m": 1.3552527156068805e-18,
+      "actual_max_rigid_body_roundtrip_m": 1.3877787807814457e-17,
+      "actual_min_changed_petiole_double_area_m2": 2.7132844503974276e-08,
+      "actual_original_and_current_small_vein_face_count": 32,
+      "actual_original_source_face_sha256": "5a36f4fa0c33cf151ec6ae1874d036378f978f2e9e280abaa2b912d61ea49c50",
+      "actual_original_source_vertex_sha256": "ed43f5a3c619fcf59181633adea2055664b7584fecd3f5b32d0e6f700f54f7de",
+      "actual_source_body_vertex_count": 10554,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02375783022290368,
+        0.01820700830792496,
+        0.009048288444389015
+      ],
+      "actual_source_variant": 1,
+      "actual_tip_bend_degrees": -30.0
+    },
+    {
+      "actual_axis": "z",
+      "actual_body_terminal_shift_m": [
+        0.0048877733092823165,
+        -0.000510481660310251,
+        -2.981555974335137e-19
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02375783022290368,
+        0.018207008307924957,
+        0.009048288444389013
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V1-Petiole-z-m18.f64le",
+      "actual_curved_vertex_sha256": "db99463071e0dd266e6ca3acac422ce498e7a5e149e8f8b06bc28327160b1476",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 931,
+      "actual_max_radius_change_m": 9.215718466126788e-19,
+      "actual_max_rigid_body_roundtrip_m": 1.3877787807814457e-17,
+      "actual_min_changed_petiole_double_area_m2": 2.7132844503973766e-08,
+      "actual_original_and_current_small_vein_face_count": 32,
+      "actual_original_source_face_sha256": "5a36f4fa0c33cf151ec6ae1874d036378f978f2e9e280abaa2b912d61ea49c50",
+      "actual_original_source_vertex_sha256": "ed43f5a3c619fcf59181633adea2055664b7584fecd3f5b32d0e6f700f54f7de",
+      "actual_source_body_vertex_count": 10554,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02375783022290368,
+        0.01820700830792496,
+        0.009048288444389015
+      ],
+      "actual_source_variant": 1,
+      "actual_tip_bend_degrees": -18.0
+    },
+    {
+      "actual_axis": "z",
+      "actual_body_terminal_shift_m": [
+        -0.0048877733092823165,
+        -0.000510481660310251,
+        -2.981555974335137e-19
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02375783022290368,
+        0.018207008307924957,
+        0.009048288444389013
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V1-Petiole-z-18.f64le",
+      "actual_curved_vertex_sha256": "6dbaefda1935cbf81b33a15b4e4f286510847864ad585578958c6fa51380ea73",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 856,
+      "actual_max_radius_change_m": 9.215718466126788e-19,
+      "actual_max_rigid_body_roundtrip_m": 2.7755575615628914e-17,
+      "actual_min_changed_petiole_double_area_m2": 2.7132844503979768e-08,
+      "actual_original_and_current_small_vein_face_count": 32,
+      "actual_original_source_face_sha256": "5a36f4fa0c33cf151ec6ae1874d036378f978f2e9e280abaa2b912d61ea49c50",
+      "actual_original_source_vertex_sha256": "ed43f5a3c619fcf59181633adea2055664b7584fecd3f5b32d0e6f700f54f7de",
+      "actual_source_body_vertex_count": 10554,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02375783022290368,
+        0.01820700830792496,
+        0.009048288444389015
+      ],
+      "actual_source_variant": 1,
+      "actual_tip_bend_degrees": 18.0
+    },
+    {
+      "actual_axis": "z",
+      "actual_body_terminal_shift_m": [
+        -0.008030641270662421,
+        -0.0014059185014697329,
+        1.3552527156068805e-19
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02375783022290368,
+        0.018207008307924957,
+        0.009048288444389018
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V1-Petiole-z-30.f64le",
+      "actual_curved_vertex_sha256": "f3b133fec7e536a94e9ddc2192a29eeec306a3722601139e99adb7ed601f3e00",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 812,
+      "actual_max_radius_change_m": 1.3552527156068805e-18,
+      "actual_max_rigid_body_roundtrip_m": 1.3877787807814457e-17,
+      "actual_min_changed_petiole_double_area_m2": 2.7132844503975186e-08,
+      "actual_original_and_current_small_vein_face_count": 32,
+      "actual_original_source_face_sha256": "5a36f4fa0c33cf151ec6ae1874d036378f978f2e9e280abaa2b912d61ea49c50",
+      "actual_original_source_vertex_sha256": "ed43f5a3c619fcf59181633adea2055664b7584fecd3f5b32d0e6f700f54f7de",
+      "actual_source_body_vertex_count": 10554,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02375783022290368,
+        0.01820700830792496,
+        0.009048288444389015
+      ],
+      "actual_source_variant": 1,
+      "actual_tip_bend_degrees": 30.0
+    },
+    {
+      "actual_axis": "x",
+      "actual_body_terminal_shift_m": [
+        0.0,
+        0.00044619338365248923,
+        -0.009314215396593252
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02621479347430217,
+        0.02016669411492247,
+        0.009935970665070121
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V2-Petiole-x-m30.f64le",
+      "actual_curved_vertex_sha256": "11c89d3da4135171b8d85f1c0879a6f2e1c88be1c867d1f44675eee6590e9c94",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 831,
+      "actual_max_radius_change_m": 1.4094628242311558e-18,
+      "actual_max_rigid_body_roundtrip_m": 1.3877787807814457e-17,
+      "actual_min_changed_petiole_double_area_m2": 2.775196059658955e-08,
+      "actual_original_and_current_small_vein_face_count": 8,
+      "actual_original_source_face_sha256": "dd2b56b5a2532b08212baeaa5bb87a435a3a93a38371b190d1741cee5d7786ca",
+      "actual_original_source_vertex_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+      "actual_source_body_vertex_count": 10460,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02621479347430217,
+        0.02016669411492247,
+        0.009935970665070123
+      ],
+      "actual_source_variant": 2,
+      "actual_tip_bend_degrees": -30.0
+    },
+    {
+      "actual_axis": "x",
+      "actual_body_terminal_shift_m": [
+        0.0,
+        0.0006591305974995645,
+        -0.005570946949127286
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02621479347430217,
+        0.020166694114922463,
+        0.009935970665070126
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V2-Petiole-x-m18.f64le",
+      "actual_curved_vertex_sha256": "ada0d2e1995c9a5fd4a09598848433ff4ed6ff846a18a181fbd50c0b33f2acc3",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 823,
+      "actual_max_radius_change_m": 9.75781955236954e-19,
+      "actual_max_rigid_body_roundtrip_m": 2.7755575615628914e-17,
+      "actual_min_changed_petiole_double_area_m2": 2.7751960596590616e-08,
+      "actual_original_and_current_small_vein_face_count": 8,
+      "actual_original_source_face_sha256": "dd2b56b5a2532b08212baeaa5bb87a435a3a93a38371b190d1741cee5d7786ca",
+      "actual_original_source_vertex_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+      "actual_source_body_vertex_count": 10460,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02621479347430217,
+        0.02016669411492247,
+        0.009935970665070123
+      ],
+      "actual_source_variant": 2,
+      "actual_tip_bend_degrees": -18.0
+    },
+    {
+      "actual_axis": "x",
+      "actual_body_terminal_shift_m": [
+        0.0,
+        -0.001792399883388314,
+        0.005279909797479458
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02621479347430217,
+        0.020166694114922466,
+        0.009935970665070123
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V2-Petiole-x-18.f64le",
+      "actual_curved_vertex_sha256": "ab99887a9ad51e4325b3a72859c436eb7cc76a1d2dc915f6c59805b4d8b2c880",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 821,
+      "actual_max_radius_change_m": 7.589415207398531e-19,
+      "actual_max_rigid_body_roundtrip_m": 2.7755575615628914e-17,
+      "actual_min_changed_petiole_double_area_m2": 2.7751960596590725e-08,
+      "actual_original_and_current_small_vein_face_count": 8,
+      "actual_original_source_face_sha256": "dd2b56b5a2532b08212baeaa5bb87a435a3a93a38371b190d1741cee5d7786ca",
+      "actual_original_source_vertex_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+      "actual_source_body_vertex_count": 10460,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02621479347430217,
+        0.02016669411492247,
+        0.009935970665070123
+      ],
+      "actual_source_variant": 2,
+      "actual_tip_bend_degrees": 18.0
+    },
+    {
+      "actual_axis": "x",
+      "actual_body_terminal_shift_m": [
+        0.0,
+        -0.0035673324569153037,
+        0.00851380822427732
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02621479347430217,
+        0.020166694114922466,
+        0.009935970665070123
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V2-Petiole-x-30.f64le",
+      "actual_curved_vertex_sha256": "d67eeb77581ec5e9c510e0f2f6887f2b3664c97d1e1399b5185ea068523cbb21",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 834,
+      "actual_max_radius_change_m": 1.0842021724855044e-18,
+      "actual_max_rigid_body_roundtrip_m": 1.3877787807814457e-17,
+      "actual_min_changed_petiole_double_area_m2": 2.7751960596585858e-08,
+      "actual_original_and_current_small_vein_face_count": 8,
+      "actual_original_source_face_sha256": "dd2b56b5a2532b08212baeaa5bb87a435a3a93a38371b190d1741cee5d7786ca",
+      "actual_original_source_vertex_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+      "actual_source_body_vertex_count": 10460,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02621479347430217,
+        0.02016669411492247,
+        0.009935970665070123
+      ],
+      "actual_source_variant": 2,
+      "actual_tip_bend_degrees": 30.0
+    },
+    {
+      "actual_axis": "z",
+      "actual_body_terminal_shift_m": [
+        0.008914011810435288,
+        -0.0015605695366314037,
+        5.421010862427522e-20
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02621479347430217,
+        0.02016669411492247,
+        0.009935970665070123
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V2-Petiole-z-m30.f64le",
+      "actual_curved_vertex_sha256": "ba8959c5cc3329e5d861256806d5ba390d3819612bacf30a8202ac706ca757fd",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 695,
+      "actual_max_radius_change_m": 2.168404344971009e-18,
+      "actual_max_rigid_body_roundtrip_m": 1.3877787807814457e-17,
+      "actual_min_changed_petiole_double_area_m2": 2.7751960596593544e-08,
+      "actual_original_and_current_small_vein_face_count": 8,
+      "actual_original_source_face_sha256": "dd2b56b5a2532b08212baeaa5bb87a435a3a93a38371b190d1741cee5d7786ca",
+      "actual_original_source_vertex_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+      "actual_source_body_vertex_count": 10460,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02621479347430217,
+        0.02016669411492247,
+        0.009935970665070123
+      ],
+      "actual_source_variant": 2,
+      "actual_tip_bend_degrees": -30.0
+    },
+    {
+      "actual_axis": "z",
+      "actual_body_terminal_shift_m": [
+        0.005425428373303372,
+        -0.0005666346429443747,
+        -3.7947076036992655e-19
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02621479347430217,
+        0.020166694114922466,
+        0.009935970665070125
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V2-Petiole-z-m18.f64le",
+      "actual_curved_vertex_sha256": "8d7ecb70796b1979d8cb241276a46525540b6b583e15913ae1996c7974a7b9bc",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 775,
+      "actual_max_radius_change_m": 8.673617379884035e-19,
+      "actual_max_rigid_body_roundtrip_m": 2.7755575615628914e-17,
+      "actual_min_changed_petiole_double_area_m2": 2.7751960596588476e-08,
+      "actual_original_and_current_small_vein_face_count": 8,
+      "actual_original_source_face_sha256": "dd2b56b5a2532b08212baeaa5bb87a435a3a93a38371b190d1741cee5d7786ca",
+      "actual_original_source_vertex_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+      "actual_source_body_vertex_count": 10460,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02621479347430217,
+        0.02016669411492247,
+        0.009935970665070123
+      ],
+      "actual_source_variant": 2,
+      "actual_tip_bend_degrees": -18.0
+    },
+    {
+      "actual_axis": "z",
+      "actual_body_terminal_shift_m": [
+        -0.005425428373303372,
+        -0.0005666346429443747,
+        -3.7947076036992655e-19
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02621479347430217,
+        0.020166694114922466,
+        0.009935970665070125
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V2-Petiole-z-18.f64le",
+      "actual_curved_vertex_sha256": "7a39da2550280908c0a71c983aa81f1ddce04e6692ba6707e64be700aebeab1c",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 757,
+      "actual_max_radius_change_m": 9.75781955236954e-19,
+      "actual_max_rigid_body_roundtrip_m": 2.7755575615628914e-17,
+      "actual_min_changed_petiole_double_area_m2": 2.7751960596587288e-08,
+      "actual_original_and_current_small_vein_face_count": 8,
+      "actual_original_source_face_sha256": "dd2b56b5a2532b08212baeaa5bb87a435a3a93a38371b190d1741cee5d7786ca",
+      "actual_original_source_vertex_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+      "actual_source_body_vertex_count": 10460,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02621479347430217,
+        0.02016669411492247,
+        0.009935970665070123
+      ],
+      "actual_source_variant": 2,
+      "actual_tip_bend_degrees": 18.0
+    },
+    {
+      "actual_axis": "z",
+      "actual_body_terminal_shift_m": [
+        -0.008914011810435288,
+        -0.0015605695366314037,
+        5.421010862427522e-20
+      ],
+      "actual_curved_segment_lengths_m": [
+        0.02621479347430217,
+        0.02016669411492247,
+        0.009935970665070123
+      ],
+      "actual_curved_source_file": "Ginkgo-Short-Fan-V2-Petiole-z-30.f64le",
+      "actual_curved_vertex_sha256": "7a1e9efe70c977631754684977afed4e353550fc2e2f58d98262a1520a3f5216",
+      "actual_held_strict_nonincident_pairs": [],
+      "actual_local_changed_nonincident_source_pairs": 741,
+      "actual_max_radius_change_m": 1.1926223897340549e-18,
+      "actual_max_rigid_body_roundtrip_m": 1.3877787807814457e-17,
+      "actual_min_changed_petiole_double_area_m2": 2.7751960596589855e-08,
+      "actual_original_and_current_small_vein_face_count": 8,
+      "actual_original_source_face_sha256": "dd2b56b5a2532b08212baeaa5bb87a435a3a93a38371b190d1741cee5d7786ca",
+      "actual_original_source_vertex_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+      "actual_source_body_vertex_count": 10460,
+      "actual_source_ring_vertex_ids": [
+        [
+          534,
+          535,
+          536,
+          537,
+          538
+        ],
+        [
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        [
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553
+        ]
+      ],
+      "actual_source_root_vertex_ids": [
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "actual_source_segment_lengths_m": [
+        0.02621479347430217,
+        0.02016669411492247,
+        0.009935970665070123
+      ],
+      "actual_source_variant": 2,
+      "actual_tip_bend_degrees": 30.0
+    }
+  ],
+  "actual_held_rows": [],
+  "actual_prior_held_all_face_area_source_sha256": "7ec5e2a248f0ca9b012e8d8c336ebd4b63284b02ef03ac4b0de58eb107ec55a6",
+  "actual_source_canonical_sha256": "98993badcc218bac8908558f60e1c1fb3629692c05e06b037e48b294f9bc3e29",
+  "actual_source_relief_sha256": "a11c65784f7d9b1607d6dcab9fd08bb52dc7433bc7bda15ded0749860150ec90",
+  "schema": "anuxeve.ginkgo.dec29.actual_short_fan_petiolar_curve_donors",
+  "scope": "True original physical welded petiole progressive three-segment material bend; original root byte exact, original centerline segment lengths and cross-section radii preserved, entire blade+attached vein relief rigid, unchanged topology, same authored source dimensions. Changed-only strict nonincident local donor contact; actual individual host/peer native/optic/lifecycle separate."
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "anuxeve.native-custody-summary.v1",
+  "species": "Eucalyptus deglupta",
+  "actual_scope": "V7381 alternate living-cortex material on original same-date f423; V7382 independent stock exact verification passed; initial V7381 reopen timeout preserved; matched optic pending; no lifecycle or artistic acceptance. These hashes reference actual local native work, NOT published native bytes.",
+  "exact_local_files": [
+    {
+      "path": "euc-dec29-v7381-typed-broad-living-cortex-native-v1/Eucalyptus-V738-Actual-Broad-Living-Cortex-F423.blend",
+      "bytes": 42703671,
+      "sha256": "7a848fcc5cca0398b6653d9e8dd1968d22993fd909f13401bd47f926e07b88df"
+    },
+    {
+      "path": "euc-dec29-v7381-typed-broad-living-cortex-native-v1/material-author-seal.json",
+      "bytes": 317876,
+      "sha256": "efebfdc574080307adfd0b786e78df141f9d7e7ce554d0580ca63adb07b7c2ff"
+    },
+    {
+      "path": "euc-dec29-v7381-typed-broad-living-cortex-native-v1/material-author.log",
+      "bytes": 249296,
+      "sha256": "57a81d0602416e96daaf35429ae4fc06755d941492c368ee19c7f8fbf114a833"
+    },
+    {
+      "path": "euc-dec29-v7381-typed-broad-living-cortex-native-v1/material-reopen.log",
+      "bytes": 3665,
+      "sha256": "8e124fff62fe89fc6cd701e2af6414a8d1155bff6f62cdad6c1cf68198303c12"
+    },
+    {
+      "path": "euc-dec29-v7382-efficient-exact-stock-v1/material-reopen-seal.json",
+      "bytes": 301283,
+      "sha256": "b8f154e636047068620a07d12c2120951b666c0000ac400c1a40158f698823dd"
+    },
+    {
+      "path": "euc-dec29-v7382-efficient-exact-stock-v1/material-reopen.log",
+      "bytes": 234713,
+      "sha256": "b1d4e387fad3d8c12a39f505efd79241595cdf7e2316090985437e018b3f0ca3"
+    }
+  ]
+}

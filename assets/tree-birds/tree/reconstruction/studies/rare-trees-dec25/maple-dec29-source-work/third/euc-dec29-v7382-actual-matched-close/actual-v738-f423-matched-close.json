@@ -1,0 +1,53 @@
+{
+  "actual_author_seal_sha256": "efebfdc574080307adfd0b786e78df141f9d7e7ce554d0580ca63adb07b7c2ff",
+  "actual_baseline_stock_sha256": "53540dbbd6bdce9e5f9c0597ea418cb330d531ac9cdb15ca8745d14bf6f1d70e",
+  "actual_camera_matrix": [
+    [
+      0.9682143330574036,
+      -0.049456316977739334,
+      0.2451837956905365,
+      1.0499999523162842
+    ],
+    [
+      0.2501220107078552,
+      0.1914438009262085,
+      -0.9490986466407776,
+      -3.5999999046325684
+    ],
+    [
+      5.758952426049291e-09,
+      0.9802567958831787,
+      0.1977287381887436,
+      4.449999809265137
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "actual_camera_name": "Detail \u00b7 trunk sheets and fine dry lips",
+  "actual_clock": {
+    "Day": 203.0,
+    "Wind": 0.58,
+    "Years": 27.5
+  },
+  "actual_denoising": false,
+  "actual_exposure": 0.4000000059604645,
+  "actual_frame": 423,
+  "actual_image_bytes": 688688,
+  "actual_image_sha256": "02051b48329c8b814e6d96f01fe96cc87d2fe912fa3ca52032456bea439cca5b",
+  "actual_independent_reopen_seal_sha256": "b8f154e636047068620a07d12c2120951b666c0000ac400c1a40158f698823dd",
+  "actual_material_master_sha256": "7a848fcc5cca0398b6653d9e8dd1968d22993fd909f13401bd47f926e07b88df",
+  "actual_native_render_completed": true,
+  "actual_ortho_scale": 2.8399999141693115,
+  "actual_render_size": [
+    432,
+    832
+  ],
+  "actual_samples": 8,
+  "actual_seed": 579,
+  "art_accepted": false,
+  "scope": "Actual V738 alternate mature cortex same-camera f423 close, no denoise; not full lifecycle/artist acceptance"
+}

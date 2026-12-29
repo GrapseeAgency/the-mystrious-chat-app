@@ -1,0 +1,88 @@
+{
+  "scope": "Actual original physical leaflet lower/upper surface assignment correction, immutable V5 donor geometry and exact source partition, all source clocks old preserved. New crown pigment exposure proxy derives real overhead leaf positions and source gates; illustration not empirical measured leaf reflectance/light. Native/optic and complete mature form held.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-bipinnate-leaf-donors-v5/fresh-silk-mature-bipinnate-leaf-donors.npz": "43cd810e756e7b5c5f3bad2173a645c23fb18a4465e082d4bf8e337295f76f85",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-bipinnate-leaf-donors-v5/fresh-silk-mature-bipinnate-leaf-donors-receipt.json": "aedc3f1b96f3d290b3d577efc7a2ad41c37408ca33d3745a17f73acdbfe86aab",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-leaf-instancing-partition-v1/fresh-silk-mature-leaf-instancing-partition-source.npz": "0cf2581967b60fd42c3dcbe01844de931ae2411f63897e6aed592a231093b83a",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-fresh-adult-nonterminal-canopy-recovery-v1/fresh-silk-adult-nonterminal-canopy-recovery.npz": "ad700a65fc7444913b0e5d035188068df70ca4a44bd9be68d4bbc6639e122e7d"
+  },
+  "actual_source_pass": true,
+  "actual_source_actor_count": 2850,
+  "actual_fresh_actual_lower_face_count": 60672,
+  "actual_total_actor_lower_face_exposure_by_shared_donor": true,
+  "actual_rows": [
+    {
+      "variant": 2,
+      "actual_leaflet_count": 640,
+      "actual_upper_face_count": 10240,
+      "actual_lower_face_count": 10240,
+      "actual_upper_surface_area_m2": 0.005090635269880295,
+      "actual_lower_surface_area_m2": 0.005089620128273964,
+      "actual_unchanged_distal_geometry_hash": "218701d175d9a62da71829208e6820ad349ad4b0ddb635632718a69cead2d69b",
+      "actual_unchanged_distal_triangle_hash": "ccbac6cb0a61659131af042339b3b529eda53348c02bc90408d0287b75534ad8",
+      "actual_root_source_material_exact": true
+    },
+    {
+      "variant": 3,
+      "actual_leaflet_count": 960,
+      "actual_upper_face_count": 15360,
+      "actual_lower_face_count": 15360,
+      "actual_upper_surface_area_m2": 0.0064523713663220406,
+      "actual_lower_surface_area_m2": 0.006450938992202282,
+      "actual_unchanged_distal_geometry_hash": "b235f08ff72591a60a07232305b45e42ecc7043a75385d6aab5c99cdd5c2728c",
+      "actual_unchanged_distal_triangle_hash": "dba9e70e9bb4c61350510bfedb9ca9e89be3b63abdba455403efa322a5abf0c2",
+      "actual_root_source_material_exact": true
+    },
+    {
+      "variant": 4,
+      "actual_leaflet_count": 608,
+      "actual_upper_face_count": 9728,
+      "actual_lower_face_count": 9728,
+      "actual_upper_surface_area_m2": 0.013288713991641998,
+      "actual_lower_surface_area_m2": 0.013287093490362167,
+      "actual_unchanged_distal_geometry_hash": "185df64c0cab17697119a22e5c1f15857c7e8285e0d0dd30ad7ab722d95f16bd",
+      "actual_unchanged_distal_triangle_hash": "760034cd55127e3adf119803d7fed4187b6e8428feb4b8378e5e4790e256dca9",
+      "actual_root_source_material_exact": true
+    },
+    {
+      "variant": 5,
+      "actual_leaflet_count": 864,
+      "actual_upper_face_count": 13824,
+      "actual_lower_face_count": 13824,
+      "actual_upper_surface_area_m2": 0.007051049266010523,
+      "actual_lower_surface_area_m2": 0.007049699313938618,
+      "actual_unchanged_distal_geometry_hash": "a8b19a8315687d07338249f8e2ff2789c8f55953e3e114b6210bdf39c0191692",
+      "actual_unchanged_distal_triangle_hash": "1b64d8ff1a141fae3993c59f74551961011a3d7ca22ce9883b77d8bc5dd5ae09",
+      "actual_root_source_material_exact": true
+    },
+    {
+      "variant": 6,
+      "actual_leaflet_count": 720,
+      "actual_upper_face_count": 11520,
+      "actual_lower_face_count": 11520,
+      "actual_upper_surface_area_m2": 0.007739106193184853,
+      "actual_lower_surface_area_m2": 0.0077377925626933575,
+      "actual_unchanged_distal_geometry_hash": "c75d3f94315db79aeccfbca92630df03de9fbb4ff129423264656b09c5053dde",
+      "actual_unchanged_distal_triangle_hash": "1f0599ebdcb2e006d1188377f803e15126ea308b1507f23b41af2a4a5248f2f3",
+      "actual_root_source_material_exact": true
+    }
+  ],
+  "actual_archive_sha256": "bdd770b5c17c0e79eee166e2e3d493436398f23c5ddafe2aa8725cad4b33a90d",
+  "actual_archive_bytes": 249601,
+  "actual_array_hashes": {
+    "donor_2_distal_material_indices": "519cfd082b8316a0bd862c4a30ce098b8be6101021bba94e3247f9f16c7409cc",
+    "donor_2_actual_lower_face_indices_distal": "cfdc6a27ba1c594cd0c1a709bf22f87ba9b5c51fe096e77cff61e1524f05c9e9",
+    "donor_3_distal_material_indices": "ae58f0da1b28431bcfe7428b618d44453ef02c8c10f885abe0e196ba766f01eb",
+    "donor_3_actual_lower_face_indices_distal": "d2cffe2049fa233767701cfb0ec8ab7fe2410dafaca8e56595e37eed99752cb6",
+    "donor_4_distal_material_indices": "267b71607b53e2d51d63c4be76e2d211e5b24c96cd7fdb9986f33737b37c1b9f",
+    "donor_4_actual_lower_face_indices_distal": "83c912752ed1748166decdceced4ae17bdd4eb74253b1838a5ec30eadeee1eb0",
+    "donor_5_distal_material_indices": "38fedce999546841992d74a6627ba73b5dface1e85c4e8932816ed00c463af37",
+    "donor_5_actual_lower_face_indices_distal": "7581ca20f0df4b7cd291f95c4f8618e03b740b05f28960c90b08e9692d47cd42",
+    "donor_6_distal_material_indices": "13ef6dcf3802c685634ce22590989f561c0a1cedfb15be5664b8f879cdf534ed",
+    "donor_6_actual_lower_face_indices_distal": "b1ebd7e1491b7e79d51f4d94896af4cf0a70b9a77c1acb9f3c212bbe172a91fb",
+    "source_frames": "3b844822047a0c5fc07c4e9347c9b5e3e4e2d75b07b1a214e8bf4d9a820ecb80",
+    "actual_source_actor_ids": "e6d4976b22328dc8d3cf19c8e283806a9e8c024d5ca2dc8f3bc0fd8a0a45193c",
+    "actual_crown_exposure_proxy": "7887133f67e3b6974037662d96ebcbd2440df4cd28c1a7f0d0261728927a9875",
+    "actual_actor_leaf_pigment_multiplier": "29689b7f4a0f34082569ed02be4cff29327aa2ed9fcfecd1161406ac16eac5ef"
+  }
+}
