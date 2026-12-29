@@ -1,0 +1,11 @@
+{
+  "actualExit": 124,
+  "actualResultFileExists": false,
+  "actualStdout": [
+    "INTERVAL_FAN 0 2218187 0"
+  ],
+  "actualWallLimitSeconds": 15,
+  "kind": "Actual source continuous fixed original SAT axis projection interval computation held at unchanged 15s; fan0 stdout only, no full receipt",
+  "nativeStarted": false,
+  "sourceSHA256": "db9aed22cfc77802c132c9eefc9d1b7dfc9f3e50fcfcfaf2c6b862b0ec2deff9"
+}

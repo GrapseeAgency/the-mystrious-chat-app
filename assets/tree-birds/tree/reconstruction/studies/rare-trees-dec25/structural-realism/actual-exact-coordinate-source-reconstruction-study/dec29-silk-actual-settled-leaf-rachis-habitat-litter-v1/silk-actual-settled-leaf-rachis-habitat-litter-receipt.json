@@ -1,0 +1,65 @@
+{
+  "scope": "Actual mature Albizia original donor closed paired leaflet lamina and rachis fragments; exact geometry rigid placement and both actual terrain fans 0.15mm corner clearance. Two separate prospective older prior-season settled habitat and new current original donor release+2 source-phase candidates; full detached flight and precise settlement response explicitly held. Real grass and actual low tree broad separation, stable peer separation, no source geometry altered. Native/art held.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-fresh-adult-nonterminal-canopy-recovery-v1/fresh-silk-adult-nonterminal-canopy-recovery.npz": "ad700a65fc7444913b0e5d035188068df70ca4a44bd9be68d4bbc6639e122e7d",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-complete-adult-seasonal-source-assembly-v3/fresh-silk-complete-adult-seasonal-source-assembly.npz": "2e07498581d99240b83be56bc81f0987ebae4f6ad33a14f9aeee4972164aff32",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-asymmetric-root-two-qualified-collars-v1/silk-asymmetric-root-two-qualified-collars.npz": "c330250d7b414dfe1fc6d16d5deab538112c42a7e65fd2a26cc6e92a4e5c9a87",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-asymmetric-root-two-qualified-collars-contacts-v1/silk-asymmetric-root-two-qualified-collars-contact-receipt.json": "a6b00f6ec460a6ac72f801f714c89f46c9d708e9e8cae292cfd3be614c6de320",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-graded-patchy-herbaceous-habitat-v1/fresh-silk-mature-graded-patchy-habitat.npz": "d14e3730d43abb7f987dd32c7678ce62bd3500cb85bc9b26eecf1ed820fbc7ae",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-graded-patchy-herbaceous-habitat-v1/fresh-silk-mature-graded-patchy-habitat-receipt.json": "7a76ad32ed8e380cbfd939a62f0eb8f28530893ed9a605e4e216910b58aee663",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-bipinnate-leaf-donors-v5/fresh-silk-mature-bipinnate-leaf-donors.npz": "43cd810e756e7b5c5f3bad2173a645c23fb18a4465e082d4bf8e337295f76f85"
+  },
+  "actual_source_pass": true,
+  "actual_old_previous_season_prospective_fragment_count": 700,
+  "actual_new_original_abscission_candidate_count": 1050,
+  "actual_litter_fragment_count": 1750,
+  "actual_rachis_count": 169,
+  "actual_rejected_location_candidates": {
+    "old low wood/root broad enclosure": 91,
+    "actual stable grass broad separation": 198,
+    "actual settled peer broad separation": 184
+  },
+  "actual_selected_rows": [
+    {
+      "actual_source_frame": 451.0,
+      "actual_older_settled_fragments": 700,
+      "actual_new_abscission_settled_candidates": 0,
+      "actual_min_all_fragment_corner_clearance_m": 0.00014999999999999736
+    },
+    {
+      "actual_source_frame": 553.0,
+      "actual_older_settled_fragments": 700,
+      "actual_new_abscission_settled_candidates": 0,
+      "actual_min_all_fragment_corner_clearance_m": 0.00014999999999999736
+    },
+    {
+      "actual_source_frame": 650.0,
+      "actual_older_settled_fragments": 700,
+      "actual_new_abscission_settled_candidates": 315,
+      "actual_min_all_fragment_corner_clearance_m": 0.00014999999999999736
+    },
+    {
+      "actual_source_frame": 738.0,
+      "actual_older_settled_fragments": 700,
+      "actual_new_abscission_settled_candidates": 1050,
+      "actual_min_all_fragment_corner_clearance_m": 0.00014999999999999736
+    },
+    {
+      "actual_source_frame": 840.0,
+      "actual_older_settled_fragments": 700,
+      "actual_new_abscission_settled_candidates": 1050,
+      "actual_min_all_fragment_corner_clearance_m": 0.00014999999999999736
+    }
+  ],
+  "actual_archive_sha256": "d2b1e04a6469cafd5a2f9b204eb0fcff8e968c2d31c20a2f5091d65688b2ecd8",
+  "actual_archive_bytes": 3279075,
+  "actual_array_hashes": {
+    "source_frames": "3b844822047a0c5fc07c4e9347c9b5e3e4e2d75b07b1a214e8bf4d9a820ecb80",
+    "actual_litter_vertices": "7a3c80fe34274c8e48191e7c6a8fa2ad091ddefdccb612fb74b661b914c134c8",
+    "actual_litter_triangles": "22ab737f91cbf6488ff21ad2a526a5e88d8239811a4f3d74d7d774e924d43087",
+    "actual_litter_fragment_vertex_offsets": "d54fc730dd8b69623f0f00f6e11b646ad955b5858286a9a710cd4f3e29f20599",
+    "actual_litter_actor_rows": "973cfac1dd12f5e3768e7b88efced1172cb7465d0bc81bb68dd4610b7a66348a",
+    "actual_litter_fragment_linear_color": "69df3802e8669988b8c37f73b1b2b1792d3fd843b2c576a3593f95251d9736b5",
+    "actual_litter_settled_gate": "0fa0e3923c12cb1b9bb28a55e78c9a0ec57da66c91b368b2144807e24f2ad683"
+  }
+}

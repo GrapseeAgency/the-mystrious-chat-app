@@ -1,0 +1,49 @@
+{
+  "actualOtherRootAndChronologyHoldsPreserved": true,
+  "actualPreviousContinuousCertificateTimeoutPreserved": true,
+  "actualPriorHalfdateStrictAndOrientationPreserved": true,
+  "actualRelativeAxisConservativeBroadNotOriginalPredicateChange": true,
+  "actualRows": [
+    {
+      "actualCertifiedPhysicalSeparationIntervals": 2218187,
+      "actualContinuousLinearPairIntervalCandidates": 2218187,
+      "actualHeldPairs": [],
+      "actualMaxDepth": 0,
+      "actualMinCertifiedSeparationMarginBeyondOriginalEpsM": 1.7247414554988432e-10,
+      "actualOriginalAxisCertified": 68053,
+      "actualOriginalPredicateMidpointSampleCount": 4254,
+      "actualRelativeCoordinateBroadCertified": 2150134,
+      "actualRelativeCoordinateMinimumMarginM": 1.6413900741463288e-10,
+      "actualRequiredSubdivisionIntervalTests": 68053,
+      "fan": 0,
+      "held": false
+    },
+    {
+      "actualCertifiedPhysicalSeparationIntervals": 2229274,
+      "actualContinuousLinearPairIntervalCandidates": 2229274,
+      "actualHeldPairs": [],
+      "actualMaxDepth": 0,
+      "actualMinCertifiedSeparationMarginBeyondOriginalEpsM": 7.972611142391681e-10,
+      "actualOriginalAxisCertified": 75373,
+      "actualOriginalPredicateMidpointSampleCount": 4188,
+      "actualRelativeCoordinateBroadCertified": 2153901,
+      "actualRelativeCoordinateMinimumMarginM": 1.2351599668346544e-09,
+      "actualRequiredSubdivisionIntervalTests": 75373,
+      "fan": 1,
+      "held": false
+    }
+  ],
+  "kind": "Actual continuous real-linear source root00/04/05 conservative physical separation over all half-frame intervals, relative-coordinate conservative broad bounds, fixed original SAT axis family and endpoint linear projection. Any unresolved candidate retained. Float32/native wind and other roots/intervals not claimed.",
+  "nativeStarted": false,
+  "pins": [
+    "2dd3f6d074163e2e1cf62afdfee2b18cd063b256e37f1573779051275c957bc4",
+    "e58e441c500774108a58c5b54a2e4bf8401228641a5f0c504a9f4e4d7e173e4e",
+    "1050d236f77d320b64bc0a0dd14c6bc737d11e3979ff746dff31c37b6834799d",
+    "83ff3554ccfe1c412cd17aa6fd21d9897a35f738af226b53afaeec9840c7739c",
+    "e60986cba72f53044b19c5055b1706d68779668f1833d5751cb6ca3b83a3ec06",
+    "27f488e816a8ed856edd75bcc8c176397e1227d194157abd35c70495c4f1390d",
+    "47b83afec8c20bdbd8b390dbe828465383e1d226d836a984dfdb48a454399723",
+    "2759821719817e61caa96adbfcccd6ecbf421c8103fd5c6151a92c036d33b590",
+    "dbc32c1563ec38f58cfd90803de648e82f52addaedee26d815753c85eca14002"
+  ]
+}

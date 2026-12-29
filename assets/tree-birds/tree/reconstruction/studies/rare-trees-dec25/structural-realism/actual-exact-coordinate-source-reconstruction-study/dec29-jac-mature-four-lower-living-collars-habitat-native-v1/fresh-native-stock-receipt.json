@@ -1,0 +1,85 @@
+{
+  "scope": "Independent actual four lower collars and root habitat source stock; no save/render or art acceptance.",
+  "actual_fresh_native_stock_pass": true,
+  "actual_master_sha256": "a54c77b4cbdbe4b0d1b916139f7681a91fef60d02fa5026b3abbb718acdb5806",
+  "actual_author_receipt_sha256": "a2464ab6be76922b0ec9a12abf72bef584bd665c8c384c7e73ae61df84620e36",
+  "actual_root_collar_source_sha256": "5727f0bf01cde0393203afe713a2f6833fcbc7fb280e048f339914d1da9f66d1",
+  "actual_root_collar_contact_receipt_sha256": "35c35354464f1a184b82a3135b385ade9bad4acdffd96c49ed1aedff498f8ea4",
+  "actual_root_collar_material_sha256": "1504f3a06f8d9c8bcf9e80919ab316be9b1e8b9f959f6fe745b715ea91dcabee",
+  "actual_stock_observations": {
+    "actual_previous_root_habitat_stock_exact": {
+      "actual_previous_habitat_stock_exact": {
+        "actual_previous_measured_root_stock_exact": {
+          "actual_previous_raw_whole_stock_exact": {
+            "actual_raw_exact_wood_axes": 802,
+            "actual_source_merged_root_held": true,
+            "actual_whole_compound_leaf_actors": 5304,
+            "actual_shared_full_distal_meshes": 5,
+            "actual_per_actor_adaptive_root_vertex_count": 90168,
+            "actual_root_identifier_hash": "4959dd56d70a85e86cc411e53b8d31e0aeaac49c168d9c2e5a521b76dd8da80a",
+            "actual_actor_pose_max_abs_error": 4.0978193283081055e-07,
+            "actual_exact_original_grade": true,
+            "actual_source_material_fields": true,
+            "actual_camera_matrix": [
+              [
+                -0.4226183295249939,
+                0.29506492614746094,
+                -0.8569308519363403,
+                -27.894460678100586
+              ],
+              [
+                -0.9063077569007874,
+                -0.13759110867977142,
+                0.3995934724807739,
+                13.099427223205566
+              ],
+              [
+                -4.536026665391546e-08,
+                0.9455185532569885,
+                0.32556813955307007,
+                14.614035606384277
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "actual_camera_ortho": 21.868371963500977
+          },
+          "actual_new_local_basal_root_geometry_exact": true,
+          "actual_original_raw_hidden_axes_count": 7,
+          "actual_new_root_vertex_count": 4225,
+          "actual_new_root_polygon_count": 4357,
+          "actual_exact_root_bark_material_fields": true,
+          "actual_full_old_merged_root_and_lifecycle_held": true
+        },
+        "actual_physical_grass_blades": 8432,
+        "actual_grass_tuft_count": 1400,
+        "actual_grass_vertices": 236096,
+        "actual_grass_triangles": 438464,
+        "actual_exact_source_material_and_grade": true,
+        "actual_full_seasonal_native_and_artist_held": true
+      },
+      "actual_new_C1_basal_geometry_exact": true,
+      "actual_previous_basal_candidate_hidden": true,
+      "actual_original_root_material_and_normal_fields_exact": true,
+      "actual_continuous_corner_normals_min_dot": 0.9999998211860657,
+      "actual_f451_grass_root_broad_overlap_count": 0,
+      "actual_continuous_and_artist_held": true
+    },
+    "actual_new_four_joint_root_geometry_exact": true,
+    "actual_four_integrated_original_axes": [
+      583,
+      585,
+      587,
+      589
+    ],
+    "actual_prior_root_and_four_raw_axes_hidden": true,
+    "actual_exact_source_material_and_continuous_normals": true,
+    "actual_continuous_corner_normals_min_dot": 0.9999608993530273,
+    "actual_full_existing_grass_broad_overlap_count": 0,
+    "actual_continuous_and_artist_held": true
+  }
+}

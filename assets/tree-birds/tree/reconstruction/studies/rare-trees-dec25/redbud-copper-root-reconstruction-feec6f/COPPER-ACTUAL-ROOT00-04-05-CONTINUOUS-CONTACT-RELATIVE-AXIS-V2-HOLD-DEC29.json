@@ -1,0 +1,11 @@
+{
+  "actualExit": 124,
+  "actualResultFileExists": false,
+  "actualStdout": [
+    "INTERVAL_FAN 0 2218187 0"
+  ],
+  "actualWallLimitSeconds": 15,
+  "kind": "Distinct relative-coordinate and fixed-axis certificate wall timeout, unchanged15s; fan0 stdout only, no full receipt",
+  "nativeStarted": false,
+  "sourceSHA256": "c210e7ea4cc5d2f8b08640878b3dbe68daa2c18bf25246663c7982910334941c"
+}

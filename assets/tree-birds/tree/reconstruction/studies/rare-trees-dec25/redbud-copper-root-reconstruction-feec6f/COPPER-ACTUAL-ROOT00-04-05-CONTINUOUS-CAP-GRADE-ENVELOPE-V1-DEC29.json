@@ -1,0 +1,740 @@
+{
+  "actualContinuousRootPeerContactPending": true,
+  "actualOtherRootAndChronologyHoldsPreserved": true,
+  "actualRows": [
+    {
+      "actualIntervals": [
+        {
+          "actualConservativeMinimumBurialM": 0.00044515629997476935,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            252,
+            253
+          ],
+          "actualSourceInterval": [
+            18.0,
+            28.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.0009621657663956285,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0007601847173646092,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            126,
+            127,
+            128,
+            129
+          ],
+          "actualSourceInterval": [
+            18.0,
+            19.0
+          ],
+          "actualTerrainLowerZM": -0.0002019810490310192,
+          "actualWholeCapUpperZM": -0.0009621657663956285,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0007880391087383032,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            127,
+            128,
+            129
+          ],
+          "actualSourceInterval": [
+            19.0,
+            20.0
+          ],
+          "actualTerrainLowerZM": -0.0002019810490310192,
+          "actualWholeCapUpperZM": -0.0009900201577693224,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0005003633559681475,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            127,
+            128,
+            129,
+            252,
+            253
+          ],
+          "actualSourceInterval": [
+            20.0,
+            21.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.0010173728223890066,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.000526487419847399,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            252,
+            253
+          ],
+          "actualSourceInterval": [
+            21.0,
+            22.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.001043496886268258,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0005526114837266505,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            252,
+            253
+          ],
+          "actualSourceInterval": [
+            22.0,
+            23.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.0010696209501475096,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.000578735547605902,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            252,
+            253
+          ],
+          "actualSourceInterval": [
+            23.0,
+            24.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.001095745014026761,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0006048596114851534,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            252,
+            253
+          ],
+          "actualSourceInterval": [
+            24.0,
+            25.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.0011218690779060125,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0006309836753644049,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            252,
+            253
+          ],
+          "actualSourceInterval": [
+            25.0,
+            26.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.001147993141785264,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0006571077392436564,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            252,
+            253
+          ],
+          "actualSourceInterval": [
+            26.0,
+            27.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.0011741172056645155,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0006832318031229079,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            252,
+            253
+          ],
+          "actualSourceInterval": [
+            27.0,
+            28.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.001200241269543767,
+          "held": false
+        }
+      ],
+      "actualOriginalCapIDs": [
+        6744,
+        6745,
+        6746,
+        6747,
+        6748,
+        6749,
+        6750,
+        6751,
+        6752,
+        6753,
+        6754,
+        6755,
+        6756,
+        6757,
+        6758,
+        6759,
+        6760,
+        6761,
+        6762,
+        6763,
+        6764,
+        6765,
+        6766,
+        6767
+      ],
+      "actualWholeCapBothDiagonalsCovered": true,
+      "held": false,
+      "root": "root/00"
+    },
+    {
+      "actualIntervals": [
+        {
+          "actualConservativeMinimumBurialM": 0.00044896354665979743,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            335,
+            336,
+            337,
+            338,
+            339,
+            340,
+            341,
+            342
+          ],
+          "actualSourceInterval": [
+            18.0,
+            28.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.0009659730130806565,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0007639919640496373,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214
+          ],
+          "actualSourceInterval": [
+            18.0,
+            19.0
+          ],
+          "actualTerrainLowerZM": -0.0002019810490310192,
+          "actualWholeCapUpperZM": -0.0009659730130806565,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.00047762561589479455,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            210,
+            211,
+            212,
+            213,
+            214,
+            339
+          ],
+          "actualSourceInterval": [
+            19.0,
+            20.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.0009946350823156536,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0005058893584646285,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            212,
+            213,
+            338,
+            339,
+            340,
+            341,
+            342
+          ],
+          "actualSourceInterval": [
+            20.0,
+            21.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.0010228988248854876,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0005329137202352285,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            338,
+            339,
+            340,
+            341,
+            342
+          ],
+          "actualSourceInterval": [
+            21.0,
+            22.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.0010499231866560876,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0005599380820058286,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            337,
+            338,
+            339,
+            340,
+            341
+          ],
+          "actualSourceInterval": [
+            22.0,
+            23.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.0010769475484266877,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0005869624437764287,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            337,
+            338,
+            339,
+            340,
+            341
+          ],
+          "actualSourceInterval": [
+            23.0,
+            24.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.0011039719101972878,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0006139868055470288,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            336,
+            337,
+            338,
+            339,
+            340,
+            341
+          ],
+          "actualSourceInterval": [
+            24.0,
+            25.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.0011309962719678879,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0006410111673176289,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            336,
+            337,
+            338,
+            339,
+            340
+          ],
+          "actualSourceInterval": [
+            25.0,
+            26.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.001158020633738488,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0006680355290882289,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            335,
+            336,
+            337,
+            338,
+            339,
+            340
+          ],
+          "actualSourceInterval": [
+            26.0,
+            27.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.001185044995509088,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.000695059890858829,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            335,
+            336,
+            337,
+            338,
+            339,
+            340
+          ],
+          "actualSourceInterval": [
+            27.0,
+            28.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.0012120693572796881,
+          "held": false
+        }
+      ],
+      "actualOriginalCapIDs": [
+        10008,
+        10009,
+        10010,
+        10011,
+        10012,
+        10013,
+        10014,
+        10015,
+        10016,
+        10017,
+        10018,
+        10019,
+        10020,
+        10021,
+        10022,
+        10023,
+        10024,
+        10025,
+        10026,
+        10027,
+        10028,
+        10029,
+        10030,
+        10031
+      ],
+      "actualWholeCapBothDiagonalsCovered": true,
+      "held": false,
+      "root": "root/04"
+    },
+    {
+      "actualIntervals": [
+        {
+          "actualConservativeMinimumBurialM": 0.00040032295510172844,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            358,
+            359,
+            360,
+            361,
+            362,
+            363,
+            364,
+            365
+          ],
+          "actualSourceInterval": [
+            18.0,
+            28.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.0009173324215225875,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0007153513724915683,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241
+          ],
+          "actualSourceInterval": [
+            18.0,
+            19.0
+          ],
+          "actualTerrainLowerZM": -0.0002019810490310192,
+          "actualWholeCapUpperZM": -0.0009173324215225875,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0007334375812206418,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240
+          ],
+          "actualSourceInterval": [
+            19.0,
+            20.0
+          ],
+          "actualTerrainLowerZM": -0.0002019810490310192,
+          "actualWholeCapUpperZM": -0.000935418630251661,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0007515237899497152,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240
+          ],
+          "actualSourceInterval": [
+            20.0,
+            21.0
+          ],
+          "actualTerrainLowerZM": -0.0002019810490310192,
+          "actualWholeCapUpperZM": -0.0009535048389807344,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0007696099986787885,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239
+          ],
+          "actualSourceInterval": [
+            21.0,
+            22.0
+          ],
+          "actualTerrainLowerZM": -0.0002019810490310192,
+          "actualWholeCapUpperZM": -0.0009715910477098077,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0007867123582400381,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            233,
+            234,
+            235,
+            236,
+            237,
+            238
+          ],
+          "actualSourceInterval": [
+            22.0,
+            23.0
+          ],
+          "actualTerrainLowerZM": -0.0002019810490310192,
+          "actualWholeCapUpperZM": -0.0009886934072710573,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0008026054420042783,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            234,
+            235,
+            236,
+            237
+          ],
+          "actualSourceInterval": [
+            23.0,
+            24.0
+          ],
+          "actualTerrainLowerZM": -0.0002019810490310192,
+          "actualWholeCapUpperZM": -0.0010045864910352975,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0005034701083786786,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            235,
+            236,
+            361,
+            362
+          ],
+          "actualSourceInterval": [
+            24.0,
+            25.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.0010204795747995377,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0005193631921429187,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            360,
+            361,
+            362,
+            363
+          ],
+          "actualSourceInterval": [
+            25.0,
+            26.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.0010363726585637778,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0005352562759071589,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            359,
+            360,
+            361,
+            362,
+            363,
+            364
+          ],
+          "actualSourceInterval": [
+            26.0,
+            27.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.001052265742328018,
+          "held": false
+        },
+        {
+          "actualConservativeMinimumBurialM": 0.0005511493596713989,
+          "actualFloat32CoordinatePaddingM": 4.76837158203125e-07,
+          "actualOriginalTerrainFaceCandidates": [
+            358,
+            359,
+            360,
+            361,
+            362,
+            363,
+            364,
+            365
+          ],
+          "actualSourceInterval": [
+            27.0,
+            28.0
+          ],
+          "actualTerrainLowerZM": -0.0005170094664208591,
+          "actualWholeCapUpperZM": -0.001068158826092258,
+          "held": false
+        }
+      ],
+      "actualOriginalCapIDs": [
+        10824,
+        10825,
+        10826,
+        10827,
+        10828,
+        10829,
+        10830,
+        10831,
+        10832,
+        10833,
+        10834,
+        10835,
+        10836,
+        10837,
+        10838,
+        10839,
+        10840,
+        10841,
+        10842,
+        10843,
+        10844,
+        10845,
+        10846,
+        10847
+      ],
+      "actualWholeCapBothDiagonalsCovered": true,
+      "held": false,
+      "root": "root/05"
+    }
+  ],
+  "kind": "Actual Copper root whole-cap continuous exact original grade envelope over f18\u201328 linear source key interval; all cap interior points and both diagonal choices covered by convex bound. No whole-root/soil overlap or native claim.",
+  "nativeStarted": false,
+  "pins": [
+    "2dd3f6d074163e2e1cf62afdfee2b18cd063b256e37f1573779051275c957bc4",
+    "e58e441c500774108a58c5b54a2e4bf8401228641a5f0c504a9f4e4d7e173e4e",
+    "1050d236f77d320b64bc0a0dd14c6bc737d11e3979ff746dff31c37b6834799d",
+    "83ff3554ccfe1c412cd17aa6fd21d9897a35f738af226b53afaeec9840c7739c"
+  ]
+}
