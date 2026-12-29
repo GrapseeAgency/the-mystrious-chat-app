@@ -1,0 +1,1533 @@
+{
+  "actual_exact_source_patch_sha256": "d29ffdd0d549025d8b1c33bdd1597a75887254ccd540d82da16784eed9579d56",
+  "actual_held_new_skin_orientation": false,
+  "actual_new_aperture_outward_rows": [
+    {
+      "actual_child_annulus": {
+        "actual_min_double_area_m2": 4.710326159640894e-07,
+        "actual_min_outward_projection": 3.9694899385903207e-10,
+        "actual_outward_held_faces": [],
+        "actual_source_triangles": 13
+      },
+      "actual_parent_skin": {
+        "actual_min_double_area_m2": 1.241377814220278e-06,
+        "actual_min_outward_projection": 1.007136575682747e-09,
+        "actual_outward_held_faces": [],
+        "actual_source_triangles": 20
+      },
+      "diag": 0,
+      "source_axis": 3136
+    },
+    {
+      "actual_child_annulus": {
+        "actual_min_double_area_m2": 4.710326159640894e-07,
+        "actual_min_outward_projection": 3.9694899385903207e-10,
+        "actual_outward_held_faces": [],
+        "actual_source_triangles": 13
+      },
+      "actual_parent_skin": {
+        "actual_min_double_area_m2": 1.241377814220278e-06,
+        "actual_min_outward_projection": 1.007136575682747e-09,
+        "actual_outward_held_faces": [],
+        "actual_source_triangles": 20
+      },
+      "diag": 1,
+      "source_axis": 3136
+    },
+    {
+      "actual_child_annulus": {
+        "actual_min_double_area_m2": 4.915712813927519e-07,
+        "actual_min_outward_projection": 3.2326117472241193e-10,
+        "actual_outward_held_faces": [],
+        "actual_source_triangles": 13
+      },
+      "actual_parent_skin": {
+        "actual_min_double_area_m2": 1.1633823592620502e-06,
+        "actual_min_outward_projection": 9.568997672321357e-10,
+        "actual_outward_held_faces": [],
+        "actual_source_triangles": 20
+      },
+      "diag": 0,
+      "source_axis": 3137
+    },
+    {
+      "actual_child_annulus": {
+        "actual_min_double_area_m2": 4.915712813927519e-07,
+        "actual_min_outward_projection": 3.2326117472241193e-10,
+        "actual_outward_held_faces": [],
+        "actual_source_triangles": 13
+      },
+      "actual_parent_skin": {
+        "actual_min_double_area_m2": 1.1633823592620502e-06,
+        "actual_min_outward_projection": 9.568997672321357e-10,
+        "actual_outward_held_faces": [],
+        "actual_source_triangles": 20
+      },
+      "diag": 1,
+      "source_axis": 3137
+    },
+    {
+      "actual_child_annulus": {
+        "actual_min_double_area_m2": 3.518949671587811e-07,
+        "actual_min_outward_projection": 2.003094007362582e-10,
+        "actual_outward_held_faces": [],
+        "actual_source_triangles": 13
+      },
+      "actual_parent_skin": {
+        "actual_min_double_area_m2": 9.139778894533597e-07,
+        "actual_min_outward_projection": 6.348970394213863e-10,
+        "actual_outward_held_faces": [],
+        "actual_source_triangles": 20
+      },
+      "diag": 0,
+      "source_axis": 3138
+    },
+    {
+      "actual_child_annulus": {
+        "actual_min_double_area_m2": 3.518949671587811e-07,
+        "actual_min_outward_projection": 2.003094007362582e-10,
+        "actual_outward_held_faces": [],
+        "actual_source_triangles": 13
+      },
+      "actual_parent_skin": {
+        "actual_min_double_area_m2": 9.139778894533597e-07,
+        "actual_min_outward_projection": 6.348970394213863e-10,
+        "actual_outward_held_faces": [],
+        "actual_source_triangles": 20
+      },
+      "diag": 1,
+      "source_axis": 3138
+    },
+    {
+      "actual_child_annulus": {
+        "actual_min_double_area_m2": 2.7076276836160975e-07,
+        "actual_min_outward_projection": 1.5096392915191317e-10,
+        "actual_outward_held_faces": [],
+        "actual_source_triangles": 13
+      },
+      "actual_parent_skin": {
+        "actual_min_double_area_m2": 6.442826976402322e-07,
+        "actual_min_outward_projection": 3.688739852913099e-10,
+        "actual_outward_held_faces": [],
+        "actual_source_triangles": 20
+      },
+      "diag": 0,
+      "source_axis": 3139
+    },
+    {
+      "actual_child_annulus": {
+        "actual_min_double_area_m2": 2.7076276836160975e-07,
+        "actual_min_outward_projection": 1.5096392915191317e-10,
+        "actual_outward_held_faces": [],
+        "actual_source_triangles": 13
+      },
+      "actual_parent_skin": {
+        "actual_min_double_area_m2": 6.442826976402322e-07,
+        "actual_min_outward_projection": 3.688739852913099e-10,
+        "actual_outward_held_faces": [],
+        "actual_source_triangles": 20
+      },
+      "diag": 1,
+      "source_axis": 3139
+    }
+  ],
+  "actual_new_cap_outward_rows": [
+    {
+      "actual_min_double_area_m2": 2.956725077535483e-09,
+      "actual_min_outward_projection": 4.55190088195476e-13,
+      "actual_outward_held_faces": [],
+      "actual_source_triangles": 108,
+      "diag": 0,
+      "source_axis": 640
+    },
+    {
+      "actual_min_double_area_m2": 2.956725077535483e-09,
+      "actual_min_outward_projection": 4.55190088195476e-13,
+      "actual_outward_held_faces": [],
+      "actual_source_triangles": 108,
+      "diag": 1,
+      "source_axis": 640
+    },
+    {
+      "actual_min_double_area_m2": 2.629403865291608e-09,
+      "actual_min_outward_projection": 3.335025393690641e-13,
+      "actual_outward_held_faces": [],
+      "actual_source_triangles": 45,
+      "diag": 0,
+      "source_axis": 3136
+    },
+    {
+      "actual_min_double_area_m2": 2.629403865291608e-09,
+      "actual_min_outward_projection": 3.335025393690641e-13,
+      "actual_outward_held_faces": [],
+      "actual_source_triangles": 45,
+      "diag": 1,
+      "source_axis": 3136
+    },
+    {
+      "actual_min_double_area_m2": 2.307833511971117e-09,
+      "actual_min_outward_projection": 2.8749090708171217e-13,
+      "actual_outward_held_faces": [],
+      "actual_source_triangles": 45,
+      "diag": 0,
+      "source_axis": 3137
+    },
+    {
+      "actual_min_double_area_m2": 2.307833511971117e-09,
+      "actual_min_outward_projection": 2.8749090708171217e-13,
+      "actual_outward_held_faces": [],
+      "actual_source_triangles": 45,
+      "diag": 1,
+      "source_axis": 3137
+    },
+    {
+      "actual_min_double_area_m2": 1.9904315216810765e-09,
+      "actual_min_outward_projection": 2.4869600817505336e-13,
+      "actual_outward_held_faces": [],
+      "actual_source_triangles": 45,
+      "diag": 0,
+      "source_axis": 3138
+    },
+    {
+      "actual_min_double_area_m2": 1.9904315216810765e-09,
+      "actual_min_outward_projection": 2.4869600817505336e-13,
+      "actual_outward_held_faces": [],
+      "actual_source_triangles": 45,
+      "diag": 1,
+      "source_axis": 3138
+    },
+    {
+      "actual_min_double_area_m2": 7.93215031487086e-10,
+      "actual_min_outward_projection": 5.350428765185187e-14,
+      "actual_outward_held_faces": [],
+      "actual_source_triangles": 45,
+      "diag": 0,
+      "source_axis": 3139
+    },
+    {
+      "actual_min_double_area_m2": 7.93215031487086e-10,
+      "actual_min_outward_projection": 5.350428765185187e-14,
+      "actual_outward_held_faces": [],
+      "actual_source_triangles": 45,
+      "diag": 1,
+      "source_axis": 3139
+    }
+  ],
+  "actual_source_41_material_actor_rows": [
+    {
+      "actual_current_source_material_rest": [
+        [
+          0.7303859868378909,
+          -0.6488661914143233,
+          -0.2133283288040074
+        ],
+        [
+          0.6825107662920638,
+          0.7055466634669695,
+          0.19074317698425544
+        ],
+        [
+          0.026746291822610003,
+          -0.28491502471806834,
+          0.9581795575797066
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.6822009086608887,
+        -5.9696736335754395,
+        12.610185623168945
+      ],
+      "actual_current_source_world_sha256": "93ab242c49d0895ddbe8844f6f77cd8af3777738e39892fb2b60185e85599d9d",
+      "actual_original_annual_phase": 0.018895651845162953,
+      "actual_original_birth": 0.7967701539534054,
+      "actual_original_branch": 640,
+      "actual_original_donor_variant": 0,
+      "actual_original_material_host": 93367,
+      "actual_original_weight": 0.9416565929431713,
+      "source_id": 3842
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.9996980583568418,
+          0.021955309203517608,
+          -0.01103433347958807
+        ],
+        [
+          -0.009948538399530618,
+          -0.7722501865630123,
+          -0.635240644116154
+        ],
+        [
+          -0.02246817084842234,
+          -0.6349390630219337,
+          0.772235435309437
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.7010905742645264,
+        -6.041483402252197,
+        12.660115242004395
+      ],
+      "actual_current_source_world_sha256": "8caaa49e3551466260b5ee979ddc965cf3084e0aeca13e93745cca7ee045a8a4",
+      "actual_original_annual_phase": 0.04672405625694509,
+      "actual_original_birth": 0.8026070806868156,
+      "actual_original_branch": 640,
+      "actual_original_donor_variant": 2,
+      "actual_original_material_host": 93383,
+      "actual_original_weight": 1.0392060358433284,
+      "source_id": 3843
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          0.7426192239379981,
+          0.5846755571691584,
+          0.3266055435638834
+        ],
+        [
+          -0.6645007416704923,
+          0.5825463387177938,
+          0.46805825232107484
+        ],
+        [
+          0.0833993558553718,
+          -0.5646186820283472,
+          0.8211274513420445
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.7018284797668457,
+        -6.042132377624512,
+        12.658881187438965
+      ],
+      "actual_current_source_world_sha256": "29b92d2e63551a7c647d85aa6a459cf10eec35fbe55fbbb53426e529aedb6b02",
+      "actual_original_annual_phase": 0.0445840643726676,
+      "actual_original_birth": 0.8067807616162781,
+      "actual_original_branch": 640,
+      "actual_original_donor_variant": 0,
+      "actual_original_material_host": 93389,
+      "actual_original_weight": 0.9983536457868049,
+      "source_id": 3844
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.09375821721474818,
+          -0.9060677714660195,
+          0.4126143359304345
+        ],
+        [
+          0.9862944325932593,
+          -0.1410463019932973,
+          -0.08561093931009248
+        ],
+        [
+          0.13576703922621597,
+          0.39893249329255803,
+          0.9068738483687411
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.7018485069274902,
+        -6.041343688964844,
+        12.659987449645996
+      ],
+      "actual_current_source_world_sha256": "785af6e06a7e0422e411870ba80b7edd61ab6b823810f8205d9a8043e7ad0f3b",
+      "actual_original_annual_phase": 0.019887633006763883,
+      "actual_original_birth": 0.8151555908894658,
+      "actual_original_branch": 640,
+      "actual_original_donor_variant": 2,
+      "actual_original_material_host": 93381,
+      "actual_original_weight": 0.8651357283990116,
+      "source_id": 3845
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.5243199398115276,
+          0.8426014518214533,
+          -0.12292841048518913
+        ],
+        [
+          -0.734991166631205,
+          -0.3749305855765951,
+          0.5649911866332888
+        ],
+        [
+          0.4299727731963228,
+          0.38658744080423835,
+          0.8158882061424182
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.7240915298461914,
+        -6.112906455993652,
+        12.711551666259766
+      ],
+      "actual_current_source_world_sha256": "b1079de0dcebd88536f83e4f3c5d6b32620931df0ba97abcab0e5ce4ce2edb50",
+      "actual_original_annual_phase": 0.7499296431549523,
+      "actual_original_birth": 0.8197910863161255,
+      "actual_original_branch": 640,
+      "actual_original_donor_variant": 2,
+      "actual_original_material_host": 93397,
+      "actual_original_weight": 1.206771669018071,
+      "source_id": 3846
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          0.8492307003576,
+          -0.5128553833067389,
+          0.12564463133551837
+        ],
+        [
+          0.17886306386458264,
+          0.5032924467269643,
+          0.8454021040029176
+        ],
+        [
+          -0.4968050140197004,
+          -0.6954682371473794,
+          0.5191422821963182
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.7253127098083496,
+        -6.112575531005859,
+        12.711277961730957
+      ],
+      "actual_current_source_world_sha256": "b7923ff14e978ab15a5a4007c795d23e6ce57eb1afa4bdd543bab7b1d929b8a2",
+      "actual_original_annual_phase": 0.8654623870166231,
+      "actual_original_birth": 0.8274442274622072,
+      "actual_original_branch": 640,
+      "actual_original_donor_variant": 0,
+      "actual_original_material_host": 93391,
+      "actual_original_weight": 1.0467677203616466,
+      "source_id": 3847
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.8491780750999894,
+          -0.3945404025735208,
+          -0.35104767127357633
+        ],
+        [
+          0.5272489893290354,
+          -0.6712456368987468,
+          -0.5209969272422889
+        ],
+        [
+          -0.030084880272113868,
+          -0.6275086976939206,
+          0.7780281063673037
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.762906312942505,
+        -6.178437232971191,
+        12.769577980041504
+      ],
+      "actual_current_source_world_sha256": "40a1dc81d7bdc2d58faf1062c4ae0d6b19fdf7d9929f3cf4cf264e712b3e2369",
+      "actual_original_annual_phase": 0.21712700521439687,
+      "actual_original_birth": 0.834045095446903,
+      "actual_original_branch": 640,
+      "actual_original_donor_variant": 1,
+      "actual_original_material_host": 93407,
+      "actual_original_weight": 0.7625469763868807,
+      "source_id": 3848
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.6510537893188971,
+          -0.6101146756802521,
+          -0.4515407467029819
+        ],
+        [
+          0.7484687566638487,
+          -0.614938742459773,
+          -0.2482838362037799
+        ],
+        [
+          -0.12618828674476062,
+          -0.4996102736549499,
+          0.8570099712061979
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.726623773574829,
+        -6.014915943145752,
+        12.645979881286621
+      ],
+      "actual_current_source_world_sha256": "1af0b73465e6cd6e0229105f5120c0f10ff443052f3580d81821e194536620f7",
+      "actual_original_annual_phase": 0.26006894494747845,
+      "actual_original_birth": 0.8407225600000001,
+      "actual_original_branch": 3136,
+      "actual_original_donor_variant": 0,
+      "actual_original_material_host": 173731,
+      "actual_original_weight": 1.0913755939522736,
+      "source_id": 22769
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.016631013925948776,
+          0.9114114703117985,
+          -0.4111599946004969
+        ],
+        [
+          -0.9729610203393227,
+          0.07999313851645312,
+          0.21667475785275944
+        ],
+        [
+          0.230369838034538,
+          0.4036461687844607,
+          0.8854374671028822
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.7267000675201416,
+        -6.015527248382568,
+        12.645222663879395
+      ],
+      "actual_current_source_world_sha256": "1112afbc7f9b905373d9dd3c7a5c7d097f4dc456d4a7ed133c8d8faed3c0052c",
+      "actual_original_annual_phase": 0.5400541323848495,
+      "actual_original_birth": 0.8458555600000001,
+      "actual_original_branch": 3136,
+      "actual_original_donor_variant": 2,
+      "actual_original_material_host": 173733,
+      "actual_original_weight": 0.9621695558953728,
+      "source_id": 22770
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          0.6893322152911829,
+          -0.570534202962809,
+          0.4464435241005773
+        ],
+        [
+          0.7165060140205526,
+          0.627917002893423,
+          -0.3038739366081281
+        ],
+        [
+          -0.10695900539052272,
+          0.5293495638299266,
+          0.8416346062507988
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.7633917331695557,
+        -6.021848678588867,
+        12.655632019042969
+      ],
+      "actual_current_source_world_sha256": "ab4c5c654f9a900557599642bab5f75c5fbf5ef22090a420b9b775423f9c15e3",
+      "actual_original_annual_phase": 0.023644330023823823,
+      "actual_original_birth": 0.8509885600000001,
+      "actual_original_branch": 3136,
+      "actual_original_donor_variant": 1,
+      "actual_original_material_host": 173735,
+      "actual_original_weight": 0.894017962128408,
+      "source_id": 22771
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.9962013781399668,
+          0.020078558482967072,
+          -0.08473290790051455
+        ],
+        [
+          -0.05497458316076079,
+          -0.8996428057747854,
+          0.43315195627397635
+        ],
+        [
+          -0.06753228411901681,
+          0.43616473207598766,
+          0.8973292133296177
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.763214588165283,
+        -6.022634506225586,
+        12.65591812133789
+      ],
+      "actual_current_source_world_sha256": "a421b894ca94cc889a5348387cfb26dd0df242e88803ac4b5aecfe1e02e7ed58",
+      "actual_original_annual_phase": 0.8515011321848089,
+      "actual_original_birth": 0.8561215600000001,
+      "actual_original_branch": 3136,
+      "actual_original_donor_variant": 0,
+      "actual_original_material_host": 173737,
+      "actual_original_weight": 0.800962553042753,
+      "source_id": 22772
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          0.6683554996254135,
+          0.7427211286017925,
+          0.04081974092205484
+        ],
+        [
+          -0.5446676135394937,
+          0.5260302392166288,
+          -0.6531687210751059
+        ],
+        [
+          -0.5065946277662815,
+          0.4143157160405286,
+          0.7561113479906031
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.763469934463501,
+        -6.022181034088135,
+        12.655214309692383
+      ],
+      "actual_current_source_world_sha256": "fdcea319380cf73d28010b337a0de9e56f633ddae9814facf50a4feaed1b4f9c",
+      "actual_original_annual_phase": 0.33256447259145683,
+      "actual_original_birth": 0.8612545600000001,
+      "actual_original_branch": 3136,
+      "actual_original_donor_variant": 2,
+      "actual_original_material_host": 173739,
+      "actual_original_weight": 0.9967990092663818,
+      "source_id": 22773
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.14895419910590552,
+          -0.7447064830167929,
+          -0.6505573769633828
+        ],
+        [
+          0.9670451722017281,
+          -0.2470844180970126,
+          0.06142414228128175
+        ],
+        [
+          -0.2064855478963326,
+          -0.6199689867133836,
+          0.7569690707179073
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.7998969554901123,
+        -6.023834228515625,
+        12.666820526123047
+      ],
+      "actual_current_source_world_sha256": "8c101d241ec32dd16ad76ffc851959ec3ef8c960736a94097ee855dd852e6f13",
+      "actual_original_annual_phase": 0.5796955448234558,
+      "actual_original_birth": 0.8663875600000001,
+      "actual_original_branch": 3136,
+      "actual_original_donor_variant": 1,
+      "actual_original_material_host": 173741,
+      "actual_original_weight": 1.0545015207216308,
+      "source_id": 22774
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.5607675675380118,
+          0.5982308972967496,
+          -0.5724155210308565
+        ],
+        [
+          -0.8278221169508675,
+          -0.39188467852442693,
+          0.40141866103208435
+        ],
+        [
+          0.01582017333931406,
+          0.6989607945066251,
+          0.7149849857571707
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.800119638442993,
+        -6.024343967437744,
+        12.666264533996582
+      ],
+      "actual_current_source_world_sha256": "8ecda6e0ee45602a4eda3bf4b8f7b14dcd5f76d6893a528f0cff11daecd48520",
+      "actual_original_annual_phase": 0.46643861416816756,
+      "actual_original_birth": 0.8715205600000001,
+      "actual_original_branch": 3136,
+      "actual_original_donor_variant": 3,
+      "actual_original_material_host": 173743,
+      "actual_original_weight": 0.8320502430791663,
+      "source_id": 22775
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          0.8997972565730906,
+          -0.4289361026106251,
+          0.07986687010736346
+        ],
+        [
+          0.22766330522843994,
+          0.6177321583134793,
+          0.7527126942186062
+        ],
+        [
+          -0.3722019834928361,
+          -0.6591060616187487,
+          0.653486712199583
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.8332862854003906,
+        -6.017206192016602,
+        12.679204940795898
+      ],
+      "actual_current_source_world_sha256": "e1c10ebe3b8934687b457325dd9e021fcd0916309df64be30d6aa23a4bc7355b",
+      "actual_original_annual_phase": 0.4251216353280348,
+      "actual_original_birth": 0.87665356,
+      "actual_original_branch": 3136,
+      "actual_original_donor_variant": 0,
+      "actual_original_material_host": 173745,
+      "actual_original_weight": 1.0466959320403144,
+      "source_id": 22776
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.8296784500354921,
+          -0.2567327941644844,
+          0.49570348187923785
+        ],
+        [
+          0.459935163844953,
+          -0.8176174351714318,
+          0.3463544062988167
+        ],
+        [
+          0.3163752749593744,
+          0.5153542491376063,
+          0.7964400060834426
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.83329439163208,
+        -6.017821788787842,
+        12.67949104309082
+      ],
+      "actual_current_source_world_sha256": "8bedfd9412b813acb55bcea57a2e50cbe76fd92ee620eb80da85572dfa51e36a",
+      "actual_original_annual_phase": 0.24324392945744855,
+      "actual_original_birth": 0.8817865600000001,
+      "actual_original_branch": 3136,
+      "actual_original_donor_variant": 3,
+      "actual_original_material_host": 173747,
+      "actual_original_weight": 1.0708721007074504,
+      "source_id": 22777
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          0.30963677426597097,
+          0.7124871493339873,
+          -0.629672240182218
+        ],
+        [
+          -0.9083515299298576,
+          0.4174204751216263,
+          0.025644590527497974
+        ],
+        [
+          0.28110952686853463,
+          0.5640232344355723,
+          0.7764375215821194
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.860842704772949,
+        -6.009843349456787,
+        12.69495964050293
+      ],
+      "actual_current_source_world_sha256": "5675f36a8ff81ec05f6da597c98c9181c81eb76397999ea1b3e7467d32674949",
+      "actual_original_annual_phase": 0.07445974487938312,
+      "actual_original_birth": 0.88691956,
+      "actual_original_branch": 3136,
+      "actual_original_donor_variant": 1,
+      "actual_original_material_host": 173753,
+      "actual_original_weight": 0.9373303741273495,
+      "source_id": 22778
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.4396417086576405,
+          -0.5082263601646129,
+          0.740554613004618
+        ],
+        [
+          0.8494850757766296,
+          -0.5030627658298628,
+          0.15906904057164212
+        ],
+        [
+          0.291702372361564,
+          0.6990234763364086,
+          0.6528980820075962
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.6650912761688232,
+        -6.029762268066406,
+        12.673086166381836
+      ],
+      "actual_current_source_world_sha256": "f79abc2c832079279a807c3c671a0807f5ad6e427ad9f15f3b729b248b0f8491",
+      "actual_original_annual_phase": 0.47016215828680175,
+      "actual_original_birth": 0.8411332,
+      "actual_original_branch": 3137,
+      "actual_original_donor_variant": 0,
+      "actual_original_material_host": 173761,
+      "actual_original_weight": 1.0576015612272602,
+      "source_id": 22779
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.22071455007526997,
+          0.8643581043107412,
+          -0.4518519170009275
+        ],
+        [
+          -0.8991322521343017,
+          -0.0007944459386033677,
+          0.43767632107248977
+        ],
+        [
+          0.377950103263605,
+          0.5028761640483593,
+          0.7773475947573503
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.664365530014038,
+        -6.029706954956055,
+        12.672603607177734
+      ],
+      "actual_current_source_world_sha256": "5ca7c099de156c594adae03af70d6ed0badd2ba7c7a2b5aa9be550b4c9f61da3",
+      "actual_original_annual_phase": 0.7486534346380554,
+      "actual_original_birth": 0.84754945,
+      "actual_original_branch": 3137,
+      "actual_original_donor_variant": 1,
+      "actual_original_material_host": 173763,
+      "actual_original_weight": 1.0470394547182587,
+      "source_id": 22780
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          0.8231998196908592,
+          -0.4050511387188876,
+          -0.39783870083674555
+        ],
+        [
+          0.5172473570862073,
+          0.8239670504978728,
+          0.23137301329491677
+        ],
+        [
+          0.23408807839843251,
+          -0.3962472393801231,
+          0.8878011583881613
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.6373400688171387,
+        -6.053523063659668,
+        12.710098266601562
+      ],
+      "actual_current_source_world_sha256": "8d775dfddedfed455d56ec768ba797adda2f40e021e42970229c049dfad2999a",
+      "actual_original_annual_phase": 0.4999958170842991,
+      "actual_original_birth": 0.8539657,
+      "actual_original_branch": 3137,
+      "actual_original_donor_variant": 0,
+      "actual_original_material_host": 173765,
+      "actual_original_weight": 0.8833924615181341,
+      "source_id": 22781
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.9214985980418628,
+          -0.3254988701897804,
+          0.21187453672411274
+        ],
+        [
+          0.14940281525906549,
+          -0.8006412238929913,
+          -0.5802175707403202
+        ],
+        [
+          0.3584956521347874,
+          -0.5030150257281678,
+          0.7864202129219113
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.6369848251342773,
+        -6.052825450897217,
+        12.710277557373047
+      ],
+      "actual_current_source_world_sha256": "d97dad9221e34f952190a8f715a552d790a84a1110a04864ab98c9eacbd2eaf2",
+      "actual_original_annual_phase": 0.7780046526199416,
+      "actual_original_birth": 0.8603819500000001,
+      "actual_original_branch": 3137,
+      "actual_original_donor_variant": 1,
+      "actual_original_material_host": 173767,
+      "actual_original_weight": 0.8014059545620879,
+      "source_id": 22782
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          0.5443723086005074,
+          0.6661967939037131,
+          -0.5097456438473683
+        ],
+        [
+          -0.7100627491072714,
+          0.04241823179063076,
+          -0.7028595776838932
+        ],
+        [
+          -0.4466202883425453,
+          0.7445686841414769,
+          0.49613283769233774
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.610448122024536,
+        -6.077128887176514,
+        12.747618675231934
+      ],
+      "actual_current_source_world_sha256": "092b789beae240b7db1ac07fa26bea7a3c5615ebf506d9657522d301a8ec44a4",
+      "actual_original_annual_phase": 0.7069102574947296,
+      "actual_original_birth": 0.8667982000000001,
+      "actual_original_branch": 3137,
+      "actual_original_donor_variant": 1,
+      "actual_original_material_host": 173774,
+      "actual_original_weight": 0.8482195025828391,
+      "source_id": 22783
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          0.061667555445967435,
+          -0.7692600078158238,
+          0.6359529487159545
+        ],
+        [
+          0.9293487167060595,
+          0.2766362395994706,
+          0.24450634694638423
+        ],
+        [
+          -0.36401658665797043,
+          0.5759439480673993,
+          0.7319702817207931
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.61086368560791,
+        -6.076775550842285,
+        12.74809741973877
+      ],
+      "actual_current_source_world_sha256": "c5f887afb45e2da5b0a28c801a08d26664a9483e15da813aee5f942e09dd502a",
+      "actual_original_annual_phase": 0.9197135841663108,
+      "actual_original_birth": 0.8732144500000001,
+      "actual_original_branch": 3137,
+      "actual_original_donor_variant": 3,
+      "actual_original_material_host": 173771,
+      "actual_original_weight": 1.0356680518081467,
+      "source_id": 22784
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.7285759395352761,
+          0.5619330193603855,
+          0.39167382103328086
+        ],
+        [
+          -0.6620914396903198,
+          -0.43121359174584106,
+          -0.6129353667251148
+        ],
+        [
+          -0.17553354613603003,
+          -0.7058938447430831,
+          0.6862228895444528
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.5856151580810547,
+        -6.097784042358398,
+        12.787094116210938
+      ],
+      "actual_current_source_world_sha256": "8791f9df486c32062ae7a74cdeb721b2151e181c3735ef5e2f83aa54846703f5",
+      "actual_original_annual_phase": 0.7685573666611633,
+      "actual_original_birth": 0.8796307000000001,
+      "actual_original_branch": 3137,
+      "actual_original_donor_variant": 1,
+      "actual_original_material_host": 173778,
+      "actual_original_weight": 1.168013169952201,
+      "source_id": 22785
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          0.9443982695234361,
+          0.13383916362575823,
+          -0.3003314615572218
+        ],
+        [
+          -0.005897438065097584,
+          0.9201543962486786,
+          0.3915113118269999
+        ],
+        [
+          0.32875086120861763,
+          -0.3679714191947351,
+          0.8697815276898015
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.56032657623291,
+        -6.110321044921875,
+        12.829490661621094
+      ],
+      "actual_current_source_world_sha256": "a48e998a08d0f459349eb7e7c4b5d523fc8d30be00b9fb9fba8a9bbcc465fd15",
+      "actual_original_annual_phase": 0.608654308173204,
+      "actual_original_birth": 0.8860469500000001,
+      "actual_original_branch": 3137,
+      "actual_original_donor_variant": 0,
+      "actual_original_material_host": 173784,
+      "actual_original_weight": 0.9296913056506306,
+      "source_id": 22786
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.5589342317545741,
+          -0.4330952323101579,
+          0.7071216616135685
+        ],
+        [
+          0.8289428859594622,
+          -0.31355893089139664,
+          0.46317867899488013
+        ],
+        [
+          0.021123834645298798,
+          0.8450498900115038,
+          0.5342700319140344
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.745227575302124,
+        -6.0937180519104,
+        12.69337272644043
+      ],
+      "actual_current_source_world_sha256": "244e3ff171cdb8d86d0edfe78612f40124e98797772ed75363964d92c51372ea",
+      "actual_original_annual_phase": 0.2590233202664409,
+      "actual_original_birth": 0.8411332,
+      "actual_original_branch": 3138,
+      "actual_original_donor_variant": 0,
+      "actual_original_material_host": 173791,
+      "actual_original_weight": 0.8976640939440846,
+      "source_id": 22787
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.1422320817006635,
+          0.8944286589015196,
+          0.4239898690661422
+        ],
+        [
+          -0.9842596709132627,
+          -0.17319205555134107,
+          0.03517686892856758
+        ],
+        [
+          0.10489487665664242,
+          -0.41231284970217696,
+          0.9049835240608848
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.7451374530792236,
+        -6.094210624694824,
+        12.692717552185059
+      ],
+      "actual_current_source_world_sha256": "2bcc754794e9bfa9f2a1ccbfa3a5c7557a600974593ae07d1a4b3df751a6eb9c",
+      "actual_original_annual_phase": 0.9870298188509876,
+      "actual_original_birth": 0.84754945,
+      "actual_original_branch": 3138,
+      "actual_original_donor_variant": 1,
+      "actual_original_material_host": 173793,
+      "actual_original_weight": 1.0067598163237281,
+      "source_id": 22788
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          0.7675321836262727,
+          -0.31517439336548886,
+          0.558175105916219
+        ],
+        [
+          0.6287073952838483,
+          0.5399250629077468,
+          -0.5596498347712296
+        ],
+        [
+          -0.12498543200423423,
+          0.7804780767009165,
+          0.6125623344411188
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.778761863708496,
+        -6.109623432159424,
+        12.700879096984863
+      ],
+      "actual_current_source_world_sha256": "58da483ed3f9ca67665319dec88df428b0a19dde8e9c05d7ad6599fcd5977109",
+      "actual_original_annual_phase": 0.1331701816211639,
+      "actual_original_birth": 0.8539657,
+      "actual_original_branch": 3138,
+      "actual_original_donor_variant": 2,
+      "actual_original_material_host": 173795,
+      "actual_original_weight": 1.1083438743295044,
+      "source_id": 22789
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.9966405394531628,
+          -0.08189741185947054,
+          0.0006701113559446816
+        ],
+        [
+          0.05999423394375842,
+          -0.7356134339535303,
+          -0.6747396295465362
+        ],
+        [
+          0.05575237225455702,
+          -0.67243266556423,
+          0.7380555421309251
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.778446912765503,
+        -6.110237121582031,
+        12.7011079788208
+      ],
+      "actual_current_source_world_sha256": "eea694f5559055d0d25565e8d6fe3c0abdf185ac092bdeee06a27cee7252b951",
+      "actual_original_annual_phase": 0.1682341395460778,
+      "actual_original_birth": 0.8603819500000001,
+      "actual_original_branch": 3138,
+      "actual_original_donor_variant": 0,
+      "actual_original_material_host": 173797,
+      "actual_original_weight": 0.9168605326681346,
+      "source_id": 22790
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          0.6935887583553316,
+          0.4785114628070916,
+          0.5384806535478569
+        ],
+        [
+          -0.7170502917193348,
+          0.3869041880162996,
+          0.5797792928698516
+        ],
+        [
+          0.06909061751299396,
+          -0.7882461095734411,
+          0.6114691793655734
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.8130221366882324,
+        -6.122347831726074,
+        12.709025382995605
+      ],
+      "actual_current_source_world_sha256": "9ec65c9f011b41c09e5e5b307f7cd4047d2db7a7cc80f59f0ff470958fad5f55",
+      "actual_original_annual_phase": 0.19417516092499676,
+      "actual_original_birth": 0.8667982000000001,
+      "actual_original_branch": 3138,
+      "actual_original_donor_variant": 1,
+      "actual_original_material_host": 173804,
+      "actual_original_weight": 1.0308945683361248,
+      "source_id": 22791
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.013778970252254937,
+          -0.7632745901643446,
+          0.6459272714386962
+        ],
+        [
+          0.9471346351077551,
+          -0.217048114994897,
+          -0.23627547218545972
+        ],
+        [
+          0.32054036088780996,
+          0.6085244578376563,
+          0.7259144999621504
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.8128652572631836,
+        -6.122273921966553,
+        12.709673881530762
+      ],
+      "actual_current_source_world_sha256": "38a357bc3db1b3b37207af7570fb9ce5f760fab38991de56a6ce86ad212656df",
+      "actual_original_annual_phase": 0.06329695793214696,
+      "actual_original_birth": 0.8732144500000001,
+      "actual_original_branch": 3138,
+      "actual_original_donor_variant": 0,
+      "actual_original_material_host": 173801,
+      "actual_original_weight": 0.8651373522501252,
+      "source_id": 22792
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.6565370161827035,
+          0.4875997955008689,
+          -0.5755046357844771
+        ],
+        [
+          -0.7531399728561567,
+          -0.4659424884081454,
+          0.46441121733034507
+        ],
+        [
+          -0.04170524748925664,
+          0.7383387006811551,
+          0.6731393878004197
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.8452625274658203,
+        -6.131094932556152,
+        12.719404220581055
+      ],
+      "actual_current_source_world_sha256": "0d25a51b7464133b2b101e83b79ce87ace253fe81a98e516ad870bf5513e9680",
+      "actual_original_annual_phase": 0.05754515124109727,
+      "actual_original_birth": 0.8796307000000001,
+      "actual_original_branch": 3138,
+      "actual_original_donor_variant": 0,
+      "actual_original_material_host": 173808,
+      "actual_original_weight": 1.0803550760354268,
+      "source_id": 22793
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          0.9406391761485204,
+          -0.29593799156836886,
+          -0.16618858396747116
+        ],
+        [
+          0.09571010383024178,
+          0.7010503967816393,
+          -0.706659689806282
+        ],
+        [
+          0.3256340220545721,
+          0.6488058618098227,
+          0.6877597235675963
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.8716959953308105,
+        -6.142849922180176,
+        12.732630729675293
+      ],
+      "actual_current_source_world_sha256": "d407dc487920670b9106299d4888bdc3d4c8d626d8f702d7f28e0bc940d6cd5d",
+      "actual_original_annual_phase": 0.2579743898526311,
+      "actual_original_birth": 0.8860469500000001,
+      "actual_original_branch": 3138,
+      "actual_original_donor_variant": 0,
+      "actual_original_material_host": 173810,
+      "actual_original_weight": 0.8893897857659672,
+      "source_id": 22794
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.21822426703899775,
+          0.6270389199736868,
+          0.7477970059538382
+        ],
+        [
+          -0.9737660704383606,
+          -0.0892782218874469,
+          -0.20930608963823819
+        ],
+        [
+          -0.06448107736636143,
+          -0.7738550199713433,
+          0.6300718996486235
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.7111430168151855,
+        -6.157034873962402,
+        12.761905670166016
+      ],
+      "actual_current_source_world_sha256": "4a86c2cff318baaf611916dc714fb263e0d11a4aef1ce8c5d237bd9042eb43ac",
+      "actual_original_annual_phase": 0.8289695879056864,
+      "actual_original_birth": 0.8411332,
+      "actual_original_branch": 3139,
+      "actual_original_donor_variant": 2,
+      "actual_original_material_host": 173823,
+      "actual_original_weight": 0.9517008852038848,
+      "source_id": 22795
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          0.8140849190438824,
+          -0.49759515823463835,
+          0.2994408173358484
+        ],
+        [
+          0.5623456555922357,
+          0.5466619192654889,
+          -0.6204257487093123
+        ],
+        [
+          0.14502795669061247,
+          0.6734684881465632,
+          0.7248496997665987
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.7114510536193848,
+        -6.157630920410156,
+        12.76205825805664
+      ],
+      "actual_current_source_world_sha256": "1efacc5e9108674d12f99e1f716cd4931f67854f65456362b23c734bb9ca6754",
+      "actual_original_annual_phase": 0.7054843892973818,
+      "actual_original_birth": 0.84754945,
+      "actual_original_branch": 3139,
+      "actual_original_donor_variant": 2,
+      "actual_original_material_host": 173820,
+      "actual_original_weight": 0.8239822754813116,
+      "source_id": 22796
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.8989028363009957,
+          -0.32957363884431756,
+          0.2887124996756129
+        ],
+        [
+          0.10783505158535173,
+          -0.8050811935224362,
+          -0.5832802700984103
+        ],
+        [
+          0.42467080490611797,
+          -0.49317896185401616,
+          0.7592293586558577
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.677154302597046,
+        -6.16921854019165,
+        12.783540725708008
+      ],
+      "actual_current_source_world_sha256": "b00397baaddbc0404bab349f27712edf3001ca0d58bcfa5a5e32f6554d3cbc02",
+      "actual_original_annual_phase": 0.54388105141706,
+      "actual_original_birth": 0.8539657,
+      "actual_original_branch": 3139,
+      "actual_original_donor_variant": 2,
+      "actual_original_material_host": 173827,
+      "actual_original_weight": 0.9206519182590902,
+      "source_id": 22797
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          0.6416344865496586,
+          0.5214469364356312,
+          0.5624929138682997
+        ],
+        [
+          -0.7654766540299975,
+          0.4816950468428195,
+          0.4266325983585098
+        ],
+        [
+          -0.04848378909692663,
+          -0.7043173818165991,
+          0.7082276102114462
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.6770174503326416,
+        -6.169610023498535,
+        12.783103942871094
+      ],
+      "actual_current_source_world_sha256": "8f0f48cffd725fc3f15ae7d91a070bad8785330814a75162ce5b20f075ff08c2",
+      "actual_original_annual_phase": 0.630942773127223,
+      "actual_original_birth": 0.8603819500000001,
+      "actual_original_branch": 3139,
+      "actual_original_donor_variant": 0,
+      "actual_original_material_host": 173829,
+      "actual_original_weight": 1.1463194069285951,
+      "source_id": 22798
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          0.05250470255996517,
+          -0.6450848109510067,
+          -0.762304953997673
+        ],
+        [
+          0.9607116709994569,
+          0.24095975569838585,
+          -0.1377370006178666
+        ],
+        [
+          0.2725368624874836,
+          -0.7251234259173253,
+          0.6323920269669755
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.6444034576416016,
+        -6.18234920501709,
+        12.805330276489258
+      ],
+      "actual_current_source_world_sha256": "0a7d8cf84eed8b1abc3b927d26852b192149c2171571190dc7f3be603deb1a56",
+      "actual_original_annual_phase": 0.20504809617914044,
+      "actual_original_birth": 0.8667982000000001,
+      "actual_original_branch": 3139,
+      "actual_original_donor_variant": 0,
+      "actual_original_material_host": 173831,
+      "actual_original_weight": 0.835807655541637,
+      "source_id": 22799
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.6550506140835597,
+          0.5066886643383421,
+          -0.5605134168062157
+        ],
+        [
+          -0.6267327647327148,
+          -0.7787127687938039,
+          0.028503777433450263
+        ],
+        [
+          -0.4220364138308913,
+          0.36996354029622264,
+          0.827654664852586
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.6440324783325195,
+        -6.1821136474609375,
+        12.80499267578125
+      ],
+      "actual_current_source_world_sha256": "93b774ec47e0b5296643010fe8ea97cce0831af1213e2d7c3a5f777756766d62",
+      "actual_original_annual_phase": 0.42730548088198017,
+      "actual_original_birth": 0.8732144500000001,
+      "actual_original_branch": 3139,
+      "actual_original_donor_variant": 3,
+      "actual_original_material_host": 173833,
+      "actual_original_weight": 0.8434756130623629,
+      "source_id": 22800
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          0.9756796709898333,
+          -0.2035506764202688,
+          -0.08134065248092034
+        ],
+        [
+          0.03544563102355353,
+          0.5127003023137676,
+          -0.8578356528197659
+        ],
+        [
+          0.21631640450625314,
+          0.8340896367514837,
+          0.5074462444488723
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.617323637008667,
+        -6.200516700744629,
+        12.827845573425293
+      ],
+      "actual_current_source_world_sha256": "f9c8d2bb77dee5173997d6c9dd8aac58253f6c18977dad0b018919bd8e05c68f",
+      "actual_original_annual_phase": 0.1593845386833268,
+      "actual_original_birth": 0.8796307000000001,
+      "actual_original_branch": 3139,
+      "actual_original_donor_variant": 2,
+      "actual_original_material_host": 173839,
+      "actual_original_weight": 0.8065602154495509,
+      "source_id": 22801
+    },
+    {
+      "actual_current_source_material_rest": [
+        [
+          -0.7395590849706477,
+          -0.4205598578966471,
+          -0.5255299855986619
+        ],
+        [
+          0.6192230934445966,
+          -0.7311641568534673,
+          -0.28628960211237614
+        ],
+        [
+          -0.26384677443979204,
+          -0.5371483795551375,
+          0.8011594709912673
+        ]
+      ],
+      "actual_current_source_seat_m": [
+        2.5982182025909424,
+        -6.223101615905762,
+        12.853529930114746
+      ],
+      "actual_current_source_world_sha256": "75bc158c6590a0963ad943154ca9f4bb07094a79f6803ddffce3b0b65345790c",
+      "actual_original_annual_phase": 0.5273788390695997,
+      "actual_original_birth": 0.8860469500000001,
+      "actual_original_branch": 3139,
+      "actual_original_donor_variant": 3,
+      "actual_original_material_host": 173841,
+      "actual_original_weight": 0.8497136111906926,
+      "source_id": 22802
+    }
+  ],
+  "actual_source_geometry_sha256": "abee7e787d2f34a2185f9d2bb6bd5eae98fbde736c35de157517ce9b8ef63d43",
+  "schema": "anuxeve.sweetgum.actual.parent640_compact_aperture_new_skin_orientation_and_actor_clock_binding",
+  "scope": "Actual new material skin ordinary source orientation and exact original leaf material clock/ID donor weight rebind. Does not prove leaf-body contacts or whole/native acceptance."
+}

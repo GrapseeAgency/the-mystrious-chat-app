@@ -1,0 +1,36 @@
+{
+  "actualGradeBothFanSourceCoverageCount": 31021,
+  "actualGradeFanDifferenceMaxM": 0.0010343280699228324,
+  "actualGradeVertexReadbackWitnesses": 109,
+  "actualNewArraySHA256": {
+    "actual_grade_face_ids_both_fans": "ab92d8705058bf5f4d870f569ae2e894359e1df05795295a06907de446df6fa0",
+    "actual_grade_world_z_both_fans": "434c75d1f2444eb31f40198b82e82b7558e5e06a8cb27a749e4e1e46019f3bcb",
+    "actual_local_substrate_color_rgba": "019f6f832e87a55f5e9a0a605b1c230516d85230557227f5a2948d214edb2041",
+    "actual_original_cortex_age_at_f166": "78022a5b8480582fd9d560c93ff5562533e76c026583f47472921464927a10d2",
+    "actual_root_contact_dark_factor": "1e4ed2fdcf258e438efbdcedceaac634b1c0983f8f844f16536fb9fd5994253b",
+    "actual_root_contact_weight": "47c62aa5479bc1320dd022589e927608c021e96aa63b196ccaf4df0e43085a8d",
+    "actual_root_substrate_mix": "02b6dad01bf1b43d535b0b34c22b182396bd05b4819b5d762751693ac77f5da0",
+    "actual_signed_grade_exposure_interval": "38b5141a77e754a5b324336c49fb30e26830eda11df227987332bc46f8203ada",
+    "actual_wood_original_ids": "6f9d383963e5a352a91d9737a83892d8b435000c34eb6d5ce4c36b10e9aa5505"
+  },
+  "actualNewCompactBundleSHA256": "c0cff8ad5936f369dfa07336cb2eec8658f3b263cb87530459f978165c640bcb",
+  "actualOriginalRootCorrectedVertexCount": 30956,
+  "actualPriorReceiptSHA256": "f23dd2b228c8452b3dc9e63e76c1abbf61fea12c492d26bb986051035cfc49ea",
+  "actualPriorSourceSHA256": "777f8cdefe77e7d2d39a1d741cb30ec55a008261adfedbef771dce8075f06e86",
+  "actualRootContactAboveGradeCount": 1313,
+  "actualRootContactDarkRange": [
+    0.86,
+    1.0
+  ],
+  "actualRootContactMaterialCount": 8556,
+  "actualRootSubstrateMixRange": [
+    0.0,
+    0.2499869751789316
+  ],
+  "actualRootSubstrateTransferCount": 6814,
+  "actualWoodVertices": 31021,
+  "artAccepted": false,
+  "artisticControlExplanation": "0\u201314% source bark darkening and at most25% color transfer from actual local rooted substrate near physical grade; no observed wetness measurement; original age controls and bark shader remain as previous base",
+  "kind": "Actual whole source f166 Copper Beech grade-conditioned material with real rooted source clod tint, source bark original age and root material retained. Not new geometry, measured environmental moisture, native or art acceptance.",
+  "nativeStarted": false
+}

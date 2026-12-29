@@ -1,0 +1,212 @@
+"""Actual six alternate same source twig actors after qualified true
+parent aperture and alternate material skin patches. Reconstruct exact
+current wood, full all49035 current actor bounds. Conservative envelope
+separation before exact narrow both diagonals; possible peer cap stays held."""
+import argparse,hashlib,json,sys
+from pathlib import Path
+import numpy as np
+from scipy.spatial import ConvexHull
+from screen_sweetgum_dec28_actual_established_crown_leaf_wood_clearance import triangulate,valid
+D=Path(__file__).resolve().parent;sys.path.insert(0,str(D.parent/'ginkgo-visible-root-taper-v4'))
+from screen_ginkgo_dec29_actual_v7_0460_layered_crown_contacts import narrow
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def dig(x,t='<f4'):return hashlib.sha256(np.ascontiguousarray(x,dtype=t).tobytes()).hexdigest()
+def need(x,m):
+ if not x:raise RuntimeError(m)
+def pin(p,h):need(sha(p)==h,'exact '+p.name);return json.loads(p.read_bytes())
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--workspace',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--group',type=int,choices=(0,1,2),required=True);p.add_argument('--candidate',type=Path);a=p.parse_args();W=a.workspace;need(not a.out.exists(),'fresh actual source contact')
+ src=pin(D/'Sweetgum-Dec29-Actual-Mature-Terminal-Yard-Native-Source.json','53f13c086ba7474be47ab7d9d89497be83390912edc7bfb4b8a6b1bfa4b24c5f');cur=pin(D/'Sweetgum-Dec29-Actual-Mature-Living-Leader-Actors-Hull-Source.json','764c24e90f2e5395c038db5b56ac5d9d88070110cd0970c33f9caee39fccb0ee');inst=pin(D/'Sweetgum-Dec29-Actual-Mature-Anatomical-Canopy-Instances-Source.json','3edd02f7ddc8c13e40464ca84728c57beb3d58f3962df7ddab092835d441520f');dm=pin(D/'Sweetgum-Dec28-Actual-Original-Donor-Nonconvex-Blade-And-Veins-v3-Manifest.json','ec43099490c3860fb5d824414643d621626311dde797dee96232783fb3d1b9a9')
+ parent=pin(D/'Sweetgum-Dec29-Actual-Mature-Twig1736-True-Parent-Aperture-V2-Source.json','b9474d347b69245327d7b82b973d9499ae00014d65b195b47a04801216e0168c');nodes=pin(D/'Sweetgum-Dec29-Actual-Mature-Twig1736-Alternate-Material-Nodes-V5-Source.json','2da163dbd4d0a09675a2c6e2ef0a05c114971bdfd8e7410ef9100c82fa7c416c');need(not parent['actual_held']and not nodes['actual_held'],'actual both reconstructible skin patches independently passed')
+ key=W/'Sweetgum-Dec29-Actual-Mature-Living-Leader-Curve-Float-Material-Repair-Two.f32le';need(sha(key)==cur['actual_repaired_wood_source_sha256'],'actual current original geometry')
+ def rd(root,m,n,t):p=root/n;need(sha(p)==m['members'][n]['sha256'],'exact '+n);return np.fromfile(p,t)
+ root=W/'sweetgum-dec29-actual-mature-terminal-yard-native-source';A=W/'sweetgum-dec29-actual-mature-anatomical-canopy-instances';C=W/'sweetgum-dec29-actual-mature-living-leader-actors-hull';V=np.fromfile(key,'<f4').reshape(-1,3);o=rd(root,src,'WoodOffsets.i32le','<i4');f=rd(root,src,'WoodFaceIndices.i32le','<i4')
+ def replace(o,f,removed,patch):
+  keep=np.ones(len(o)-1,bool);keep[removed]=False;O=np.r_[0,np.cumsum(np.r_[np.diff(o)[keep],[len(x)for x in patch]],dtype=np.int32)];F=np.r_[f[np.repeat(keep,np.diff(o))],np.asarray([j for x in patch for j in x],np.int32)];return O,F
+ pc=parent['actual_accepted_source_patch'][0];V[pc['actual_original_moved_collar_and_ring0_ids']]=np.asarray(pc['actual_current_child_collar_ring0_coords_m'],'<f4');V=np.vstack((V,np.asarray(pc['actual_new_parent_skin_vertices_m'],'<f4')));need(dig(V)==pc['actual_current_source_geometry_sha256'],'actual parent reconstructed source exact');o,f=replace(o,f,pc['actual_removed_original_faces'],pc['actual_new_explicit_faces'])
+ distal=pin(D/'Sweetgum-Dec29-Actual-Mature-Twig1736-Shaft-And-Distal-Child-Aperture-V3-Source.json','e07f593ca052125bd885ce1caa62511feb05415a27b350ac991a5f48e2b3c0c8');need(not distal['actual_held'],'actual qualified living calibre and small distal child source');dp=distal['actual_accepted_source_patch'][0];V[dp['actual_original_moved_twig_and_child_ring_ids']]=np.asarray(dp['actual_original_moved_ring_new_positions_m'],'<f4');V=np.vstack((V,np.asarray(dp['actual_new_source_vertices_m'],'<f4')));need(dig(V)==dp['actual_candidate_wood_sha256']==nodes['actual_current_reconstructed_wood_sha256'],'actual exact current shaft source');o,f=replace(o,f,dp['actual_removed_source_faces_in_parent_reconstructed_body'],dp['actual_new_explicit_faces']);need(len(o)-1==nodes['actual_current_reconstructed_packed_face_count'],'actual current shaft face roster exact')
+ for q in nodes['actual_skin_replacement_rows']:j=q['source_packed_face_id'];need(f[o[j]:o[j+1]].tolist()==q['actual_original_boundary'],'actual alternate original skin boundary exact')
+ V=np.vstack((V,np.asarray(nodes['actual_new_material_vertex_rows'],'<f4')));o,f=replace(o,f,[q['source_packed_face_id']for q in nodes['actual_skin_replacement_rows']],[z for q in nodes['actual_skin_replacement_rows']for z in q['actual_new_triangles']])
+ ids=rd(A,inst,'SourceActorId.i32le','<i4');h=rd(A,inst,'SourceHostId.i32le','<i4');br=rd(A,inst,'BranchId.i32le','<i4');v=rd(A,inst,'DonorVariant.i32le','<i4');w=rd(A,inst,'SourceMatureSummerWeight.f64le','<f8');M=rd(C,cur,'MatureLeafRest.f64le','<f8').reshape(-1,3,3);B=rd(C,cur,'MatureLeafBounds.f32le','<f4').reshape(-1,2,3);seat=rd(C,cur,'MatureLeafHostPosition.f32le','<f4').reshape(-1,3);targets={q['source_id']:q for q in nodes['actual_new_actor_material_source_rows']};L={int(i):j for j,i in enumerate(ids)};other=np.asarray([i not in targets for i in ids]);need(np.array_equal(seat[other],V[h[other]])and len(ids)==49035,'actual all other original material seats preserved')
+ donors={}
+ for q in dm['actual_all8_original_source_donors']:
+  if q['nursery']:continue
+  z=pin(W/'sweetgum-dec28-original-nonconvex-blade-conforming-vein-donors-v3'/q['actual_output_file'],q['actual_output_sha256']);P=np.asarray(z['vertices']);H=ConvexHull(P);need(np.max(P@H.equations[:,:3].T+H.equations[:,3])<1e-12,'actual donor convex enclosure');donors[q['source_variant']]=(P,z['faces'],np.asarray(z['roles']),P[H.vertices],H.equations)
+ lo=np.nextafter(B[:,0],np.float32(-np.inf)).astype(float);hi=np.nextafter(B[:,1],np.float32(np.inf)).astype(float)
+ for i,q in targets.items():
+  k=L[i];need(q['actual_unchanged_donor_variant']==v[k]and q['actual_unchanged_weight']==w[k]and q['actual_original_host']==h[k],'actual original source material donor/weight/identity');h[k]=q['actual_new_material_vertex_id'];M[k]=q['actual_source_new_rest_matrix'];seat[k]=V[h[k]];P=donors[int(v[k])][0]*w[k]@M[k].T+seat[k];lo[k]=P.min(0);hi[k]=P.max(0)
+ # Genuine proximal root collar: retain donor blade and entire distal stalk;
+ # raise the original open basal rim onto its new short organic tissue neck,
+ # add a narrower basal rim entering the actual local host by 0.045 mm, matched actual cortical material cell.
+ changed={}
+ for i in sorted(targets):
+  k=L[i];P,F,R,*_=donors[int(v[k])];orig=P.copy();P=P.copy();F=[list(x) for x in F];R=R.copy()
+  ring=np.where(P[:,1]==0)[0];need(len(ring)==5,'actual original proximal ring')
+  P[ring,1]=.0007
+  n=len(P);ring2=orig[ring].copy();# Match the actual triangulated cortical material cell, rather than a circular
+  # rim that cuts through adjacent physical faces. Retain a broad visible rim.
+  tri=V[targets[i]['actual_source_base_triangle']].astype(float)
+  xy=((tri-seat[k])@M[k]/w[k])[:,[0,2]]
+  # Ordered triangle constraints, all rays from actual anchor interior.
+  for j in range(5):
+   u=ring2[j,[0,2]];limits=[]
+   for a0,b0 in zip(xy,np.roll(xy,-1,axis=0)):
+    e=b0-a0;sg=np.sign((e[0]*(-a0[1])-e[1]*(-a0[0])));d0=sg*(e[0]*(-a0[1])-e[1]*(-a0[0]));slope=sg*(e[0]*u[1]-e[1]*u[0])
+    need(d0>0,'actual anchor inside parent material triangle')
+    if slope<0:limits.append(d0/-slope)
+   ring2[j,[0,2]]*=min([.72]+[.68*x for x in limits])
+  ring2[:,1]=-.000045
+  if i in (10410,10411,10412):
+   # Actual adjoining independent lateral skin face crosses below at this
+   # material station. Permit physical proximal membrane to lie over it
+   # and connect on the other tissue sectors, rather than intersect it.
+   fi={10410:200946,10411:317665,10412:341435}[i];obs=(V[f[o[fi]:o[fi+1]]].astype(float)-seat[k])@M[k]/w[k]
+   tris=[obs] if len(obs)==3 else [obs[z] for z in ([0,1,2],[0,2,3],[1,2,3],[1,3,0])];planes=[]
+   for tri in tris:
+    uv=tri[:,[0,2]];A=np.vstack((uv.T,np.ones(3)));planes.append((A,tri[:,1]))
+   for j in ((0,1,3,4)if i==10410 else ((0,1,2,3)if i==10412 else (0,1,2))):
+    # Preserve broad rim and cortical footprint; only raise this local thin
+    # cuticle over the measured neighboring sheet (no blade scale change).
+    heights=[float(np.linalg.solve(A,np.r_[ring2[j,[0,2]],1.])@yy) for A,yy in planes if abs(np.linalg.det(A))>1e-14];need(heights,'actual nondegenerate adjacent material chart');ring2[j,1]=max([.000025]+[h0+.000025 for h0 in heights])
+  P=np.vstack((P,ring2))
+  F += [[n+j,n+(j+1)%5,int(ring[(j+1)%5]),int(ring[j])] for j in range(5)]
+  R=np.r_[R,np.ones(5,dtype=R.dtype)];H=ConvexHull(P);donors[i+100000]=(P,F,R,P[H.vertices],H.equations);v[k]=i+100000
+  Q=P*w[k]@M[k].T+seat[k];lo[k]=Q.min(0);hi[k]=Q.max(0)
+  changed[str(i)]={'actual_donor_variant_original':targets[i]['actual_unchanged_donor_variant'],'actual_replaced_base_rim_vertices':ring.tolist(),'actual_replaced_base_rim_coordinates':P[ring].tolist(),'actual_added_basal_rim_vertices':ring2.tolist(),'actual_added_face_indices':F[-5:],'actual_all_other_original_donor_vertices_unchanged':bool(np.array_equal(np.delete(P[:len(orig)],ring,0),np.delete(orig,ring,0))),'actual_all_original_donor_faces_retained':True,'actual_new_root_body_sha256':dig(Q)}
+ # Source-specific petioles arc through actual tissue rings rather than
+ # spinning the entire attached blade. Root collar and root-facing rim
+ # remain exact. Preserve all original centreline segment lengths and ring
+ # radii, and carry the full blade/veins rigidly after terminal ring.
+ from scipy.spatial.transform import Rotation
+ for target in (10410,10412):
+  k=L[target];P,F,R,*_=donors[int(v[k])];P0=P.copy()
+  stem=sorted({j for z,fl in enumerate(F[:-5])if R[z]==1 for j in fl});rootextra=np.arange(len(P)-5,len(P));base=np.asarray(stem);leaf=np.setdiff1d(np.arange(len(P)),np.r_[base,rootextra]);y=P0[base,1];yy=np.unique(y);rr=[base[y==q0]for q0 in yy];C=np.asarray([P0[jj].mean(0)for jj in rr]);length=np.linalg.norm(np.diff(C,axis=0),axis=1);u=np.r_[0.,np.cumsum(length)]/length.sum();need(len(rr)==4,'actual four unique stalk stations')
+  # Distinct original material neighbors; envelope culling is conservative
+  # and only ranks candidates (acceptance remains exact strict checks).
+  def env(j):
+   _,_,_,hv,E=donors[int(v[j])];world=hv*w[j]@M[j].T+seat[j];N=E[:,:3]@M[j].T;dd=E[:,3]*w[j]-N@seat[j];return world,N,dd
+  sphere=np.linalg.norm(P0,axis=1).max()*w[k]+float(length.sum()*w[k]);near=np.flatnonzero(np.all((lo<=seat[k]+sphere)&(hi>=seat[k]-sphere),axis=1));peer_map={int(j):env(j)for j in near if j!=k}
+  choices=[]
+  for angle,az,roll in ([(28,180,0)] if target==10410 else [(64,45,-70)]):
+   for _one in (0,):
+    ax=np.array([np.cos(np.deg2rad(az)),0,np.sin(np.deg2rad(az))]);rad=np.deg2rad(angle)
+    ro=[Rotation.from_rotvec(ax*(rad*(x*x*(3-2*x)))).as_matrix()for x in u]
+    D1=np.vstack([C[0],C[0]+np.cumsum([Rotation.from_rotvec(ax*(rad*(.5*(u[j]+u[j+1]))**2*(3-2*.5*(u[j]+u[j+1])))).as_matrix()@(C[j+1]-C[j]) for j in range(len(C)-1)],axis=0)])
+    A=P0.copy()
+    for jj,cc,cc1,r0,u0 in zip(rr,C,D1,ro,u):
+     torsion=Rotation.from_rotvec(np.array([0,1,0])*np.deg2rad(roll*u0*u0*(3-2*u0))).as_matrix();A[jj]=(P0[jj]-cc)@torsion.T@r0.T+cc1
+    torsion=Rotation.from_rotvec(np.array([0,1,0])*np.deg2rad(roll)).as_matrix();A[leaf]=(P0[leaf]-C[-1])@torsion.T@ro[-1].T+D1[-1]
+    need(np.max(np.abs(np.linalg.norm(np.diff(D1,axis=0),axis=1)-length))<1e-12,'true source stalk arc invariant')
+    Q=A*w[k]@M[k].T+seat[k];HH=ConvexHull(Q);E=HH.equations;hv=Q[HH.vertices];l=Q.min(0);h1=Q.max(0);gaps=[]
+    for j in near:
+     if j==k or np.any(lo[j]>h1+1e-9)or np.any(hi[j]<l-1e-9):continue
+     Pp,N,dd=peer_map[int(j)];gap=max(float(np.max(np.min(hv@N.T+dd,axis=0))),float(np.max(np.min(Pp@E[:,:3].T+E[:,3],axis=0))));gaps.append((gap,int(ids[j])))
+    bad=[z for z in gaps if z[0]<=1e-8];choices.append((len(bad),sum(-x[0]for x in bad),angle,az,A,Q,D1,bad,roll))
+  opt=min(choices,key=lambda x:(x[0],x[1],x[2],x[3]));nn,gap,angle,az,A,Q,D1,bad,roll=opt;H=ConvexHull(A);donors[int(v[k])]=(A,F,R,A[H.vertices],H.equations);lo[k]=Q.min(0);hi[k]=Q.max(0)
+  z=changed[str(target)];z['actual_physical_stalk_bend_degrees']=angle;z['actual_physical_stalk_bend_azimuth']=az;z['actual_actual_distal_physical_torsion_degrees']=roll;z['actual_old_stalk_centerline_m']=C.tolist();z['actual_new_stalk_centerline_m']=D1.tolist();z['actual_root_rim_geometry_preserved']=bool(np.array_equal(A[rootextra],P0[rootextra])and np.array_equal(A[rr[0]],P0[rr[0]]));z['actual_bend_options_ranked']=[(q[0],q[1],q[2],q[3],q[7],q[8])for q in choices];z['actual_new_root_body_sha256']=dig(Q)
+  if target==10410:need(dig(Q)=='affb4d9fe6133055348598f0a7811a996a372a95ca0570f706d7c2c1316963a9','exact qualified prior 10410 arc restored before final candidate')
+ # Preserve all five already qualified and exact held original 10412
+ # before evaluating independent real neighboring petioles on different
+ # original shoots. Joint candidate never changes their leaf dimensions,
+ # original seats, growth / annual clocks or owner material.
+ need(changed['10412']['actual_new_root_body_sha256']=='355a11d67cdc9696f061d4e8a90454b237c0a0354b9309a1ca5fbaedd24cd832','exact last held 10412 physical pose')
+ prior=pin(D/'Sweetgum-Dec29-Actual-Mature-Twig1736-Five-Physical-Leaf-Lineage-Source.json','b916defced0eaae7c8ec78418d49a66b070409746418fe0d9a3f6944da6385cf')
+ for z in prior['actual_five_qualified_source_rows']:
+  need(changed[str(z['source_id'])]['actual_new_root_body_sha256']==z['actual_exact_contact_row']['actual_source_world_sha256'],'actual five qualified invariant')
+ J=(22780,22794);Jk={L[i]for i in J};G={};birth=rd(W/'sweetgum-dec29-actual-mature-anatomical-canopy-instances',inst,'SourceBirth.f64le','<f8');phase=rd(W/'sweetgum-dec29-actual-mature-anatomical-canopy-instances',inst,'SourceAnnualPhase.f64le','<f8')
+ def make(i,angle,az,roll):
+  k=L[i];P,F,R,*_=donors[int(v[k])];stem=np.asarray(sorted({j for z,fl in enumerate(F)if R[z]==1 for j in fl}));leaf=np.setdiff1d(np.arange(len(P)),stem);rr=[stem[P[stem,1]==q]for q in np.unique(P[stem,1])];C=np.asarray([P[x].mean(0)for x in rr]);L0=np.linalg.norm(np.diff(C,axis=0),axis=1);u=np.r_[0.,np.cumsum(L0)]/L0.sum();need(len(rr)==4,'actual original four stalk material stations')
+  ax=np.array([np.cos(np.deg2rad(az)),0,np.sin(np.deg2rad(az))]);rad=np.deg2rad(angle);smooth=lambda x:x*x*(3-2*x)
+  ro=[Rotation.from_rotvec(ax*(rad*smooth(x))).as_matrix()for x in u]
+  D1=np.vstack([C[0],C[0]+np.cumsum([Rotation.from_rotvec(ax*(rad*smooth(.5*(u[j]+u[j+1])))).as_matrix()@(C[j+1]-C[j])for j in range(len(C)-1)],axis=0)])
+  A=P.copy()
+  for jj,cc,cc1,r0,u0 in zip(rr,C,D1,ro,u):
+   torsion=Rotation.from_rotvec(np.array([0,1,0])*np.deg2rad(roll*smooth(u0))).as_matrix();A[jj]=(P[jj]-cc)@torsion.T@r0.T+cc1
+  torsion=Rotation.from_rotvec(np.array([0,1,0])*np.deg2rad(roll)).as_matrix();A[leaf]=(P[leaf]-C[-1])@torsion.T@ro[-1].T+D1[-1]
+  A[rr[0]]=P[rr[0]]
+  if angle==0 and roll==0:A=P.copy()
+  need(np.max(np.abs(np.linalg.norm(np.diff(D1,axis=0),axis=1)-L0))<1e-12 and np.array_equal(A[rr[0]],P[rr[0]]),'actual donor root exact and all original arc intervals preserved')
+  Q=A*w[k]@M[k].T+seat[k];HH=ConvexHull(Q);E=HH.equations;hv=Q[HH.vertices]
+  return (A,Q,hv,E,C,D1,angle,az,roll,F,R)
+ def gap(z,other):P,N,dd=other;hv=z[2];E=z[3];return max(float(np.max(np.min(hv@N.T+dd,axis=0))),float(np.max(np.min(P@E[:,:3].T+E[:,3],axis=0))))
+ def env(j):
+  _,_,_,hv,E=donors[int(v[j])];world=hv*w[j]@M[j].T+seat[j];N=E[:,:3]@M[j].T;dd=E[:,3]*w[j]-N@seat[j];return world,N,dd
+ if a.candidate is None:
+  for i in J:
+   k=L[i];P=donors[int(v[k])][0];radius=np.linalg.norm(P,axis=1).max()*w[k]+.12;near=np.flatnonzero(np.all((lo<=seat[k]+radius)&(hi>=seat[k]-radius),axis=1));envs={int(j):env(j)for j in near if j not in Jk};options=[]
+   for angle,az,roll in [(0,0,0)]+[(aa,zz,rr0)for aa in (24,44,64)for zz in (0,45,90,135,180,225,270,315)for rr0 in (-35,35)]:
+    z=make(i,angle,az,roll);l=z[1].min(0);u0=z[1].max(0);bad=[]
+    for j,ee in envs.items():
+     if np.any(lo[j]>u0+1e-9)or np.any(hi[j]<l-1e-9):continue
+     gg=gap(z,ee)
+     if gg<=1e-8:bad.append((int(ids[j]),gg))
+    targetgap=gap(z,env(L[10412]));score=(targetgap<=1e-8,len(bad),sum(-y for _,y in bad),angle,abs(roll),az)
+    options.append((score,z,bad,targetgap))
+   G[i]=sorted(options,key=lambda x:x[0])[:6]
+  opts=[]
+  for a0 in G[J[0]]:
+   for b0 in G[J[1]]:
+    z0=a0[1];z1=b0[1];E=z1[3];gg=gap(z0,(z1[2],E[:,:3],E[:,3]));score=(int(a0[0][0])+int(b0[0][0]),int(gg<=1e-8),a0[0][1]+b0[0][1],a0[0][2]+b0[0][2]+max(0.,-gg),z0[6]+z1[6])
+    opts.append((score,z0,z1,a0,b0,gg))
+  best=min(opts,key=lambda x:x[0]);rows=[]
+  for i,z,option in zip(J,best[1:3],best[3:5]):
+   k=L[i];rows.append({'source_id':i,'actual_source_original_host':int(h[k]),'actual_source_branch':int(br[k]),'actual_source_original_donor_variant':int(v[k]),'actual_source_weight':float(w[k]),'actual_source_birth':float(birth[k]),'actual_source_annual_phase':float(phase[k]),'actual_bend_degrees':z[6],'actual_bend_azimuth':z[7],'actual_distal_torsion_degrees':z[8],'actual_original_root_and_arc_invariant':True,'actual_old_centerline_m':z[4].tolist(),'actual_new_centerline_m':z[5].tolist(),'actual_world_sha256':dig(z[1]),'actual_hull_possible_peers':option[2],'actual_10412_hull_gap_m':option[3]})
+  out={'schema':'anuxeve.sweetgum.actual.twig1736.joint_neighbor_physical_candidate','actual_original_49k_actor_count':len(ids),'actual_current_wood_sha256':dig(V),'actual_exact_five_source_sha256':sha(D/'Sweetgum-Dec29-Actual-Mature-Twig1736-Five-Physical-Leaf-Lineage-Source.json'),'actual_exact_current_10412_world_sha256':changed['10412']['actual_new_root_body_sha256'],'actual_joint_neighbor_rows':rows,'actual_joint_neighbor_hull_gap_m':best[-1],'actual_joint_ranked_pair_options':len(opts),'scope':'Actual joint source-specific original adjacent leaf petiole geometry candidates; no strict wood or peer acceptance yet, original clocks/seat/branch unchanged, no actor removed.'};a.out.open('x').write(json.dumps(out,indent=2,sort_keys=True)+'\n');print(sha(a.out),[(z['source_id'],z['actual_bend_degrees'],z['actual_bend_azimuth'],z['actual_distal_torsion_degrees'],z['actual_10412_hull_gap_m'])for z in rows],best[-1]);return
+ else:
+  z0=pin(a.candidate,'7da34436bdf5f0824622d9936acaf686010bcc64ceca787c8215c89e54f75184');need(z0['actual_current_wood_sha256']==dig(V)and z0['actual_exact_current_10412_world_sha256']==changed['10412']['actual_new_root_body_sha256'],'exact selected joint source')
+  for q in z0['actual_joint_neighbor_rows']:
+   i=q['source_id'];k=L[i];need(q['actual_source_original_host']==h[k]and q['actual_source_branch']==br[k]and q['actual_source_original_donor_variant']==v[k]and q['actual_source_weight']==w[k]and q['actual_source_birth']==birth[k]and q['actual_source_annual_phase']==phase[k],'original source identity')
+   z=make(i,q['actual_bend_degrees'],q['actual_bend_azimuth'],q['actual_distal_torsion_degrees']);need(dig(z[1])==q['actual_world_sha256'],'exact target physical geometry replay');H=ConvexHull(z[0]);donors[i+200000]=(z[0],z[9],z[10],z[0][H.vertices],H.equations);v[k]=i+200000;lo[k]=z[1].min(0);hi[k]=z[1].max(0)
+ # Exact current local woody branch architecture, then transport all
+ # forty-one original leaf material actors (not only the two now moved).
+ # Retain exact joint donor geometry on two original neighboring shoots,
+ # but current rigid material rest/host follows the newly living twig.
+ parent640=pin(D/'Sweetgum-Dec29-Actual-Mature-Parent640-Four-Terminal-Shoot-Calibre-Compact-Aperture-V2-Source.json','d29ffdd0d549025d8b1c33bdd1597a75887254ccd540d82da16784eed9579d56')
+ bind=pin(D/'Sweetgum-Dec29-Actual-Mature-Parent640-Compact-Aperture-Skin-And-Actor-Clock-Source.json','21f9d81ae6f802e3b33b749b49492063c8395a646d2293e8db0562adfdce7801');need(not parent640['actual_held'] and not bind['actual_held_new_skin_orientation'] and dig(V)==parent640['actual_original_current_wood_sha256'],'actual exact independently qualified new skin')
+ V[parent640['actual_original_source_moved_vertex_ids']]=np.array(parent640['actual_candidate_moved_position_m'],'<f4');V=np.vstack((V,np.array(parent640['actual_new_source_cap_vertices_m'],'<f4')));need(dig(V)==parent640['actual_new_source_geometry_sha256']==bind['actual_source_geometry_sha256'],'actual exact reconstructed parent640 geometry')
+ o,f=replace(o,f,parent640['actual_original_removed_flat_cap_face_ids'],parent640['actual_new_source_explicit_faces'])
+ # Check all original actor clocks and body hashes on actual physical
+ # new material. Only two previously proposed explicit joint donors are
+ # replayed, source original donor geometry remains available.
+ source41=[]
+ for q in bind['actual_source_41_material_actor_rows']:
+  i=q['source_id'];k=L[i];need(h[k]==q['actual_original_material_host'] and br[k]==q['actual_original_branch'] and w[k]==q['actual_original_weight'],'actual original leaf material identity')
+  sourceP=donors[q['actual_original_donor_variant']][0]*w[k]@np.asarray(q['actual_current_source_material_rest']).T+V[h[k]];need(dig(sourceP)==q['actual_current_source_world_sha256'],'actual original body on new material source exact')
+  M[k]=q['actual_current_source_material_rest'];seat[k]=V[h[k]];P=donors[int(v[k])][0]*w[k]@M[k].T+seat[k];lo[k]=P.min(0);hi[k]=P.max(0)
+  source41.append({'source_id':i,'actual_original_material_host':int(h[k]),'actual_original_birth':q['actual_original_birth'],'actual_original_annual_phase':q['actual_original_annual_phase'],'actual_actual_joint_donor_world_sha256':dig(P)})
+ need(len(source41)==41,'actual all new local original material actor bodies')
+ flo=np.minimum.reduceat(V[f],o[:-1],axis=0);fhi=np.maximum.reduceat(V[f],o[:-1],axis=0);active=np.sum(fhi-flo>1e-9,axis=1)>=2
+ def envelope(k):
+  _,_,_,P,E=donors[int(v[k])];world=P*w[k]@M[k].T+seat[k];N=E[:,:3]@M[k].T;d=E[:,3]*w[k]-N@seat[k];need(np.max(world@N.T+d)<1e-8,'actual body convex source extent');return world,N,d
+ def separated(P,N,d):return bool(np.any(np.min(P@N.T+d,axis=0)>1e-8))
+ cache={}
+ def actor(j,d):
+  if (j,d)not in cache:
+   P,F,R,*_=donors[int(v[j])];Q=P*w[j]@M[j].T+seat[j];S,Fi=triangulate(F,range(len(F)),d);_,Fi,T=valid(Q,S,Fi);cache[j,d]=(T,Fi,R[Fi])
+  return cache[j,d]
+ rows=[]
+ select=((10412,),(22780,),(22794,))[a.group]
+ for i in select:
+  q=targets.get(i)
+  k=L[i];P,N,d=envelope(k);near=np.flatnonzero(np.all((lo<=hi[k]+1e-9)&(hi>=lo[k]-1e-9),axis=1));peers=[];sep=0
+  for j in near:
+   if j==k:continue
+   Q,N0,d0=envelope(j)
+   if separated(Q,N,d)or separated(P,N0,d0):sep+=1
+   else:peers.append(j)
+  cand=np.flatnonzero(active&np.all((flo<=hi[k]+1e-9)&(fhi>=lo[k]-1e-9),axis=1));need(len(cand)<40000,'original exact local wood cap');F={int(j):f[o[j]:o[j+1]]for j in cand if not separated(V[f[o[j]:o[j+1]]].astype(float),N,d)}
+  checks=[]
+  for d0 in (0,1):
+   T,Fi,role=actor(k,d0);S,Fw=triangulate(list(F.values()),list(F),d0);_,Fw,U=valid(V,S,Fw);H,e,nt=narrow(T,U,Fi,Fw,role,seat[k],int(h[k]),F)if len(U)else(set(),0,0);hits={};unknown=[]
+   if len(peers)<=12:
+    for j in peers:
+     Q,Qf,_=actor(j,d0);H0,_,nt0=narrow(T,Q,Fi,Qf)
+     if H0:hits[str(ids[j])]=sorted(H0)
+   else:unknown=[int(ids[j])for j in peers]
+   checks.append({'diag':d0,'actual_wood_held':sorted(H),'actual_intentional_true_seat_contacts':e,'actual_wood_narrow_pairs':nt,'actual_peer_held':hits,'actual_peer_unverified_possible_ids':unknown})
+  # Root is literal new source mesh skin vertex. No claim of a positive
+  # root penetration if narrow intentional contact is absent.
+  Q=donors[int(v[k])][0]*w[k]@M[k].T+seat[k];rows.append({'source_id':i,'actual_source_new_host':int(h[k]),'actual_source_world_sha256':dig(Q),'actual_unchanged_source_weight':float(w[k]),'actual_all_peer_aabb_count':len(near)-1,'actual_peer_separations':sep,'actual_possible_peers_count':len(peers),'actual_new_source_checks':checks})
+ out={'schema':'anuxeve.sweetgum.actual.mature.twig1736.alternate.nodes.leaf.contacts.living_shaft_actor10412_joint_neighbor_on_parent640_v17_exact_audit','actual_parent_patch_source_sha256':sha(D/'Sweetgum-Dec29-Actual-Mature-Twig1736-True-Parent-Aperture-V2-Source.json'),'actual_distal_shaft_source_sha256':sha(D/'Sweetgum-Dec29-Actual-Mature-Twig1736-Shaft-And-Distal-Child-Aperture-V3-Source.json'),'actual_alternate_node_source_sha256':sha(D/'Sweetgum-Dec29-Actual-Mature-Twig1736-Alternate-Material-Nodes-V5-Source.json'),'actual_complete_current_wood_sha256':dig(V),'actual_complete_current_wood_face_count':len(o)-1,'actual_complete_current_actor_count':len(ids),'actual_physical_basal_tissue_donor_patch':changed,'actual_joint_neighbor_candidate_sha256':sha(a.candidate),'actual_new_parent640_source_sha256':sha(D/'Sweetgum-Dec29-Actual-Mature-Parent640-Four-Terminal-Shoot-Calibre-Compact-Aperture-V2-Source.json'),'actual_all_41_corrected_material_source_actor_rows':source41,'actual_selected_target_ids':list(select),'actual_current_source_contact_rows':rows,'actual_current_fully_contact_clear_ids':[q['source_id']for q in rows if all(not (x['actual_wood_held']or x['actual_peer_held']or x['actual_peer_unverified_possible_ids'])and x['actual_intentional_true_seat_contacts']>0 for x in q['actual_new_source_checks'])],'scope':'Actual six original source actors after both qualified local wood patches; strict both diagonals on all actual current overlapping wood and verified body peers. Unknown possible peer count stays held and source attachment not claimed clear without true local contact. No global physical/native/artistic claim.'}
+ a.out.open('x').write(json.dumps(out,sort_keys=True,indent=2)+'\n');print(sha(a.out),out['actual_current_fully_contact_clear_ids'])
+if __name__=='__main__':main()
