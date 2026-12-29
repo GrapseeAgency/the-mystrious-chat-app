@@ -1,0 +1,757 @@
+{
+  "actual_developmental_material": {
+    "actual_annulus_area": 9.18879798076405,
+    "actual_constrained_chart_flips": 0,
+    "actual_current_root_section_unscaled": true,
+    "actual_exact_boundary_edges": 32,
+    "actual_footprint_area": 2.8112020192359495,
+    "actual_grown_path_span_m": 0.2299272154318362,
+    "actual_live_first_ring_effective_station": 0.07655999999999999,
+    "actual_live_ring_unchanged": true,
+    "actual_live_root_ring_radii_m": [
+      0.00793314897640488,
+      0.009365431233328432,
+      0.01163248830364077,
+      0.014392375916055088,
+      0.01524450251757172,
+      0.015151650052339757,
+      0.012724463540754134,
+      0.009695387552938034,
+      0.008155795057293762,
+      0.009231071519082186,
+      0.012261747563249754,
+      0.01412439087957465,
+      0.015601298173018353,
+      0.014646788690803709,
+      0.012608224968556875,
+      0.009681737516153435
+    ],
+    "actual_material_neck_factor": 0.8607132292880496,
+    "actual_min_chart_area": 0.025479976539056537,
+    "actual_old_bridge_faces": [
+      34874,
+      34875,
+      34876,
+      34877,
+      34878,
+      34879,
+      34880,
+      34881,
+      34882,
+      34883,
+      34884,
+      34885,
+      34886,
+      34887,
+      34888,
+      34889,
+      34890,
+      34891,
+      34892,
+      34893,
+      34894,
+      34895,
+      34896,
+      34897,
+      34898,
+      34899,
+      34900,
+      34901,
+      34902,
+      34903,
+      34904,
+      34905,
+      34906,
+      34907,
+      34908,
+      34909,
+      34910,
+      34911,
+      34912,
+      34913
+    ],
+    "actual_original_active_rows": [
+      {
+        "actual_current_station": 0.09437541176470587,
+        "actual_grade_max_m": -0.0020000000000000026,
+        "actual_grade_shift_m": 0.0196468583852189,
+        "actual_radius_m": 0.013114793980169218,
+        "original_ring": 1
+      },
+      {
+        "actual_current_station": 0.0957893333191941,
+        "actual_grade_max_m": -0.001999999999999999,
+        "actual_grade_shift_m": 0.01915827441883803,
+        "actual_radius_m": 0.013094304762444454,
+        "original_ring": 2
+      },
+      {
+        "actual_current_station": 0.112615,
+        "actual_grade_max_m": -0.002,
+        "actual_grade_shift_m": 0.013598175107607888,
+        "actual_radius_m": 0.012849826352922072,
+        "original_ring": 3
+      },
+      {
+        "actual_current_station": 0.11501866668080588,
+        "actual_grade_max_m": -0.002000000000000001,
+        "actual_grade_shift_m": 0.012841434195286832,
+        "actual_radius_m": 0.012814803319007561,
+        "original_ring": 4
+      },
+      {
+        "actual_current_station": 0.134248,
+        "actual_grade_max_m": -0.002,
+        "actual_grade_shift_m": 0.00696963770015855,
+        "actual_radius_m": 0.012534619049545661,
+        "original_ring": 5
+      },
+      {
+        "actual_current_station": 0.1534773333191941,
+        "actual_grade_max_m": -0.002,
+        "actual_grade_shift_m": 0.0011567810867060598,
+        "actual_radius_m": 0.01225432557316063,
+        "original_ring": 6
+      },
+      {
+        "actual_current_station": 0.17270666668080586,
+        "actual_grade_max_m": -0.005674897528997898,
+        "actual_grade_shift_m": 0.0,
+        "actual_radius_m": 0.011969993369179768,
+        "original_ring": 7
+      },
+      {
+        "actual_current_station": 0.191936,
+        "actual_grade_max_m": -0.010005911752564637,
+        "actual_grade_shift_m": 0.0,
+        "actual_radius_m": 0.011685661165826105,
+        "original_ring": 8
+      },
+      {
+        "actual_current_station": 0.21116533331919413,
+        "actual_grade_max_m": -0.012439017405792096,
+        "actual_grade_shift_m": 0.0,
+        "actual_radius_m": 0.011398458289075571,
+        "original_ring": 9
+      },
+      {
+        "actual_current_station": 0.23039466668080588,
+        "actual_grade_max_m": -0.015488874177780295,
+        "actual_grade_shift_m": 0.0,
+        "actual_radius_m": 0.011109803620355962,
+        "original_ring": 10
+      },
+      {
+        "actual_current_station": 0.249624,
+        "actual_grade_max_m": -0.022590118198352598,
+        "actual_grade_shift_m": 0.0,
+        "actual_radius_m": 0.010820600417781061,
+        "original_ring": 11
+      },
+      {
+        "actual_current_station": 0.26885333331919414,
+        "actual_grade_max_m": -0.02913554206467958,
+        "actual_grade_shift_m": 0.0,
+        "actual_radius_m": 0.0104879065073187,
+        "original_ring": 12
+      },
+      {
+        "actual_current_station": 0.2880826666808059,
+        "actual_grade_max_m": -0.03490260451411874,
+        "actual_grade_shift_m": 0.0,
+        "actual_radius_m": 0.008978310482398931,
+        "original_ring": 13
+      },
+      {
+        "actual_current_station": 0.30731200000000003,
+        "actual_grade_max_m": -0.038796888102765215,
+        "actual_grade_shift_m": 0.0,
+        "actual_radius_m": 0.0064573722312188915,
+        "original_ring": 14
+      },
+      {
+        "actual_current_station": 0.3265413333191941,
+        "actual_grade_max_m": -0.04548298320740589,
+        "actual_grade_shift_m": 0.0,
+        "actual_radius_m": 0.0037689648718428983,
+        "original_ring": 15
+      },
+      {
+        "actual_current_station": 0.3457706666808059,
+        "actual_grade_max_m": -0.05111836546600512,
+        "actual_grade_shift_m": 0.0,
+        "actual_radius_m": 0.0016679744730390522,
+        "original_ring": 16
+      },
+      {
+        "actual_current_station": 0.365,
+        "actual_grade_max_m": -0.05692293739000344,
+        "actual_grade_shift_m": 0.0,
+        "actual_radius_m": 0.0008176168189338205,
+        "original_ring": 17
+      }
+    ],
+    "actual_original_root_clock": [
+      1,
+      256
+    ],
+    "actual_original_root_first_ring_ids": [
+      5945,
+      5946,
+      5947,
+      5948,
+      5949,
+      5950,
+      5951,
+      5952,
+      5953,
+      5954,
+      5955,
+      5956,
+      5957,
+      5958,
+      5959,
+      5960
+    ],
+    "actual_original_root_section_sector_witnesses": [
+      {
+        "actual_chart": [
+          0.8482707188218619,
+          3.379784208544856
+        ],
+        "actual_local_material_support_m": 0.015861641683679883,
+        "actual_material_radius_m": 0.0068281662739046334,
+        "current_original_root_radius_m": 0.00793314897640488,
+        "material_key": [
+          3,
+          34
+        ],
+        "sector": 0
+      },
+      {
+        "actual_chart": [
+          -0.10484375650400668,
+          3.324618446087693
+        ],
+        "actual_local_material_support_m": 0.01812859855759759,
+        "actual_material_radius_m": 0.008060950560513275,
+        "current_original_root_radius_m": 0.009365431233328432,
+        "material_key": [
+          3,
+          33
+        ],
+        "sector": 1
+      },
+      {
+        "actual_chart": [
+          -0.8087367190899654,
+          3.2284078559274936
+        ],
+        "actual_local_material_support_m": 0.022869408756980767,
+        "actual_material_radius_m": 0.010012236572482113,
+        "current_original_root_radius_m": 0.01163248830364077,
+        "material_key": [
+          3,
+          33
+        ],
+        "sector": 2
+      },
+      {
+        "actual_chart": [
+          -1.3517295015672275,
+          3.123276257142267
+        ],
+        "actual_local_material_support_m": 0.02656282564548316,
+        "actual_material_radius_m": 0.012387708351835326,
+        "current_original_root_radius_m": 0.014392375916055088,
+        "material_key": [
+          3,
+          32
+        ],
+        "sector": 3
+      },
+      {
+        "actual_chart": [
+          -1.4513816544007074,
+          3.01296025376248
+        ],
+        "actual_local_material_support_m": 0.026743720595955936,
+        "actual_material_radius_m": 0.01312114499078896,
+        "current_original_root_radius_m": 0.01524450251757172,
+        "material_key": [
+          3,
+          32
+        ],
+        "sector": 4
+      },
+      {
+        "actual_chart": [
+          -1.374317916860866,
+          2.902915501873635
+        ],
+        "actual_local_material_support_m": 0.02797149722582737,
+        "actual_material_radius_m": 0.013041225645591797,
+        "current_original_root_radius_m": 0.015151650052339757,
+        "material_key": [
+          2,
+          32
+        ],
+        "sector": 5
+      },
+      {
+        "actual_chart": [
+          -0.8979168019380374,
+          2.8079785868623417
+        ],
+        "actual_local_material_support_m": 0.023700121911687046,
+        "actual_material_radius_m": 0.010952114105120543,
+        "current_original_root_radius_m": 0.012724463540754136,
+        "material_key": [
+          2,
+          33
+        ],
+        "sector": 6
+      },
+      {
+        "actual_chart": [
+          -0.16785072977266535,
+          2.6939259080275724
+        ],
+        "actual_local_material_support_m": 0.013846972233803491,
+        "actual_material_radius_m": 0.008344948329888456,
+        "current_original_root_radius_m": 0.009695387552938034,
+        "material_key": [
+          2,
+          33
+        ],
+        "sector": 7
+      },
+      {
+        "actual_chart": [
+          1.252472154996118,
+          2.6284965222326147
+        ],
+        "actual_local_material_support_m": 0.00925235394320599,
+        "actual_material_radius_m": 0.007019800701174833,
+        "current_original_root_radius_m": 0.008155795057293762,
+        "material_key": [
+          2,
+          35
+        ],
+        "sector": 8
+      },
+      {
+        "actual_chart": [
+          2.212644956074369,
+          2.8621853732226863
+        ],
+        "actual_local_material_support_m": 0.01540327572862053,
+        "actual_material_radius_m": 0.007945305376978169,
+        "current_original_root_radius_m": 0.009231071519082186,
+        "material_key": [
+          2,
+          36
+        ],
+        "sector": 9
+      },
+      {
+        "actual_chart": [
+          2.9449639027408656,
+          2.971502870393531
+        ],
+        "actual_local_material_support_m": 0.014982459795798715,
+        "actual_material_radius_m": 0.010553848341879573,
+        "current_original_root_radius_m": 0.012261747563249756,
+        "material_key": [
+          2,
+          36
+        ],
+        "sector": 10
+      },
+      {
+        "actual_chart": [
+          3.5169629761382746,
+          3.0852362784377707
+        ],
+        "actual_local_material_support_m": 0.01363955781907245,
+        "actual_material_radius_m": 0.012157050085685373,
+        "current_original_root_radius_m": 0.01412439087957465,
+        "material_key": [
+          3,
+          37
+        ],
+        "sector": 11
+      },
+      {
+        "actual_chart": [
+          3.949040046921887,
+          3.215995755627145
+        ],
+        "actual_local_material_support_m": 0.013448243731584375,
+        "actual_material_radius_m": 0.013428243731584376,
+        "current_original_root_radius_m": 0.015601298173018354,
+        "material_key": [
+          3,
+          37
+        ],
+        "sector": 12
+      },
+      {
+        "actual_chart": [
+          3.713921722555005,
+          3.3367749683632737
+        ],
+        "actual_local_material_support_m": 0.013687209501724376,
+        "actual_material_radius_m": 0.012606684792761344,
+        "current_original_root_radius_m": 0.014646788690803709,
+        "material_key": [
+          3,
+          37
+        ],
+        "sector": 13
+      },
+      {
+        "actual_chart": [
+          2.9859727977373427,
+          3.417257234940468
+        ],
+        "actual_local_material_support_m": 0.015549299591194918,
+        "actual_material_radius_m": 0.010852066028276808,
+        "current_original_root_radius_m": 0.012608224968556877,
+        "material_key": [
+          3,
+          36
+        ],
+        "sector": 14
+      },
+      {
+        "actual_chart": [
+          1.899271649424414,
+          3.4244351542169946
+        ],
+        "actual_local_material_support_m": 0.017501719625680555,
+        "actual_material_radius_m": 0.008333199562647687,
+        "current_original_root_radius_m": 0.009681737516153435,
+        "material_key": [
+          3,
+          35
+        ],
+        "sector": 15
+      }
+    ],
+    "actual_other_original_points_exact": true,
+    "actual_removed_original_parent_faces": [
+      95,
+      96,
+      119,
+      120
+    ],
+    "actual_restored_parent_faces": 32,
+    "actual_root_axis": 6,
+    "actual_root_front": 0.365,
+    "actual_root_material_keys": [
+      [
+        2,
+        32
+      ],
+      [
+        2,
+        33
+      ],
+      [
+        2,
+        34
+      ],
+      [
+        2,
+        35
+      ],
+      [
+        2,
+        36
+      ],
+      [
+        2,
+        37
+      ],
+      [
+        3,
+        32
+      ],
+      [
+        3,
+        33
+      ],
+      [
+        3,
+        34
+      ],
+      [
+        3,
+        35
+      ],
+      [
+        3,
+        36
+      ],
+      [
+        3,
+        37
+      ]
+    ],
+    "actual_root_material_rays": [
+      [
+        0.0083549614435364,
+        [
+          3,
+          34
+        ]
+      ],
+      [
+        0.008355144902017301,
+        [
+          3,
+          34
+        ]
+      ]
+    ],
+    "old_root_ring_radii_m": [
+      0.003783933565893155,
+      0.004467099976094909,
+      0.005548435189849815,
+      0.006864839483500164,
+      0.007271284699575063,
+      0.007226996162839884,
+      0.006069282808510054,
+      0.004624481716531502,
+      0.0038901307369403385,
+      0.0044030134154930236,
+      0.005848577698349958,
+      0.006737016650762314,
+      0.007441468199320859,
+      0.006986188652767824,
+      0.006013839624939831,
+      0.004617970956111072
+    ],
+    "original_root_clock": [
+      1,
+      256
+    ]
+  },
+  "actual_faces": "bb08c34d5ac2d79e68e8e9035194b9846f5fc96b4799d02b8ad677accd5a8124",
+  "actual_predicates": {
+    "conservatively_separated": 11381,
+    "scalar_pairs": 18202,
+    "vector_pairs": 29583
+  },
+  "actual_world": "fc66cab1cd017f6cba971ae907d629aeb001fafbb1fb40881a581c134e34b4e2",
+  "checks": [
+    {
+      "actual_min_area_m2": 2.506903447607356e-08,
+      "actual_new_internal_pairs": 0,
+      "actual_new_internal_sample": [],
+      "actual_new_outside_count": 45,
+      "actual_new_outside_sample": [
+        [
+          6,
+          5273,
+          [
+            5948,
+            5949,
+            5965
+          ]
+        ],
+        [
+          6,
+          5274,
+          [
+            5948,
+            5949,
+            5965
+          ]
+        ],
+        [
+          6,
+          5274,
+          [
+            5948,
+            5949,
+            5965
+          ]
+        ],
+        [
+          8,
+          5273,
+          [
+            5949,
+            5950,
+            5966
+          ]
+        ],
+        [
+          8,
+          5274,
+          [
+            5949,
+            5950,
+            5966
+          ]
+        ],
+        [
+          8,
+          5275,
+          [
+            5949,
+            5950,
+            5966
+          ]
+        ],
+        [
+          8,
+          5275,
+          [
+            5949,
+            5950,
+            5966
+          ]
+        ],
+        [
+          8,
+          34582,
+          [
+            5949,
+            5950,
+            5966
+          ]
+        ],
+        [
+          9,
+          5273,
+          [
+            5949,
+            5966,
+            5965
+          ]
+        ],
+        [
+          9,
+          5274,
+          [
+            5949,
+            5966,
+            5965
+          ]
+        ]
+      ],
+      "actual_pair_tests": 14847,
+      "diagonal": 0,
+      "pass_local": false
+    },
+    {
+      "actual_min_area_m2": 2.506903447607356e-08,
+      "actual_new_internal_pairs": 0,
+      "actual_new_internal_sample": [],
+      "actual_new_outside_count": 42,
+      "actual_new_outside_sample": [
+        [
+          7,
+          5273,
+          [
+            5949,
+            5965,
+            5964
+          ]
+        ],
+        [
+          7,
+          5273,
+          [
+            5949,
+            5965,
+            5964
+          ]
+        ],
+        [
+          7,
+          5274,
+          [
+            5949,
+            5965,
+            5964
+          ]
+        ],
+        [
+          8,
+          5273,
+          [
+            5949,
+            5950,
+            5965
+          ]
+        ],
+        [
+          8,
+          5274,
+          [
+            5949,
+            5950,
+            5965
+          ]
+        ],
+        [
+          8,
+          5274,
+          [
+            5949,
+            5950,
+            5965
+          ]
+        ],
+        [
+          8,
+          5275,
+          [
+            5949,
+            5950,
+            5965
+          ]
+        ],
+        [
+          8,
+          34582,
+          [
+            5949,
+            5950,
+            5965
+          ]
+        ],
+        [
+          9,
+          5273,
+          [
+            5950,
+            5966,
+            5965
+          ]
+        ],
+        [
+          10,
+          5273,
+          [
+            5950,
+            5951,
+            5966
+          ]
+        ]
+      ],
+      "actual_pair_tests": 14736,
+      "diagonal": 1,
+      "pass_local": false
+    }
+  ],
+  "frame": 115,
+  "native_acceptance": false,
+  "original_faces": "896a0ccca69946e950df4e42e22d7205f673f3dc9449ace5fce83f8266b3df52",
+  "original_world": "b906784d772b6c700a1474d1583cef8214777fc37c2495bd307d9245f533d44c",
+  "pass_local": false
+}

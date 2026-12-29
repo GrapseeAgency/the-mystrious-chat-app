@@ -1,0 +1,37 @@
+{
+  "actual_rows": [
+    {
+      "actual_edge_ratio": [
+        1.0,
+        1.0
+      ],
+      "actual_exact_physical_root_shared_count": 65,
+      "actual_max_old_new_vertex_distance_m": 0.0,
+      "actual_min_old_new_triangle_orientation_dot": 0.9999999999999996,
+      "actual_new_overlay_geometry_sha256": "4c1e97a3c05618c0ed74cb83d629a407f16938d03bcd6c53934903f7144e4767",
+      "actual_original_shell_thickness_error_m": 3.892285799222961e-17,
+      "actual_recipient_substrate_sha256": "c5fb43d4a2f5ba5c63e3d754bd9a73f569b836b457d73560ed2ee40dae57592f",
+      "actual_source_identity_byte_exact": true,
+      "actual_source_substrate_sha256": "c5fb43d4a2f5ba5c63e3d754bd9a73f569b836b457d73560ed2ee40dae57592f",
+      "actual_substrate_id": 1001424,
+      "id": 4000000
+    },
+    {
+      "actual_edge_ratio": [
+        1.0,
+        1.0
+      ],
+      "actual_exact_physical_root_shared_count": 65,
+      "actual_max_old_new_vertex_distance_m": 0.0,
+      "actual_min_old_new_triangle_orientation_dot": 0.9999999999999996,
+      "actual_new_overlay_geometry_sha256": "26daddbe8356132cddf0ec2b25dd30ff4653ef493159d7b8f62c214b446db3ff",
+      "actual_original_shell_thickness_error_m": 3.038476588390626e-17,
+      "actual_recipient_substrate_sha256": "7e981e1e7f432a31bcb8031e3c204309601ef0fcd5ebe14b016dfff3f6e9debc",
+      "actual_source_identity_byte_exact": true,
+      "actual_source_substrate_sha256": "7e981e1e7f432a31bcb8031e3c204309601ef0fcd5ebe14b016dfff3f6e9debc",
+      "actual_substrate_id": 1003011,
+      "id": 4000001
+    }
+  ],
+  "scope": "Exact source identity equivalence for both V757 actual qualified physical outer rind layers, literal substrate index/paired normal offset. Actual native substrate and native physical contacts still required."
+}

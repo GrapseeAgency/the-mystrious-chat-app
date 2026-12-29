@@ -1,0 +1,17 @@
+{
+  "actual_result": {
+    "actual_edge_ratio": [
+      1.0,
+      1.0
+    ],
+    "actual_exact_root_count": 65,
+    "actual_max_vertex_transport_m": 0.0,
+    "actual_min_orientation_dot": 0.9999999999999996,
+    "actual_recipient_substrate_sha256": "7074632426794a873d80dbf575d71e76beb0ac3a4bd2ae0932a37e430592377f",
+    "actual_source_identity_max_error_m": 0.0,
+    "actual_source_overlay_sha256": "f32e164a3622bbeecafc1de316b8d77b47117223829cfee2c9ba6f7084595ebb",
+    "actual_source_substrate_sha256": "7074632426794a873d80dbf575d71e76beb0ac3a4bd2ae0932a37e430592377f",
+    "actual_transported_overlay_sha256": "f32e164a3622bbeecafc1de316b8d77b47117223829cfee2c9ba6f7084595ebb"
+  },
+  "scope": "Pure actual V7621 source physical transport identity, original positional root exact, native host/contact check not performed."
+}
