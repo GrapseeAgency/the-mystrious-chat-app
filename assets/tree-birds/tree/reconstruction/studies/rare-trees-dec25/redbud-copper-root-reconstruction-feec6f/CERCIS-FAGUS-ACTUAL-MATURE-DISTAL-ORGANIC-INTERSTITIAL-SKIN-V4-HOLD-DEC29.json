@@ -1,0 +1,9 @@
+{
+  "copperExit": 1,
+  "held": true,
+  "kind": "Actual V4 Redbud both fan local physical candidates held: tangential centerline warp caused 110/117 local orientation reversals and 12/12 nonincident self strict contacts; no external pairs. Copper all original facets conservatively retained because no representable free material patch under unchanged 0.2\u00b5m cap. Prior V3 tiny Copper candidate remains distinct.",
+  "nativeStarted": false,
+  "redbudFan0SHA256": "08bef9d0193e70265f37a110ce2b9a9cda2da3624537a1a9cec596cd278ca36e",
+  "redbudFan1SHA256": "e3ff1cd681168ce01217d272003eec4fb1a7efb0c73747526b644605d6728c50",
+  "sourceSHA256": "179b14fa64d24215d92fdd62588c1ce0fed161cd9bbed1d4ff4782ca68a644a2"
+}
