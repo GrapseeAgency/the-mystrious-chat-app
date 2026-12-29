@@ -1,0 +1,380 @@
+{
+  "actual_actors": [
+    {
+      "faces_sha256": "7bc641c06cbef8f8315c29a77796fd6aa5ce6110d560c488f04e878298990960",
+      "name": "leaf-2356",
+      "world_sha256": "b14f21938e2ed9557ff23a7a8f08775faa34add34a14516b2880ff9fd57afe55"
+    },
+    {
+      "faces_sha256": "d3d8066768424b9452d7ef21e18ccb69885840fe592cb3ffe8e72a98e1be4637",
+      "name": "leaf-2357",
+      "world_sha256": "48446a8ddef1ee0f339b1580c0a1650863d437c5c5566c1e816b69c001b8d197"
+    },
+    {
+      "faces_sha256": "f7dfcbed76f1b7b7cc8e6933323a9167dc2c8d21750963ac5a62d278c7211838",
+      "name": "leaf-2358",
+      "world_sha256": "f09a73460702a96dbe325773f45805966ada22039aaa04592ace25402ebd61ac"
+    },
+    {
+      "faces_sha256": "d3d8066768424b9452d7ef21e18ccb69885840fe592cb3ffe8e72a98e1be4637",
+      "name": "leaf-2359",
+      "world_sha256": "c95841a77c98236de30105bc98e9264d93ee9d6d38ca9620854b6819857a14ec"
+    },
+    {
+      "faces_sha256": "6b82131f2eb04de237af652a2d3965240b38a34f01d5d0c33e91c67905a57f8b",
+      "name": "leaf-2360",
+      "world_sha256": "b1616c53ba4b73bbae04d44600eaee358d3bb0eb169d80bc9878a541ead8bbfe"
+    }
+  ],
+  "actual_changed_vertices": 161,
+  "actual_source": {
+    "actual_branch": {
+      "actual_arc_length_m": 0.16225610684529315,
+      "actual_axis": 2779,
+      "actual_centerline_gap_after_m": 0.0005000000000033584,
+      "actual_centerline_gap_before_m": -0.00043685678982018864,
+      "actual_contact_bend_degrees": 3.1853529821455595,
+      "actual_contact_deflected_tip_m": [
+        1.2657868928817022,
+        0.16101280417790362,
+        2.318809202499925
+      ],
+      "actual_deflected_centers_m": [
+        [
+          1.1694611928044305,
+          0.10178261672716712,
+          2.2037552385071986
+        ],
+        [
+          1.1720702154621452,
+          0.10356826069768305,
+          2.2059865450682694
+        ],
+        [
+          1.1819067027654826,
+          0.11013359813055011,
+          2.214510379889925
+        ],
+        [
+          1.1921342003536894,
+          0.11652334333103118,
+          2.2236591023805072
+        ],
+        [
+          1.2024911767698148,
+          0.12287205379491078,
+          2.2336446998282558
+        ],
+        [
+          1.2129156030466615,
+          0.12922359864823726,
+          2.2451063640617566
+        ],
+        [
+          1.223391216360146,
+          0.13557729449186837,
+          2.2576882008772903
+        ],
+        [
+          1.2339342795343522,
+          0.1419338247249463,
+          2.2717461044785763
+        ],
+        [
+          1.2445187538910898,
+          0.14829209514573544,
+          2.2867102467353595
+        ],
+        [
+          1.25514491455429,
+          0.1546521173155401,
+          2.302586648435402
+        ],
+        [
+          1.2657868928817022,
+          0.16101280417790362,
+          2.318809202499925
+        ]
+      ],
+      "actual_max_displacement_m": 0.00801055231676612,
+      "actual_older_axis10_preserved": true,
+      "actual_original_front": 1.0,
+      "actual_original_tip_m": [
+        1.259186424320161,
+        0.1633851787474407,
+        2.3226789056008834
+      ],
+      "actual_section_radius_error_m": 1.728218262941894e-16,
+      "actual_segment_length_error_m": 1.249000902703301e-16,
+      "actual_segment_lengths_m": [
+        0.0038696579419097788,
+        0.014577925028720426,
+        0.015137029888770552,
+        0.015725305765765973,
+        0.016744567245131785,
+        0.017561621303847513,
+        0.018686527536232733,
+        0.019400625083578114,
+        0.02013517577230601,
+        0.020417671279030273
+      ],
+      "actual_source_centers_m": [
+        [
+          1.1694611928044305,
+          0.10178261672716712,
+          2.2037552385071986
+        ],
+        [
+          1.1720687508161078,
+          0.1035689674122371,
+          2.2059876912016745
+        ],
+        [
+          1.1817549672158651,
+          0.11020578080020792,
+          2.214627472336247
+        ],
+        [
+          1.1914398167487972,
+          0.11684458537277231,
+          2.2241804633456272
+        ],
+        [
+          1.2011233084360382,
+          0.12348536798838383,
+          2.234640637169334
+        ],
+        [
+          1.210804588486298,
+          0.13012937240834566,
+          2.2465784156093416
+        ],
+        [
+          1.2204841901469807,
+          0.13677582182397616,
+          2.2596375336758774
+        ],
+        [
+          1.2301615801706824,
+          0.14342549304395696,
+          2.274174256358714
+        ],
+        [
+          1.239837612348693,
+          0.15007714230698488,
+          2.289618161855878
+        ],
+        [
+          1.2495122776598784,
+          0.15673078275460642,
+          2.3059752772278492
+        ],
+        [
+          1.259186424320161,
+          0.1633851787474407,
+          2.3226789056008834
+        ]
+      ],
+      "actual_start_free_ring": 38166,
+      "original_clock": [
+        176,
+        188
+      ],
+      "original_path_sha256": "7e50f4d10560682723f27826f84e7b1233ba81a2a55847419590c5d611997e25"
+    },
+    "actual_leaf": {
+      "held": true,
+      "scope": "leaf2356 distinct blade and joint models both failed conservative source clearance; original donor intentionally retained unmodified; not combined pass"
+    },
+    "actual_original_faces": "cca2129bf8b6e04138712e57026ee069f509fa0dbc840490f618da612510ec51",
+    "actual_original_leaf_world": "b14f21938e2ed9557ff23a7a8f08775faa34add34a14516b2880ff9fd57afe55",
+    "actual_original_world": "86124197a6e19036084611c746345f7a734bc17fd228867bc1f6da031361138d"
+  },
+  "checks": [
+    {
+      "actual_changed_wood_other_leaf_hits": {},
+      "actual_cross_wood_hits": 0,
+      "actual_cross_wood_sample": [],
+      "changed_wood_external": 0,
+      "changed_wood_external_sample": [],
+      "changed_wood_internal": 0,
+      "diagonal": 0,
+      "leaf2356_forbidden_local": 0,
+      "leaf2356_forbidden_local_sample": [],
+      "leaf2356_intended": 44,
+      "leaf2356_peers": {},
+      "leaf2356_prior_wood": 138,
+      "leaf2356_prior_wood_sample": [
+        [
+          4820,
+          338,
+          [
+            2608,
+            2622,
+            2624
+          ]
+        ],
+        [
+          4820,
+          337,
+          [
+            2608,
+            2622,
+            2624
+          ]
+        ],
+        [
+          4820,
+          338,
+          [
+            2608,
+            2622,
+            2624
+          ]
+        ],
+        [
+          4820,
+          339,
+          [
+            2608,
+            2622,
+            2624
+          ]
+        ],
+        [
+          4820,
+          337,
+          [
+            2608,
+            2622,
+            2624
+          ]
+        ],
+        [
+          4821,
+          337,
+          [
+            2608,
+            2624,
+            2610
+          ]
+        ],
+        [
+          4821,
+          336,
+          [
+            2608,
+            2624,
+            2610
+          ]
+        ],
+        [
+          4822,
+          337,
+          [
+            2611,
+            2625,
+            2623
+          ]
+        ]
+      ],
+      "pass_axis2779_wood_only": true,
+      "pass_local": false
+    },
+    {
+      "actual_changed_wood_other_leaf_hits": {},
+      "actual_cross_wood_hits": 0,
+      "actual_cross_wood_sample": [],
+      "changed_wood_external": 0,
+      "changed_wood_external_sample": [],
+      "changed_wood_internal": 0,
+      "diagonal": 1,
+      "leaf2356_forbidden_local": 0,
+      "leaf2356_forbidden_local_sample": [],
+      "leaf2356_intended": 48,
+      "leaf2356_peers": {},
+      "leaf2356_prior_wood": 140,
+      "leaf2356_prior_wood_sample": [
+        [
+          4820,
+          339,
+          [
+            2608,
+            2622,
+            2610
+          ]
+        ],
+        [
+          4820,
+          338,
+          [
+            2608,
+            2622,
+            2610
+          ]
+        ],
+        [
+          4821,
+          339,
+          [
+            2622,
+            2624,
+            2610
+          ]
+        ],
+        [
+          4821,
+          338,
+          [
+            2622,
+            2624,
+            2610
+          ]
+        ],
+        [
+          4821,
+          338,
+          [
+            2622,
+            2624,
+            2610
+          ]
+        ],
+        [
+          4821,
+          337,
+          [
+            2622,
+            2624,
+            2610
+          ]
+        ],
+        [
+          4821,
+          337,
+          [
+            2622,
+            2624,
+            2610
+          ]
+        ],
+        [
+          4821,
+          339,
+          [
+            2622,
+            2624,
+            2610
+          ]
+        ]
+      ],
+      "pass_axis2779_wood_only": true,
+      "pass_local": false
+    }
+  ],
+  "new_faces": "cca2129bf8b6e04138712e57026ee069f509fa0dbc840490f618da612510ec51",
+  "new_world": "5a9e54fd0b3beb63ddb170b45ac54fe2ce549f5f05709b9d90a8468f0d6414eb",
+  "pass_axis2779_wood_only": true,
+  "pass_local": false,
+  "scope": "Actual contact-deflected parent71 axis2779 against prior immutable parent8 axis10 and actual leaf2356 member2, local two-group source differential only; full rooted cross and native held."
+}

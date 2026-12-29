@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/floral-v268r3i-adult-evergreen-seasonal-source/audit_floral_ap3_rhodo_parent71_contact_deflected_dec29.py", line 21, in <module>
+    C,H,V,F,G,R,host,old,new,mounts,meta,changed,detail=P71();p=json.load(open(D/'floral-ap3-rhodo-parent71-crown-v1-f188-dec29-proof.json'));assert fhash(F)==p['new_faces']
+                                                        ^^^^^
+  File "/workspace/shared/rare-trees-dec25/floral-v268r3i-adult-evergreen-seasonal-source/floral_ap3_rhodo_parent71_contact_deflected_source_dec29.py", line 14, in source
+    W,b=bend(V,len(C),axes,meta);P=new['leaf-2356']['points'];starts=[x['first_vertex']for x in mounts['leaf-2356']['actual_individual_perimeter_seats']];Q,l=flex(P,starts);N={**new,'leaf-2356':{**new['leaf-2356'],'points':Q}};l.update(original_clock_birth=mounts['leaf-2356']['original_birth'],original_station=mounts['leaf-2356']['original_station'],original_scale=mounts['leaf-2356']['original_scale'])
+                                                                                                                                                              ^^^^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/floral-v268r3i-adult-evergreen-seasonal-source/floral_ap3_rhodo_leaf2356_isometric_blade_flex_dec29.py", line 24, in apply
+    target=.0003;loang=0.;hi=math.radians(55);assert gap(bend(hi))>=target,'actual leaf flex beyond living 55 degree limit'; 
+                                                     ^^^^^^^^^^^^^^^^^^^^^
+AssertionError: actual leaf flex beyond living 55 degree limit

@@ -1,0 +1,37 @@
+[
+  {
+    "bytes": 3998,
+    "path": "f166_actual_source_leaf_instance_material_bridge_dec29_v1.py",
+    "sha256": "8fc4e8f2c493b38014c5efba813b4714b4705b4c8f3a516bb6e50c1ddc93b7a5"
+  },
+  {
+    "bytes": 2849,
+    "path": "cercis_fagus_actual_lamina_two_sided_source_material_dec29_v1.py",
+    "sha256": "d6edf3c98dca275c923c926a2bdb78131cedc43f18f4a68024355269710057bc"
+  },
+  {
+    "bytes": 1586,
+    "path": "cercis_fagus_f166_actual_root_crown_habitat_native_adapter_dec29_v1.py",
+    "sha256": "324953220ff7b974b13c22f6de67ec596d9617e0fbe7fb30d172a28df74a3bbb"
+  },
+  {
+    "bytes": 5979,
+    "path": "readback_redbud_f82_compact_station_v4_1_dec28.py",
+    "sha256": "4ff4fdd0f2dc41d1b0e17de187a83044b3fc32972c52086ed97c74b4d767c108"
+  },
+  {
+    "bytes": 3510,
+    "path": "cercis_fagus_f166_actual_new_rooted_crown_native_readback_dec29_v1.py",
+    "sha256": "2adb9c61ec3d4de9aee112fd6c79bb31d88652d713a49ecd355dcaa5ffb94b73"
+  },
+  {
+    "bytes": 6932,
+    "path": "copper_f166_actual_root_soil_crown_compound_source_dec29_v1.py",
+    "sha256": "b588c3674e50bc7802694c502c59c5c81ee0ef95c92e96e6bf68330a83d16441"
+  },
+  {
+    "bytes": 6529,
+    "path": "COPPER-F166-ACTUAL-ROOT-SOIL-CROWN-COMPOUND-SOURCE-V1-DEC29.json",
+    "sha256": "a54581df4057648b4f0290e360cb50483b76c1050d76b26f1e2800a6fb2fd842"
+  }
+]

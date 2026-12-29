@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/floral-v268r3i-adult-evergreen-seasonal-source/audit_floral_ap3_rhodo_parent71_contact_deflected_v2_dec29.py", line 21, in <module>
+    C,H,V,F,G,R,host,old,new,mounts,meta,changed,detail=P71();p=json.load(open(D/'floral-ap3-rhodo-parent71-crown-v1-f188-dec29-proof.json'));assert fhash(F)==p['new_faces']
+                                                        ^^^^^
+  File "/workspace/shared/rare-trees-dec25/floral-v268r3i-adult-evergreen-seasonal-source/floral_ap3_rhodo_parent71_contact_deflected_source_v2_dec29.py", line 14, in source
+    W,b=bend(V,len(C),axes,meta);P=new['leaf-2356']['points'];starts=[x['first_vertex']for x in mounts['leaf-2356']['actual_individual_perimeter_seats']];Q,l=flex(P,starts);N={**new,'leaf-2356':{**new['leaf-2356'],'points':Q}};l.update(original_clock_birth=mounts['leaf-2356']['original_birth'],original_station=mounts['leaf-2356']['original_station'],original_scale=mounts['leaf-2356']['original_scale'])
+                                                                                                                                                              ^^^^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/floral-v268r3i-adult-evergreen-seasonal-source/floral_ap3_rhodo_leaf2356_physical_petiole_joint_dec29.py", line 24, in apply
+    oldgap=gap(P[lo+18:]);assert oldgap<0;target=.0003;loang=0.;hi=math.radians(42);assert gap(bend(hi)[0][lo+18:])>=target,'actual living petiole joint 42-degree range cannot clear source wood'
+                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: actual living petiole joint 42-degree range cannot clear source wood

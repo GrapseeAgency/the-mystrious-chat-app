@@ -1,0 +1,22 @@
+{
+  "actualExpiredBatches": [
+    [
+      0,
+      7,
+      14
+    ],
+    [
+      1,
+      0,
+      7
+    ],
+    [
+      1,
+      7,
+      14
+    ]
+  ],
+  "actualSourceSHA256": "a127ffa05e724f6527c394d0ff0b708efee828c969dac11dc592b50094c44dc3",
+  "actualSuccessfulPartialSHA256": "073c8133fdffb86007ce667105ce3125d867db8ae426b61fe2995ec4ba9ad1b2",
+  "kind": "Original distinct eligible fourteen split batch source studies: fan0 first seven completed six qualified; fan0 second seven and both fan1 batches expired unchanged 15s exit124. No both-fan addition or native."
+}
