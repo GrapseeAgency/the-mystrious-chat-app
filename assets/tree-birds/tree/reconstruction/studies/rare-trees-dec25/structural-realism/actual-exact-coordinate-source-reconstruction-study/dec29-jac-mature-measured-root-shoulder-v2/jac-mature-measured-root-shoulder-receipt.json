@@ -1,0 +1,66 @@
+{
+  "scope": "Distinct physically measured provisional Jac f451 (vectorized exact triangle grade queries, original V1 timeout retained) connected basal source candidate only. Actual original upper rings1\u201312 exact and original raw root axes preserved separately, new envelope uses actual root centre elevations/radii and old basal taper, not forced six ornamental buttresses. Closed local topology/roof orientation both fans. Original historical merged crown, full root-to-wood/global contact/continuous/native/optics remain held.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-actual-grade-root-v1/fresh-jac-mature-actual-grade-root.npz": "c4ee70e1485351318b3f80aa67d1a03117c287b663091495d3b70837cd703f7f",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-actual-grade-root-v1/fresh-jac-mature-actual-grade-root-receipt.json": "f5b49967c3be2424686ba4a9f9a91b5f6caf96069615e475a2d702ef24a38c39"
+  },
+  "actual_source_local_topology_pass": true,
+  "actual_upper_rings_1_through_12_exact": true,
+  "actual_old_raw_root_axes_retained": true,
+  "actual_root_crest_regions": [
+    {
+      "axis": 1,
+      "visible_exact_measured_crest_region_points": 1,
+      "actual_visible_height_max_m": 0.0020000642173686935
+    },
+    {
+      "axis": 2,
+      "visible_exact_measured_crest_region_points": 10,
+      "actual_visible_height_max_m": 0.00892977167350148
+    },
+    {
+      "axis": 3,
+      "visible_exact_measured_crest_region_points": 0,
+      "actual_visible_height_max_m": 0.0
+    },
+    {
+      "axis": 4,
+      "visible_exact_measured_crest_region_points": 2,
+      "actual_visible_height_max_m": 0.0033487678306350424
+    },
+    {
+      "axis": 5,
+      "visible_exact_measured_crest_region_points": 9,
+      "actual_visible_height_max_m": 0.017563250005905168
+    },
+    {
+      "axis": 6,
+      "visible_exact_measured_crest_region_points": 12,
+      "actual_visible_height_max_m": 0.014063041550626652
+    }
+  ],
+  "actual_root_outer_boundary_max_above_grade": -0.041999999999999996,
+  "actual_topology": {
+    "actual_vertices": 4225,
+    "actual_polygon_faces": 4357,
+    "actual_edges": 8580,
+    "actual_topology_closed_oriented_manifold_euler": 2,
+    "actual_connected_components": 1,
+    "actual_minimum_native_face_fan_area_m2": 4.6712620053938625e-06,
+    "actual_signed_closed_source_volume_m3": 0.36217852438718
+  },
+  "actual_both_fans": [
+    {
+      "fan": 0,
+      "min_triangle_area_m2": 4.6712620053938625e-06,
+      "min_roof_xy_double_area_m2": 3.716079694626728e-05
+    },
+    {
+      "fan": 1,
+      "min_triangle_area_m2": 9.103726250336867e-06,
+      "min_roof_xy_double_area_m2": 3.985971527953325e-05
+    }
+  ],
+  "actual_archive_sha256": "8ddbc5109a3bc0d9a2437acc95f4d88688ee1056547bdd2feb4fa27b6609eabf",
+  "actual_archive_bytes": 74208
+}

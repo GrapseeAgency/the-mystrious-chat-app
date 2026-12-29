@@ -1,0 +1,30 @@
+"""Actual changed basal collar/roof source candidate strict local nonincident
+self and all original live branch axes at f451. Exact prior root/wood
+unchanged, original intended source upper branch seams not retested."""
+import json,sys
+from pathlib import Path
+import numpy as np
+from measure_dec28_silk_actual_early_station_support_v1 import D,R,need,sha,hd
+from compose_dec28_silk_fresh_epigeal_to_alternate_juvenile_stages_v2 import pairs,K as CK
+from compose_dec28_jac_fresh_mature_static_canopy_seasonal_v3 import wire
+def main(out):
+ H=D/'dec29-jac-mature-measured-root-shoulder-v2';h=need(H/'jac-mature-measured-root-shoulder.npz','8ddbc5109a3bc0d9a2437acc95f4d88688ee1056547bdd2feb4fa27b6609eabf');hr=need(H/'jac-mature-measured-root-shoulder-receipt.json','84e717ea128d95a6e1882bf7109f3fb9ef7e9538e5f379f29b1716e5dbc41f46')
+ C=D/'dec28-jac-fresh-mature-static-canopy-seasonal-v3';c=need(C/'fresh-jac-mature-static-canopy-seasonal-source.npz','5a66fdd6077f9d450cd1822ebb696dd606e4640fb386d7162f9f9ef002d96c5c')
+ Z=np.load(h,allow_pickle=False);W=np.load(c,allow_pickle=False);V=Z['vertices'].astype('f8');off=Z['face_offsets'];F=[Z['faces_flat'][s:t].tolist()for s,t in zip(off[:-1],off[1:])];U=12*11;old=W['actual_wood_ring_world'];o=W['actual_wood_ring_offsets'];sh=W['actual_wood_ring_shapes'];assert np.array_equal(V[:U].astype('f4'),old[o[0]:o[1]].reshape(*sh[0],3)[1:].reshape(-1,3))
+ K={};exec(compile(CK.read_bytes(),CK.name,'exec'),K);rows=[]
+ for fan in(0,1):
+  tt=[]
+  for f in F:
+   f=f[fan:]+f[:fan];tt.extend((f[0],f[j],f[j+1])for j in range(1,len(f)-1))
+  T=np.asarray(tt,dtype='i4');tri=V[T];ix=np.flatnonzero(np.any(T>=U,axis=1));A=tri[ix];lo=A.min((0,1));hi=A.max((0,1))
+  # unchanged old upper stem faces need not be audited against each
+  # other; all newly authored triangles against actual candidate host.
+  n,p0=pairs(A,tri,K);a=ix[p0[:,0]];b=p0[:,1];e=np.any(T[a,:,None]==T[b,None,:],axis=(1,2));non=np.column_stack((a[~e],b[~e]));non=np.unique(np.sort(non,axis=1),axis=0)
+  other=[];culled=0
+  for ax in range(7,802):
+   vv=old[o[ax]:o[ax+1]].astype('f8')
+   if not np.all((vv.max(0)>=lo-K['TOL'])&(vv.min(0)<=hi+K['TOL'])):culled+=1;continue
+   t0=vv[wire(*sh[ax],fan)];nn,p1=pairs(A,t0,K);other.append(dict(actual_old_axis=ax,actual_broad_pairs=nn,actual_strict_contacts=len(p1),actual_first_pairs=p1[:24].tolist()))
+  rows.append(dict(fan=fan,actual_changed_triangle_count=len(ix),actual_self_candidate_pairs=n,actual_nonincident_strict_self_contacts=len(non),actual_first_self_pairs=non[:48].tolist(),actual_old_other_axes_broad_culled=culled,actual_old_other_axis_rows=other))
+ assert not out.exists();out.mkdir();r=out/'jac-mature-measured-root-shoulder-contact-receipt.json';r.write_text(json.dumps(dict(scope='Actual mature f451 changed basal physical candidate only, strict both-fan nonincident own geometry + all prior external original branch axes. No original old contact weakening. Actual terrain intentionally intersects buried roots and not included as unintended contact; full between-date/native/optic and original merged source held.',source_hashes={str(x.relative_to(R)):sha(x)for x in(h,hr,c,CK)},actual_changed_basal_scope_pass=all(x['actual_nonincident_strict_self_contacts']==0 and all(y['actual_strict_contacts']==0 for y in x['actual_old_other_axis_rows'])for x in rows),actual_rows=rows),indent=2)+'\n');print(sha(r),flush=True)
+if __name__=='__main__':main(Path(sys.argv[1]))

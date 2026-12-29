@@ -1,0 +1,106 @@
+{
+  "scope": "Actual f451 mature lower bole and retained root candidate new close optical camera only. Exact source, no native mutation, intentionally excludes crown and buried root boundary. Ground safe all nine rays. Root geometry still held, no visual claim.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-adult-canopy-original-terminal-recovery-v1/fresh-silk-adult-canopy-original-terminal-recovery.npz": "ace1c6a06327d3a08828ec56fd2bdae58639cfb405370f1bd6e9aaf5ff7d45b9",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-complete-adult-seasonal-source-assembly-v3/fresh-silk-complete-adult-seasonal-source-assembly.npz": "2e07498581d99240b83be56bc81f0987ebae4f6ad33a14f9aeee4972164aff32",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-actual-bole-bark-field-v1/silk-mature-actual-bole-bark-field.npz": "d3f2752e3172dedd9bb4c964df27bdb1c1f5733bca8209442f5dc22d6b0938e1"
+  },
+  "actual_source_close_points": 2289,
+  "actual_source_close_bounds_m": [
+    [
+      -0.4156091809272766,
+      -0.35939452052116394,
+      -0.014080486260354519
+    ],
+    [
+      0.650098979473114,
+      0.5798578858375549,
+      1.3937361240386963
+    ]
+  ],
+  "actual_camera_matrix_world": [
+    [
+      -0.5446390350150271,
+      -0.24520354365098945,
+      0.8020246528124291,
+      4.657997804364602
+    ],
+    [
+      0.838670567945424,
+      -0.1592370431258898,
+      0.5208408994679886,
+      3.04502451226836
+    ],
+    [
+      0.0,
+      0.9563047559630354,
+      0.29237170472273677,
+      2.3498382777882174
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "actual_camera_ortho_m": 2.779759888750825,
+  "actual_camera_yaw_degrees": 33,
+  "actual_camera_pitch_degrees": 17,
+  "actual_ground_ray_checks": [
+    [
+      -1,
+      -1,
+      1.0206894767643715,
+      2.7418938007386338
+    ],
+    [
+      -1,
+      0,
+      2.3498382777882174,
+      2.2549988848154414
+    ],
+    [
+      -1,
+      1,
+      3.6789870788120633,
+      6.9173335956031465
+    ],
+    [
+      0,
+      -1,
+      1.0206894767643715,
+      2.632855484723565
+    ],
+    [
+      0,
+      0,
+      2.3498382777882174,
+      2.1210766981485825
+    ],
+    [
+      0,
+      1,
+      3.6789870788120633,
+      6.874841849946074
+    ],
+    [
+      1,
+      -1,
+      1.0206894767643715,
+      2.7514925622547444
+    ],
+    [
+      1,
+      0,
+      2.3498382777882174,
+      2.266660467765985
+    ],
+    [
+      1,
+      1,
+      3.6789870788120633,
+      6.921143964582314
+    ]
+  ]
+}

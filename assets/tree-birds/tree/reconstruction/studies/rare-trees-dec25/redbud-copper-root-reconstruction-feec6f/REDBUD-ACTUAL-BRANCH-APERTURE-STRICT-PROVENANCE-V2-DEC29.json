@@ -1,0 +1,2958 @@
+{
+  "actualPins": [
+    "cba7e210e58b5d741b5afcda0840ed8ecf9ba1849c63716b3a8abd8bb0b8275a",
+    "f612bd858134e1571d3870831cc935b639ec53aad7e9a25dba01f7f0c3ca4259",
+    "faa8ceadec15a8696931dfdad574899b7b1bb8ddf95d4fa62d94cf7de78edfa5"
+  ],
+  "actualRows": [
+    {
+      "actualClassificationCounts": {
+        "original exact unchanged source nonincident strict": 7
+      },
+      "actualFrame": 282,
+      "actualRows": [
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            103,
+            125
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              1
+            ],
+            [
+              "parent",
+              37723,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19043,
+              98531,
+              98530
+            ],
+            [
+              98529,
+              98542,
+              98541
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            103,
+            146
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              1
+            ],
+            [
+              "parent",
+              37735,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19043,
+              98531,
+              98530
+            ],
+            [
+              98541,
+              98542,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            103,
+            148
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              1
+            ],
+            [
+              "parent",
+              37736,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19043,
+              98531,
+              98530
+            ],
+            [
+              98542,
+              98543,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            126,
+            146
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37724,
+              0
+            ],
+            [
+              "parent",
+              37735,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98530,
+              98531,
+              98543
+            ],
+            [
+              98541,
+              98542,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            138,
+            155
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              0
+            ],
+            [
+              "parent",
+              37741,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98536,
+              98537,
+              98549
+            ],
+            [
+              98547,
+              98548,
+              32239
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            138,
+            156
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              0
+            ],
+            [
+              "parent",
+              37741,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98536,
+              98537,
+              98549
+            ],
+            [
+              98547,
+              32239,
+              32238
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            139,
+            156
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              1
+            ],
+            [
+              "parent",
+              37741,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98536,
+              98549,
+              98548
+            ],
+            [
+              98547,
+              32239,
+              32238
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        }
+      ],
+      "actualStrictHeld": true,
+      "daughter": "arm/03/00/00/00",
+      "fan": 0
+    },
+    {
+      "actualClassificationCounts": {
+        "original exact unchanged source nonincident strict": 5
+      },
+      "actualFrame": 282,
+      "actualRows": [
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            102,
+            147
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              0
+            ],
+            [
+              "parent",
+              37735,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19055,
+              98531,
+              98530
+            ],
+            [
+              98542,
+              32235,
+              98541
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            102,
+            148
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              0
+            ],
+            [
+              "parent",
+              37736,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19055,
+              98531,
+              98530
+            ],
+            [
+              98543,
+              32236,
+              98542
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            129,
+            149
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37725,
+              1
+            ],
+            [
+              "parent",
+              37737,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98532,
+              98543,
+              98531
+            ],
+            [
+              98544,
+              32237,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            138,
+            158
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              0
+            ],
+            [
+              "parent",
+              37743,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98537,
+              98549,
+              98548
+            ],
+            [
+              98538,
+              32234,
+              32239
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            141,
+            158
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37731,
+              1
+            ],
+            [
+              "parent",
+              37743,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98526,
+              98549,
+              98537
+            ],
+            [
+              98538,
+              32234,
+              32239
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        }
+      ],
+      "actualStrictHeld": true,
+      "daughter": "arm/03/00/00/00",
+      "fan": 1
+    },
+    {
+      "actualClassificationCounts": {
+        "original exact unchanged source nonincident strict": 7
+      },
+      "actualFrame": 282,
+      "actualRows": [
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            106,
+            128
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              1
+            ],
+            [
+              "parent",
+              37723,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19043,
+              98531,
+              98530
+            ],
+            [
+              98529,
+              98542,
+              98541
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            106,
+            149
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              1
+            ],
+            [
+              "parent",
+              37735,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19043,
+              98531,
+              98530
+            ],
+            [
+              98541,
+              98542,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            106,
+            151
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              1
+            ],
+            [
+              "parent",
+              37736,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19043,
+              98531,
+              98530
+            ],
+            [
+              98542,
+              98543,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            129,
+            149
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37724,
+              0
+            ],
+            [
+              "parent",
+              37735,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98530,
+              98531,
+              98543
+            ],
+            [
+              98541,
+              98542,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            141,
+            158
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              0
+            ],
+            [
+              "parent",
+              37741,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98536,
+              98537,
+              98549
+            ],
+            [
+              98547,
+              98548,
+              32239
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            141,
+            159
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              0
+            ],
+            [
+              "parent",
+              37741,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98536,
+              98537,
+              98549
+            ],
+            [
+              98547,
+              32239,
+              32238
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            142,
+            159
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              1
+            ],
+            [
+              "parent",
+              37741,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98536,
+              98549,
+              98548
+            ],
+            [
+              98547,
+              32239,
+              32238
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        }
+      ],
+      "actualStrictHeld": true,
+      "daughter": "arm/03/00/00/01",
+      "fan": 0
+    },
+    {
+      "actualClassificationCounts": {
+        "original exact unchanged source nonincident strict": 5,
+        "original source strict pair contains clipped triangle": 1
+      },
+      "actualFrame": 282,
+      "actualRows": [
+        {
+          "actualContactClass": "original source strict pair contains clipped triangle",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            49,
+            228
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            false,
+            false
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37692,
+              0
+            ],
+            [
+              "child",
+              55789,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              32256,
+              32262,
+              32261
+            ],
+            [
+              51504,
+              51502,
+              51501
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            107,
+            152
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              0
+            ],
+            [
+              "parent",
+              37735,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19055,
+              98531,
+              98530
+            ],
+            [
+              98542,
+              32235,
+              98541
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            107,
+            153
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              0
+            ],
+            [
+              "parent",
+              37736,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19055,
+              98531,
+              98530
+            ],
+            [
+              98543,
+              32236,
+              98542
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            134,
+            154
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37725,
+              1
+            ],
+            [
+              "parent",
+              37737,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98532,
+              98543,
+              98531
+            ],
+            [
+              98544,
+              32237,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            143,
+            163
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              0
+            ],
+            [
+              "parent",
+              37743,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98537,
+              98549,
+              98548
+            ],
+            [
+              98538,
+              32234,
+              32239
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            146,
+            163
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37731,
+              1
+            ],
+            [
+              "parent",
+              37743,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98526,
+              98549,
+              98537
+            ],
+            [
+              98538,
+              32234,
+              32239
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        }
+      ],
+      "actualStrictHeld": true,
+      "daughter": "arm/03/00/00/01",
+      "fan": 1
+    },
+    {
+      "actualClassificationCounts": {
+        "original exact unchanged source nonincident strict": 7
+      },
+      "actualFrame": 282,
+      "actualRows": [
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            108,
+            130
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              1
+            ],
+            [
+              "parent",
+              37723,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19043,
+              98531,
+              98530
+            ],
+            [
+              98529,
+              98542,
+              98541
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            108,
+            151
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              1
+            ],
+            [
+              "parent",
+              37735,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19043,
+              98531,
+              98530
+            ],
+            [
+              98541,
+              98542,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            108,
+            153
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              1
+            ],
+            [
+              "parent",
+              37736,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19043,
+              98531,
+              98530
+            ],
+            [
+              98542,
+              98543,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            131,
+            151
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37724,
+              0
+            ],
+            [
+              "parent",
+              37735,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98530,
+              98531,
+              98543
+            ],
+            [
+              98541,
+              98542,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            143,
+            160
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              0
+            ],
+            [
+              "parent",
+              37741,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98536,
+              98537,
+              98549
+            ],
+            [
+              98547,
+              98548,
+              32239
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            143,
+            161
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              0
+            ],
+            [
+              "parent",
+              37741,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98536,
+              98537,
+              98549
+            ],
+            [
+              98547,
+              32239,
+              32238
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            144,
+            161
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              1
+            ],
+            [
+              "parent",
+              37741,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98536,
+              98549,
+              98548
+            ],
+            [
+              98547,
+              32239,
+              32238
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        }
+      ],
+      "actualStrictHeld": true,
+      "daughter": "arm/03/00/00/02",
+      "fan": 0
+    },
+    {
+      "actualClassificationCounts": {
+        "original exact unchanged source nonincident strict": 5
+      },
+      "actualFrame": 282,
+      "actualRows": [
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            106,
+            151
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              0
+            ],
+            [
+              "parent",
+              37735,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19055,
+              98531,
+              98530
+            ],
+            [
+              98542,
+              32235,
+              98541
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            106,
+            152
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              0
+            ],
+            [
+              "parent",
+              37736,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19055,
+              98531,
+              98530
+            ],
+            [
+              98543,
+              32236,
+              98542
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            133,
+            153
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37725,
+              1
+            ],
+            [
+              "parent",
+              37737,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98532,
+              98543,
+              98531
+            ],
+            [
+              98544,
+              32237,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            142,
+            162
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              0
+            ],
+            [
+              "parent",
+              37743,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98537,
+              98549,
+              98548
+            ],
+            [
+              98538,
+              32234,
+              32239
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            145,
+            162
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37731,
+              1
+            ],
+            [
+              "parent",
+              37743,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98526,
+              98549,
+              98537
+            ],
+            [
+              98538,
+              32234,
+              32239
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        }
+      ],
+      "actualStrictHeld": true,
+      "daughter": "arm/03/00/00/02",
+      "fan": 1
+    },
+    {
+      "actualClassificationCounts": {
+        "original exact unchanged source nonincident strict": 7
+      },
+      "actualFrame": 506,
+      "actualRows": [
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            103,
+            125
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              1
+            ],
+            [
+              "parent",
+              37723,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19043,
+              98531,
+              98530
+            ],
+            [
+              98529,
+              98542,
+              98541
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            103,
+            146
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              1
+            ],
+            [
+              "parent",
+              37735,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19043,
+              98531,
+              98530
+            ],
+            [
+              98541,
+              98542,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            103,
+            148
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              1
+            ],
+            [
+              "parent",
+              37736,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19043,
+              98531,
+              98530
+            ],
+            [
+              98542,
+              98543,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            126,
+            146
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37724,
+              0
+            ],
+            [
+              "parent",
+              37735,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98530,
+              98531,
+              98543
+            ],
+            [
+              98541,
+              98542,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            138,
+            155
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              0
+            ],
+            [
+              "parent",
+              37741,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98536,
+              98537,
+              98549
+            ],
+            [
+              98547,
+              98548,
+              32239
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            138,
+            156
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              0
+            ],
+            [
+              "parent",
+              37741,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98536,
+              98537,
+              98549
+            ],
+            [
+              98547,
+              32239,
+              32238
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            139,
+            156
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              1
+            ],
+            [
+              "parent",
+              37741,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98536,
+              98549,
+              98548
+            ],
+            [
+              98547,
+              32239,
+              32238
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        }
+      ],
+      "actualStrictHeld": true,
+      "daughter": "arm/03/00/00/00",
+      "fan": 0
+    },
+    {
+      "actualClassificationCounts": {
+        "original exact unchanged source nonincident strict": 5
+      },
+      "actualFrame": 506,
+      "actualRows": [
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            102,
+            147
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              0
+            ],
+            [
+              "parent",
+              37735,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19055,
+              98531,
+              98530
+            ],
+            [
+              98542,
+              32235,
+              98541
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            102,
+            148
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              0
+            ],
+            [
+              "parent",
+              37736,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19055,
+              98531,
+              98530
+            ],
+            [
+              98543,
+              32236,
+              98542
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            129,
+            149
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37725,
+              1
+            ],
+            [
+              "parent",
+              37737,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98532,
+              98543,
+              98531
+            ],
+            [
+              98544,
+              32237,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            138,
+            158
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              0
+            ],
+            [
+              "parent",
+              37743,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98537,
+              98549,
+              98548
+            ],
+            [
+              98538,
+              32234,
+              32239
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            141,
+            158
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37731,
+              1
+            ],
+            [
+              "parent",
+              37743,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98526,
+              98549,
+              98537
+            ],
+            [
+              98538,
+              32234,
+              32239
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        }
+      ],
+      "actualStrictHeld": true,
+      "daughter": "arm/03/00/00/00",
+      "fan": 1
+    },
+    {
+      "actualClassificationCounts": {
+        "original exact unchanged source nonincident strict": 7
+      },
+      "actualFrame": 506,
+      "actualRows": [
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            106,
+            128
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              1
+            ],
+            [
+              "parent",
+              37723,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19043,
+              98531,
+              98530
+            ],
+            [
+              98529,
+              98542,
+              98541
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            106,
+            149
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              1
+            ],
+            [
+              "parent",
+              37735,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19043,
+              98531,
+              98530
+            ],
+            [
+              98541,
+              98542,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            106,
+            151
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              1
+            ],
+            [
+              "parent",
+              37736,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19043,
+              98531,
+              98530
+            ],
+            [
+              98542,
+              98543,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            129,
+            149
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37724,
+              0
+            ],
+            [
+              "parent",
+              37735,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98530,
+              98531,
+              98543
+            ],
+            [
+              98541,
+              98542,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            141,
+            158
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              0
+            ],
+            [
+              "parent",
+              37741,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98536,
+              98537,
+              98549
+            ],
+            [
+              98547,
+              98548,
+              32239
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            141,
+            159
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              0
+            ],
+            [
+              "parent",
+              37741,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98536,
+              98537,
+              98549
+            ],
+            [
+              98547,
+              32239,
+              32238
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            142,
+            159
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              1
+            ],
+            [
+              "parent",
+              37741,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98536,
+              98549,
+              98548
+            ],
+            [
+              98547,
+              32239,
+              32238
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        }
+      ],
+      "actualStrictHeld": true,
+      "daughter": "arm/03/00/00/01",
+      "fan": 0
+    },
+    {
+      "actualClassificationCounts": {
+        "original exact unchanged source nonincident strict": 5,
+        "original source strict pair contains clipped triangle": 1
+      },
+      "actualFrame": 506,
+      "actualRows": [
+        {
+          "actualContactClass": "original source strict pair contains clipped triangle",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            49,
+            228
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            false,
+            false
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37692,
+              0
+            ],
+            [
+              "child",
+              55789,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              32256,
+              32262,
+              32261
+            ],
+            [
+              51504,
+              51502,
+              51501
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            107,
+            152
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              0
+            ],
+            [
+              "parent",
+              37735,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19055,
+              98531,
+              98530
+            ],
+            [
+              98542,
+              32235,
+              98541
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            107,
+            153
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              0
+            ],
+            [
+              "parent",
+              37736,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19055,
+              98531,
+              98530
+            ],
+            [
+              98543,
+              32236,
+              98542
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            134,
+            154
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37725,
+              1
+            ],
+            [
+              "parent",
+              37737,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98532,
+              98543,
+              98531
+            ],
+            [
+              98544,
+              32237,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            143,
+            163
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              0
+            ],
+            [
+              "parent",
+              37743,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98537,
+              98549,
+              98548
+            ],
+            [
+              98538,
+              32234,
+              32239
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            146,
+            163
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37731,
+              1
+            ],
+            [
+              "parent",
+              37743,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98526,
+              98549,
+              98537
+            ],
+            [
+              98538,
+              32234,
+              32239
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        }
+      ],
+      "actualStrictHeld": true,
+      "daughter": "arm/03/00/00/01",
+      "fan": 1
+    },
+    {
+      "actualClassificationCounts": {
+        "original exact unchanged source nonincident strict": 7
+      },
+      "actualFrame": 506,
+      "actualRows": [
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            108,
+            130
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              1
+            ],
+            [
+              "parent",
+              37723,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19043,
+              98531,
+              98530
+            ],
+            [
+              98529,
+              98542,
+              98541
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            108,
+            151
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              1
+            ],
+            [
+              "parent",
+              37735,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19043,
+              98531,
+              98530
+            ],
+            [
+              98541,
+              98542,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            108,
+            153
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              1
+            ],
+            [
+              "parent",
+              37736,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19043,
+              98531,
+              98530
+            ],
+            [
+              98542,
+              98543,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            131,
+            151
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37724,
+              0
+            ],
+            [
+              "parent",
+              37735,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98530,
+              98531,
+              98543
+            ],
+            [
+              98541,
+              98542,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            143,
+            160
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              0
+            ],
+            [
+              "parent",
+              37741,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98536,
+              98537,
+              98549
+            ],
+            [
+              98547,
+              98548,
+              32239
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            143,
+            161
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              0
+            ],
+            [
+              "parent",
+              37741,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98536,
+              98537,
+              98549
+            ],
+            [
+              98547,
+              32239,
+              32238
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            144,
+            161
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              1
+            ],
+            [
+              "parent",
+              37741,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98536,
+              98549,
+              98548
+            ],
+            [
+              98547,
+              32239,
+              32238
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        }
+      ],
+      "actualStrictHeld": true,
+      "daughter": "arm/03/00/00/02",
+      "fan": 0
+    },
+    {
+      "actualClassificationCounts": {
+        "original exact unchanged source nonincident strict": 5
+      },
+      "actualFrame": 506,
+      "actualRows": [
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            106,
+            151
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              0
+            ],
+            [
+              "parent",
+              37735,
+              1
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19055,
+              98531,
+              98530
+            ],
+            [
+              98542,
+              32235,
+              98541
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            106,
+            152
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37712,
+              0
+            ],
+            [
+              "parent",
+              37736,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              19055,
+              98531,
+              98530
+            ],
+            [
+              98543,
+              32236,
+              98542
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            133,
+            153
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37725,
+              1
+            ],
+            [
+              "parent",
+              37737,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98532,
+              98543,
+              98531
+            ],
+            [
+              98544,
+              32237,
+              32236
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            142,
+            162
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37730,
+              0
+            ],
+            [
+              "parent",
+              37743,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98537,
+              98549,
+              98548
+            ],
+            [
+              98538,
+              32234,
+              32239
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        },
+        {
+          "actualContactClass": "original exact unchanged source nonincident strict",
+          "actualCurrentStrictPredicate": true,
+          "actualCurrentTriangleIDs": [
+            145,
+            162
+          ],
+          "actualCurrentTrianglesOriginalUnchangedTokens": [
+            true,
+            true
+          ],
+          "actualOriginalSourceLabels": [
+            [
+              "parent",
+              37731,
+              1
+            ],
+            [
+              "parent",
+              37743,
+              0
+            ]
+          ],
+          "actualOriginalSourceVertexIDs": [
+            [
+              98526,
+              98549,
+              98537
+            ],
+            [
+              98538,
+              32234,
+              32239
+            ]
+          ],
+          "actualOriginalStrictPredicate": true,
+          "actualSharedOriginalIDs": []
+        }
+      ],
+      "actualStrictHeld": true,
+      "daughter": "arm/03/00/00/02",
+      "fan": 1
+    }
+  ],
+  "allStrictHoldsRetained": true,
+  "kind": "Exact current local aperture strict witness provenance against original source triangles. No exemption, tolerance change, native or contact-promotion.",
+  "species": "rising-sun-redbud"
+}
