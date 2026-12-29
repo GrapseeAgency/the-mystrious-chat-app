@@ -1,0 +1,15 @@
+{
+  "files": [
+    {
+      "bytes": 14542,
+      "path": "maple_actual_decussate_nodes_v1961.py",
+      "sha256": "a9043b6803949627f7e1fee1b58c6b413b2504effb197718ba3a1ace55fe21a9"
+    },
+    {
+      "bytes": 30040,
+      "path": "v1961-proof/maple-actual-decussate-nodes-v1961-proof.json",
+      "sha256": "0b0123b14d3f89455c8a3efc8196115634746c0ad9d188639d755b0b2d6f44ea"
+    }
+  ],
+  "scope": "V1961 final source proof; closed qualified 503 new opposed pairs, 217 held; actual generated source one reproducible 34.8MB JSON retained locally; not native or complete crown."
+}

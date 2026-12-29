@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "bytes": 10048,
+      "path": "maple_actual_coherent_mature_payload_v198.py",
+      "sha256": "40d79b129f7e07f76c848b8bc11eb8f5d8827ba354885487ecec0f20bf59e643"
+    },
+    {
+      "bytes": 12332,
+      "path": "native_maple_v198_mature_diagnostic.py",
+      "sha256": "17356a3fdecaf8093756ddf5d488f23490a5c24edbe0f8baad6794d83efb4c11"
+    },
+    {
+      "bytes": 3695,
+      "path": "v198-proof/maple-coherent-mature-payload-v198-proof.json",
+      "sha256": "5fd592830222583df43263d84879ea3b04eb76142dbcc93f9d6330c6057b24f4"
+    }
+  ],
+  "scope": "Fresh coherent mature V198 source. Actual 2926 leaf bodies; 31824 wood vertices and 15625 source grade faces. Full crown original V189 hold remains, no native authored yet. Root-only author/stock helper prepared static."
+}

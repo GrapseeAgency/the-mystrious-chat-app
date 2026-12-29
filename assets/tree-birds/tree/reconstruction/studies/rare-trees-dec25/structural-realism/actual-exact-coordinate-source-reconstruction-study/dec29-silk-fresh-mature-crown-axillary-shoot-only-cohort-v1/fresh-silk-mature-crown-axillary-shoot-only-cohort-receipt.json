@@ -1,0 +1,550 @@
+{
+  "scope": "Distinct fresh mature axillary shoot-only checkpoint at genuine existing adult material nodes. New leaf organs explicitly held; no historic clock or fake mature leaf density. Actual new shoot finite host material contact, old full leaf donors checked strictly, old original branches and peer new shoots checked. Continuous growth, native and artist held.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-fresh-adult-nonterminal-canopy-recovery-v1/fresh-silk-adult-nonterminal-canopy-recovery.npz": "ad700a65fc7444913b0e5d035188068df70ca4a44bd9be68d4bbc6639e122e7d",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-leaf-instancing-partition-v1/fresh-silk-mature-leaf-instancing-partition-source.npz": "0cf2581967b60fd42c3dcbe01844de931ae2411f63897e6aed592a231093b83a",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-bipinnate-leaf-donors-v5/fresh-silk-mature-bipinnate-leaf-donors-receipt.json": "aedc3f1b96f3d290b3d577efc7a2ad41c37408ca33d3745a17f73acdbfe86aab",
+    "structural-realism/native-upper-cambium-source-study/native_changed_triangle_collision_kernel.py": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8"
+  },
+  "actual_candidate_count": 673,
+  "actual_attempted": 29,
+  "actual_local_fresh_shoot_only_count": 26,
+  "actual_rows": [
+    {
+      "existing_actual_leaf_actor": 1389,
+      "existing_parent_axis": 33,
+      "new_fresh_shoot_length_m": 0.25753325668174476,
+      "actual_new_base_radius_m": 0.0010916629642910099,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          727,
+          18,
+          true
+        ],
+        [
+          1,
+          727,
+          20,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 1400,
+      "existing_parent_axis": 36,
+      "new_fresh_shoot_length_m": 0.25518209400019354,
+      "actual_new_base_radius_m": 0.0012,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          569,
+          20,
+          true
+        ],
+        [
+          1,
+          569,
+          18,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 482,
+      "existing_parent_axis": 176,
+      "new_fresh_shoot_length_m": 0.2613729555269472,
+      "actual_new_base_radius_m": 0.0012,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          646,
+          21,
+          true
+        ],
+        [
+          1,
+          646,
+          23,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 2010,
+      "existing_parent_axis": 239,
+      "new_fresh_shoot_length_m": 0.25244757507557997,
+      "actual_new_base_radius_m": 0.0009475588916582004,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          350,
+          18,
+          true
+        ],
+        [
+          1,
+          350,
+          18,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 2833,
+      "existing_parent_axis": 510,
+      "new_fresh_shoot_length_m": 0.25212363276492794,
+      "actual_new_base_radius_m": 0.0012,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          597,
+          18,
+          true
+        ],
+        [
+          1,
+          597,
+          20,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 1917,
+      "existing_parent_axis": 210,
+      "new_fresh_shoot_length_m": 0.27981943165688117,
+      "actual_new_base_radius_m": 0.0012,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          303,
+          20,
+          true
+        ],
+        [
+          1,
+          303,
+          18,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 2417,
+      "existing_parent_axis": 371,
+      "new_fresh_shoot_length_m": 0.2618417884919891,
+      "actual_new_base_radius_m": 0.0011981657912395333,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          350,
+          20,
+          true
+        ],
+        [
+          1,
+          350,
+          18,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 2738,
+      "existing_parent_axis": 484,
+      "new_fresh_shoot_length_m": 0.2653312577756843,
+      "actual_new_base_radius_m": 0.0012,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          361,
+          18,
+          true
+        ],
+        [
+          1,
+          369,
+          20,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 2768,
+      "existing_parent_axis": 494,
+      "new_fresh_shoot_length_m": 0.29616066981201306,
+      "actual_new_base_radius_m": 0.0012,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          350,
+          19,
+          true
+        ],
+        [
+          1,
+          350,
+          21,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 1973,
+      "existing_parent_axis": 227,
+      "new_fresh_shoot_length_m": 0.28849054405231955,
+      "actual_new_base_radius_m": 0.0012,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          350,
+          20,
+          true
+        ],
+        [
+          1,
+          350,
+          22,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 1481,
+      "existing_parent_axis": 66,
+      "new_fresh_shoot_length_m": 0.2878321332184814,
+      "actual_new_base_radius_m": 0.0012,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          741,
+          20,
+          true
+        ],
+        [
+          1,
+          741,
+          22,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 599,
+      "existing_parent_axis": 218,
+      "new_fresh_shoot_length_m": 0.29897015551686923,
+      "actual_new_base_radius_m": 0.0010750277138461626,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          230,
+          19,
+          true
+        ],
+        [
+          1,
+          233,
+          19,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 2953,
+      "existing_parent_axis": 544,
+      "new_fresh_shoot_length_m": 0.29328890290634235,
+      "actual_new_base_radius_m": 0.0012,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          558,
+          21,
+          true
+        ],
+        [
+          1,
+          558,
+          21,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 1753,
+      "existing_parent_axis": 156,
+      "new_fresh_shoot_length_m": 0.2516142140616392,
+      "actual_new_base_radius_m": 0.0012,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          457,
+          22,
+          true
+        ],
+        [
+          1,
+          457,
+          20,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 1969,
+      "existing_parent_axis": 226,
+      "new_fresh_shoot_length_m": 0.2832409037519934,
+      "actual_new_base_radius_m": 0.0012,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          499,
+          20,
+          true
+        ],
+        [
+          1,
+          499,
+          22,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 1248,
+      "existing_parent_axis": 444,
+      "new_fresh_shoot_length_m": 0.29716832845435315,
+      "actual_new_base_radius_m": 0.0012,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          709,
+          21,
+          true
+        ],
+        [
+          1,
+          709,
+          21,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 1254,
+      "existing_parent_axis": 446,
+      "new_fresh_shoot_length_m": 0.2831772589439581,
+      "actual_new_base_radius_m": 0.0011590013502186893,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          350,
+          21,
+          true
+        ],
+        [
+          1,
+          350,
+          21,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 395,
+      "existing_parent_axis": 145,
+      "new_fresh_shoot_length_m": 0.25983547296411996,
+      "actual_new_base_radius_m": 0.0012,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          350,
+          18,
+          true
+        ],
+        [
+          1,
+          350,
+          20,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 2419,
+      "existing_parent_axis": 372,
+      "new_fresh_shoot_length_m": 0.2849234573342957,
+      "actual_new_base_radius_m": 0.0012,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          119,
+          18,
+          true
+        ],
+        [
+          1,
+          122,
+          18,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 124,
+      "existing_parent_axis": 48,
+      "new_fresh_shoot_length_m": 0.2943734779501545,
+      "actual_new_base_radius_m": 0.0012,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          533,
+          24,
+          true
+        ],
+        [
+          1,
+          533,
+          24,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 565,
+      "existing_parent_axis": 206,
+      "new_fresh_shoot_length_m": 0.2727757336560843,
+      "actual_new_base_radius_m": 0.0012,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          97,
+          19,
+          true
+        ],
+        [
+          1,
+          97,
+          19,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 3004,
+      "existing_parent_axis": 557,
+      "new_fresh_shoot_length_m": 0.2568342100103493,
+      "actual_new_base_radius_m": 0.0012,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          586,
+          20,
+          true
+        ],
+        [
+          1,
+          586,
+          22,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 84,
+      "existing_parent_axis": 34,
+      "new_fresh_shoot_length_m": 0.2583331053279366,
+      "actual_new_base_radius_m": 0.0011870152681130444,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          415,
+          21,
+          true
+        ],
+        [
+          1,
+          415,
+          19,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 2333,
+      "existing_parent_axis": 344,
+      "new_fresh_shoot_length_m": 0.29344061511221886,
+      "actual_new_base_radius_m": 0.0008977091136392735,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          350,
+          15,
+          true
+        ],
+        [
+          1,
+          350,
+          17,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 1167,
+      "existing_parent_axis": 416,
+      "new_fresh_shoot_length_m": 0.26131835465982123,
+      "actual_new_base_radius_m": 0.0012,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          350,
+          18,
+          true
+        ],
+        [
+          1,
+          350,
+          18,
+          true
+        ]
+      ]
+    },
+    {
+      "existing_actual_leaf_actor": 2571,
+      "existing_parent_axis": 420,
+      "new_fresh_shoot_length_m": 0.2839191438927196,
+      "actual_new_base_radius_m": 0.0011283018938016245,
+      "actual_finite_parent_contact": [
+        [
+          0,
+          294,
+          20,
+          true
+        ],
+        [
+          1,
+          294,
+          18,
+          true
+        ]
+      ]
+    }
+  ],
+  "actual_holds": [
+    [
+      1475,
+      "old actual compound donor contact"
+    ],
+    [
+      3051,
+      "old actual compound donor contact"
+    ],
+    [
+      2153,
+      "old actual compound donor contact"
+    ]
+  ],
+  "actual_archive_sha256": "12d56bc020b71cf138922904ec3513dfa41bdf984d2dcad7f08b3079e5775864",
+  "actual_archive_bytes": 81893
+}
