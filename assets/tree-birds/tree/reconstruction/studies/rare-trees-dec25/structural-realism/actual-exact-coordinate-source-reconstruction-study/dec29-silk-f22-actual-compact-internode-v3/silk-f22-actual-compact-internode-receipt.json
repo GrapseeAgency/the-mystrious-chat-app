@@ -1,0 +1,413 @@
+{
+  "scope": "Prospective healthy compact f22 static morphology, no historical clock claim. Exact source old five complete leaf donors individually rigid translated by plateau at real material height. Actual belowground and lower collar fixed, monotone C1 z contraction only between exact full original both-fan support triangle bands, merged when original material overlaps. Both actual host source fan contact, ordered shape and all peer checks; original geometry retained. No native/art claim.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-f22-apex-five-juvenile-native-source-v2/silk-f22-apex-five-juvenile-native-source.npz": "e03460dfc73cb02cad58c1626b194eb8070cc14e8c40f2b0612c809fec88934e",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-f22-apex-five-juvenile-native-source-v2/silk-f22-apex-five-juvenile-native-source-receipt.json": "1ef3219d3e72602682e858f6be53f498bf12cd61d27e3a36f0c9f479ad356fdc",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/DEC28-SILK-f22-APEX-PRESERVED-192-MATERIAL-SPLIT-v2.json": "5dd2f09cb3d470546ea80cd312502eb35d1cc02e59b0b2a7fd0752c94384b3a4",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-joint-all13-native-input-v1/joint-all13-native-source-input.npz": "aedfb6702b7539fee6c2d83dc662d2946224ca56c1f2f09ac92b70cffcf46be8",
+    "structural-realism/native-upper-cambium-source-study/native_changed_triangle_collision_kernel.py": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8"
+  },
+  "actual_candidate_fraction": 0.18,
+  "actual_old_ground_plane_m": -0.012000000104308128,
+  "actual_fixed_collar_top_m": 0.015,
+  "actual_original_complete_support_rows": [
+    {
+      "actor": "first",
+      "actual_complete_support_min_m": 0.046889349818229675,
+      "actual_complete_support_max_m": 0.05822979658842087,
+      "actual_original_both_host_fans": [
+        {
+          "fan": 0,
+          "actual_host_source_triangles": [
+            540,
+            543,
+            544,
+            546
+          ],
+          "actual_original_contacts": 25,
+          "actual_original_narrow": 343
+        },
+        {
+          "fan": 1,
+          "actual_host_source_triangles": [
+            540,
+            543,
+            544,
+            546
+          ],
+          "actual_original_contacts": 25,
+          "actual_original_narrow": 306
+        }
+      ]
+    },
+    {
+      "actor": "second",
+      "actual_complete_support_min_m": 0.05829585716128349,
+      "actual_complete_support_max_m": 0.122999407351017,
+      "actual_original_both_host_fans": [
+        {
+          "fan": 0,
+          "actual_host_source_triangles": [
+            12,
+            14,
+            15
+          ],
+          "actual_original_contacts": 22,
+          "actual_original_narrow": 459
+        },
+        {
+          "fan": 1,
+          "actual_host_source_triangles": [
+            12,
+            13,
+            15
+          ],
+          "actual_original_contacts": 22,
+          "actual_original_narrow": 459
+        }
+      ]
+    },
+    {
+      "actor": "third",
+      "actual_complete_support_min_m": 0.05822554603219032,
+      "actual_complete_support_max_m": 0.12298955768346786,
+      "actual_original_both_host_fans": [
+        {
+          "fan": 0,
+          "actual_host_source_triangles": [
+            0,
+            1,
+            20
+          ],
+          "actual_original_contacts": 22,
+          "actual_original_narrow": 1386
+        },
+        {
+          "fan": 1,
+          "actual_host_source_triangles": [
+            1,
+            20,
+            21
+          ],
+          "actual_original_contacts": 22,
+          "actual_original_narrow": 1386
+        }
+      ]
+    },
+    {
+      "actor": "fourth",
+      "actual_complete_support_min_m": 0.05822979658842087,
+      "actual_complete_support_max_m": 0.12299543619155884,
+      "actual_original_both_host_fans": [
+        {
+          "fan": 0,
+          "actual_host_source_triangles": [
+            6,
+            8,
+            9,
+            11
+          ],
+          "actual_original_contacts": 24,
+          "actual_original_narrow": 66021
+        },
+        {
+          "fan": 1,
+          "actual_host_source_triangles": [
+            6,
+            8,
+            9,
+            11
+          ],
+          "actual_original_contacts": 24,
+          "actual_original_narrow": 66742
+        }
+      ]
+    },
+    {
+      "actor": "fifth",
+      "actual_complete_support_min_m": 0.12299473583698273,
+      "actual_complete_support_max_m": 0.12732316553592682,
+      "actual_original_both_host_fans": [
+        {
+          "fan": 0,
+          "actual_host_source_triangles": [
+            47
+          ],
+          "actual_original_contacts": 12,
+          "actual_original_narrow": 419827
+        },
+        {
+          "fan": 1,
+          "actual_host_source_triangles": [
+            48
+          ],
+          "actual_original_contacts": 12,
+          "actual_original_narrow": 419505
+        }
+      ]
+    }
+  ],
+  "actual_support_bands": [
+    [
+      "first+second+third+fourth+fifth",
+      0.04653934981822967,
+      0.1276731655359268
+    ]
+  ],
+  "actual_interband_gaps": [
+    [
+      0.015,
+      0.04653934981822967
+    ],
+    [
+      0.1276731655359268,
+      0.13536952435970306
+    ]
+  ],
+  "actual_rigid_leaf_z_deltas_m": {
+    "first": -0.005677082967281338,
+    "second": -0.005677082967281338,
+    "third": -0.005677082967281338,
+    "fourth": -0.005677082967281338,
+    "fifth": -0.005677082967281338
+  },
+  "actual_source_rows": [
+    {
+      "fan": 0,
+      "actual_changed_host_triangles": 858,
+      "actual_host_orientation_min_dot": 0.9916747533981223,
+      "actual_host_self_narrow": 88734,
+      "actual_host_nonincident_self": 0,
+      "actual_leaf_contact_rows": [
+        {
+          "actor": "first",
+          "actual_old_contacts": 25,
+          "actual_new_contacts": 25,
+          "actual_introduced": 0,
+          "actual_lost": 0,
+          "actual_narrow": [
+            343,
+            343
+          ],
+          "actual_first_introduced": [],
+          "actual_first_lost": []
+        },
+        {
+          "actor": "second",
+          "actual_old_contacts": 22,
+          "actual_new_contacts": 22,
+          "actual_introduced": 0,
+          "actual_lost": 0,
+          "actual_narrow": [
+            459,
+            459
+          ],
+          "actual_first_introduced": [],
+          "actual_first_lost": []
+        },
+        {
+          "actor": "third",
+          "actual_old_contacts": 22,
+          "actual_new_contacts": 22,
+          "actual_introduced": 0,
+          "actual_lost": 0,
+          "actual_narrow": [
+            1386,
+            1386
+          ],
+          "actual_first_introduced": [],
+          "actual_first_lost": []
+        },
+        {
+          "actor": "fourth",
+          "actual_old_contacts": 24,
+          "actual_new_contacts": 24,
+          "actual_introduced": 0,
+          "actual_lost": 0,
+          "actual_narrow": [
+            66021,
+            66021
+          ],
+          "actual_first_introduced": [],
+          "actual_first_lost": []
+        },
+        {
+          "actor": "fifth",
+          "actual_old_contacts": 12,
+          "actual_new_contacts": 12,
+          "actual_introduced": 0,
+          "actual_lost": 0,
+          "actual_narrow": [
+            419827,
+            419827
+          ],
+          "actual_first_introduced": [],
+          "actual_first_lost": []
+        }
+      ]
+    },
+    {
+      "fan": 1,
+      "actual_changed_host_triangles": 858,
+      "actual_host_orientation_min_dot": 0.9916688673298862,
+      "actual_host_self_narrow": 88753,
+      "actual_host_nonincident_self": 0,
+      "actual_leaf_contact_rows": [
+        {
+          "actor": "first",
+          "actual_old_contacts": 25,
+          "actual_new_contacts": 25,
+          "actual_introduced": 0,
+          "actual_lost": 0,
+          "actual_narrow": [
+            306,
+            306
+          ],
+          "actual_first_introduced": [],
+          "actual_first_lost": []
+        },
+        {
+          "actor": "second",
+          "actual_old_contacts": 22,
+          "actual_new_contacts": 22,
+          "actual_introduced": 0,
+          "actual_lost": 0,
+          "actual_narrow": [
+            459,
+            459
+          ],
+          "actual_first_introduced": [],
+          "actual_first_lost": []
+        },
+        {
+          "actor": "third",
+          "actual_old_contacts": 22,
+          "actual_new_contacts": 22,
+          "actual_introduced": 0,
+          "actual_lost": 0,
+          "actual_narrow": [
+            1386,
+            1386
+          ],
+          "actual_first_introduced": [],
+          "actual_first_lost": []
+        },
+        {
+          "actor": "fourth",
+          "actual_old_contacts": 24,
+          "actual_new_contacts": 24,
+          "actual_introduced": 0,
+          "actual_lost": 0,
+          "actual_narrow": [
+            66742,
+            66742
+          ],
+          "actual_first_introduced": [],
+          "actual_first_lost": []
+        },
+        {
+          "actor": "fifth",
+          "actual_old_contacts": 12,
+          "actual_new_contacts": 12,
+          "actual_introduced": 0,
+          "actual_lost": 0,
+          "actual_narrow": [
+            419505,
+            419505
+          ],
+          "actual_first_introduced": [],
+          "actual_first_lost": []
+        }
+      ]
+    }
+  ],
+  "actual_peer_rows": [
+    [
+      "first",
+      "second",
+      0,
+      0
+    ],
+    [
+      "first",
+      "third",
+      0,
+      0
+    ],
+    [
+      "first",
+      "fourth",
+      0,
+      0
+    ],
+    [
+      "first",
+      "fifth",
+      0,
+      0
+    ],
+    [
+      "second",
+      "third",
+      0,
+      0
+    ],
+    [
+      "second",
+      "fourth",
+      0,
+      0
+    ],
+    [
+      "second",
+      "fifth",
+      0,
+      0
+    ],
+    [
+      "third",
+      "fourth",
+      0,
+      0
+    ],
+    [
+      "third",
+      "fifth",
+      0,
+      0
+    ],
+    [
+      "fourth",
+      "fifth",
+      0,
+      0
+    ]
+  ],
+  "actual_holds": [],
+  "actual_source_pass": true,
+  "actual_archive_sha256": "5038100c2f95b8eb5145be4fb1d5c775ba44dfadc270ea20330bc3d186a684ec",
+  "actual_archive_bytes": 979167,
+  "actual_array_hashes": {
+    "first_old_world": "ae4beaceeabd42a2c192c6ccacd28754f0e7a8168ed8b75af7bc8ea21b503f32",
+    "first_new_world": "b1c389322ea8f98ca2f54cd99700de85fb05d05a531326cc4be32d88882f33c0",
+    "first_triangles": "9cf38f05d44068bdba05e1939a13a39e4f89ed5dce1b5ced120862799f6a2bae",
+    "second_old_world": "5e975f32691e7c5d0d07a2e3636b8046c6c683003406941b9e63ef956d10e272",
+    "second_new_world": "4a0b0262568693f9a94e272241c30f6ba7d1a94574d20f9d0ed21b9dae61c44f",
+    "second_triangles": "60021327f1838fd09ddf545f57bce387844868dd0a8a7cfdf233c01ff069027f",
+    "third_old_world": "37648eb5c75418edd550ecee1e79412ccd9753bae58160019607094cd2279eea",
+    "third_new_world": "c7835a9cc86865a3cbfa8172cdfbb3dd03e30dfffa911321842f8ba90c33b3b1",
+    "third_triangles": "120d57a3a46c4b3de884351ab82342330e284a9ff2fff40c02d747c096a06a55",
+    "fourth_old_world": "4710ce60b83aaf1129de71be1b8310bb0d70ac41c331f5fe7ec1b740a11311c9",
+    "fourth_new_world": "5ff9d3240a46688c0e2f948baf922a898cf34a3a3fd04e00e1a94f57732d3d6c",
+    "fourth_triangles": "120d57a3a46c4b3de884351ab82342330e284a9ff2fff40c02d747c096a06a55",
+    "fifth_old_world": "41392b0974b1d7e0de65e4408419bbeb3bb303424ea7bcb4f8921b073b466581",
+    "fifth_new_world": "3999d2571978d6e07408d473e26c0a6feff02f39a238343c0e6b965d507e0027",
+    "fifth_triangles": "6ac47947ecfdd365f9307ccc6dbd793f60bdde6aee9213b77bff343cb3f427f1",
+    "host_fan_0_old_world": "b556387f87cef6d1d664e3c267eb414bfab0dc1bc90cf00305e82c2dd85ce3ae",
+    "host_fan_0_new_world": "ba0c3943b8541d8452bf6d775df8f99764f16ce251e492e511fc183bf38856ad",
+    "host_fan_0_triangles": "9409b5d3b899254184437992ad4eadd1ea322607d7b3c1df8f7a5f9fc928efba",
+    "host_fan_1_old_world": "7535ace330661d63fee2ef1a3666ede30a6478069987bc9975a575613a50949c",
+    "host_fan_1_new_world": "c04177b13a183adaa1cc4558697fb1595d43f597f1cc74f0d6c13d85d2b0a939",
+    "host_fan_1_triangles": "ae29e2a10389202e00f8b0362d6ca7e8cc2bcb1198d6f703429551f6cb6de20a"
+  }
+}

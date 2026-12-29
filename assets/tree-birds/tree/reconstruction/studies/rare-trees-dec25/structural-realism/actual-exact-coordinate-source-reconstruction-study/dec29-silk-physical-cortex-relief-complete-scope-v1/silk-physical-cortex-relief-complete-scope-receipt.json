@@ -1,0 +1,28 @@
+{
+  "scope": "Actual Silk physical cortex modified source self and original external donor geometry. Both exact old living collars unchanged, whole old ground undisturbed, old and new grass/litter conservative envelope separation, no native/continuous/art claim.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-physical-cortex-relief-self-partition-v1-0/silk-physical-cortex-relief-self-partition-receipt.json": "cc2ab0bba7d905e5fca276a5288d437e8b77a03a767da60bf07241ae77704098",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-physical-cortex-relief-self-partition-v1-1/silk-physical-cortex-relief-self-partition-receipt.json": "3a89026e120e3552557044079a195d7d37080eff6077423a0f501b7e70094bd8",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-physical-cortex-relief-self-partition-v1-2/silk-physical-cortex-relief-self-partition-receipt.json": "20149d150d6cebbc8c74e23e09a43914a4acda665c3f0e1df811215ea7311a1f",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-physical-cortex-relief-self-partition-v1-3/silk-physical-cortex-relief-self-partition-receipt.json": "07dc6ec023496476a6464d761f97361d6453fd2b4a00c31ec86bdcca8a7b54b7",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-moving-ray-root-physical-cortex-relief-v1/silk-moving-ray-root-physical-cortex-relief.npz": "afd52150f656200e16941e88573892f151b94eb7bf348a0d24a90dcac75f25ef",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-moving-ray-root-physical-cortex-relief-v1/silk-moving-ray-root-physical-cortex-relief-receipt.json": "9823246f1ad2d5d672f4b47169d40986124d7180f238bf7400e4e74c224b6acb",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-physical-cortex-relief-external-contacts-v1-relief/silk-physical-cortex-relief-external-contact-receipt.json": "ae7aaa1ef5e9815b40aa6ceebfa1251eeb2fdd74aa3a888f944bbd83f3242a47",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-moving-ray-root-two-qualified-collars-v1/silk-moving-ray-root-two-qualified-collars.npz": "50c3a6b946d6f8949c7c7cbf1fb81e6608b8f58f1fe1bfb3948b975ac3fac36e",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-complete-adult-seasonal-source-assembly-v3/fresh-silk-complete-adult-seasonal-source-assembly.npz": "2e07498581d99240b83be56bc81f0987ebae4f6ad33a14f9aeee4972164aff32",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-graded-patchy-herbaceous-habitat-v1/fresh-silk-mature-graded-patchy-habitat.npz": "d14e3730d43abb7f987dd32c7678ce62bd3500cb85bc9b26eecf1ed820fbc7ae",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-dense-near-field-patchy-herbaceous-habitat-v1/fresh-silk-mature-dense-near-field-patchy-herbaceous-habitat.npz": "4a7084a7d9fc70badf378f371881ff9e080a5b9e74831689c15f1754b4135478",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-actual-settled-leaf-rachis-habitat-litter-v1/silk-actual-settled-leaf-rachis-habitat-litter.npz": "d2b1e04a6469cafd5a2f9b204eb0fcff8e968c2d31c20a2f5091d65688b2ecd8"
+  },
+  "actual_canonical_grid_cells": 3718,
+  "actual_nonincident_narrow_pairs": 658616,
+  "actual_changed_relief_points": 59685,
+  "actual_final_refined_mesh_vertices": 67821,
+  "actual_final_refined_mesh_triangles": 135638,
+  "actual_max_physical_relief_m": 0.0008909165428683484,
+  "actual_old_two_collar_points_exact": 2286,
+  "actual_min_modified_surface_height_above_grade_m": 0.0070370605197363585,
+  "actual_grass_broad_overlap_count": 0,
+  "actual_old_litter_broad_overlap_count": 0,
+  "actual_complete_modified_cortex_scope_pass": true
+}

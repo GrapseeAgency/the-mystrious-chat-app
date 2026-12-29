@@ -1,0 +1,6 @@
+{
+  "exit": 1,
+  "log_sha256": "ffb8a341fef219319e0aa21ca7fddde1a6836629c5ce2aaee1b92879929d7e5e",
+  "scope": "Standalone source-only compact recipe module import preflight failed before geometry; exact source path not initialized. Distinct V2 inserts explicit original source path before imports. No changed physical source or runtime bounds.",
+  "source_sha256": "45eef28c75b6a772cfb5920fc4e2f0679f4f22a71ed11c95337b6e13e005ccf4"
+}

@@ -1,0 +1,138 @@
+{
+  "scope": "Actual prospective coordinated radial bole growth field evaluated from exact original measured trunk centerline with C1 PCHIP interpolation, Distinct compact single inter-collar V5 after actual V4 external wood pair hold: original live lower branch457 base z1.0949, integrated 459 distal z1.87112 and mature branch246 lower point2.32218. Support radius .23 and band1.90\u20132.29 preserve those old true source local material points, lower root and collar anatomy; no broad lower branch or crown displacement. Positive radial Jacobian and unchanged z, all touched actual raw branches and complete affected leaf donors transformed consistently, original source identity and prior root/upper geometry retained exactly outside field. True source section taper remains monotonic. Strict new-vs-old mesh contacts and native/optic held.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-moving-ray-root-physical-cortex-relief-v1/silk-moving-ray-root-physical-cortex-relief.npz": "afd52150f656200e16941e88573892f151b94eb7bf348a0d24a90dcac75f25ef",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-moving-ray-root-physical-cortex-relief-v1/silk-moving-ray-root-physical-cortex-relief-receipt.json": "9823246f1ad2d5d672f4b47169d40986124d7180f238bf7400e4e74c224b6acb",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-physical-cortex-relief-complete-scope-v1/silk-physical-cortex-relief-complete-scope-receipt.json": "928247e15f3504cc91e85622824c7e621fc0dbe32e8ab7f190992322d2e4458e",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-fresh-adult-nonterminal-canopy-recovery-v1/fresh-silk-adult-nonterminal-canopy-recovery.npz": "ad700a65fc7444913b0e5d035188068df70ca4a44bd9be68d4bbc6639e122e7d",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-leaf-instancing-partition-v1/fresh-silk-mature-leaf-instancing-partition-source.npz": "0cf2581967b60fd42c3dcbe01844de931ae2411f63897e6aed592a231093b83a"
+  },
+  "actual_global_orientation_trial_rows": [
+    [
+      1.0,
+      0,
+      0,
+      0.9729797517514495,
+      0.9982737215649208,
+      0.9477540465466887,
+      0.9477540465466887
+    ]
+  ],
+  "actual_preserved_original_collar_z_intervals_m": [
+    [
+      0,
+      1.9
+    ],
+    [
+      2.29,
+      3.36
+    ]
+  ],
+  "actual_radial_support_m": 0.23,
+  "actual_selected_amplitude": 1.0,
+  "actual_new_cortex_changed_points": 6514,
+  "actual_new_cortex_changed_faces": 13364,
+  "actual_changed_raw_axes": [
+    {
+      "actual_axis": 0,
+      "actual_changed_points": 22,
+      "actual_max_radial_m": 0.012160391482801668
+    }
+  ],
+  "actual_affected_complete_old_leaf_rows": [],
+  "actual_original_and_new_ring_profiles": [
+    {
+      "actual_original_ring_z": -0.037501334942961956,
+      "actual_old_mean_radius_m": 0.42077104902512646,
+      "actual_coherent_new_mean_radius_m": 0.42077104902512646,
+      "actual_difference_m": 0.0
+    },
+    {
+      "actual_original_ring_z": 0.2696471038189801,
+      "actual_old_mean_radius_m": 0.3156083608367947,
+      "actual_coherent_new_mean_radius_m": 0.3156083608367947,
+      "actual_difference_m": 0.0
+    },
+    {
+      "actual_original_ring_z": 0.5578016476197676,
+      "actual_old_mean_radius_m": 0.2342235151986446,
+      "actual_coherent_new_mean_radius_m": 0.2342235151986446,
+      "actual_difference_m": 0.0
+    },
+    {
+      "actual_original_ring_z": 0.837512341412631,
+      "actual_old_mean_radius_m": 0.1930689970832276,
+      "actual_coherent_new_mean_radius_m": 0.1930689970832276,
+      "actual_difference_m": 0.0
+    },
+    {
+      "actual_original_ring_z": 1.1167268753051758,
+      "actual_old_mean_radius_m": 0.1700058497623076,
+      "actual_coherent_new_mean_radius_m": 0.1700058497623076,
+      "actual_difference_m": 0.0
+    },
+    {
+      "actual_original_ring_z": 1.3959008346904407,
+      "actual_old_mean_radius_m": 0.15010852069277306,
+      "actual_coherent_new_mean_radius_m": 0.15010852069277306,
+      "actual_difference_m": 0.0
+    },
+    {
+      "actual_original_ring_z": 1.6750463355671277,
+      "actual_old_mean_radius_m": 0.13066499305067072,
+      "actual_coherent_new_mean_radius_m": 0.13066499305067072,
+      "actual_difference_m": 0.0
+    },
+    {
+      "actual_original_ring_z": 1.9542313814163208,
+      "actual_old_mean_radius_m": 0.11158449621304443,
+      "actual_coherent_new_mean_radius_m": 0.12047118113870105,
+      "actual_difference_m": 0.008886684925656613
+    },
+    {
+      "actual_original_ring_z": 2.2334868907928467,
+      "actual_old_mean_radius_m": 0.09306183360716237,
+      "actual_coherent_new_mean_radius_m": 0.1027848063966172,
+      "actual_difference_m": 0.009722972789454831
+    },
+    {
+      "actual_original_ring_z": 2.5127559791911733,
+      "actual_old_mean_radius_m": 0.07517256989662684,
+      "actual_coherent_new_mean_radius_m": 0.07517256989662684,
+      "actual_difference_m": 0.0
+    },
+    {
+      "actual_original_ring_z": 2.7919786193154077,
+      "actual_old_mean_radius_m": 0.05470937485621472,
+      "actual_coherent_new_mean_radius_m": 0.05470937485621472,
+      "actual_difference_m": 0.0
+    },
+    {
+      "actual_original_ring_z": 3.071164282885465,
+      "actual_old_mean_radius_m": 0.03367246638561596,
+      "actual_coherent_new_mean_radius_m": 0.03367246638561596,
+      "actual_difference_m": 0.0
+    },
+    {
+      "actual_original_ring_z": 3.350359158082442,
+      "actual_old_mean_radius_m": 0.012069507426164493,
+      "actual_coherent_new_mean_radius_m": 0.012069507426164493,
+      "actual_difference_m": 0.0
+    }
+  ],
+  "actual_max_bole_radial_growth_m": 0.012507675215601921,
+  "actual_archive_sha256": "12dbd325e953540f8977e8214ae75978c5cecb004f94306399a428b698ffb3e5",
+  "actual_archive_bytes": 3645836,
+  "actual_array_hashes": {
+    "actual_old_physical_cortex_vertices": "f4d494e1645b484c40d59251c5488f60927e7450049652de9d5ffe50d250d73d",
+    "actual_new_physical_cortex_vertices": "daedf6f451237d37e524314fa3cb5106d472c22de077d6065a280fe8bdec1771",
+    "actual_physical_cortex_triangles": "aaf8abada8ac00e8d5abdfb56f801dec6bdbd6300de5384ee98ab3f67019602a",
+    "actual_new_physical_cortex_normals": "04a01ee94c6ba49583368f6e0b1a356a5f85878b8f6902bdbd56e803081942bc",
+    "actual_new_cortex_changed_points": "5ed60b4f60b63d22a2d8b0901f4f803e3d7f802b87df4cc1e194cb28afc92de8",
+    "actual_new_cortex_changed_triangle_indices": "2a1df4e08bf313b17da8b1a4da790a7868c4932058b8280610c60f3fd3673749",
+    "actual_old_raw_wood": "262cb0866b32c9b2a8d1ad74b41e8ee64d4ea713f3c661e9ac8a02cb7793448e",
+    "actual_new_raw_wood": "13b7153425e5ffe6496f3455ca1359c0260084f7c31fc015348ff647dd249628",
+    "actual_raw_wood_ring_offsets": "c22a82f840330dfe55c323bd51f71cc183ece9c55d3e375fe9ca1eac069ca481",
+    "actual_raw_wood_ring_shapes": "e6304ea9a247b5e2721fdf1fd3c269f29f07c95af5a30d52d3c96d2cdee56b58"
+  }
+}

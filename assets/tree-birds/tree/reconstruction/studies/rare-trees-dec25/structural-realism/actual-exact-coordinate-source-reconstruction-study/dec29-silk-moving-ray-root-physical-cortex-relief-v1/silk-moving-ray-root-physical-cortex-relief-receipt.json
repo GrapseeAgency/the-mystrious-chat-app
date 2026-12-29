@@ -1,0 +1,94 @@
+{
+  "scope": "Distinct Silk actual V4 moving-ray root and two real collars. Original sliver seam topology preserved; all original unchanged collar points protected from displacement and actual old raw-axis contact regions fade. Physical directional root/bole adaptive refinement and irregular relief on remaining true tissue, original exact pre-relief tissue surface retained in archive. Genuine shallow irregular directional cortical groove geometry and source-derived pigment variation on old visible trunk/root tissue, no displacement above prior source cap, exact original historical source separately preserved. Physical contact, full native and optical/art held pending.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-moving-ray-root-two-qualified-collars-v1/silk-moving-ray-root-two-qualified-collars.npz": "50c3a6b946d6f8949c7c7cbf1fb81e6608b8f58f1fe1bfb3948b975ac3fac36e",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-moving-ray-root-two-qualified-collars-v1/silk-moving-ray-root-two-qualified-collars-receipt.json": "c8c205cd1c8c34701a4880050ab404631a5f82b761ff973464ac81686d88e3c6",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-moving-ray-root-two-qualified-collars-contacts-v1/silk-moving-ray-root-two-qualified-collars-contact-receipt.json": "81bae691f5cfaf80d534411bf73b9dbb05af86b5d962bc0053dc52fb9350bd21",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-moving-ray-root-collar-directional-bark-v2/silk-moving-ray-root-collar-directional-bark.npz": "34ed4f3b548bd7d0b93e032d2cba7f8259150abcf78fd7e02503e4aac8201879",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-moving-ray-root-collar-directional-bark-v2/silk-moving-ray-root-collar-directional-bark-receipt.json": "97beeaa09f3aa483ca6d7c25d8934df405951c66deb226da8915068c15f88a87",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-complete-adult-seasonal-source-assembly-v3/fresh-silk-complete-adult-seasonal-source-assembly.npz": "2e07498581d99240b83be56bc81f0987ebae4f6ad33a14f9aeee4972164aff32",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-fresh-adult-nonterminal-canopy-recovery-v1/fresh-silk-adult-nonterminal-canopy-recovery.npz": "ad700a65fc7444913b0e5d035188068df70ca4a44bd9be68d4bbc6639e122e7d"
+  },
+  "actual_original_preserved_sliver_face_count": 46,
+  "actual_existing_raw_contact_axial_ids_protected": [
+    246,
+    452,
+    453,
+    454,
+    455,
+    456,
+    457,
+    458,
+    460
+  ],
+  "actual_original_vertices": 4699,
+  "actual_original_triangles": 9394,
+  "actual_refinement_steps": [
+    {
+      "refinement": 1,
+      "actual_vertices": 8088,
+      "actual_triangles": 16172,
+      "actual_new_edges": 3389
+    },
+    {
+      "refinement": 2,
+      "actual_vertices": 14185,
+      "actual_triangles": 28366,
+      "actual_new_edges": 6097
+    },
+    {
+      "refinement": 3,
+      "actual_vertices": 21066,
+      "actual_triangles": 42128,
+      "actual_new_edges": 6881
+    },
+    {
+      "refinement": 4,
+      "actual_vertices": 35758,
+      "actual_triangles": 71512,
+      "actual_new_edges": 14692
+    },
+    {
+      "refinement": 5,
+      "actual_vertices": 67821,
+      "actual_triangles": 135638,
+      "actual_new_edges": 32063
+    }
+  ],
+  "actual_final_vertices": 67821,
+  "actual_final_triangles": 135638,
+  "actual_changed_relief_points": 59685,
+  "actual_changed_relief_faces": 121365,
+  "actual_local_altitude_limited_point_count": 16632,
+  "actual_orientation_repair_by_physical_displacement_reduction_counts": [
+    0
+  ],
+  "actual_unreduced_candidate_max_relief_m": 0.001252074902369334,
+  "actual_max_absolute_physical_relief_m": 0.0008909165428683484,
+  "actual_closed_oriented_positive_volume": true,
+  "actual_min_triangle_area_m2": 3.1799469604133226e-08,
+  "actual_signed_volume_m3": 0.40018185369086395,
+  "actual_archive_sha256": "afd52150f656200e16941e88573892f151b94eb7bf348a0d24a90dcac75f25ef",
+  "actual_archive_bytes": 5045231,
+  "actual_array_hashes": {
+    "vertices": "f4d494e1645b484c40d59251c5488f60927e7450049652de9d5ffe50d250d73d",
+    "triangles": "aaf8abada8ac00e8d5abdfb56f801dec6bdbd6300de5384ee98ab3f67019602a",
+    "actual_unrelieved_subdivision_vertices": "3ba8c2fa940c168eec5c77cc4fe365121aa036ed4a9f42b43b2189f8525e05a3",
+    "actual_original_face_parent": "3cb19599c4e34ed9d730a242fe073cebaf7cb961888acfe2a6733d47014d2a7b",
+    "actual_changed_relief_points": "3ab113c357971c1b86d43fc89d31ba04b6c756067dd595ef3a671b8d99d4909d",
+    "actual_changed_relief_triangle_indices": "4d5dec07eac809261b2e708594c3f71d926432701221ba8d3036607a4e02e0dc",
+    "actual_physical_signed_relief_m": "9156b75de837484803988ba5d3b12ef10c43cc07495eace0868906a78205a327",
+    "actual_continuous_vertex_normals": "623f728a1beb578bca48e67326ab17ba7d62e9dbe594edc7698f15900fe9e360",
+    "color_linear": "ebce6640da208dd3676a6762bf0d60dee3116307bebc7898fc201f9accca7239",
+    "roughness": "ee6d825f1d45d3582c80077261a82a76455421207834dec533cf5b982283bd2f",
+    "relief_m": "dddfdcc38a5bf93798f4c7aea9a67bbb80cac4e6c0b92c28f7c34cb2e0eb9cb9",
+    "old_cortex_weight": "d2c7281f8140f7b3d1f8636ec60bd16f1d54b3e74657b01515fe2adf7fd242bd",
+    "above_grade_m": "d2abfd97818cbe62582dbe3bb30f9d5ad0ad7d560708ca07e2ae275842e1e0ba",
+    "actual_bark_longitudinal_tangent": "8ca1683c21d2221b6c89bccc911ace95a3fb775f05bc4342dd5bf77dc84509ce",
+    "actual_bark_source_local_radius_m": "8d4607dc42b0541f0a3d63478d16c8593cafd40c06392e693c231b1d78843bf1",
+    "actual_bark_axial_texture_scale": "23ea0206e207895c1b1ad21f280e11b79fcac23b1c949d76abc48d3abb488911",
+    "actual_bark_detail_strength": "34b790e4c251b63f7ccf49a2b57a944be13b23603fe133a8d8350dc9d8e7bd0c",
+    "actual_bark_relief_max_m": "dddfdcc38a5bf93798f4c7aea9a67bbb80cac4e6c0b92c28f7c34cb2e0eb9cb9",
+    "actual_bark_trunk_root_support_weight": "9b756a61f2320577d938b263c5d33ab6ec12b7ae11a1ccc8b27b2396988547c9"
+  }
+}

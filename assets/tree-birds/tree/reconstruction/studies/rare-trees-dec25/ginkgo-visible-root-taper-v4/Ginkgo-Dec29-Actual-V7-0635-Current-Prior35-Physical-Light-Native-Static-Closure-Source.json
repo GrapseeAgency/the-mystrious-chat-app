@@ -1,0 +1,444 @@
+{
+  "actual_all_current_source_actor_world_record_sha256": "7a82ddbe56f96cd812f5f62d946baadcfac4447fa689660ab70bb2d6cbb215f9",
+  "actual_author_sha256": "2c877d66ba7dd427f6552a615d97bc893cb7747337ceb24297194ce4e8a464d7",
+  "actual_current_known_remaining_peer_pairs": 5,
+  "actual_current_scoped_physical_qualified": 31,
+  "actual_current_source_exposure_band_counts": [
+    14,
+    345,
+    1040,
+    2562,
+    4080
+  ],
+  "actual_exact_payload_member_count": 65,
+  "actual_guard_sha256": "b048439c0df9171eacebe2cea9baf5f6e4c75b7366f34c616c47c81fe2c9939c",
+  "actual_native_compact_actor_proof_estimated_bytes": 256,
+  "actual_no_network_wrapper_sha256": "bc05ed41b810a16504764e6c2c5373d0dbfcf31d33dc85576a55f6cf9b55b369",
+  "actual_payload_member_rows": [
+    {
+      "bytes": 8868592,
+      "member": "WoodFaceIndices.i32le",
+      "sha256": "a236bcc937ddc4f92fd92ed6a8d3cee25837d794d272cdefa65352f2844cd5d3",
+      "source_root": "ginkgo-dec29-actual-v7-0635-living-native-source"
+    },
+    {
+      "bytes": 2303804,
+      "member": "WoodMaterialRoles.i32le",
+      "sha256": "aa83c26cc89dc41a9f019c3be0a4f14a2aefb676b6af74e4419be9787b2f00e0",
+      "source_root": "ginkgo-dec29-actual-v7-0635-living-native-source"
+    },
+    {
+      "bytes": 2303808,
+      "member": "WoodOffsets.i32le",
+      "sha256": "27b859b729cead87f719b2b5cbee07159b2be5880e731bcaf7b6b29ffbab6ef9",
+      "source_root": "ginkgo-dec29-actual-v7-0635-living-native-source"
+    },
+    {
+      "bytes": 6391500,
+      "member": "WoodVertices.f32le",
+      "sha256": "7adec57d71090f81d29ef8842051bd4aac49457792fc3d7db83747d0addef45a",
+      "source_root": "ginkgo-dec29-actual-v7-0635-living-native-source"
+    },
+    {
+      "bytes": 2130500,
+      "member": "physical_root_site.f32le",
+      "sha256": "5c799bede972ee1c8aa0425957889a99bfab10e9ed123e8b8bf7f98bdf7a838c",
+      "source_root": "ginkgo-dec29-actual-v7-0635-living-native-source"
+    },
+    {
+      "bytes": 6391500,
+      "member": "source_axial_direction.f32le",
+      "sha256": "cb89237d39b89ef0faf6200798147237b25edb09b11ddb4083f4203d1b8ec95d",
+      "source_root": "ginkgo-dec29-actual-v7-0635-living-native-source"
+    },
+    {
+      "bytes": 2130500,
+      "member": "source_axis_birth.f32le",
+      "sha256": "9f82d6c89c05b3f04119657b6f7dd49da30810f4273b0c423648de1b9c4175f3",
+      "source_root": "ginkgo-dec29-actual-v7-0635-living-native-source"
+    },
+    {
+      "bytes": 2130500,
+      "member": "source_axis_order.f32le",
+      "sha256": "becd1dbc363543939476fbb8bbcde811ea26a23317050735001acf599916cf55",
+      "source_root": "ginkgo-dec29-actual-v7-0635-living-native-source"
+    },
+    {
+      "bytes": 6391500,
+      "member": "source_grain_projector_diag.f32le",
+      "sha256": "2253e64f1f54e196d194d4710332a97bf93bedbeefb7592b814af1e393cd3ca0",
+      "source_root": "ginkgo-dec29-actual-v7-0635-living-native-source"
+    },
+    {
+      "bytes": 6391500,
+      "member": "source_grain_projector_offdiag.f32le",
+      "sha256": "45bbbb4909c565066416e59824a559a52e1eadbbf4311f9c11dfc86eb7ca906d",
+      "source_root": "ginkgo-dec29-actual-v7-0635-living-native-source"
+    },
+    {
+      "bytes": 1915456,
+      "member": "FullOriginalTerrainFaces.i32le",
+      "sha256": "0840a34bba03a7755bfe67fcde8638385d4e8380a3af8682b5d449a4475fa4a0",
+      "source_root": "ginkgo-dec29-actual-v7-0635-full-rooted-yard"
+    },
+    {
+      "bytes": 1444908,
+      "member": "FullOriginalTerrainVertices.f32le",
+      "sha256": "e64f47aff999efae02a9ece9e24d66746a686fd30bde575aee3d2483ee9e472b",
+      "source_root": "ginkgo-dec29-actual-v7-0635-full-rooted-yard"
+    },
+    {
+      "bytes": 90808,
+      "member": "FullOriginalYardGrassIds.i32le",
+      "sha256": "bc3b9f59733788e247f6829e1e3c33a84a4a24f8d0525b2f77932647374f4190",
+      "source_root": "ginkgo-dec29-actual-v7-0635-full-rooted-yard"
+    },
+    {
+      "bytes": 45404,
+      "member": "FullOriginalYardGrassMaterial.i32le",
+      "sha256": "e6661d218ba67ac5ee76be4aa0ab81f4614b84a7f8acfb55b1357b7d896097ad",
+      "source_root": "ginkgo-dec29-actual-v7-0635-full-rooted-yard"
+    },
+    {
+      "bytes": 681060,
+      "member": "FullOriginalYardGrassVertices.f32le",
+      "sha256": "f1b39a2b9c911cb76a74688528e730be84918a2444ddf244f4e0ef2203d379bb",
+      "source_root": "ginkgo-dec29-actual-v7-0635-full-rooted-yard"
+    },
+    {
+      "bytes": 32164,
+      "member": "SourceActorId.i32le",
+      "sha256": "c3937c2e2e961e36b9af3815e9b3e7f8d8ef86c3f24be0e91b99174b30921023",
+      "source_root": "ginkgo-dec29-actual-v7-0635-current-radial-lineage-crown-light-material"
+    },
+    {
+      "bytes": 32164,
+      "member": "SourceExposureBand.i32le",
+      "sha256": "abd9114cc2109c83647a5e102bd88ba1d75e423656fbc95f5dbd0852b42fbf1a",
+      "source_root": "ginkgo-dec29-actual-v7-0635-current-radial-lineage-crown-light-material"
+    },
+    {
+      "bytes": 321640,
+      "member": "SourceProjectedLaminaArea.f64le",
+      "sha256": "024bb71e4c8c8020ba9934221d57616c17829cc6557a7d14da32f8429078a49b",
+      "source_root": "ginkgo-dec29-actual-v7-0635-current-radial-lineage-crown-light-material"
+    },
+    {
+      "bytes": 321640,
+      "member": "SourceProjectedLaminaAreaErrorBound.f64le",
+      "sha256": "cdfc73f93070da9ba7e14daf656269078ca35b1776b8738b1b6d91ff45aaf0a0",
+      "source_root": "ginkgo-dec29-actual-v7-0635-current-radial-lineage-crown-light-material"
+    },
+    {
+      "bytes": 64328,
+      "member": "SourceSkyExposure.f64le",
+      "sha256": "e264ab168a3d10c382988725df339ad9139eacd468335b6f82d42eaa8df78f27",
+      "source_root": "ginkgo-dec29-actual-v7-0635-current-radial-lineage-crown-light-material"
+    },
+    {
+      "bytes": 128656,
+      "member": "SourceSkyExposureInterval.f64le",
+      "sha256": "342deb86412046440695bcd65a46e2686127282631434bd502a92bf6dbe57b35",
+      "source_root": "ginkgo-dec29-actual-v7-0635-current-radial-lineage-crown-light-material"
+    },
+    {
+      "bytes": 165492,
+      "member": "Faces.i32le",
+      "sha256": "b8d6567b38dde2896c064c96151063e829ed7227eff475945b720f389c2046fd",
+      "source_root": "0140d07dd63ba89a8568212018d6348b45381e603beac3bc5fa3dd5df156eccd"
+    },
+    {
+      "bytes": 55168,
+      "member": "Offsets.i32le",
+      "sha256": "b209957b94bf5fd347136b4e5348852b2d15272c6bcc2e1c8b947afb23bcf44c",
+      "source_root": "0140d07dd63ba89a8568212018d6348b45381e603beac3bc5fa3dd5df156eccd"
+    },
+    {
+      "bytes": 55164,
+      "member": "Roles.i32le",
+      "sha256": "0bd5dd610594a770553d6ad927fcca2a2852b7a566b0a5d9606aaf901593c395",
+      "source_root": "0140d07dd63ba89a8568212018d6348b45381e603beac3bc5fa3dd5df156eccd"
+    },
+    {
+      "bytes": 258528,
+      "member": "Vertices.f64le",
+      "sha256": "d938499258ce605d29b6c89f562646a185fbdc525a8b06cdbc303af1cbea3100",
+      "source_root": "0140d07dd63ba89a8568212018d6348b45381e603beac3bc5fa3dd5df156eccd"
+    },
+    {
+      "bytes": 162504,
+      "member": "Faces.i32le",
+      "sha256": "5a36f4fa0c33cf151ec6ae1874d036378f978f2e9e280abaa2b912d61ea49c50",
+      "source_root": "23f8d4760ccbafe34a4db08df6b6196a34426330a3bf9ba2f1b03d65ac63bc04"
+    },
+    {
+      "bytes": 54172,
+      "member": "Offsets.i32le",
+      "sha256": "3ccc5fee8ed83eb010f5fbea046c407b4e3820284aa54194adf2c5453d35c4a3",
+      "source_root": "23f8d4760ccbafe34a4db08df6b6196a34426330a3bf9ba2f1b03d65ac63bc04"
+    },
+    {
+      "bytes": 54168,
+      "member": "Roles.i32le",
+      "sha256": "727de5020b364185a872728a514f38b03166c70677960f2d69ab4ee259b2c392",
+      "source_root": "23f8d4760ccbafe34a4db08df6b6196a34426330a3bf9ba2f1b03d65ac63bc04"
+    },
+    {
+      "bytes": 253776,
+      "member": "Vertices.f64le",
+      "sha256": "ed43f5a3c619fcf59181633adea2055664b7584fecd3f5b32d0e6f700f54f7de",
+      "source_root": "23f8d4760ccbafe34a4db08df6b6196a34426330a3bf9ba2f1b03d65ac63bc04"
+    },
+    {
+      "bytes": 161124,
+      "member": "Faces.i32le",
+      "sha256": "dd2b56b5a2532b08212baeaa5bb87a435a3a93a38371b190d1741cee5d7786ca",
+      "source_root": "512f4ec15cbbb510d1df4ed98a19f6a95149e7e9e5d0b3c5991a721573659a5f"
+    },
+    {
+      "bytes": 53712,
+      "member": "Offsets.i32le",
+      "sha256": "40bdda079063e8f5347e7bdf33416559a71765296115760223c2589cab8d9384",
+      "source_root": "512f4ec15cbbb510d1df4ed98a19f6a95149e7e9e5d0b3c5991a721573659a5f"
+    },
+    {
+      "bytes": 53708,
+      "member": "Roles.i32le",
+      "sha256": "3a98a8d714d7618b7e96498e4551f26ceb704c6dbe6bfe6e8c91ab5a015b979d",
+      "source_root": "512f4ec15cbbb510d1df4ed98a19f6a95149e7e9e5d0b3c5991a721573659a5f"
+    },
+    {
+      "bytes": 251520,
+      "member": "Vertices.f64le",
+      "sha256": "3e3e6b2627cd1d5df000229f1d9730498ef2ca568edb8f63add6adcf7cf09d80",
+      "source_root": "512f4ec15cbbb510d1df4ed98a19f6a95149e7e9e5d0b3c5991a721573659a5f"
+    },
+    {
+      "bytes": 161124,
+      "member": "Faces.i32le",
+      "sha256": "dd2b56b5a2532b08212baeaa5bb87a435a3a93a38371b190d1741cee5d7786ca",
+      "source_root": "467693f63e5eab6ed753b27438855f1822b0e2114693bdbc6a0f7a860998702a"
+    },
+    {
+      "bytes": 53712,
+      "member": "Offsets.i32le",
+      "sha256": "40bdda079063e8f5347e7bdf33416559a71765296115760223c2589cab8d9384",
+      "source_root": "467693f63e5eab6ed753b27438855f1822b0e2114693bdbc6a0f7a860998702a"
+    },
+    {
+      "bytes": 53708,
+      "member": "Roles.i32le",
+      "sha256": "3a98a8d714d7618b7e96498e4551f26ceb704c6dbe6bfe6e8c91ab5a015b979d",
+      "source_root": "467693f63e5eab6ed753b27438855f1822b0e2114693bdbc6a0f7a860998702a"
+    },
+    {
+      "bytes": 251520,
+      "member": "Vertices.f64le",
+      "sha256": "0b418883575ca71ffdd0b491bbf28b22bd8ede58a3d0c06662072fd81b275994",
+      "source_root": "467693f63e5eab6ed753b27438855f1822b0e2114693bdbc6a0f7a860998702a"
+    },
+    {
+      "bytes": 161124,
+      "member": "Faces.i32le",
+      "sha256": "dd2b56b5a2532b08212baeaa5bb87a435a3a93a38371b190d1741cee5d7786ca",
+      "source_root": "5759a7df36b42035b60a0e1cb953b9f1c0ba50731ec8ade988dd7737f07b3fe2"
+    },
+    {
+      "bytes": 53712,
+      "member": "Offsets.i32le",
+      "sha256": "40bdda079063e8f5347e7bdf33416559a71765296115760223c2589cab8d9384",
+      "source_root": "5759a7df36b42035b60a0e1cb953b9f1c0ba50731ec8ade988dd7737f07b3fe2"
+    },
+    {
+      "bytes": 53708,
+      "member": "Roles.i32le",
+      "sha256": "3a98a8d714d7618b7e96498e4551f26ceb704c6dbe6bfe6e8c91ab5a015b979d",
+      "source_root": "5759a7df36b42035b60a0e1cb953b9f1c0ba50731ec8ade988dd7737f07b3fe2"
+    },
+    {
+      "bytes": 251520,
+      "member": "Vertices.f64le",
+      "sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+      "source_root": "5759a7df36b42035b60a0e1cb953b9f1c0ba50731ec8ade988dd7737f07b3fe2"
+    },
+    {
+      "bytes": 162504,
+      "member": "Faces.i32le",
+      "sha256": "5a36f4fa0c33cf151ec6ae1874d036378f978f2e9e280abaa2b912d61ea49c50",
+      "source_root": "5e8994ced97cd55822b2c38a4a7b3723f32c83ba5822eac157892040d2477b93"
+    },
+    {
+      "bytes": 54172,
+      "member": "Offsets.i32le",
+      "sha256": "3ccc5fee8ed83eb010f5fbea046c407b4e3820284aa54194adf2c5453d35c4a3",
+      "source_root": "5e8994ced97cd55822b2c38a4a7b3723f32c83ba5822eac157892040d2477b93"
+    },
+    {
+      "bytes": 54168,
+      "member": "Roles.i32le",
+      "sha256": "727de5020b364185a872728a514f38b03166c70677960f2d69ab4ee259b2c392",
+      "source_root": "5e8994ced97cd55822b2c38a4a7b3723f32c83ba5822eac157892040d2477b93"
+    },
+    {
+      "bytes": 253776,
+      "member": "Vertices.f64le",
+      "sha256": "db99463071e0dd266e6ca3acac422ce498e7a5e149e8f8b06bc28327160b1476",
+      "source_root": "5e8994ced97cd55822b2c38a4a7b3723f32c83ba5822eac157892040d2477b93"
+    },
+    {
+      "bytes": 161124,
+      "member": "Faces.i32le",
+      "sha256": "dd2b56b5a2532b08212baeaa5bb87a435a3a93a38371b190d1741cee5d7786ca",
+      "source_root": "b948296d95f558f84bacf4c8c264a2d81bddb94022617485cc50f25a48b2bc18"
+    },
+    {
+      "bytes": 53712,
+      "member": "Offsets.i32le",
+      "sha256": "40bdda079063e8f5347e7bdf33416559a71765296115760223c2589cab8d9384",
+      "source_root": "b948296d95f558f84bacf4c8c264a2d81bddb94022617485cc50f25a48b2bc18"
+    },
+    {
+      "bytes": 53708,
+      "member": "Roles.i32le",
+      "sha256": "3a98a8d714d7618b7e96498e4551f26ceb704c6dbe6bfe6e8c91ab5a015b979d",
+      "source_root": "b948296d95f558f84bacf4c8c264a2d81bddb94022617485cc50f25a48b2bc18"
+    },
+    {
+      "bytes": 251520,
+      "member": "Vertices.f64le",
+      "sha256": "a774fb02f9599afd68cc5d09521679813a4050abeea266588723ca85112c442f",
+      "source_root": "b948296d95f558f84bacf4c8c264a2d81bddb94022617485cc50f25a48b2bc18"
+    },
+    {
+      "bytes": 166452,
+      "member": "Faces.i32le",
+      "sha256": "55be0669211c4afc7228100dfd39b836223423e931bf46edf8bb7175231eb4be",
+      "source_root": "03a6512b1c18c79d4fa0bd25eda0d2a18252548a0d8dbd4f035a77df6924d36f"
+    },
+    {
+      "bytes": 55488,
+      "member": "Offsets.i32le",
+      "sha256": "9235031521b3a3535206955f0f952912c1810c733f477f2234a1a6a8b530ad89",
+      "source_root": "03a6512b1c18c79d4fa0bd25eda0d2a18252548a0d8dbd4f035a77df6924d36f"
+    },
+    {
+      "bytes": 55484,
+      "member": "Roles.i32le",
+      "sha256": "fa5cbe799aa2ac1505727baf16f0a24f4cf6c90c27cb1c28824134f6e6e45f8e",
+      "source_root": "03a6512b1c18c79d4fa0bd25eda0d2a18252548a0d8dbd4f035a77df6924d36f"
+    },
+    {
+      "bytes": 260064,
+      "member": "Vertices.f64le",
+      "sha256": "80e4c18db153479e7a5a624bc81d4d7c2224cf623ddcc3fcee928e6493028c05",
+      "source_root": "03a6512b1c18c79d4fa0bd25eda0d2a18252548a0d8dbd4f035a77df6924d36f"
+    },
+    {
+      "bytes": 164688,
+      "member": "Faces.i32le",
+      "sha256": "40f4af1e62d50503c655285bc7246e30f48104b5e9cbcfab4856aa6b1c319d4b",
+      "source_root": "f47724320e30f021499a203d44a11ebdf4f33d2a6e629a6460fdbd323f47da08"
+    },
+    {
+      "bytes": 54900,
+      "member": "Offsets.i32le",
+      "sha256": "8aa99be9d8e5a2dea739801e01d3378ba5d6f0442b9ebb69a9dcf00e9555c18c",
+      "source_root": "f47724320e30f021499a203d44a11ebdf4f33d2a6e629a6460fdbd323f47da08"
+    },
+    {
+      "bytes": 54896,
+      "member": "Roles.i32le",
+      "sha256": "1eb6461ad1ab329291e6af39652ec06f7aae7569d9fcd70d609db6714ce8aeaf",
+      "source_root": "f47724320e30f021499a203d44a11ebdf4f33d2a6e629a6460fdbd323f47da08"
+    },
+    {
+      "bytes": 257232,
+      "member": "Vertices.f64le",
+      "sha256": "5ba7e27a9053e9915ac146f198d525a335995bc8f479f19c20641e3ed4e7d13a",
+      "source_root": "f47724320e30f021499a203d44a11ebdf4f33d2a6e629a6460fdbd323f47da08"
+    },
+    {
+      "bytes": 162024,
+      "member": "Faces.i32le",
+      "sha256": "83d7191b74f152f9ed2c61339f6380998ad5319af52673582372097852f65ab4",
+      "source_root": "3632e15da9b49967d0dca13c1e855403140593b74ca493f2d9b90567fd7e61ca"
+    },
+    {
+      "bytes": 54012,
+      "member": "Offsets.i32le",
+      "sha256": "6e2fd9eb43b1b8678b56cb24543711dd5c8a4dfacd653ed7cbff483819d4904a",
+      "source_root": "3632e15da9b49967d0dca13c1e855403140593b74ca493f2d9b90567fd7e61ca"
+    },
+    {
+      "bytes": 54008,
+      "member": "Roles.i32le",
+      "sha256": "427d8d6e78dfb84689d5ea4ec54df4b08d5be2292930be06b93dc144a9efcb2c",
+      "source_root": "3632e15da9b49967d0dca13c1e855403140593b74ca493f2d9b90567fd7e61ca"
+    },
+    {
+      "bytes": 253008,
+      "member": "Vertices.f64le",
+      "sha256": "bd9f18ba831ffc48fdb73b868b130b79814401fb92852343ed5f2a439dbd6fd2",
+      "source_root": "3632e15da9b49967d0dca13c1e855403140593b74ca493f2d9b90567fd7e61ca"
+    },
+    {
+      "bytes": 162888,
+      "member": "Faces.i32le",
+      "sha256": "57954e3c7d0e579177d78e4deee5756f1bf2ae71dc3fd6d6a3a3a86d82290fae",
+      "source_root": "09089a346f9d9f25d0947b36f1fc1856db38a2bd360be362ab54a2e7feaf05fa"
+    },
+    {
+      "bytes": 54300,
+      "member": "Offsets.i32le",
+      "sha256": "213562603acfb2499685a613e0639a009238b756b29a69d3c10c91e41fb78fce",
+      "source_root": "09089a346f9d9f25d0947b36f1fc1856db38a2bd360be362ab54a2e7feaf05fa"
+    },
+    {
+      "bytes": 54296,
+      "member": "Roles.i32le",
+      "sha256": "49a1d651929809b3b79c0b26cfd784291a29185baa4c7b8c79f536ce7bfb1823",
+      "source_root": "09089a346f9d9f25d0947b36f1fc1856db38a2bd360be362ab54a2e7feaf05fa"
+    },
+    {
+      "bytes": 254352,
+      "member": "Vertices.f64le",
+      "sha256": "307b39279d9cea1267b021d683997fbef2df3fae085db7c2d66fa79ce338ca65",
+      "source_root": "09089a346f9d9f25d0947b36f1fc1856db38a2bd360be362ab54a2e7feaf05fa"
+    }
+  ],
+  "actual_pinned_source_count": 7,
+  "actual_reopen_receipt_file_cap_unchanged": 1000000,
+  "actual_replayed_current_source_actor_count": 8041,
+  "actual_source_pin_rows": [
+    {
+      "sha256": "ee82521454c7130ba05d4c3d8e5162bafdfe0631776d1244a408e05037489050",
+      "source": "Ginkgo-Dec29-Actual-V7-0635-Living-Native-Source.json"
+    },
+    {
+      "sha256": "bf4a314318f56f53a5f2c2350c79ae965b4d6d60969f1174e4346b65adbfa95b",
+      "source": "Ginkgo-Dec29-Actual-V7-0635-Living-Anatomical-Crown-Source.json"
+    },
+    {
+      "sha256": "e9ca1fdff7c697d055aa88033d34ba056b7a113e94ae34737539726c3bcf8bba",
+      "source": "Ginkgo-Dec29-Actual-V7-0635-Prior35-Current-Radial-Lineage-Source.json"
+    },
+    {
+      "sha256": "bd99783731e3476c584f3185b342cf6aa3b08910552c404d36756db337c21af9",
+      "source": "Ginkgo-Dec29-Actual-V7-0635-Current-Radial-Lineage-Crown-Light-Material-Source.json"
+    },
+    {
+      "sha256": "35b0bc7d47dc69aff54c8e300e21a77367ad13b3f105d0b1b2f01204610cb4b8",
+      "source": "Ginkgo-Dec29-Actual-V7-0635-Full-Rooted-Yard-Source.json"
+    },
+    {
+      "sha256": "4606c8cb7938a790dea652b9f0b38ed95faf90871e322608b12fd42b56ad079e",
+      "source": "ginkgo_dec28_actual_primary_grain_projector_native_nodes.py"
+    },
+    {
+      "sha256": "5e93cdef93fb6f8a27ba070d703ded6cf38a36e5465bd84d9999993d8fef4d74",
+      "source": "botanical_presets.py"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.dec29.actual_v7_0635.current_prior35.physical_light.native.static.closure",
+  "scope": "Exact static native source closure incl all 8041 source body world hash replays, current exact source material fields and original growth clocks. Root-only author/reopen still independently validates every actor geometry, material, clock; compact digest receipt, unchanged caps. No native launch or visual/whole canopy acceptance."
+}
