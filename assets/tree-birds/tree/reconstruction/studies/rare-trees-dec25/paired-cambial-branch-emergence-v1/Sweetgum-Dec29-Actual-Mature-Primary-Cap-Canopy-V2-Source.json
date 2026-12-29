@@ -1,0 +1,1931 @@
+{
+  "actual_cap_leaf_checks": [
+    {
+      "actual_world_sha256": "0a090428d97b9516568036de831ee13735d82ea9222f78454ae40eb29c76fe74",
+      "axis": 8,
+      "diag": 0,
+      "held": [],
+      "leaf": 8153,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "c0babb2d23609be33da5f1ff5b07861be286964590684df3b052cb751b22213a",
+      "axis": 8,
+      "diag": 0,
+      "held": [],
+      "leaf": 8155,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "ebc4a1bdea720bbdca2b0151c67ec32bc8c2bd629e5045e7034990639e77ebd8",
+      "axis": 8,
+      "diag": 0,
+      "held": [],
+      "leaf": 9648,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "3647d35c10cdb1e8ef45d88f29aa4499fa0c9faed2bb846a05096535d1cc550a",
+      "axis": 8,
+      "diag": 0,
+      "held": [],
+      "leaf": 12339,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "fe78c26b68e19f9d3399fec69d4a430edb0707e64234e4b3dba16a5d90e68dc7",
+      "axis": 8,
+      "diag": 0,
+      "held": [],
+      "leaf": 12370,
+      "narrow_pairs": 14
+    },
+    {
+      "actual_world_sha256": "00bb1ac1c61a9b0c3a257f1f52c9c76896f65c60355d0f05d0a2da0731e5e46d",
+      "axis": 8,
+      "diag": 0,
+      "held": [],
+      "leaf": 12386,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "f2eedc52151c107d92ab966fbe39d60c14ca30f6cef4f04720327812b2f86edf",
+      "axis": 8,
+      "diag": 0,
+      "held": [],
+      "leaf": 40617,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "0a090428d97b9516568036de831ee13735d82ea9222f78454ae40eb29c76fe74",
+      "axis": 8,
+      "diag": 1,
+      "held": [],
+      "leaf": 8153,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "c0babb2d23609be33da5f1ff5b07861be286964590684df3b052cb751b22213a",
+      "axis": 8,
+      "diag": 1,
+      "held": [],
+      "leaf": 8155,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "ebc4a1bdea720bbdca2b0151c67ec32bc8c2bd629e5045e7034990639e77ebd8",
+      "axis": 8,
+      "diag": 1,
+      "held": [],
+      "leaf": 9648,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "3647d35c10cdb1e8ef45d88f29aa4499fa0c9faed2bb846a05096535d1cc550a",
+      "axis": 8,
+      "diag": 1,
+      "held": [],
+      "leaf": 12339,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "fe78c26b68e19f9d3399fec69d4a430edb0707e64234e4b3dba16a5d90e68dc7",
+      "axis": 8,
+      "diag": 1,
+      "held": [],
+      "leaf": 12370,
+      "narrow_pairs": 16
+    },
+    {
+      "actual_world_sha256": "00bb1ac1c61a9b0c3a257f1f52c9c76896f65c60355d0f05d0a2da0731e5e46d",
+      "axis": 8,
+      "diag": 1,
+      "held": [],
+      "leaf": 12386,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "f2eedc52151c107d92ab966fbe39d60c14ca30f6cef4f04720327812b2f86edf",
+      "axis": 8,
+      "diag": 1,
+      "held": [],
+      "leaf": 40617,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "9eb28aece7169fbacbfb9eafa1923bc5a66e9c620f3773b391726c833aa5194e",
+      "axis": 9,
+      "diag": 0,
+      "held": [],
+      "leaf": 13587,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "f46afc9b1c43577b4a4258cbc49518e822ce1c2ee61927336b0ff9a6196575b8",
+      "axis": 9,
+      "diag": 0,
+      "held": [],
+      "leaf": 41048,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "5845822314332da7c33c5c7e5016297cdbae46b02f5e0160319bf5a05135ce77",
+      "axis": 9,
+      "diag": 0,
+      "held": [],
+      "leaf": 41051,
+      "narrow_pairs": 2438
+    },
+    {
+      "actual_world_sha256": "9eb28aece7169fbacbfb9eafa1923bc5a66e9c620f3773b391726c833aa5194e",
+      "axis": 9,
+      "diag": 1,
+      "held": [],
+      "leaf": 13587,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "f46afc9b1c43577b4a4258cbc49518e822ce1c2ee61927336b0ff9a6196575b8",
+      "axis": 9,
+      "diag": 1,
+      "held": [],
+      "leaf": 41048,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "5845822314332da7c33c5c7e5016297cdbae46b02f5e0160319bf5a05135ce77",
+      "axis": 9,
+      "diag": 1,
+      "held": [],
+      "leaf": 41051,
+      "narrow_pairs": 2438
+    },
+    {
+      "actual_world_sha256": "7a945ef5efbb2ce0e558368cb99bf1431f506a9d544ce37c660ed4032faebe35",
+      "axis": 12,
+      "diag": 0,
+      "held": [],
+      "leaf": 2302,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "24db1fa7d55a3f1895da4b7cac669207fb963cc76484f6bbd9b3f687d61b519e",
+      "axis": 12,
+      "diag": 0,
+      "held": [],
+      "leaf": 16651,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "651a96fcdc0aa6b1944ecfa20a7d1fe41bca3e70eefa61eff11042cbe6118a38",
+      "axis": 12,
+      "diag": 0,
+      "held": [],
+      "leaf": 16691,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "7a945ef5efbb2ce0e558368cb99bf1431f506a9d544ce37c660ed4032faebe35",
+      "axis": 12,
+      "diag": 1,
+      "held": [],
+      "leaf": 2302,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "24db1fa7d55a3f1895da4b7cac669207fb963cc76484f6bbd9b3f687d61b519e",
+      "axis": 12,
+      "diag": 1,
+      "held": [],
+      "leaf": 16651,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "651a96fcdc0aa6b1944ecfa20a7d1fe41bca3e70eefa61eff11042cbe6118a38",
+      "axis": 12,
+      "diag": 1,
+      "held": [],
+      "leaf": 16691,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "eeaa836d41bdd7caeb581882a726be90694ad34bce083cadbfe62f3c9b74627f",
+      "axis": 16,
+      "diag": 0,
+      "held": [],
+      "leaf": 3283,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "1a8731014ab77ea862f6f64ed19354e6e11e14d9ab95082baad3d6241843741a",
+      "axis": 16,
+      "diag": 0,
+      "held": [],
+      "leaf": 20651,
+      "narrow_pairs": 8168
+    },
+    {
+      "actual_world_sha256": "5154ccbd10262fdf54abcd5b3db4af13067c968f3f21cbb177361f2a44bc60d0",
+      "axis": 16,
+      "diag": 0,
+      "held": [],
+      "leaf": 43403,
+      "narrow_pairs": 6232
+    },
+    {
+      "actual_world_sha256": "f1306f24fbad7a5d08e97efae64cc822cc2cf022a5f12f94059679e8391a19ad",
+      "axis": 16,
+      "diag": 0,
+      "held": [],
+      "leaf": 43408,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "eeaa836d41bdd7caeb581882a726be90694ad34bce083cadbfe62f3c9b74627f",
+      "axis": 16,
+      "diag": 1,
+      "held": [],
+      "leaf": 3283,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "1a8731014ab77ea862f6f64ed19354e6e11e14d9ab95082baad3d6241843741a",
+      "axis": 16,
+      "diag": 1,
+      "held": [],
+      "leaf": 20651,
+      "narrow_pairs": 8168
+    },
+    {
+      "actual_world_sha256": "5154ccbd10262fdf54abcd5b3db4af13067c968f3f21cbb177361f2a44bc60d0",
+      "axis": 16,
+      "diag": 1,
+      "held": [],
+      "leaf": 43403,
+      "narrow_pairs": 6232
+    },
+    {
+      "actual_world_sha256": "f1306f24fbad7a5d08e97efae64cc822cc2cf022a5f12f94059679e8391a19ad",
+      "axis": 16,
+      "diag": 1,
+      "held": [],
+      "leaf": 43408,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "5db910e49805cf58a54c5a0c1ee0100fcbaa3a91ba86e2165d93f4a96c307795",
+      "axis": 17,
+      "diag": 0,
+      "held": [],
+      "leaf": 21447,
+      "narrow_pairs": 14479
+    },
+    {
+      "actual_world_sha256": "d8fe7462ba295f62469373cb971df5b179c512ce0c15b48e96167093759aa8f6",
+      "axis": 17,
+      "diag": 0,
+      "held": [],
+      "leaf": 21450,
+      "narrow_pairs": 2493
+    },
+    {
+      "actual_world_sha256": "0a940bde7b9f08b06d57b4e9c6617bb5113d7bf74d9c78b4e5e8aa746ac7a35c",
+      "axis": 17,
+      "diag": 0,
+      "held": [],
+      "leaf": 21653,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "376a3479a3b24c1f548c9eaf10418c8bb6f38ae4cb1cc1c0c74ac1fa76443cb6",
+      "axis": 17,
+      "diag": 0,
+      "held": [],
+      "leaf": 21660,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "5db910e49805cf58a54c5a0c1ee0100fcbaa3a91ba86e2165d93f4a96c307795",
+      "axis": 17,
+      "diag": 1,
+      "held": [],
+      "leaf": 21447,
+      "narrow_pairs": 14479
+    },
+    {
+      "actual_world_sha256": "d8fe7462ba295f62469373cb971df5b179c512ce0c15b48e96167093759aa8f6",
+      "axis": 17,
+      "diag": 1,
+      "held": [],
+      "leaf": 21450,
+      "narrow_pairs": 2493
+    },
+    {
+      "actual_world_sha256": "0a940bde7b9f08b06d57b4e9c6617bb5113d7bf74d9c78b4e5e8aa746ac7a35c",
+      "axis": 17,
+      "diag": 1,
+      "held": [],
+      "leaf": 21653,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "376a3479a3b24c1f548c9eaf10418c8bb6f38ae4cb1cc1c0c74ac1fa76443cb6",
+      "axis": 17,
+      "diag": 1,
+      "held": [],
+      "leaf": 21660,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "99fd050199d8a43aa371641fde1b55e35722a691c20642f6cd779480a6ff9cb0",
+      "axis": 18,
+      "diag": 0,
+      "held": [],
+      "leaf": 10411,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "99fd050199d8a43aa371641fde1b55e35722a691c20642f6cd779480a6ff9cb0",
+      "axis": 18,
+      "diag": 1,
+      "held": [],
+      "leaf": 10411,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "1e935ef121447220b06d043f110627e4b20b5871892a2c6ea523869b9f9625d6",
+      "axis": 22,
+      "diag": 0,
+      "held": [],
+      "leaf": 10721,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "3f232f1809dbbc503671b68341dbbdb42d88672d0b90f015f2e1a67763bf5d13",
+      "axis": 22,
+      "diag": 0,
+      "held": [],
+      "leaf": 26763,
+      "narrow_pairs": 11000
+    },
+    {
+      "actual_world_sha256": "1e935ef121447220b06d043f110627e4b20b5871892a2c6ea523869b9f9625d6",
+      "axis": 22,
+      "diag": 1,
+      "held": [],
+      "leaf": 10721,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "3f232f1809dbbc503671b68341dbbdb42d88672d0b90f015f2e1a67763bf5d13",
+      "axis": 22,
+      "diag": 1,
+      "held": [],
+      "leaf": 26763,
+      "narrow_pairs": 11000
+    },
+    {
+      "actual_world_sha256": "a8e65c9c75561af42e279a9cfbd86c2716d9e15ddc1d745b7a2ccd0ca75de8ca",
+      "axis": 24,
+      "diag": 0,
+      "held": [],
+      "leaf": 46155,
+      "narrow_pairs": 972
+    },
+    {
+      "actual_world_sha256": "a8e65c9c75561af42e279a9cfbd86c2716d9e15ddc1d745b7a2ccd0ca75de8ca",
+      "axis": 24,
+      "diag": 1,
+      "held": [],
+      "leaf": 46155,
+      "narrow_pairs": 972
+    },
+    {
+      "actual_world_sha256": "d7a50cae073fcc949ca12d7b57f0dada90da75986e2d370eafca6160faafa15f",
+      "axis": 25,
+      "diag": 0,
+      "held": [],
+      "leaf": 5562,
+      "narrow_pairs": 540
+    },
+    {
+      "actual_world_sha256": "d7a50cae073fcc949ca12d7b57f0dada90da75986e2d370eafca6160faafa15f",
+      "axis": 25,
+      "diag": 1,
+      "held": [],
+      "leaf": 5562,
+      "narrow_pairs": 552
+    },
+    {
+      "actual_world_sha256": "6024684e9608d44527c6ac374dae4c2c8ae80143f0836311ced513367b9f3255",
+      "axis": 29,
+      "diag": 0,
+      "held": [],
+      "leaf": 33997,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "6024684e9608d44527c6ac374dae4c2c8ae80143f0836311ced513367b9f3255",
+      "axis": 29,
+      "diag": 1,
+      "held": [],
+      "leaf": 33997,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "7a000804145f1825cfcea6b1a4452b9b2c67b77789056898bca6707cdb0941a4",
+      "axis": 30,
+      "diag": 0,
+      "held": [],
+      "leaf": 34964,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "5a59be2d78c07a24925de7c70edc5cf982e7d22981a63b7a9f1bfabbfa4d3e36",
+      "axis": 30,
+      "diag": 0,
+      "held": [],
+      "leaf": 48298,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "7a000804145f1825cfcea6b1a4452b9b2c67b77789056898bca6707cdb0941a4",
+      "axis": 30,
+      "diag": 1,
+      "held": [],
+      "leaf": 34964,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "5a59be2d78c07a24925de7c70edc5cf982e7d22981a63b7a9f1bfabbfa4d3e36",
+      "axis": 30,
+      "diag": 1,
+      "held": [],
+      "leaf": 48298,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "5435cda901c5c93ce1cf1c48459c1c8a2d79e54c7f19b448d6a2ba1b6f8ae580",
+      "axis": 31,
+      "diag": 0,
+      "held": [],
+      "leaf": 36126,
+      "narrow_pairs": 7920
+    },
+    {
+      "actual_world_sha256": "a765d6618bef0edbea1c6bb9f6bdd9336756f6fc5f1a6b8fa5a8f17e5f910985",
+      "axis": 31,
+      "diag": 0,
+      "held": [],
+      "leaf": 48648,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "5435cda901c5c93ce1cf1c48459c1c8a2d79e54c7f19b448d6a2ba1b6f8ae580",
+      "axis": 31,
+      "diag": 1,
+      "held": [],
+      "leaf": 36126,
+      "narrow_pairs": 7920
+    },
+    {
+      "actual_world_sha256": "a765d6618bef0edbea1c6bb9f6bdd9336756f6fc5f1a6b8fa5a8f17e5f910985",
+      "axis": 31,
+      "diag": 1,
+      "held": [],
+      "leaf": 48648,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "08300cd6c51d18d2123de9d95b6dcfdb01b2a3b6f55b5a40fcfa1cfe2184d449",
+      "axis": 32,
+      "diag": 0,
+      "held": [],
+      "leaf": 11514,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "e89a86a2d33e035b4ae6ad20d1a3bce3b6a811a07dd48c3ef7951a7d5ad89203",
+      "axis": 32,
+      "diag": 0,
+      "held": [],
+      "leaf": 36628,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "b92af653a5cefcdbe6dad065abc967bda00bd2b54a410ea2ee3332481184fe1b",
+      "axis": 32,
+      "diag": 0,
+      "held": [],
+      "leaf": 36844,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "42bc1ea580b9b63d7888cf229e243ff04b1aaff00ef855ab818eebcb0c3f2fab",
+      "axis": 32,
+      "diag": 0,
+      "held": [],
+      "leaf": 36847,
+      "narrow_pairs": 4180
+    },
+    {
+      "actual_world_sha256": "09a172fe84c27a403bf9ace8bad34a44c04e492d86770ef461090c2134e9c84f",
+      "axis": 32,
+      "diag": 0,
+      "held": [],
+      "leaf": 36868,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "88ec795a884faf3edcc53d79c1c1ead707b5d22309f459feeb12edd488f0f646",
+      "axis": 32,
+      "diag": 0,
+      "held": [],
+      "leaf": 36883,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "175bed07080c668a7c826d9a9223061cfdb68c888dbb7a308d2965486c33a79d",
+      "axis": 32,
+      "diag": 0,
+      "held": [],
+      "leaf": 36903,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "fe76a66cb8e6b6b134be8f58a551c7154e470b6ba2490210309e0c5d1b5a5305",
+      "axis": 32,
+      "diag": 0,
+      "held": [],
+      "leaf": 48909,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "08300cd6c51d18d2123de9d95b6dcfdb01b2a3b6f55b5a40fcfa1cfe2184d449",
+      "axis": 32,
+      "diag": 1,
+      "held": [],
+      "leaf": 11514,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "e89a86a2d33e035b4ae6ad20d1a3bce3b6a811a07dd48c3ef7951a7d5ad89203",
+      "axis": 32,
+      "diag": 1,
+      "held": [],
+      "leaf": 36628,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "b92af653a5cefcdbe6dad065abc967bda00bd2b54a410ea2ee3332481184fe1b",
+      "axis": 32,
+      "diag": 1,
+      "held": [],
+      "leaf": 36844,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "42bc1ea580b9b63d7888cf229e243ff04b1aaff00ef855ab818eebcb0c3f2fab",
+      "axis": 32,
+      "diag": 1,
+      "held": [],
+      "leaf": 36847,
+      "narrow_pairs": 4180
+    },
+    {
+      "actual_world_sha256": "09a172fe84c27a403bf9ace8bad34a44c04e492d86770ef461090c2134e9c84f",
+      "axis": 32,
+      "diag": 1,
+      "held": [],
+      "leaf": 36868,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "88ec795a884faf3edcc53d79c1c1ead707b5d22309f459feeb12edd488f0f646",
+      "axis": 32,
+      "diag": 1,
+      "held": [],
+      "leaf": 36883,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "175bed07080c668a7c826d9a9223061cfdb68c888dbb7a308d2965486c33a79d",
+      "axis": 32,
+      "diag": 1,
+      "held": [],
+      "leaf": 36903,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "fe76a66cb8e6b6b134be8f58a551c7154e470b6ba2490210309e0c5d1b5a5305",
+      "axis": 32,
+      "diag": 1,
+      "held": [],
+      "leaf": 48909,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "0cf445419799764373d35b44b0c94b9bf84a49dab5d45cdd42238e8d592602a9",
+      "axis": 33,
+      "diag": 0,
+      "held": [],
+      "leaf": 11620,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "42ffd5140bcf5b25eaca8dba17cab809c202693938fa99b7d54d669f305c7614",
+      "axis": 33,
+      "diag": 0,
+      "held": [],
+      "leaf": 38001,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "43cdb0a2e2be0c81b22f338135fa5f7cded89d85c7bf54ecc715a37c2151f344",
+      "axis": 33,
+      "diag": 0,
+      "held": [],
+      "leaf": 38003,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "1966ebc2ebfec300c5086a2d361dde6c529975e5cc7f895a3b23bb2979c1ba7f",
+      "axis": 33,
+      "diag": 0,
+      "held": [],
+      "leaf": 38168,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "24638919b02da521e0b362ab7f50084352cab2c088c4c9238a103a7f576a04eb",
+      "axis": 33,
+      "diag": 0,
+      "held": [],
+      "leaf": 38173,
+      "narrow_pairs": 5060
+    },
+    {
+      "actual_world_sha256": "3551facc83a6fd52607f47a943f5afcae5e3a5c83c52a9fb73cd9e43a8dd7f55",
+      "axis": 33,
+      "diag": 0,
+      "held": [],
+      "leaf": 38250,
+      "narrow_pairs": 18334
+    },
+    {
+      "actual_world_sha256": "7052359cf759be474cef57f8c0f248170eb1517b531bfa7804583f48c7c4ead9",
+      "axis": 33,
+      "diag": 0,
+      "held": [],
+      "leaf": 38254,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "cff2faa31bb79ea2b0559a794b8ee48ab053d37722760d0d1cf876a94c117ac3",
+      "axis": 33,
+      "diag": 0,
+      "held": [],
+      "leaf": 38301,
+      "narrow_pairs": 13394
+    },
+    {
+      "actual_world_sha256": "0c6d0a6e9a4784dfbe97fe17110c0a0eac51c3097223bdce8d166c37a238ad04",
+      "axis": 33,
+      "diag": 0,
+      "held": [],
+      "leaf": 38304,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "e44440f5a7fc8539b2d996e52d1cecd3a9a6c52b2a41696b5cc3fad907be7a11",
+      "axis": 33,
+      "diag": 0,
+      "held": [],
+      "leaf": 38309,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "67e4cf8ddcfa189d0b5aea25c66793f55084780555511e4a38a7c112cc691333",
+      "axis": 33,
+      "diag": 0,
+      "held": [],
+      "leaf": 49285,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "d481654e9a8602e038f4864c1b7d98756ad990c73c60dfa715e8b804cf06e0a0",
+      "axis": 33,
+      "diag": 0,
+      "held": [],
+      "leaf": 49288,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "92b2b48caa7ec043d73fb753a1b54f4d48b652de3688ae7560400497b0573e87",
+      "axis": 33,
+      "diag": 0,
+      "held": [],
+      "leaf": 49289,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "269b06c8cd88a1d7993332463fbf2ec85a3e5d4bb8dbcc8c7e4f8b2abab46031",
+      "axis": 33,
+      "diag": 0,
+      "held": [],
+      "leaf": 49291,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "804d7f17653b2978c013cf2c388406d46e0768393d471dc2815addbd49bc38ab",
+      "axis": 33,
+      "diag": 0,
+      "held": [],
+      "leaf": 49356,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "6c00c66ecdbbbda1c04c244a12f011d6aff0b956859574499d66f3e9c431435e",
+      "axis": 33,
+      "diag": 0,
+      "held": [],
+      "leaf": 49364,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "3c61da6c7b6786a62909be380142b144fac447ced5fe1fd10b449d36e88d06d7",
+      "axis": 33,
+      "diag": 0,
+      "held": [],
+      "leaf": 49382,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "0cf445419799764373d35b44b0c94b9bf84a49dab5d45cdd42238e8d592602a9",
+      "axis": 33,
+      "diag": 1,
+      "held": [],
+      "leaf": 11620,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "42ffd5140bcf5b25eaca8dba17cab809c202693938fa99b7d54d669f305c7614",
+      "axis": 33,
+      "diag": 1,
+      "held": [],
+      "leaf": 38001,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "43cdb0a2e2be0c81b22f338135fa5f7cded89d85c7bf54ecc715a37c2151f344",
+      "axis": 33,
+      "diag": 1,
+      "held": [],
+      "leaf": 38003,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "1966ebc2ebfec300c5086a2d361dde6c529975e5cc7f895a3b23bb2979c1ba7f",
+      "axis": 33,
+      "diag": 1,
+      "held": [],
+      "leaf": 38168,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "24638919b02da521e0b362ab7f50084352cab2c088c4c9238a103a7f576a04eb",
+      "axis": 33,
+      "diag": 1,
+      "held": [],
+      "leaf": 38173,
+      "narrow_pairs": 5060
+    },
+    {
+      "actual_world_sha256": "3551facc83a6fd52607f47a943f5afcae5e3a5c83c52a9fb73cd9e43a8dd7f55",
+      "axis": 33,
+      "diag": 1,
+      "held": [],
+      "leaf": 38250,
+      "narrow_pairs": 18334
+    },
+    {
+      "actual_world_sha256": "7052359cf759be474cef57f8c0f248170eb1517b531bfa7804583f48c7c4ead9",
+      "axis": 33,
+      "diag": 1,
+      "held": [],
+      "leaf": 38254,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "cff2faa31bb79ea2b0559a794b8ee48ab053d37722760d0d1cf876a94c117ac3",
+      "axis": 33,
+      "diag": 1,
+      "held": [],
+      "leaf": 38301,
+      "narrow_pairs": 13394
+    },
+    {
+      "actual_world_sha256": "0c6d0a6e9a4784dfbe97fe17110c0a0eac51c3097223bdce8d166c37a238ad04",
+      "axis": 33,
+      "diag": 1,
+      "held": [],
+      "leaf": 38304,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "e44440f5a7fc8539b2d996e52d1cecd3a9a6c52b2a41696b5cc3fad907be7a11",
+      "axis": 33,
+      "diag": 1,
+      "held": [],
+      "leaf": 38309,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "67e4cf8ddcfa189d0b5aea25c66793f55084780555511e4a38a7c112cc691333",
+      "axis": 33,
+      "diag": 1,
+      "held": [],
+      "leaf": 49285,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "d481654e9a8602e038f4864c1b7d98756ad990c73c60dfa715e8b804cf06e0a0",
+      "axis": 33,
+      "diag": 1,
+      "held": [],
+      "leaf": 49288,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "92b2b48caa7ec043d73fb753a1b54f4d48b652de3688ae7560400497b0573e87",
+      "axis": 33,
+      "diag": 1,
+      "held": [],
+      "leaf": 49289,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "269b06c8cd88a1d7993332463fbf2ec85a3e5d4bb8dbcc8c7e4f8b2abab46031",
+      "axis": 33,
+      "diag": 1,
+      "held": [],
+      "leaf": 49291,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "804d7f17653b2978c013cf2c388406d46e0768393d471dc2815addbd49bc38ab",
+      "axis": 33,
+      "diag": 1,
+      "held": [],
+      "leaf": 49356,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "6c00c66ecdbbbda1c04c244a12f011d6aff0b956859574499d66f3e9c431435e",
+      "axis": 33,
+      "diag": 1,
+      "held": [],
+      "leaf": 49364,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "3c61da6c7b6786a62909be380142b144fac447ced5fe1fd10b449d36e88d06d7",
+      "axis": 33,
+      "diag": 1,
+      "held": [],
+      "leaf": 49382,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "0bc7fcd5d7a6b9e370425dcb5e14111b9e094aaeee0d7a3acd0cf1350b5cc698",
+      "axis": 34,
+      "diag": 0,
+      "held": [],
+      "leaf": 1102,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "c14852bad3849c59c1b0f03a1caf373f8301c3d7c38f96e63e91ac4efc69b6ab",
+      "axis": 34,
+      "diag": 0,
+      "held": [],
+      "leaf": 39096,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "f4bb1574ec44091945d7a496ad3da4355d0ef1716c6f900a8825c5292c670513",
+      "axis": 34,
+      "diag": 0,
+      "held": [],
+      "leaf": 39098,
+      "narrow_pairs": 29995
+    },
+    {
+      "actual_world_sha256": "96f99487edbc74ebf91411cc004466ede223f65428b2d024db193dc164fb6374",
+      "axis": 34,
+      "diag": 0,
+      "held": [],
+      "leaf": 39110,
+      "narrow_pairs": 880
+    },
+    {
+      "actual_world_sha256": "fce8352f36aab7bbd610c26540118820aa358eae4bfacc8d1539edc43305e64d",
+      "axis": 34,
+      "diag": 0,
+      "held": [],
+      "leaf": 39117,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "f9d8e6460e609937737ef7495d3b335a91997a24908327a9b34329a56e156b12",
+      "axis": 34,
+      "diag": 0,
+      "held": [],
+      "leaf": 39166,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "a0e3cfa002db058ff066e41b36a374e47222e728867a2dd99bfb02dfe5158f8f",
+      "axis": 34,
+      "diag": 0,
+      "held": [],
+      "leaf": 39239,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "bbb62e9ff4a8c305da12a6515198bc43969fe0460ec4d2a46c429c4082ec3080",
+      "axis": 34,
+      "diag": 0,
+      "held": [],
+      "leaf": 39258,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "7ca2ae2445988a1c8f25afe01af03c81ca23fc489c4fd8d44008f0310b5d980a",
+      "axis": 34,
+      "diag": 0,
+      "held": [],
+      "leaf": 49674,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "e7701ef12c265a5d9304919e931e5a12e5fee7b74d245761d60451e85ee03269",
+      "axis": 34,
+      "diag": 0,
+      "held": [],
+      "leaf": 49677,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "0bc7fcd5d7a6b9e370425dcb5e14111b9e094aaeee0d7a3acd0cf1350b5cc698",
+      "axis": 34,
+      "diag": 1,
+      "held": [],
+      "leaf": 1102,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "c14852bad3849c59c1b0f03a1caf373f8301c3d7c38f96e63e91ac4efc69b6ab",
+      "axis": 34,
+      "diag": 1,
+      "held": [],
+      "leaf": 39096,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "f4bb1574ec44091945d7a496ad3da4355d0ef1716c6f900a8825c5292c670513",
+      "axis": 34,
+      "diag": 1,
+      "held": [],
+      "leaf": 39098,
+      "narrow_pairs": 29995
+    },
+    {
+      "actual_world_sha256": "96f99487edbc74ebf91411cc004466ede223f65428b2d024db193dc164fb6374",
+      "axis": 34,
+      "diag": 1,
+      "held": [],
+      "leaf": 39110,
+      "narrow_pairs": 880
+    },
+    {
+      "actual_world_sha256": "fce8352f36aab7bbd610c26540118820aa358eae4bfacc8d1539edc43305e64d",
+      "axis": 34,
+      "diag": 1,
+      "held": [],
+      "leaf": 39117,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "f9d8e6460e609937737ef7495d3b335a91997a24908327a9b34329a56e156b12",
+      "axis": 34,
+      "diag": 1,
+      "held": [],
+      "leaf": 39166,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "a0e3cfa002db058ff066e41b36a374e47222e728867a2dd99bfb02dfe5158f8f",
+      "axis": 34,
+      "diag": 1,
+      "held": [],
+      "leaf": 39239,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "bbb62e9ff4a8c305da12a6515198bc43969fe0460ec4d2a46c429c4082ec3080",
+      "axis": 34,
+      "diag": 1,
+      "held": [],
+      "leaf": 39258,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "7ca2ae2445988a1c8f25afe01af03c81ca23fc489c4fd8d44008f0310b5d980a",
+      "axis": 34,
+      "diag": 1,
+      "held": [],
+      "leaf": 49674,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "e7701ef12c265a5d9304919e931e5a12e5fee7b74d245761d60451e85ee03269",
+      "axis": 34,
+      "diag": 1,
+      "held": [],
+      "leaf": 49677,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "70346fa04de96af5d8fea4022669d3f9abf4a647a3a6e85facabb57a41b06141",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 1146,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "d8aa23f309b1a6f69f523e2a82b701e9c87277b5333b6297d1f379c80f829afe",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 1154,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "cfe98131d8ad67318134332491ebf06744d19a51feea937cacc83731ae1c394d",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 11767,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "820dabfd99ed6f12e2b4ee1da1ed9c9aa2c9320782727da8f2fa91586091edaf",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 11782,
+      "narrow_pairs": 7225
+    },
+    {
+      "actual_world_sha256": "efadd194033bf3c2aef2819643f04fb5539c38635e3ebdbe311125b2feef2047",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 39604,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "f3be23963478c903f257ffa55cab372e0a45c2ac7225f5743827d56ec3537ebb",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 39892,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "34cc9fa8c8c3b12ae56615c7939f5369bdcc9e876a172ccfbf0025977fb0f540",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 39908,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "084e985332f28ca1c498a32b2571b0931f474b888480dd4352d0c52b1ad37c9e",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 39911,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "94424df9bc8f2a969ca6190d7a0b9b8bede27f16e56423e782eec76d414cfdee",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 39915,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "8b1c0da705540fe285c02f384b7f3e295654a694f98ac9b8a12d737d6c4f69cd",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 39932,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "9caa443937c242eb457b10849afc78bcdba493f5916fa1a4b1e64523d1c5d87b",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 39937,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "c6b8792563319019453dec435c631f4c2730e3307be7401f4d0ed3ba7a188962",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 39948,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "d25233860d1335cd203c32ff6944cf57e86a79819628c5207d8420b071eba66f",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 39960,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "96181ee8d609f0b6fa22e6e00bd68a38139042f11c775576e862fa889732ca23",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 39967,
+      "narrow_pairs": 8360
+    },
+    {
+      "actual_world_sha256": "8aebba5068d529f914dd7f474f4b61d8a478febb1e3a62b293e372c486849185",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 39975,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "6d3bb43484552f0c60181e633bd7982b3f05039898f0211ca6c68908c0fa3687",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40106,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "794bf8cf53d5138f569ebd6791d04b574618d68f04398db9c701e9d19ee0cd0c",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40108,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "1c00de7d7683e8c300cd9ad14c5755ff697b595091e2ae4a0bd7d981be58855f",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40127,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "1cb7df070438079ab279eb8d1e3bb092129f645d93ba5ee28794f6e06c7917bc",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40132,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "4fbb290370ab34425bd0792ea46ad8bbb20c3fdf31c05bf77fa5c8ba37b77372",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40133,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "436611a6fd4bf8465a3f987edf10b09bd45c6e355b81018191af2355a87488cb",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40138,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "0d5ed3c2c10fdb6f8e3260bb856304663489f79f2e9e7461fee2b50e11a0d949",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40176,
+      "narrow_pairs": 14515
+    },
+    {
+      "actual_world_sha256": "2e2d01a51d5ac1fd2f8f78e6ccc1bee7c46045bd1b6a5e83d93ac7d051d5fc64",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40178,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "8a0c4092b6125207c485e35d837b06db0ba3c219653ab5a5bc929247e912f90a",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40182,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "8321330b5dae3458b70cde29c2c32afaa033e8176c05c6e0ec71a8cbb1b5f2a2",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40186,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "4104fe8d41751167b14ae6f8d3e8f124245132ce50288f1d5a41eea51f3fb93c",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40203,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "9c483c2392529d54f31704badd2d6f0f054a161e47e1cedad1ff50579789eb48",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40204,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "1c9bc27934fe38774b5478cc436c42175db631a23a754265e1c1f1519acf94f4",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40237,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "009ed9f411e0cf1e5e381eaeeabf574dc69587140ed9fc6e4581d50ee7eae884",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40243,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "8573cbcb0317cfc4ac24d33c35f62a55447d1fbb47e246cfaaa5e24a29725897",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40256,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "8f82313762e5f6d2b94985725fb9b51334ebfbea0389c0d12fb747628804ec3a",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40284,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "371438117c45c30f67690f1563dfab64909842e22428a8d43977e2d0c5757d1b",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40287,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "dd82c715ffd5c6fb2a7298ad32b6f5445cd6b1efd66de12cf2edbef4b1531f43",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40308,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "59210870dd4725a48f4978163770aac5d4ab44a1e84708befe318a3e0faf7b71",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40326,
+      "narrow_pairs": 3080
+    },
+    {
+      "actual_world_sha256": "c8572474ed66c91c1a85a773e02c4b4e4225064068f80d1f64c6dd05cf627393",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40340,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "b8cc4f30ebce1e91412c455afe5fce38745df9bc577b0f02f3f80f5a8f0b6075",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40373,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "b0c015fd2b1bbb6f7c421c5a86ae020e25b126fc7ea4d47837d2ce3a6228a205",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40386,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "40384d55dee86183a2c10b0b2c49b016f630cdda258ac490dfcd24ba7e4debe5",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40389,
+      "narrow_pairs": 4400
+    },
+    {
+      "actual_world_sha256": "c9ed321c6d99387b44a86bd8a942e06987c18d1d0bf5c9380a11eb66d90a7c58",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40393,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "14ac2afa5059e4c655300acd589acaaff821a339ae04c36fdad2ef3da2de5df7",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40396,
+      "narrow_pairs": 25080
+    },
+    {
+      "actual_world_sha256": "a3eb8f4c63e168ee0df85e284a62cc342bf7db087c059f18d9dd958d68c5561f",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40404,
+      "narrow_pairs": 4430
+    },
+    {
+      "actual_world_sha256": "db6210123287890e1acfaf73c106f60fef63e4e80d6f959fd7b053f67194c04e",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40416,
+      "narrow_pairs": 3960
+    },
+    {
+      "actual_world_sha256": "c4f0dbb42822bc2da47a257223e436534a1afed9bf24be230ddc943111b8f6fa",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 40421,
+      "narrow_pairs": 20680
+    },
+    {
+      "actual_world_sha256": "952462eeb0a80d72931ae757f5c7b94c9d49f099d709a74a0eaa95df2952aa67",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 49919,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "936747dbbe0cdb295f21d566b7b64d34e3c929b58347433bfac545dc6dc33852",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 49922,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "7d5f036761e2d11ae0c8deb3b104316af2806853e4254f5ae54842d11e2fd667",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 49926,
+      "narrow_pairs": 4400
+    },
+    {
+      "actual_world_sha256": "81c6c38d2d5087616508ac710e539ef436de413a1657c1300d91a05bd1632a37",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 49934,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "bfaabcd056dc38dc198caac559e537b833fd980051ffb606ba2be78dfc1f05c3",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 49981,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "9b448d5d89f1b82a8765e02789e9feb2b3943fe102cf77b97f8d323f5994ac71",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 50055,
+      "narrow_pairs": 6820
+    },
+    {
+      "actual_world_sha256": "9f73fe2d976680c1f8d8ee7caa7f27d6a298357992ed6f35d5e9c931535dbb9d",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 50061,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "a302ef73d6e87c12e3ce197bbe82333ac94710d82467a8bf640225b3b5d30985",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 50064,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "b340e2cf867c3889a54c6405eba8c4555ab2131d2cc8cfab32f9586832ac0d6a",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 50069,
+      "narrow_pairs": 24551
+    },
+    {
+      "actual_world_sha256": "b48996f1515ec32baa8b4af70d435836909ece2ceba3723ee8e8ff84e26789e6",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 50074,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "0524cf7dd237432e68ab52798e1dc4b771f85f0cfb63657189986e1a2f2ef652",
+      "axis": 35,
+      "diag": 0,
+      "held": [],
+      "leaf": 50077,
+      "narrow_pairs": 10560
+    },
+    {
+      "actual_world_sha256": "70346fa04de96af5d8fea4022669d3f9abf4a647a3a6e85facabb57a41b06141",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 1146,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "d8aa23f309b1a6f69f523e2a82b701e9c87277b5333b6297d1f379c80f829afe",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 1154,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "cfe98131d8ad67318134332491ebf06744d19a51feea937cacc83731ae1c394d",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 11767,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "820dabfd99ed6f12e2b4ee1da1ed9c9aa2c9320782727da8f2fa91586091edaf",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 11782,
+      "narrow_pairs": 7225
+    },
+    {
+      "actual_world_sha256": "efadd194033bf3c2aef2819643f04fb5539c38635e3ebdbe311125b2feef2047",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 39604,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "f3be23963478c903f257ffa55cab372e0a45c2ac7225f5743827d56ec3537ebb",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 39892,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "34cc9fa8c8c3b12ae56615c7939f5369bdcc9e876a172ccfbf0025977fb0f540",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 39908,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "084e985332f28ca1c498a32b2571b0931f474b888480dd4352d0c52b1ad37c9e",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 39911,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "94424df9bc8f2a969ca6190d7a0b9b8bede27f16e56423e782eec76d414cfdee",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 39915,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "8b1c0da705540fe285c02f384b7f3e295654a694f98ac9b8a12d737d6c4f69cd",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 39932,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "9caa443937c242eb457b10849afc78bcdba493f5916fa1a4b1e64523d1c5d87b",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 39937,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "c6b8792563319019453dec435c631f4c2730e3307be7401f4d0ed3ba7a188962",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 39948,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "d25233860d1335cd203c32ff6944cf57e86a79819628c5207d8420b071eba66f",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 39960,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "96181ee8d609f0b6fa22e6e00bd68a38139042f11c775576e862fa889732ca23",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 39967,
+      "narrow_pairs": 8360
+    },
+    {
+      "actual_world_sha256": "8aebba5068d529f914dd7f474f4b61d8a478febb1e3a62b293e372c486849185",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 39975,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "6d3bb43484552f0c60181e633bd7982b3f05039898f0211ca6c68908c0fa3687",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40106,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "794bf8cf53d5138f569ebd6791d04b574618d68f04398db9c701e9d19ee0cd0c",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40108,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "1c00de7d7683e8c300cd9ad14c5755ff697b595091e2ae4a0bd7d981be58855f",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40127,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "1cb7df070438079ab279eb8d1e3bb092129f645d93ba5ee28794f6e06c7917bc",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40132,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "4fbb290370ab34425bd0792ea46ad8bbb20c3fdf31c05bf77fa5c8ba37b77372",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40133,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "436611a6fd4bf8465a3f987edf10b09bd45c6e355b81018191af2355a87488cb",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40138,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "0d5ed3c2c10fdb6f8e3260bb856304663489f79f2e9e7461fee2b50e11a0d949",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40176,
+      "narrow_pairs": 14514
+    },
+    {
+      "actual_world_sha256": "2e2d01a51d5ac1fd2f8f78e6ccc1bee7c46045bd1b6a5e83d93ac7d051d5fc64",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40178,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "8a0c4092b6125207c485e35d837b06db0ba3c219653ab5a5bc929247e912f90a",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40182,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "8321330b5dae3458b70cde29c2c32afaa033e8176c05c6e0ec71a8cbb1b5f2a2",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40186,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "4104fe8d41751167b14ae6f8d3e8f124245132ce50288f1d5a41eea51f3fb93c",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40203,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "9c483c2392529d54f31704badd2d6f0f054a161e47e1cedad1ff50579789eb48",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40204,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "1c9bc27934fe38774b5478cc436c42175db631a23a754265e1c1f1519acf94f4",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40237,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "009ed9f411e0cf1e5e381eaeeabf574dc69587140ed9fc6e4581d50ee7eae884",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40243,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "8573cbcb0317cfc4ac24d33c35f62a55447d1fbb47e246cfaaa5e24a29725897",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40256,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "8f82313762e5f6d2b94985725fb9b51334ebfbea0389c0d12fb747628804ec3a",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40284,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "371438117c45c30f67690f1563dfab64909842e22428a8d43977e2d0c5757d1b",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40287,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "dd82c715ffd5c6fb2a7298ad32b6f5445cd6b1efd66de12cf2edbef4b1531f43",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40308,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "59210870dd4725a48f4978163770aac5d4ab44a1e84708befe318a3e0faf7b71",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40326,
+      "narrow_pairs": 3080
+    },
+    {
+      "actual_world_sha256": "c8572474ed66c91c1a85a773e02c4b4e4225064068f80d1f64c6dd05cf627393",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40340,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "b8cc4f30ebce1e91412c455afe5fce38745df9bc577b0f02f3f80f5a8f0b6075",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40373,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "b0c015fd2b1bbb6f7c421c5a86ae020e25b126fc7ea4d47837d2ce3a6228a205",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40386,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "40384d55dee86183a2c10b0b2c49b016f630cdda258ac490dfcd24ba7e4debe5",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40389,
+      "narrow_pairs": 4400
+    },
+    {
+      "actual_world_sha256": "c9ed321c6d99387b44a86bd8a942e06987c18d1d0bf5c9380a11eb66d90a7c58",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40393,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "14ac2afa5059e4c655300acd589acaaff821a339ae04c36fdad2ef3da2de5df7",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40396,
+      "narrow_pairs": 25080
+    },
+    {
+      "actual_world_sha256": "a3eb8f4c63e168ee0df85e284a62cc342bf7db087c059f18d9dd958d68c5561f",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40404,
+      "narrow_pairs": 4430
+    },
+    {
+      "actual_world_sha256": "db6210123287890e1acfaf73c106f60fef63e4e80d6f959fd7b053f67194c04e",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40416,
+      "narrow_pairs": 3960
+    },
+    {
+      "actual_world_sha256": "c4f0dbb42822bc2da47a257223e436534a1afed9bf24be230ddc943111b8f6fa",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 40421,
+      "narrow_pairs": 20680
+    },
+    {
+      "actual_world_sha256": "952462eeb0a80d72931ae757f5c7b94c9d49f099d709a74a0eaa95df2952aa67",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 49919,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "936747dbbe0cdb295f21d566b7b64d34e3c929b58347433bfac545dc6dc33852",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 49922,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "7d5f036761e2d11ae0c8deb3b104316af2806853e4254f5ae54842d11e2fd667",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 49926,
+      "narrow_pairs": 4400
+    },
+    {
+      "actual_world_sha256": "81c6c38d2d5087616508ac710e539ef436de413a1657c1300d91a05bd1632a37",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 49934,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "bfaabcd056dc38dc198caac559e537b833fd980051ffb606ba2be78dfc1f05c3",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 49981,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "9b448d5d89f1b82a8765e02789e9feb2b3943fe102cf77b97f8d323f5994ac71",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 50055,
+      "narrow_pairs": 6820
+    },
+    {
+      "actual_world_sha256": "9f73fe2d976680c1f8d8ee7caa7f27d6a298357992ed6f35d5e9c931535dbb9d",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 50061,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "a302ef73d6e87c12e3ce197bbe82333ac94710d82467a8bf640225b3b5d30985",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 50064,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "b340e2cf867c3889a54c6405eba8c4555ab2131d2cc8cfab32f9586832ac0d6a",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 50069,
+      "narrow_pairs": 24551
+    },
+    {
+      "actual_world_sha256": "b48996f1515ec32baa8b4af70d435836909ece2ceba3723ee8e8ff84e26789e6",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 50074,
+      "narrow_pairs": 0
+    },
+    {
+      "actual_world_sha256": "0524cf7dd237432e68ab52798e1dc4b771f85f0cfb63657189986e1a2f2ef652",
+      "axis": 35,
+      "diag": 1,
+      "held": [],
+      "leaf": 50077,
+      "narrow_pairs": 10560
+    }
+  ],
+  "actual_current_all_cap_count": 29,
+  "actual_current_source_canopy_count": 49035,
+  "actual_held_rows": [],
+  "actual_remaining_held_axis_ids": [],
+  "actual_source_cap_sha256": "1dc31664263186a4ddf88193045c26abc0e1679b1a13c2dd3122a8e37e4714af",
+  "schema": "anuxeve.sweetgum.dec29.actual.mature.primary_cap_canopy",
+  "scope": "Actual mature primary living tip caps and all conservative source leaf overlap candidates. Exact original physical source hosts, leaf rest, size, and IDs; both diagonals; no fruit, wood or self intersection under original source checks; no native or full canopy/artistic acceptance."
+}
