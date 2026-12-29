@@ -1,0 +1,37 @@
+{
+  "actualInputSurfaceSHA256": "b59b3c899ca2f0026b098c0c1a8542c84dbda57b1b47628b6d46fd3083ec98a4",
+  "actualRows": [
+    {
+      "daughter": "arm/00/02/03/02",
+      "fan": 0,
+      "frame": 282,
+      "held": true,
+      "reason": "prior early primary surface hold unchanged"
+    },
+    {
+      "daughter": "arm/00/02/03/02",
+      "fan": 1,
+      "frame": 282,
+      "held": true,
+      "reason": "prior early primary surface hold unchanged"
+    },
+    {
+      "daughter": "arm/00/02/03/02",
+      "fan": 0,
+      "frame": 506,
+      "held": true,
+      "reason": "prior early primary surface hold unchanged"
+    },
+    {
+      "daughter": "arm/00/02/03/02",
+      "fan": 1,
+      "frame": 506,
+      "held": true,
+      "reason": "prior early primary surface hold unchanged"
+    }
+  ],
+  "allPreviousHeldInterfacesUnchanged": true,
+  "kind": "Actual mature distal02 buried cap material-root constrained triangles, both original fans, existing strict nonincident test. Local scope only, not native or whole crown.",
+  "nativeAndFloat32AndExternalCrownPending": true,
+  "species": "copper-beech"
+}

@@ -1,0 +1,7559 @@
+{
+  "actualPins": [
+    "3224d32795d06ef82a45500621425238fc723fa496f5bf01d09ff23fcfef22c4",
+    "02726d94e98e140bc16da3f2796095cb0bfcc0c22bd6fbf92d3b0505ee0f50f5",
+    "ca769c4d75c6b413a5d44c4a4ef75d76f54fd24ff262f9a02c69d80ba6b53c6a"
+  ],
+  "actualRows": [
+    {
+      "actualFrame": 282,
+      "actualMeasurableSeamEdgeCount": 22,
+      "actualOriginalSourceUnchanged": true,
+      "actualPartitions": [
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.4849302571569947,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:11",
+                "s:13",
+                "s:20",
+                "v:-26",
+                "v:-32",
+                "v:-25"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:11",
+                  "s:13"
+                ],
+                [
+                  "s:13",
+                  "s:20"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.01506974284306968,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:11",
+                "s:20",
+                "s:13"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:20",
+                  "s:13"
+                ],
+                [
+                  "s:13",
+                  "s:11"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:11": [
+              0.45600569089769244,
+              -1.4732462770815287e-13
+            ],
+            "s:13": [
+              0.5862362727096553,
+              0.10597141995401428
+            ],
+            "s:20": [
+              0.7404171454124171,
+              -3.634108012043484e-14
+            ],
+            "v:-25": [
+              0.0,
+              0.0
+            ],
+            "v:-26": [
+              1.0,
+              0.0
+            ],
+            "v:-32": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -26,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -25,
+            -26,
+            -32
+          ],
+          "actualTotalBarycentricArea": 0.5000000000000644,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.242493112258801,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:12",
+                "s:5",
+                "s:4",
+                "v:-19"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:12",
+                  "s:5"
+                ],
+                [
+                  "s:5",
+                  "s:4"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.2575068877411292,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:12",
+                "v:-25",
+                "v:-24",
+                "s:4",
+                "s:5"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:4",
+                  "s:5"
+                ],
+                [
+                  "s:5",
+                  "s:12"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:12": [
+              0.17253494577973355,
+              0.8274650542201151
+            ],
+            "s:4": [
+              0.40716095978940503,
+              -1.1754528463792693e-14
+            ],
+            "s:5": [
+              0.28760812665386165,
+              0.4453604858258845
+            ],
+            "v:-19": [
+              1.0,
+              0.0
+            ],
+            "v:-24": [
+              0.0,
+              0.0
+            ],
+            "v:-25": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -25,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -24,
+            -19,
+            -25
+          ],
+          "actualTotalBarycentricArea": 0.49999999999993017,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.04472196015929014,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:16",
+                "s:21",
+                "v:-20"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:16",
+                  "s:21"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.455278039840557,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:16",
+                "v:-21",
+                "v:-27",
+                "s:21"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:21",
+                  "s:16"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:16": [
+              0.4018528470765151,
+              -9.493099278370098e-14
+            ],
+            "s:21": [
+              4.007448864992572e-13,
+              0.22257878964722042
+            ],
+            "v:-20": [
+              0.0,
+              0.0
+            ],
+            "v:-21": [
+              1.0,
+              0.0
+            ],
+            "v:-27": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -21,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -20,
+            -21,
+            -27
+          ],
+          "actualTotalBarycentricArea": 0.4999999999998471,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.43583645321122993,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:18",
+                "s:21",
+                "v:-27",
+                "v:-26"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:18",
+                  "s:21"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.06416354678904347,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:18",
+                "v:-20",
+                "s:21"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:21",
+                  "s:18"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:18": [
+              -1.6346140006425916e-13,
+              0.5765468209314457
+            ],
+            "s:21": [
+              0.22257878964758993,
+              -3.8336767844117665e-13
+            ],
+            "v:-20": [
+              0.0,
+              0.0
+            ],
+            "v:-26": [
+              0.0,
+              1.0
+            ],
+            "v:-27": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -21,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -20,
+            -27,
+            -26
+          ],
+          "actualTotalBarycentricArea": 0.5000000000002734,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.46375045789390723,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:18",
+                "s:19",
+                "v:-19",
+                "v:-20"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:18",
+                  "s:19"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.03624954210616718,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:18",
+                "v:-26",
+                "s:19"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:19",
+                  "s:18"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:18": [
+              0.4234531790685124,
+              0.5765468209312788
+            ],
+            "s:19": [
+              -3.5765236339062916e-13,
+              0.8287907901136504
+            ],
+            "v:-19": [
+              0.0,
+              0.0
+            ],
+            "v:-20": [
+              1.0,
+              0.0
+            ],
+            "v:-26": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -20,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -19,
+            -20,
+            -26
+          ],
+          "actualTotalBarycentricArea": 0.5000000000000744,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.43844005370573214,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:11",
+                "s:12",
+                "v:-19",
+                "s:19",
+                "s:20"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:11",
+                  "s:12"
+                ],
+                [
+                  "s:19",
+                  "s:20"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.039338458577166446,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:11",
+                "v:-25",
+                "s:12"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:12",
+                  "s:11"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.022221487716990354,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:19",
+                "v:-26",
+                "s:20"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:20",
+                  "s:19"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:11": [
+              0.4560056908975449,
+              0.5439943091023272
+            ],
+            "s:12": [
+              -2.3247596010557196e-13,
+              0.8274650542203343
+            ],
+            "s:19": [
+              0.8287907901133204,
+              3.4184533224614784e-13
+            ],
+            "s:20": [
+              0.7404171454123809,
+              0.2595828545875859
+            ],
+            "v:-19": [
+              0.0,
+              0.0
+            ],
+            "v:-25": [
+              0.0,
+              1.0
+            ],
+            "v:-26": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -20,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -19,
+            -26,
+            -25
+          ],
+          "actualTotalBarycentricArea": 0.4999999999998889,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.09450013719913278,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:3",
+                "s:4",
+                "v:-24"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:3",
+                  "s:4"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.4054998628007851,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:3",
+                "v:-18",
+                "v:-19",
+                "s:4"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:4",
+                  "s:3"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:3": [
+              1.547388078652153e-13,
+              0.5358094388614998
+            ],
+            "s:4": [
+              0.40716095978939276,
+              0.5928390402105977
+            ],
+            "v:-18": [
+              0.0,
+              0.0
+            ],
+            "v:-19": [
+              1.0,
+              0.0
+            ],
+            "v:-24": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -19,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -18,
+            -19,
+            -24
+          ],
+          "actualTotalBarycentricArea": 0.49999999999991784,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.3291309563357768,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:2",
+                "s:3",
+                "v:-24",
+                "v:-17"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:2",
+                  "s:3"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.17086904366416067,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:2",
+                "v:-18",
+                "s:3"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:3",
+                  "s:2"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:2": [
+              0.3622021887961334,
+              1.995910599135456e-14
+            ],
+            "s:3": [
+              0.46419056113824536,
+              0.5358094388616496
+            ],
+            "v:-17": [
+              0.0,
+              0.0
+            ],
+            "v:-18": [
+              1.0,
+              0.0
+            ],
+            "v:-24": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -18,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -17,
+            -18,
+            -24
+          ],
+          "actualTotalBarycentricArea": 0.4999999999999375,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.1869388516420884,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:10",
+                "s:17",
+                "v:-15",
+                "s:8"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:10",
+                  "s:17"
+                ],
+                [
+                  "s:8",
+                  "s:10"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.3130611483579627,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:10",
+                "s:8",
+                "v:-16",
+                "v:-22",
+                "s:17"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:10",
+                  "s:8"
+                ],
+                [
+                  "s:17",
+                  "s:10"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:10": [
+              0.40849425325423483,
+              0.279122580006009
+            ],
+            "s:17": [
+              -9.359959056910429e-14,
+              0.2678743500251059
+            ],
+            "s:8": [
+              0.9474424129319269,
+              -8.642470906206493e-15
+            ],
+            "v:-15": [
+              0.0,
+              0.0
+            ],
+            "v:-16": [
+              1.0,
+              0.0
+            ],
+            "v:-22": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -16,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -15,
+            -16,
+            -22
+          ],
+          "actualTotalBarycentricArea": 0.5000000000000511,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.4651601162053173,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:14",
+                "s:17",
+                "v:-22",
+                "v:-21"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:14",
+                  "s:17"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.034839883794706004,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:14",
+                "v:-15",
+                "s:17"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:17",
+                  "s:14"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:14": [
+              -1.3345495368471704e-13,
+              0.2601210887974307
+            ],
+            "s:17": [
+              0.2678743500250191,
+              8.686167601596116e-14
+            ],
+            "v:-15": [
+              0.0,
+              0.0
+            ],
+            "v:-21": [
+              0.0,
+              1.0
+            ],
+            "v:-22": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -16,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -15,
+            -22,
+            -21
+          ],
+          "actualTotalBarycentricArea": 0.5000000000000233,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.37299445402788145,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:14",
+                "s:15",
+                "v:-14",
+                "v:-15"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:14",
+                  "s:15"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.1270055459720235,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:14",
+                "v:-21",
+                "s:15"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:15",
+                  "s:14"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:14": [
+              0.7398789112026009,
+              0.2601210887972969
+            ],
+            "s:15": [
+              8.781972833233562e-14,
+              0.6566855899011343
+            ],
+            "v:-14": [
+              0.0,
+              0.0
+            ],
+            "v:-15": [
+              1.0,
+              0.0
+            ],
+            "v:-21": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -15,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -14,
+            -15,
+            -21
+          ],
+          "actualTotalBarycentricArea": 0.49999999999990496,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.39732373152087086,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:15",
+                "s:16",
+                "v:-20",
+                "v:-14"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:15",
+                  "s:16"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.10267626847912156,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:15",
+                "v:-21",
+                "s:16"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:16",
+                  "s:15"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:15": [
+              0.6566855899012156,
+              -8.052259918027043e-14
+            ],
+            "s:16": [
+              0.40185284707641533,
+              0.598147152923489
+            ],
+            "v:-14": [
+              0.0,
+              0.0
+            ],
+            "v:-20": [
+              0.0,
+              1.0
+            ],
+            "v:-21": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -15,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -14,
+            -21,
+            -20
+          ],
+          "actualTotalBarycentricArea": 0.49999999999999245,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.057282546493392004,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:1",
+                "s:2",
+                "v:-17"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:1",
+                  "s:2"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.4427174535065277,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:1",
+                "v:-11",
+                "v:-18",
+                "s:2"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:2",
+                  "s:1"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:1": [
+              1.8145624674422635e-13,
+              0.6836985072684736
+            ],
+            "s:2": [
+              0.3622021887961542,
+              0.6377978112038667
+            ],
+            "v:-11": [
+              0.0,
+              0.0
+            ],
+            "v:-17": [
+              0.0,
+              1.0
+            ],
+            "v:-18": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -12,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -11,
+            -18,
+            -17
+          ],
+          "actualTotalBarycentricArea": 0.4999999999999197,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.043390979503421544,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:0",
+                "s:1",
+                "v:-17",
+                "s:9"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:0",
+                  "s:1"
+                ],
+                [
+                  "s:9",
+                  "s:0"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.4566090204968245,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:0",
+                "s:9",
+                "v:-10",
+                "v:-11",
+                "s:1"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:0",
+                  "s:9"
+                ],
+                [
+                  "s:1",
+                  "s:0"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:0": [
+              0.04133006727247628,
+              0.7199397730568511
+            ],
+            "s:1": [
+              0.31630149273164293,
+              0.6836985072686503
+            ],
+            "s:9": [
+              -1.9881076204996833e-13,
+              0.7272868425649971
+            ],
+            "v:-10": [
+              0.0,
+              0.0
+            ],
+            "v:-11": [
+              1.0,
+              0.0
+            ],
+            "v:-17": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -11,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -10,
+            -11,
+            -17
+          ],
+          "actualTotalBarycentricArea": 0.500000000000246,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.15962003973409372,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:6",
+                "s:9",
+                "v:-17",
+                "v:-16"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:6",
+                  "s:9"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.3403799602657657,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:6",
+                "v:-10",
+                "s:9"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:9",
+                  "s:6"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:6": [
+              8.425050825664015e-14,
+              0.9360267238312768
+            ],
+            "s:9": [
+              0.7272868425648087,
+              1.968433533922422e-13
+            ],
+            "v:-10": [
+              0.0,
+              0.0
+            ],
+            "v:-16": [
+              0.0,
+              1.0
+            ],
+            "v:-17": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -11,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -10,
+            -17,
+            -16
+          ],
+          "actualTotalBarycentricArea": 0.49999999999985945,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.49905074268074867,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:6",
+                "s:7",
+                "v:-9",
+                "v:-10"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:6",
+                  "s:7"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.0009492573192549439,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:6",
+                "v:-16",
+                "s:7"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:7",
+                  "s:6"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:6": [
+              0.06397327616852305,
+              0.9360267238313704
+            ],
+            "s:7": [
+              -1.1372761469315847e-13,
+              0.9703233169815877
+            ],
+            "v:-10": [
+              1.0,
+              0.0
+            ],
+            "v:-16": [
+              0.0,
+              1.0
+            ],
+            "v:-9": [
+              0.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -10,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -9,
+            -10,
+            -16
+          ],
+          "actualTotalBarycentricArea": 0.5000000000000037,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.4992201325741241,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:7",
+                "s:8",
+                "v:-15",
+                "v:-9"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:7",
+                  "s:8"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.0007798674258158583,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:7",
+                "v:-16",
+                "s:8"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:8",
+                  "s:7"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:7": [
+              0.9703233169814802,
+              1.0662709870560104e-13
+            ],
+            "s:8": [
+              0.9474424129319181,
+              0.052557587068068505
+            ],
+            "v:-15": [
+              0.0,
+              1.0
+            ],
+            "v:-16": [
+              1.0,
+              0.0
+            ],
+            "v:-9": [
+              0.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -10,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -9,
+            -16,
+            -15
+          ],
+          "actualTotalBarycentricArea": 0.49999999999994,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.0020838276547180683,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:0",
+                "s:1",
+                "s:2",
+                "s:3",
+                "s:4",
+                "s:5"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:0",
+                  "s:1"
+                ],
+                [
+                  "s:1",
+                  "s:2"
+                ],
+                [
+                  "s:2",
+                  "s:3"
+                ],
+                [
+                  "s:3",
+                  "s:4"
+                ],
+                [
+                  "s:4",
+                  "s:5"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.4979161723452663,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:0",
+                "v:42594",
+                "v:42595",
+                "v:42601",
+                "s:5",
+                "s:4",
+                "s:3",
+                "s:2",
+                "s:1"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:5",
+                  "s:4"
+                ],
+                [
+                  "s:4",
+                  "s:3"
+                ],
+                [
+                  "s:3",
+                  "s:2"
+                ],
+                [
+                  "s:2",
+                  "s:1"
+                ],
+                [
+                  "s:1",
+                  "s:0"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:0": [
+              1.1753592302874756e-14,
+              0.5372955846366511
+            ],
+            "s:1": [
+              0.09206316700002168,
+              0.5372464815265514
+            ],
+            "s:2": [
+              0.14418650376908074,
+              0.5400518906606457
+            ],
+            "s:3": [
+              0.2367188501524268,
+              0.545077613791894
+            ],
+            "s:4": [
+              0.10804236984846577,
+              0.5486812584018459
+            ],
+            "s:5": [
+              5.350515899069852e-14,
+              0.5519455069856023
+            ],
+            "v:42594": [
+              0.0,
+              0.0
+            ],
+            "v:42595": [
+              1.0,
+              0.0
+            ],
+            "v:42601": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "parent",
+            49123,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            42594,
+            42595,
+            42601
+          ],
+          "actualTotalBarycentricArea": 0.4999999999999844,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.009248822754943004,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:0",
+                "s:5",
+                "s:12",
+                "s:11",
+                "s:13",
+                "s:10",
+                "s:8",
+                "s:7",
+                "s:6",
+                "s:9"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:5",
+                  "s:12"
+                ],
+                [
+                  "s:12",
+                  "s:11"
+                ],
+                [
+                  "s:11",
+                  "s:13"
+                ],
+                [
+                  "s:10",
+                  "s:8"
+                ],
+                [
+                  "s:8",
+                  "s:7"
+                ],
+                [
+                  "s:7",
+                  "s:6"
+                ],
+                [
+                  "s:6",
+                  "s:9"
+                ],
+                [
+                  "s:9",
+                  "s:0"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.1446388521372035,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:0",
+                "s:9",
+                "s:6",
+                "s:7",
+                "s:8",
+                "s:10",
+                "v:42594"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:0",
+                  "s:9"
+                ],
+                [
+                  "s:9",
+                  "s:6"
+                ],
+                [
+                  "s:6",
+                  "s:7"
+                ],
+                [
+                  "s:7",
+                  "s:8"
+                ],
+                [
+                  "s:8",
+                  "s:10"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.34611232510874035,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:11",
+                "s:12",
+                "s:5",
+                "v:42601",
+                "v:42600",
+                "s:13"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:11",
+                  "s:12"
+                ],
+                [
+                  "s:12",
+                  "s:5"
+                ],
+                [
+                  "s:13",
+                  "s:11"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:0": [
+              0.5372955846370713,
+              0.0
+            ],
+            "s:10": [
+              -1.1998776241384292e-12,
+              0.5401974258058617
+            ],
+            "s:11": [
+              0.15027695284865986,
+              0.4050108919618577
+            ],
+            "s:12": [
+              0.43827696977588065,
+              0.11642665299360973
+            ],
+            "s:13": [
+              -1.1998776241384292e-12,
+              0.5556639017143665
+            ],
+            "s:5": [
+              0.5519455069861069,
+              -1.1998776241384292e-12
+            ],
+            "s:6": [
+              0.12765176769375558,
+              0.41004517289490755
+            ],
+            "s:7": [
+              0.11671816382153713,
+              0.42121343950380646
+            ],
+            "s:8": [
+              0.10724273513241532,
+              0.43089438866543656
+            ],
+            "s:9": [
+              0.5201157688321918,
+              0.01719653315267243
+            ],
+            "v:42594": [
+              0.0,
+              0.0
+            ],
+            "v:42600": [
+              0.0,
+              1.0
+            ],
+            "v:42601": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "parent",
+            49123,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            42594,
+            42601,
+            42600
+          ],
+          "actualTotalBarycentricArea": 0.5000000000008868,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.0029051437689182474,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:10",
+                "s:13",
+                "s:20",
+                "s:19",
+                "s:18",
+                "s:21",
+                "s:16",
+                "s:15",
+                "s:14",
+                "s:17"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:13",
+                  "s:20"
+                ],
+                [
+                  "s:20",
+                  "s:19"
+                ],
+                [
+                  "s:19",
+                  "s:18"
+                ],
+                [
+                  "s:18",
+                  "s:21"
+                ],
+                [
+                  "s:21",
+                  "s:16"
+                ],
+                [
+                  "s:16",
+                  "s:15"
+                ],
+                [
+                  "s:15",
+                  "s:14"
+                ],
+                [
+                  "s:14",
+                  "s:17"
+                ],
+                [
+                  "s:17",
+                  "s:10"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.49709485623107824,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:10",
+                "s:17",
+                "s:14",
+                "s:15",
+                "s:16",
+                "s:21",
+                "s:18",
+                "s:19",
+                "s:20",
+                "s:13",
+                "v:42600",
+                "v:42599",
+                "v:42594"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:10",
+                  "s:17"
+                ],
+                [
+                  "s:17",
+                  "s:14"
+                ],
+                [
+                  "s:14",
+                  "s:15"
+                ],
+                [
+                  "s:15",
+                  "s:16"
+                ],
+                [
+                  "s:16",
+                  "s:21"
+                ],
+                [
+                  "s:21",
+                  "s:18"
+                ],
+                [
+                  "s:18",
+                  "s:19"
+                ],
+                [
+                  "s:19",
+                  "s:20"
+                ],
+                [
+                  "s:20",
+                  "s:13"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:10": [
+              0.45980257419488013,
+              0.5401974258051598
+            ],
+            "s:13": [
+              0.4443360982858884,
+              0.555663901714048
+            ],
+            "s:14": [
+              0.18694048994059864,
+              0.5409526080873931
+            ],
+            "s:15": [
+              0.21194215197442032,
+              0.5442783918711821
+            ],
+            "s:16": [
+              0.2339316038880862,
+              0.5471902548424694
+            ],
+            "s:17": [
+              0.29788719268039504,
+              0.540644722377217
+            ],
+            "s:18": [
+              0.26944690628430956,
+              0.5519494214456082
+            ],
+            "s:19": [
+              0.3580541648609178,
+              0.5537850001440359
+            ],
+            "s:20": [
+              0.4146481765890617,
+              0.554969720840925
+            ],
+            "s:21": [
+              0.24841422358524787,
+              0.5490963261320418
+            ],
+            "v:42594": [
+              1.0,
+              0.0
+            ],
+            "v:42599": [
+              0.0,
+              0.0
+            ],
+            "v:42600": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "parent",
+            49128,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            42599,
+            42594,
+            42600
+          ],
+          "actualTotalBarycentricArea": 0.4999999999999965,
+          "held": false
+        }
+      ],
+      "actualSeamXYZ": [
+        [
+          -8.471936762277684,
+          2.0115348946746283,
+          7.133739400956247
+        ],
+        [
+          -8.472145605909908,
+          2.0116892608281707,
+          7.13414721307257
+        ],
+        [
+          -8.473324260456392,
+          2.011626246200028,
+          7.133869609860843
+        ],
+        [
+          -8.4754336679178,
+          2.0115119688008547,
+          7.133368644548186
+        ],
+        [
+          -8.476464852339568,
+          2.0111085415972556,
+          7.132164195504637
+        ],
+        [
+          -8.477419934861256,
+          2.01075714636183,
+          7.131110087667082
+        ],
+        [
+          -8.471331082993487,
+          2.010911224176763,
+          7.13231003410278
+        ],
+        [
+          -8.471398324388462,
+          2.010882359826214,
+          7.132230948476359
+        ],
+        [
+          -8.471457400216154,
+          2.0108572274998036,
+          7.13216201651822
+        ],
+        [
+          -8.471911318255229,
+          2.0115087451852927,
+          7.1336794765639215
+        ],
+        [
+          -8.472027035050237,
+          2.0105872804068183,
+          7.13143042591509
+        ],
+        [
+          -8.477924286658881,
+          2.0099847378009796,
+          7.129169548877715
+        ],
+        [
+          -8.478237615371421,
+          2.010439688394488,
+          7.130229675437991
+        ],
+        [
+          -8.477787315567573,
+          2.009743461659198,
+          7.128603363462473
+        ],
+        [
+          -8.472132091088023,
+          2.0114877448062813,
+          7.130233753002196
+        ],
+        [
+          -8.473389077730122,
+          2.0112082657094525,
+          7.129736053077156
+        ],
+        [
+          -8.474489686570356,
+          2.0109632258961883,
+          7.129300682862455
+        ],
+        [
+          -8.472089066801885,
+          2.011121660666359,
+          7.13072047225064
+        ],
+        [
+          -8.476288253559913,
+          2.0105642000007746,
+          7.12858746002473
+        ],
+        [
+          -8.477030455903328,
+          2.0101510640321956,
+          7.128603810242206
+        ],
+        [
+          -8.47750910348217,
+          2.00988647641527,
+          7.128612048323373
+        ],
+        [
+          -8.475210189547493,
+          2.010802519159613,
+          7.129016039267836
+        ]
+      ],
+      "actualTransverseHolds": [],
+      "actualUnpairedSeamEdges": [],
+      "fan": 0,
+      "held": false
+    },
+    {
+      "actualFrame": 282,
+      "actualMeasurableSeamEdgeCount": 22,
+      "actualOriginalSourceUnchanged": true,
+      "actualPartitions": [
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.47754226815451406,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:14",
+                "s:17",
+                "s:21",
+                "v:-26",
+                "v:-31",
+                "v:-25"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:14",
+                  "s:17"
+                ],
+                [
+                  "s:17",
+                  "s:21"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.022457731845546038,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:14",
+                "s:21",
+                "s:17"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:21",
+                  "s:17"
+                ],
+                [
+                  "s:17",
+                  "s:14"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:14": [
+              -1.4507231762029326e-13,
+              0.6212763823693452
+            ],
+            "s:17": [
+              0.12082231007467238,
+              0.17801247042424123
+            ],
+            "s:21": [
+              -1.8204235985256153e-14,
+              0.24952828664650184
+            ],
+            "v:-25": [
+              0.0,
+              1.0
+            ],
+            "v:-26": [
+              0.0,
+              0.0
+            ],
+            "v:-31": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -26,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -26,
+            -31,
+            -25
+          ],
+          "actualTotalBarycentricArea": 0.5000000000000601,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.16024482659526362,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:16",
+                "s:8",
+                "s:9",
+                "v:-19"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:16",
+                  "s:8"
+                ],
+                [
+                  "s:8",
+                  "s:9"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.3397551734048374,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:16",
+                "v:-25",
+                "v:-30",
+                "s:9",
+                "s:8"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:9",
+                  "s:8"
+                ],
+                [
+                  "s:8",
+                  "s:16"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:16": [
+              0.8918365105781482,
+              -9.895374046299405e-14
+            ],
+            "s:8": [
+              0.07913028923937938,
+              0.3275406000111746
+            ],
+            "s:9": [
+              -1.0306610370301457e-13,
+              0.358610939965134
+            ],
+            "v:-19": [
+              0.0,
+              0.0
+            ],
+            "v:-25": [
+              1.0,
+              0.0
+            ],
+            "v:-30": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -25,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -19,
+            -25,
+            -30
+          ],
+          "actualTotalBarycentricArea": 0.500000000000101,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.3853962857601855,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:6",
+                "s:9",
+                "v:-30",
+                "v:-24"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:6",
+                  "s:9"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.11460371423980628,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:6",
+                "v:-19",
+                "s:9"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:9",
+                  "s:6"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:6": [
+              -9.495325657123976e-14,
+              0.6391534750779299
+            ],
+            "s:9": [
+              0.3586109399650312,
+              1.1137598962601394e-13
+            ],
+            "v:-19": [
+              0.0,
+              0.0
+            ],
+            "v:-24": [
+              0.0,
+              1.0
+            ],
+            "v:-30": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -25,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -19,
+            -30,
+            -24
+          ],
+          "actualTotalBarycentricArea": 0.4999999999999918,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.1556610198443959,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:19",
+                "s:20",
+                "v:-20"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:19",
+                  "s:20"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.3443389801555078,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:19",
+                "v:-21",
+                "v:-26",
+                "s:20"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:20",
+                  "s:19"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:19": [
+              -4.5580930619660423e-14,
+              0.526608818850736
+            ],
+            "s:20": [
+              0.6576422461714585,
+              0.34235775382830325
+            ],
+            "v:-20": [
+              0.0,
+              1.0
+            ],
+            "v:-21": [
+              0.0,
+              0.0
+            ],
+            "v:-26": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -21,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -21,
+            -26,
+            -20
+          ],
+          "actualTotalBarycentricArea": 0.4999999999999037,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.4415382909291067,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:14",
+                "s:15",
+                "v:-20",
+                "s:20",
+                "s:21"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:14",
+                  "s:15"
+                ],
+                [
+                  "s:20",
+                  "s:21"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.0157477372045724,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:14",
+                "v:-25",
+                "s:15"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:15",
+                  "s:14"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.04271397186648827,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:20",
+                "v:-26",
+                "s:21"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:21",
+                  "s:20"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:14": [
+              0.37872361763070855,
+              0.6212763823691807
+            ],
+            "s:15": [
+              -1.1370365116064963e-13,
+              0.9168378391447114
+            ],
+            "s:20": [
+              0.657642246171758,
+              -3.111954732093326e-13
+            ],
+            "s:21": [
+              0.7504717133535077,
+              0.24952828664648088
+            ],
+            "v:-20": [
+              0.0,
+              0.0
+            ],
+            "v:-25": [
+              0.0,
+              1.0
+            ],
+            "v:-26": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -20,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -20,
+            -26,
+            -25
+          ],
+          "actualTotalBarycentricArea": 0.5000000000001673,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.49550244524682696,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:15",
+                "s:16",
+                "v:-19",
+                "v:-20"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:15",
+                  "s:16"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.0044975547529763,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:15",
+                "v:-25",
+                "s:16"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:16",
+                  "s:15"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:15": [
+              0.9168378391445935,
+              1.2845438561552089e-13
+            ],
+            "s:16": [
+              0.8918365105780708,
+              0.10816348942166418
+            ],
+            "v:-19": [
+              0.0,
+              1.0
+            ],
+            "v:-20": [
+              0.0,
+              0.0
+            ],
+            "v:-25": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -20,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -20,
+            -25,
+            -19
+          ],
+          "actualTotalBarycentricArea": 0.49999999999980327,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.4632210009676445,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:6",
+                "s:7",
+                "v:-13",
+                "v:-19"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:6",
+                  "s:7"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.036778999032134274,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:6",
+                "v:-24",
+                "s:7"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:7",
+                  "s:6"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:6": [
+              0.36084652492208386,
+              0.6391534750778279
+            ],
+            "s:7": [
+              3.541866489907066e-13,
+              0.7961515686474203
+            ],
+            "v:-13": [
+              0.0,
+              0.0
+            ],
+            "v:-19": [
+              1.0,
+              0.0
+            ],
+            "v:-24": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -19,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -13,
+            -19,
+            -24
+          ],
+          "actualTotalBarycentricArea": 0.4999999999997788,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.04374343892464411,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:4",
+                "s:7",
+                "v:-24"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:4",
+                  "s:7"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.45625656107549584,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:4",
+                "v:-18",
+                "v:-13",
+                "s:7"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:7",
+                  "s:4"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:4": [
+              0.5708238848403072,
+              0.4291761151595909
+            ],
+            "s:7": [
+              0.7961515686477753,
+              -3.8182652726932686e-13
+            ],
+            "v:-13": [
+              0.0,
+              0.0
+            ],
+            "v:-18": [
+              0.0,
+              1.0
+            ],
+            "v:-24": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -19,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -13,
+            -24,
+            -18
+          ],
+          "actualTotalBarycentricArea": 0.5000000000001399,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.08707322170307982,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:4",
+                "s:5",
+                "v:-18"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:4",
+                  "s:5"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.4129267782967586,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:4",
+                "v:-24",
+                "v:-23",
+                "s:5"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:5",
+                  "s:4"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:4": [
+              0.5708238848403137,
+              -1.2003092360327025e-14
+            ],
+            "s:5": [
+              3.3516327129220847e-13,
+              0.3050791111427943
+            ],
+            "v:-18": [
+              0.0,
+              0.0
+            ],
+            "v:-23": [
+              0.0,
+              1.0
+            ],
+            "v:-24": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -18,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -18,
+            -24,
+            -23
+          ],
+          "actualTotalBarycentricArea": 0.49999999999983846,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.39323345311171554,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:2",
+                "s:5",
+                "v:-23",
+                "v:-17"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:2",
+                  "s:5"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.10676654688839764,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:2",
+                "v:-18",
+                "s:5"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:5",
+                  "s:2"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:2": [
+              1.3653068471175918e-13,
+              0.6999269565742691
+            ],
+            "s:5": [
+              0.3050791111431316,
+              -3.628699388004886e-13
+            ],
+            "v:-17": [
+              0.0,
+              1.0
+            ],
+            "v:-18": [
+              0.0,
+              0.0
+            ],
+            "v:-23": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -18,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -18,
+            -23,
+            -17
+          ],
+          "actualTotalBarycentricArea": 0.5000000000001131,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.2639977148233422,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:11",
+                "s:13",
+                "s:18",
+                "v:-15"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:11",
+                  "s:13"
+                ],
+                [
+                  "s:13",
+                  "s:18"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.23600228517654698,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:11",
+                "v:-16",
+                "v:-21",
+                "s:18",
+                "s:13"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:18",
+                  "s:13"
+                ],
+                [
+                  "s:13",
+                  "s:11"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:11": [
+              1.8951630891045784e-13,
+              0.040200085189714095
+            ],
+            "s:13": [
+              0.2790733224854557,
+              0.012136429333655895
+            ],
+            "s:18": [
+              0.36702096165567866,
+              0.6329790383442893
+            ],
+            "v:-15": [
+              0.0,
+              1.0
+            ],
+            "v:-16": [
+              0.0,
+              0.0
+            ],
+            "v:-21": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -16,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -16,
+            -21,
+            -15
+          ],
+          "actualTotalBarycentricArea": 0.4999999999998892,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.3333338281299718,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:18",
+                "s:19",
+                "v:-20",
+                "v:-15"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:18",
+                  "s:19"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.16666617186987281,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:18",
+                "v:-21",
+                "s:19"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:19",
+                  "s:18"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:18": [
+              0.36702096165541404,
+              2.6595028793390365e-13
+            ],
+            "s:19": [
+              0.473391181149269,
+              0.5266088188506862
+            ],
+            "v:-15": [
+              0.0,
+              0.0
+            ],
+            "v:-20": [
+              0.0,
+              1.0
+            ],
+            "v:-21": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -15,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -15,
+            -21,
+            -20
+          ],
+          "actualTotalBarycentricArea": 0.4999999999998446,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.47933516469587945,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:2",
+                "s:3",
+                "v:-12",
+                "v:-18"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:2",
+                  "s:3"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.020664835304026352,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:2",
+                "v:-17",
+                "s:3"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:3",
+                  "s:2"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:2": [
+              0.3000730434257162,
+              0.6999269565744208
+            ],
+            "s:3": [
+              3.255083265900179e-13,
+              0.8622679660381367
+            ],
+            "v:-12": [
+              0.0,
+              0.0
+            ],
+            "v:-17": [
+              0.0,
+              1.0
+            ],
+            "v:-18": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -12,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -12,
+            -18,
+            -17
+          ],
+          "actualTotalBarycentricArea": 0.4999999999999058,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.017523173988289675,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:1",
+                "s:3",
+                "v:-17"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:1",
+                  "s:3"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.48247682601180847,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:1",
+                "v:-11",
+                "v:-12",
+                "s:3"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:3",
+                  "s:1"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:1": [
+              0.7455468639466906,
+              0.2544531360531446
+            ],
+            "s:3": [
+              0.8622679660384782,
+              -3.610923674289287e-13
+            ],
+            "v:-11": [
+              0.0,
+              1.0
+            ],
+            "v:-12": [
+              0.0,
+              0.0
+            ],
+            "v:-17": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -12,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -12,
+            -17,
+            -11
+          ],
+          "actualTotalBarycentricArea": 0.5000000000000981,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.14523791875717373,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:0",
+                "s:1",
+                "v:-17",
+                "v:-16",
+                "s:12"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:0",
+                  "s:1"
+                ],
+                [
+                  "s:12",
+                  "s:0"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.3547620812430436,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:0",
+                "s:12",
+                "v:-11",
+                "s:1"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:0",
+                  "s:12"
+                ],
+                [
+                  "s:1",
+                  "s:0"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:0": [
+              0.6749546428228889,
+              0.09685200175345382
+            ],
+            "s:1": [
+              0.7455468639467322,
+              -4.943426141751645e-14
+            ],
+            "s:12": [
+              -3.8512323515884655e-13,
+              0.9442359765780591
+            ],
+            "v:-11": [
+              0.0,
+              0.0
+            ],
+            "v:-16": [
+              0.0,
+              1.0
+            ],
+            "v:-17": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -11,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -11,
+            -17,
+            -16
+          ],
+          "actualTotalBarycentricArea": 0.5000000000002174,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.0013058813648237355,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:10",
+                "s:12",
+                "v:-16"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:10",
+                  "s:12"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.4986941186347728,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:10",
+                "v:-10",
+                "v:-11",
+                "s:12"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:12",
+                  "s:10"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:10": [
+              0.9531640192116733,
+              0.046835980787943925
+            ],
+            "s:12": [
+              0.9442359765776565,
+              4.2410391125434937e-13
+            ],
+            "v:-10": [
+              0.0,
+              1.0
+            ],
+            "v:-11": [
+              0.0,
+              0.0
+            ],
+            "v:-16": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -11,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -11,
+            -16,
+            -10
+          ],
+          "actualTotalBarycentricArea": 0.49999999999959654,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.4990585947913313,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:10",
+                "s:11",
+                "v:-15",
+                "v:-10"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:10",
+                  "s:11"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.0009414052088220284,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:10",
+                "v:-16",
+                "s:11"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:11",
+                  "s:10"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:10": [
+              0.9531640192117597,
+              -8.796533764301144e-14
+            ],
+            "s:11": [
+              0.9597999148103027,
+              0.040200085189916
+            ],
+            "v:-10": [
+              0.0,
+              0.0
+            ],
+            "v:-15": [
+              0.0,
+              1.0
+            ],
+            "v:-16": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -10,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -10,
+            -16,
+            -15
+          ],
+          "actualTotalBarycentricArea": 0.5000000000001533,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.001989959356390585,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:0",
+                "s:1",
+                "s:3",
+                "s:2",
+                "s:5",
+                "s:4",
+                "s:7",
+                "s:6",
+                "s:9",
+                "s:8"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:0",
+                  "s:1"
+                ],
+                [
+                  "s:1",
+                  "s:3"
+                ],
+                [
+                  "s:3",
+                  "s:2"
+                ],
+                [
+                  "s:2",
+                  "s:5"
+                ],
+                [
+                  "s:5",
+                  "s:4"
+                ],
+                [
+                  "s:4",
+                  "s:7"
+                ],
+                [
+                  "s:7",
+                  "s:6"
+                ],
+                [
+                  "s:6",
+                  "s:9"
+                ],
+                [
+                  "s:9",
+                  "s:8"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.49801004064300075,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:0",
+                "v:42595",
+                "v:42601",
+                "v:42600",
+                "s:8",
+                "s:9",
+                "s:6",
+                "s:7",
+                "s:4",
+                "s:5",
+                "s:2",
+                "s:3",
+                "s:1"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:8",
+                  "s:9"
+                ],
+                [
+                  "s:9",
+                  "s:6"
+                ],
+                [
+                  "s:6",
+                  "s:7"
+                ],
+                [
+                  "s:7",
+                  "s:4"
+                ],
+                [
+                  "s:4",
+                  "s:5"
+                ],
+                [
+                  "s:5",
+                  "s:2"
+                ],
+                [
+                  "s:2",
+                  "s:3"
+                ],
+                [
+                  "s:3",
+                  "s:1"
+                ],
+                [
+                  "s:1",
+                  "s:0"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:0": [
+              1.2003615190399048e-12,
+              0.537571817891243
+            ],
+            "s:1": [
+              0.05146171540577145,
+              0.48605971572743295
+            ],
+            "s:2": [
+              0.11342186677218753,
+              0.4263900035975581
+            ],
+            "s:3": [
+              0.07854845687152952,
+              0.45996544231237185
+            ],
+            "s:4": [
+              0.25920186669862494,
+              0.2860431542401648
+            ],
+            "s:5": [
+              0.1909250895660049,
+              0.3517714269774352
+            ],
+            "s:6": [
+              0.1171727588404043,
+              0.4313510348676097
+            ],
+            "s:7": [
+              0.1846233841746468,
+              0.3623422404031725
+            ],
+            "s:8": [
+              1.2003615190399048e-12,
+              0.5514686391402281
+            ],
+            "s:9": [
+              0.013871608189438604,
+              0.53725072878919
+            ],
+            "v:42595": [
+              0.0,
+              0.0
+            ],
+            "v:42600": [
+              0.0,
+              1.0
+            ],
+            "v:42601": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "parent",
+            49123,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            42595,
+            42601,
+            42600
+          ],
+          "actualTotalBarycentricArea": 0.4999999999993913,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.3932546909106235,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:0",
+                "s:12",
+                "s:10",
+                "s:11",
+                "s:13",
+                "v:42594",
+                "v:42595"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:0",
+                  "s:12"
+                ],
+                [
+                  "s:12",
+                  "s:10"
+                ],
+                [
+                  "s:10",
+                  "s:11"
+                ],
+                [
+                  "s:11",
+                  "s:13"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.0076454426972826645,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:0",
+                "s:8",
+                "s:16",
+                "s:15",
+                "s:14",
+                "s:17",
+                "s:13",
+                "s:11",
+                "s:10",
+                "s:12"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:8",
+                  "s:16"
+                ],
+                [
+                  "s:16",
+                  "s:15"
+                ],
+                [
+                  "s:15",
+                  "s:14"
+                ],
+                [
+                  "s:14",
+                  "s:17"
+                ],
+                [
+                  "s:13",
+                  "s:11"
+                ],
+                [
+                  "s:11",
+                  "s:10"
+                ],
+                [
+                  "s:10",
+                  "s:12"
+                ],
+                [
+                  "s:12",
+                  "s:0"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.09909986639207889,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:14",
+                "s:15",
+                "s:16",
+                "s:8",
+                "v:42600",
+                "s:17"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:14",
+                  "s:15"
+                ],
+                [
+                  "s:15",
+                  "s:16"
+                ],
+                [
+                  "s:16",
+                  "s:8"
+                ],
+                [
+                  "s:17",
+                  "s:14"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:0": [
+              0.5375718178910306,
+              1.0730579903067333e-13
+            ],
+            "s:10": [
+              0.5377694252102376,
+              0.3652409985761554
+            ],
+            "s:11": [
+              0.5380972471190667,
+              0.37677392803495235
+            ],
+            "s:12": [
+              0.5377578265311121,
+              0.3435763762304627
+            ],
+            "s:13": [
+              0.5401989231377273,
+              0.45980107686232974
+            ],
+            "s:14": [
+              0.5553304223130731,
+              0.2931417601614683
+            ],
+            "s:15": [
+              0.5550828549077583,
+              0.1482094859055501
+            ],
+            "s:16": [
+              0.5550153235183549,
+              0.11140458046481573
+            ],
+            "s:17": [
+              0.5556816033932253,
+              0.44431839660674505
+            ],
+            "s:8": [
+              0.5514686391410929,
+              -2.433287781900866e-14
+            ],
+            "v:42594": [
+              0.0,
+              1.0
+            ],
+            "v:42595": [
+              0.0,
+              0.0
+            ],
+            "v:42600": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "parent",
+            49123,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            42595,
+            42600,
+            42594
+          ],
+          "actualTotalBarycentricArea": 0.49999999999998507,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.0034611945361033986,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:13",
+                "s:17",
+                "s:21",
+                "s:20",
+                "s:19",
+                "s:18"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:17",
+                  "s:21"
+                ],
+                [
+                  "s:21",
+                  "s:20"
+                ],
+                [
+                  "s:20",
+                  "s:19"
+                ],
+                [
+                  "s:19",
+                  "s:18"
+                ],
+                [
+                  "s:18",
+                  "s:13"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.4965388054636212,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:13",
+                "s:18",
+                "s:19",
+                "s:20",
+                "s:21",
+                "s:17",
+                "v:42600",
+                "v:42605",
+                "v:42594"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:13",
+                  "s:18"
+                ],
+                [
+                  "s:18",
+                  "s:19"
+                ],
+                [
+                  "s:19",
+                  "s:20"
+                ],
+                [
+                  "s:20",
+                  "s:21"
+                ],
+                [
+                  "s:21",
+                  "s:17"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:13": [
+              0.540198923136379,
+              0.0
+            ],
+            "s:17": [
+              0.5556816033922135,
+              1.1978379753410336e-12
+            ],
+            "s:18": [
+              0.21873385303527632,
+              0.32336084792029407
+            ],
+            "s:19": [
+              0.2797184135795069,
+              0.2676712195317107
+            ],
+            "s:20": [
+              0.3412854672095614,
+              0.21149089663565532
+            ],
+            "s:21": [
+              0.5122451720441594,
+              0.04277481400270411
+            ],
+            "v:42594": [
+              0.0,
+              0.0
+            ],
+            "v:42600": [
+              1.0,
+              0.0
+            ],
+            "v:42605": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "parent",
+            49128,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            42594,
+            42600,
+            42605
+          ],
+          "actualTotalBarycentricArea": 0.4999999999997246,
+          "held": false
+        }
+      ],
+      "actualSeamXYZ": [
+        [
+          -8.472190485985418,
+          2.011492806776417,
+          7.133914502727127
+        ],
+        [
+          -8.472266711701609,
+          2.011571236919192,
+          7.13409427987267
+        ],
+        [
+          -8.47322832246699,
+          2.0115335201583706,
+          7.1338707925935765
+        ],
+        [
+          -8.472683826652586,
+          2.0115552447756153,
+          7.133998231444518
+        ],
+        [
+          -8.475507155066486,
+          2.0114422957833105,
+          7.133336700554924
+        ],
+        [
+          -8.474438423944438,
+          2.0114852382188038,
+          7.133587567782322
+        ],
+        [
+          -8.4764583735221,
+          2.0110493649053525,
+          7.1322530299017854
+        ],
+        [
+          -8.4760062421796,
+          2.011236029950959,
+          7.132767870491375
+        ],
+        [
+          -8.477331870907207,
+          2.010711717239076,
+          7.131314123453261
+        ],
+        [
+          -8.477229321695429,
+          2.0107515592335043,
+          7.131424841512155
+        ],
+        [
+          -8.471362139808411,
+          2.0108796272124096,
+          7.132294581757994
+        ],
+        [
+          -8.471454959031693,
+          2.0108421903594995,
+          7.132183256174863
+        ],
+        [
+          -8.471411319315715,
+          2.010915991659743,
+          7.132390645994712
+        ],
+        [
+          -8.472027592711573,
+          2.0105871987154686,
+          7.131430152222963
+        ],
+        [
+          -8.47803710284885,
+          2.0100114380041156,
+          7.12932103644266
+        ],
+        [
+          -8.478303219397919,
+          2.0102642630004732,
+          7.129995493917323
+        ],
+        [
+          -8.478369073440044,
+          2.010328728858196,
+          7.130167641884366
+        ],
+        [
+          -8.477793908319425,
+          2.0097424958924104,
+          7.128600127835117
+        ],
+        [
+          -8.472332446013827,
+          2.0112730700265713,
+          7.1301105336556505
+        ],
+        [
+          -8.4743735679468,
+          2.010848255092252,
+          7.129310279599687
+        ],
+        [
+          -8.476449487841938,
+          2.0104172340679343,
+          7.128494722662952
+        ],
+        [
+          -8.477494425847384,
+          2.0098830026600365,
+          7.128592339457532
+        ]
+      ],
+      "actualTransverseHolds": [],
+      "actualUnpairedSeamEdges": [],
+      "fan": 1,
+      "held": false
+    },
+    {
+      "actualFrame": 506,
+      "actualMeasurableSeamEdgeCount": 22,
+      "actualOriginalSourceUnchanged": true,
+      "actualPartitions": [
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.4849302571569947,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:11",
+                "s:13",
+                "s:20",
+                "v:-26",
+                "v:-32",
+                "v:-25"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:11",
+                  "s:13"
+                ],
+                [
+                  "s:13",
+                  "s:20"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.01506974284306968,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:11",
+                "s:20",
+                "s:13"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:20",
+                  "s:13"
+                ],
+                [
+                  "s:13",
+                  "s:11"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:11": [
+              0.45600569089769244,
+              -1.4732462770815287e-13
+            ],
+            "s:13": [
+              0.5862362727096553,
+              0.10597141995401428
+            ],
+            "s:20": [
+              0.7404171454124171,
+              -3.634108012043484e-14
+            ],
+            "v:-25": [
+              0.0,
+              0.0
+            ],
+            "v:-26": [
+              1.0,
+              0.0
+            ],
+            "v:-32": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -26,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -25,
+            -26,
+            -32
+          ],
+          "actualTotalBarycentricArea": 0.5000000000000644,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.242493112258801,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:12",
+                "s:5",
+                "s:4",
+                "v:-19"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:12",
+                  "s:5"
+                ],
+                [
+                  "s:5",
+                  "s:4"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.2575068877411292,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:12",
+                "v:-25",
+                "v:-24",
+                "s:4",
+                "s:5"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:4",
+                  "s:5"
+                ],
+                [
+                  "s:5",
+                  "s:12"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:12": [
+              0.17253494577973355,
+              0.8274650542201151
+            ],
+            "s:4": [
+              0.40716095978940503,
+              -1.1754528463792693e-14
+            ],
+            "s:5": [
+              0.28760812665386165,
+              0.4453604858258845
+            ],
+            "v:-19": [
+              1.0,
+              0.0
+            ],
+            "v:-24": [
+              0.0,
+              0.0
+            ],
+            "v:-25": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -25,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -24,
+            -19,
+            -25
+          ],
+          "actualTotalBarycentricArea": 0.49999999999993017,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.04472196015929014,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:16",
+                "s:21",
+                "v:-20"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:16",
+                  "s:21"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.455278039840557,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:16",
+                "v:-21",
+                "v:-27",
+                "s:21"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:21",
+                  "s:16"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:16": [
+              0.4018528470765151,
+              -9.493099278370098e-14
+            ],
+            "s:21": [
+              4.007448864992572e-13,
+              0.22257878964722042
+            ],
+            "v:-20": [
+              0.0,
+              0.0
+            ],
+            "v:-21": [
+              1.0,
+              0.0
+            ],
+            "v:-27": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -21,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -20,
+            -21,
+            -27
+          ],
+          "actualTotalBarycentricArea": 0.4999999999998471,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.43583645321122993,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:18",
+                "s:21",
+                "v:-27",
+                "v:-26"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:18",
+                  "s:21"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.06416354678904347,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:18",
+                "v:-20",
+                "s:21"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:21",
+                  "s:18"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:18": [
+              -1.6346140006425916e-13,
+              0.5765468209314457
+            ],
+            "s:21": [
+              0.22257878964758993,
+              -3.8336767844117665e-13
+            ],
+            "v:-20": [
+              0.0,
+              0.0
+            ],
+            "v:-26": [
+              0.0,
+              1.0
+            ],
+            "v:-27": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -21,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -20,
+            -27,
+            -26
+          ],
+          "actualTotalBarycentricArea": 0.5000000000002734,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.46375045789390723,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:18",
+                "s:19",
+                "v:-19",
+                "v:-20"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:18",
+                  "s:19"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.03624954210616718,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:18",
+                "v:-26",
+                "s:19"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:19",
+                  "s:18"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:18": [
+              0.4234531790685124,
+              0.5765468209312788
+            ],
+            "s:19": [
+              -3.5765236339062916e-13,
+              0.8287907901136504
+            ],
+            "v:-19": [
+              0.0,
+              0.0
+            ],
+            "v:-20": [
+              1.0,
+              0.0
+            ],
+            "v:-26": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -20,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -19,
+            -20,
+            -26
+          ],
+          "actualTotalBarycentricArea": 0.5000000000000744,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.43844005370573214,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:11",
+                "s:12",
+                "v:-19",
+                "s:19",
+                "s:20"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:11",
+                  "s:12"
+                ],
+                [
+                  "s:19",
+                  "s:20"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.039338458577166446,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:11",
+                "v:-25",
+                "s:12"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:12",
+                  "s:11"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.022221487716990354,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:19",
+                "v:-26",
+                "s:20"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:20",
+                  "s:19"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:11": [
+              0.4560056908975449,
+              0.5439943091023272
+            ],
+            "s:12": [
+              -2.3247596010557196e-13,
+              0.8274650542203343
+            ],
+            "s:19": [
+              0.8287907901133204,
+              3.4184533224614784e-13
+            ],
+            "s:20": [
+              0.7404171454123809,
+              0.2595828545875859
+            ],
+            "v:-19": [
+              0.0,
+              0.0
+            ],
+            "v:-25": [
+              0.0,
+              1.0
+            ],
+            "v:-26": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -20,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -19,
+            -26,
+            -25
+          ],
+          "actualTotalBarycentricArea": 0.4999999999998889,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.09450013719913278,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:3",
+                "s:4",
+                "v:-24"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:3",
+                  "s:4"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.4054998628007851,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:3",
+                "v:-18",
+                "v:-19",
+                "s:4"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:4",
+                  "s:3"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:3": [
+              1.547388078652153e-13,
+              0.5358094388614998
+            ],
+            "s:4": [
+              0.40716095978939276,
+              0.5928390402105977
+            ],
+            "v:-18": [
+              0.0,
+              0.0
+            ],
+            "v:-19": [
+              1.0,
+              0.0
+            ],
+            "v:-24": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -19,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -18,
+            -19,
+            -24
+          ],
+          "actualTotalBarycentricArea": 0.49999999999991784,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.3291309563357768,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:2",
+                "s:3",
+                "v:-24",
+                "v:-17"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:2",
+                  "s:3"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.17086904366416067,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:2",
+                "v:-18",
+                "s:3"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:3",
+                  "s:2"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:2": [
+              0.3622021887961334,
+              1.995910599135456e-14
+            ],
+            "s:3": [
+              0.46419056113824536,
+              0.5358094388616496
+            ],
+            "v:-17": [
+              0.0,
+              0.0
+            ],
+            "v:-18": [
+              1.0,
+              0.0
+            ],
+            "v:-24": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -18,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -17,
+            -18,
+            -24
+          ],
+          "actualTotalBarycentricArea": 0.4999999999999375,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.1869388516420884,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:10",
+                "s:17",
+                "v:-15",
+                "s:8"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:10",
+                  "s:17"
+                ],
+                [
+                  "s:8",
+                  "s:10"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.3130611483579627,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:10",
+                "s:8",
+                "v:-16",
+                "v:-22",
+                "s:17"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:10",
+                  "s:8"
+                ],
+                [
+                  "s:17",
+                  "s:10"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:10": [
+              0.40849425325423483,
+              0.279122580006009
+            ],
+            "s:17": [
+              -9.359959056910429e-14,
+              0.2678743500251059
+            ],
+            "s:8": [
+              0.9474424129319269,
+              -8.642470906206493e-15
+            ],
+            "v:-15": [
+              0.0,
+              0.0
+            ],
+            "v:-16": [
+              1.0,
+              0.0
+            ],
+            "v:-22": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -16,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -15,
+            -16,
+            -22
+          ],
+          "actualTotalBarycentricArea": 0.5000000000000511,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.4651601162053173,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:14",
+                "s:17",
+                "v:-22",
+                "v:-21"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:14",
+                  "s:17"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.034839883794706004,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:14",
+                "v:-15",
+                "s:17"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:17",
+                  "s:14"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:14": [
+              -1.3345495368471704e-13,
+              0.2601210887974307
+            ],
+            "s:17": [
+              0.2678743500250191,
+              8.686167601596116e-14
+            ],
+            "v:-15": [
+              0.0,
+              0.0
+            ],
+            "v:-21": [
+              0.0,
+              1.0
+            ],
+            "v:-22": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -16,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -15,
+            -22,
+            -21
+          ],
+          "actualTotalBarycentricArea": 0.5000000000000233,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.37299445402788145,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:14",
+                "s:15",
+                "v:-14",
+                "v:-15"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:14",
+                  "s:15"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.1270055459720235,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:14",
+                "v:-21",
+                "s:15"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:15",
+                  "s:14"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:14": [
+              0.7398789112026009,
+              0.2601210887972969
+            ],
+            "s:15": [
+              8.781972833233562e-14,
+              0.6566855899011343
+            ],
+            "v:-14": [
+              0.0,
+              0.0
+            ],
+            "v:-15": [
+              1.0,
+              0.0
+            ],
+            "v:-21": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -15,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -14,
+            -15,
+            -21
+          ],
+          "actualTotalBarycentricArea": 0.49999999999990496,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.39732373152087086,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:15",
+                "s:16",
+                "v:-20",
+                "v:-14"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:15",
+                  "s:16"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.10267626847912156,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:15",
+                "v:-21",
+                "s:16"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:16",
+                  "s:15"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:15": [
+              0.6566855899012156,
+              -8.052259918027043e-14
+            ],
+            "s:16": [
+              0.40185284707641533,
+              0.598147152923489
+            ],
+            "v:-14": [
+              0.0,
+              0.0
+            ],
+            "v:-20": [
+              0.0,
+              1.0
+            ],
+            "v:-21": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -15,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -14,
+            -21,
+            -20
+          ],
+          "actualTotalBarycentricArea": 0.49999999999999245,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.057282546493392004,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:1",
+                "s:2",
+                "v:-17"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:1",
+                  "s:2"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.4427174535065277,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:1",
+                "v:-11",
+                "v:-18",
+                "s:2"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:2",
+                  "s:1"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:1": [
+              1.8145624674422635e-13,
+              0.6836985072684736
+            ],
+            "s:2": [
+              0.3622021887961542,
+              0.6377978112038667
+            ],
+            "v:-11": [
+              0.0,
+              0.0
+            ],
+            "v:-17": [
+              0.0,
+              1.0
+            ],
+            "v:-18": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -12,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -11,
+            -18,
+            -17
+          ],
+          "actualTotalBarycentricArea": 0.4999999999999197,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.043390979503421544,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:0",
+                "s:1",
+                "v:-17",
+                "s:9"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:0",
+                  "s:1"
+                ],
+                [
+                  "s:9",
+                  "s:0"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.4566090204968245,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:0",
+                "s:9",
+                "v:-10",
+                "v:-11",
+                "s:1"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:0",
+                  "s:9"
+                ],
+                [
+                  "s:1",
+                  "s:0"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:0": [
+              0.04133006727247628,
+              0.7199397730568511
+            ],
+            "s:1": [
+              0.31630149273164293,
+              0.6836985072686503
+            ],
+            "s:9": [
+              -1.9881076204996833e-13,
+              0.7272868425649971
+            ],
+            "v:-10": [
+              0.0,
+              0.0
+            ],
+            "v:-11": [
+              1.0,
+              0.0
+            ],
+            "v:-17": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -11,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -10,
+            -11,
+            -17
+          ],
+          "actualTotalBarycentricArea": 0.500000000000246,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.15962003973409372,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:6",
+                "s:9",
+                "v:-17",
+                "v:-16"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:6",
+                  "s:9"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.3403799602657657,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:6",
+                "v:-10",
+                "s:9"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:9",
+                  "s:6"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:6": [
+              8.425050825664015e-14,
+              0.9360267238312768
+            ],
+            "s:9": [
+              0.7272868425648087,
+              1.968433533922422e-13
+            ],
+            "v:-10": [
+              0.0,
+              0.0
+            ],
+            "v:-16": [
+              0.0,
+              1.0
+            ],
+            "v:-17": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -11,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -10,
+            -17,
+            -16
+          ],
+          "actualTotalBarycentricArea": 0.49999999999985945,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.49905074268074867,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:6",
+                "s:7",
+                "v:-9",
+                "v:-10"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:6",
+                  "s:7"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.0009492573192549439,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:6",
+                "v:-16",
+                "s:7"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:7",
+                  "s:6"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:6": [
+              0.06397327616852305,
+              0.9360267238313704
+            ],
+            "s:7": [
+              -1.1372761469315847e-13,
+              0.9703233169815877
+            ],
+            "v:-10": [
+              1.0,
+              0.0
+            ],
+            "v:-16": [
+              0.0,
+              1.0
+            ],
+            "v:-9": [
+              0.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -10,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -9,
+            -10,
+            -16
+          ],
+          "actualTotalBarycentricArea": 0.5000000000000037,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.4992201325741241,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:7",
+                "s:8",
+                "v:-15",
+                "v:-9"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:7",
+                  "s:8"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.0007798674258158583,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:7",
+                "v:-16",
+                "s:8"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:8",
+                  "s:7"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:7": [
+              0.9703233169814802,
+              1.0662709870560104e-13
+            ],
+            "s:8": [
+              0.9474424129319181,
+              0.052557587068068505
+            ],
+            "v:-15": [
+              0.0,
+              1.0
+            ],
+            "v:-16": [
+              1.0,
+              0.0
+            ],
+            "v:-9": [
+              0.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -10,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -9,
+            -16,
+            -15
+          ],
+          "actualTotalBarycentricArea": 0.49999999999994,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.0020838276547180683,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:0",
+                "s:1",
+                "s:2",
+                "s:3",
+                "s:4",
+                "s:5"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:0",
+                  "s:1"
+                ],
+                [
+                  "s:1",
+                  "s:2"
+                ],
+                [
+                  "s:2",
+                  "s:3"
+                ],
+                [
+                  "s:3",
+                  "s:4"
+                ],
+                [
+                  "s:4",
+                  "s:5"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.4979161723452663,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:0",
+                "v:42594",
+                "v:42595",
+                "v:42601",
+                "s:5",
+                "s:4",
+                "s:3",
+                "s:2",
+                "s:1"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:5",
+                  "s:4"
+                ],
+                [
+                  "s:4",
+                  "s:3"
+                ],
+                [
+                  "s:3",
+                  "s:2"
+                ],
+                [
+                  "s:2",
+                  "s:1"
+                ],
+                [
+                  "s:1",
+                  "s:0"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:0": [
+              1.1753592302874756e-14,
+              0.5372955846366511
+            ],
+            "s:1": [
+              0.09206316700002168,
+              0.5372464815265514
+            ],
+            "s:2": [
+              0.14418650376908074,
+              0.5400518906606457
+            ],
+            "s:3": [
+              0.2367188501524268,
+              0.545077613791894
+            ],
+            "s:4": [
+              0.10804236984846577,
+              0.5486812584018459
+            ],
+            "s:5": [
+              5.350515899069852e-14,
+              0.5519455069856023
+            ],
+            "v:42594": [
+              0.0,
+              0.0
+            ],
+            "v:42595": [
+              1.0,
+              0.0
+            ],
+            "v:42601": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "parent",
+            49123,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            42594,
+            42595,
+            42601
+          ],
+          "actualTotalBarycentricArea": 0.4999999999999844,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.009248822754943004,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:0",
+                "s:5",
+                "s:12",
+                "s:11",
+                "s:13",
+                "s:10",
+                "s:8",
+                "s:7",
+                "s:6",
+                "s:9"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:5",
+                  "s:12"
+                ],
+                [
+                  "s:12",
+                  "s:11"
+                ],
+                [
+                  "s:11",
+                  "s:13"
+                ],
+                [
+                  "s:10",
+                  "s:8"
+                ],
+                [
+                  "s:8",
+                  "s:7"
+                ],
+                [
+                  "s:7",
+                  "s:6"
+                ],
+                [
+                  "s:6",
+                  "s:9"
+                ],
+                [
+                  "s:9",
+                  "s:0"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.1446388521372035,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:0",
+                "s:9",
+                "s:6",
+                "s:7",
+                "s:8",
+                "s:10",
+                "v:42594"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:0",
+                  "s:9"
+                ],
+                [
+                  "s:9",
+                  "s:6"
+                ],
+                [
+                  "s:6",
+                  "s:7"
+                ],
+                [
+                  "s:7",
+                  "s:8"
+                ],
+                [
+                  "s:8",
+                  "s:10"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.34611232510874035,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:11",
+                "s:12",
+                "s:5",
+                "v:42601",
+                "v:42600",
+                "s:13"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:11",
+                  "s:12"
+                ],
+                [
+                  "s:12",
+                  "s:5"
+                ],
+                [
+                  "s:13",
+                  "s:11"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:0": [
+              0.5372955846370713,
+              0.0
+            ],
+            "s:10": [
+              -1.1998776241384292e-12,
+              0.5401974258058617
+            ],
+            "s:11": [
+              0.15027695284865986,
+              0.4050108919618577
+            ],
+            "s:12": [
+              0.43827696977588065,
+              0.11642665299360973
+            ],
+            "s:13": [
+              -1.1998776241384292e-12,
+              0.5556639017143665
+            ],
+            "s:5": [
+              0.5519455069861069,
+              -1.1998776241384292e-12
+            ],
+            "s:6": [
+              0.12765176769375558,
+              0.41004517289490755
+            ],
+            "s:7": [
+              0.11671816382153713,
+              0.42121343950380646
+            ],
+            "s:8": [
+              0.10724273513241532,
+              0.43089438866543656
+            ],
+            "s:9": [
+              0.5201157688321918,
+              0.01719653315267243
+            ],
+            "v:42594": [
+              0.0,
+              0.0
+            ],
+            "v:42600": [
+              0.0,
+              1.0
+            ],
+            "v:42601": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "parent",
+            49123,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            42594,
+            42601,
+            42600
+          ],
+          "actualTotalBarycentricArea": 0.5000000000008868,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.0029051437689182474,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:10",
+                "s:13",
+                "s:20",
+                "s:19",
+                "s:18",
+                "s:21",
+                "s:16",
+                "s:15",
+                "s:14",
+                "s:17"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:13",
+                  "s:20"
+                ],
+                [
+                  "s:20",
+                  "s:19"
+                ],
+                [
+                  "s:19",
+                  "s:18"
+                ],
+                [
+                  "s:18",
+                  "s:21"
+                ],
+                [
+                  "s:21",
+                  "s:16"
+                ],
+                [
+                  "s:16",
+                  "s:15"
+                ],
+                [
+                  "s:15",
+                  "s:14"
+                ],
+                [
+                  "s:14",
+                  "s:17"
+                ],
+                [
+                  "s:17",
+                  "s:10"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.49709485623107824,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:10",
+                "s:17",
+                "s:14",
+                "s:15",
+                "s:16",
+                "s:21",
+                "s:18",
+                "s:19",
+                "s:20",
+                "s:13",
+                "v:42600",
+                "v:42599",
+                "v:42594"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:10",
+                  "s:17"
+                ],
+                [
+                  "s:17",
+                  "s:14"
+                ],
+                [
+                  "s:14",
+                  "s:15"
+                ],
+                [
+                  "s:15",
+                  "s:16"
+                ],
+                [
+                  "s:16",
+                  "s:21"
+                ],
+                [
+                  "s:21",
+                  "s:18"
+                ],
+                [
+                  "s:18",
+                  "s:19"
+                ],
+                [
+                  "s:19",
+                  "s:20"
+                ],
+                [
+                  "s:20",
+                  "s:13"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:10": [
+              0.45980257419488013,
+              0.5401974258051598
+            ],
+            "s:13": [
+              0.4443360982858884,
+              0.555663901714048
+            ],
+            "s:14": [
+              0.18694048994059864,
+              0.5409526080873931
+            ],
+            "s:15": [
+              0.21194215197442032,
+              0.5442783918711821
+            ],
+            "s:16": [
+              0.2339316038880862,
+              0.5471902548424694
+            ],
+            "s:17": [
+              0.29788719268039504,
+              0.540644722377217
+            ],
+            "s:18": [
+              0.26944690628430956,
+              0.5519494214456082
+            ],
+            "s:19": [
+              0.3580541648609178,
+              0.5537850001440359
+            ],
+            "s:20": [
+              0.4146481765890617,
+              0.554969720840925
+            ],
+            "s:21": [
+              0.24841422358524787,
+              0.5490963261320418
+            ],
+            "v:42594": [
+              1.0,
+              0.0
+            ],
+            "v:42599": [
+              0.0,
+              0.0
+            ],
+            "v:42600": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "parent",
+            49128,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            42599,
+            42594,
+            42600
+          ],
+          "actualTotalBarycentricArea": 0.4999999999999965,
+          "held": false
+        }
+      ],
+      "actualSeamXYZ": [
+        [
+          -8.471936762277684,
+          2.0115348946746283,
+          7.133739400956247
+        ],
+        [
+          -8.472145605909908,
+          2.0116892608281707,
+          7.13414721307257
+        ],
+        [
+          -8.473324260456392,
+          2.011626246200028,
+          7.133869609860843
+        ],
+        [
+          -8.4754336679178,
+          2.0115119688008547,
+          7.133368644548186
+        ],
+        [
+          -8.476464852339568,
+          2.0111085415972556,
+          7.132164195504637
+        ],
+        [
+          -8.477419934861256,
+          2.01075714636183,
+          7.131110087667082
+        ],
+        [
+          -8.471331082993487,
+          2.010911224176763,
+          7.13231003410278
+        ],
+        [
+          -8.471398324388462,
+          2.010882359826214,
+          7.132230948476359
+        ],
+        [
+          -8.471457400216154,
+          2.0108572274998036,
+          7.13216201651822
+        ],
+        [
+          -8.471911318255229,
+          2.0115087451852927,
+          7.1336794765639215
+        ],
+        [
+          -8.472027035050237,
+          2.0105872804068183,
+          7.13143042591509
+        ],
+        [
+          -8.477924286658881,
+          2.0099847378009796,
+          7.129169548877715
+        ],
+        [
+          -8.478237615371421,
+          2.010439688394488,
+          7.130229675437991
+        ],
+        [
+          -8.477787315567573,
+          2.009743461659198,
+          7.128603363462473
+        ],
+        [
+          -8.472132091088023,
+          2.0114877448062813,
+          7.130233753002196
+        ],
+        [
+          -8.473389077730122,
+          2.0112082657094525,
+          7.129736053077156
+        ],
+        [
+          -8.474489686570356,
+          2.0109632258961883,
+          7.129300682862455
+        ],
+        [
+          -8.472089066801885,
+          2.011121660666359,
+          7.13072047225064
+        ],
+        [
+          -8.476288253559913,
+          2.0105642000007746,
+          7.12858746002473
+        ],
+        [
+          -8.477030455903328,
+          2.0101510640321956,
+          7.128603810242206
+        ],
+        [
+          -8.47750910348217,
+          2.00988647641527,
+          7.128612048323373
+        ],
+        [
+          -8.475210189547493,
+          2.010802519159613,
+          7.129016039267836
+        ]
+      ],
+      "actualTransverseHolds": [],
+      "actualUnpairedSeamEdges": [],
+      "fan": 0,
+      "held": false
+    },
+    {
+      "actualFrame": 506,
+      "actualMeasurableSeamEdgeCount": 22,
+      "actualOriginalSourceUnchanged": true,
+      "actualPartitions": [
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.47754226815451406,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:14",
+                "s:17",
+                "s:21",
+                "v:-26",
+                "v:-31",
+                "v:-25"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:14",
+                  "s:17"
+                ],
+                [
+                  "s:17",
+                  "s:21"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.022457731845546038,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:14",
+                "s:21",
+                "s:17"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:21",
+                  "s:17"
+                ],
+                [
+                  "s:17",
+                  "s:14"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:14": [
+              -1.4507231762029326e-13,
+              0.6212763823693452
+            ],
+            "s:17": [
+              0.12082231007467238,
+              0.17801247042424123
+            ],
+            "s:21": [
+              -1.8204235985256153e-14,
+              0.24952828664650184
+            ],
+            "v:-25": [
+              0.0,
+              1.0
+            ],
+            "v:-26": [
+              0.0,
+              0.0
+            ],
+            "v:-31": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -26,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -26,
+            -31,
+            -25
+          ],
+          "actualTotalBarycentricArea": 0.5000000000000601,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.16024482659526362,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:16",
+                "s:8",
+                "s:9",
+                "v:-19"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:16",
+                  "s:8"
+                ],
+                [
+                  "s:8",
+                  "s:9"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.3397551734048374,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:16",
+                "v:-25",
+                "v:-30",
+                "s:9",
+                "s:8"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:9",
+                  "s:8"
+                ],
+                [
+                  "s:8",
+                  "s:16"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:16": [
+              0.8918365105781482,
+              -9.895374046299405e-14
+            ],
+            "s:8": [
+              0.07913028923937938,
+              0.3275406000111746
+            ],
+            "s:9": [
+              -1.0306610370301457e-13,
+              0.358610939965134
+            ],
+            "v:-19": [
+              0.0,
+              0.0
+            ],
+            "v:-25": [
+              1.0,
+              0.0
+            ],
+            "v:-30": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -25,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -19,
+            -25,
+            -30
+          ],
+          "actualTotalBarycentricArea": 0.500000000000101,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.3853962857601855,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:6",
+                "s:9",
+                "v:-30",
+                "v:-24"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:6",
+                  "s:9"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.11460371423980628,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:6",
+                "v:-19",
+                "s:9"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:9",
+                  "s:6"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:6": [
+              -9.495325657123976e-14,
+              0.6391534750779299
+            ],
+            "s:9": [
+              0.3586109399650312,
+              1.1137598962601394e-13
+            ],
+            "v:-19": [
+              0.0,
+              0.0
+            ],
+            "v:-24": [
+              0.0,
+              1.0
+            ],
+            "v:-30": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -25,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -19,
+            -30,
+            -24
+          ],
+          "actualTotalBarycentricArea": 0.4999999999999918,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.1556610198443959,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:19",
+                "s:20",
+                "v:-20"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:19",
+                  "s:20"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.3443389801555078,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:19",
+                "v:-21",
+                "v:-26",
+                "s:20"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:20",
+                  "s:19"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:19": [
+              -4.5580930619660423e-14,
+              0.526608818850736
+            ],
+            "s:20": [
+              0.6576422461714585,
+              0.34235775382830325
+            ],
+            "v:-20": [
+              0.0,
+              1.0
+            ],
+            "v:-21": [
+              0.0,
+              0.0
+            ],
+            "v:-26": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -21,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -21,
+            -26,
+            -20
+          ],
+          "actualTotalBarycentricArea": 0.4999999999999037,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.4415382909291067,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:14",
+                "s:15",
+                "v:-20",
+                "s:20",
+                "s:21"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:14",
+                  "s:15"
+                ],
+                [
+                  "s:20",
+                  "s:21"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.0157477372045724,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:14",
+                "v:-25",
+                "s:15"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:15",
+                  "s:14"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.04271397186648827,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:20",
+                "v:-26",
+                "s:21"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:21",
+                  "s:20"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:14": [
+              0.37872361763070855,
+              0.6212763823691807
+            ],
+            "s:15": [
+              -1.1370365116064963e-13,
+              0.9168378391447114
+            ],
+            "s:20": [
+              0.657642246171758,
+              -3.111954732093326e-13
+            ],
+            "s:21": [
+              0.7504717133535077,
+              0.24952828664648088
+            ],
+            "v:-20": [
+              0.0,
+              0.0
+            ],
+            "v:-25": [
+              0.0,
+              1.0
+            ],
+            "v:-26": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -20,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -20,
+            -26,
+            -25
+          ],
+          "actualTotalBarycentricArea": 0.5000000000001673,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.49550244524682696,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:15",
+                "s:16",
+                "v:-19",
+                "v:-20"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:15",
+                  "s:16"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.0044975547529763,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:15",
+                "v:-25",
+                "s:16"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:16",
+                  "s:15"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:15": [
+              0.9168378391445935,
+              1.2845438561552089e-13
+            ],
+            "s:16": [
+              0.8918365105780708,
+              0.10816348942166418
+            ],
+            "v:-19": [
+              0.0,
+              1.0
+            ],
+            "v:-20": [
+              0.0,
+              0.0
+            ],
+            "v:-25": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -20,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -20,
+            -25,
+            -19
+          ],
+          "actualTotalBarycentricArea": 0.49999999999980327,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.4632210009676445,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:6",
+                "s:7",
+                "v:-13",
+                "v:-19"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:6",
+                  "s:7"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.036778999032134274,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:6",
+                "v:-24",
+                "s:7"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:7",
+                  "s:6"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:6": [
+              0.36084652492208386,
+              0.6391534750778279
+            ],
+            "s:7": [
+              3.541866489907066e-13,
+              0.7961515686474203
+            ],
+            "v:-13": [
+              0.0,
+              0.0
+            ],
+            "v:-19": [
+              1.0,
+              0.0
+            ],
+            "v:-24": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -19,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -13,
+            -19,
+            -24
+          ],
+          "actualTotalBarycentricArea": 0.4999999999997788,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.04374343892464411,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:4",
+                "s:7",
+                "v:-24"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:4",
+                  "s:7"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.45625656107549584,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:4",
+                "v:-18",
+                "v:-13",
+                "s:7"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:7",
+                  "s:4"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:4": [
+              0.5708238848403072,
+              0.4291761151595909
+            ],
+            "s:7": [
+              0.7961515686477753,
+              -3.8182652726932686e-13
+            ],
+            "v:-13": [
+              0.0,
+              0.0
+            ],
+            "v:-18": [
+              0.0,
+              1.0
+            ],
+            "v:-24": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -19,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -13,
+            -24,
+            -18
+          ],
+          "actualTotalBarycentricArea": 0.5000000000001399,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.08707322170307982,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:4",
+                "s:5",
+                "v:-18"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:4",
+                  "s:5"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.4129267782967586,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:4",
+                "v:-24",
+                "v:-23",
+                "s:5"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:5",
+                  "s:4"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:4": [
+              0.5708238848403137,
+              -1.2003092360327025e-14
+            ],
+            "s:5": [
+              3.3516327129220847e-13,
+              0.3050791111427943
+            ],
+            "v:-18": [
+              0.0,
+              0.0
+            ],
+            "v:-23": [
+              0.0,
+              1.0
+            ],
+            "v:-24": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -18,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -18,
+            -24,
+            -23
+          ],
+          "actualTotalBarycentricArea": 0.49999999999983846,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.39323345311171554,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:2",
+                "s:5",
+                "v:-23",
+                "v:-17"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:2",
+                  "s:5"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.10676654688839764,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:2",
+                "v:-18",
+                "s:5"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:5",
+                  "s:2"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:2": [
+              1.3653068471175918e-13,
+              0.6999269565742691
+            ],
+            "s:5": [
+              0.3050791111431316,
+              -3.628699388004886e-13
+            ],
+            "v:-17": [
+              0.0,
+              1.0
+            ],
+            "v:-18": [
+              0.0,
+              0.0
+            ],
+            "v:-23": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -18,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -18,
+            -23,
+            -17
+          ],
+          "actualTotalBarycentricArea": 0.5000000000001131,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.2639977148233422,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:11",
+                "s:13",
+                "s:18",
+                "v:-15"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:11",
+                  "s:13"
+                ],
+                [
+                  "s:13",
+                  "s:18"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.23600228517654698,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:11",
+                "v:-16",
+                "v:-21",
+                "s:18",
+                "s:13"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:18",
+                  "s:13"
+                ],
+                [
+                  "s:13",
+                  "s:11"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:11": [
+              1.8951630891045784e-13,
+              0.040200085189714095
+            ],
+            "s:13": [
+              0.2790733224854557,
+              0.012136429333655895
+            ],
+            "s:18": [
+              0.36702096165567866,
+              0.6329790383442893
+            ],
+            "v:-15": [
+              0.0,
+              1.0
+            ],
+            "v:-16": [
+              0.0,
+              0.0
+            ],
+            "v:-21": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -16,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -16,
+            -21,
+            -15
+          ],
+          "actualTotalBarycentricArea": 0.4999999999998892,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.3333338281299718,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:18",
+                "s:19",
+                "v:-20",
+                "v:-15"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:18",
+                  "s:19"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.16666617186987281,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:18",
+                "v:-21",
+                "s:19"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:19",
+                  "s:18"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:18": [
+              0.36702096165541404,
+              2.6595028793390365e-13
+            ],
+            "s:19": [
+              0.473391181149269,
+              0.5266088188506862
+            ],
+            "v:-15": [
+              0.0,
+              0.0
+            ],
+            "v:-20": [
+              0.0,
+              1.0
+            ],
+            "v:-21": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -15,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -15,
+            -21,
+            -20
+          ],
+          "actualTotalBarycentricArea": 0.4999999999998446,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.47933516469587945,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:2",
+                "s:3",
+                "v:-12",
+                "v:-18"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:2",
+                  "s:3"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.020664835304026352,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:2",
+                "v:-17",
+                "s:3"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:3",
+                  "s:2"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:2": [
+              0.3000730434257162,
+              0.6999269565744208
+            ],
+            "s:3": [
+              3.255083265900179e-13,
+              0.8622679660381367
+            ],
+            "v:-12": [
+              0.0,
+              0.0
+            ],
+            "v:-17": [
+              0.0,
+              1.0
+            ],
+            "v:-18": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -12,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -12,
+            -18,
+            -17
+          ],
+          "actualTotalBarycentricArea": 0.4999999999999058,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.017523173988289675,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:1",
+                "s:3",
+                "v:-17"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:1",
+                  "s:3"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.48247682601180847,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:1",
+                "v:-11",
+                "v:-12",
+                "s:3"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:3",
+                  "s:1"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:1": [
+              0.7455468639466906,
+              0.2544531360531446
+            ],
+            "s:3": [
+              0.8622679660384782,
+              -3.610923674289287e-13
+            ],
+            "v:-11": [
+              0.0,
+              1.0
+            ],
+            "v:-12": [
+              0.0,
+              0.0
+            ],
+            "v:-17": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -12,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -12,
+            -17,
+            -11
+          ],
+          "actualTotalBarycentricArea": 0.5000000000000981,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.14523791875717373,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:0",
+                "s:1",
+                "v:-17",
+                "v:-16",
+                "s:12"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:0",
+                  "s:1"
+                ],
+                [
+                  "s:12",
+                  "s:0"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.3547620812430436,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:0",
+                "s:12",
+                "v:-11",
+                "s:1"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:0",
+                  "s:12"
+                ],
+                [
+                  "s:1",
+                  "s:0"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:0": [
+              0.6749546428228889,
+              0.09685200175345382
+            ],
+            "s:1": [
+              0.7455468639467322,
+              -4.943426141751645e-14
+            ],
+            "s:12": [
+              -3.8512323515884655e-13,
+              0.9442359765780591
+            ],
+            "v:-11": [
+              0.0,
+              0.0
+            ],
+            "v:-16": [
+              0.0,
+              1.0
+            ],
+            "v:-17": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -11,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -11,
+            -17,
+            -16
+          ],
+          "actualTotalBarycentricArea": 0.5000000000002174,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.0013058813648237355,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:10",
+                "s:12",
+                "v:-16"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:10",
+                  "s:12"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.4986941186347728,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:10",
+                "v:-10",
+                "v:-11",
+                "s:12"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:12",
+                  "s:10"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:10": [
+              0.9531640192116733,
+              0.046835980787943925
+            ],
+            "s:12": [
+              0.9442359765776565,
+              4.2410391125434937e-13
+            ],
+            "v:-10": [
+              0.0,
+              1.0
+            ],
+            "v:-11": [
+              0.0,
+              0.0
+            ],
+            "v:-16": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -11,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            -11,
+            -16,
+            -10
+          ],
+          "actualTotalBarycentricArea": 0.49999999999959654,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.4990585947913313,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:10",
+                "s:11",
+                "v:-15",
+                "v:-10"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:10",
+                  "s:11"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.0009414052088220284,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:10",
+                "v:-16",
+                "s:11"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:11",
+                  "s:10"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:10": [
+              0.9531640192117597,
+              -8.796533764301144e-14
+            ],
+            "s:11": [
+              0.9597999148103027,
+              0.040200085189916
+            ],
+            "v:-10": [
+              0.0,
+              0.0
+            ],
+            "v:-15": [
+              0.0,
+              1.0
+            ],
+            "v:-16": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "child",
+            -10,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            -10,
+            -16,
+            -15
+          ],
+          "actualTotalBarycentricArea": 0.5000000000001533,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.001989959356390585,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:0",
+                "s:1",
+                "s:3",
+                "s:2",
+                "s:5",
+                "s:4",
+                "s:7",
+                "s:6",
+                "s:9",
+                "s:8"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:0",
+                  "s:1"
+                ],
+                [
+                  "s:1",
+                  "s:3"
+                ],
+                [
+                  "s:3",
+                  "s:2"
+                ],
+                [
+                  "s:2",
+                  "s:5"
+                ],
+                [
+                  "s:5",
+                  "s:4"
+                ],
+                [
+                  "s:4",
+                  "s:7"
+                ],
+                [
+                  "s:7",
+                  "s:6"
+                ],
+                [
+                  "s:6",
+                  "s:9"
+                ],
+                [
+                  "s:9",
+                  "s:8"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.49801004064300075,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:0",
+                "v:42595",
+                "v:42601",
+                "v:42600",
+                "s:8",
+                "s:9",
+                "s:6",
+                "s:7",
+                "s:4",
+                "s:5",
+                "s:2",
+                "s:3",
+                "s:1"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:8",
+                  "s:9"
+                ],
+                [
+                  "s:9",
+                  "s:6"
+                ],
+                [
+                  "s:6",
+                  "s:7"
+                ],
+                [
+                  "s:7",
+                  "s:4"
+                ],
+                [
+                  "s:4",
+                  "s:5"
+                ],
+                [
+                  "s:5",
+                  "s:2"
+                ],
+                [
+                  "s:2",
+                  "s:3"
+                ],
+                [
+                  "s:3",
+                  "s:1"
+                ],
+                [
+                  "s:1",
+                  "s:0"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:0": [
+              1.2003615190399048e-12,
+              0.537571817891243
+            ],
+            "s:1": [
+              0.05146171540577145,
+              0.48605971572743295
+            ],
+            "s:2": [
+              0.11342186677218753,
+              0.4263900035975581
+            ],
+            "s:3": [
+              0.07854845687152952,
+              0.45996544231237185
+            ],
+            "s:4": [
+              0.25920186669862494,
+              0.2860431542401648
+            ],
+            "s:5": [
+              0.1909250895660049,
+              0.3517714269774352
+            ],
+            "s:6": [
+              0.1171727588404043,
+              0.4313510348676097
+            ],
+            "s:7": [
+              0.1846233841746468,
+              0.3623422404031725
+            ],
+            "s:8": [
+              1.2003615190399048e-12,
+              0.5514686391402281
+            ],
+            "s:9": [
+              0.013871608189438604,
+              0.53725072878919
+            ],
+            "v:42595": [
+              0.0,
+              0.0
+            ],
+            "v:42600": [
+              0.0,
+              1.0
+            ],
+            "v:42601": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "parent",
+            49123,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            42595,
+            42601,
+            42600
+          ],
+          "actualTotalBarycentricArea": 0.4999999999993913,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.3932546909106235,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:0",
+                "s:12",
+                "s:10",
+                "s:11",
+                "s:13",
+                "v:42594",
+                "v:42595"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:0",
+                  "s:12"
+                ],
+                [
+                  "s:12",
+                  "s:10"
+                ],
+                [
+                  "s:10",
+                  "s:11"
+                ],
+                [
+                  "s:11",
+                  "s:13"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.0076454426972826645,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:0",
+                "s:8",
+                "s:16",
+                "s:15",
+                "s:14",
+                "s:17",
+                "s:13",
+                "s:11",
+                "s:10",
+                "s:12"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:8",
+                  "s:16"
+                ],
+                [
+                  "s:16",
+                  "s:15"
+                ],
+                [
+                  "s:15",
+                  "s:14"
+                ],
+                [
+                  "s:14",
+                  "s:17"
+                ],
+                [
+                  "s:13",
+                  "s:11"
+                ],
+                [
+                  "s:11",
+                  "s:10"
+                ],
+                [
+                  "s:10",
+                  "s:12"
+                ],
+                [
+                  "s:12",
+                  "s:0"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.09909986639207889,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:14",
+                "s:15",
+                "s:16",
+                "s:8",
+                "v:42600",
+                "s:17"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:14",
+                  "s:15"
+                ],
+                [
+                  "s:15",
+                  "s:16"
+                ],
+                [
+                  "s:16",
+                  "s:8"
+                ],
+                [
+                  "s:17",
+                  "s:14"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:0": [
+              0.5375718178910306,
+              1.0730579903067333e-13
+            ],
+            "s:10": [
+              0.5377694252102376,
+              0.3652409985761554
+            ],
+            "s:11": [
+              0.5380972471190667,
+              0.37677392803495235
+            ],
+            "s:12": [
+              0.5377578265311121,
+              0.3435763762304627
+            ],
+            "s:13": [
+              0.5401989231377273,
+              0.45980107686232974
+            ],
+            "s:14": [
+              0.5553304223130731,
+              0.2931417601614683
+            ],
+            "s:15": [
+              0.5550828549077583,
+              0.1482094859055501
+            ],
+            "s:16": [
+              0.5550153235183549,
+              0.11140458046481573
+            ],
+            "s:17": [
+              0.5556816033932253,
+              0.44431839660674505
+            ],
+            "s:8": [
+              0.5514686391410929,
+              -2.433287781900866e-14
+            ],
+            "v:42594": [
+              0.0,
+              1.0
+            ],
+            "v:42595": [
+              0.0,
+              0.0
+            ],
+            "v:42600": [
+              1.0,
+              0.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "parent",
+            49123,
+            1
+          ],
+          "actualOriginalTriangleVertices": [
+            42595,
+            42600,
+            42594
+          ],
+          "actualTotalBarycentricArea": 0.49999999999998507,
+          "held": false
+        },
+        {
+          "actualChartRegions": [
+            {
+              "actualBarycentricArea": 0.0034611945361033986,
+              "actualOutside": false,
+              "actualRegionVertices": [
+                "s:13",
+                "s:17",
+                "s:21",
+                "s:20",
+                "s:19",
+                "s:18"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:17",
+                  "s:21"
+                ],
+                [
+                  "s:21",
+                  "s:20"
+                ],
+                [
+                  "s:20",
+                  "s:19"
+                ],
+                [
+                  "s:19",
+                  "s:18"
+                ],
+                [
+                  "s:18",
+                  "s:13"
+                ]
+              ]
+            },
+            {
+              "actualBarycentricArea": 0.4965388054636212,
+              "actualOutside": true,
+              "actualRegionVertices": [
+                "s:13",
+                "s:18",
+                "s:19",
+                "s:20",
+                "s:21",
+                "s:17",
+                "v:42600",
+                "v:42605",
+                "v:42594"
+              ],
+              "actualSeamBoundaryEdges": [
+                [
+                  "s:13",
+                  "s:18"
+                ],
+                [
+                  "s:18",
+                  "s:19"
+                ],
+                [
+                  "s:19",
+                  "s:20"
+                ],
+                [
+                  "s:20",
+                  "s:21"
+                ],
+                [
+                  "s:21",
+                  "s:17"
+                ]
+              ]
+            }
+          ],
+          "actualHolds": [],
+          "actualMaterialChartXY": {
+            "s:13": [
+              0.540198923136379,
+              0.0
+            ],
+            "s:17": [
+              0.5556816033922135,
+              1.1978379753410336e-12
+            ],
+            "s:18": [
+              0.21873385303527632,
+              0.32336084792029407
+            ],
+            "s:19": [
+              0.2797184135795069,
+              0.2676712195317107
+            ],
+            "s:20": [
+              0.3412854672095614,
+              0.21149089663565532
+            ],
+            "s:21": [
+              0.5122451720441594,
+              0.04277481400270411
+            ],
+            "v:42594": [
+              0.0,
+              0.0
+            ],
+            "v:42600": [
+              1.0,
+              0.0
+            ],
+            "v:42605": [
+              0.0,
+              1.0
+            ]
+          },
+          "actualOriginalSourceTriangle": [
+            "parent",
+            49128,
+            0
+          ],
+          "actualOriginalTriangleVertices": [
+            42594,
+            42600,
+            42605
+          ],
+          "actualTotalBarycentricArea": 0.4999999999997246,
+          "held": false
+        }
+      ],
+      "actualSeamXYZ": [
+        [
+          -8.472190485985418,
+          2.011492806776417,
+          7.133914502727127
+        ],
+        [
+          -8.472266711701609,
+          2.011571236919192,
+          7.13409427987267
+        ],
+        [
+          -8.47322832246699,
+          2.0115335201583706,
+          7.1338707925935765
+        ],
+        [
+          -8.472683826652586,
+          2.0115552447756153,
+          7.133998231444518
+        ],
+        [
+          -8.475507155066486,
+          2.0114422957833105,
+          7.133336700554924
+        ],
+        [
+          -8.474438423944438,
+          2.0114852382188038,
+          7.133587567782322
+        ],
+        [
+          -8.4764583735221,
+          2.0110493649053525,
+          7.1322530299017854
+        ],
+        [
+          -8.4760062421796,
+          2.011236029950959,
+          7.132767870491375
+        ],
+        [
+          -8.477331870907207,
+          2.010711717239076,
+          7.131314123453261
+        ],
+        [
+          -8.477229321695429,
+          2.0107515592335043,
+          7.131424841512155
+        ],
+        [
+          -8.471362139808411,
+          2.0108796272124096,
+          7.132294581757994
+        ],
+        [
+          -8.471454959031693,
+          2.0108421903594995,
+          7.132183256174863
+        ],
+        [
+          -8.471411319315715,
+          2.010915991659743,
+          7.132390645994712
+        ],
+        [
+          -8.472027592711573,
+          2.0105871987154686,
+          7.131430152222963
+        ],
+        [
+          -8.47803710284885,
+          2.0100114380041156,
+          7.12932103644266
+        ],
+        [
+          -8.478303219397919,
+          2.0102642630004732,
+          7.129995493917323
+        ],
+        [
+          -8.478369073440044,
+          2.010328728858196,
+          7.130167641884366
+        ],
+        [
+          -8.477793908319425,
+          2.0097424958924104,
+          7.128600127835117
+        ],
+        [
+          -8.472332446013827,
+          2.0112730700265713,
+          7.1301105336556505
+        ],
+        [
+          -8.4743735679468,
+          2.010848255092252,
+          7.129310279599687
+        ],
+        [
+          -8.476449487841938,
+          2.0104172340679343,
+          7.128494722662952
+        ],
+        [
+          -8.477494425847384,
+          2.0098830026600365,
+          7.128592339457532
+        ]
+      ],
+      "actualTransverseHolds": [],
+      "actualUnpairedSeamEdges": [],
+      "fan": 1,
+      "held": false
+    }
+  ],
+  "kind": "Actual mature primary branch measured ancestor/exact curved new root material-chart partition. Source only, no completed whole local union or native.",
+  "priorEarlyCopperAndDistalHoldsUnchanged": true
+}

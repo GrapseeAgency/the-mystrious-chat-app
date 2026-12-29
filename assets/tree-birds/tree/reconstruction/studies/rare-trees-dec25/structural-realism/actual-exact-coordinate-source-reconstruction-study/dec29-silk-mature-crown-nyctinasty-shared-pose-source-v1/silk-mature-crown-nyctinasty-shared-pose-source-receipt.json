@@ -1,0 +1,108 @@
+{
+  "scope": "Actual mature donor physical day/night hinge discrete pose partition, exact existing root/seam/geometry and corrected lower face material. Actual existing mature seasonal gates and actor IDs immutable. Generic illustrative dawn/dusk hours, not measured exact species circadian calendar. Old source donor same-pinna near-neighbor local checked, cross-pinna and whole crown/continuous between-pose contacts, native/optical remain held.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-bipinnate-leaf-donors-v5/fresh-silk-mature-bipinnate-leaf-donors.npz": "43cd810e756e7b5c5f3bad2173a645c23fb18a4465e082d4bf8e337295f76f85",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-leaf-instancing-partition-v1/fresh-silk-mature-leaf-instancing-partition-source.npz": "0cf2581967b60fd42c3dcbe01844de931ae2411f63897e6aed592a231093b83a",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-fresh-adult-nonterminal-canopy-recovery-v1/fresh-silk-adult-nonterminal-canopy-recovery.npz": "ad700a65fc7444913b0e5d035188068df70ca4a44bd9be68d4bbc6639e122e7d",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-actual-bipinnate-surface-material-v1/silk-mature-actual-bipinnate-surface-material.npz": "bdd770b5c17c0e79eee166e2e3d493436398f23c5ddafe2aa8725cad4b33a90d",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-nyctinastic-leaflet-motion-v1/fresh-silk-mature-nyctinastic-leaflet-motion.npz": "b3eb789e16ebaef211d2d8fdc1f8a0cde80d8d3e1f8eac7146bd09f3b451ed13",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-nyctinastic-leaflet-motion-v1/fresh-silk-mature-nyctinastic-leaflet-motion-receipt.json": "47285bdb33fec1bdeebe57e7b5cf8fe5e01dc31fbe4cf28774ce403920b3b26b"
+  },
+  "actual_source_partition_pass": true,
+  "actual_source_actor_count": 2850,
+  "actual_source_seasonal_gates_exact": true,
+  "actual_rows": [
+    {
+      "variant": 2,
+      "actual_source_donor_poses": [
+        0,
+        20,
+        40
+      ],
+      "actual_old_exact_root_and_seam_unchanged": true,
+      "actual_original_open_pose_exact": true,
+      "actual_distal_source_vertex_count": 34507,
+      "actual_lower_material_face_count": 10240
+    },
+    {
+      "variant": 3,
+      "actual_source_donor_poses": [
+        0,
+        20,
+        40
+      ],
+      "actual_old_exact_root_and_seam_unchanged": true,
+      "actual_original_open_pose_exact": true,
+      "actual_distal_source_vertex_count": 51587,
+      "actual_lower_material_face_count": 15360
+    },
+    {
+      "variant": 4,
+      "actual_source_donor_poses": [
+        0,
+        20,
+        40
+      ],
+      "actual_old_exact_root_and_seam_unchanged": true,
+      "actual_original_open_pose_exact": true,
+      "actual_distal_source_vertex_count": 32811,
+      "actual_lower_material_face_count": 9728
+    },
+    {
+      "variant": 5,
+      "actual_source_donor_poses": [
+        0,
+        20,
+        40
+      ],
+      "actual_old_exact_root_and_seam_unchanged": true,
+      "actual_original_open_pose_exact": true,
+      "actual_distal_source_vertex_count": 46439,
+      "actual_lower_material_face_count": 13824
+    },
+    {
+      "variant": 6,
+      "actual_source_donor_poses": [
+        0,
+        20,
+        40
+      ],
+      "actual_old_exact_root_and_seam_unchanged": true,
+      "actual_original_open_pose_exact": true,
+      "actual_distal_source_vertex_count": 38807,
+      "actual_lower_material_face_count": 11520
+    }
+  ],
+  "actual_archive_sha256": "0f087fd097c5c6ff236347c4ecf0a66df024f960195e51c50a80d6a965481013",
+  "actual_archive_bytes": 7411312,
+  "actual_array_hashes": {
+    "donor_2_distal_pose_vertices": "9ae2db54377be2ec3e757e24b46c9f2500e7e7d993c124d2d93ec9178e20f15b",
+    "donor_2_angles_deg": "ccddb99406fc288bb68d902c01b251942e153d9eaa83e002352c58206ff97578",
+    "donor_2_distal_triangles": "ccbac6cb0a61659131af042339b3b529eda53348c02bc90408d0287b75534ad8",
+    "donor_2_distal_material_indices": "519cfd082b8316a0bd862c4a30ce098b8be6101021bba94e3247f9f16c7409cc",
+    "donor_3_distal_pose_vertices": "acf7e51cb031cd61522ce04c6d402cc5f2ccf4e9d280c8233f3618936d158e11",
+    "donor_3_angles_deg": "ccddb99406fc288bb68d902c01b251942e153d9eaa83e002352c58206ff97578",
+    "donor_3_distal_triangles": "dba9e70e9bb4c61350510bfedb9ca9e89be3b63abdba455403efa322a5abf0c2",
+    "donor_3_distal_material_indices": "ae58f0da1b28431bcfe7428b618d44453ef02c8c10f885abe0e196ba766f01eb",
+    "donor_4_distal_pose_vertices": "e1d970859ad009f1cf5a125f52a3c7dd29fe74d5df91193692f6b2593d503c1c",
+    "donor_4_angles_deg": "ccddb99406fc288bb68d902c01b251942e153d9eaa83e002352c58206ff97578",
+    "donor_4_distal_triangles": "760034cd55127e3adf119803d7fed4187b6e8428feb4b8378e5e4790e256dca9",
+    "donor_4_distal_material_indices": "267b71607b53e2d51d63c4be76e2d211e5b24c96cd7fdb9986f33737b37c1b9f",
+    "donor_5_distal_pose_vertices": "46c713256871f8eddb924177cada3146e1f637e21335b03774c897558468411e",
+    "donor_5_angles_deg": "ccddb99406fc288bb68d902c01b251942e153d9eaa83e002352c58206ff97578",
+    "donor_5_distal_triangles": "1b64d8ff1a141fae3993c59f74551961011a3d7ca22ce9883b77d8bc5dd5ae09",
+    "donor_5_distal_material_indices": "38fedce999546841992d74a6627ba73b5dface1e85c4e8932816ed00c463af37",
+    "donor_6_distal_pose_vertices": "e852a30bad0f07c943f7f25d5f9b8395819217df85f003ca17e03a2639b2c5e2",
+    "donor_6_angles_deg": "ccddb99406fc288bb68d902c01b251942e153d9eaa83e002352c58206ff97578",
+    "donor_6_distal_triangles": "1f0599ebdcb2e006d1188377f803e15126ea308b1507f23b41af2a4a5248f2f3",
+    "donor_6_distal_material_indices": "13ef6dcf3802c685634ce22590989f561c0a1cedfb15be5664b8f879cdf534ed",
+    "source_frames": "3b844822047a0c5fc07c4e9347c9b5e3e4e2d75b07b1a214e8bf4d9a820ecb80",
+    "actual_source_actor_ids": "e6d4976b22328dc8d3cf19c8e283806a9e8c024d5ca2dc8f3bc0fd8a0a45193c",
+    "actual_source_actor_generation": "8a5faf380c882493885f31e375f596d584b0e68487bbec0f6031879c2d1d305b",
+    "actual_source_actor_gate": "04c7f36e476ac78922991c09fb4c92c7829cf84814e6b63852c76aa03e60bf75",
+    "actual_source_actor_open_fraction": "29ac53e7d4022a212744a892585f3b478bf5989751e4c1aa3cc556429dc30e86",
+    "actual_example_local_hours": "c596d2ae89fc5edefa3220f84c661de62dffd6c0fbf623617ecb739c1bd514de",
+    "actual_example_donor_angle_deg": "90cb0f4b643c2bd920a8743e04c78611cc98265b745497f2d2603059d79a56d5",
+    "actual_discrete_donor_pose_index": "84ac4cbb7be0fbf4ab66f5723cf4d9ecc94a89e6074dd231a47f7b924631093e"
+  }
+}

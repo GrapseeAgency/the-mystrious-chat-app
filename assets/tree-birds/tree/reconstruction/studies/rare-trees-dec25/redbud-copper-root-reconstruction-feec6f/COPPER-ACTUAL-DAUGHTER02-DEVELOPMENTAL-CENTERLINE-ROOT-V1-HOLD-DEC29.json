@@ -1,0 +1,17 @@
+{
+  "actualExit": 124,
+  "actualResultFileExists": false,
+  "actualWallLimitSeconds": 15,
+  "allPriorQualifiedAndHeldSourcePreserved": true,
+  "kind": "Actual Copper daughter02 distinct developmental root candidate unchanged 15s source timeout; no receipt or qualified geometry. Earlier 14-edge closed chart but wrong exterior held; mature daughter01/00 compound unchanged.",
+  "nativeStarted": false,
+  "originalFirstIntervalMustRetainMatureActor": {
+    "group": "adult spray 3",
+    "nearestSegment": 0,
+    "nearestSegmentFraction": 0.8686900809892761,
+    "seat": 0.21700000000000003
+  },
+  "priorMaterialLocalNegativeSHA256": "b59b3c899ca2f0026b098c0c1a8542c84dbda57b1b47628b6d46fd3083ec98a4",
+  "sourcePredicateSHA256": "5a83283ed4c33c00ad571ebce74eb401318195d2d3d0c3091cd1a0e1b80568c4",
+  "sourceSHA256": "3208e1977e8b2aa98b081250bf9080d775079dda189c21eaec2a6141e75bd534"
+}

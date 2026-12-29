@@ -1,0 +1,439 @@
+{
+  "actual_predicate_counts": {
+    "conservatively_separated": 18105,
+    "scalar_pairs": 6106,
+    "vector_pairs": 24211
+  },
+  "actual_topology": {
+    "connected": true,
+    "edges": 71375,
+    "euler": 2,
+    "faces": 35817,
+    "vertices": 35560
+  },
+  "checks": [
+    {
+      "actual_new_outside": 0,
+      "actual_new_outside_count": 5,
+      "actual_new_patch_internal_pairs": 0,
+      "actual_old_outside_count": 62,
+      "actual_old_patch_internal_pairs": 0,
+      "actual_pair_tests": 11803,
+      "diagonal": 0,
+      "pass_local": true
+    },
+    {
+      "actual_new_outside": 0,
+      "actual_new_outside_count": 5,
+      "actual_new_patch_internal_pairs": 0,
+      "actual_old_outside_count": 67,
+      "actual_old_patch_internal_pairs": 1,
+      "actual_pair_tests": 12408,
+      "diagonal": 1,
+      "pass_local": true
+    }
+  ],
+  "meta": {
+    "actual_annulus_area": 10.870983296754872,
+    "actual_constrained_chart_flips": 1,
+    "actual_exact_boundary_edges": 34,
+    "actual_footprint_area": 3.129016703245129,
+    "actual_live_first_ring_effective_station": 0.041978589600000005,
+    "actual_live_root_ring_radii_m": [
+      0.002594059222537392,
+      0.0032347304544913832,
+      0.004539207930134742,
+      0.005350717091965568,
+      0.005644507902381381,
+      0.005202626674450281,
+      0.004374674573553923,
+      0.0033355246999472545,
+      0.002739465222189461,
+      0.003473052653513394,
+      0.004563892356896704,
+      0.005470374973035785,
+      0.0055678568338867135,
+      0.00521316620245439,
+      0.004253838376227955,
+      0.003126120746886692
+    ],
+    "actual_min_chart_area": 0.0739438129556482,
+    "actual_old_bridge_faces": [
+      32797,
+      32798,
+      32799,
+      32800,
+      32801,
+      32802,
+      32803,
+      32804,
+      32805,
+      32806,
+      32807,
+      32808,
+      32809,
+      32810,
+      32811,
+      32812,
+      32813,
+      32814,
+      32815,
+      32816,
+      32817,
+      32818,
+      32819,
+      32820,
+      32821,
+      32822,
+      32823,
+      32824,
+      32825,
+      32826,
+      32827,
+      32828
+    ],
+    "actual_original_root_first_ring_ids": [
+      4619,
+      4620,
+      4621,
+      4622,
+      4623,
+      4624,
+      4625,
+      4626,
+      4627,
+      4628,
+      4629,
+      4630,
+      4631,
+      4632,
+      4633,
+      4634
+    ],
+    "actual_original_root_section_sector_witnesses": [
+      {
+        "actual_chart": [
+          0.5448009435158462,
+          2.0306451469121267
+        ],
+        "actual_material_radius_m": 0.0025940592225373914,
+        "current_original_root_radius_m": 0.0025940592225373914,
+        "material_key": [
+          2,
+          5
+        ],
+        "sector": 0
+      },
+      {
+        "actual_chart": [
+          -0.4574282704581166,
+          2.0237150765670466
+        ],
+        "actual_material_radius_m": 0.0032347304544913884,
+        "current_original_root_radius_m": 0.0032347304544913832,
+        "material_key": [
+          2,
+          4
+        ],
+        "sector": 1
+      },
+      {
+        "actual_chart": [
+          -1.4719766870404265,
+          1.9645461073609845
+        ],
+        "actual_material_radius_m": 0.004539207930134744,
+        "current_original_root_radius_m": 0.004539207930134742,
+        "material_key": [
+          1,
+          3
+        ],
+        "sector": 2
+      },
+      {
+        "actual_chart": [
+          -2.008675277503365,
+          1.8338206648710953
+        ],
+        "actual_material_radius_m": 0.005350717091965571,
+        "current_original_root_radius_m": 0.0053507170919655685,
+        "material_key": [
+          1,
+          2
+        ],
+        "sector": 3
+      },
+      {
+        "actual_chart": [
+          -2.175304876951712,
+          1.6920432993046552
+        ],
+        "actual_material_radius_m": 0.005644507902381387,
+        "current_original_root_radius_m": 0.005644507902381382,
+        "material_key": [
+          1,
+          2
+        ],
+        "sector": 4
+      },
+      {
+        "actual_chart": [
+          -1.8991990528627793,
+          1.5587539547114355
+        ],
+        "actual_material_radius_m": 0.005202626674450286,
+        "current_original_root_radius_m": 0.005202626674450281,
+        "material_key": [
+          1,
+          3
+        ],
+        "sector": 5
+      },
+      {
+        "actual_chart": [
+          -1.3532076365886692,
+          1.4436262553422965
+        ],
+        "actual_material_radius_m": 0.004374674573553923,
+        "current_original_root_radius_m": 0.004374674573553923,
+        "material_key": [
+          1,
+          3
+        ],
+        "sector": 6
+      },
+      {
+        "actual_chart": [
+          -0.5351375011849505,
+          1.3525744580346257
+        ],
+        "actual_material_radius_m": 0.0033355246999472545,
+        "current_original_root_radius_m": 0.0033355246999472545,
+        "material_key": [
+          1,
+          4
+        ],
+        "sector": 7
+      },
+      {
+        "actual_chart": [
+          0.5537503918086566,
+          1.313624986488958
+        ],
+        "actual_material_radius_m": 0.002739465222189462,
+        "current_original_root_radius_m": 0.0027394652221894604,
+        "material_key": [
+          1,
+          5
+        ],
+        "sector": 8
+      },
+      {
+        "actual_chart": [
+          1.6887819241803395,
+          1.350759969639681
+        ],
+        "actual_material_radius_m": 0.0034730526535133944,
+        "current_original_root_radius_m": 0.003473052653513394,
+        "material_key": [
+          1,
+          6
+        ],
+        "sector": 9
+      },
+      {
+        "actual_chart": [
+          2.591440188964365,
+          1.4495570518031462
+        ],
+        "actual_material_radius_m": 0.004563892356896708,
+        "current_original_root_radius_m": 0.004563892356896706,
+        "material_key": [
+          1,
+          7
+        ],
+        "sector": 10
+      },
+      {
+        "actual_chart": [
+          3.2549130400990216,
+          1.5758791537551047
+        ],
+        "actual_material_radius_m": 0.005470374973035785,
+        "current_original_root_radius_m": 0.005470374973035785,
+        "material_key": [
+          1,
+          8
+        ],
+        "sector": 11
+      },
+      {
+        "actual_chart": [
+          3.400069515775461,
+          1.7257711676375131
+        ],
+        "actual_material_radius_m": 0.0055678568338867135,
+        "current_original_root_radius_m": 0.0055678568338867135,
+        "material_key": [
+          1,
+          8
+        ],
+        "sector": 12
+      },
+      {
+        "actual_chart": [
+          3.1743211591380818,
+          1.8690893018610395
+        ],
+        "actual_material_radius_m": 0.005213166202454393,
+        "current_original_root_radius_m": 0.005213166202454391,
+        "material_key": [
+          1,
+          8
+        ],
+        "sector": 13
+      },
+      {
+        "actual_chart": [
+          2.5006203261565902,
+          1.9801735419125728
+        ],
+        "actual_material_radius_m": 0.004253838376227957,
+        "current_original_root_radius_m": 0.004253838376227955,
+        "material_key": [
+          1,
+          7
+        ],
+        "sector": 14
+      },
+      {
+        "actual_chart": [
+          1.5161833339024167,
+          2.0255166157163336
+        ],
+        "actual_material_radius_m": 0.003126120746886694,
+        "current_original_root_radius_m": 0.0031261207468866927,
+        "material_key": [
+          2,
+          6
+        ],
+        "sector": 15
+      }
+    ],
+    "actual_other_original_points_exact": true,
+    "actual_removed_original_parent_faces": [
+      48,
+      49,
+      50,
+      72,
+      73,
+      74
+    ],
+    "actual_restored_parent_faces": 16,
+    "actual_root_axis": 2,
+    "actual_root_front": 0.26780000000000004,
+    "actual_root_material_keys": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        2,
+        8
+      ]
+    ],
+    "actual_root_material_rays": [
+      [
+        0.005184414177895564,
+        [
+          1,
+          5
+        ]
+      ],
+      [
+        0.005186262036608668,
+        [
+          1,
+          5
+        ]
+      ]
+    ],
+    "old_root_ring_radii_m": [
+      3.430115213383599e-05,
+      4.277272487361735e-05,
+      6.002178378424758e-05,
+      7.075234034830868e-05,
+      7.463712570557502e-05,
+      6.87941460647604e-05,
+      5.784616510671782e-05,
+      4.41055235690228e-05,
+      3.622385045618227e-05,
+      4.592405077030485e-05,
+      6.034818507467747e-05,
+      7.233457222140306e-05,
+      7.362357137388341e-05,
+      6.893350986584038e-05,
+      5.6248352399994915e-05,
+      4.133658260230911e-05
+    ],
+    "original_root_clock": [
+      1,
+      248
+    ]
+  },
+  "native_acceptance": false,
+  "new_faces": "e6e6a92f3e9e37a431054ecdd902f07df349e436c461d1807f7893301bbda940",
+  "new_world": "b74b563143a1708d39209c9abdad4305d3e38396bf8b0228307801fb151f5517",
+  "old_faces": "8dba8153b542624b76f9eb8d82e399b9c74402369f78bb1a44d333bd5c12f682",
+  "old_world": "25aabccef95baef9cc28c8083ca2c8530dd89851df5170db92a92effa4b20fd7",
+  "pass_local": true,
+  "scope": "Actual original f85 Cam root2 current elliptical structural neck with restored exact parent material. Original other source geometry exact, root3/4/6 and prior combined holds unchanged, no native/continuous acceptance."
+}
