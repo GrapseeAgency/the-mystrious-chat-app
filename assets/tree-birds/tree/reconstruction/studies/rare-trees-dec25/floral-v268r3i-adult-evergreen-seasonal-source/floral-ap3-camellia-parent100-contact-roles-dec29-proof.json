@@ -1,0 +1,1093 @@
+{
+  "actual_prior_receipt": "90a051a4eee562149e556bcc1b018900e171fb566138c1149c2091569dfe366a",
+  "checks": [
+    {
+      "actual_proof_sample_roles": [
+        {
+          "first": [
+            [
+              123,
+              "material",
+              13
+            ],
+            [
+              123,
+              "material",
+              12
+            ],
+            [
+              "original_parent_vertex",
+              7431
+            ]
+          ],
+          "original_other_face": 705,
+          "original_triangle": 1194,
+          "second": [
+            [
+              123,
+              "free_ring",
+              0,
+              13,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              0,
+              14,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              14,
+              0.08685514079725952
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              13,
+              0.08685514079725952
+            ]
+          ],
+          "second_face_role": [
+            123,
+            "free_segment",
+            53
+          ]
+        },
+        {
+          "first": [
+            [
+              123,
+              "material",
+              13
+            ],
+            [
+              123,
+              "material",
+              12
+            ],
+            [
+              "original_parent_vertex",
+              7431
+            ]
+          ],
+          "original_other_face": 704,
+          "original_triangle": 1194,
+          "second": [
+            [
+              123,
+              "free_ring",
+              0,
+              12,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              0,
+              13,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              13,
+              0.08685514079725952
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              12,
+              0.08685514079725952
+            ]
+          ],
+          "second_face_role": [
+            123,
+            "free_segment",
+            52
+          ]
+        },
+        {
+          "first": [
+            [
+              123,
+              "material",
+              13
+            ],
+            [
+              123,
+              "material",
+              12
+            ],
+            [
+              "original_parent_vertex",
+              7431
+            ]
+          ],
+          "original_other_face": 705,
+          "original_triangle": 1194,
+          "second": [
+            [
+              123,
+              "free_ring",
+              0,
+              13,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              0,
+              14,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              14,
+              0.08685514079725952
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              13,
+              0.08685514079725952
+            ]
+          ],
+          "second_face_role": [
+            123,
+            "free_segment",
+            53
+          ]
+        },
+        {
+          "first": [
+            [
+              123,
+              "material",
+              0
+            ],
+            [
+              "original_parent_vertex",
+              7430
+            ],
+            [
+              123,
+              "material",
+              1
+            ]
+          ],
+          "original_other_face": 707,
+          "original_triangle": 1200,
+          "second": [
+            [
+              123,
+              "free_ring",
+              0,
+              15,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              0,
+              0,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              0,
+              0.08685514079725952
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              15,
+              0.08685514079725952
+            ]
+          ],
+          "second_face_role": [
+            123,
+            "free_segment",
+            55
+          ]
+        },
+        {
+          "first": [
+            [
+              123,
+              "material",
+              0
+            ],
+            [
+              "original_parent_vertex",
+              7430
+            ],
+            [
+              123,
+              "material",
+              1
+            ]
+          ],
+          "original_other_face": 692,
+          "original_triangle": 1200,
+          "second": [
+            [
+              123,
+              "free_ring",
+              0,
+              0,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              0,
+              1,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              1,
+              0.08685514079725952
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              0,
+              0.08685514079725952
+            ]
+          ],
+          "second_face_role": [
+            123,
+            "free_segment",
+            40
+          ]
+        },
+        {
+          "first": [
+            [
+              123,
+              "material",
+              0
+            ],
+            [
+              "original_parent_vertex",
+              7430
+            ],
+            [
+              123,
+              "material",
+              1
+            ]
+          ],
+          "original_other_face": 692,
+          "original_triangle": 1200,
+          "second": [
+            [
+              123,
+              "free_ring",
+              0,
+              0,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              0,
+              1,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              1,
+              0.08685514079725952
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              0,
+              0.08685514079725952
+            ]
+          ],
+          "second_face_role": [
+            123,
+            "free_segment",
+            40
+          ]
+        },
+        {
+          "first": [
+            [
+              123,
+              "material",
+              0
+            ],
+            [
+              123,
+              "material",
+              1
+            ],
+            [
+              123,
+              "free_ring",
+              0,
+              1,
+              0.006766588734176821
+            ]
+          ],
+          "original_other_face": 707,
+          "original_triangle": 1204,
+          "second": [
+            [
+              123,
+              "free_ring",
+              0,
+              15,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              0,
+              0,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              0,
+              0.08685514079725952
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              15,
+              0.08685514079725952
+            ]
+          ],
+          "second_face_role": [
+            123,
+            "free_segment",
+            55
+          ]
+        },
+        {
+          "first": [
+            [
+              123,
+              "free_ring",
+              0,
+              0,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              0,
+              1,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              1,
+              0.08685514079725952
+            ]
+          ],
+          "original_other_face": 672,
+          "original_triangle": 1236,
+          "second": [
+            [
+              123,
+              "material",
+              0
+            ],
+            [
+              "original_parent_vertex",
+              7430
+            ],
+            [
+              123,
+              "material",
+              1
+            ]
+          ],
+          "second_face_role": [
+            123,
+            "annulus",
+            20
+          ]
+        },
+        {
+          "first": [
+            [
+              123,
+              "free_ring",
+              0,
+              0,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              1,
+              0.08685514079725952
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              0,
+              0.08685514079725952
+            ]
+          ],
+          "original_other_face": 672,
+          "original_triangle": 1237,
+          "second": [
+            [
+              123,
+              "material",
+              0
+            ],
+            [
+              "original_parent_vertex",
+              7430
+            ],
+            [
+              123,
+              "material",
+              1
+            ]
+          ],
+          "second_face_role": [
+            123,
+            "annulus",
+            20
+          ]
+        },
+        {
+          "first": [
+            [
+              123,
+              "free_ring",
+              0,
+              12,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              0,
+              13,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              13,
+              0.08685514079725952
+            ]
+          ],
+          "original_other_face": 666,
+          "original_triangle": 1260,
+          "second": [
+            [
+              123,
+              "material",
+              13
+            ],
+            [
+              123,
+              "material",
+              12
+            ],
+            [
+              "original_parent_vertex",
+              7431
+            ]
+          ],
+          "second_face_role": [
+            123,
+            "annulus",
+            14
+          ]
+        }
+      ],
+      "actual_total_contacts": 13,
+      "diagonal": 0
+    },
+    {
+      "actual_proof_sample_roles": [
+        {
+          "first": [
+            [
+              123,
+              "material",
+              13
+            ],
+            [
+              123,
+              "material",
+              12
+            ],
+            [
+              "original_parent_vertex",
+              7431
+            ]
+          ],
+          "original_other_face": 705,
+          "original_triangle": 1194,
+          "second": [
+            [
+              123,
+              "free_ring",
+              0,
+              13,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              0,
+              14,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              14,
+              0.08685514079725952
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              13,
+              0.08685514079725952
+            ]
+          ],
+          "second_face_role": [
+            123,
+            "free_segment",
+            53
+          ]
+        },
+        {
+          "first": [
+            [
+              123,
+              "material",
+              13
+            ],
+            [
+              123,
+              "material",
+              12
+            ],
+            [
+              "original_parent_vertex",
+              7431
+            ]
+          ],
+          "original_other_face": 704,
+          "original_triangle": 1194,
+          "second": [
+            [
+              123,
+              "free_ring",
+              0,
+              12,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              0,
+              13,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              13,
+              0.08685514079725952
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              12,
+              0.08685514079725952
+            ]
+          ],
+          "second_face_role": [
+            123,
+            "free_segment",
+            52
+          ]
+        },
+        {
+          "first": [
+            [
+              123,
+              "material",
+              13
+            ],
+            [
+              123,
+              "material",
+              12
+            ],
+            [
+              "original_parent_vertex",
+              7431
+            ]
+          ],
+          "original_other_face": 704,
+          "original_triangle": 1194,
+          "second": [
+            [
+              123,
+              "free_ring",
+              0,
+              12,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              0,
+              13,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              13,
+              0.08685514079725952
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              12,
+              0.08685514079725952
+            ]
+          ],
+          "second_face_role": [
+            123,
+            "free_segment",
+            52
+          ]
+        },
+        {
+          "first": [
+            [
+              123,
+              "material",
+              0
+            ],
+            [
+              "original_parent_vertex",
+              7430
+            ],
+            [
+              123,
+              "material",
+              1
+            ]
+          ],
+          "original_other_face": 707,
+          "original_triangle": 1200,
+          "second": [
+            [
+              123,
+              "free_ring",
+              0,
+              15,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              0,
+              0,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              0,
+              0.08685514079725952
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              15,
+              0.08685514079725952
+            ]
+          ],
+          "second_face_role": [
+            123,
+            "free_segment",
+            55
+          ]
+        },
+        {
+          "first": [
+            [
+              123,
+              "material",
+              0
+            ],
+            [
+              "original_parent_vertex",
+              7430
+            ],
+            [
+              123,
+              "material",
+              1
+            ]
+          ],
+          "original_other_face": 692,
+          "original_triangle": 1200,
+          "second": [
+            [
+              123,
+              "free_ring",
+              0,
+              0,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              0,
+              1,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              1,
+              0.08685514079725952
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              0,
+              0.08685514079725952
+            ]
+          ],
+          "second_face_role": [
+            123,
+            "free_segment",
+            40
+          ]
+        },
+        {
+          "first": [
+            [
+              123,
+              "material",
+              0
+            ],
+            [
+              "original_parent_vertex",
+              7430
+            ],
+            [
+              123,
+              "material",
+              1
+            ]
+          ],
+          "original_other_face": 707,
+          "original_triangle": 1200,
+          "second": [
+            [
+              123,
+              "free_ring",
+              0,
+              15,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              0,
+              0,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              0,
+              0.08685514079725952
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              15,
+              0.08685514079725952
+            ]
+          ],
+          "second_face_role": [
+            123,
+            "free_segment",
+            55
+          ]
+        },
+        {
+          "first": [
+            [
+              123,
+              "material",
+              11
+            ],
+            [
+              123,
+              "material",
+              12
+            ],
+            [
+              123,
+              "free_ring",
+              0,
+              11,
+              0.006766588734176821
+            ]
+          ],
+          "original_other_face": 704,
+          "original_triangle": 1226,
+          "second": [
+            [
+              123,
+              "free_ring",
+              0,
+              12,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              0,
+              13,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              13,
+              0.08685514079725952
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              12,
+              0.08685514079725952
+            ]
+          ],
+          "second_face_role": [
+            123,
+            "free_segment",
+            52
+          ]
+        },
+        {
+          "first": [
+            [
+              123,
+              "material",
+              12
+            ],
+            [
+              123,
+              "material",
+              13
+            ],
+            [
+              123,
+              "free_ring",
+              0,
+              12,
+              0.006766588734176821
+            ]
+          ],
+          "original_other_face": 705,
+          "original_triangle": 1228,
+          "second": [
+            [
+              123,
+              "free_ring",
+              0,
+              13,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              0,
+              14,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              14,
+              0.08685514079725952
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              13,
+              0.08685514079725952
+            ]
+          ],
+          "second_face_role": [
+            123,
+            "free_segment",
+            53
+          ]
+        },
+        {
+          "first": [
+            [
+              123,
+              "free_ring",
+              0,
+              0,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              0,
+              1,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              0,
+              0.08685514079725952
+            ]
+          ],
+          "original_other_face": 672,
+          "original_triangle": 1236,
+          "second": [
+            [
+              123,
+              "material",
+              0
+            ],
+            [
+              "original_parent_vertex",
+              7430
+            ],
+            [
+              123,
+              "material",
+              1
+            ]
+          ],
+          "second_face_role": [
+            123,
+            "annulus",
+            20
+          ]
+        },
+        {
+          "first": [
+            [
+              123,
+              "free_ring",
+              0,
+              12,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              0,
+              13,
+              0.006766588734176821
+            ],
+            [
+              123,
+              "free_ring",
+              1,
+              12,
+              0.08685514079725952
+            ]
+          ],
+          "original_other_face": 666,
+          "original_triangle": 1260,
+          "second": [
+            [
+              123,
+              "material",
+              13
+            ],
+            [
+              123,
+              "material",
+              12
+            ],
+            [
+              "original_parent_vertex",
+              7431
+            ]
+          ],
+          "second_face_role": [
+            123,
+            "annulus",
+            14
+          ]
+        }
+      ],
+      "actual_total_contacts": 14,
+      "diagonal": 1
+    }
+  ],
+  "source_faces": "8603a5ca8cf6a9cdedb79c81c909649acd2b94630b25215e4ee51c3aa4a74508",
+  "source_world": "66d4320195a2e84b5058cee75db078fc7bd51a62b94c55efd4627e08745d1344"
+}

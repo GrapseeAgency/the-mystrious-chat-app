@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/render_dec29_system_silk_mature_ground_litter_differentiated_canopy_whole_undenoised_draft_v1.py", line 37, in <module>
+    out,ms,ars,ss,permit=sys.argv[sys.argv.index('--')+1:];main(Path(out).resolve(),ms,ars,ss,permit)
+                                                           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/render_dec29_system_silk_mature_ground_litter_differentiated_canopy_whole_undenoised_draft_v1.py", line 23, in main
+    S=bpy.context.scene;cam=S.camera;oldmat=[list(x)for x in cam.matrix_world];oldortho=float(cam.data.ortho_scale);assert cam.name=='Whole adult diagnostic | consistent seasonal framing' and S.frame_current==451
+                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: '/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/render_dec29_system_silk_mature_ground_litter_differentiated_canopy_whole_undenoised_draft_v1.py', exiting.
+Blender 4.3.2
+Read blend: "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-ground-litter-differentiated-canopy-native-v1/Persian-Silk-Mature-Ground-Litter-Differentiated-Canopy-v1.blend"
+
+Blender quit
