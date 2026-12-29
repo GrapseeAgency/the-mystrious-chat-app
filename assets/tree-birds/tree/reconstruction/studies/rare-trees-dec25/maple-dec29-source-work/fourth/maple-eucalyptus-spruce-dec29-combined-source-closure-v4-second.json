@@ -1,0 +1,170 @@
+{
+  "files": [
+    {
+      "bytes": 6993,
+      "path": "eucalyptus_actual_age_edge_continuity_v745.py",
+      "sha256": "c6b60e229dd48605a084c7563f7ac9db9b2f2e9a7a50a37cc92d16806748ab3e"
+    },
+    {
+      "bytes": 6989,
+      "path": "eucalyptus_actual_successor_unfolding_v744.py",
+      "sha256": "3fae6cff039bb8e0a95977ea6e63ecae86c6fc54bf52467fe753999005d66a27"
+    },
+    {
+      "bytes": 13033,
+      "path": "eucalyptus_actual_wide_cohort_peeling_v746.py",
+      "sha256": "44abf836ec43a5ed29719c26196bee59877c6ceed98207fc8e9700f706c412e4"
+    },
+    {
+      "bytes": 13379,
+      "path": "eucalyptus_actual_wide_cohort_peeling_v7461.py",
+      "sha256": "629f1c051c5d5abda3dc470070162207a7676524609a6ffa3cbbe558ccf56e4e"
+    },
+    {
+      "bytes": 13749,
+      "path": "eucalyptus_actual_wide_cohort_peeling_v7462.py",
+      "sha256": "2b3e599e59a1ec6786b973f1fbd8f1da763de0b436092b65c6496a155174e086"
+    },
+    {
+      "bytes": 13888,
+      "path": "eucalyptus_actual_wide_cohort_peeling_v7463.py",
+      "sha256": "b9cc798e6d4ffa75dd04e72ed22726edca24b4dcb3deaef0f2f30e6e34c67dac"
+    },
+    {
+      "bytes": 1678,
+      "path": "fourth-original-holds-and-actual-native-evidence.json",
+      "sha256": "36653423433b10a871533a56b1cdad0008837eb494bba3a477d5d3de41479488"
+    },
+    {
+      "bytes": 9165,
+      "path": "maple_actual_mature_crown_exposure_and_phenology_v199.py",
+      "sha256": "aa9c528e5bd69476018ea7aa2d268107294ea1965f486f37000dc633f42b6aea"
+    },
+    {
+      "bytes": 9363,
+      "path": "maple_actual_mature_crown_exposure_and_phenology_v1991.py",
+      "sha256": "d31a6bf55bb393cb4e3df73f9c619fd0a93de83b206770b6333c8df30298ce13"
+    },
+    {
+      "bytes": 11240,
+      "path": "maple_actual_terminal_renewal_v200.py",
+      "sha256": "fa53ee36613b64dbddbdb24f9507b92d317c6728bde3531cfcc625fe78cfca61"
+    },
+    {
+      "bytes": 16034,
+      "path": "native_eucalyptus_v747_age_and_paper_source.py",
+      "sha256": "52220608428325cb47d043b1929d9083c741bc2a0732c7d35ca4e28d9c296a33"
+    },
+    {
+      "bytes": 16870,
+      "path": "native_maple_v1981_mature_scene_custody.py",
+      "sha256": "f9b33cc9e2efff342831f968d351dd2513b69e44cd2c8a5fe3698812d07e4e79"
+    },
+    {
+      "bytes": 16878,
+      "path": "native_maple_v1982_mature_undenoised_whole.py",
+      "sha256": "b9babf61c24fd27a4554f10f891bad5f7f86db1bc32cacae42ae7e50ceb33dc7"
+    },
+    {
+      "bytes": 2646,
+      "path": "r586-proof/spruce-actual-new-needle-elongation-r586-proof.json",
+      "sha256": "49e69da87e4684033695980b1fd0fa731374f55bb37e47f75be07dd480d0a5fe"
+    },
+    {
+      "bytes": 328,
+      "path": "r586-proof/variant-0-fraction-0.25.json",
+      "sha256": "336bd3f720bce2dbfe228cbb73c093dd3db308d49f7f223ca427dd08ca4d30eb"
+    },
+    {
+      "bytes": 328,
+      "path": "r586-proof/variant-0-fraction-0.5.json",
+      "sha256": "fe70c5cae27e8b1ac86ad3ecb58f3890f59f606774fcca358f65c8f5290a7b78"
+    },
+    {
+      "bytes": 329,
+      "path": "r586-proof/variant-0-fraction-0.75.json",
+      "sha256": "651f3396ea2d3fed81dd7c745a90803eb4f016ebde142fde59b59e708e2f3820"
+    },
+    {
+      "bytes": 328,
+      "path": "r586-proof/variant-1-fraction-0.25.json",
+      "sha256": "049c6f09cccc5662e9d80a1d7352f6a33c996879ab9ffa819dc0e7fee8bf2955"
+    },
+    {
+      "bytes": 328,
+      "path": "r586-proof/variant-1-fraction-0.5.json",
+      "sha256": "00dab2af2abe4f878b05e28172b95f7b68965887a72e3090380aa521eef95070"
+    },
+    {
+      "bytes": 329,
+      "path": "r586-proof/variant-1-fraction-0.75.json",
+      "sha256": "8e39f6e941bbab0f0d71a99e60612ef787a36492476d3d75fcf3db26ce93f564"
+    },
+    {
+      "bytes": 9621,
+      "path": "run_euc_v747_root_only_same_caps.py",
+      "sha256": "95f4c9b70d2d767c67d0700d40ccf2f6f2cdaa27e6dd4cec5d7774d50e928f59"
+    },
+    {
+      "bytes": 8717,
+      "path": "run_maple_v1981_root_only_same_caps.py",
+      "sha256": "344d89ca021e12a397872d6f88ca1ca9f3286ee64a8702b2959fa8f131fe1f0a"
+    },
+    {
+      "bytes": 5537,
+      "path": "run_maple_v1982_root_only_undenoised_whole.py",
+      "sha256": "dc6a05a08c4ac9155c94a897060cf38270d5f288d5566fd1ff0109b32712cb99"
+    },
+    {
+      "bytes": 6593,
+      "path": "spruce_actual_new_needle_elongation_r586.py",
+      "sha256": "e9484e06e27db0a1388cda075e2321c2833318a97a9896991c1401f615e21ce7"
+    },
+    {
+      "bytes": 12716,
+      "path": "v1991-proof/maple-actual-mature-crown-exposure-and-phenology-v1991-proof.json",
+      "sha256": "fd9061c86ef83bcedf370c1e4440c6ff3165bb1c2765dc405ff2a2dc307b9966"
+    },
+    {
+      "bytes": 1248,
+      "path": "v200-proof/maple-actual-terminal-renewal-v200-proof.json",
+      "sha256": "0578fc4a7e2a36e6fd5d539daede97aef6e1cbc6531aee22be704a59dbafe437"
+    },
+    {
+      "bytes": 304,
+      "path": "v744-proof/variant-0-fraction-0.25.json",
+      "sha256": "1a720bff6ec24ae914a58cbe9db9955c349d95d53995ce3103b39e9a8ceddafc"
+    },
+    {
+      "bytes": 370,
+      "path": "v744-proof/variant-0-fraction-0.5.json",
+      "sha256": "e7e3d0f0399eacf7c3b4c065b217bea5bb5af8d636d3dfe188f4300fffe1ff77"
+    },
+    {
+      "bytes": 3244,
+      "path": "v745-proof/eucalyptus-actual-age-edge-continuity-v745-proof.json",
+      "sha256": "7031f6849c0c9c0dbe4ab73148088628aff5fc2ced7630c8b5dc4d360630ff6f"
+    },
+    {
+      "bytes": 1709,
+      "path": "v746-proof/eucalyptus-actual-wide-cohort-peeling-v746-proof.json",
+      "sha256": "f440a7f0660d11df5f93c85a45cc12b83c7c5f61301a3ce4a9688d8e44ce281d"
+    },
+    {
+      "bytes": 1757,
+      "path": "v7461-proof/eucalyptus-actual-wide-cohort-peeling-v7461-proof.json",
+      "sha256": "10641f2aa7a521cebf347c1c6a9673565dcbab139df66d146397fc74779a875a"
+    },
+    {
+      "bytes": 2404,
+      "path": "v7462-proof/eucalyptus-actual-wide-cohort-peeling-v7462-proof.json",
+      "sha256": "267d0b1f92c77b02182261743fc3c6e327d025801921a3a7a7c590b6c62e6b00"
+    },
+    {
+      "bytes": 1910,
+      "path": "v7463-proof/eucalyptus-actual-wide-cohort-peeling-v7463-proof.json",
+      "sha256": "8d8edf95a6ba148e92dcd9a2feb8f61b310a264ec61b65f8bb12408c2fa6bc25"
+    }
+  ],
+  "scope": "Fourth exact ordinary source closure, includes V7463 qualified physical broad paper, V747 native source recipe not run by worker, V200 Maple and R586 complete local; V744 source phase checkpoint partial and remaining running, V201 ongoing not included. No binary/native completeness/art claim."
+}
