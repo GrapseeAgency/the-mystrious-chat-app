@@ -1,0 +1,114 @@
+{
+  "actualPins": [
+    "cba7e210e58b5d741b5afcda0840ed8ecf9ba1849c63716b3a8abd8bb0b8275a",
+    "f612bd858134e1571d3870831cc935b639ec53aad7e9a25dba01f7f0c3ca4259",
+    "7dbd578c7cca181df0d5b57a5248469befbec4fc3a1e5f31216d1330671710e7",
+    "edfb592b873b2232a26a4f2fd7feefc5d880b0e9586ee2813fc81ad0ba1813a8"
+  ],
+  "actualPriorSweepAttemptExit124": true,
+  "actualPriorTimeoutUnchanged": true,
+  "actualRows": [
+    {
+      "frame": 193,
+      "held": true,
+      "reason": "earlier physical/topology hold unchanged"
+    },
+    {
+      "actualExternalAABBBroadPairs": 1090,
+      "actualExternalOriginalTriangleCount": 10268,
+      "actualExternalStrictNonincidentPairsTested": 10,
+      "actualLiteralInputHashTuple": [
+        "cb9b72344cf1c504dd8cd0a4deb8a8acd6b1aeb36eae7acdb39d2cc6e6d256ec",
+        "15533e822633e6e3a0f2fbc87ac3d47ff5de8ac1df95193f91ca14067acc9440",
+        "ec388e3f78f3d2da829594a2850aaa847e7280da32361f2410241ca565938743",
+        "44ba5de6e67db7203c8f2bff5015ef650b6d443f8eaf1cbbe4d567ae2043b494",
+        "3f7d2a2407b509ac3006fbbf78276e46af4e97697e26e2aa67d2947c0ff3cf34"
+      ],
+      "actualLocalTriangleCount": 2556,
+      "actualNewPhysicalContactResultScopedOnly": true,
+      "actualOriginalGeometryUnchanged": true,
+      "actualSelfAABBBroadPairs": 23961,
+      "actualSelfStrictNonincidentPairsTested": 8243,
+      "actualStrictExternalPairs": [],
+      "actualStrictNonincidentSelfPairs": [],
+      "actualTopologyPrequalified": true,
+      "fan": 0,
+      "frame": 282,
+      "held": false
+    },
+    {
+      "actualExternalAABBBroadPairs": 1092,
+      "actualExternalOriginalTriangleCount": 10268,
+      "actualExternalStrictNonincidentPairsTested": 12,
+      "actualLiteralInputHashTuple": [
+        "1e6e5223cc7ab29bb87970d6e9dfafb9d9ae5f40954764860abbbcbe9ecbb8f6",
+        "e141b0b503cb5f7d13bb8579236c6ad2327053ab7d9d2410950a260f40a11426",
+        "726c31712191917b8891eacacfb3adf3a11d36b46849b8d3ec062ea48506176c",
+        "11742933b812625f4a04c43c2503a20f811300f5c6854d3fe98ad62dd79f8752",
+        "2bc5a75f75a5360d21b89d802d28aaf2820b25b53269daafb1e658dabd3ebf0c"
+      ],
+      "actualLocalTriangleCount": 2554,
+      "actualNewPhysicalContactResultScopedOnly": true,
+      "actualOriginalGeometryUnchanged": true,
+      "actualSelfAABBBroadPairs": 24009,
+      "actualSelfStrictNonincidentPairsTested": 8287,
+      "actualStrictExternalPairs": [],
+      "actualStrictNonincidentSelfPairs": [],
+      "actualTopologyPrequalified": true,
+      "fan": 1,
+      "frame": 282,
+      "held": false
+    },
+    {
+      "actualExternalAABBBroadPairs": 1090,
+      "actualExternalOriginalTriangleCount": 10268,
+      "actualExternalStrictNonincidentPairsTested": 10,
+      "actualIdenticalInputReusedFromFrame": 282,
+      "actualLiteralInputHashTuple": [
+        "cb9b72344cf1c504dd8cd0a4deb8a8acd6b1aeb36eae7acdb39d2cc6e6d256ec",
+        "15533e822633e6e3a0f2fbc87ac3d47ff5de8ac1df95193f91ca14067acc9440",
+        "ec388e3f78f3d2da829594a2850aaa847e7280da32361f2410241ca565938743",
+        "44ba5de6e67db7203c8f2bff5015ef650b6d443f8eaf1cbbe4d567ae2043b494",
+        "3f7d2a2407b509ac3006fbbf78276e46af4e97697e26e2aa67d2947c0ff3cf34"
+      ],
+      "actualLocalTriangleCount": 2556,
+      "actualNewPhysicalContactResultScopedOnly": true,
+      "actualOriginalGeometryUnchanged": true,
+      "actualSelfAABBBroadPairs": 23961,
+      "actualSelfStrictNonincidentPairsTested": 8243,
+      "actualStrictExternalPairs": [],
+      "actualStrictNonincidentSelfPairs": [],
+      "actualTopologyPrequalified": true,
+      "fan": 0,
+      "frame": 506,
+      "held": false
+    },
+    {
+      "actualExternalAABBBroadPairs": 1092,
+      "actualExternalOriginalTriangleCount": 10268,
+      "actualExternalStrictNonincidentPairsTested": 12,
+      "actualIdenticalInputReusedFromFrame": 282,
+      "actualLiteralInputHashTuple": [
+        "1e6e5223cc7ab29bb87970d6e9dfafb9d9ae5f40954764860abbbcbe9ecbb8f6",
+        "e141b0b503cb5f7d13bb8579236c6ad2327053ab7d9d2410950a260f40a11426",
+        "726c31712191917b8891eacacfb3adf3a11d36b46849b8d3ec062ea48506176c",
+        "11742933b812625f4a04c43c2503a20f811300f5c6854d3fe98ad62dd79f8752",
+        "2bc5a75f75a5360d21b89d802d28aaf2820b25b53269daafb1e658dabd3ebf0c"
+      ],
+      "actualLocalTriangleCount": 2554,
+      "actualNewPhysicalContactResultScopedOnly": true,
+      "actualOriginalGeometryUnchanged": true,
+      "actualSelfAABBBroadPairs": 24009,
+      "actualSelfStrictNonincidentPairsTested": 8287,
+      "actualStrictExternalPairs": [],
+      "actualStrictNonincidentSelfPairs": [],
+      "actualTopologyPrequalified": true,
+      "fan": 1,
+      "frame": 506,
+      "held": false
+    }
+  ],
+  "actualUniqueExactInputPairsEvaluated": 2,
+  "kind": "Distinct exact radius-binned spatial-tree source proof of actual mature trunk compound geometry. Original strict predicate and time limit unchanged; all prior timeout and younger holds retained. Local source only, no native/whole crown optics.",
+  "nativeStarted": false
+}

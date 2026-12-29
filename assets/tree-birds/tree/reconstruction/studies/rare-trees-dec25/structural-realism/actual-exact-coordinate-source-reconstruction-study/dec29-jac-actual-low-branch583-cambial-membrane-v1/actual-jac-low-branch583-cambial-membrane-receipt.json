@@ -1,0 +1,28 @@
+{
+  "scope": "Distinct fresh actual union repair: one genuine 13-edge VTK branch interface hole closed by constrained 11-face cambial membrane with existing 3-D boundary vertices, no input vertex changes, exact original held union preserved. Connected orientation, closed Euler2, true geometry, strict contact and source sculpt still awaiting.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-low-branch583-living-union-v1/actual-jac-low-branch583-living-union.npz": "610dccad1dadbc0a50a2eedc919279e249b6728ce87987778733ca5c17786764",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-low-branch583-living-union-v1/actual-jac-low-branch583-living-union-receipt.json": "f1602a0aabdb4187082e0d53764d54a123025eb6bc7c4bf864ab111457128ff8"
+  },
+  "actual_source_closed_candidate": true,
+  "actual_original_vertices_exact": true,
+  "actual_original_faces_orientation_corrected": 4,
+  "actual_new_membrane_triangles": 11,
+  "actual_boundary_bounds_m": [
+    [
+      0.2628267705440521,
+      0.08246541023254395,
+      0.5860646367073059
+    ],
+    [
+      0.275164395570755,
+      0.10791796445846558,
+      0.6054797172546387
+    ]
+  ],
+  "actual_boundary_bestfit_planarity_max_residual_m": 1.0553640457038869e-08,
+  "actual_min_triangle_area_m2": 6.635056798555417e-08,
+  "actual_signed_volume_m3": 0.3621141408041708,
+  "actual_archive_sha256": "7597a84d19536a2613b338d715e2b6740bd012418f3063a810043cded61d6048",
+  "actual_archive_bytes": 72999
+}

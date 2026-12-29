@@ -1,0 +1,1116 @@
+{
+  "actual_candidate_source_actor_rows": [
+    {
+      "actual_new_donor_sha256": "5ba7e27a9053e9915ac146f198d525a335995bc8f479f19c20641e3ed4e7d13a",
+      "actual_new_world_bounds_m": [
+        [
+          -0.43744906783103943,
+          -0.08306379616260529,
+          1.7562774419784546
+        ],
+        [
+          -0.37866002321243286,
+          0.0024959822185337543,
+          1.7943373918533325
+        ]
+      ],
+      "actual_new_world_sha256": "9e5b7edd2092fa734b1922170dd08db73099bd85d7e9c84cf54f01ea4926e2aa",
+      "actual_original_source_actor": {
+        "age": 0.3124847119951236,
+        "branch": 12,
+        "host": 7388,
+        "index": 83132,
+        "kind": "leaf",
+        "phase": 0.29342315607822744,
+        "roll": -0.18122032985011785,
+        "scale": 0.9054271801297276,
+        "source_station": 0,
+        "source_template_actor": 59648,
+        "spin": 9.645930053458011,
+        "spur": 0,
+        "tilt": -0.7232583087886317,
+        "variant": 0
+      },
+      "actual_original_source_display_weight": 0.9054271801297276,
+      "actual_original_source_rest_matrix": [
+        [
+          -0.7916431551792982,
+          -0.34082084975655796,
+          -0.507091967229795
+        ],
+        [
+          -0.3195289478482883,
+          0.9383587876170238,
+          -0.13184853881964406
+        ],
+        [
+          0.5207709346197535,
+          0.057653569474291955,
+          -0.8517474388468343
+        ]
+      ],
+      "source_id": 83132
+    },
+    {
+      "actual_new_donor_sha256": "80e4c18db153479e7a5a624bc81d4d7c2224cf623ddcc3fcee928e6493028c05",
+      "actual_new_world_bounds_m": [
+        [
+          -0.7235422730445862,
+          -0.21006819605827332,
+          1.812684416770935
+        ],
+        [
+          -0.6731159090995789,
+          -0.14536431431770325,
+          1.8806113004684448
+        ]
+      ],
+      "actual_new_world_sha256": "b071f0f7024c0c1fb8fd7fb03ecd15f8b7f2bb2fac4127541fbcc1b162d69e62",
+      "actual_original_source_actor": {
+        "age": 0.3330167119951236,
+        "branch": 12,
+        "host": 7591,
+        "index": 83135,
+        "kind": "leaf",
+        "phase": 0.9392331822006342,
+        "roll": 0.09070313851559093,
+        "scale": 0.9499662223712191,
+        "source_station": 3,
+        "source_template_actor": 59651,
+        "spin": 16.845819742643968,
+        "spur": 0,
+        "tilt": -0.7935664291040735,
+        "variant": 3
+      },
+      "actual_original_source_display_weight": 0.9499662223712191,
+      "actual_original_source_rest_matrix": [
+        [
+          -0.3899698104286236,
+          -0.49244903860803213,
+          0.7780857866124328
+        ],
+        [
+          -0.8623858935682268,
+          0.49154916146842503,
+          -0.12111974419647423
+        ],
+        [
+          -0.32282211437383673,
+          -0.7182432500439621,
+          -0.6163704375109925
+        ]
+      ],
+      "source_id": 83135
+    },
+    {
+      "actual_new_donor_sha256": "5ba7e27a9053e9915ac146f198d525a335995bc8f479f19c20641e3ed4e7d13a",
+      "actual_new_world_bounds_m": [
+        [
+          -0.7389317154884338,
+          -0.3226415514945984,
+          1.8983895778656006
+        ],
+        [
+          -0.685989499092102,
+          -0.25094592571258545,
+          1.9586694240570068
+        ]
+      ],
+      "actual_new_world_sha256": "a16337aa02f2b2c536761550ffcb2866414207475b7e1ed001f5c34d997fd7ca",
+      "actual_original_source_actor": {
+        "age": 0.3398607119951236,
+        "branch": 12,
+        "host": 7639,
+        "index": 83136,
+        "kind": "leaf",
+        "phase": 0.2452216958872916,
+        "roll": -0.04070388408740856,
+        "scale": 0.856019194501813,
+        "source_station": 4,
+        "source_template_actor": 59652,
+        "spin": 19.245782972372623,
+        "spur": 0,
+        "tilt": -0.525651541295467,
+        "variant": 0
+      },
+      "actual_original_source_display_weight": 0.856019194501813,
+      "actual_original_source_rest_matrix": [
+        [
+          0.27772954531658056,
+          0.5624265249137523,
+          0.77880851544631
+        ],
+        [
+          0.3889079788212859,
+          -0.8071236614772218,
+          0.44418687406624796
+        ],
+        [
+          0.8784172605700477,
+          0.17952102706101855,
+          -0.44289425055600967
+        ]
+      ],
+      "source_id": 83136
+    },
+    {
+      "actual_new_donor_sha256": "5ba7e27a9053e9915ac146f198d525a335995bc8f479f19c20641e3ed4e7d13a",
+      "actual_new_world_bounds_m": [
+        [
+          0.2425096482038498,
+          0.08038535714149475,
+          1.8055146932601929
+        ],
+        [
+          0.31059762835502625,
+          0.1686669886112213,
+          1.8162219524383545
+        ]
+      ],
+      "actual_new_world_sha256": "7cd85bc5b795a9e48e5e012be9e36e9a9bc08e5069d30c7d1bad8e41295d671a",
+      "actual_original_source_actor": {
+        "age": 0.33227063950891017,
+        "branch": 13,
+        "host": 7958,
+        "index": 83137,
+        "kind": "leaf",
+        "phase": 0.29342315607822744,
+        "roll": -0.18122032985011785,
+        "scale": 0.9054271801297276,
+        "source_station": 0,
+        "source_template_actor": 59648,
+        "spin": 12.651339447562496,
+        "spur": 0,
+        "tilt": -0.7232583087886317,
+        "variant": 0
+      },
+      "actual_original_source_display_weight": 0.9054271801297276,
+      "actual_original_source_rest_matrix": [
+        [
+          0.9544948265450623,
+          -0.2761424965528905,
+          -0.11262747309714496
+        ],
+        [
+          0.2821360646781585,
+          0.958498891802418,
+          0.04097701088975028
+        ],
+        [
+          0.09663781406174941,
+          -0.07088861693582107,
+          0.9927919907424179
+        ]
+      ],
+      "source_id": 83137
+    },
+    {
+      "actual_new_donor_sha256": "80e4c18db153479e7a5a624bc81d4d7c2224cf623ddcc3fcee928e6493028c05",
+      "actual_new_world_bounds_m": [
+        [
+          0.3918662667274475,
+          0.12106966972351074,
+          1.8689377307891846
+        ],
+        [
+          0.4469830393791199,
+          0.18348687887191772,
+          1.9363712072372437
+        ]
+      ],
+      "actual_new_world_sha256": "71cc5c5f247e7d86574db320af13faa0739ca31bcc7af19c6a6fc32b7d352983",
+      "actual_original_source_actor": {
+        "age": 0.35280263950891017,
+        "branch": 13,
+        "host": 8161,
+        "index": 83140,
+        "kind": "leaf",
+        "phase": 0.9392331822006342,
+        "roll": 0.09070313851559093,
+        "scale": 0.9499662223712191,
+        "source_station": 3,
+        "source_template_actor": 59651,
+        "spin": 19.851229136748454,
+        "spur": 0,
+        "tilt": -0.7935664291040735,
+        "variant": 3
+      },
+      "actual_original_source_display_weight": 0.9499662223712191,
+      "actual_original_source_rest_matrix": [
+        [
+          0.7442175574187533,
+          -0.3982898756799997,
+          0.5361953022551347
+        ],
+        [
+          0.661153260891743,
+          0.5533912896457746,
+          -0.5065910048119697
+        ],
+        [
+          -0.09495574148980929,
+          0.7315211927722921,
+          0.6751741639629908
+        ]
+      ],
+      "source_id": 83140
+    },
+    {
+      "actual_new_donor_sha256": "5ba7e27a9053e9915ac146f198d525a335995bc8f479f19c20641e3ed4e7d13a",
+      "actual_new_world_bounds_m": [
+        [
+          0.4730718731880188,
+          0.04441492632031441,
+          1.8720577955245972
+        ],
+        [
+          0.5370228886604309,
+          0.12676192820072174,
+          1.886726975440979
+        ]
+      ],
+      "actual_new_world_sha256": "bc37f3f64fc656f649ca085d6435c202440211a969f0798f2ab7c66993d03df2",
+      "actual_original_source_actor": {
+        "age": 0.3596466395089102,
+        "branch": 13,
+        "host": 8228,
+        "index": 83141,
+        "kind": "leaf",
+        "phase": 0.2452216958872916,
+        "roll": -0.04070388408740856,
+        "scale": 0.856019194501813,
+        "source_station": 4,
+        "source_template_actor": 59652,
+        "spin": 22.251192366477106,
+        "spur": 0,
+        "tilt": -0.525651541295467,
+        "variant": 0
+      },
+      "actual_original_source_display_weight": 0.856019194501813,
+      "actual_original_source_rest_matrix": [
+        [
+          -0.9497657683576266,
+          0.31296116505047594,
+          0.0005426106299758302
+        ],
+        [
+          -0.3117193312413337,
+          -0.9461485718226416,
+          0.08737241308577488
+        ],
+        [
+          0.02785756246520295,
+          0.0828141848249705,
+          0.9961755703716452
+        ]
+      ],
+      "source_id": 83141
+    },
+    {
+      "actual_new_donor_sha256": "5ba7e27a9053e9915ac146f198d525a335995bc8f479f19c20641e3ed4e7d13a",
+      "actual_new_world_bounds_m": [
+        [
+          0.02792246639728546,
+          0.240914985537529,
+          1.9758340120315552
+        ],
+        [
+          0.07446792721748352,
+          0.30332061648368835,
+          2.050241470336914
+        ]
+      ],
+      "actual_new_world_sha256": "8a602b6d88053fcada6485774aeca6261b6b72791311587f62b09a360ec080ec",
+      "actual_original_source_actor": {
+        "age": 0.3339237657953234,
+        "branch": 14,
+        "host": 8542,
+        "index": 83142,
+        "kind": "leaf",
+        "phase": 0.29342315607822744,
+        "roll": -0.18122032985011785,
+        "scale": 0.9054271801297276,
+        "source_station": 0,
+        "source_template_actor": 59648,
+        "spin": 14.108017467962789,
+        "spur": 0,
+        "tilt": -0.7232583087886317,
+        "variant": 0
+      },
+      "actual_original_source_display_weight": 0.9054271801297276,
+      "actual_original_source_rest_matrix": [
+        [
+          -0.6161992621015271,
+          -0.31808547773655615,
+          0.7204998946832958
+        ],
+        [
+          0.7436178773395482,
+          -0.5363690136575363,
+          0.39917506646716566
+        ],
+        [
+          0.25948202613390825,
+          0.781747983714156,
+          0.5670442381968918
+        ]
+      ],
+      "source_id": 83142
+    },
+    {
+      "actual_new_donor_sha256": "80e4c18db153479e7a5a624bc81d4d7c2224cf623ddcc3fcee928e6493028c05",
+      "actual_new_world_bounds_m": [
+        [
+          0.12291629612445831,
+          0.4347015917301178,
+          2.1136484146118164
+        ],
+        [
+          0.1836014986038208,
+          0.4993104040622711,
+          2.1730477809906006
+        ]
+      ],
+      "actual_new_world_sha256": "497b355c561d32867675a69d822be41e32b7fff4fefd3dd4d1ae505d1a08fc50",
+      "actual_original_source_actor": {
+        "age": 0.3544557657953234,
+        "branch": 14,
+        "host": 8745,
+        "index": 83145,
+        "kind": "leaf",
+        "phase": 0.9392331822006342,
+        "roll": 0.09070313851559093,
+        "scale": 0.9499662223712191,
+        "source_station": 3,
+        "source_template_actor": 59651,
+        "spin": 21.307907157148748,
+        "spur": 0,
+        "tilt": -0.7935664291040735,
+        "variant": 3
+      },
+      "actual_original_source_display_weight": 0.9499662223712191,
+      "actual_original_source_rest_matrix": [
+        [
+          -0.5288412861603207,
+          0.5789852844464474,
+          -0.6205666236970565
+        ],
+        [
+          -0.8236143598001974,
+          -0.5266235544045257,
+          0.21053982586972597
+        ],
+        [
+          -0.20490554014767084,
+          0.622449734790537,
+          0.7553608722167048
+        ]
+      ],
+      "source_id": 83145
+    },
+    {
+      "actual_new_donor_sha256": "5ba7e27a9053e9915ac146f198d525a335995bc8f479f19c20641e3ed4e7d13a",
+      "actual_new_world_bounds_m": [
+        [
+          0.1129145622253418,
+          0.5590242743492126,
+          2.0768115520477295
+        ],
+        [
+          0.145109623670578,
+          0.6183685660362244,
+          2.150902509689331
+        ]
+      ],
+      "actual_new_world_sha256": "ab9658f35b1d734fdc5fb27eae43954d0f52c5d4eb0a1837f2ce7912427bb8e4",
+      "actual_original_source_actor": {
+        "age": 0.3612997657953234,
+        "branch": 14,
+        "host": 8813,
+        "index": 83146,
+        "kind": "leaf",
+        "phase": 0.2452216958872916,
+        "roll": -0.04070388408740856,
+        "scale": 0.856019194501813,
+        "source_station": 4,
+        "source_template_actor": 59652,
+        "spin": 23.707870386877403,
+        "spur": 0,
+        "tilt": -0.525651541295467,
+        "variant": 0
+      },
+      "actual_original_source_display_weight": 0.856019194501813,
+      "actual_original_source_rest_matrix": [
+        [
+          0.48424373588047676,
+          0.0019292604631918095,
+          0.8749310156889993
+        ],
+        [
+          -0.7285706190414223,
+          0.5545885019029365,
+          0.40201548058085407
+        ],
+        [
+          -0.48445108868710113,
+          -0.8321225099173327,
+          0.26996161052779455
+        ]
+      ],
+      "source_id": 83146
+    },
+    {
+      "actual_new_donor_sha256": "5ba7e27a9053e9915ac146f198d525a335995bc8f479f19c20641e3ed4e7d13a",
+      "actual_new_world_bounds_m": [
+        [
+          0.011895110830664635,
+          -0.23363307118415833,
+          2.0111467838287354
+        ],
+        [
+          0.046717651188373566,
+          -0.1669788360595703,
+          2.0840537548065186
+        ]
+      ],
+      "actual_new_world_sha256": "17031a9916ab4e9112f4fcd81d15d8db0fc65a4e3b8a1424d7b144470617fc18",
+      "actual_original_source_actor": {
+        "age": 0.3797505971999632,
+        "branch": 15,
+        "host": 9132,
+        "index": 83147,
+        "kind": "leaf",
+        "phase": 0.29342315607822744,
+        "roll": -0.18122032985011785,
+        "scale": 0.9054271801297276,
+        "source_station": 0,
+        "source_template_actor": 59648,
+        "spin": 17.20552845830694,
+        "spur": 0,
+        "tilt": -0.7232583087886317,
+        "variant": 0
+      },
+      "actual_original_source_display_weight": 0.9054271801297276,
+      "actual_original_source_rest_matrix": [
+        [
+          -0.22837961802862383,
+          -0.35223947319251914,
+          0.9076178180237299
+        ],
+        [
+          -0.65365344831068,
+          -0.6354162276397197,
+          -0.41107588978638127
+        ],
+        [
+          0.7215122449277331,
+          -0.6871488711896167,
+          -0.08512643092587918
+        ]
+      ],
+      "source_id": 83147
+    },
+    {
+      "actual_new_donor_sha256": "80e4c18db153479e7a5a624bc81d4d7c2224cf623ddcc3fcee928e6493028c05",
+      "actual_new_world_bounds_m": [
+        [
+          0.07752697169780731,
+          -0.2773192822933197,
+          2.167652130126953
+        ],
+        [
+          0.08379116654396057,
+          -0.2704395353794098,
+          2.1766061782836914
+        ]
+      ],
+      "actual_new_world_sha256": "c9cb5f5408f58af5ad1c8d97ecf521d89f729ddbfbf9d77446c61084768fca83",
+      "actual_original_source_actor": {
+        "age": 0.4002825971999632,
+        "branch": 15,
+        "host": 9335,
+        "index": 83150,
+        "kind": "leaf",
+        "phase": 0.9392331822006342,
+        "roll": 0.09070313851559093,
+        "scale": 0.9499662223712191,
+        "source_station": 3,
+        "source_template_actor": 59651,
+        "spin": 24.4054181474929,
+        "spur": 0,
+        "tilt": -0.7935664291040735,
+        "variant": 3
+      },
+      "actual_original_source_display_weight": 0.11504145213936107,
+      "actual_original_source_rest_matrix": [
+        [
+          0.24908787959196174,
+          0.5363541805264264,
+          0.8063990459271425
+        ],
+        [
+          -0.7210187510641942,
+          -0.4532063639487154,
+          0.5241526040097618
+        ],
+        [
+          0.6465966198908015,
+          -0.7119888936691429,
+          0.27383320915765497
+        ]
+      ],
+      "source_id": 83150
+    },
+    {
+      "actual_new_donor_sha256": "5ba7e27a9053e9915ac146f198d525a335995bc8f479f19c20641e3ed4e7d13a",
+      "actual_new_world_bounds_m": [
+        [
+          0.2610752582550049,
+          0.04341968521475792,
+          2.2408008575439453
+        ],
+        [
+          0.3299211859703064,
+          0.12975811958312988,
+          2.2643089294433594
+        ]
+      ],
+      "actual_new_world_sha256": "5e2762b1d93fcaead67ffda18508f73da93a9e314eea6d46ae11cc27d45c6576",
+      "actual_original_source_actor": {
+        "age": 0.3490860496556865,
+        "branch": 16,
+        "host": 9698,
+        "index": 83152,
+        "kind": "leaf",
+        "phase": 0.29342315607822744,
+        "roll": -0.18122032985011785,
+        "scale": 0.9054271801297276,
+        "source_station": 0,
+        "source_template_actor": 59648,
+        "spin": 19.025612675856795,
+        "spur": 0,
+        "tilt": -0.7232583087886317,
+        "variant": 0
+      },
+      "actual_original_source_display_weight": 0.9054271801297276,
+      "actual_original_source_rest_matrix": [
+        [
+          0.9631255146569871,
+          0.04882303250893111,
+          -0.26458562794177876
+        ],
+        [
+          -0.09167482351582708,
+          0.9841019587054721,
+          -0.15211529050491637
+        ],
+        [
+          0.25295250492939475,
+          0.17076195820113155,
+          0.9522895483419209
+        ]
+      ],
+      "source_id": 83152
+    },
+    {
+      "actual_new_donor_sha256": "80e4c18db153479e7a5a624bc81d4d7c2224cf623ddcc3fcee928e6493028c05",
+      "actual_new_world_bounds_m": [
+        [
+          0.39266324043273926,
+          -0.01001282874494791,
+          2.3539953231811523
+        ],
+        [
+          0.44243085384368896,
+          0.047515593469142914,
+          2.4280192852020264
+        ]
+      ],
+      "actual_new_world_sha256": "887570f661ea5caec016986af8d14bc5bb3554f3ca2bc9c6389449176f4c2e6b",
+      "actual_original_source_actor": {
+        "age": 0.3696180496556865,
+        "branch": 16,
+        "host": 9901,
+        "index": 83155,
+        "kind": "leaf",
+        "phase": 0.9392331822006342,
+        "roll": 0.09070313851559093,
+        "scale": 0.9499662223712191,
+        "source_station": 3,
+        "source_template_actor": 59651,
+        "spin": 26.225502365042754,
+        "spur": 0,
+        "tilt": -0.7935664291040735,
+        "variant": 3
+      },
+      "actual_original_source_display_weight": 0.9499662223712191,
+      "actual_original_source_rest_matrix": [
+        [
+          0.6710370611859264,
+          -0.3664137939075518,
+          0.6445542600504859
+        ],
+        [
+          0.733004768440101,
+          0.4585007540407329,
+          -0.502474942647047
+        ],
+        [
+          -0.11141486417453057,
+          0.8096406549688283,
+          0.5762540566994887
+        ]
+      ],
+      "source_id": 83155
+    },
+    {
+      "actual_new_donor_sha256": "5ba7e27a9053e9915ac146f198d525a335995bc8f479f19c20641e3ed4e7d13a",
+      "actual_new_world_bounds_m": [
+        [
+          0.43342357873916626,
+          -0.10472693294286728,
+          2.3230161666870117
+        ],
+        [
+          0.49894723296165466,
+          -0.04086663946509361,
+          2.3815219402313232
+        ]
+      ],
+      "actual_new_world_sha256": "2a46d415ff8c1390e9defb696002a2bd7cdec4bf3f44a2a41311d8e8403d393e",
+      "actual_original_source_actor": {
+        "age": 0.3764620496556865,
+        "branch": 16,
+        "host": 9969,
+        "index": 83156,
+        "kind": "leaf",
+        "phase": 0.2452216958872916,
+        "roll": -0.04070388408740856,
+        "scale": 0.856019194501813,
+        "source_station": 4,
+        "source_template_actor": 59652,
+        "spin": 28.625465594771406,
+        "spur": 0,
+        "tilt": -0.525651541295467,
+        "variant": 0
+      },
+      "actual_original_source_display_weight": 0.856019194501813,
+      "actual_original_source_rest_matrix": [
+        [
+          -0.9585862452251536,
+          -0.18056901151048804,
+          0.2202435981981473
+        ],
+        [
+          -0.022040866988583544,
+          -0.7239670186836826,
+          -0.68948238269056
+        ],
+        [
+          0.28394825346801,
+          -0.6657826882252086,
+          0.6900049285418773
+        ]
+      ],
+      "source_id": 83156
+    },
+    {
+      "actual_new_donor_sha256": "5ba7e27a9053e9915ac146f198d525a335995bc8f479f19c20641e3ed4e7d13a",
+      "actual_new_world_bounds_m": [
+        [
+          0.0848444476723671,
+          -0.1811186671257019,
+          2.257622241973877
+        ],
+        [
+          0.10132067650556564,
+          -0.11115198582410812,
+          2.334678888320923
+        ]
+      ],
+      "actual_new_world_sha256": "eab4b3fef15eb6cc3c275e03d011e37d9e8b6864ed2d9e610e1b51566c004389",
+      "actual_original_source_actor": {
+        "age": 0.3768110092106798,
+        "branch": 18,
+        "host": 10873,
+        "index": 83162,
+        "kind": "leaf",
+        "phase": 0.29342315607822744,
+        "roll": -0.18122032985011785,
+        "scale": 0.9054271801297276,
+        "source_station": 0,
+        "source_template_actor": 59648,
+        "spin": 23.59640969418659,
+        "spur": 0,
+        "tilt": -0.7232583087886317,
+        "variant": 0
+      },
+      "actual_original_source_display_weight": 0.9054271801297276,
+      "actual_original_source_rest_matrix": [
+        [
+          -0.20998561169758734,
+          0.021600311419257348,
+          0.9774658405420525
+        ],
+        [
+          -0.7511099942846705,
+          -0.6435717638946693,
+          -0.14713653932040902
+        ],
+        [
+          0.6258912200739616,
+          -0.765080918115264,
+          0.15136502029938287
+        ]
+      ],
+      "source_id": 83162
+    },
+    {
+      "actual_new_donor_sha256": "80e4c18db153479e7a5a624bc81d4d7c2224cf623ddcc3fcee928e6493028c05",
+      "actual_new_world_bounds_m": [
+        [
+          0.13463470339775085,
+          -0.20140892267227173,
+          2.3835294246673584
+        ],
+        [
+          0.15856443345546722,
+          -0.18272531032562256,
+          2.4054157733917236
+        ]
+      ],
+      "actual_new_world_sha256": "76281e4673d49c7750ea34b5b662586785eba9c467294d551dad691dfed252ee",
+      "actual_original_source_actor": {
+        "age": 0.3973430092106798,
+        "branch": 18,
+        "host": 11076,
+        "index": 83165,
+        "kind": "leaf",
+        "phase": 0.9392331822006342,
+        "roll": 0.09070313851559093,
+        "scale": 0.9499662223712191,
+        "source_station": 3,
+        "source_template_actor": 59651,
+        "spin": 30.79629938337255,
+        "spur": 0,
+        "tilt": -0.7935664291040735,
+        "variant": 3
+      },
+      "actual_original_source_display_weight": 0.3195072199385261,
+      "actual_original_source_rest_matrix": [
+        [
+          0.30959401923338303,
+          0.7571372241211196,
+          0.5752345322606122
+        ],
+        [
+          -0.7970147521232511,
+          -0.12329495517729346,
+          0.5912409313687119
+        ],
+        [
+          0.5185740334347955,
+          -0.6415150644201544,
+          0.5652781562816425
+        ]
+      ],
+      "source_id": 83165
+    }
+  ],
+  "actual_combined_source_geometry_sha256": "dc29963dd040a7ecc4b43fdeea7f70ba4082c6ad552a16f784a401571b961636",
+  "actual_held_rows": [],
+  "actual_new_donor_source_sha256": "24a83f299f9abd00d61e19ad4aab7f38118c0d0f7606e40b2397e300b5a9f42b",
+  "actual_scoped_source_check_rows": [
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 5,
+      "actual_local_wood_face_count": 13,
+      "actual_local_wood_triangle_count": 22,
+      "diag": 0,
+      "source_id": 83132
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 7,
+      "actual_local_wood_face_count": 7,
+      "actual_local_wood_triangle_count": 14,
+      "diag": 0,
+      "source_id": 83135
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 9,
+      "actual_local_wood_face_count": 10,
+      "actual_local_wood_triangle_count": 20,
+      "diag": 0,
+      "source_id": 83136
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 4,
+      "actual_local_wood_face_count": 7,
+      "actual_local_wood_triangle_count": 14,
+      "diag": 0,
+      "source_id": 83137
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 6,
+      "actual_local_wood_face_count": 8,
+      "actual_local_wood_triangle_count": 16,
+      "diag": 0,
+      "source_id": 83140
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 9,
+      "actual_local_wood_face_count": 19,
+      "actual_local_wood_triangle_count": 38,
+      "diag": 0,
+      "source_id": 83141
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 6,
+      "actual_local_wood_face_count": 5,
+      "actual_local_wood_triangle_count": 10,
+      "diag": 0,
+      "source_id": 83142
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 6,
+      "actual_local_wood_face_count": 11,
+      "actual_local_wood_triangle_count": 18,
+      "diag": 0,
+      "source_id": 83145
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 7,
+      "actual_local_wood_face_count": 15,
+      "actual_local_wood_triangle_count": 30,
+      "diag": 0,
+      "source_id": 83146
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 7,
+      "actual_local_wood_face_count": 4,
+      "actual_local_wood_triangle_count": 8,
+      "diag": 0,
+      "source_id": 83147
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 8,
+      "actual_local_wood_face_count": 4,
+      "actual_local_wood_triangle_count": 8,
+      "diag": 0,
+      "source_id": 83150
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 4,
+      "actual_local_wood_face_count": 19,
+      "actual_local_wood_triangle_count": 30,
+      "diag": 0,
+      "source_id": 83152
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 7,
+      "actual_local_wood_face_count": 9,
+      "actual_local_wood_triangle_count": 18,
+      "diag": 0,
+      "source_id": 83155
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 16,
+      "actual_local_wood_face_count": 18,
+      "actual_local_wood_triangle_count": 32,
+      "diag": 0,
+      "source_id": 83156
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 8,
+      "actual_local_wood_face_count": 8,
+      "actual_local_wood_triangle_count": 16,
+      "diag": 0,
+      "source_id": 83162
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 5,
+      "actual_local_wood_face_count": 12,
+      "actual_local_wood_triangle_count": 24,
+      "diag": 0,
+      "source_id": 83165
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 5,
+      "actual_local_wood_face_count": 13,
+      "actual_local_wood_triangle_count": 22,
+      "diag": 1,
+      "source_id": 83132
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 7,
+      "actual_local_wood_face_count": 7,
+      "actual_local_wood_triangle_count": 14,
+      "diag": 1,
+      "source_id": 83135
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 9,
+      "actual_local_wood_face_count": 10,
+      "actual_local_wood_triangle_count": 20,
+      "diag": 1,
+      "source_id": 83136
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 5,
+      "actual_local_wood_face_count": 7,
+      "actual_local_wood_triangle_count": 14,
+      "diag": 1,
+      "source_id": 83137
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 8,
+      "actual_local_wood_face_count": 8,
+      "actual_local_wood_triangle_count": 16,
+      "diag": 1,
+      "source_id": 83140
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 9,
+      "actual_local_wood_face_count": 19,
+      "actual_local_wood_triangle_count": 38,
+      "diag": 1,
+      "source_id": 83141
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 7,
+      "actual_local_wood_face_count": 5,
+      "actual_local_wood_triangle_count": 10,
+      "diag": 1,
+      "source_id": 83142
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 6,
+      "actual_local_wood_face_count": 11,
+      "actual_local_wood_triangle_count": 18,
+      "diag": 1,
+      "source_id": 83145
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 7,
+      "actual_local_wood_face_count": 15,
+      "actual_local_wood_triangle_count": 30,
+      "diag": 1,
+      "source_id": 83146
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 8,
+      "actual_local_wood_face_count": 4,
+      "actual_local_wood_triangle_count": 8,
+      "diag": 1,
+      "source_id": 83147
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 8,
+      "actual_local_wood_face_count": 4,
+      "actual_local_wood_triangle_count": 8,
+      "diag": 1,
+      "source_id": 83150
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 4,
+      "actual_local_wood_face_count": 19,
+      "actual_local_wood_triangle_count": 30,
+      "diag": 1,
+      "source_id": 83152
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 7,
+      "actual_local_wood_face_count": 9,
+      "actual_local_wood_triangle_count": 18,
+      "diag": 1,
+      "source_id": 83155
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 16,
+      "actual_local_wood_face_count": 18,
+      "actual_local_wood_triangle_count": 32,
+      "diag": 1,
+      "source_id": 83156
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 8,
+      "actual_local_wood_face_count": 8,
+      "actual_local_wood_triangle_count": 16,
+      "diag": 1,
+      "source_id": 83162
+    },
+    {
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_material_contact_count": 5,
+      "actual_local_wood_face_count": 12,
+      "actual_local_wood_triangle_count": 24,
+      "diag": 1,
+      "source_id": 83165
+    }
+  ],
+  "actual_unchanged_other_source_actor_count": 290,
+  "schema": "anuxeve.ginkgo.dec29.actual_v7_0404_material_leaf_relief",
+  "scope": "New attached original vein relief and physically welded fan/petiole on 16 eligible direct primary source actors, original host, donor source identity, weight/clock/rest conserved. Actual local wood and all original source actor bounds compared. No closed vein seam, remaining source body/peer, full lifecycle/native/optic acceptance; prior V7 full native candidate unchanged."
+}

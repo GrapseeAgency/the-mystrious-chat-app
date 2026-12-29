@@ -1,0 +1,9 @@
+{
+  "actual_complete_receipt": false,
+  "actual_empty_partial_source_file_bytes": 0,
+  "actual_observed_error": "TypeError: Object of type int64 is not JSON serializable",
+  "actual_observed_exit": 1,
+  "actual_prior_script_sha256": "a5b165ec448a147b953c44e770cbfb3008e4cdc7b6861654e5920b525bebdbb2",
+  "actual_source_corrected_v2_sha256": "98993badcc218bac8908558f60e1c1fb3629692c05e06b037e48b294f9bc3e29",
+  "schema": "anuxeve.ginkgo.dec29.actual_short_shoot_canonical_petiole_serialization_held"
+}

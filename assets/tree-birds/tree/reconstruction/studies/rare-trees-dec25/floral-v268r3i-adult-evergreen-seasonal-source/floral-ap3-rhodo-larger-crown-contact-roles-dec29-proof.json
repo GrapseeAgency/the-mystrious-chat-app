@@ -1,0 +1,782 @@
+{
+  "checks": [
+    {
+      "actual_internal_pairs": [
+        {
+          "actual_vertex_roles": [
+            [
+              17,
+              "rim",
+              0
+            ],
+            [
+              17,
+              "rim",
+              15
+            ],
+            [
+              "existing",
+              37913
+            ]
+          ],
+          "face_a": 450,
+          "face_b": 490,
+          "role_a": [
+            17,
+            "parent_annulus",
+            16
+          ],
+          "role_b": [
+            17,
+            "distal_side",
+            14
+          ],
+          "vertices_a": [
+            38583,
+            38598,
+            37913
+          ],
+          "vertices_b": [
+            38613,
+            38614,
+            38630,
+            38629
+          ]
+        },
+        {
+          "actual_vertex_roles": [
+            [
+              17,
+              "rim",
+              0
+            ],
+            [
+              17,
+              "rim",
+              15
+            ],
+            [
+              "existing",
+              37913
+            ]
+          ],
+          "face_a": 450,
+          "face_b": 491,
+          "role_a": [
+            17,
+            "parent_annulus",
+            16
+          ],
+          "role_b": [
+            17,
+            "distal_side",
+            15
+          ],
+          "vertices_a": [
+            38583,
+            38598,
+            37913
+          ],
+          "vertices_b": [
+            38614,
+            38599,
+            38615,
+            38630
+          ]
+        },
+        {
+          "actual_vertex_roles": [
+            [
+              17,
+              "rim",
+              0
+            ],
+            [
+              17,
+              "rim",
+              15
+            ],
+            [
+              "existing",
+              37913
+            ]
+          ],
+          "face_a": 450,
+          "face_b": 491,
+          "role_a": [
+            17,
+            "parent_annulus",
+            16
+          ],
+          "role_b": [
+            17,
+            "distal_side",
+            15
+          ],
+          "vertices_a": [
+            38583,
+            38598,
+            37913
+          ],
+          "vertices_b": [
+            38614,
+            38599,
+            38615,
+            38630
+          ]
+        },
+        {
+          "actual_vertex_roles": [
+            [
+              17,
+              "rim",
+              15
+            ],
+            [
+              17,
+              "rim",
+              0
+            ],
+            [
+              17,
+              "child_ring",
+              0,
+              0
+            ]
+          ],
+          "face_a": 475,
+          "face_b": 490,
+          "role_a": [
+            17,
+            "neck_bridge",
+            15
+          ],
+          "role_b": [
+            17,
+            "distal_side",
+            14
+          ],
+          "vertices_a": [
+            38598,
+            38583,
+            38599
+          ],
+          "vertices_b": [
+            38613,
+            38614,
+            38630,
+            38629
+          ]
+        },
+        {
+          "actual_vertex_roles": [
+            [
+              17,
+              "child_ring",
+              0,
+              14
+            ],
+            [
+              17,
+              "child_ring",
+              0,
+              15
+            ],
+            [
+              17,
+              "child_ring",
+              1,
+              15
+            ]
+          ],
+          "face_a": 490,
+          "face_b": 450,
+          "role_a": [
+            17,
+            "distal_side",
+            14
+          ],
+          "role_b": [
+            17,
+            "parent_annulus",
+            16
+          ],
+          "vertices_a": [
+            38613,
+            38614,
+            38630
+          ],
+          "vertices_b": [
+            38583,
+            38598,
+            37913
+          ]
+        },
+        {
+          "actual_vertex_roles": [
+            [
+              17,
+              "child_ring",
+              0,
+              15
+            ],
+            [
+              17,
+              "child_ring",
+              0,
+              0
+            ],
+            [
+              17,
+              "child_ring",
+              1,
+              0
+            ]
+          ],
+          "face_a": 491,
+          "face_b": 450,
+          "role_a": [
+            17,
+            "distal_side",
+            15
+          ],
+          "role_b": [
+            17,
+            "parent_annulus",
+            16
+          ],
+          "vertices_a": [
+            38614,
+            38599,
+            38615
+          ],
+          "vertices_b": [
+            38583,
+            38598,
+            37913
+          ]
+        },
+        {
+          "actual_vertex_roles": [
+            [
+              17,
+              "child_ring",
+              0,
+              15
+            ],
+            [
+              17,
+              "child_ring",
+              1,
+              0
+            ],
+            [
+              17,
+              "child_ring",
+              1,
+              15
+            ]
+          ],
+          "face_a": 491,
+          "face_b": 450,
+          "role_a": [
+            17,
+            "distal_side",
+            15
+          ],
+          "role_b": [
+            17,
+            "parent_annulus",
+            16
+          ],
+          "vertices_a": [
+            38614,
+            38615,
+            38630
+          ],
+          "vertices_b": [
+            38583,
+            38598,
+            37913
+          ]
+        }
+      ],
+      "diagonal": 0,
+      "leaf2320_actual_new_hits": [
+        {
+          "actual_role": [
+            14,
+            "parent_annulus",
+            2
+          ],
+          "leaf_vertices": [
+            0,
+            1,
+            7
+          ],
+          "new_face": 220,
+          "original_petiole_role": 0
+        },
+        {
+          "actual_role": [
+            14,
+            "parent_annulus",
+            3
+          ],
+          "leaf_vertices": [
+            0,
+            1,
+            7
+          ],
+          "new_face": 221,
+          "original_petiole_role": 0
+        },
+        {
+          "actual_role": [
+            14,
+            "parent_annulus",
+            13
+          ],
+          "leaf_vertices": [
+            0,
+            1,
+            7
+          ],
+          "new_face": 231,
+          "original_petiole_role": 0
+        },
+        {
+          "actual_role": [
+            14,
+            "parent_annulus",
+            14
+          ],
+          "leaf_vertices": [
+            0,
+            1,
+            7
+          ],
+          "new_face": 232,
+          "original_petiole_role": 0
+        },
+        {
+          "actual_role": [
+            14,
+            "parent_annulus",
+            3
+          ],
+          "leaf_vertices": [
+            0,
+            7,
+            6
+          ],
+          "new_face": 221,
+          "original_petiole_role": 0
+        },
+        {
+          "actual_role": [
+            14,
+            "parent_annulus",
+            2
+          ],
+          "leaf_vertices": [
+            5,
+            0,
+            6
+          ],
+          "new_face": 220,
+          "original_petiole_role": 0
+        },
+        {
+          "actual_role": [
+            14,
+            "parent_annulus",
+            3
+          ],
+          "leaf_vertices": [
+            5,
+            0,
+            6
+          ],
+          "new_face": 221,
+          "original_petiole_role": 0
+        },
+        {
+          "actual_role": [
+            14,
+            "parent_annulus",
+            13
+          ],
+          "leaf_vertices": [
+            5,
+            0,
+            6
+          ],
+          "new_face": 231,
+          "original_petiole_role": 0
+        },
+        {
+          "actual_role": [
+            14,
+            "parent_annulus",
+            14
+          ],
+          "leaf_vertices": [
+            5,
+            0,
+            6
+          ],
+          "new_face": 232,
+          "original_petiole_role": 0
+        }
+      ]
+    },
+    {
+      "actual_internal_pairs": [
+        {
+          "actual_vertex_roles": [
+            [
+              17,
+              "rim",
+              0
+            ],
+            [
+              17,
+              "rim",
+              15
+            ],
+            [
+              "existing",
+              37913
+            ]
+          ],
+          "face_a": 450,
+          "face_b": 490,
+          "role_a": [
+            17,
+            "parent_annulus",
+            16
+          ],
+          "role_b": [
+            17,
+            "distal_side",
+            14
+          ],
+          "vertices_a": [
+            38583,
+            38598,
+            37913
+          ],
+          "vertices_b": [
+            38613,
+            38614,
+            38630,
+            38629
+          ]
+        },
+        {
+          "actual_vertex_roles": [
+            [
+              17,
+              "rim",
+              0
+            ],
+            [
+              17,
+              "rim",
+              15
+            ],
+            [
+              "existing",
+              37913
+            ]
+          ],
+          "face_a": 450,
+          "face_b": 491,
+          "role_a": [
+            17,
+            "parent_annulus",
+            16
+          ],
+          "role_b": [
+            17,
+            "distal_side",
+            15
+          ],
+          "vertices_a": [
+            38583,
+            38598,
+            37913
+          ],
+          "vertices_b": [
+            38614,
+            38599,
+            38615,
+            38630
+          ]
+        },
+        {
+          "actual_vertex_roles": [
+            [
+              17,
+              "rim",
+              12
+            ],
+            [
+              17,
+              "rim",
+              13
+            ],
+            [
+              17,
+              "child_ring",
+              0,
+              12
+            ]
+          ],
+          "face_a": 472,
+          "face_b": 489,
+          "role_a": [
+            17,
+            "neck_bridge",
+            12
+          ],
+          "role_b": [
+            17,
+            "distal_side",
+            13
+          ],
+          "vertices_a": [
+            38595,
+            38596,
+            38611
+          ],
+          "vertices_b": [
+            38612,
+            38613,
+            38629,
+            38628
+          ]
+        },
+        {
+          "actual_vertex_roles": [
+            [
+              17,
+              "child_ring",
+              0,
+              15
+            ],
+            [
+              17,
+              "child_ring",
+              1,
+              15
+            ],
+            [
+              17,
+              "child_ring",
+              1,
+              14
+            ]
+          ],
+          "face_a": 490,
+          "face_b": 450,
+          "role_a": [
+            17,
+            "distal_side",
+            14
+          ],
+          "role_b": [
+            17,
+            "parent_annulus",
+            16
+          ],
+          "vertices_a": [
+            38614,
+            38630,
+            38629
+          ],
+          "vertices_b": [
+            38583,
+            38598,
+            37913
+          ]
+        },
+        {
+          "actual_vertex_roles": [
+            [
+              17,
+              "child_ring",
+              0,
+              15
+            ],
+            [
+              17,
+              "child_ring",
+              0,
+              0
+            ],
+            [
+              17,
+              "child_ring",
+              1,
+              15
+            ]
+          ],
+          "face_a": 491,
+          "face_b": 450,
+          "role_a": [
+            17,
+            "distal_side",
+            15
+          ],
+          "role_b": [
+            17,
+            "parent_annulus",
+            16
+          ],
+          "vertices_a": [
+            38614,
+            38599,
+            38630
+          ],
+          "vertices_b": [
+            38583,
+            38598,
+            37913
+          ]
+        }
+      ],
+      "diagonal": 1,
+      "leaf2320_actual_new_hits": [
+        {
+          "actual_role": [
+            14,
+            "parent_annulus",
+            2
+          ],
+          "leaf_vertices": [
+            0,
+            1,
+            6
+          ],
+          "new_face": 220,
+          "original_petiole_role": 0
+        },
+        {
+          "actual_role": [
+            14,
+            "parent_annulus",
+            3
+          ],
+          "leaf_vertices": [
+            0,
+            1,
+            6
+          ],
+          "new_face": 221,
+          "original_petiole_role": 0
+        },
+        {
+          "actual_role": [
+            14,
+            "parent_annulus",
+            13
+          ],
+          "leaf_vertices": [
+            0,
+            1,
+            6
+          ],
+          "new_face": 231,
+          "original_petiole_role": 0
+        },
+        {
+          "actual_role": [
+            14,
+            "parent_annulus",
+            14
+          ],
+          "leaf_vertices": [
+            0,
+            1,
+            6
+          ],
+          "new_face": 232,
+          "original_petiole_role": 0
+        },
+        {
+          "actual_role": [
+            14,
+            "parent_annulus",
+            2
+          ],
+          "leaf_vertices": [
+            5,
+            0,
+            11
+          ],
+          "new_face": 220,
+          "original_petiole_role": 0
+        },
+        {
+          "actual_role": [
+            14,
+            "parent_annulus",
+            3
+          ],
+          "leaf_vertices": [
+            5,
+            0,
+            11
+          ],
+          "new_face": 221,
+          "original_petiole_role": 0
+        },
+        {
+          "actual_role": [
+            14,
+            "parent_annulus",
+            13
+          ],
+          "leaf_vertices": [
+            5,
+            0,
+            11
+          ],
+          "new_face": 231,
+          "original_petiole_role": 0
+        },
+        {
+          "actual_role": [
+            14,
+            "parent_annulus",
+            14
+          ],
+          "leaf_vertices": [
+            5,
+            0,
+            11
+          ],
+          "new_face": 232,
+          "original_petiole_role": 0
+        },
+        {
+          "actual_role": [
+            14,
+            "parent_annulus",
+            3
+          ],
+          "leaf_vertices": [
+            0,
+            6,
+            11
+          ],
+          "new_face": 221,
+          "original_petiole_role": 0
+        }
+      ]
+    }
+  ],
+  "scope": "Exact held developmental V3 actual contact roles, not geometry change or acceptance"
+}

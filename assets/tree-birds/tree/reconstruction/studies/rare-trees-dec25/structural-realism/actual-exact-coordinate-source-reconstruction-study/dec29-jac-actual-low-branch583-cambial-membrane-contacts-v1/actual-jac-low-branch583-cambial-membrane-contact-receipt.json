@@ -1,0 +1,187 @@
+{
+  "scope": "Actual changed union seam triangles and 11 real constrained membrane faces vs actual entire connected mesh and other original branches, both source fans. No coordinate changes, root/leaf/global lifecycle held.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-low-branch583-cambial-membrane-v1/actual-jac-low-branch583-cambial-membrane.npz": "7597a84d19536a2613b338d715e2b6740bd012418f3063a810043cded61d6048",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-low-branch583-cambial-membrane-v1/actual-jac-low-branch583-cambial-membrane-receipt.json": "90a382bd73ffbcc67360813ca904de1b7ec00911db115a10f18f2b4ba30466a1",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-measured-root-shoulder-v3/jac-mature-measured-root-shoulder.npz": "9d3b486c20e0afc636d70142afad98c44370dce17296eaba38f232ccc0bd0533",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-static-canopy-seasonal-v3/fresh-jac-mature-static-canopy-seasonal-source.npz": "5a66fdd6077f9d450cd1822ebb696dd606e4640fb386d7162f9f9ef002d96c5c",
+    "structural-realism/native-upper-cambium-source-study/native_changed_triangle_collision_kernel.py": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8"
+  },
+  "actual_new_union_vertices": 24,
+  "actual_changed_triangle_count": 63,
+  "actual_self_broad_pairs": 1861,
+  "actual_nonincident_strict_self_contacts": 36,
+  "actual_first_self_pairs": [
+    [
+      7,
+      8489
+    ],
+    [
+      7,
+      8490
+    ],
+    [
+      8,
+      8489
+    ],
+    [
+      9,
+      8489
+    ],
+    [
+      9,
+      8495
+    ],
+    [
+      10,
+      8493
+    ],
+    [
+      10,
+      8494
+    ],
+    [
+      10,
+      8495
+    ],
+    [
+      11,
+      8483
+    ],
+    [
+      11,
+      8484
+    ],
+    [
+      11,
+      8486
+    ],
+    [
+      11,
+      8487
+    ],
+    [
+      11,
+      8488
+    ],
+    [
+      11,
+      8489
+    ],
+    [
+      11,
+      8490
+    ],
+    [
+      11,
+      8491
+    ],
+    [
+      11,
+      8493
+    ],
+    [
+      11,
+      8494
+    ],
+    [
+      11,
+      8495
+    ],
+    [
+      32,
+      8461
+    ],
+    [
+      32,
+      8462
+    ],
+    [
+      32,
+      8463
+    ],
+    [
+      33,
+      8461
+    ],
+    [
+      33,
+      8464
+    ],
+    [
+      33,
+      8465
+    ],
+    [
+      33,
+      8466
+    ],
+    [
+      33,
+      8467
+    ],
+    [
+      33,
+      8468
+    ],
+    [
+      33,
+      8469
+    ],
+    [
+      33,
+      8470
+    ],
+    [
+      33,
+      8471
+    ],
+    [
+      33,
+      8472
+    ],
+    [
+      33,
+      8473
+    ],
+    [
+      33,
+      8474
+    ],
+    [
+      33,
+      8475
+    ],
+    [
+      34,
+      8473
+    ]
+  ],
+  "actual_other_axes_rows": [
+    {
+      "fan": 0,
+      "actual_other_original_axes_culled": 793,
+      "actual_other_source_rows": [
+        {
+          "axis": 587,
+          "actual_broad_pairs": 0,
+          "actual_strict_contacts": 0,
+          "actual_first_pairs": []
+        }
+      ]
+    },
+    {
+      "fan": 1,
+      "actual_other_original_axes_culled": 793,
+      "actual_other_source_rows": [
+        {
+          "axis": 587,
+          "actual_broad_pairs": 0,
+          "actual_strict_contacts": 0,
+          "actual_first_pairs": []
+        }
+      ]
+    }
+  ],
+  "actual_local_membrane_contacts_pass": false
+}
