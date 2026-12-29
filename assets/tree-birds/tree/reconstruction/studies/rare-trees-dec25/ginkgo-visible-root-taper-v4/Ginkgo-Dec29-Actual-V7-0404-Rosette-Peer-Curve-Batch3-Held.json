@@ -1,0 +1,14 @@
+{
+  "actual_final_receipt_exists": false,
+  "actual_per_actor_checkpoint_count": 0,
+  "actual_prior_completed_batch_hashes": [
+    "cc3b6ccc8c75ee71cf0ed67bcf3635998d8cab7044ff38cfda02c543e62137ca",
+    "094b5f6f08da0f328438899fc43686470c9d7c75271e8c4db1fd4ebbfe253386",
+    "cbefa2455b55517ad50fa0688754ab81978ec5813d02cb373f7ee1ed9ab2ac98"
+  ],
+  "actual_source_batch": 3,
+  "actual_source_cap_s": 150,
+  "actual_source_sha256": "d3e0a2277caef43d6750aa72bd07f6ac18821270dffe867ee5fdeba05eca5ad3",
+  "scope": "The bounded serial child did not complete its batch3 receipt or any actor checkpoint. Outer loop returned 0 after break without reporting precise child exit, so no exact child exit assertion. Earlier complete batches0\u20132 preserved, no partial accepted motion. Distinct disjoint batch4 target groups may proceed without repeating batch3.",
+  "status": "held"
+}

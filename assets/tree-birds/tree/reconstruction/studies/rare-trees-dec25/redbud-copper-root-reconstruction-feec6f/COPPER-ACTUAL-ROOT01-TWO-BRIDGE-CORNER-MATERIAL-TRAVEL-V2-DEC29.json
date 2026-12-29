@@ -1,0 +1,177 @@
+{
+  "actualChangedOriginalSourceIDs": [
+    212795,
+    212796,
+    212797,
+    212798,
+    212799,
+    212800,
+    212817,
+    212818,
+    212819,
+    212820,
+    212821,
+    212822
+  ],
+  "actualChangedWorldXYZ": [
+    [
+      0.00923130288720131,
+      0.014817215502262115,
+      0.03796772286295891
+    ],
+    [
+      0.009854262694716454,
+      0.01483920868486166,
+      0.03850756585597992
+    ],
+    [
+      0.01112344115972519,
+      0.014237272553145885,
+      0.03817043825984001
+    ],
+    [
+      0.012258070521056652,
+      0.013602062128484249,
+      0.0378221720457077
+    ],
+    [
+      0.011983527801930904,
+      0.014073528349399567,
+      0.02548675425350666
+    ],
+    [
+      0.01218232698738575,
+      0.014429944567382336,
+      0.014625238254666328
+    ],
+    [
+      0.011416811496019363,
+      0.015769969671964645,
+      0.030522096902132034
+    ],
+    [
+      0.011081473901867867,
+      0.016311900690197945,
+      0.03251592442393303
+    ],
+    [
+      0.01218194980174303,
+      0.01586310565471649,
+      0.03171667456626892
+    ],
+    [
+      0.012973181903362274,
+      0.015489477664232254,
+      0.03088417649269104
+    ],
+    [
+      0.012558234855532646,
+      0.015945104882121086,
+      0.02238084003329277
+    ],
+    [
+      0.012998819351196289,
+      0.01647968590259552,
+      0.0142437145113945
+    ]
+  ],
+  "actualChangedXYZSHA256": "b831ce1445f11e01b4ea9889f688ef80ba80bd8004724722f7332bd3d2ea70b9",
+  "actualChecks": [
+    {
+      "actualCurrentStrictPairs": [],
+      "actualMinimumNormalDot": -0.8091578653274799,
+      "actualNewStrictPairs": [],
+      "actualOrientationHolds": [
+        [
+          7433,
+          1
+        ],
+        [
+          7435,
+          1
+        ],
+        [
+          7436,
+          1
+        ],
+        [
+          7437,
+          1
+        ],
+        [
+          7469,
+          0
+        ],
+        [
+          7471,
+          0
+        ]
+      ],
+      "actualPriorStrictPairs": [
+        [
+          [
+            7435,
+            1
+          ],
+          [
+            7436,
+            0
+          ]
+        ]
+      ],
+      "fan": 0
+    },
+    {
+      "actualCurrentStrictPairs": [],
+      "actualMinimumNormalDot": -0.8091578653274799,
+      "actualNewStrictPairs": [],
+      "actualOrientationHolds": [
+        [
+          7433,
+          0
+        ],
+        [
+          7435,
+          0
+        ],
+        [
+          7436,
+          0
+        ],
+        [
+          7469,
+          0
+        ],
+        [
+          7471,
+          0
+        ]
+      ],
+      "actualPriorStrictPairs": [],
+      "fan": 1
+    }
+  ],
+  "actualContactColumnIndices": [
+    16,
+    17,
+    18,
+    19
+  ],
+  "actualFrame": 18,
+  "actualMaterialTravelFraction": [
+    0.17034638735377378,
+    0.4611800254730528
+  ],
+  "actualMaxCorrectionM": 0.01135966364815199,
+  "actualRoot01F28HeldUnchanged": true,
+  "held": true,
+  "kind": "Actual Copper f18 root01 both bridge corner common material travel correction from measured folded original host-to-second ring column. All source outside actual twelve changed rows, qualified neighbors and cap unchanged; no f28 or lifecycle promotion.",
+  "nativeStarted": false,
+  "pins": [
+    "2dd3f6d074163e2e1cf62afdfee2b18cd063b256e37f1573779051275c957bc4",
+    "e58e441c500774108a58c5b54a2e4bf8401228641a5f0c504a9f4e4d7e173e4e",
+    "1050d236f77d320b64bc0a0dd14c6bc737d11e3979ff746dff31c37b6834799d",
+    "990613916a68a518c1c00f346b9a198c5f6d1764b76847ae44ed78877e28e68a",
+    "6601ecb98678ed68fb342a19941cde5bfc69ffda75991af6875c9a8c9f3bf091"
+  ]
+}

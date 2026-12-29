@@ -1,0 +1,32 @@
+{
+  "actual_author_sha256": "0fa27cc4a545b4264e95c8dce7247a160d3d58bc7dab737524e4479e5ed352cb",
+  "actual_independent_stock_sha256": "14f21139427fd88d6eef26858c002d4bc94612ef5b11a56711f9ba34543d6101",
+  "actual_native_camera_name": "Whole larger Ginkgo",
+  "age": 0.404,
+  "camera": "whole",
+  "camera_lens_mm": 52.0,
+  "camera_location_m": [
+    4.688107967376709,
+    -6.090254306793213,
+    2.1165645122528076
+  ],
+  "camera_rotation_euler": [
+    1.4507803916931152,
+    3.263961190214104e-08,
+    0.6610431671142578
+  ],
+  "denoising": false,
+  "dimensions": [
+    360,
+    540
+  ],
+  "image_bytes": 255114,
+  "image_sha256": "06411c0a465a26b6c1fd69412f1588620b08396b9255f7f087f8f2902ee3a1e9",
+  "master_sha256": "e15e787d75f43718a5f84e788e99f90228e4c82b9a309057e1f0c321cf7c9e06",
+  "render_engine": "CYCLES CPU",
+  "samples": 16,
+  "schema": "anuxeve.ginkgo.dec29.independent-stock-matched-v7-0404-living-native-canonical-draft-camera",
+  "scope": "Actual V7 .404 canonical Ginkgo source subset, original 306 source fans (12 full-size retirement), 41 scoped physical targets and 265 other peers not globally certified; two original axillary cohorts held. Living cap, root taper, current bark and full portrait camera. Newer material rosette source work is separate, not part of this master. No continuous/lifecycle or artistic acceptance.",
+  "season": 0.5,
+  "source_master_untouched": true
+}

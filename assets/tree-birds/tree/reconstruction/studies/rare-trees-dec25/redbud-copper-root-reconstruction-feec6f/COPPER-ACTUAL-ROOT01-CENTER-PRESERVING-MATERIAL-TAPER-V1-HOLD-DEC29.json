@@ -1,0 +1,8 @@
+{
+  "actualExit": 1,
+  "actualF28InferredTargetM": 0.029648976108153407,
+  "kind": "Actual source taper precondition failed at f28 (downstream inferred radius29.649mm exceeds original proximal17.770mm), no full receipt, prior root01 and three qualified root holds unchanged",
+  "nativeStarted": false,
+  "originalF28RadiusM": 0.0177704,
+  "sourceSHA256": "04086c225b35539f85fd804129a9ef8544c70c1b677a28abdbb714ed1b095d6e"
+}

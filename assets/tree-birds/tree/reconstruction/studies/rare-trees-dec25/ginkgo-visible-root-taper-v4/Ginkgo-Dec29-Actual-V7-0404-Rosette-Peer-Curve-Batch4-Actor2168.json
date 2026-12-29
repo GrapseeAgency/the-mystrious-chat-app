@@ -1,0 +1,1423 @@
+{
+  "actual_all_accepted_current_actor_changes_so_far": [
+    {
+      "actual_current_source_host": 55601,
+      "actual_current_source_world_bounds_m": [
+        [
+          0.48456627130508423,
+          0.18620944023132324,
+          1.3184441328048706
+        ],
+        [
+          0.49304619431495667,
+          0.1947028636932373,
+          1.3275902271270752
+        ]
+      ],
+      "actual_current_world_sha256": "489370e6373c268378d48ad16b9e6570e7b9d6cbfe6d7577ccae5df4d9c73dec",
+      "actual_curve_axis": "x",
+      "actual_curve_donor_sha256": "ab99887a9ad51e4325b3a72859c436eb7cc76a1d2dc915f6c59805b4d8b2c880",
+      "actual_curve_source_file": "Ginkgo-Short-Fan-V2-Petiole-x-18.f64le",
+      "actual_curve_tip_bend_degrees": 18.0,
+      "actual_exact_source_root_world_sha256": "aea737f6bf6fa3b7b58ab3a3c1805494fe395b7d6d568c0d95b99e2325e3782f",
+      "actual_final_checks": [
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 9,
+          "actual_narrow_peer_pairs": 4226,
+          "actual_narrow_wood_pairs": 7315,
+          "diag": 0
+        },
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 9,
+          "actual_narrow_peer_pairs": 4226,
+          "actual_narrow_wood_pairs": 7496,
+          "diag": 1
+        }
+      ],
+      "actual_original_donor_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+      "actual_original_source_actor": {
+        "age": 0.3897394699392888,
+        "branch": 208,
+        "host": 55592,
+        "index": 2163,
+        "kind": "leaf",
+        "phase": 0.2827817790625575,
+        "roll": -0.02968570681147522,
+        "scale": 1.0234120825559787,
+        "spin": 5.405049504378068,
+        "spur": 2080001,
+        "tilt": -0.4438522917591559,
+        "variant": 2
+      },
+      "actual_source_rest_matrix": [
+        [
+          0.5597602478446737,
+          0.4490352156351005,
+          0.6964451450418823
+        ],
+        [
+          -0.8201222377762943,
+          0.17990500238948354,
+          0.543170051843843
+        ],
+        [
+          0.11860851587332467,
+          -0.8752151536820983,
+          0.46896743461305346
+        ]
+      ],
+      "actual_source_weight": 0.10727379010151931,
+      "source_id": 2163
+    }
+  ],
+  "actual_batch": 4,
+  "actual_candidate_attempts_for_current_actor": [
+    {
+      "actual_candidate_checks": [
+        {
+          "actual_held_peer_pairs": {
+            "2162": [
+              [
+                1060,
+                1062
+              ],
+              [
+                1060,
+                1091
+              ],
+              [
+                1061,
+                1062
+              ],
+              [
+                1062,
+                1062
+              ],
+              [
+                1062,
+                1091
+              ],
+              [
+                1063,
+                1062
+              ],
+              [
+                1063,
+                1091
+              ],
+              [
+                1064,
+                1062
+              ],
+              [
+                1064,
+                1091
+              ],
+              [
+                1065,
+                1062
+              ],
+              [
+                1065,
+                1091
+              ],
+              [
+                1066,
+                1062
+              ],
+              [
+                1067,
+                1062
+              ],
+              [
+                1068,
+                1062
+              ],
+              [
+                1069,
+                1062
+              ],
+              [
+                1090,
+                1091
+              ],
+              [
+                1091,
+                1091
+              ]
+            ]
+          },
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 0,
+          "actual_narrow_peer_pairs": 329,
+          "actual_narrow_wood_pairs": 717,
+          "diag": 0
+        },
+        {
+          "actual_held_peer_pairs": {
+            "2162": [
+              [
+                1060,
+                1062
+              ],
+              [
+                1060,
+                1091
+              ],
+              [
+                1061,
+                1062
+              ],
+              [
+                1062,
+                1062
+              ],
+              [
+                1062,
+                1091
+              ],
+              [
+                1063,
+                1062
+              ],
+              [
+                1063,
+                1091
+              ],
+              [
+                1064,
+                1062
+              ],
+              [
+                1064,
+                1091
+              ],
+              [
+                1065,
+                1062
+              ],
+              [
+                1065,
+                1091
+              ],
+              [
+                1066,
+                1062
+              ],
+              [
+                1067,
+                1062
+              ],
+              [
+                1068,
+                1062
+              ],
+              [
+                1069,
+                1062
+              ],
+              [
+                1090,
+                1091
+              ],
+              [
+                1091,
+                1091
+              ]
+            ]
+          },
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 0,
+          "actual_narrow_peer_pairs": 329,
+          "actual_narrow_wood_pairs": 717,
+          "diag": 1
+        }
+      ],
+      "actual_curve_axis": "x",
+      "actual_curve_donor_sha256": "ada0d2e1995c9a5fd4a09598848433ff4ed6ff846a18a181fbd50c0b33f2acc3",
+      "actual_curve_source_file": "Ginkgo-Short-Fan-V2-Petiole-x-m18.f64le",
+      "actual_curve_tip_bend_degrees": -18.0,
+      "source_id": 2168
+    },
+    {
+      "actual_candidate_checks": [
+        {
+          "actual_held_peer_pairs": {
+            "2162": [
+              [
+                1060,
+                1062
+              ],
+              [
+                1060,
+                1091
+              ],
+              [
+                1061,
+                1062
+              ],
+              [
+                1062,
+                1062
+              ],
+              [
+                1062,
+                1091
+              ],
+              [
+                1063,
+                1062
+              ],
+              [
+                1063,
+                1091
+              ],
+              [
+                1064,
+                1062
+              ],
+              [
+                1064,
+                1091
+              ],
+              [
+                1065,
+                1062
+              ],
+              [
+                1065,
+                1091
+              ],
+              [
+                1066,
+                1062
+              ],
+              [
+                1067,
+                1062
+              ],
+              [
+                1068,
+                1062
+              ],
+              [
+                1069,
+                1062
+              ],
+              [
+                1090,
+                1091
+              ],
+              [
+                1091,
+                1091
+              ]
+            ]
+          },
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 0,
+          "actual_narrow_peer_pairs": 273,
+          "actual_narrow_wood_pairs": 1199,
+          "diag": 0
+        },
+        {
+          "actual_held_peer_pairs": {
+            "2162": [
+              [
+                1060,
+                1062
+              ],
+              [
+                1060,
+                1091
+              ],
+              [
+                1061,
+                1062
+              ],
+              [
+                1062,
+                1062
+              ],
+              [
+                1062,
+                1091
+              ],
+              [
+                1063,
+                1062
+              ],
+              [
+                1063,
+                1091
+              ],
+              [
+                1064,
+                1062
+              ],
+              [
+                1064,
+                1091
+              ],
+              [
+                1065,
+                1062
+              ],
+              [
+                1065,
+                1091
+              ],
+              [
+                1066,
+                1062
+              ],
+              [
+                1067,
+                1062
+              ],
+              [
+                1068,
+                1062
+              ],
+              [
+                1069,
+                1062
+              ],
+              [
+                1090,
+                1091
+              ],
+              [
+                1091,
+                1091
+              ]
+            ]
+          },
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 0,
+          "actual_narrow_peer_pairs": 273,
+          "actual_narrow_wood_pairs": 1199,
+          "diag": 1
+        }
+      ],
+      "actual_curve_axis": "x",
+      "actual_curve_donor_sha256": "ab99887a9ad51e4325b3a72859c436eb7cc76a1d2dc915f6c59805b4d8b2c880",
+      "actual_curve_source_file": "Ginkgo-Short-Fan-V2-Petiole-x-18.f64le",
+      "actual_curve_tip_bend_degrees": 18.0,
+      "source_id": 2168
+    },
+    {
+      "actual_candidate_checks": [
+        {
+          "actual_held_peer_pairs": {
+            "2162": [
+              [
+                1060,
+                1062
+              ],
+              [
+                1060,
+                1091
+              ],
+              [
+                1061,
+                1062
+              ],
+              [
+                1062,
+                1062
+              ],
+              [
+                1062,
+                1091
+              ],
+              [
+                1063,
+                1062
+              ],
+              [
+                1063,
+                1091
+              ],
+              [
+                1064,
+                1062
+              ],
+              [
+                1064,
+                1091
+              ],
+              [
+                1065,
+                1062
+              ],
+              [
+                1065,
+                1091
+              ],
+              [
+                1066,
+                1062
+              ],
+              [
+                1067,
+                1062
+              ],
+              [
+                1068,
+                1062
+              ],
+              [
+                1069,
+                1062
+              ],
+              [
+                1090,
+                1091
+              ],
+              [
+                1091,
+                1091
+              ]
+            ]
+          },
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 0,
+          "actual_narrow_peer_pairs": 307,
+          "actual_narrow_wood_pairs": 181,
+          "diag": 0
+        },
+        {
+          "actual_held_peer_pairs": {
+            "2162": [
+              [
+                1060,
+                1062
+              ],
+              [
+                1060,
+                1091
+              ],
+              [
+                1061,
+                1062
+              ],
+              [
+                1062,
+                1062
+              ],
+              [
+                1062,
+                1091
+              ],
+              [
+                1063,
+                1062
+              ],
+              [
+                1063,
+                1091
+              ],
+              [
+                1064,
+                1062
+              ],
+              [
+                1064,
+                1091
+              ],
+              [
+                1065,
+                1062
+              ],
+              [
+                1065,
+                1091
+              ],
+              [
+                1066,
+                1062
+              ],
+              [
+                1067,
+                1062
+              ],
+              [
+                1068,
+                1062
+              ],
+              [
+                1069,
+                1062
+              ],
+              [
+                1090,
+                1091
+              ],
+              [
+                1091,
+                1091
+              ]
+            ]
+          },
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 0,
+          "actual_narrow_peer_pairs": 307,
+          "actual_narrow_wood_pairs": 181,
+          "diag": 1
+        }
+      ],
+      "actual_curve_axis": "z",
+      "actual_curve_donor_sha256": "8d7ecb70796b1979d8cb241276a46525540b6b583e15913ae1996c7974a7b9bc",
+      "actual_curve_source_file": "Ginkgo-Short-Fan-V2-Petiole-z-m18.f64le",
+      "actual_curve_tip_bend_degrees": -18.0,
+      "source_id": 2168
+    },
+    {
+      "actual_candidate_checks": [
+        {
+          "actual_held_peer_pairs": {
+            "2162": [
+              [
+                1060,
+                1062
+              ],
+              [
+                1060,
+                1091
+              ],
+              [
+                1061,
+                1062
+              ],
+              [
+                1062,
+                1062
+              ],
+              [
+                1062,
+                1091
+              ],
+              [
+                1063,
+                1062
+              ],
+              [
+                1063,
+                1091
+              ],
+              [
+                1064,
+                1062
+              ],
+              [
+                1064,
+                1091
+              ],
+              [
+                1065,
+                1062
+              ],
+              [
+                1065,
+                1091
+              ],
+              [
+                1066,
+                1062
+              ],
+              [
+                1067,
+                1062
+              ],
+              [
+                1068,
+                1062
+              ],
+              [
+                1069,
+                1062
+              ],
+              [
+                1090,
+                1091
+              ],
+              [
+                1091,
+                1091
+              ]
+            ]
+          },
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 0,
+          "actual_narrow_peer_pairs": 307,
+          "actual_narrow_wood_pairs": 2511,
+          "diag": 0
+        },
+        {
+          "actual_held_peer_pairs": {
+            "2162": [
+              [
+                1060,
+                1062
+              ],
+              [
+                1060,
+                1091
+              ],
+              [
+                1061,
+                1062
+              ],
+              [
+                1062,
+                1062
+              ],
+              [
+                1062,
+                1091
+              ],
+              [
+                1063,
+                1062
+              ],
+              [
+                1063,
+                1091
+              ],
+              [
+                1064,
+                1062
+              ],
+              [
+                1064,
+                1091
+              ],
+              [
+                1065,
+                1062
+              ],
+              [
+                1065,
+                1091
+              ],
+              [
+                1066,
+                1062
+              ],
+              [
+                1067,
+                1062
+              ],
+              [
+                1068,
+                1062
+              ],
+              [
+                1069,
+                1062
+              ],
+              [
+                1090,
+                1091
+              ],
+              [
+                1091,
+                1091
+              ]
+            ]
+          },
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 0,
+          "actual_narrow_peer_pairs": 307,
+          "actual_narrow_wood_pairs": 2511,
+          "diag": 1
+        }
+      ],
+      "actual_curve_axis": "z",
+      "actual_curve_donor_sha256": "7a39da2550280908c0a71c983aa81f1ddce04e6692ba6707e64be700aebeab1c",
+      "actual_curve_source_file": "Ginkgo-Short-Fan-V2-Petiole-z-18.f64le",
+      "actual_curve_tip_bend_degrees": 18.0,
+      "source_id": 2168
+    },
+    {
+      "actual_candidate_checks": [
+        {
+          "actual_held_peer_pairs": {
+            "2162": [
+              [
+                1060,
+                1062
+              ],
+              [
+                1060,
+                1091
+              ],
+              [
+                1061,
+                1062
+              ],
+              [
+                1062,
+                1062
+              ],
+              [
+                1062,
+                1091
+              ],
+              [
+                1063,
+                1062
+              ],
+              [
+                1063,
+                1091
+              ],
+              [
+                1064,
+                1062
+              ],
+              [
+                1064,
+                1091
+              ],
+              [
+                1065,
+                1062
+              ],
+              [
+                1065,
+                1091
+              ],
+              [
+                1066,
+                1062
+              ],
+              [
+                1067,
+                1062
+              ],
+              [
+                1068,
+                1062
+              ],
+              [
+                1069,
+                1062
+              ],
+              [
+                1090,
+                1091
+              ],
+              [
+                1091,
+                1091
+              ]
+            ]
+          },
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 0,
+          "actual_narrow_peer_pairs": 15703,
+          "actual_narrow_wood_pairs": 689,
+          "diag": 0
+        },
+        {
+          "actual_held_peer_pairs": {
+            "2162": [
+              [
+                1060,
+                1062
+              ],
+              [
+                1060,
+                1091
+              ],
+              [
+                1061,
+                1062
+              ],
+              [
+                1062,
+                1062
+              ],
+              [
+                1062,
+                1091
+              ],
+              [
+                1063,
+                1062
+              ],
+              [
+                1063,
+                1091
+              ],
+              [
+                1064,
+                1062
+              ],
+              [
+                1064,
+                1091
+              ],
+              [
+                1065,
+                1062
+              ],
+              [
+                1065,
+                1091
+              ],
+              [
+                1066,
+                1062
+              ],
+              [
+                1067,
+                1062
+              ],
+              [
+                1068,
+                1062
+              ],
+              [
+                1069,
+                1062
+              ],
+              [
+                1090,
+                1091
+              ],
+              [
+                1091,
+                1091
+              ]
+            ]
+          },
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 0,
+          "actual_narrow_peer_pairs": 15703,
+          "actual_narrow_wood_pairs": 689,
+          "diag": 1
+        }
+      ],
+      "actual_curve_axis": "x",
+      "actual_curve_donor_sha256": "11c89d3da4135171b8d85f1c0879a6f2e1c88be1c867d1f44675eee6590e9c94",
+      "actual_curve_source_file": "Ginkgo-Short-Fan-V2-Petiole-x-m30.f64le",
+      "actual_curve_tip_bend_degrees": -30.0,
+      "source_id": 2168
+    },
+    {
+      "actual_candidate_checks": [
+        {
+          "actual_held_peer_pairs": {
+            "2162": [
+              [
+                1060,
+                1062
+              ],
+              [
+                1060,
+                1091
+              ],
+              [
+                1061,
+                1062
+              ],
+              [
+                1062,
+                1062
+              ],
+              [
+                1062,
+                1091
+              ],
+              [
+                1063,
+                1062
+              ],
+              [
+                1063,
+                1091
+              ],
+              [
+                1064,
+                1062
+              ],
+              [
+                1064,
+                1091
+              ],
+              [
+                1065,
+                1062
+              ],
+              [
+                1065,
+                1091
+              ],
+              [
+                1066,
+                1062
+              ],
+              [
+                1067,
+                1062
+              ],
+              [
+                1068,
+                1062
+              ],
+              [
+                1069,
+                1062
+              ],
+              [
+                1090,
+                1091
+              ],
+              [
+                1091,
+                1091
+              ]
+            ]
+          },
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 0,
+          "actual_narrow_peer_pairs": 263,
+          "actual_narrow_wood_pairs": 1405,
+          "diag": 0
+        },
+        {
+          "actual_held_peer_pairs": {
+            "2162": [
+              [
+                1060,
+                1062
+              ],
+              [
+                1060,
+                1091
+              ],
+              [
+                1061,
+                1062
+              ],
+              [
+                1062,
+                1062
+              ],
+              [
+                1062,
+                1091
+              ],
+              [
+                1063,
+                1062
+              ],
+              [
+                1063,
+                1091
+              ],
+              [
+                1064,
+                1062
+              ],
+              [
+                1064,
+                1091
+              ],
+              [
+                1065,
+                1062
+              ],
+              [
+                1065,
+                1091
+              ],
+              [
+                1066,
+                1062
+              ],
+              [
+                1067,
+                1062
+              ],
+              [
+                1068,
+                1062
+              ],
+              [
+                1069,
+                1062
+              ],
+              [
+                1090,
+                1091
+              ],
+              [
+                1091,
+                1091
+              ]
+            ]
+          },
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 0,
+          "actual_narrow_peer_pairs": 263,
+          "actual_narrow_wood_pairs": 1405,
+          "diag": 1
+        }
+      ],
+      "actual_curve_axis": "x",
+      "actual_curve_donor_sha256": "d67eeb77581ec5e9c510e0f2f6887f2b3664c97d1e1399b5185ea068523cbb21",
+      "actual_curve_source_file": "Ginkgo-Short-Fan-V2-Petiole-x-30.f64le",
+      "actual_curve_tip_bend_degrees": 30.0,
+      "source_id": 2168
+    },
+    {
+      "actual_candidate_checks": [
+        {
+          "actual_held_peer_pairs": {
+            "2162": [
+              [
+                1060,
+                1062
+              ],
+              [
+                1060,
+                1091
+              ],
+              [
+                1061,
+                1062
+              ],
+              [
+                1062,
+                1062
+              ],
+              [
+                1062,
+                1091
+              ],
+              [
+                1063,
+                1062
+              ],
+              [
+                1063,
+                1091
+              ],
+              [
+                1064,
+                1062
+              ],
+              [
+                1064,
+                1091
+              ],
+              [
+                1065,
+                1062
+              ],
+              [
+                1065,
+                1091
+              ],
+              [
+                1066,
+                1062
+              ],
+              [
+                1067,
+                1062
+              ],
+              [
+                1068,
+                1062
+              ],
+              [
+                1069,
+                1062
+              ],
+              [
+                1090,
+                1091
+              ],
+              [
+                1091,
+                1091
+              ]
+            ]
+          },
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 0,
+          "actual_narrow_peer_pairs": 313,
+          "actual_narrow_wood_pairs": 71,
+          "diag": 0
+        },
+        {
+          "actual_held_peer_pairs": {
+            "2162": [
+              [
+                1060,
+                1062
+              ],
+              [
+                1060,
+                1091
+              ],
+              [
+                1061,
+                1062
+              ],
+              [
+                1062,
+                1062
+              ],
+              [
+                1062,
+                1091
+              ],
+              [
+                1063,
+                1062
+              ],
+              [
+                1063,
+                1091
+              ],
+              [
+                1064,
+                1062
+              ],
+              [
+                1064,
+                1091
+              ],
+              [
+                1065,
+                1062
+              ],
+              [
+                1065,
+                1091
+              ],
+              [
+                1066,
+                1062
+              ],
+              [
+                1067,
+                1062
+              ],
+              [
+                1068,
+                1062
+              ],
+              [
+                1069,
+                1062
+              ],
+              [
+                1090,
+                1091
+              ],
+              [
+                1091,
+                1091
+              ]
+            ]
+          },
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 0,
+          "actual_narrow_peer_pairs": 313,
+          "actual_narrow_wood_pairs": 71,
+          "diag": 1
+        }
+      ],
+      "actual_curve_axis": "z",
+      "actual_curve_donor_sha256": "ba8959c5cc3329e5d861256806d5ba390d3819612bacf30a8202ac706ca757fd",
+      "actual_curve_source_file": "Ginkgo-Short-Fan-V2-Petiole-z-m30.f64le",
+      "actual_curve_tip_bend_degrees": -30.0,
+      "source_id": 2168
+    },
+    {
+      "actual_candidate_checks": [
+        {
+          "actual_held_peer_pairs": {
+            "2162": [
+              [
+                1060,
+                1062
+              ],
+              [
+                1060,
+                1091
+              ],
+              [
+                1061,
+                1062
+              ],
+              [
+                1062,
+                1062
+              ],
+              [
+                1062,
+                1091
+              ],
+              [
+                1063,
+                1062
+              ],
+              [
+                1063,
+                1091
+              ],
+              [
+                1064,
+                1062
+              ],
+              [
+                1064,
+                1091
+              ],
+              [
+                1065,
+                1062
+              ],
+              [
+                1065,
+                1091
+              ],
+              [
+                1066,
+                1062
+              ],
+              [
+                1067,
+                1062
+              ],
+              [
+                1068,
+                1062
+              ],
+              [
+                1069,
+                1062
+              ],
+              [
+                1090,
+                1091
+              ],
+              [
+                1091,
+                1091
+              ]
+            ]
+          },
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 0,
+          "actual_narrow_peer_pairs": 311,
+          "actual_narrow_wood_pairs": 4336,
+          "diag": 0
+        },
+        {
+          "actual_held_peer_pairs": {
+            "2162": [
+              [
+                1060,
+                1062
+              ],
+              [
+                1060,
+                1091
+              ],
+              [
+                1061,
+                1062
+              ],
+              [
+                1062,
+                1062
+              ],
+              [
+                1062,
+                1091
+              ],
+              [
+                1063,
+                1062
+              ],
+              [
+                1063,
+                1091
+              ],
+              [
+                1064,
+                1062
+              ],
+              [
+                1064,
+                1091
+              ],
+              [
+                1065,
+                1062
+              ],
+              [
+                1065,
+                1091
+              ],
+              [
+                1066,
+                1062
+              ],
+              [
+                1067,
+                1062
+              ],
+              [
+                1068,
+                1062
+              ],
+              [
+                1069,
+                1062
+              ],
+              [
+                1090,
+                1091
+              ],
+              [
+                1091,
+                1091
+              ]
+            ]
+          },
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 0,
+          "actual_narrow_peer_pairs": 311,
+          "actual_narrow_wood_pairs": 4336,
+          "diag": 1
+        }
+      ],
+      "actual_curve_axis": "z",
+      "actual_curve_donor_sha256": "7a1e9efe70c977631754684977afed4e353550fc2e2f58d98262a1520a3f5216",
+      "actual_curve_source_file": "Ginkgo-Short-Fan-V2-Petiole-z-30.f64le",
+      "actual_curve_tip_bend_degrees": 30.0,
+      "source_id": 2168
+    }
+  ],
+  "actual_predecessor_batch_sha256s": [
+    "cc3b6ccc8c75ee71cf0ed67bcf3635998d8cab7044ff38cfda02c543e62137ca",
+    "094b5f6f08da0f328438899fc43686470c9d7c75271e8c4db1fd4ebbfe253386",
+    "cbefa2455b55517ad50fa0688754ab81978ec5813d02cb373f7ee1ed9ab2ac98"
+  ],
+  "actual_source_actor": 2168,
+  "actual_source_lineage_sha256": "155ec104da47f9ce1f761b9a811251d2094e9b320368dadccff72258d0c8d013"
+}
