@@ -1,0 +1,91 @@
+{
+  "actual_full_changed_source_face_count": 299469,
+  "actual_full_changed_source_relative_checks": [
+    {
+      "actual_new_relative_reversed_count": 0,
+      "actual_relative_holds": [],
+      "actual_reverse_face_ids": [],
+      "diag": 0
+    },
+    {
+      "actual_new_relative_reversed_count": 0,
+      "actual_relative_holds": [],
+      "actual_reverse_face_ids": [],
+      "diag": 1
+    }
+  ],
+  "actual_held": false,
+  "actual_local_nearest_representation_candidates": [
+    {
+      "actual_local_relative_checks": [
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "actual_reverse_face_ids": [],
+          "diag": 0
+        },
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "actual_reverse_face_ids": [],
+          "diag": 1
+        }
+      ],
+      "actual_two_nearest_representation_source_coordinates": [
+        [
+          127063,
+          2,
+          15.648980140686035,
+          15.648979187011719,
+          9.5367431640625e-07
+        ],
+        [
+          127065,
+          1,
+          -0.3387429714202881,
+          -0.3387429416179657,
+          2.9802322387695312e-08
+        ]
+      ],
+      "source_held_face": 186912
+    },
+    {
+      "actual_local_relative_checks": [
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "actual_reverse_face_ids": [],
+          "diag": 0
+        },
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "actual_reverse_face_ids": [],
+          "diag": 1
+        }
+      ],
+      "actual_two_nearest_representation_source_coordinates": [
+        [
+          224390,
+          2,
+          15.812617301940918,
+          15.812618255615234,
+          9.5367431640625e-07
+        ],
+        [
+          224391,
+          2,
+          15.81261920928955,
+          15.812620162963867,
+          9.5367431640625e-07
+        ]
+      ],
+      "source_held_face": 302415
+    }
+  ],
+  "actual_prior_arch_source_sha256": "b66060dd157a32afff495c3fe2189b4ee0188fb7a22389a257e86c1a1fd5c223",
+  "actual_prior_geometry_sha256": "e0307decc93691653a0dfe4a692f9d4c00a59129f43273a9e3be45821579ac3f",
+  "actual_representable_source_geometry_sha256": "3c0620d3ead4da502f2d4cbf60284cbc303bba505ae9d473d4f890ef308c7596",
+  "schema": "anuxeve.sweetgum.dec29.actual_mature_living_leader_float_material_repair_two_coordinate",
+  "scope": "Actual two simultaneous nearest representable coordinate changes for two residual threshold-only physical source holds. Original 1e\u221211 area/orientation predicate unchanged and full affected source normal rows rechecked both diagonals. No artificial material dimensional adjustment or full contact/leaf/native/artistic claim."
+}

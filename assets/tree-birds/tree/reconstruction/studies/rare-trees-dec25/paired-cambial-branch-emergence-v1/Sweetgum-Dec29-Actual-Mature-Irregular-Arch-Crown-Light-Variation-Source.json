@@ -1,0 +1,2276 @@
+{
+  "actual_current_arch_actor_source_sha256": "08cec48375a17c514904de78ee302f023b70597303b01f0b35bf72448c890de2",
+  "actual_exposure_band_counts": [
+    28532,
+    11756,
+    5556,
+    2593,
+    598
+  ],
+  "actual_local_spherical_direction_sample_count": 1024,
+  "actual_mature_whole_source_sha256": "79e7357c65b561a42aea93bc873ebe58c2685aa1b76fd0ab390bb9a86ed8cea9",
+  "actual_max_local_direction_chord_error": 0.08470113322855713,
+  "actual_original_annual_source_sha256": "c9ed1fda16aace70015aecfa6fdf23f6a81df85c5d96132d6cb547b45c613b1c",
+  "actual_sky_directions": [
+    [
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.7071067811865475,
+      0.0,
+      0.7071067811865475
+    ],
+    [
+      -0.7071067811865475,
+      0.0,
+      0.7071067811865475
+    ],
+    [
+      0.0,
+      0.7071067811865475,
+      0.7071067811865475
+    ],
+    [
+      0.0,
+      -0.7071067811865475,
+      0.7071067811865475
+    ]
+  ],
+  "actual_sky_exposure_quantiles": [
+    4.6346593947373705e-08,
+    0.021619977324779997,
+    0.0640688934296837,
+    0.1578417370879547,
+    0.3247058268061159,
+    0.5236451417281228,
+    0.9985384183824924
+  ],
+  "actual_sky_interval_width_quantiles": [
+    1.8583028074916343e-07,
+    0.031036981400141245,
+    0.050137877660250484,
+    0.07076552123005952
+  ],
+  "actual_source_actor_count": 49035,
+  "actual_source_clock_sha256s": {
+    "birth": "6b22eb910e93d5355ae50c7da74244b5c96ccdb39e5a2cfea599ac845b3f6593",
+    "host": "1b78c7535c8ca2965d413a950cc97c4116045fd0124693cd97cc0ded6e7a4f3d",
+    "phase": "05407ecb9eb6663c24bcf568da0416acdbb3ae8e911b25f745d6f62039ba445d",
+    "rest": "4eb5b99334b103ccb5a63b7ba4e4303454bf864387133b40205e781e3122ce24",
+    "seat": "75c182a626cba0157743d4d4aae60a34888b9aa54aefac5493b7ef6555753545",
+    "weight": "0494136838e96c54c8d6f22c711a029a73ffd73ab9ca2c5c1d83e6b8d4f643a7"
+  },
+  "actual_source_column_rows": [
+    {
+      "actual_max_accumulated_source_projected_area_m2": 6.40725610174718,
+      "actual_source_nonempty_columns": 479,
+      "direction_index": 0,
+      "grid_offset": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "actual_max_accumulated_source_projected_area_m2": 8.295168942282487,
+      "actual_source_nonempty_columns": 476,
+      "direction_index": 0,
+      "grid_offset": [
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "actual_max_accumulated_source_projected_area_m2": 7.201526557553819,
+      "actual_source_nonempty_columns": 481,
+      "direction_index": 0,
+      "grid_offset": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "actual_max_accumulated_source_projected_area_m2": 10.378519201227817,
+      "actual_source_nonempty_columns": 479,
+      "direction_index": 0,
+      "grid_offset": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "actual_max_accumulated_source_projected_area_m2": 12.007664789531361,
+      "actual_source_nonempty_columns": 424,
+      "direction_index": 1,
+      "grid_offset": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "actual_max_accumulated_source_projected_area_m2": 10.787230622469735,
+      "actual_source_nonempty_columns": 427,
+      "direction_index": 1,
+      "grid_offset": [
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "actual_max_accumulated_source_projected_area_m2": 16.043714747654747,
+      "actual_source_nonempty_columns": 423,
+      "direction_index": 1,
+      "grid_offset": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "actual_max_accumulated_source_projected_area_m2": 12.262598659384707,
+      "actual_source_nonempty_columns": 426,
+      "direction_index": 1,
+      "grid_offset": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "actual_max_accumulated_source_projected_area_m2": 7.5896545300577145,
+      "actual_source_nonempty_columns": 495,
+      "direction_index": 2,
+      "grid_offset": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "actual_max_accumulated_source_projected_area_m2": 9.367962060323663,
+      "actual_source_nonempty_columns": 489,
+      "direction_index": 2,
+      "grid_offset": [
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "actual_max_accumulated_source_projected_area_m2": 9.625030087281559,
+      "actual_source_nonempty_columns": 494,
+      "direction_index": 2,
+      "grid_offset": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "actual_max_accumulated_source_projected_area_m2": 12.657767663963412,
+      "actual_source_nonempty_columns": 492,
+      "direction_index": 2,
+      "grid_offset": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "actual_max_accumulated_source_projected_area_m2": 9.709031027156868,
+      "actual_source_nonempty_columns": 459,
+      "direction_index": 3,
+      "grid_offset": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "actual_max_accumulated_source_projected_area_m2": 13.627855052590348,
+      "actual_source_nonempty_columns": 453,
+      "direction_index": 3,
+      "grid_offset": [
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "actual_max_accumulated_source_projected_area_m2": 6.5409627341629175,
+      "actual_source_nonempty_columns": 451,
+      "direction_index": 3,
+      "grid_offset": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "actual_max_accumulated_source_projected_area_m2": 9.193257839242392,
+      "actual_source_nonempty_columns": 451,
+      "direction_index": 3,
+      "grid_offset": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "actual_max_accumulated_source_projected_area_m2": 9.693356374008715,
+      "actual_source_nonempty_columns": 455,
+      "direction_index": 4,
+      "grid_offset": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "actual_max_accumulated_source_projected_area_m2": 10.979379519421116,
+      "actual_source_nonempty_columns": 448,
+      "direction_index": 4,
+      "grid_offset": [
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "actual_max_accumulated_source_projected_area_m2": 9.169674826424568,
+      "actual_source_nonempty_columns": 454,
+      "direction_index": 4,
+      "grid_offset": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "actual_max_accumulated_source_projected_area_m2": 11.5741027062748,
+      "actual_source_nonempty_columns": 450,
+      "direction_index": 4,
+      "grid_offset": [
+        0.5,
+        0.5
+      ]
+    }
+  ],
+  "actual_source_donor_area_rows": [
+    {
+      "actual_exact_donor_sha256": "2ccee52bc8cccb4a09e1555316d88af2615f4722203ae3d1a73b44fbe9c41721",
+      "actual_source_role0_surface_area_m2": 0.015357049766645767,
+      "actual_source_role0_triangle_count": 596,
+      "variant": 0
+    },
+    {
+      "actual_exact_donor_sha256": "0ffac51caf310f2c7bdf66621c6e8af0284eebb0b0d5507a3a6e1ccbce903311",
+      "actual_source_role0_surface_area_m2": 0.02290517713241543,
+      "actual_source_role0_triangle_count": 596,
+      "variant": 1
+    },
+    {
+      "actual_exact_donor_sha256": "ab982399a4123134f2d6424c220acdb4b3b71185b214f65a1296378de00994cb",
+      "actual_source_role0_surface_area_m2": 0.03171584402390956,
+      "actual_source_role0_triangle_count": 596,
+      "variant": 2
+    },
+    {
+      "actual_exact_donor_sha256": "fdd84744c4353ada7e4165142dc4a1426d76be7fefb1b977d57618999dc8706e",
+      "actual_source_role0_surface_area_m2": 0.015558361583442822,
+      "actual_source_role0_triangle_count": 600,
+      "variant": 3
+    }
+  ],
+  "actual_source_exposure_material_recipe": [
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.03954623527673284,
+          0.11697066775851084,
+          0.019382360956935723
+        ],
+        [
+          0.15292615199615017,
+          0.12213877222960187,
+          0.03954623527673284
+        ],
+        [
+          0.06847816984440017,
+          0.1559264637078274,
+          0.028426039504420793
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 0,
+      "source_exposure_band": 0,
+      "source_exposure_band_center": 0.1,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.07357305750065332,
+        0.1412936175595075,
+        0.051558249103492985
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.03701527621902194,
+          0.1090166623509321,
+          0.01798683096803635
+        ],
+        [
+          0.14313887826839658,
+          0.11383333571798895,
+          0.03669890633680808
+        ],
+        [
+          0.06409556697435856,
+          0.14532346417569514,
+          0.0263793646601025
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.5,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.03954623527673284,
+          0.11697066775851084,
+          0.019382360956935723
+        ],
+        [
+          0.15292615199615017,
+          0.12213877222960187,
+          0.03954623527673284
+        ],
+        [
+          0.06847816984440017,
+          0.1559264637078274,
+          0.028426039504420793
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 0,
+      "source_exposure_band": 1,
+      "source_exposure_band_center": 0.3,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.07478914109570545,
+        0.14362904925470596,
+        0.052410451568013536
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.03828075574787739,
+          0.11182395837713636,
+          0.018296948743347325
+        ],
+        [
+          0.1480325151322734,
+          0.1167646662514994,
+          0.0373316461012358
+        ],
+        [
+          0.06628686840937936,
+          0.149065699304683,
+          0.026834181292173232
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.5,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.03954623527673284,
+          0.11697066775851084,
+          0.019382360956935723
+        ],
+        [
+          0.15292615199615017,
+          0.12213877222960187,
+          0.03954623527673284
+        ],
+        [
+          0.06847816984440017,
+          0.1559264637078274,
+          0.028426039504420793
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 0,
+      "source_exposure_band": 2,
+      "source_exposure_band_center": 0.5,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.07600522469075757,
+        0.14596448094990444,
+        0.05326265403253408
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.03954623527673284,
+          0.11463125440334061,
+          0.018607066518658295
+        ],
+        [
+          0.15292615199615017,
+          0.11969599678500983,
+          0.03796438586566352
+        ],
+        [
+          0.06847816984440017,
+          0.15280793443367086,
+          0.027288997924243965
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.5,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.03954623527673284,
+          0.11697066775851084,
+          0.019382360956935723
+        ],
+        [
+          0.15292615199615017,
+          0.12213877222960187,
+          0.03954623527673284
+        ],
+        [
+          0.06847816984440017,
+          0.1559264637078274,
+          0.028426039504420793
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 0,
+      "source_exposure_band": 3,
+      "source_exposure_band_center": 0.7,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.0772213082858097,
+        0.14829991264510292,
+        0.05411485649705462
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.04081171480558829,
+          0.11743855042954489,
+          0.018917184293969266
+        ],
+        [
+          0.15781978886002698,
+          0.12262732731852027,
+          0.038597125630091246
+        ],
+        [
+          0.07066947127942097,
+          0.15655016956265871,
+          0.027743814556314694
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.5,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.03954623527673284,
+          0.11697066775851084,
+          0.019382360956935723
+        ],
+        [
+          0.15292615199615017,
+          0.12213877222960187,
+          0.03954623527673284
+        ],
+        [
+          0.06847816984440017,
+          0.1559264637078274,
+          0.028426039504420793
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 0,
+      "source_exposure_band": 4,
+      "source_exposure_band_center": 0.9,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.07843739188086182,
+        0.15063534434030137,
+        0.05496705896157517
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.04207719433444374,
+          0.12024584645574915,
+          0.019227302069280236
+        ],
+        [
+          0.1627134257239038,
+          0.12555865785203071,
+          0.039229865394518976
+        ],
+        [
+          0.07286077271444179,
+          0.16029240469164657,
+          0.028198631188385427
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.5,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.0595112381629812,
+          0.1589608350608804,
+          0.02518685962736163
+        ],
+        [
+          0.15292615199615017,
+          0.12213877222960187,
+          0.03954623527673284
+        ],
+        [
+          0.09084171118340768,
+          0.19806931955994886,
+          0.03433980680868217
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 1,
+      "source_exposure_band": 0,
+      "source_exposure_band_center": 0.1,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.09038678433133626,
+        0.17665605685487107,
+        0.05644656570377887
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.055702518920550406,
+          0.14815149827674054,
+          0.023373405734191593
+        ],
+        [
+          0.14313887826839658,
+          0.11383333571798895,
+          0.03669890633680808
+        ],
+        [
+          0.0850278416676696,
+          0.18460060582987234,
+          0.03186734071845706
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.5,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.0595112381629812,
+          0.1589608350608804,
+          0.02518685962736163
+        ],
+        [
+          0.15292615199615017,
+          0.12213877222960187,
+          0.03954623527673284
+        ],
+        [
+          0.09084171118340768,
+          0.19806931955994886,
+          0.03433980680868217
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 1,
+      "source_exposure_band": 1,
+      "source_exposure_band_center": 0.3,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.09188078076656496,
+        0.17957599167891852,
+        0.057379566789791746
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.057606878541765806,
+          0.1519665583182017,
+          0.02377639548822938
+        ],
+        [
+          0.1480325151322734,
+          0.1167646662514994,
+          0.0373316461012358
+        ],
+        [
+          0.08793477642553864,
+          0.1893542694993111,
+          0.03241677762739597
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.5,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.0595112381629812,
+          0.1589608350608804,
+          0.02518685962736163
+        ],
+        [
+          0.15292615199615017,
+          0.12213877222960187,
+          0.03954623527673284
+        ],
+        [
+          0.09084171118340768,
+          0.19806931955994886,
+          0.03433980680868217
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 1,
+      "source_exposure_band": 2,
+      "source_exposure_band_center": 0.5,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.09337477720179366,
+        0.18249592650296598,
+        0.05831256787580462
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.0595112381629812,
+          0.15578161835966278,
+          0.024179385242267166
+        ],
+        [
+          0.15292615199615017,
+          0.11969599678500983,
+          0.03796438586566352
+        ],
+        [
+          0.09084171118340768,
+          0.19410793316874989,
+          0.03296621453633489
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.5,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.0595112381629812,
+          0.1589608350608804,
+          0.02518685962736163
+        ],
+        [
+          0.15292615199615017,
+          0.12213877222960187,
+          0.03954623527673284
+        ],
+        [
+          0.09084171118340768,
+          0.19806931955994886,
+          0.03433980680868217
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 1,
+      "source_exposure_band": 3,
+      "source_exposure_band_center": 0.7,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.09486877363702235,
+        0.18541586132701343,
+        0.05924556896181749
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.0614155977841966,
+          0.15959667840112393,
+          0.024582374996304952
+        ],
+        [
+          0.15781978886002698,
+          0.12262732731852027,
+          0.038597125630091246
+        ],
+        [
+          0.09374864594127673,
+          0.19886159683818866,
+          0.0335156514452738
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.5,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.0595112381629812,
+          0.1589608350608804,
+          0.02518685962736163
+        ],
+        [
+          0.15292615199615017,
+          0.12213877222960187,
+          0.03954623527673284
+        ],
+        [
+          0.09084171118340768,
+          0.19806931955994886,
+          0.03433980680868217
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 1,
+      "source_exposure_band": 4,
+      "source_exposure_band_center": 0.9,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.09636277007225105,
+        0.18833579615106089,
+        0.060178570047830365
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.063319957405412,
+          0.16341173844258505,
+          0.02498536475034274
+        ],
+        [
+          0.1627134257239038,
+          0.12555865785203071,
+          0.039229865394518976
+        ],
+        [
+          0.09665558069914577,
+          0.20361526050762743,
+          0.034065088354212715
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.5,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.1119324278369056,
+          0.20863687014525575,
+          0.0295568344378088
+        ],
+        [
+          0.15292615199615017,
+          0.12213877222960187,
+          0.03954623527673284
+        ],
+        [
+          0.14412847085805777,
+          0.24228112246555486,
+          0.0382043715953465
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 2,
+      "source_exposure_band": 0,
+      "source_exposure_band_center": 0.1,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.13453381342712842,
+        0.2184912265615286,
+        0.06012678369014506
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.10476875245534364,
+          0.19444956297537838,
+          0.02742874235828657
+        ],
+        [
+          0.14313887826839658,
+          0.11383333571798895,
+          0.03669890633680808
+        ],
+        [
+          0.13490424872314208,
+          0.22580600613789714,
+          0.03545365684048155
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.5,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.1119324278369056,
+          0.20863687014525575,
+          0.0295568344378088
+        ],
+        [
+          0.15292615199615017,
+          0.12213877222960187,
+          0.03954623527673284
+        ],
+        [
+          0.14412847085805777,
+          0.24228112246555486,
+          0.0382043715953465
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 2,
+      "source_exposure_band": 1,
+      "source_exposure_band_center": 0.3,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.13675751282261817,
+        0.22210265179395056,
+        0.06112061482551936
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.10835059014612464,
+          0.19945684785886453,
+          0.02790165170929151
+        ],
+        [
+          0.1480325151322734,
+          0.1167646662514994,
+          0.0373316461012358
+        ],
+        [
+          0.13951635979059993,
+          0.23162075307707047,
+          0.036064926786007104
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.5,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.1119324278369056,
+          0.20863687014525575,
+          0.0295568344378088
+        ],
+        [
+          0.15292615199615017,
+          0.12213877222960187,
+          0.03954623527673284
+        ],
+        [
+          0.14412847085805777,
+          0.24228112246555486,
+          0.0382043715953465
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 2,
+      "source_exposure_band": 2,
+      "source_exposure_band_center": 0.5,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.13898121221810789,
+        0.22571407702637253,
+        0.06211444596089366
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.1119324278369056,
+          0.20446413274235065,
+          0.02837456106029645
+        ],
+        [
+          0.15292615199615017,
+          0.11969599678500983,
+          0.03796438586566352
+        ],
+        [
+          0.14412847085805777,
+          0.23743550001624375,
+          0.03667619673153265
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.5,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.1119324278369056,
+          0.20863687014525575,
+          0.0295568344378088
+        ],
+        [
+          0.15292615199615017,
+          0.12213877222960187,
+          0.03954623527673284
+        ],
+        [
+          0.14412847085805777,
+          0.24228112246555486,
+          0.0382043715953465
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 2,
+      "source_exposure_band": 3,
+      "source_exposure_band_center": 0.7,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.1412049116135976,
+        0.2293255022587945,
+        0.06310827709626796
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.11551426552768658,
+          0.20947141762583676,
+          0.02884747041130139
+        ],
+        [
+          0.15781978886002698,
+          0.12262732731852027,
+          0.038597125630091246
+        ],
+        [
+          0.14874058192551562,
+          0.24325024695541708,
+          0.037287466677058186
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.5,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.1119324278369056,
+          0.20863687014525575,
+          0.0295568344378088
+        ],
+        [
+          0.15292615199615017,
+          0.12213877222960187,
+          0.03954623527673284
+        ],
+        [
+          0.14412847085805777,
+          0.24228112246555486,
+          0.0382043715953465
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 2,
+      "source_exposure_band": 4,
+      "source_exposure_band_center": 0.9,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.14342861100908735,
+        0.23293692749121644,
+        0.06410210823164227
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.11909610321846757,
+          0.2144787025093229,
+          0.02932037976230633
+        ],
+        [
+          0.1627134257239038,
+          0.12555865785203071,
+          0.039229865394518976
+        ],
+        [
+          0.15335269299297347,
+          0.24906499389459041,
+          0.03789873662258373
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.5,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.09989872824711389,
+          0.14995978981060856,
+          0.021219010376003555
+        ],
+        [
+          0.15292615199615017,
+          0.12213877222960187,
+          0.03954623527673284
+        ],
+        [
+          0.1301364766903643,
+          0.18782077230067787,
+          0.030713443732993635
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 3,
+      "source_exposure_band": 0,
+      "source_exposure_band_center": 0.1,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.12439951298058945,
+        0.16907573658690211,
+        0.053105001778255154
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.0935052096392986,
+          0.1397625241034872,
+          0.0196912416289313
+        ],
+        [
+          0.14313887826839658,
+          0.11383333571798895,
+          0.03669890633680808
+        ],
+        [
+          0.12180774218218099,
+          0.1750489597842318,
+          0.028502075784218095
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.5,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.09989872824711389,
+          0.14995978981060856,
+          0.021219010376003555
+        ],
+        [
+          0.15292615199615017,
+          0.12213877222960187,
+          0.03954623527673284
+        ],
+        [
+          0.1301364766903643,
+          0.18782077230067787,
+          0.030713443732993635
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 3,
+      "source_exposure_band": 1,
+      "source_exposure_band_center": 0.3,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.12645570327778927,
+        0.1718703768610658,
+        0.053982770402689124
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.09670196894320625,
+          0.1433615590589418,
+          0.020030745794947357
+        ],
+        [
+          0.1480325151322734,
+          0.1167646662514994,
+          0.0373316461012358
+        ],
+        [
+          0.12597210943627266,
+          0.17955665831944806,
+          0.028993490883945993
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.5,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.09989872824711389,
+          0.14995978981060856,
+          0.021219010376003555
+        ],
+        [
+          0.15292615199615017,
+          0.12213877222960187,
+          0.03954623527673284
+        ],
+        [
+          0.1301364766903643,
+          0.18782077230067787,
+          0.030713443732993635
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 3,
+      "source_exposure_band": 2,
+      "source_exposure_band_center": 0.5,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.1285118935749891,
+        0.17466501713522947,
+        0.054860539027123095
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.09989872824711389,
+          0.1469605940143964,
+          0.020370249960963413
+        ],
+        [
+          0.15292615199615017,
+          0.11969599678500983,
+          0.03796438586566352
+        ],
+        [
+          0.1301364766903643,
+          0.1840643568546643,
+          0.02948490598367389
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.5,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.09989872824711389,
+          0.14995978981060856,
+          0.021219010376003555
+        ],
+        [
+          0.15292615199615017,
+          0.12213877222960187,
+          0.03954623527673284
+        ],
+        [
+          0.1301364766903643,
+          0.18782077230067787,
+          0.030713443732993635
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 3,
+      "source_exposure_band": 3,
+      "source_exposure_band_center": 0.7,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.13056808387218893,
+        0.17745965740939315,
+        0.055738307651557066
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.10309548755102153,
+          0.150559628969851,
+          0.02070975412697947
+        ],
+        [
+          0.15781978886002698,
+          0.12262732731852027,
+          0.038597125630091246
+        ],
+        [
+          0.13430084394445596,
+          0.1885720553898806,
+          0.029976321083401786
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.5,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.09989872824711389,
+          0.14995978981060856,
+          0.021219010376003555
+        ],
+        [
+          0.15292615199615017,
+          0.12213877222960187,
+          0.03954623527673284
+        ],
+        [
+          0.1301364766903643,
+          0.18782077230067787,
+          0.030713443732993635
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 3,
+      "source_exposure_band": 4,
+      "source_exposure_band_center": 0.9,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.13262427416938877,
+        0.18025429768355683,
+        0.05661607627599104
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.10629224685492919,
+          0.1541586639253056,
+          0.021049258292995525
+        ],
+        [
+          0.1627134257239038,
+          0.12555865785203071,
+          0.039229865394518976
+        ],
+        [
+          0.13846521119854763,
+          0.19307975392509685,
+          0.030467736183129684
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.5,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.7390296442144023,
+          0.11039904113329989,
+          0.015060310336175681
+        ],
+        [
+          0.32251508945022067,
+          0.1947254814368832,
+          0.026078565620709343
+        ],
+        [
+          0.7356142968247503,
+          0.15858205963507144,
+          0.022118651589722205
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 0,
+      "source_exposure_band": 0,
+      "source_exposure_band_center": 0.1,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.6626500051716011,
+        0.13575925648081982,
+        0.04791839095271371
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.6917317469846807,
+          0.1028919063362355,
+          0.013975967991971034
+        ],
+        [
+          0.30187412372540656,
+          0.18148414869917515,
+          0.02420090889601827
+        ],
+        [
+          0.6885349818279664,
+          0.1477984795798866,
+          0.02052610867526221
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.685,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.7390296442144023,
+          0.11039904113329989,
+          0.015060310336175681
+        ],
+        [
+          0.32251508945022067,
+          0.1947254814368832,
+          0.026078565620709343
+        ],
+        [
+          0.7356142968247503,
+          0.15858205963507144,
+          0.022118651589722205
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 0,
+      "source_exposure_band": 1,
+      "source_exposure_band_center": 0.3,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.6736028978190656,
+        0.13800321113339536,
+        0.04871043047259328
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.7153806955995415,
+          0.1055414833234347,
+          0.014216932957349843
+        ],
+        [
+          0.3121946065878136,
+          0.18615756025366034,
+          0.02461816594594962
+        ],
+        [
+          0.7120746393263584,
+          0.1516044490111283,
+          0.02088000710069776
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.685,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.7390296442144023,
+          0.11039904113329989,
+          0.015060310336175681
+        ],
+        [
+          0.32251508945022067,
+          0.1947254814368832,
+          0.026078565620709343
+        ],
+        [
+          0.7356142968247503,
+          0.15858205963507144,
+          0.022118651589722205
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 0,
+      "source_exposure_band": 2,
+      "source_exposure_band_center": 0.5,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.68455579046653,
+        0.1402471657859709,
+        0.04950246999247285
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.7390296442144023,
+          0.10819106031063389,
+          0.014457897922728655
+        ],
+        [
+          0.32251508945022067,
+          0.19083097180814554,
+          0.02503542299588097
+        ],
+        [
+          0.7356142968247503,
+          0.15541041844237,
+          0.02123390552613332
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.685,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.7390296442144023,
+          0.11039904113329989,
+          0.015060310336175681
+        ],
+        [
+          0.32251508945022067,
+          0.1947254814368832,
+          0.026078565620709343
+        ],
+        [
+          0.7356142968247503,
+          0.15858205963507144,
+          0.022118651589722205
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 0,
+      "source_exposure_band": 3,
+      "source_exposure_band_center": 0.7,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.6955086831139945,
+        0.14249112043854645,
+        0.05029450951235241
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.7626785928292632,
+          0.11084063729783308,
+          0.014698862888107464
+        ],
+        [
+          0.3328355723126277,
+          0.19550438336263073,
+          0.025452680045812318
+        ],
+        [
+          0.7591539543231424,
+          0.15921638787361173,
+          0.02158780395156887
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.685,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.7390296442144023,
+          0.11039904113329989,
+          0.015060310336175681
+        ],
+        [
+          0.32251508945022067,
+          0.1947254814368832,
+          0.026078565620709343
+        ],
+        [
+          0.7356142968247503,
+          0.15858205963507144,
+          0.022118651589722205
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 0,
+      "source_exposure_band": 4,
+      "source_exposure_band_center": 0.9,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.706461575761459,
+        0.144735075091122,
+        0.05108654903223198
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.7863275414441241,
+          0.11349021428503228,
+          0.014939827853486276
+        ],
+        [
+          0.34315605517503484,
+          0.20017779491711593,
+          0.02586993709574367
+        ],
+        [
+          0.7826936118215344,
+          0.16302235730485345,
+          0.021941702377004428
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.685,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.32275487065764186,
+          0.06423854478552718,
+          0.021167357716632605
+        ],
+        [
+          0.2871135643899291,
+          0.17957307678347464,
+          0.028889928507870352
+        ],
+        [
+          0.3761746471188613,
+          0.10332188181455293,
+          0.0287316950003007
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 1,
+      "source_exposure_band": 0,
+      "source_exposure_band_center": 0.1,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.31208004187303967,
+        0.09688473287657957,
+        0.05306150197463932
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.3020985589355528,
+          0.059870323740111336,
+          0.01964330796103506
+        ],
+        [
+          0.2687382962689736,
+          0.16736210756219838,
+          0.026809853655303688
+        ],
+        [
+          0.3520994697032542,
+          0.09629599385116333,
+          0.02666301296027905
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.685,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.32275487065764186,
+          0.06423854478552718,
+          0.021167357716632605
+        ],
+        [
+          0.2871135643899291,
+          0.17957307678347464,
+          0.028889928507870352
+        ],
+        [
+          0.3761746471188613,
+          0.10332188181455293,
+          0.0287316950003007
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 1,
+      "source_exposure_band": 1,
+      "source_exposure_band_center": 0.3,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.31723838967259405,
+        0.09848613341999411,
+        0.05393855159405485
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.31242671479659734,
+          0.06141204881496399,
+          0.019981985684501182
+        ],
+        [
+          0.27792593032945134,
+          0.17167186140500176,
+          0.027272092511429615
+        ],
+        [
+          0.36413705841105776,
+          0.0987757190147126,
+          0.027122720080283862
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.685,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.32275487065764186,
+          0.06423854478552718,
+          0.021167357716632605
+        ],
+        [
+          0.2871135643899291,
+          0.17957307678347464,
+          0.028889928507870352
+        ],
+        [
+          0.3761746471188613,
+          0.10332188181455293,
+          0.0287316950003007
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 1,
+      "source_exposure_band": 2,
+      "source_exposure_band_center": 0.5,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.3223967374721484,
+        0.10008753396340865,
+        0.05481560121347037
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.32275487065764186,
+          0.06295377388981664,
+          0.0203206634079673
+        ],
+        [
+          0.2871135643899291,
+          0.17598161524780515,
+          0.02773433136755554
+        ],
+        [
+          0.3761746471188613,
+          0.10125544417826186,
+          0.027582427200288674
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.685,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.32275487065764186,
+          0.06423854478552718,
+          0.021167357716632605
+        ],
+        [
+          0.2871135643899291,
+          0.17957307678347464,
+          0.028889928507870352
+        ],
+        [
+          0.3761746471188613,
+          0.10332188181455293,
+          0.0287316950003007
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 1,
+      "source_exposure_band": 3,
+      "source_exposure_band_center": 0.7,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.3275550852717028,
+        0.10168893450682319,
+        0.055692650832885895
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.33308302651868643,
+          0.06449549896466929,
+          0.02065934113143342
+        ],
+        [
+          0.2963011984504068,
+          0.18029136909060856,
+          0.028196570223681463
+        ],
+        [
+          0.38821223582666486,
+          0.10373516934181114,
+          0.028042134320293483
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.685,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.32275487065764186,
+          0.06423854478552718,
+          0.021167357716632605
+        ],
+        [
+          0.2871135643899291,
+          0.17957307678347464,
+          0.028889928507870352
+        ],
+        [
+          0.3761746471188613,
+          0.10332188181455293,
+          0.0287316950003007
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 1,
+      "source_exposure_band": 4,
+      "source_exposure_band_center": 0.9,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.33271343307125717,
+        0.10329033505023773,
+        0.056569700452301426
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.34341118237973095,
+          0.06603722403952195,
+          0.020998018854899544
+        ],
+        [
+          0.30548883251088454,
+          0.18460112293341194,
+          0.02865880907980739
+        ],
+        [
+          0.40024982453446845,
+          0.10621489450536041,
+          0.028501841440298294
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.685,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.39891586541249696,
+          0.235417084658324,
+          0.024836104089306678
+        ],
+        [
+          0.24283480778023367,
+          0.1606210786264109,
+          0.03240626439481668
+        ],
+        [
+          0.4231070964106927,
+          0.2693137118351458,
+          0.032653735096959145
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 2,
+      "source_exposure_band": 0,
+      "source_exposure_band_center": 0.1,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.37621978521578847,
+        0.24104445201585414,
+        0.056151173419850514
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.3733852500260972,
+          0.219408722901558,
+          0.023047904594876597
+        ],
+        [
+          0.22729338008229874,
+          0.14969884527981497,
+          0.030073013358389883
+        ],
+        [
+          0.3960282422404084,
+          0.2510003794303559,
+          0.03030266616997809
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.685,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.39891586541249696,
+          0.235417084658324,
+          0.024836104089306678
+        ],
+        [
+          0.24283480778023367,
+          0.1606210786264109,
+          0.03240626439481668
+        ],
+        [
+          0.4231070964106927,
+          0.2693137118351458,
+          0.032653735096959145
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 2,
+      "source_exposure_band": 1,
+      "source_exposure_band_center": 0.3,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.38243829406233043,
+        0.245028657834298,
+        0.057079291988773664
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.38615055771929707,
+          0.22505873293335776,
+          0.023445282260305504
+        ],
+        [
+          0.2350640939312662,
+          0.15355375116684883,
+          0.030591513588706952
+        ],
+        [
+          0.4095676693255506,
+          0.2574639085143994,
+          0.030825125931529435
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.685,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.39891586541249696,
+          0.235417084658324,
+          0.024836104089306678
+        ],
+        [
+          0.24283480778023367,
+          0.1606210786264109,
+          0.03240626439481668
+        ],
+        [
+          0.4231070964106927,
+          0.2693137118351458,
+          0.032653735096959145
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 2,
+      "source_exposure_band": 2,
+      "source_exposure_band_center": 0.5,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.3886568029088724,
+        0.2490128636527419,
+        0.058007410557696815
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.39891586541249696,
+          0.23070874296515753,
+          0.02384265992573441
+        ],
+        [
+          0.24283480778023367,
+          0.15740865705388268,
+          0.031110013819024018
+        ],
+        [
+          0.4231070964106927,
+          0.2639274375984429,
+          0.031347585693080784
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.685,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.39891586541249696,
+          0.235417084658324,
+          0.024836104089306678
+        ],
+        [
+          0.24283480778023367,
+          0.1606210786264109,
+          0.03240626439481668
+        ],
+        [
+          0.4231070964106927,
+          0.2693137118351458,
+          0.032653735096959145
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 2,
+      "source_exposure_band": 3,
+      "source_exposure_band_center": 0.7,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.39487531175541435,
+        0.2529970694711858,
+        0.058935529126619965
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.41168117310569685,
+          0.2363587529969573,
+          0.02424003759116332
+        ],
+        [
+          0.25060552162920113,
+          0.16126356294091654,
+          0.03162851404934108
+        ],
+        [
+          0.4366465234958349,
+          0.27039096668248636,
+          0.03187004545463212
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.685,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.39891586541249696,
+          0.235417084658324,
+          0.024836104089306678
+        ],
+        [
+          0.24283480778023367,
+          0.1606210786264109,
+          0.03240626439481668
+        ],
+        [
+          0.4231070964106927,
+          0.2693137118351458,
+          0.032653735096959145
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 2,
+      "source_exposure_band": 4,
+      "source_exposure_band_center": 0.9,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.4010938206019563,
+        0.25698127528962966,
+        0.059863647695543115
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.4244464807988968,
+          0.2420087630287571,
+          0.024637415256592226
+        ],
+        [
+          0.2583762354781686,
+          0.1651184688279504,
+          0.03214701427965815
+        ],
+        [
+          0.4501859505809771,
+          0.2768544957665299,
+          0.03239250521618347
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.685,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.11974333091660722,
+          0.12084047236704258,
+          0.029341232959940303
+        ],
+        [
+          0.2002456757902166,
+          0.14239226614866818,
+          0.03578842109199909
+        ],
+        [
+          0.16441195600692635,
+          0.15960434605750606,
+          0.03691966158267517
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 3,
+      "source_exposure_band": 0,
+      "source_exposure_band_center": 0.1,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.14111184356472994,
+        0.14455261220862858,
+        0.05994521274954332
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.11207975773794436,
+          0.1126233202460837,
+          0.0272286641868246
+        ],
+        [
+          0.18742995253964276,
+          0.13270959205055874,
+          0.033211654773375156
+        ],
+        [
+          0.15388959082248307,
+          0.14875125052559565,
+          0.03426144594872256
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.685,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.11974333091660722,
+          0.12084047236704258,
+          0.029341232959940303
+        ],
+        [
+          0.2002456757902166,
+          0.14239226614866818,
+          0.03578842109199909
+        ],
+        [
+          0.16441195600692635,
+          0.15960434605750606,
+          0.03691966158267517
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 3,
+      "source_exposure_band": 1,
+      "source_exposure_band_center": 0.3,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.14344427073108912,
+        0.14694191158397782,
+        0.06093604271234569
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.1159115443272758,
+          0.11552349158289271,
+          0.027698123914183647
+        ],
+        [
+          0.19383781416492968,
+          0.13612700643812678,
+          0.03378426951084714
+        ],
+        [
+          0.1591507734147047,
+          0.1525817548309758,
+          0.034852160534045364
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.685,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.11974333091660722,
+          0.12084047236704258,
+          0.029341232959940303
+        ],
+        [
+          0.2002456757902166,
+          0.14239226614866818,
+          0.03578842109199909
+        ],
+        [
+          0.16441195600692635,
+          0.15960434605750606,
+          0.03691966158267517
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 3,
+      "source_exposure_band": 2,
+      "source_exposure_band_center": 0.5,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.1457766978974483,
+        0.14933121095932705,
+        0.06192687267514806
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.11974333091660722,
+          0.11842366291970173,
+          0.028167583641542693
+        ],
+        [
+          0.2002456757902166,
+          0.13954442082569482,
+          0.034356884248319126
+        ],
+        [
+          0.16441195600692635,
+          0.15641225913635595,
+          0.03544287511936817
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.685,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.11974333091660722,
+          0.12084047236704258,
+          0.029341232959940303
+        ],
+        [
+          0.2002456757902166,
+          0.14239226614866818,
+          0.03578842109199909
+        ],
+        [
+          0.16441195600692635,
+          0.15960434605750606,
+          0.03691966158267517
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 3,
+      "source_exposure_band": 3,
+      "source_exposure_band_center": 0.7,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.14810912506380747,
+        0.1517205103346763,
+        0.06291770263795043
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.12357511750593865,
+          0.12132383425651075,
+          0.028637043368901736
+        ],
+        [
+          0.20665353741550355,
+          0.14296183521326286,
+          0.03492949898579111
+        ],
+        [
+          0.16967313859914798,
+          0.16024276344173607,
+          0.03603358970469096
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.685,
+      "source_upper_roughness": 0.42
+    },
+    {
+      "actual_original_upper_pigment_linear_by_role": [
+        [
+          0.11974333091660722,
+          0.12084047236704258,
+          0.029341232959940303
+        ],
+        [
+          0.2002456757902166,
+          0.14239226614866818,
+          0.03578842109199909
+        ],
+        [
+          0.16441195600692635,
+          0.15960434605750606,
+          0.03691966158267517
+        ]
+      ],
+      "scope": "bounded visual material design, not measured reflectance; same original annual palette progression",
+      "source_design_translucent_bsdf_fraction": 0.12,
+      "source_donor_variant": 3,
+      "source_exposure_band": 4,
+      "source_exposure_band_center": 0.9,
+      "source_exposure_designed_lower_pigment_linear": [
+        0.15044155223016664,
+        0.15410980971002552,
+        0.0639085326007528
+      ],
+      "source_exposure_designed_upper_pigment_linear_by_role": [
+        [
+          0.12740690409527008,
+          0.12422400559331978,
+          0.02910650309626078
+        ],
+        [
+          0.21306139904079047,
+          0.1463792496008309,
+          0.0355021137232631
+        ],
+        [
+          0.17493432119136965,
+          0.16407326774711622,
+          0.036624304290013766
+        ]
+      ],
+      "source_lower_roughness_design": 0.61,
+      "source_season": 0.685,
+      "source_upper_roughness": 0.42
+    }
+  ],
+  "members": {
+    "SourceActorId.i32le": {
+      "bytes": 196140,
+      "sha256": "53023ad6389b487f408bd59453efa127379261090778d96ff873268517e70595"
+    },
+    "SourceExposureBand.i32le": {
+      "bytes": 196140,
+      "sha256": "fb62e99c8c5615399922cf2a709731f8819cffc4257c7a2a1f9348e1a7b0dbc3"
+    },
+    "SourceExposureProjectedArea.f64le": {
+      "bytes": 1961400,
+      "sha256": "437ede84577d43e862e7e9cada75777b55c5b8d1916230f0f683e9c9a4fb554c"
+    },
+    "SourceExposureProjectedAreaErrorBound.f64le": {
+      "bytes": 1961400,
+      "sha256": "2af9fbc5bd359f985c3707f13cac042edafb4b9e5e583c8406fd17515507179c"
+    },
+    "SourceExposureSkyDirections.f64le": {
+      "bytes": 1961400,
+      "sha256": "782598b563c275f07f4f51df0cbe6417f07acf1ff36cf6d08914a0ede54ebe68"
+    },
+    "SourceSkyExposure.f64le": {
+      "bytes": 392280,
+      "sha256": "a2729edba621f1f7fd34a08345224d355d6954baa0b2fade37f32c0a96b442d1"
+    },
+    "SourceSkyExposureInterval.f64le": {
+      "bytes": 784560,
+      "sha256": "f35e3627e1b5643561f4a6dec166bd32088aded1e333a29ac3104edb02cba715"
+    }
+  },
+  "schema": "anuxeve.sweetgum.dec29.actual_mature_irregular_arch_light_variation",
+  "scope": "Actual all49035 source leaf actors geometry, age, annual release and source rest unchanged. Bounded estimated source projected-area sky interception derives physically interpretable spatial color variation, not full light transport or measured leaf reflectance. Preserves source season pigment progression/identity. Native material integration/optics/contact/artistic acceptance held.",
+  "source_column_width_m": 0.48,
+  "source_design_leaf_interception_coefficient": 0.76,
+  "source_sky_direction_weights": [
+    0.4,
+    0.15,
+    0.15,
+    0.15,
+    0.15
+  ]
+}

@@ -1,0 +1,5774 @@
+{
+  "actual_actor_count": 49035,
+  "actual_actor_hosts_sha256": "1b78c7535c8ca2965d413a950cc97c4116045fd0124693cd97cc0ded6e7a4f3d",
+  "actual_actor_ids_sha256": "53023ad6389b487f408bd59453efa127379261090778d96ff873268517e70595",
+  "actual_actor_moved_count": 47355,
+  "actual_actor_weight_sha256": "0494136838e96c54c8d6f22c711a029a73ffd73ab9ca2c5c1d83e6b8d4f643a7",
+  "actual_current_fruit_rows": [
+    {
+      "actual_current_host_m": [
+        2.2748098373413086,
+        -0.3803826868534088,
+        4.142359256744385
+      ],
+      "actual_new_world_sha256": "559d1bf2a1b081b29e32b8e4354935bb739189e65cdc0c859291d41989dc6ed0",
+      "actual_source_world_sha256": "439601c42be3c8d107732668d9ebe4dee791e11f7f183dbda4b0d52bb1d70507",
+      "source_birth": 0.40341351393011626,
+      "source_calm_pendant_rest": [
+        [
+          -0.587052404666762,
+          -0.8095489325389617,
+          0.0
+        ],
+        [
+          0.8095489325389617,
+          -0.587052404666762,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 21889,
+      "source_id": 29,
+      "source_phase": 0.49117743275704995,
+      "source_weight": 0.8087024320316277
+    },
+    {
+      "actual_current_host_m": [
+        2.2689735889434814,
+        1.2856543064117432,
+        4.181318759918213
+      ],
+      "actual_new_world_sha256": "26441333b3a1e9803a8d77a317cdf3b91bfc6daf4827c6274e0c1df0fd5c1811",
+      "actual_source_world_sha256": "eb4d4b145c9cefb0b468f93e0940091e79864d4f44b8a32f0bdd2e02798497e1",
+      "source_birth": 0.4367076023739346,
+      "source_calm_pendant_rest": [
+        [
+          0.7970953171991401,
+          -0.6038535048330864,
+          0.0
+        ],
+        [
+          0.6038535048330864,
+          0.7970953171991401,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 22151,
+      "source_id": 37,
+      "source_phase": 0.30782668214972,
+      "source_weight": 1.1104037300656269
+    },
+    {
+      "actual_current_host_m": [
+        2.5658392906188965,
+        0.5163304209709167,
+        4.309776782989502
+      ],
+      "actual_new_world_sha256": "659237b60a68da99c34c23e8c2aeb7d97b6a2271da16aab4abb55ad6e1d42e5b",
+      "actual_source_world_sha256": "730119a51e1090023356535ce2528562efbc9c845f70944ed700b7007f484d8e",
+      "source_birth": 0.4595530740621504,
+      "source_calm_pendant_rest": [
+        [
+          -0.998215549485103,
+          0.059713622952838705,
+          -0.0
+        ],
+        [
+          -0.059713622952838705,
+          -0.998215549485103,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 22731,
+      "source_id": 54,
+      "source_phase": 0.4664254644809209,
+      "source_weight": 1.0355493206841193
+    },
+    {
+      "actual_current_host_m": [
+        -2.304016351699829,
+        1.0434778928756714,
+        5.353066921234131
+      ],
+      "actual_new_world_sha256": "557e14a870ccf8818ffe194e666811cbe58b1d273a91c8e9d44053f3c0ff308a",
+      "actual_source_world_sha256": "f716e134de477b6fed236880d685e443d4afe5678759f4155a6d3d40d61b5035",
+      "source_birth": 0.4186651324935324,
+      "source_calm_pendant_rest": [
+        [
+          0.12700456706967284,
+          -0.9919021322405981,
+          0.0
+        ],
+        [
+          0.9919021322405981,
+          0.12700456706967284,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 23805,
+      "source_id": 77,
+      "source_phase": 0.6363528402368361,
+      "source_weight": 0.8262892811608206
+    },
+    {
+      "actual_current_host_m": [
+        0.6363133788108826,
+        -2.4522924423217773,
+        5.015417575836182
+      ],
+      "actual_new_world_sha256": "cacb423a6f58540b0f745f638aed5e1b8a32a9458d7c1461e23ccdd41b0e6c8e",
+      "actual_source_world_sha256": "62139ad3234b37deb9ec367a5f982ca87cb6510b1505298627c2a645d86d507d",
+      "source_birth": 0.39492592890232636,
+      "source_calm_pendant_rest": [
+        [
+          -0.45845380225170657,
+          0.8887182406145117,
+          -0.0
+        ],
+        [
+          -0.8887182406145117,
+          -0.45845380225170657,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 24833,
+      "source_id": 102,
+      "source_phase": 0.8914792492982649,
+      "source_weight": 0.9185775173412988
+    },
+    {
+      "actual_current_host_m": [
+        1.1378436088562012,
+        2.7770440578460693,
+        6.248631477355957
+      ],
+      "actual_new_world_sha256": "689ea80050f5fb5c54f8b117cbe17a27dbcbb04fb74d76ac6d27c3495d769784",
+      "actual_source_world_sha256": "b2c860daba5f36330b3e168c5a568f7e0448fc0f3371d183f11d6a0f51541d8d",
+      "source_birth": 0.39486130407868814,
+      "source_calm_pendant_rest": [
+        [
+          -0.7191810315734981,
+          -0.6948227427372243,
+          0.0
+        ],
+        [
+          0.6948227427372243,
+          -0.7191810315734981,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 26327,
+      "source_id": 138,
+      "source_phase": 0.9507759464425224,
+      "source_weight": 1.0455336032879325
+    },
+    {
+      "actual_current_host_m": [
+        3.5586729049682617,
+        3.6689319610595703,
+        7.1707587242126465
+      ],
+      "actual_new_world_sha256": "9a675424ebd1ffcf71b326704c21da12c5e775f1abb2226350efd802180deebc",
+      "actual_source_world_sha256": "3aeed34bd050afca77f8edfa17876b894e941623e96a65de69548290c67ca575",
+      "source_birth": 0.4593311709181211,
+      "source_calm_pendant_rest": [
+        [
+          -0.6437691839864839,
+          -0.7652197316780172,
+          0.0
+        ],
+        [
+          0.7652197316780172,
+          -0.6437691839864839,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 27349,
+      "source_id": 158,
+      "source_phase": 0.15763136398845579,
+      "source_weight": 1.0616693600341294
+    },
+    {
+      "actual_current_host_m": [
+        -1.7938708066940308,
+        0.8793387413024902,
+        7.916769504547119
+      ],
+      "actual_new_world_sha256": "9eadea20a32edfe071d1fcdc5870060302c3a646cd6a9ca91fce5328f7b62ff1",
+      "actual_source_world_sha256": "f8747a3a02482ac687903a9da80a25786965ec4fc2bdc8c87eccc85c4dc4dbeb",
+      "source_birth": 0.44525182591131823,
+      "source_calm_pendant_rest": [
+        [
+          0.5641790896076965,
+          0.8256524419205885,
+          0.0
+        ],
+        [
+          -0.8256524419205885,
+          0.5641790896076965,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 31583,
+      "source_id": 252,
+      "source_phase": 0.15733056605168982,
+      "source_weight": 0.8943893219681068
+    },
+    {
+      "actual_current_host_m": [
+        -2.546297550201416,
+        3.1200201511383057,
+        8.38493537902832
+      ],
+      "actual_new_world_sha256": "2867704c27277b243283572c22814507073f0d60b6ea2cf7b2e014a4299251f6",
+      "actual_source_world_sha256": "2b3139072b2d8c5f35648bd4446e9c22f88a7ae4438c7b86525439c3f3c79223",
+      "source_birth": 0.4927074909634771,
+      "source_calm_pendant_rest": [
+        [
+          0.32359847956850113,
+          0.9461944958733137,
+          0.0
+        ],
+        [
+          -0.9461944958733137,
+          0.32359847956850113,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 32213,
+      "source_id": 266,
+      "source_phase": 0.3653282274959895,
+      "source_weight": 0.924081313470174
+    },
+    {
+      "actual_current_host_m": [
+        -1.1018661260604858,
+        -0.5020148754119873,
+        8.937445640563965
+      ],
+      "actual_new_world_sha256": "7d81390268a9926f7737769c82919a40341356aae1805787cda624c97265d28a",
+      "actual_source_world_sha256": "1d6baa68fe6cb0975c61256f6919e25d544ec614902023b07c7a1a9319f75513",
+      "source_birth": 0.45201173745242756,
+      "source_calm_pendant_rest": [
+        [
+          -0.07364887453283171,
+          -0.9972842339473974,
+          0.0
+        ],
+        [
+          0.9972842339473974,
+          -0.07364887453283171,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 36769,
+      "source_id": 373,
+      "source_phase": 0.10911330501568606,
+      "source_weight": 0.9048402605529187
+    },
+    {
+      "actual_current_host_m": [
+        -1.3322445154190063,
+        1.0577020645141602,
+        8.502237319946289
+      ],
+      "actual_new_world_sha256": "5fba235c79de69fc4640dc4e2e42f7a83e56360fbed8d9919a787d4abec9af6a",
+      "actual_source_world_sha256": "b72d97cdbc94571f956cf8ba4d102626552bddd7314f79d0dcc74697a85b660b",
+      "source_birth": 0.49311522406235553,
+      "source_calm_pendant_rest": [
+        [
+          0.1386806327402107,
+          -0.9903371557721011,
+          0.0
+        ],
+        [
+          0.9903371557721011,
+          0.1386806327402107,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 37007,
+      "source_id": 378,
+      "source_phase": 0.45566116252829514,
+      "source_weight": 1.0769677390363503
+    },
+    {
+      "actual_current_host_m": [
+        -2.2732436656951904,
+        1.2768532037734985,
+        9.237299919128418
+      ],
+      "actual_new_world_sha256": "2180faebd0b3a585b19b7592e9e9a1889cd13123f57ca166a0d59ac1521ab915",
+      "actual_source_world_sha256": "85987197103c83455daa65637ebbe139996ec06af22f31c2b9b6734924091a1d",
+      "source_birth": 0.5243551732506437,
+      "source_calm_pendant_rest": [
+        [
+          0.4454407141112947,
+          -0.8953114375523301,
+          0.0
+        ],
+        [
+          0.8953114375523301,
+          0.4454407141112947,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 37427,
+      "source_id": 392,
+      "source_phase": 0.1399096217548058,
+      "source_weight": 0.9432759599741212
+    },
+    {
+      "actual_current_host_m": [
+        2.656029224395752,
+        -0.5945613980293274,
+        10.03589916229248
+      ],
+      "actual_new_world_sha256": "1fc1f37c9d7544ca2e97ed42684b2f4abcb4c907ba97a8f84f1425bf78c4598d",
+      "actual_source_world_sha256": "c3a22ff89ada70d79634cbeeb657451de160411531f26180d5a86fcdc8460736",
+      "source_birth": 0.5137863663974203,
+      "source_calm_pendant_rest": [
+        [
+          0.6081160909618109,
+          -0.793848108842823,
+          0.0
+        ],
+        [
+          0.793848108842823,
+          0.6081160909618109,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 38687,
+      "source_id": 420,
+      "source_phase": 0.7217156064331326,
+      "source_weight": 0.9270973969490408
+    },
+    {
+      "actual_current_host_m": [
+        1.8047218322753906,
+        -2.973099708557129,
+        9.728032112121582
+      ],
+      "actual_new_world_sha256": "8abe566be72b356cd0b5fde26b3a357fda32bcca5c1cf698d11fa0c464a75f65",
+      "actual_source_world_sha256": "5b88a7da3e44a2a8aa0c8a506090cfcf3a4c7b2280053df81153f931397fb6d0",
+      "source_birth": 0.5349298271075293,
+      "source_calm_pendant_rest": [
+        [
+          0.6266300421262648,
+          0.7793168741306937,
+          0.0
+        ],
+        [
+          -0.7793168741306937,
+          0.6266300421262648,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 38907,
+      "source_id": 425,
+      "source_phase": 0.6762147378253833,
+      "source_weight": 1.073742593210207
+    },
+    {
+      "actual_current_host_m": [
+        2.255255699157715,
+        -4.042314052581787,
+        11.019672393798828
+      ],
+      "actual_new_world_sha256": "fb6173553b04c9933576de2c5cc2a84c9269b68c7a1fb8d7106aee495e6d3c0f",
+      "actual_source_world_sha256": "ca91a6085ce1cf001484744818f23d4c54dd1763922b8a5fe10d81b60a9bd457",
+      "source_birth": 0.5883842919390124,
+      "source_calm_pendant_rest": [
+        [
+          0.8782021069067927,
+          0.4782897233105374,
+          0.0
+        ],
+        [
+          -0.4782897233105374,
+          0.8782021069067927,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 39327,
+      "source_id": 437,
+      "source_phase": 0.07386163987500982,
+      "source_weight": 0.8821893592138887
+    },
+    {
+      "actual_current_host_m": [
+        -2.5211551189422607,
+        -1.6700713634490967,
+        11.29960823059082
+      ],
+      "actual_new_world_sha256": "d6d9f21932848e007410532a3a435d5592948e796a0644f297a5f82a3f024d36",
+      "actual_source_world_sha256": "6cbd893a1fc928784c2bca7d479618d548d3530946c5533d3b08e032b1c8c569",
+      "source_birth": 0.6526864153205875,
+      "source_calm_pendant_rest": [
+        [
+          0.8627441231010446,
+          0.5056407598825569,
+          0.0
+        ],
+        [
+          -0.5056407598825569,
+          0.8627441231010446,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 43527,
+      "source_id": 515,
+      "source_phase": 0.8435433153011845,
+      "source_weight": 1.0921573558535975
+    },
+    {
+      "actual_current_host_m": [
+        -1.00395667552948,
+        0.685680091381073,
+        11.21065616607666
+      ],
+      "actual_new_world_sha256": "e96fb35d88ce08206d1c60fa1324590f86506050048d9515e880eb036458c3e8",
+      "actual_source_world_sha256": "8e6dedaafd96b6bc87f296a301a6f794b6a443253bbd7e0a3b19f169120d8840",
+      "source_birth": 0.6564796630139048,
+      "source_calm_pendant_rest": [
+        [
+          0.6594377163102659,
+          -0.7517592023430781,
+          0.0
+        ],
+        [
+          0.7517592023430781,
+          0.6594377163102659,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 45433,
+      "source_id": 557,
+      "source_phase": 0.3852036733104902,
+      "source_weight": 0.9242934995712924
+    },
+    {
+      "actual_current_host_m": [
+        -0.35333919525146484,
+        3.0770277976989746,
+        12.351485252380371
+      ],
+      "actual_new_world_sha256": "e8de84c397845cf84aee5c84e59828f821aef7097714186164521a94bfbbb5ec",
+      "actual_source_world_sha256": "b1801400d632a257cbfaa367811469b73b98018e322fb22000acb0f074e655c5",
+      "source_birth": 0.7370549449359175,
+      "source_calm_pendant_rest": [
+        [
+          -0.40113576839614534,
+          0.9160186107897775,
+          -0.0
+        ],
+        [
+          -0.9160186107897775,
+          -0.40113576839614534,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 46435,
+      "source_id": 582,
+      "source_phase": 0.11952068116418324,
+      "source_weight": 1.0285886811698408
+    },
+    {
+      "actual_current_host_m": [
+        -2.244626760482788,
+        3.664562463760376,
+        12.831515312194824
+      ],
+      "actual_new_world_sha256": "5dfce4c60050206f7b1154db8443a70b70886ac930ab4cbec2bd9ff600df8553",
+      "actual_source_world_sha256": "36b77ce973be96479192a63c04ff6b3ccc63ff1d1be6cb6e874cf596ee40f2ff",
+      "source_birth": 0.6948117181461357,
+      "source_calm_pendant_rest": [
+        [
+          0.9852720463183641,
+          0.17099413657673584,
+          0.0
+        ],
+        [
+          -0.17099413657673584,
+          0.9852720463183641,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 46705,
+      "source_id": 589,
+      "source_phase": 0.1481529265840209,
+      "source_weight": 1.0707196097646192
+    },
+    {
+      "actual_current_host_m": [
+        -0.645587146282196,
+        -2.9326789379119873,
+        11.717574119567871
+      ],
+      "actual_new_world_sha256": "d40cc75809b24fdfe7746ab10804d1d67be9677077f7b0b4721a0b42719552bc",
+      "actual_source_world_sha256": "4d6203bc81a72ea70c8bedca6b9455f0fa36387302f3d40de4495f5522a6f511",
+      "source_birth": 0.657299821704109,
+      "source_calm_pendant_rest": [
+        [
+          0.3710352680062983,
+          0.9286187753300568,
+          0.0
+        ],
+        [
+          -0.9286187753300568,
+          0.3710352680062983,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 48355,
+      "source_id": 623,
+      "source_phase": 0.6102561245952787,
+      "source_weight": 1.0246134850669584
+    },
+    {
+      "actual_current_host_m": [
+        -2.59897780418396,
+        -2.2147510051727295,
+        12.388371467590332
+      ],
+      "actual_new_world_sha256": "ec97a8b84b385923509121152582b855d96f06f0ccbe77e4c590698c6e8f86ad",
+      "actual_source_world_sha256": "751f2561742cbac6843b69ac5e185ef209faf52a20a1f3aaa4a60eff20c2847c",
+      "source_birth": 0.702355318312277,
+      "source_calm_pendant_rest": [
+        [
+          -0.3593534732680884,
+          0.9332015223145327,
+          -0.0
+        ],
+        [
+          -0.9332015223145327,
+          -0.3593534732680884,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 48955,
+      "source_id": 637,
+      "source_phase": 0.5802483406672653,
+      "source_weight": 0.9054262809716516
+    },
+    {
+      "actual_current_host_m": [
+        -0.45587244629859924,
+        -0.9484708905220032,
+        12.211896896362305
+      ],
+      "actual_new_world_sha256": "f79cf6f2d90b56835eb7ddeaf68f930f50e25cba14b617605d1b0160483c57a1",
+      "actual_source_world_sha256": "b119dc2cbf3ae035c49365f3d66044f4d62da4bbb94fc21d842fc348f3e7c8ba",
+      "source_birth": 0.6027109578045086,
+      "source_calm_pendant_rest": [
+        [
+          -0.5986944516005787,
+          0.8009774988242069,
+          -0.0
+        ],
+        [
+          -0.8009774988242069,
+          -0.5986944516005787,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 51055,
+      "source_id": 685,
+      "source_phase": 0.30839970914497106,
+      "source_weight": 0.9829439708955641
+    },
+    {
+      "actual_current_host_m": [
+        -2.075601100921631,
+        -0.8086226582527161,
+        12.74860668182373
+      ],
+      "actual_new_world_sha256": "51d44b3e073da3211c3e4343e3adb780163de09d30b33db8a48a64a64471fd1c",
+      "actual_source_world_sha256": "85121489cb524c2ed52a63ce515dbe06e619ba7497374d6faa83bc21d0be0523",
+      "source_birth": 0.6651415101556342,
+      "source_calm_pendant_rest": [
+        [
+          -0.7390524281630343,
+          -0.6736479113203893,
+          0.0
+        ],
+        [
+          0.6736479113203893,
+          -0.7390524281630343,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 51891,
+      "source_id": 705,
+      "source_phase": 0.44459001435455925,
+      "source_weight": 1.068320422858805
+    },
+    {
+      "actual_current_host_m": [
+        1.2629895210266113,
+        -2.2783334255218506,
+        11.791680335998535
+      ],
+      "actual_new_world_sha256": "8854f577e2e2205f090930dd2ee8af131a8c7247e23b2e4d456d4936e3ecea6b",
+      "actual_source_world_sha256": "ee0a73bcc24d95e987146006d2dd9c295d91e4f6f880c063ec00b54f1905e954",
+      "source_birth": 0.7049181203233003,
+      "source_calm_pendant_rest": [
+        [
+          -0.963840335154579,
+          -0.26648040890299746,
+          0.0
+        ],
+        [
+          0.26648040890299746,
+          -0.963840335154579,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 53391,
+      "source_id": 742,
+      "source_phase": 0.7636088690689266,
+      "source_weight": 0.939388860232617
+    },
+    {
+      "actual_current_host_m": [
+        3.6695244312286377,
+        -1.6691687107086182,
+        11.85727310180664
+      ],
+      "actual_new_world_sha256": "9a661c38aeeb116718e4bf4a07ffe79ff4e840be6b01abeb5004b03f6d726afe",
+      "actual_source_world_sha256": "4435d54a785b2022c7652b7a9ce5708872ea35c894260f3a232a9071f64cf241",
+      "source_birth": 0.7646711986990524,
+      "source_calm_pendant_rest": [
+        [
+          0.12034746722424894,
+          -0.9927318304218458,
+          0.0
+        ],
+        [
+          0.9927318304218458,
+          0.12034746722424894,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 53989,
+      "source_id": 755,
+      "source_phase": 0.29281964160266805,
+      "source_weight": 1.0484056876989367
+    },
+    {
+      "actual_current_host_m": [
+        3.630721092224121,
+        -3.1053080558776855,
+        12.261882781982422
+      ],
+      "actual_new_world_sha256": "61833d54238e082ce25321eabfb4f1e2355b660f72ce0685c659e954ed8ff301",
+      "actual_source_world_sha256": "88643c17f83ca8933a9d9b3fed4f30f5a702cf3c61a2a371cc43208023fa102d",
+      "source_birth": 0.8065206814884489,
+      "source_calm_pendant_rest": [
+        [
+          -0.5489632964626135,
+          0.8358464566754474,
+          -0.0
+        ],
+        [
+          -0.8358464566754474,
+          -0.5489632964626135,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 54653,
+      "source_id": 769,
+      "source_phase": 0.9972440327476267,
+      "source_weight": 0.9945968410442333
+    },
+    {
+      "actual_current_host_m": [
+        -0.37950703501701355,
+        2.1987736225128174,
+        13.799073219299316
+      ],
+      "actual_new_world_sha256": "049b6ab74d5ecdc603124d81b64f47c3bda36e24c513b5c3fc69fe49ac0f153f",
+      "actual_source_world_sha256": "c7f03e8ccfd5deeaecec423ab90c83e96ecab83094742de08dc641ebcedb907a",
+      "source_birth": 0.7243012963040314,
+      "source_calm_pendant_rest": [
+        [
+          0.24091196778184557,
+          0.9705469714441847,
+          0.0
+        ],
+        [
+          -0.9705469714441847,
+          0.24091196778184557,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 56153,
+      "source_id": 805,
+      "source_phase": 0.028431021288893965,
+      "source_weight": 0.9721177916006727
+    },
+    {
+      "actual_current_host_m": [
+        0.41079622507095337,
+        1.928518295288086,
+        13.717409133911133
+      ],
+      "actual_new_world_sha256": "dd05434f875d474f5de18c415c6a2532e851c5af5fefa1c5c42822fde7aeb2c8",
+      "actual_source_world_sha256": "1209ddf7977159808f97bf17383d63120c079b718d6c8e7ab6705a473f605d9b",
+      "source_birth": 0.753436111169419,
+      "source_calm_pendant_rest": [
+        [
+          -0.2084236817749204,
+          -0.9780386336313033,
+          0.0
+        ],
+        [
+          0.9780386336313033,
+          -0.2084236817749204,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 56299,
+      "source_id": 811,
+      "source_phase": 0.026847398211969353,
+      "source_weight": 1.0281092656438113
+    },
+    {
+      "actual_current_host_m": [
+        -0.5399531126022339,
+        1.6660789251327515,
+        14.282110214233398
+      ],
+      "actual_new_world_sha256": "49b6f6f72ef750c2583aca657c32662bdb3322cda0ca3dc31efece8a411c3ea5",
+      "actual_source_world_sha256": "7f9471f7b78ee4d8733f3910dbbe27a7a5ac06ddae4179fcae2090e9f9cde3f9",
+      "source_birth": 0.7875978130940986,
+      "source_calm_pendant_rest": [
+        [
+          -0.17772216828467213,
+          -0.9840807034487541,
+          0.0
+        ],
+        [
+          0.9840807034487541,
+          -0.17772216828467213,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 56593,
+      "source_id": 818,
+      "source_phase": 0.9374992112561548,
+      "source_weight": 1.0529607579145606
+    },
+    {
+      "actual_current_host_m": [
+        -0.5585473775863647,
+        -1.5991045236587524,
+        13.475626945495605
+      ],
+      "actual_new_world_sha256": "53efecb170767de84d20b6e7c21a42b156a6a70ffb930d980b1fc5e9ce54bc9e",
+      "actual_source_world_sha256": "b2115a2c0c7a6158cd672490a8bf7a1146a1735d801d98de26a4ba14cf7fa87a",
+      "source_birth": 0.7447147238645937,
+      "source_calm_pendant_rest": [
+        [
+          0.8772934618642565,
+          0.47995435384026713,
+          0.0
+        ],
+        [
+          -0.47995435384026713,
+          0.8772934618642565,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 57569,
+      "source_id": 841,
+      "source_phase": 0.03681109652245507,
+      "source_weight": 0.9954645032520704
+    },
+    {
+      "actual_current_host_m": [
+        3.972831964492798,
+        0.3491770625114441,
+        14.743144989013672
+      ],
+      "actual_new_world_sha256": "fbbcaae6766f1a3722f5a04cecf20d46d8d45fb38bb597c306c66fba08e5cfd8",
+      "actual_source_world_sha256": "68a62131f2abd3fe2f6f1f06f7bd68142d8720ed64ecb0321861017235527325",
+      "source_birth": 0.814196980962493,
+      "source_calm_pendant_rest": [
+        [
+          0.909877732174641,
+          0.4148765027001799,
+          0.0
+        ],
+        [
+          -0.4148765027001799,
+          0.909877732174641,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 59879,
+      "source_id": 896,
+      "source_phase": 0.21033986088758372,
+      "source_weight": 1.1391229963851013
+    },
+    {
+      "actual_current_host_m": [
+        5.282739639282227,
+        -1.1788361072540283,
+        15.567290306091309
+      ],
+      "actual_new_world_sha256": "2d39c930345db812c1b1691aee01bf54b12a305b4bd75b9eb099ba41ed199b95",
+      "actual_source_world_sha256": "d4c07e6b0b2703e1f8147d2116f48053e20154d51a5bb00e5817edd3e2fa5fcc",
+      "source_birth": 0.8847130268154461,
+      "source_calm_pendant_rest": [
+        [
+          0.9355199773600974,
+          0.3532737917821854,
+          0.0
+        ],
+        [
+          -0.3532737917821854,
+          0.9355199773600974,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 60117,
+      "source_id": 901,
+      "source_phase": 0.15039351724256023,
+      "source_weight": 1.0816716974243163
+    },
+    {
+      "actual_current_host_m": [
+        -0.008504255674779415,
+        -0.3057127594947815,
+        13.487656593322754
+      ],
+      "actual_new_world_sha256": "f59f82648fc25341f69b6f35c024fdfbde0e547990a2e239ac322c0cb8420032",
+      "actual_source_world_sha256": "d23054dc576ca86855e69e1114845d7092212f95dde615eba924fa09e7cb2d28",
+      "source_birth": 0.7374174259484237,
+      "source_calm_pendant_rest": [
+        [
+          0.9787063623119343,
+          0.205265331632355,
+          0.0
+        ],
+        [
+          -0.205265331632355,
+          0.9787063623119343,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 60747,
+      "source_id": 916,
+      "source_phase": 0.6978924752015092,
+      "source_weight": 0.997568921823415
+    },
+    {
+      "actual_current_host_m": [
+        -0.46890008449554443,
+        0.9102177023887634,
+        14.056550025939941
+      ],
+      "actual_new_world_sha256": "29baaaca5c7fef7a13b2e05fb5af7e4760408c3c180bc890f98e80657bfba3f1",
+      "actual_source_world_sha256": "4c1da44eba0435c8d3620260b6f4782f4438d92439598c9607e4115e42f2ab0e",
+      "source_birth": 0.829385364979644,
+      "source_calm_pendant_rest": [
+        [
+          0.1419527790855092,
+          0.989873430550543,
+          0.0
+        ],
+        [
+          -0.989873430550543,
+          0.1419527790855092,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 62215,
+      "source_id": 953,
+      "source_phase": 0.8117342595446736,
+      "source_weight": 0.9470258995153458
+    },
+    {
+      "actual_current_host_m": [
+        1.6303378343582153,
+        -1.82663893699646,
+        14.025311470031738
+      ],
+      "actual_new_world_sha256": "152c747c1ad357c622cd8f94e32c10074a73efd0131d3b264270867f7dd4203e",
+      "actual_source_world_sha256": "ed1d0b1db86ff8844b99251d1d09c8911a4a98b6b3e159c06757347cb57a5ffb",
+      "source_birth": 0.7553180803888262,
+      "source_calm_pendant_rest": [
+        [
+          -0.9941730892028601,
+          -0.10779549482627765,
+          0.0
+        ],
+        [
+          0.10779549482627765,
+          -0.9941730892028601,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 62813,
+      "source_id": 966,
+      "source_phase": 0.5495535702580248,
+      "source_weight": 0.8923472513392056
+    },
+    {
+      "actual_current_host_m": [
+        3.599285125732422,
+        -2.36588454246521,
+        15.111648559570312
+      ],
+      "actual_new_world_sha256": "ceb88f6dc736fbcc064daccdc8303af81d64208258665519004bac81cd155403",
+      "actual_source_world_sha256": "ec28e987776e7b9afc8687e59817ffc96ee543b8855c47da58a1041bc0019180",
+      "source_birth": 0.8739066188006555,
+      "source_calm_pendant_rest": [
+        [
+          -0.7869495705207811,
+          0.6170173202246094,
+          -0.0
+        ],
+        [
+          -0.6170173202246094,
+          -0.7869495705207811,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 63921,
+      "source_id": 987,
+      "source_phase": 0.7484566708465631,
+      "source_weight": 0.8747645730386507
+    },
+    {
+      "actual_current_host_m": [
+        1.819642186164856,
+        0.1899038851261139,
+        14.31535530090332
+      ],
+      "actual_new_world_sha256": "e603c03f339725dda6358b891b46374b33c47e3dbc530c55574b3688d48155df",
+      "actual_source_world_sha256": "b0252da4e74810c36b527a9520d1d0b420ca7aec8814b941f7b8e9c4d4c71d31",
+      "source_birth": 0.8845067649576691,
+      "source_calm_pendant_rest": [
+        [
+          -0.9454818188434506,
+          0.32567488425802865,
+          -0.0
+        ],
+        [
+          -0.32567488425802865,
+          -0.9454818188434506,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 64521,
+      "source_id": 1004,
+      "source_phase": 0.8804415690139756,
+      "source_weight": 1.123520016163134
+    },
+    {
+      "actual_current_host_m": [
+        1.9828110933303833,
+        -1.3728746175765991,
+        15.437179565429688
+      ],
+      "actual_new_world_sha256": "d7561199534011f5f9beba0c632a6d0c679cc5bf1a888d23a70ec6ea17a4dfc9",
+      "actual_source_world_sha256": "be8086d2bb1feac2c49db8c93ebaa59d3e6b71d06ba1871d982886a9a00c28c0",
+      "source_birth": 0.933845738816608,
+      "source_calm_pendant_rest": [
+        [
+          0.8162900932666157,
+          0.5776421761218443,
+          0.0
+        ],
+        [
+          -0.5776421761218443,
+          0.8162900932666157,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 68727,
+      "source_id": 1088,
+      "source_phase": 0.9071332437724176,
+      "source_weight": 1.0677400568208
+    },
+    {
+      "actual_current_host_m": [
+        2.034702777862549,
+        -1.5142277479171753,
+        15.548169136047363
+      ],
+      "actual_new_world_sha256": "360d1180c618502363a4a90868914b4c8eafe87dc7a3036f00900b1d7edbfa6a",
+      "actual_source_world_sha256": "4802b45568a00d6c595edfd6e92ff11f3c59122a0193637c32054155ef2dc406",
+      "source_birth": 0.9457853409762269,
+      "source_calm_pendant_rest": [
+        [
+          -0.7227664533479677,
+          -0.6910923627958856,
+          0.0
+        ],
+        [
+          0.6910923627958856,
+          -0.7227664533479677,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 69167,
+      "source_id": 1097,
+      "source_phase": 0.02522931402691364,
+      "source_weight": 0.7233401967121844
+    },
+    {
+      "actual_current_host_m": [
+        0.8445888161659241,
+        -0.5933325290679932,
+        15.486727714538574
+      ],
+      "actual_new_world_sha256": "ebb523281256098e11f6b6e6056edd8c212e6529dbcdc0445ecfece7945d1245",
+      "actual_source_world_sha256": "33705b7c99d8662c286dc8870a6067720639a54b1d8cfe44cbbaa003a6415563",
+      "source_birth": 0.8535613562412496,
+      "source_calm_pendant_rest": [
+        [
+          -0.9606944895893434,
+          -0.2776078127010674,
+          0.0
+        ],
+        [
+          0.2776078127010674,
+          -0.9606944895893434,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 69589,
+      "source_id": 1110,
+      "source_phase": 0.10488234009670816,
+      "source_weight": 0.8907024574372
+    },
+    {
+      "actual_current_host_m": [
+        1.1516886949539185,
+        -0.2301895022392273,
+        15.75798225402832
+      ],
+      "actual_new_world_sha256": "5881c354d346a8f4b954fc123c4d861fecea0cb707de4322b57160090746e75c",
+      "actual_source_world_sha256": "048a35da463e513cb188266375cfc5a32ffdbd839c69aae97475401ffdc69379",
+      "source_birth": 0.947297598296429,
+      "source_calm_pendant_rest": [
+        [
+          -0.8732447424580958,
+          -0.4872818689108943,
+          0.0
+        ],
+        [
+          0.4872818689108943,
+          -0.8732447424580958,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 70245,
+      "source_id": 1123,
+      "source_phase": 0.8388068102152964,
+      "source_weight": 0.761695302423033
+    },
+    {
+      "actual_current_host_m": [
+        0.698021411895752,
+        -0.4547697603702545,
+        15.650907516479492
+      ],
+      "actual_new_world_sha256": "97669df57d2288809bc7d1694020800b2d022394ac01c33c228a9f07feae3474",
+      "actual_source_world_sha256": "b5c1771479a8f9f06d6ff7e986302687491034b7941adef2fb4a3ef91cec6b54",
+      "source_birth": 0.9444355132263229,
+      "source_calm_pendant_rest": [
+        [
+          0.9691776369192988,
+          0.24636296007217456,
+          0.0
+        ],
+        [
+          -0.24636296007217456,
+          0.9691776369192988,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 70435,
+      "source_id": 1130,
+      "source_phase": 0.15880349761237744,
+      "source_weight": 0.7136731563824888
+    },
+    {
+      "actual_current_host_m": [
+        2.5173423290252686,
+        -0.5091087818145752,
+        4.29815149307251
+      ],
+      "actual_new_world_sha256": "d85fb437ee1220b8644756c59d8708c4a50d3a27d901431b92d943a462a35571",
+      "actual_source_world_sha256": "ec637ed742c19af79f17207fff26f8fcf939d58d27d324e16d7eabb5fe814421",
+      "source_birth": 0.5715685275988254,
+      "source_calm_pendant_rest": [
+        [
+          -0.9838675848811009,
+          -0.1788982264312018,
+          0.0
+        ],
+        [
+          0.1788982264312018,
+          -0.9838675848811009,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 72455,
+      "source_id": 1260,
+      "source_phase": 0.6201025775678487,
+      "source_weight": 1.0977627375762293
+    },
+    {
+      "actual_current_host_m": [
+        1.6789675951004028,
+        0.8936033844947815,
+        3.990565538406372
+      ],
+      "actual_new_world_sha256": "ea10018d9efd2da31ea1784c0f4a694300466bc77559d5e741622d14745cb74b",
+      "actual_source_world_sha256": "34c434c1c29c72470bbdfa6a716daec1ee78633dee9b2ba1b51b4eb4b1d8b77b",
+      "source_birth": 0.5515380134253389,
+      "source_calm_pendant_rest": [
+        [
+          -0.7488153620503534,
+          -0.6627786610606878,
+          0.0
+        ],
+        [
+          0.6627786610606878,
+          -0.7488153620503534,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 72515,
+      "source_id": 1271,
+      "source_phase": 0.6123490830931612,
+      "source_weight": 1.0569513597674831
+    },
+    {
+      "actual_current_host_m": [
+        2.399009943008423,
+        0.9029971361160278,
+        4.158017158508301
+      ],
+      "actual_new_world_sha256": "b2b26dda04137d4ad6d49d65da4fdce5ca35b5aafa5dc8bdb1f77db11c3b5e4f",
+      "actual_source_world_sha256": "c8c47ac194efed167b650e9033cac8267e028ba8f8f8ba3bf2cf71775500523c",
+      "source_birth": 0.5261397586776396,
+      "source_calm_pendant_rest": [
+        [
+          0.5584461367713021,
+          -0.8295407840035403,
+          0.0
+        ],
+        [
+          0.8295407840035403,
+          0.5584461367713021,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 72919,
+      "source_id": 1323,
+      "source_phase": 0.666235407304775,
+      "source_weight": 0.8735987288524025
+    },
+    {
+      "actual_current_host_m": [
+        2.995164394378662,
+        1.0849031209945679,
+        4.61167049407959
+      ],
+      "actual_new_world_sha256": "17464dea5fa88dfad461c5333d69c92095ccca3eca73e6657772f5234ffb6de2",
+      "actual_source_world_sha256": "f52d95e21d5c08b08d5d436c9e3f98930a7a98c64b6adb58ad2e084f76c2aa68",
+      "source_birth": 0.5763835058159317,
+      "source_calm_pendant_rest": [
+        [
+          0.9811711784324041,
+          0.19314015277400892,
+          0.0
+        ],
+        [
+          -0.19314015277400892,
+          0.9811711784324041,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 73133,
+      "source_id": 1346,
+      "source_phase": 0.9170454813163018,
+      "source_weight": 1.1063313557956374
+    },
+    {
+      "actual_current_host_m": [
+        -0.921518087387085,
+        1.7852414846420288,
+        5.310364246368408
+      ],
+      "actual_new_world_sha256": "80f1e835f4ac38a6526498811fe1c3194de1d7df716d3cb5cbb0bff3a1f2ee77",
+      "actual_source_world_sha256": "90cfa8be1afc7bde109cfebb1a5b63d64ae9f9d296d0711660ad35693f05ebbd",
+      "source_birth": 0.42546578068255214,
+      "source_calm_pendant_rest": [
+        [
+          -0.9908126081965023,
+          -0.13524191450450682,
+          0.0
+        ],
+        [
+          0.13524191450450682,
+          -0.9908126081965023,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 73775,
+      "source_id": 1426,
+      "source_phase": 0.4001906669245472,
+      "source_weight": 1.0949422549587733
+    },
+    {
+      "actual_current_host_m": [
+        -2.3497321605682373,
+        0.6770721077919006,
+        5.295534133911133
+      ],
+      "actual_new_world_sha256": "76fb7da4d0ad55b47055521e0d46abc6bfa49ec3eb8f62c1378fdd4177e57c72",
+      "actual_source_world_sha256": "5a6aac2f30c721738ba3b096c6cbef2cacba1b6be10b94c8896cb367ff9952fa",
+      "source_birth": 0.5479363622357445,
+      "source_calm_pendant_rest": [
+        [
+          0.35386045316252446,
+          -0.935298230345601,
+          0.0
+        ],
+        [
+          0.935298230345601,
+          0.35386045316252446,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 74061,
+      "source_id": 1464,
+      "source_phase": 0.13895717275025432,
+      "source_weight": 1.0017180045692498
+    },
+    {
+      "actual_current_host_m": [
+        -1.6596829891204834,
+        2.1638922691345215,
+        5.382472515106201
+      ],
+      "actual_new_world_sha256": "e9997ef31b76b7551d4b4d323bbb0488cadcd72ce1d93cf3bffa4e187cadbab0",
+      "actual_source_world_sha256": "cf0a1eedce49a78c3dd122c64e12565bf712bab1ab71b61bdd88539c0afe5426",
+      "source_birth": 0.44575606989641225,
+      "source_calm_pendant_rest": [
+        [
+          0.45862074446478934,
+          -0.8886321020234202,
+          0.0
+        ],
+        [
+          0.8886321020234202,
+          0.45862074446478934,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 74193,
+      "source_id": 1477,
+      "source_phase": 0.9521886968782486,
+      "source_weight": 0.923423136236405
+    },
+    {
+      "actual_current_host_m": [
+        -2.3265552520751953,
+        2.0622987747192383,
+        5.586111068725586
+      ],
+      "actual_new_world_sha256": "5cecfe68b487328a83e5aa933cb02f40997b01dc7423f6c189a3dff53a6d38bd",
+      "actual_source_world_sha256": "f68112a3ac39a56a0eff3a9dad65e8253f9546635e6d2eaa6793cf582584d983",
+      "source_birth": 0.5265160104575384,
+      "source_calm_pendant_rest": [
+        [
+          0.7304502323007359,
+          -0.6829659275042943,
+          0.0
+        ],
+        [
+          0.6829659275042943,
+          0.7304502323007359,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 74323,
+      "source_id": 1492,
+      "source_phase": 0.1145766784537321,
+      "source_weight": 0.8790335833249727
+    },
+    {
+      "actual_current_host_m": [
+        -1.3821911811828613,
+        2.290982961654663,
+        5.49911642074585
+      ],
+      "actual_new_world_sha256": "0251089d6e81d03dc1ba13f625dd2a647e336cd6e3cabd237187337dcdda4517",
+      "actual_source_world_sha256": "c85b5d29da5ba216172655aa5576a07011442538d0c635bc921e409d597497fb",
+      "source_birth": 0.5602793563293467,
+      "source_calm_pendant_rest": [
+        [
+          0.6623961790524435,
+          -0.7491537238622813,
+          0.0
+        ],
+        [
+          0.7491537238622813,
+          0.6623961790524435,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 74743,
+      "source_id": 1548,
+      "source_phase": 0.6231245980947971,
+      "source_weight": 1.0777954756198929
+    },
+    {
+      "actual_current_host_m": [
+        -2.0269899368286133,
+        1.2359429597854614,
+        5.71169900894165
+      ],
+      "actual_new_world_sha256": "9421c9784806b311b70cd5779f44577c83a39fb421402c68431ca17d73ead4a3",
+      "actual_source_world_sha256": "37f1bf0bbaf0d26725aa2b5481558708383858a2c3185eeb236446b6bbe4adb3",
+      "source_birth": 0.5430609884996799,
+      "source_calm_pendant_rest": [
+        [
+          0.10556126192875748,
+          0.994412801597007,
+          0.0
+        ],
+        [
+          -0.994412801597007,
+          0.10556126192875748,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 74859,
+      "source_id": 1565,
+      "source_phase": 0.9476819875895552,
+      "source_weight": 0.8167708004265991
+    },
+    {
+      "actual_current_host_m": [
+        0.42793524265289307,
+        -2.9530889987945557,
+        5.067924499511719
+      ],
+      "actual_new_world_sha256": "78946bc412e8de2824df49d248ce2cd01f029b8e3e094507d52715de814afaea",
+      "actual_source_world_sha256": "ceeaf958edffc6561effc87716e06a4282ccb8ad6a109ec23e376df213ac3c18",
+      "source_birth": 0.552038864016047,
+      "source_calm_pendant_rest": [
+        [
+          0.9984091974538092,
+          -0.056383281561476546,
+          0.0
+        ],
+        [
+          0.056383281561476546,
+          0.9984091974538092,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 75823,
+      "source_id": 1682,
+      "source_phase": 0.6801578293118731,
+      "source_weight": 0.956506448985706
+    },
+    {
+      "actual_current_host_m": [
+        1.721916913986206,
+        -2.5142414569854736,
+        5.50460147857666
+      ],
+      "actual_new_world_sha256": "5090a69209e968ba80966ddad72d17de9c23a1f0d46cd0db96b8f3ea9f29bd9c",
+      "actual_source_world_sha256": "9d7cdd0c151bf773d59bac3515bbb39d6c817b6cdc9dccc76983a1e525460558",
+      "source_birth": 0.5160090655998433,
+      "source_calm_pendant_rest": [
+        [
+          -0.5579616480156842,
+          -0.8298667358941566,
+          0.0
+        ],
+        [
+          0.8298667358941566,
+          -0.5579616480156842,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 76055,
+      "source_id": 1714,
+      "source_phase": 0.5768401020524164,
+      "source_weight": 0.854815762632525
+    },
+    {
+      "actual_current_host_m": [
+        0.5919607877731323,
+        -2.458296298980713,
+        5.3554606437683105
+      ],
+      "actual_new_world_sha256": "0327531c9a4f3ec23b53473fa004fdf2eff6f9a37a5059036c15bde88b486b25",
+      "actual_source_world_sha256": "698fbb5d2426699eef6f365d28108e8ae57acef2a57cfd79a05ab196530255da",
+      "source_birth": 0.4793099940177726,
+      "source_calm_pendant_rest": [
+        [
+          -0.9986502519611768,
+          -0.051939139941646284,
+          0.0
+        ],
+        [
+          0.051939139941646284,
+          -0.9986502519611768,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 76175,
+      "source_id": 1728,
+      "source_phase": 0.3553062513203876,
+      "source_weight": 1.136063581804529
+    },
+    {
+      "actual_current_host_m": [
+        2.6869590282440186,
+        -2.113614320755005,
+        5.700925350189209
+      ],
+      "actual_new_world_sha256": "0bbe00b94b992ebe761bfb4c784fa2d89acecf2c82c356f36cf24395392ba021",
+      "actual_source_world_sha256": "bfce3cc94ec2942528770295001c33648faa6ab06e7984da48209193f75d1c58",
+      "source_birth": 0.5934327985664111,
+      "source_calm_pendant_rest": [
+        [
+          -0.9582249307462564,
+          0.2860157025345499,
+          -0.0
+        ],
+        [
+          -0.2860157025345499,
+          -0.9582249307462564,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 76597,
+      "source_id": 1782,
+      "source_phase": 0.970455147454701,
+      "source_weight": 0.8000478516794238
+    },
+    {
+      "actual_current_host_m": [
+        0.45247524976730347,
+        -3.4356160163879395,
+        5.819575786590576
+      ],
+      "actual_new_world_sha256": "fdd3585f4dbddc3bb0d1953de02fe0bc62cf5579802b44c08ba36b7fac1b6ef2",
+      "actual_source_world_sha256": "39b761ef7a65817c4a4c1fff5c050ea8bda2aa4f134b1b42129f706f23a1672a",
+      "source_birth": 0.5533480331626132,
+      "source_calm_pendant_rest": [
+        [
+          -0.7276492782789207,
+          0.6859493624314887,
+          -0.0
+        ],
+        [
+          -0.6859493624314887,
+          -0.7276492782789207,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 76837,
+      "source_id": 1810,
+      "source_phase": 0.8600241118831962,
+      "source_weight": 1.0219028259303347
+    },
+    {
+      "actual_current_host_m": [
+        2.0073814392089844,
+        -2.8268346786499023,
+        5.574506759643555
+      ],
+      "actual_new_world_sha256": "a251722c9ed89e8f9c5aa1b0a9ce4fa3664183bcb949e4c4c32a90e98920030b",
+      "actual_source_world_sha256": "f8a94e977d6b7e4e41c5dd1e210dffcbea8f443b6720bb2d884c066781f30002",
+      "source_birth": 0.6133952604844004,
+      "source_calm_pendant_rest": [
+        [
+          0.37934395595488646,
+          -0.9252557284775368,
+          0.0
+        ],
+        [
+          0.9252557284775368,
+          0.37934395595488646,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 77133,
+      "source_id": 1845,
+      "source_phase": 0.8715942807201625,
+      "source_weight": 0.8057555260434801
+    },
+    {
+      "actual_current_host_m": [
+        1.1530126333236694,
+        2.3576107025146484,
+        6.180034637451172
+      ],
+      "actual_new_world_sha256": "4508474abc56850a98e0580dd229bee5604350290ef36e06025c075dd6da3652",
+      "actual_source_world_sha256": "cf514529650c6162b483e0ebd765ec5735e0c5a3c567caa71d72537feb6d4b06",
+      "source_birth": 0.4939992548984573,
+      "source_calm_pendant_rest": [
+        [
+          -0.3395043795028316,
+          -0.9406044738881467,
+          0.0
+        ],
+        [
+          0.9406044738881467,
+          -0.3395043795028316,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 77481,
+      "source_id": 1886,
+      "source_phase": 0.6846101992751886,
+      "source_weight": 0.973373888125524
+    },
+    {
+      "actual_current_host_m": [
+        0.8457062840461731,
+        4.073446273803711,
+        7.574337959289551
+      ],
+      "actual_new_world_sha256": "42a42cce21e8f7792b8a4efe5848d1c9e7558dd566db06ee7f417f0f64f66e3d",
+      "actual_source_world_sha256": "66618eb42e7a99bf6896353ca77c2c5599d650beae97e1863cb64dccf9c8e6fe",
+      "source_birth": 0.558463883074657,
+      "source_calm_pendant_rest": [
+        [
+          -0.33183062688666504,
+          -0.9433389820525827,
+          0.0
+        ],
+        [
+          0.9433389820525827,
+          -0.33183062688666504,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 78513,
+      "source_id": 2018,
+      "source_phase": 0.8897779880506198,
+      "source_weight": 0.949600985941218
+    },
+    {
+      "actual_current_host_m": [
+        3.4048054218292236,
+        3.80130672454834,
+        7.187136650085449
+      ],
+      "actual_new_world_sha256": "0859d0fab3201be4bf8fcfa282fe376c7854d9f5136207fb7188b7966d30f295",
+      "actual_source_world_sha256": "cf24c486cf4c6e9cbc75c9b90ed406bb34fe1bc200e8130c06e56b4abdaed77a",
+      "source_birth": 0.616245694914383,
+      "source_calm_pendant_rest": [
+        [
+          0.254980331141856,
+          0.9669462398348677,
+          0.0
+        ],
+        [
+          -0.9669462398348677,
+          0.254980331141856,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 78699,
+      "source_id": 2043,
+      "source_phase": 0.7357646669211237,
+      "source_weight": 0.7883725915841122
+    },
+    {
+      "actual_current_host_m": [
+        3.332353353500366,
+        4.063675880432129,
+        7.44049072265625
+      ],
+      "actual_new_world_sha256": "c7090282ae37c6562b541281037132c4ecc90d12dda01da72f1a16c573b4dc3b",
+      "actual_source_world_sha256": "b73c67cc108e054cc838a4678894ce570ffaaec4c7a6a27e0eea65b034130854",
+      "source_birth": 0.6336354166663268,
+      "source_calm_pendant_rest": [
+        [
+          0.9422357384066387,
+          -0.3349504639036889,
+          0.0
+        ],
+        [
+          0.3349504639036889,
+          0.9422357384066387,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 79303,
+      "source_id": 2118,
+      "source_phase": 0.27495358233084033,
+      "source_weight": 1.0583055158655907
+    },
+    {
+      "actual_current_host_m": [
+        -1.8764994144439697,
+        0.3328112065792084,
+        6.771913051605225
+      ],
+      "actual_new_world_sha256": "089b4a152713604d1893631af4065a57e8bf9881fb76bb1f8521f5e713d9a6d8",
+      "actual_source_world_sha256": "9e9dc2f1f3081f110f0c0492032549ed82cdf4516d907b3116329af401f9592a",
+      "source_birth": 0.5507192962650943,
+      "source_calm_pendant_rest": [
+        [
+          0.7810279716484076,
+          -0.6244960428239511,
+          0.0
+        ],
+        [
+          0.6244960428239511,
+          0.7810279716484076,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 79591,
+      "source_id": 2158,
+      "source_phase": 0.7064822956028832,
+      "source_weight": 1.035074698840973
+    },
+    {
+      "actual_current_host_m": [
+        -2.924832344055176,
+        -1.155584454536438,
+        6.866266250610352
+      ],
+      "actual_new_world_sha256": "5780b533e2b2943c00d15997302958f53cad242fcff4ede1c6b56966263da85a",
+      "actual_source_world_sha256": "edf9659c50a6361e5ed26fc6b2870c9c8fca555937a3899053abd33db8f5b275",
+      "source_birth": 0.6277430729005141,
+      "source_calm_pendant_rest": [
+        [
+          0.3578273839709074,
+          0.9337877506588619,
+          0.0
+        ],
+        [
+          -0.9337877506588619,
+          0.3578273839709074,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 80451,
+      "source_id": 2260,
+      "source_phase": 0.08226207400793384,
+      "source_weight": 0.9864011314169918
+    },
+    {
+      "actual_current_host_m": [
+        -4.023836612701416,
+        0.4442458748817444,
+        7.770712375640869
+      ],
+      "actual_new_world_sha256": "f2a3a58722771c3e5152356ab98ac0c30ffd50f9c4160ce0937716afa3bd7a0c",
+      "actual_source_world_sha256": "3b3dd8882c1f17692348d45e6282b6093fa2660b85896de53d81b40c500bf8d1",
+      "source_birth": 0.6191689686752179,
+      "source_calm_pendant_rest": [
+        [
+          0.051007399566759155,
+          0.9986982753511878,
+          0.0
+        ],
+        [
+          -0.9986982753511878,
+          0.051007399566759155,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 80691,
+      "source_id": 2290,
+      "source_phase": 0.2751658815105875,
+      "source_weight": 0.985509877043652
+    },
+    {
+      "actual_current_host_m": [
+        -4.162342071533203,
+        -0.10279498249292374,
+        7.567407131195068
+      ],
+      "actual_new_world_sha256": "48a4ac0163c352b8fee55b8e0a8f34c3e5a61350d1e393e98df32e5856b84697",
+      "actual_source_world_sha256": "9f8ac1a9376469ce47a773d6d7aba1eee7292d9eca5f6b857f55ae42dcddc1db",
+      "source_birth": 0.6101754593922978,
+      "source_calm_pendant_rest": [
+        [
+          -0.9659042794156776,
+          -0.25889944574386525,
+          0.0
+        ],
+        [
+          0.25889944574386525,
+          -0.9659042794156776,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 80987,
+      "source_id": 2321,
+      "source_phase": 0.028193227628961925,
+      "source_weight": 1.0425579845140203
+    },
+    {
+      "actual_current_host_m": [
+        -3.988831043243408,
+        -0.18716707825660706,
+        7.937071800231934
+      ],
+      "actual_new_world_sha256": "b91fb1a77e0f7ef3dee7515527f90d759efd8dc21fb0f543bfec426925256cf0",
+      "actual_source_world_sha256": "b58d624bc7515f9d73228f1b6c0be513ce3c09e6043d716541e573fa4fa61895",
+      "source_birth": 0.625561065171108,
+      "source_calm_pendant_rest": [
+        [
+          -0.2632586694524033,
+          0.9647252836731036,
+          -0.0
+        ],
+        [
+          -0.9647252836731036,
+          -0.2632586694524033,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 81231,
+      "source_id": 2352,
+      "source_phase": 0.6678062299717027,
+      "source_weight": 1.0342083505011723
+    },
+    {
+      "actual_current_host_m": [
+        -3.0447731018066406,
+        -1.2230608463287354,
+        7.339865207672119
+      ],
+      "actual_new_world_sha256": "b6abf3704be4f6f7eab45d7866241301df4357ff54c44c167674fcf14f7217ba",
+      "actual_source_world_sha256": "a679c4732cbffa602b64c52f8ad293de93e842059a38cb47f2eebf483bef3195",
+      "source_birth": 0.6296492446389435,
+      "source_calm_pendant_rest": [
+        [
+          -0.7542089089243476,
+          -0.656634541963142,
+          0.0
+        ],
+        [
+          0.656634541963142,
+          -0.7542089089243476,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 81263,
+      "source_id": 2359,
+      "source_phase": 0.2417740049359426,
+      "source_weight": 1.002727605515623
+    },
+    {
+      "actual_current_host_m": [
+        -3.0801875591278076,
+        -0.07959793508052826,
+        7.7778143882751465
+      ],
+      "actual_new_world_sha256": "b440795354de2df4644af3cdd5498e0117c8e0dd9d231ba99519a461b73f5987",
+      "actual_source_world_sha256": "48d26839a47a2eed6c23cf1e3b116c3c670f1111a113c3280da67dcbb0fbcac9",
+      "source_birth": 0.6553666333974181,
+      "source_calm_pendant_rest": [
+        [
+          -0.18975835111188538,
+          -0.9818308246247407,
+          0.0
+        ],
+        [
+          0.9818308246247407,
+          -0.18975835111188538,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 81633,
+      "source_id": 2395,
+      "source_phase": 0.21932712889021733,
+      "source_weight": 1.0802725687833932
+    },
+    {
+      "actual_current_host_m": [
+        1.7968018054962158,
+        -4.4023871421813965,
+        10.09408950805664
+      ],
+      "actual_new_world_sha256": "eb61df410e9a0df8ad85f9fdf18ae4c20131a6c7c46863fb0429224d7a1e063b",
+      "actual_source_world_sha256": "aa91cc91b53127a4607153332b9afb64b9218e1ba2f78953a18e4cce8dd6e807",
+      "source_birth": 0.6110662628280483,
+      "source_calm_pendant_rest": [
+        [
+          0.19806554084158784,
+          0.9801887785172453,
+          0.0
+        ],
+        [
+          -0.9801887785172453,
+          0.19806554084158784,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 82359,
+      "source_id": 2481,
+      "source_phase": 0.62196799823067,
+      "source_weight": 1.1201592605532649
+    },
+    {
+      "actual_current_host_m": [
+        4.552043914794922,
+        -2.656473398208618,
+        10.428070068359375
+      ],
+      "actual_new_world_sha256": "7e6324a3ac58947afc8b9bca0470108a85194b43c954dfa70fe45aadcd07c337",
+      "actual_source_world_sha256": "1b311a94428d37529954de6b1b6637bb6b26af90ee0ea1d0360fbb917c6a2fd2",
+      "source_birth": 0.6315113025662411,
+      "source_calm_pendant_rest": [
+        [
+          0.8193508852622685,
+          -0.5732923571965153,
+          0.0
+        ],
+        [
+          0.5732923571965153,
+          0.8193508852622685,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 82531,
+      "source_id": 2505,
+      "source_phase": 0.04240660755499426,
+      "source_weight": 0.9822332871974994
+    },
+    {
+      "actual_current_host_m": [
+        -1.7463730573654175,
+        0.9996230602264404,
+        7.778339862823486
+      ],
+      "actual_new_world_sha256": "31311aa9491c301b4d7d94eb2aff2165bb4ec0c609cf69fcaa93667c12fb0a45",
+      "actual_source_world_sha256": "8c463790c9fde9b644f2051829e76eb82e3f9ee7448b913fd9a50d0bdf7a2626",
+      "source_birth": 0.6084659185508988,
+      "source_calm_pendant_rest": [
+        [
+          0.29966033405645937,
+          0.954045954969241,
+          0.0
+        ],
+        [
+          -0.954045954969241,
+          0.29966033405645937,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 83391,
+      "source_id": 2606,
+      "source_phase": 0.3437199675846915,
+      "source_weight": 0.9685428033199985
+    },
+    {
+      "actual_current_host_m": [
+        -1.3854888677597046,
+        2.3599295616149902,
+        7.684741973876953
+      ],
+      "actual_new_world_sha256": "c4be3c682f1e77d5e5cfee7a5098725d42b0c6fbfc545e7502a1b78c1db960a6",
+      "actual_source_world_sha256": "abac5dba61040591fb2ada74c577f984b88905e40db5b6077d6f35a67ad9d95e",
+      "source_birth": 0.5396799761391926,
+      "source_calm_pendant_rest": [
+        [
+          0.42915941996680945,
+          0.9032287596471625,
+          0.0
+        ],
+        [
+          -0.9032287596471625,
+          0.42915941996680945,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 83547,
+      "source_id": 2631,
+      "source_phase": 0.0988414019927083,
+      "source_weight": 0.7862136756027779
+    },
+    {
+      "actual_current_host_m": [
+        -3.3338563442230225,
+        1.9396032094955444,
+        9.063581466674805
+      ],
+      "actual_new_world_sha256": "0292199e8b9447fbe372025df3ec0ef7ce4474c8087cd9c78dcab5ce1b90ba88",
+      "actual_source_world_sha256": "640f50a84b65dc6ec1115467de4906810a8f815393fe123716524824ba54f193",
+      "source_birth": 0.614159746970426,
+      "source_calm_pendant_rest": [
+        [
+          -0.6969319295246303,
+          -0.717137285050133,
+          0.0
+        ],
+        [
+          0.717137285050133,
+          -0.6969319295246303,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 84683,
+      "source_id": 2774,
+      "source_phase": 0.48942085147408554,
+      "source_weight": 1.1456996152169536
+    },
+    {
+      "actual_current_host_m": [
+        -3.4267966747283936,
+        2.255101203918457,
+        9.204195976257324
+      ],
+      "actual_new_world_sha256": "8f3b41a4c9833af9ebc12a7a5ff10a81d27b6998462100a0b399f9dc669fd756",
+      "actual_source_world_sha256": "fcd4c84ba5dbf653360a5acb3b4a686ae408c197a0fd2633a0c2b62c8690fee2",
+      "source_birth": 0.591053112544809,
+      "source_calm_pendant_rest": [
+        [
+          0.9268129354342692,
+          0.37552334509549884,
+          0.0
+        ],
+        [
+          -0.37552334509549884,
+          0.9268129354342692,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 84761,
+      "source_id": 2782,
+      "source_phase": 0.8469063256236051,
+      "source_weight": 1.0371408746411932
+    },
+    {
+      "actual_current_host_m": [
+        -3.1145451068878174,
+        3.0922887325286865,
+        9.311756134033203
+      ],
+      "actual_new_world_sha256": "ded003d5228299651ede8d04a5fae0e646eb5796ecb28fbcbdf23f98d4617c5a",
+      "actual_source_world_sha256": "f35339bc08203c739f499e3246633e3c4cb9ef41c604e42c0e10e80df48a3bb9",
+      "source_birth": 0.6871716591244524,
+      "source_calm_pendant_rest": [
+        [
+          0.9646373397169519,
+          0.2635807330284253,
+          0.0
+        ],
+        [
+          -0.2635807330284253,
+          0.9646373397169519,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 85121,
+      "source_id": 2830,
+      "source_phase": 0.5678063530646549,
+      "source_weight": 1.1221385379228082
+    },
+    {
+      "actual_current_host_m": [
+        -3.7400763034820557,
+        1.7291896343231201,
+        9.446906089782715
+      ],
+      "actual_new_world_sha256": "55fb3721304f60a904bf342703a2c92aee110aa9947ed36be0c337d94854c085",
+      "actual_source_world_sha256": "26a82b64271c1caf1577b04b91cf9ac7d0237dc1ff42e424c6ebd81393cc8579",
+      "source_birth": 0.6228930923700178,
+      "source_calm_pendant_rest": [
+        [
+          -0.7617763502924388,
+          -0.6478400976592384,
+          0.0
+        ],
+        [
+          0.6478400976592384,
+          -0.7617763502924388,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 85235,
+      "source_id": 2843,
+      "source_phase": 0.21512500072012997,
+      "source_weight": 1.0331837651739006
+    },
+    {
+      "actual_current_host_m": [
+        -4.147387981414795,
+        1.5232716798782349,
+        9.671215057373047
+      ],
+      "actual_new_world_sha256": "be9efcb00e3021267225e051afaffbf98c449fa9458bdfdea3708da3e5448e4b",
+      "actual_source_world_sha256": "4fc8c3f265aeb0fa70292a4177f4102ffdb9b9e6c69aea1b494cf278ca8e1df7",
+      "source_birth": 0.6663183027215565,
+      "source_calm_pendant_rest": [
+        [
+          -0.9805975858857642,
+          -0.19603156520063644,
+          0.0
+        ],
+        [
+          0.19603156520063644,
+          -0.9805975858857642,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 85355,
+      "source_id": 2862,
+      "source_phase": 0.2742121403157737,
+      "source_weight": 1.1464756578727575
+    },
+    {
+      "actual_current_host_m": [
+        -3.2560908794403076,
+        3.282271146774292,
+        9.917974472045898
+      ],
+      "actual_new_world_sha256": "3d9642c2ca5c49c1b3b6279a55087147833a5b5e461997c6218aba8629b410af",
+      "actual_source_world_sha256": "d8f5a2539bc338b4af1a7039ae4bad0fd4efc0bd898d6a1105574700d82fab0f",
+      "source_birth": 0.681851031824881,
+      "source_calm_pendant_rest": [
+        [
+          -0.007499941403095773,
+          0.9999718750439685,
+          -0.0
+        ],
+        [
+          -0.9999718750439685,
+          -0.007499941403095773,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 85479,
+      "source_id": 2878,
+      "source_phase": 0.30092138857869066,
+      "source_weight": 0.9716088957294056
+    },
+    {
+      "actual_current_host_m": [
+        -1.1215052604675293,
+        -3.495394229888916,
+        9.491909980773926
+      ],
+      "actual_new_world_sha256": "417a71cc67cc9e593e152a9380aec775332918751af664d6595dcc957573e1e4",
+      "actual_source_world_sha256": "87a4a61b78c98b7064863d8a5caa95f661f7c1862e566216458d6571aef51e74",
+      "source_birth": 0.6995143546129186,
+      "source_calm_pendant_rest": [
+        [
+          -0.5616325657588938,
+          -0.8273867663185591,
+          0.0
+        ],
+        [
+          0.8273867663185591,
+          -0.5616325657588938,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 87035,
+      "source_id": 3063,
+      "source_phase": 0.1818515142177496,
+      "source_weight": 1.1227142729213033
+    },
+    {
+      "actual_current_host_m": [
+        2.166996479034424,
+        2.316754102706909,
+        9.138384819030762
+      ],
+      "actual_new_world_sha256": "3b734aa637e19822154464efc5e3c1aa90080b475a698550d32040cd0593a851",
+      "actual_source_world_sha256": "9f9c8880c9c95ae912c3e610b148ab5538bb475c5e54a58daa7f13e2b797c20c",
+      "source_birth": 0.6226666312195727,
+      "source_calm_pendant_rest": [
+        [
+          0.8226767122359024,
+          -0.568509478500338,
+          0.0
+        ],
+        [
+          0.568509478500338,
+          0.8226767122359024,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 87331,
+      "source_id": 3102,
+      "source_phase": 0.4615143397879551,
+      "source_weight": 0.8477801852263619
+    },
+    {
+      "actual_current_host_m": [
+        3.611006736755371,
+        -1.228827714920044,
+        9.38556957244873
+      ],
+      "actual_new_world_sha256": "635750c8db8f97ba71733ff941d6d5385c64ae694d2036c2a6096e121ec6cc10",
+      "actual_source_world_sha256": "97035b2d2b8ba37fcae6a690e7e80868c75f68dc5c3c26b5d90fcf85638fa43c",
+      "source_birth": 0.6573934458562968,
+      "source_calm_pendant_rest": [
+        [
+          -0.9365338949798594,
+          -0.35057704367778225,
+          0.0
+        ],
+        [
+          0.35057704367778225,
+          -0.9365338949798594,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 87635,
+      "source_id": 3139,
+      "source_phase": 0.673880056862764,
+      "source_weight": 1.0654810412313398
+    },
+    {
+      "actual_current_host_m": [
+        5.473159313201904,
+        0.211979940533638,
+        10.192251205444336
+      ],
+      "actual_new_world_sha256": "b1f30370a4f9f3effa09cc2ff24912015755e94995688a480e105ee0d420cf84",
+      "actual_source_world_sha256": "1ce28bb92451a478cdc23b020f81957f0004a308688dde1a562088462c0e000e",
+      "source_birth": 0.6336018849482155,
+      "source_calm_pendant_rest": [
+        [
+          -0.9909268039154916,
+          0.13440263867137728,
+          -0.0
+        ],
+        [
+          -0.13440263867137728,
+          -0.9909268039154916,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 87865,
+      "source_id": 3171,
+      "source_phase": 0.31450971081933343,
+      "source_weight": 0.8347516674812536
+    },
+    {
+      "actual_current_host_m": [
+        7.2097272872924805,
+        0.2164812535047531,
+        11.310763359069824
+      ],
+      "actual_new_world_sha256": "d74135ebe728b7baf28d8db1fbef8fb461ee08a682deb294bfa71105b06145bc",
+      "actual_source_world_sha256": "45d3f18dc1418da958213accccac5acac78dd8d8edbf179d45aeaec5e5b03130",
+      "source_birth": 0.6909159860511286,
+      "source_calm_pendant_rest": [
+        [
+          -0.9987970170233404,
+          0.049035892826347516,
+          -0.0
+        ],
+        [
+          -0.049035892826347516,
+          -0.9987970170233404,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 88429,
+      "source_id": 3234,
+      "source_phase": 0.3595082041995803,
+      "source_weight": 1.0653301908745811
+    },
+    {
+      "actual_current_host_m": [
+        -1.067775845527649,
+        -0.7684528827667236,
+        9.020787239074707
+      ],
+      "actual_new_world_sha256": "3c09253887976fa6defa3ce734033bdbc1e0ca2233b7c8a52eefb00938f9e5e3",
+      "actual_source_world_sha256": "99802166408ceb34d38972561579b2599e757f21fe9ef44a758f5b6dfbbd09c7",
+      "source_birth": 0.6069096825935875,
+      "source_calm_pendant_rest": [
+        [
+          0.9341843895920906,
+          0.35679059158342885,
+          0.0
+        ],
+        [
+          -0.35679059158342885,
+          0.9341843895920906,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 89129,
+      "source_id": 3322,
+      "source_phase": 0.3073966786068215,
+      "source_weight": 1.111436670401011
+    },
+    {
+      "actual_current_host_m": [
+        -1.9824509620666504,
+        -0.16159507632255554,
+        8.801043510437012
+      ],
+      "actual_new_world_sha256": "60fcca63441170e90cf35540a55b1f286f362f1c6e0cecd55a70713a24298978",
+      "actual_source_world_sha256": "dd7e1ca4b7113af6d63b1d42c45f34ad8657a40079f03956e0d4df2d20d74554",
+      "source_birth": 0.6465836598266449,
+      "source_calm_pendant_rest": [
+        [
+          0.884274625337833,
+          0.4669672226009392,
+          0.0
+        ],
+        [
+          -0.4669672226009392,
+          0.884274625337833,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 89561,
+      "source_id": 3371,
+      "source_phase": 0.7223770534934959,
+      "source_weight": 1.1346757262199012
+    },
+    {
+      "actual_current_host_m": [
+        -2.461482286453247,
+        1.2945935726165771,
+        9.308462142944336
+      ],
+      "actual_new_world_sha256": "1ccbc67d3ef961fdde3c1f0432fb0542df2dd2756c01b56af593f86894855905",
+      "actual_source_world_sha256": "f29c70798bd71719d50068c9b125c536a8bedf911c4e4841a9718e102a17fad1",
+      "source_birth": 0.6327746521974791,
+      "source_calm_pendant_rest": [
+        [
+          -0.9866503544451306,
+          -0.16285293387992136,
+          0.0
+        ],
+        [
+          0.16285293387992136,
+          -0.9866503544451306,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 89855,
+      "source_id": 3404,
+      "source_phase": 0.6497078797335133,
+      "source_weight": 1.1091084909087712
+    },
+    {
+      "actual_current_host_m": [
+        -2.576887845993042,
+        1.8304109573364258,
+        9.34542465209961
+      ],
+      "actual_new_world_sha256": "50e6e294c3ba18c32361508ffc106686eb44e73a8bd7f5df8e6001b1335cdade",
+      "actual_source_world_sha256": "16e884a3025b12350298f4eb16c07bf91ddf28b5b5fd33cd9aa912718a835d95",
+      "source_birth": 0.6606985432668039,
+      "source_calm_pendant_rest": [
+        [
+          -0.9582087070060394,
+          0.28607005054324386,
+          -0.0
+        ],
+        [
+          -0.28607005054324386,
+          -0.9582087070060394,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 90277,
+      "source_id": 3449,
+      "source_phase": 0.490775515295358,
+      "source_weight": 1.0915497853603864
+    },
+    {
+      "actual_current_host_m": [
+        -2.7204928398132324,
+        0.6491983532905579,
+        9.25983715057373
+      ],
+      "actual_new_world_sha256": "6466af31866390f53e0bbf5e27d38776fb809ffbe12779c4f3dc0a207144f6ab",
+      "actual_source_world_sha256": "3b931430338aaa018f27ecd90ccb456354c9a5899d7b11a288086335cd3a2cd5",
+      "source_birth": 0.610209819411294,
+      "source_calm_pendant_rest": [
+        [
+          0.9472882939453374,
+          0.3203824092457824,
+          0.0
+        ],
+        [
+          -0.3203824092457824,
+          0.9472882939453374,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 90449,
+      "source_id": 3470,
+      "source_phase": 0.9564394025265509,
+      "source_weight": 0.9833487645469167
+    },
+    {
+      "actual_current_host_m": [
+        -2.553049325942993,
+        1.0865352153778076,
+        9.366275787353516
+      ],
+      "actual_new_world_sha256": "710556a077d7bdc2418ea14b65ac049faf3d4acbe57c61e4ce3eeab2c99ab785",
+      "actual_source_world_sha256": "824534363d38d9030036ad6294d4e69826e2b22585190dc3524b7c23c14e4549",
+      "source_birth": 0.6877002135177127,
+      "source_calm_pendant_rest": [
+        [
+          0.9344428060818318,
+          -0.3561132434520121,
+          0.0
+        ],
+        [
+          0.3561132434520121,
+          0.9344428060818318,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 90931,
+      "source_id": 3528,
+      "source_phase": 0.2246182229890401,
+      "source_weight": 0.8077787336519372
+    },
+    {
+      "actual_current_host_m": [
+        -2.951186180114746,
+        1.1995073556900024,
+        9.526141166687012
+      ],
+      "actual_new_world_sha256": "23a672b93b38da2e5bdc851e53bef0b598518431d66805ecd9efb0203a7118a5",
+      "actual_source_world_sha256": "9c0f865657532c2129501fd1b395bfe077dad3570b25e42259adf5bc8de3a189",
+      "source_birth": 0.6860877169955686,
+      "source_calm_pendant_rest": [
+        [
+          -0.6401871853580205,
+          0.7682189581775337,
+          -0.0
+        ],
+        [
+          -0.7682189581775337,
+          -0.6401871853580205,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 90997,
+      "source_id": 3535,
+      "source_phase": 0.28490706023751644,
+      "source_weight": 1.0032025894243664
+    },
+    {
+      "actual_current_host_m": [
+        -2.680872917175293,
+        1.0531047582626343,
+        9.357728004455566
+      ],
+      "actual_new_world_sha256": "85b0180dd9c09199b71f685b730534ff12813c814aa6746b1333b01318346a17",
+      "actual_source_world_sha256": "3356aa0c02e8c863970c05448eb4dc82ccb49664fa2e445f994c244fced6970e",
+      "source_birth": 0.7109810421809946,
+      "source_calm_pendant_rest": [
+        [
+          0.49806883515961087,
+          0.8671374951198618,
+          0.0
+        ],
+        [
+          -0.8671374951198618,
+          0.49806883515961087,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 91047,
+      "source_id": 3546,
+      "source_phase": 0.9936692633863383,
+      "source_weight": 0.9758134724951628
+    },
+    {
+      "actual_current_host_m": [
+        2.6296515464782715,
+        -1.117801308631897,
+        9.863658905029297
+      ],
+      "actual_new_world_sha256": "085ff97ec3e81b669ef47b27e4cb1fe6dda39b96b61feeb8b4d68ed85af83469",
+      "actual_source_world_sha256": "898c254a560e16997683b9e649dc243c2cf8bb6a1f4e81393391a0bdf0d0ec3b",
+      "source_birth": 0.6089452421665215,
+      "source_calm_pendant_rest": [
+        [
+          -0.5000103566413653,
+          0.8660194242921891,
+          -0.0
+        ],
+        [
+          -0.8660194242921891,
+          -0.5000103566413653,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 91297,
+      "source_id": 3574,
+      "source_phase": 0.22086203340110944,
+      "source_weight": 0.9680314277811685
+    },
+    {
+      "actual_current_host_m": [
+        3.117483615875244,
+        -0.47702667117118835,
+        10.156915664672852
+      ],
+      "actual_new_world_sha256": "074f9a431f0fbb2ca8f77d716d1710c95166cd307959b6dd6881d8d18c7c2d68",
+      "actual_source_world_sha256": "e67d3ba9a3b3a65abf20e7953a4236056c61912210745750692ad7dbdfaff095",
+      "source_birth": 0.6509210577799281,
+      "source_calm_pendant_rest": [
+        [
+          -0.9917702004798674,
+          0.1280307363101672,
+          -0.0
+        ],
+        [
+          -0.1280307363101672,
+          -0.9917702004798674,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 91357,
+      "source_id": 3583,
+      "source_phase": 0.7588474284308032,
+      "source_weight": 0.9184638860561756
+    },
+    {
+      "actual_current_host_m": [
+        2.0271148681640625,
+        -3.7042696475982666,
+        11.034997940063477
+      ],
+      "actual_new_world_sha256": "f0b11ef8956ce14a9972828671d0f036627ca59c73e5ffe125b4e534b7d418ff",
+      "actual_source_world_sha256": "4f3b1854173223f45174074e27b7f4fa5931e5746ac3b7f3f57ca097789615e0",
+      "source_birth": 0.7242695300501166,
+      "source_calm_pendant_rest": [
+        [
+          0.412172508803719,
+          -0.9111058242522919,
+          0.0
+        ],
+        [
+          0.9111058242522919,
+          0.412172508803719,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 91941,
+      "source_id": 3656,
+      "source_phase": 0.6577927456130094,
+      "source_weight": 0.8138177237253444
+    },
+    {
+      "actual_current_host_m": [
+        2.8988137245178223,
+        -5.770181655883789,
+        11.721135139465332
+      ],
+      "actual_new_world_sha256": "29cee07c89040fe1b71520629fc024ed7eaf2581a5401fedf5588014113368b5",
+      "actual_source_world_sha256": "3822e5edf4d70888f7dd25006232059f53cf39868a6ebafde38d9894ecb04202",
+      "source_birth": 0.7295478069056148,
+      "source_calm_pendant_rest": [
+        [
+          0.9999814844704505,
+          -0.006085286868672779,
+          0.0
+        ],
+        [
+          0.006085286868672779,
+          0.9999814844704505,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 92551,
+      "source_id": 3738,
+      "source_phase": 0.4991667097565451,
+      "source_weight": 0.8438245652510098
+    },
+    {
+      "actual_current_host_m": [
+        2.7017323970794678,
+        -6.0414814949035645,
+        12.659842491149902
+      ],
+      "actual_new_world_sha256": "51e037272fef5d52d9e3f2527cdf77963c35b3489d261e12e9873d11dc5a47cf",
+      "actual_source_world_sha256": "01999a7563c514d129bab871f6bfe24a6e7ed5b97437f833c73bd41a77885331",
+      "source_birth": 0.8143919149536978,
+      "source_calm_pendant_rest": [
+        [
+          -0.4190955623426071,
+          -0.9079421290064329,
+          0.0
+        ],
+        [
+          0.9079421290064329,
+          -0.4190955623426071,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 93381,
+      "source_id": 3849,
+      "source_phase": 0.650699414232466,
+      "source_weight": 0.8303032304655171
+    },
+    {
+      "actual_current_host_m": [
+        -0.9384514689445496,
+        2.1453652381896973,
+        10.39852523803711
+      ],
+      "actual_new_world_sha256": "245ca371c3cf69cd2b222e2bf6cdc220e11d6d70c4fa39a6e8848011f0b31589",
+      "actual_source_world_sha256": "0b04dcffbd05f9d91e841bdd168c1a95fdbd82b057f87daecb0ec9a2b39b33e0",
+      "source_birth": 0.6944433655276749,
+      "source_calm_pendant_rest": [
+        [
+          -0.5708125407748211,
+          -0.821080412197364,
+          0.0
+        ],
+        [
+          0.821080412197364,
+          -0.5708125407748211,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 94055,
+      "source_id": 3937,
+      "source_phase": 0.24550271327629414,
+      "source_weight": 1.031462073588238
+    },
+    {
+      "actual_current_host_m": [
+        -0.20953014492988586,
+        3.2127861976623535,
+        10.363819122314453
+      ],
+      "actual_new_world_sha256": "a5d01e2f5f680db67d367ed9a8e354582fcc9fc98c3ea794337be8b3743225dd",
+      "actual_source_world_sha256": "b14416dd6b6b0f8fbdb4c40f6d5c1305e8914e6d1ed12761326e7e4c65b2145b",
+      "source_birth": 0.7096622091792862,
+      "source_calm_pendant_rest": [
+        [
+          0.8360185551372873,
+          -0.5487011713730547,
+          0.0
+        ],
+        [
+          0.5487011713730547,
+          0.8360185551372873,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 94123,
+      "source_id": 3948,
+      "source_phase": 0.7323664079597472,
+      "source_weight": 0.866166913307699
+    },
+    {
+      "actual_current_host_m": [
+        -1.4259730577468872,
+        3.0141592025756836,
+        10.57826042175293
+      ],
+      "actual_new_world_sha256": "45f3af21cdc61faab0950c15150b81f466bbe39f87ee1cff454cbeafe011dbc0",
+      "actual_source_world_sha256": "a13fbbbb4f6d651d63133ea8f490774266d4b580a1c994b4328d9910624c6996",
+      "source_birth": 0.7075817536629749,
+      "source_calm_pendant_rest": [
+        [
+          0.8034184999182383,
+          -0.5954147411587386,
+          0.0
+        ],
+        [
+          0.5954147411587386,
+          0.8034184999182383,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 94171,
+      "source_id": 3957,
+      "source_phase": 0.663336862521455,
+      "source_weight": 0.9180334605742491
+    },
+    {
+      "actual_current_host_m": [
+        1.1369481086730957,
+        4.670098781585693,
+        10.780013084411621
+      ],
+      "actual_new_world_sha256": "5df10f4e45da769f0b728fde2a1645399d770403587fc87a718df6582adc5f04",
+      "actual_source_world_sha256": "95af4d472ceb57115a3538cba5d0876532bc09fbd17e758bade4ad21a6f21c42",
+      "source_birth": 0.8006504141409359,
+      "source_calm_pendant_rest": [
+        [
+          -0.961168053750412,
+          -0.27596371582083945,
+          0.0
+        ],
+        [
+          0.27596371582083945,
+          -0.961168053750412,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 94967,
+      "source_id": 4048,
+      "source_phase": 0.6237261742880291,
+      "source_weight": 0.9416380591842706
+    },
+    {
+      "actual_current_host_m": [
+        -2.1163649559020996,
+        -1.5865470170974731,
+        10.723540306091309
+      ],
+      "actual_new_world_sha256": "fea9b559820a118e6bc36b5d466322243fdb99108fefce3cce3f16cbe9e58987",
+      "actual_source_world_sha256": "28557e1f9e9d38285b803a0cc85efab972eb32bce66625cdfb7c5dba225921c4",
+      "source_birth": 0.7345844538254013,
+      "source_calm_pendant_rest": [
+        [
+          0.609104380289396,
+          0.7930900667088644,
+          0.0
+        ],
+        [
+          -0.7930900667088644,
+          0.609104380289396,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 96233,
+      "source_id": 4187,
+      "source_phase": 0.5070824679833411,
+      "source_weight": 0.8040346915291487
+    },
+    {
+      "actual_current_host_m": [
+        -2.5152652263641357,
+        -1.0970181226730347,
+        11.077030181884766
+      ],
+      "actual_new_world_sha256": "e4c7ca4caa2dfe1e893443731bdcab0649a51bf8986aaf4e7fc595b6f965f3aa",
+      "actual_source_world_sha256": "f7770a0b6b3cbf3bd6e8124cbe609354b0aa94955685198199e2c49e4722b8c4",
+      "source_birth": 0.7667272691196527,
+      "source_calm_pendant_rest": [
+        [
+          -0.4962558950796878,
+          -0.8681762992610763,
+          0.0
+        ],
+        [
+          0.8681762992610763,
+          -0.4962558950796878,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 96393,
+      "source_id": 4210,
+      "source_phase": 0.5562345262746707,
+      "source_weight": 1.0998634820670543
+    },
+    {
+      "actual_current_host_m": [
+        -2.240560531616211,
+        -3.0696651935577393,
+        11.38187026977539
+      ],
+      "actual_new_world_sha256": "821dc5a70260335fd0b2571fe592aec5aa8573d62f73d4a70f6ae2ec861c329f",
+      "actual_source_world_sha256": "c03760a309f23a1945648e3928053b5e467bdafc6d2469e88768d4c84d583a28",
+      "source_birth": 0.7491760302165444,
+      "source_calm_pendant_rest": [
+        [
+          0.9306351452287119,
+          -0.36594839317195305,
+          0.0
+        ],
+        [
+          0.36594839317195305,
+          0.9306351452287119,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 96511,
+      "source_id": 4226,
+      "source_phase": 0.8886681901305064,
+      "source_weight": 1.05961610160652
+    },
+    {
+      "actual_current_host_m": [
+        -1.800322413444519,
+        -3.9431636333465576,
+        11.78469181060791
+      ],
+      "actual_new_world_sha256": "61ea87223b4dc5d9c6d0eb4f1b763d09739fe410782affad866d1544f04187b7",
+      "actual_source_world_sha256": "1a0485c5531c23a64a95bed6258f810e8f72bcf72006a580297f8516d639a7e5",
+      "source_birth": 0.7813303012198993,
+      "source_calm_pendant_rest": [
+        [
+          0.9426093512279551,
+          0.33389760552842185,
+          0.0
+        ],
+        [
+          -0.33389760552842185,
+          0.9426093512279551,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 96581,
+      "source_id": 4235,
+      "source_phase": 0.5529963486648938,
+      "source_weight": 1.014435829508305
+    },
+    {
+      "actual_current_host_m": [
+        -2.3974785804748535,
+        -1.6812409162521362,
+        11.422335624694824
+      ],
+      "actual_new_world_sha256": "e9217afff9fcf3b5bc8deca1200a5712f042ee9e3a28befcdaca89e04bf39914",
+      "actual_source_world_sha256": "dac550f76c7998dbe970fd717db46da240820e986cdb8a63c09e84f3191d104d",
+      "source_birth": 0.7540510189655322,
+      "source_calm_pendant_rest": [
+        [
+          -0.7729865909405738,
+          -0.6344223594941071,
+          0.0
+        ],
+        [
+          0.6344223594941071,
+          -0.7729865909405738,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 96743,
+      "source_id": 4253,
+      "source_phase": 0.6875491269498456,
+      "source_weight": 1.0281359276952167
+    },
+    {
+      "actual_current_host_m": [
+        -2.4171524047851562,
+        -3.4519050121307373,
+        11.836024284362793
+      ],
+      "actual_new_world_sha256": "db458383fce6e80db5f3db7c81441299dc5782e1a910d8e08f238b591d580e92",
+      "actual_source_world_sha256": "166d809d469df1172986ba82f412167405e408779876c1316ba8885c8a0c3257",
+      "source_birth": 0.8059490803061807,
+      "source_calm_pendant_rest": [
+        [
+          -0.041826687729681074,
+          -0.9991248811803076,
+          0.0
+        ],
+        [
+          0.9991248811803076,
+          -0.041826687729681074,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 97053,
+      "source_id": 4287,
+      "source_phase": 0.5070826952137095,
+      "source_weight": 1.0290010648480636
+    },
+    {
+      "actual_current_host_m": [
+        3.7846384048461914,
+        1.2042545080184937,
+        11.431631088256836
+      ],
+      "actual_new_world_sha256": "a23fb931f485e4ad22289e80209d64abdb9087c9ac6502541565c789be4cca20",
+      "actual_source_world_sha256": "b3c62844fec86e5fc9c570b764301d498065efc47aa7d60088bbcf3908984ee6",
+      "source_birth": 0.6980049905705338,
+      "source_calm_pendant_rest": [
+        [
+          0.9745971163234192,
+          0.2239653117205335,
+          0.0
+        ],
+        [
+          -0.2239653117205335,
+          0.9745971163234192,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 97481,
+      "source_id": 4337,
+      "source_phase": 0.20039660927892722,
+      "source_weight": 0.8002981192173543
+    },
+    {
+      "actual_current_host_m": [
+        4.051353454589844,
+        -1.4551703929901123,
+        12.278044700622559
+      ],
+      "actual_new_world_sha256": "ac0272720916c30b4bfabb44f1d53357211d7cd988599ebc7b7d4fcfbe3fdaa2",
+      "actual_source_world_sha256": "733fef0363342ab7dffff6302be94caab6cdbca8b844af6b1dc0a71dc99114cd",
+      "source_birth": 0.7121183241124832,
+      "source_calm_pendant_rest": [
+        [
+          -0.3357476128812998,
+          0.9419519841502054,
+          -0.0
+        ],
+        [
+          -0.9419519841502054,
+          -0.3357476128812998,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 97719,
+      "source_id": 4362,
+      "source_phase": 0.11216639843022702,
+      "source_weight": 1.1437698771578189
+    },
+    {
+      "actual_current_host_m": [
+        4.0379862785339355,
+        -1.849043846130371,
+        12.687134742736816
+      ],
+      "actual_new_world_sha256": "89443fa39c736328b433d7b34f612ccf36c5648dbe2c7f90b85b7526ecb30a9f",
+      "actual_source_world_sha256": "dc31047f12bd929974e3ff4c2582093b53a676afefe850e1726e81e95a480d97",
+      "source_birth": 0.7292107976329549,
+      "source_calm_pendant_rest": [
+        [
+          -0.08095356759470981,
+          0.9967178737705513,
+          -0.0
+        ],
+        [
+          -0.9967178737705513,
+          -0.08095356759470981,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 97839,
+      "source_id": 4379,
+      "source_phase": 0.15858458127991826,
+      "source_weight": 0.9628428342108247
+    },
+    {
+      "actual_current_host_m": [
+        4.546261310577393,
+        0.8847404718399048,
+        12.025558471679688
+      ],
+      "actual_new_world_sha256": "caeff67db137b854277d11ed92418b9dccfd57cc87e577a263fb5419211f1657",
+      "actual_source_world_sha256": "7b1e6f126e05de31d5a6b672a97577ec082cda35f6dbee7f0041739ced42df81",
+      "source_birth": 0.774433609832714,
+      "source_calm_pendant_rest": [
+        [
+          -0.8238596606977991,
+          -0.5667938421286062,
+          0.0
+        ],
+        [
+          0.5667938421286062,
+          -0.8238596606977991,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 97943,
+      "source_id": 4396,
+      "source_phase": 0.016580276480091305,
+      "source_weight": 0.9195502537396276
+    },
+    {
+      "actual_current_host_m": [
+        7.097886085510254,
+        -0.22161728143692017,
+        14.013345718383789
+      ],
+      "actual_new_world_sha256": "2c7c86517213534a0e80cf222991d5ae6025d826ec47e90bcb45cd3205ecd00a",
+      "actual_source_world_sha256": "e9de4e40716876b48343bfd41dfd5547db4835a8cad87fd46aa99c3f2f2b2787",
+      "source_birth": 0.8210445301856915,
+      "source_calm_pendant_rest": [
+        [
+          0.3012620221381669,
+          -0.9535413960690027,
+          0.0
+        ],
+        [
+          0.9535413960690027,
+          0.3012620221381669,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 98565,
+      "source_id": 4467,
+      "source_phase": 0.4446664325932853,
+      "source_weight": 1.0697637342797226
+    },
+    {
+      "actual_current_host_m": [
+        -1.5490127801895142,
+        2.2039430141448975,
+        12.327555656433105
+      ],
+      "actual_new_world_sha256": "39e3b5d659570a23e947d984c142ffc528ce2625c85f25eb0361f94d8fb8ed64",
+      "actual_source_world_sha256": "606eb8b5ee83b3afcb60de4c3739a149a639732bfee41fd9b22b0c6f1ab249d3",
+      "source_birth": 0.8122343130352739,
+      "source_calm_pendant_rest": [
+        [
+          0.4206883363321631,
+          0.9072052268776215,
+          0.0
+        ],
+        [
+          -0.9072052268776215,
+          0.4206883363321631,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 99807,
+      "source_id": 4615,
+      "source_phase": 0.10884644483427608,
+      "source_weight": 1.0967018055292554
+    },
+    {
+      "actual_current_host_m": [
+        -0.6661233305931091,
+        3.601181983947754,
+        11.896985054016113
+      ],
+      "actual_new_world_sha256": "bfa7f85054e3ac3bdb784aa84bad9ef481e1cfd9f5a30374f5defcf1272a8abd",
+      "actual_source_world_sha256": "26143632aeae192742498edb651faa5f376475efdf5917574c89d6cadbeca707",
+      "source_birth": 0.8720587446872355,
+      "source_calm_pendant_rest": [
+        [
+          0.8523991104915685,
+          0.5228917253439596,
+          0.0
+        ],
+        [
+          -0.5228917253439596,
+          0.8523991104915685,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 100001,
+      "source_id": 4634,
+      "source_phase": 0.4890953111142312,
+      "source_weight": 1.0341560209117815
+    },
+    {
+      "actual_current_host_m": [
+        -0.18345582485198975,
+        3.3142950534820557,
+        12.507524490356445
+      ],
+      "actual_new_world_sha256": "cf8a83f73c0f6f740fece2c66d066e87a11861e72751e56f8c39a7cc6acc2328",
+      "actual_source_world_sha256": "4c2dfa9281d474332569b333a4c9a16f556ed4470953d4a976296e41f6cfd679",
+      "source_birth": 0.8832147143789472,
+      "source_calm_pendant_rest": [
+        [
+          0.8675977158023569,
+          0.49726673278486344,
+          0.0
+        ],
+        [
+          -0.49726673278486344,
+          0.8675977158023569,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 100481,
+      "source_id": 4686,
+      "source_phase": 0.12084839042116835,
+      "source_weight": 0.9152869901439202
+    },
+    {
+      "actual_current_host_m": [
+        -0.6132091879844666,
+        4.370795249938965,
+        13.430257797241211
+      ],
+      "actual_new_world_sha256": "aa1b244b9d7c6832e52766f06d34807b18ebe11b53866aa059778f3dc251b9da",
+      "actual_source_world_sha256": "1c7105a16afd58db41e0ab9aadc44ab2b1ba75d683b30ad59af7e5f40530756e",
+      "source_birth": 0.8721470360828143,
+      "source_calm_pendant_rest": [
+        [
+          -0.5864184224216608,
+          -0.8100082924541517,
+          0.0
+        ],
+        [
+          0.8100082924541517,
+          -0.5864184224216608,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 101255,
+      "source_id": 4784,
+      "source_phase": 0.7608101718247046,
+      "source_weight": 1.1479836190679604
+    },
+    {
+      "actual_current_host_m": [
+        -1.1757558584213257,
+        -0.7824243307113647,
+        11.168190956115723
+      ],
+      "actual_new_world_sha256": "c81ed9aa6279237b98c2b51e0476812f98de7cfb1d17240764515c83c9b9b1b2",
+      "actual_source_world_sha256": "390783bc82de6b484b4e32773853219f6cbb2eae35c37a08546e2dae4b21eba6",
+      "source_birth": 0.7547760182934706,
+      "source_calm_pendant_rest": [
+        [
+          0.021023260963075805,
+          -0.9997789868258277,
+          0.0
+        ],
+        [
+          0.9997789868258277,
+          0.021023260963075805,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 101745,
+      "source_id": 4852,
+      "source_phase": 0.5988116271399966,
+      "source_weight": 0.8088889668471959
+    },
+    {
+      "actual_current_host_m": [
+        -0.37787124514579773,
+        -2.2648541927337646,
+        11.413293838500977
+      ],
+      "actual_new_world_sha256": "1a91a7dd94accb920fef29a0843e3e098377f9a28a47e7d061fbf934cd2fd750",
+      "actual_source_world_sha256": "c84a92df93453c713c9c0356c63264e1d1cef03b3971054e16a0170c6d56da85",
+      "source_birth": 0.7463687769843663,
+      "source_calm_pendant_rest": [
+        [
+          0.75941617338022,
+          -0.6506051610681732,
+          0.0
+        ],
+        [
+          0.6506051610681732,
+          0.75941617338022,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 101839,
+      "source_id": 4871,
+      "source_phase": 0.7246757779193538,
+      "source_weight": 0.8768483719230868
+    },
+    {
+      "actual_current_host_m": [
+        -1.941684603691101,
+        -1.7539596557617188,
+        11.558418273925781
+      ],
+      "actual_new_world_sha256": "1437fc33e7fc9bf3b5ed053b8f63bfbff1ad5c454ded65cbfc5c77fb1d56224d",
+      "actual_source_world_sha256": "7204ced5c00a517d7c9611dbf98d3a95e840a7f43e76526f626d1284c23af16c",
+      "source_birth": 0.7827968904339779,
+      "source_calm_pendant_rest": [
+        [
+          -0.8031613171220809,
+          0.5957616122902887,
+          -0.0
+        ],
+        [
+          -0.5957616122902887,
+          -0.8031613171220809,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 102217,
+      "source_id": 4919,
+      "source_phase": 0.4325800570565477,
+      "source_weight": 1.0531529328686604
+    },
+    {
+      "actual_current_host_m": [
+        -0.5873453617095947,
+        -2.8465240001678467,
+        11.877348899841309
+      ],
+      "actual_new_world_sha256": "043daae57e03d00202308043197134bfcfce583695d9ae4175a2ffdaa41ff3d6",
+      "actual_source_world_sha256": "a1edaa0ae3b35a113029fc67f6432849ca2050447d5e235a677f906267958237",
+      "source_birth": 0.757152637407699,
+      "source_calm_pendant_rest": [
+        [
+          -0.9995068757705423,
+          0.03140072112881589,
+          -0.0
+        ],
+        [
+          -0.03140072112881589,
+          -0.9995068757705423,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 102277,
+      "source_id": 4930,
+      "source_phase": 0.44786911171406796,
+      "source_weight": 1.0997886495119489
+    },
+    {
+      "actual_current_host_m": [
+        -1.4399333000183105,
+        -3.4679481983184814,
+        12.081783294677734
+      ],
+      "actual_new_world_sha256": "1f831a556e29f1af5683aab358b9a04a134f8d0a76f07ade4c0ceff69222d05c",
+      "actual_source_world_sha256": "c4ee251558db0daafacfd142553a1c553b5afc25597282a4d5a6b6ac41ca94da",
+      "source_birth": 0.804739294506244,
+      "source_calm_pendant_rest": [
+        [
+          0.9786637677925999,
+          -0.20546831777671268,
+          0.0
+        ],
+        [
+          0.20546831777671268,
+          0.9786637677925999,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 102811,
+      "source_id": 4989,
+      "source_phase": 0.8015024908694552,
+      "source_weight": 0.8827438135321245
+    },
+    {
+      "actual_current_host_m": [
+        -2.6548500061035156,
+        -2.3076438903808594,
+        12.320058822631836
+      ],
+      "actual_new_world_sha256": "cc602abc60eb4bfb307281e806295f922b9d3b299795eaec2dcc0f6c28294fdd",
+      "actual_source_world_sha256": "6800865854b9b57c4a0b531faa2b4e52302e171430397360df5c1f39870aae79",
+      "source_birth": 0.8148733328840246,
+      "source_calm_pendant_rest": [
+        [
+          -0.6281377373841779,
+          0.7781021673751369,
+          -0.0
+        ],
+        [
+          -0.7781021673751369,
+          -0.6281377373841779,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 102877,
+      "source_id": 4998,
+      "source_phase": 0.2806420946113686,
+      "source_weight": 0.9256190175064039
+    },
+    {
+      "actual_current_host_m": [
+        -1.9176090955734253,
+        -2.921668767929077,
+        12.258980751037598
+      ],
+      "actual_new_world_sha256": "c6272677f1aea9b61684c132a0c6a5ab6b9f4cdfdd530d964eb5a75f28653cb7",
+      "actual_source_world_sha256": "1a3b0f8fd311288efcc35d2c733f1a4b0ec977710acb8f0eb34bb287a35e0dce",
+      "source_birth": 0.8052673800719312,
+      "source_calm_pendant_rest": [
+        [
+          -0.3548040873292965,
+          -0.9349406717083308,
+          0.0
+        ],
+        [
+          0.9349406717083308,
+          -0.3548040873292965,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 103173,
+      "source_id": 5036,
+      "source_phase": 0.15656924666896077,
+      "source_weight": 1.1100726385494424
+    },
+    {
+      "actual_current_host_m": [
+        3.459826707839966,
+        -1.4950300455093384,
+        12.00352954864502
+      ],
+      "actual_new_world_sha256": "09637e6cf36f11fce24e9eccd5cce7cd3676fbda90dc6869922720a129a74a3c",
+      "actual_source_world_sha256": "b28d63f4cbd4f4d8e34a2982f29a7575982975413f43ecf9e9699d5d58253344",
+      "source_birth": 0.8107180343854166,
+      "source_calm_pendant_rest": [
+        [
+          0.5513242603825532,
+          0.8342910522794972,
+          0.0
+        ],
+        [
+          -0.8342910522794972,
+          0.5513242603825532,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 103769,
+      "source_id": 5102,
+      "source_phase": 0.1120308088807751,
+      "source_weight": 0.9606606013252901
+    },
+    {
+      "actual_current_host_m": [
+        5.272277355194092,
+        -0.2501661777496338,
+        12.868931770324707
+      ],
+      "actual_new_world_sha256": "2d76170c621fb2eb69a5554149e1b1c6531f85b90f640221b25b601b3a926afc",
+      "actual_source_world_sha256": "5eb50db1561245a14423a96bdbfe2c5903afbbedfdd924ff570a8bc9ff534129",
+      "source_birth": 0.8301595670777917,
+      "source_calm_pendant_rest": [
+        [
+          -0.914697479051814,
+          0.4041392356802992,
+          -0.0
+        ],
+        [
+          -0.4041392356802992,
+          -0.914697479051814,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 103957,
+      "source_id": 5124,
+      "source_phase": 0.10986263633251747,
+      "source_weight": 0.937947259038294
+    },
+    {
+      "actual_current_host_m": [
+        3.988626718521118,
+        -1.9084010124206543,
+        12.959022521972656
+      ],
+      "actual_new_world_sha256": "994f3aa851b4cc1aa1d820c47e01f811dd3932428a44abd9a4ea3004bb6657ef",
+      "actual_source_world_sha256": "13b1ed762397ffbaab76a40e1419a8c9f20606e8523b58f0cce2eb3c4ac2d2a6",
+      "source_birth": 0.7882498909408837,
+      "source_calm_pendant_rest": [
+        [
+          0.4403657134520255,
+          -0.8978184885687578,
+          0.0
+        ],
+        [
+          0.8978184885687578,
+          0.4403657134520255,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 104241,
+      "source_id": 5165,
+      "source_phase": 0.3547418095024475,
+      "source_weight": 0.9155298819775326
+    },
+    {
+      "actual_current_host_m": [
+        4.689512729644775,
+        -2.295708417892456,
+        13.32309341430664
+      ],
+      "actual_new_world_sha256": "8c1572a8d38cddab57bb987ba8bf124d38c933380e410ed8f6d5341b5c2f664e",
+      "actual_source_world_sha256": "79a5e62f498803178920c282c3bfd068a24868fc2b91d0d2332cb58a42a8e133",
+      "source_birth": 0.8671514182544638,
+      "source_calm_pendant_rest": [
+        [
+          0.40722522472997086,
+          0.9133277704874766,
+          0.0
+        ],
+        [
+          -0.9133277704874766,
+          0.40722522472997086,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 104331,
+      "source_id": 5174,
+      "source_phase": 0.2666333640983707,
+      "source_weight": 0.8632140988123885
+    },
+    {
+      "actual_current_host_m": [
+        5.514676094055176,
+        -0.3231709599494934,
+        13.480895042419434
+      ],
+      "actual_new_world_sha256": "a291a60b3f829bb5037248b28c3022ace01f65c04388c686fb443085cf105e0e",
+      "actual_source_world_sha256": "c53ba3b256e9aca491334a2bc600ac62edaeb3e0e835fce81f966443b464ab19",
+      "source_birth": 0.8741500079299824,
+      "source_calm_pendant_rest": [
+        [
+          0.5372234427232061,
+          0.8434399638318225,
+          0.0
+        ],
+        [
+          -0.8434399638318225,
+          0.5372234427232061,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 104441,
+      "source_id": 5192,
+      "source_phase": 0.6587385969709291,
+      "source_weight": 1.0640084826082854
+    },
+    {
+      "actual_current_host_m": [
+        5.834071636199951,
+        -0.2866578698158264,
+        13.486959457397461
+      ],
+      "actual_new_world_sha256": "385b1e6c99c4cf1da45f43b56e93823239618d1d4d957ceb198758452c714424",
+      "actual_source_world_sha256": "d3c4d4bbb36656266420f40814627647b75f951f3be9ae43a641487d847699fb",
+      "source_birth": 0.9410422150627393,
+      "source_calm_pendant_rest": [
+        [
+          0.7950413850294963,
+          0.6065551880005481,
+          0.0
+        ],
+        [
+          -0.6065551880005481,
+          0.7950413850294963,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 104573,
+      "source_id": 5209,
+      "source_phase": 0.4093641581197254,
+      "source_weight": 0.8514808414685326
+    },
+    {
+      "actual_current_host_m": [
+        6.602847099304199,
+        -0.8081527948379517,
+        13.863532066345215
+      ],
+      "actual_new_world_sha256": "7296fd8a343ce222623cd4ac8025339f80bedc2c45763da9d13eb3fcfe513dcf",
+      "actual_source_world_sha256": "e1123ccd53fea30bc1a6f56c86d9c3c93212134219869d702e85323171a4fa64",
+      "source_birth": 0.895206913241318,
+      "source_calm_pendant_rest": [
+        [
+          -0.8891973016207022,
+          -0.45752394340674885,
+          0.0
+        ],
+        [
+          0.45752394340674885,
+          -0.8891973016207022,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 104795,
+      "source_id": 5237,
+      "source_phase": 0.5085456194927896,
+      "source_weight": 1.078363657752192
+    },
+    {
+      "actual_current_host_m": [
+        6.744733810424805,
+        -0.7466437816619873,
+        13.855108261108398
+      ],
+      "actual_new_world_sha256": "371629218c17503626fa955c44927dd7040bd39b4ef4fa77b603dda1af7e8c05",
+      "actual_source_world_sha256": "db7e20e240caf49f69f0a3fd5aeb4142c035e17de5830fb2356f80f67b3f71e0",
+      "source_birth": 0.9286622475973924,
+      "source_calm_pendant_rest": [
+        [
+          -0.309434599521039,
+          -0.9509207267797112,
+          0.0
+        ],
+        [
+          0.9509207267797112,
+          -0.309434599521039,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 104913,
+      "source_id": 5250,
+      "source_phase": 0.366852976703924,
+      "source_weight": 0.9715945730883453
+    },
+    {
+      "actual_current_host_m": [
+        7.066629409790039,
+        -0.7103404402732849,
+        13.903969764709473
+      ],
+      "actual_new_world_sha256": "dcb58b3e877fd7433a80d6cc101cbd1648cf1efe4a23818217349bdac5fc494a",
+      "actual_source_world_sha256": "36123a475238c2227a8d4e331ccb45efb08b6725de6d25ab0e5315de0fe90830",
+      "source_birth": 0.934766887718482,
+      "source_calm_pendant_rest": [
+        [
+          -0.742435239331619,
+          -0.6699178422751566,
+          0.0
+        ],
+        [
+          0.6699178422751566,
+          -0.742435239331619,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 105035,
+      "source_id": 5269,
+      "source_phase": 0.8571880390560341,
+      "source_weight": 1.036766548704641
+    },
+    {
+      "actual_current_host_m": [
+        6.454843521118164,
+        -2.0322203636169434,
+        14.265740394592285
+      ],
+      "actual_new_world_sha256": "3b4047c164e21b1fa226bf4b26131eab2072fb214b40bf66e3ee710ad1c646c9",
+      "actual_source_world_sha256": "4c6a3f2e3bd1c952bcbd246f284641690a71af4c37bf370f10e7a09c796a887c",
+      "source_birth": 0.8492321070398543,
+      "source_calm_pendant_rest": [
+        [
+          -0.8323150778615431,
+          -0.5543028154035783,
+          0.0
+        ],
+        [
+          0.5543028154035783,
+          -0.8323150778615431,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 105083,
+      "source_id": 5276,
+      "source_phase": 0.27126570391422666,
+      "source_weight": 0.807637685862404
+    },
+    {
+      "actual_current_host_m": [
+        -0.7391379475593567,
+        -0.9585151076316833,
+        12.326658248901367
+      ],
+      "actual_new_world_sha256": "ad4518026c8bbbc68d1e49ebf4058d18c4f746cd6d6097d43220f465b473e801",
+      "actual_source_world_sha256": "e4254642e200f04225d45c075cd56268d2e8e9be430adcd7f54acd352292ed8c",
+      "source_birth": 0.763178202753996,
+      "source_calm_pendant_rest": [
+        [
+          -0.8700292658243357,
+          -0.4930000776969182,
+          0.0
+        ],
+        [
+          0.4930000776969182,
+          -0.8700292658243357,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 105395,
+      "source_id": 5314,
+      "source_phase": 0.45015920834271916,
+      "source_weight": 0.8656625008862444
+    },
+    {
+      "actual_current_host_m": [
+        -0.9783260822296143,
+        0.9218801259994507,
+        12.508331298828125
+      ],
+      "actual_new_world_sha256": "258f4b65e59f16a8b6228a6ffe03791b27a5afe3b912bde4f23005ad3b00dbf8",
+      "actual_source_world_sha256": "bf235e693bfd8a3045cfcb9a23262f781380a3ce0cf0e7d744fc350a31551330",
+      "source_birth": 0.718274707864754,
+      "source_calm_pendant_rest": [
+        [
+          0.9974480626054493,
+          -0.0713958150358678,
+          0.0
+        ],
+        [
+          0.0713958150358678,
+          0.9974480626054493,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 105679,
+      "source_id": 5347,
+      "source_phase": 0.9210212368230045,
+      "source_weight": 1.1175576137089123
+    },
+    {
+      "actual_current_host_m": [
+        -1.416343331336975,
+        -0.9800313711166382,
+        12.534812927246094
+      ],
+      "actual_new_world_sha256": "359edd3aff12421352b2e6ba9979723012f536bfaa0d1e251dd61f520c759dd2",
+      "actual_source_world_sha256": "edf747c38318fc6a3989fc7b92a8be26737d5f5c8101764e8609ba15e6e5443b",
+      "source_birth": 0.8338357588454794,
+      "source_calm_pendant_rest": [
+        [
+          0.9676987808340984,
+          0.25210924134628515,
+          0.0
+        ],
+        [
+          -0.25210924134628515,
+          0.9676987808340984,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 105953,
+      "source_id": 5380,
+      "source_phase": 0.8724825541047936,
+      "source_weight": 0.8563827968174387
+    },
+    {
+      "actual_current_host_m": [
+        -1.1980628967285156,
+        0.7390829920768738,
+        13.002503395080566
+      ],
+      "actual_new_world_sha256": "a039f7a0cbd9204c860b0cbed30041f3eac5bdce2791d4dcb0dc46aed7b68047",
+      "actual_source_world_sha256": "e4c733072cbf85ef15fbbda4074c19876a714b34b2d1beb2aa800e51128fe55f",
+      "source_birth": 0.7369180136414106,
+      "source_calm_pendant_rest": [
+        [
+          0.8141984339069235,
+          0.5805866948385169,
+          0.0
+        ],
+        [
+          -0.5805866948385169,
+          0.8141984339069235,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 106193,
+      "source_id": 5409,
+      "source_phase": 0.847234525698331,
+      "source_weight": 0.9008072701029224
+    },
+    {
+      "actual_current_host_m": [
+        -1.8885430097579956,
+        -0.9239749908447266,
+        13.103048324584961
+      ],
+      "actual_new_world_sha256": "22c9a1c8f581ad4bdd56639c006537d511da327744e0706524b156e55c706441",
+      "actual_source_world_sha256": "b882a628b22259125efefb22eb34afb2afb0bb62ec7c043bbed3f8301e79e558",
+      "source_birth": 0.837057821811489,
+      "source_calm_pendant_rest": [
+        [
+          -0.9739886118619628,
+          0.2265969637113584,
+          -0.0
+        ],
+        [
+          -0.2265969637113584,
+          -0.9739886118619628,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 106957,
+      "source_id": 5496,
+      "source_phase": 0.9601229986508152,
+      "source_weight": 0.8158061784736824
+    },
+    {
+      "actual_current_host_m": [
+        -2.9097416400909424,
+        0.7112910747528076,
+        13.629267692565918
+      ],
+      "actual_new_world_sha256": "2a2c0a6fb2a06d05823bff5e9f0ade7a85bed25a2ac26e34f83b44706183fbfe",
+      "actual_source_world_sha256": "02ab5d8b0afe618b6d22838de79cd3db68ee886f05251886080a99531cee86a0",
+      "source_birth": 0.8504947457666263,
+      "source_calm_pendant_rest": [
+        [
+          -0.9121413370915523,
+          -0.40987581188554545,
+          0.0
+        ],
+        [
+          0.40987581188554545,
+          -0.9121413370915523,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 107255,
+      "source_id": 5533,
+      "source_phase": 0.642490009770594,
+      "source_weight": 0.9907556325887877
+    },
+    {
+      "actual_current_host_m": [
+        -3.29105281829834,
+        -0.4589369595050812,
+        13.766901969909668
+      ],
+      "actual_new_world_sha256": "7303ae141a2b5f4b80fa17a18ec142e7670769b12850806096c61c446cdf661e",
+      "actual_source_world_sha256": "bf0ef342c2e609ee4c765365238d7d33f38477026dc5b2c29486ceeb18c42fd9",
+      "source_birth": 0.8880418437098625,
+      "source_calm_pendant_rest": [
+        [
+          -0.006774636397323484,
+          -0.999977051887534,
+          0.0
+        ],
+        [
+          0.999977051887534,
+          -0.006774636397323484,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 107481,
+      "source_id": 5560,
+      "source_phase": 0.5738587274900628,
+      "source_weight": 1.0068493681352002
+    },
+    {
+      "actual_current_host_m": [
+        -3.303677797317505,
+        0.621275007724762,
+        14.290901184082031
+      ],
+      "actual_new_world_sha256": "30759926bb7ad3514b13efd4262cd8b602a6f52410c685dfb1705d58e7991c15",
+      "actual_source_world_sha256": "93f700ef351394e72c0c595a2eef9bff6c87543daf8f3ac7e4f2ee0de627aa9f",
+      "source_birth": 0.868755520708175,
+      "source_calm_pendant_rest": [
+        [
+          -0.8714712759415535,
+          -0.4904465467396021,
+          0.0
+        ],
+        [
+          0.4904465467396021,
+          -0.8714712759415535,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 107675,
+      "source_id": 5587,
+      "source_phase": 0.12260096094961825,
+      "source_weight": 1.0932255042049943
+    },
+    {
+      "actual_current_host_m": [
+        2.482886791229248,
+        -0.7380800247192383,
+        11.826647758483887
+      ],
+      "actual_new_world_sha256": "f30d0133f91d0c051b81581e83d57d38060e1cbe9c5f8521fea82a5433786b9e",
+      "actual_source_world_sha256": "aed6b49e92a6635d93fbe6816fc448cab37f9f9e2be8fd8b702e7776bab53e4c",
+      "source_birth": 0.8552059936893657,
+      "source_calm_pendant_rest": [
+        [
+          0.8223564894196923,
+          -0.5689725866061733,
+          0.0
+        ],
+        [
+          0.5689725866061733,
+          0.8223564894196923,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 107851,
+      "source_id": 5611,
+      "source_phase": 0.3823221751480176,
+      "source_weight": 1.080169179290853
+    },
+    {
+      "actual_current_host_m": [
+        1.3176794052124023,
+        -2.6806116104125977,
+        11.916625022888184
+      ],
+      "actual_new_world_sha256": "e135e823255fb380a62297969d01a2262cdecf606808e02bf56dd5af951fb9ca",
+      "actual_source_world_sha256": "868ef98cea19084a35afffd55102a64a8d2334857365de8900d1551cdd5585c9",
+      "source_birth": 0.8673496196675227,
+      "source_calm_pendant_rest": [
+        [
+          0.5252124310022525,
+          0.8509711524609422,
+          0.0
+        ],
+        [
+          -0.8509711524609422,
+          0.5252124310022525,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 108041,
+      "source_id": 5629,
+      "source_phase": 0.8719954758846397,
+      "source_weight": 0.8424169577642336
+    },
+    {
+      "actual_current_host_m": [
+        2.9435558319091797,
+        -3.7956886291503906,
+        12.472074508666992
+      ],
+      "actual_new_world_sha256": "2e87fbc433f7935446f8d5cb169e5e112304c4f8ba5de35fe4f2db39b561f8e7",
+      "actual_source_world_sha256": "6b719f7e5d501cc9c87991416bd9392ab276e5b00a10940d6dc7106a1c2d439f",
+      "source_birth": 0.9109822205892959,
+      "source_calm_pendant_rest": [
+        [
+          -0.6252572016210577,
+          0.7804187541448527,
+          -0.0
+        ],
+        [
+          -0.7804187541448527,
+          -0.6252572016210577,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 108397,
+      "source_id": 5674,
+      "source_phase": 0.5815490240307947,
+      "source_weight": 1.12940972412032
+    },
+    {
+      "actual_current_host_m": [
+        4.1529436111450195,
+        -1.4996248483657837,
+        11.934216499328613
+      ],
+      "actual_new_world_sha256": "fed33df8e820c843f84bb6b73d75f2de2855126b73f555fc5633a1e94126a11b",
+      "actual_source_world_sha256": "d3715b7c32ba59ae2cf4caa8f06d0ff792db896e1b76ed1970ca020aa4f9ab13",
+      "source_birth": 0.9320940302798844,
+      "source_calm_pendant_rest": [
+        [
+          0.2450864898695067,
+          -0.9695012184022485,
+          0.0
+        ],
+        [
+          0.9695012184022485,
+          0.2450864898695067,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 108681,
+      "source_id": 5710,
+      "source_phase": 0.7408420273753739,
+      "source_weight": 0.8971150503292418
+    },
+    {
+      "actual_current_host_m": [
+        4.340155601501465,
+        -3.374044895172119,
+        12.407744407653809
+      ],
+      "actual_new_world_sha256": "fce8c91345b5e6bb0ce05d3c581385819ad831a3029573c57bb1609e95260b82",
+      "actual_source_world_sha256": "5973e5207c6b71c5c4b7c01e6b3d48b3860f1c03e84b812796e7de22986f9dc2",
+      "source_birth": 0.9216365172720712,
+      "source_calm_pendant_rest": [
+        [
+          0.6800744156550275,
+          0.7331430891520925,
+          0.0
+        ],
+        [
+          -0.7331430891520925,
+          0.6800744156550275,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 109121,
+      "source_id": 5762,
+      "source_phase": 0.16417926296311547,
+      "source_weight": 0.9686629930298505
+    },
+    {
+      "actual_current_host_m": [
+        3.603820562362671,
+        -3.008281946182251,
+        12.233053207397461
+      ],
+      "actual_new_world_sha256": "4e1d5ca59c94f4711af4367e78758d04b3928653ef4b987831c7d80f1bcec402",
+      "actual_source_world_sha256": "2b12f18340fffcfae35d6fbd75b28d0fc5b82a0624779d6ba77c54e521ac350d",
+      "source_birth": 0.9274259208420356,
+      "source_calm_pendant_rest": [
+        [
+          0.3200876075445463,
+          -0.9473879477259611,
+          0.0
+        ],
+        [
+          0.9473879477259611,
+          0.3200876075445463,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 109293,
+      "source_id": 5786,
+      "source_phase": 0.11543979397516346,
+      "source_weight": 0.8202379473410829
+    },
+    {
+      "actual_current_host_m": [
+        5.222497940063477,
+        -2.6066930294036865,
+        12.704313278198242
+      ],
+      "actual_new_world_sha256": "c8d4e93ee56830e8298bd76fb9893e8efe008b329b20d7e33bd7ad49a5327ad8",
+      "actual_source_world_sha256": "3638dc5cf481168743f7c223215ae8b285ec97d695ab2457f95fc186451d8a6b",
+      "source_birth": 0.9064889638152944,
+      "source_calm_pendant_rest": [
+        [
+          -0.24465538122635144,
+          0.9696100991826502,
+          -0.0
+        ],
+        [
+          -0.9696100991826502,
+          -0.24465538122635144,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 109539,
+      "source_id": 5817,
+      "source_phase": 0.08476451887366765,
+      "source_weight": 1.011021625705613
+    },
+    {
+      "actual_current_host_m": [
+        4.1392951011657715,
+        -3.2774269580841064,
+        12.473857879638672
+      ],
+      "actual_new_world_sha256": "abc3ee475d302467ee4ab60916461d0de65453bdc86754c70cf7847b4871800d",
+      "actual_source_world_sha256": "075371d8aa97e257b0535a0225907a883b4854d1da17c1ca4bb1d2e0a2f48b50",
+      "source_birth": 0.9371929565811132,
+      "source_calm_pendant_rest": [
+        [
+          -0.9604602926061881,
+          -0.2784170007862943,
+          0.0
+        ],
+        [
+          0.2784170007862943,
+          -0.9604602926061881,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 109775,
+      "source_id": 5845,
+      "source_phase": 0.7070899089820419,
+      "source_weight": 1.0535836499353908
+    },
+    {
+      "actual_current_host_m": [
+        0.9127919673919678,
+        1.3896570205688477,
+        13.040118217468262
+      ],
+      "actual_new_world_sha256": "c70e28d4ad8feed4841315cbdc089f6077036833d2fa809cd7d2578fa806c1b0",
+      "actual_source_world_sha256": "28597b5f953fd580effcf1047b64604315de4666aaf5aa2ee90198d1c02c580b",
+      "source_birth": 0.805808204488171,
+      "source_calm_pendant_rest": [
+        [
+          0.33893048109117596,
+          0.9408114205234246,
+          0.0
+        ],
+        [
+          -0.9408114205234246,
+          0.33893048109117596,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 110259,
+      "source_id": 5901,
+      "source_phase": 0.0529959488172822,
+      "source_weight": 1.0624964245361943
+    },
+    {
+      "actual_current_host_m": [
+        0.4834079444408417,
+        1.5537666082382202,
+        13.442121505737305
+      ],
+      "actual_new_world_sha256": "ecefd035423484e65f44cc8b02ee1451c6a1036c6225758a84daff2879ebb689",
+      "actual_source_world_sha256": "565bae3f6edfa9cdc43e1465e4cfa50d36f538f6eb23698a0d38adc950449b7f",
+      "source_birth": 0.8100873181377357,
+      "source_calm_pendant_rest": [
+        [
+          0.2420717524257599,
+          -0.9702583504806963,
+          0.0
+        ],
+        [
+          0.9702583504806963,
+          0.2420717524257599,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 110793,
+      "source_id": 5965,
+      "source_phase": 0.610445463673687,
+      "source_weight": 0.9561268459169902
+    },
+    {
+      "actual_current_host_m": [
+        1.14335298538208,
+        1.9747910499572754,
+        13.734489440917969
+      ],
+      "actual_new_world_sha256": "d0fa87a9342c9bc8baf3ee9816f2cfa87e7cd89a42e1136de95575ed6e28734f",
+      "actual_source_world_sha256": "becc5a5929d2a0e1d9f57fc6eef65174ff7c6016940f4b8ab1db65b013e64e43",
+      "source_birth": 0.905076531818404,
+      "source_calm_pendant_rest": [
+        [
+          0.7035373203582379,
+          0.7106583137226709,
+          0.0
+        ],
+        [
+          -0.7106583137226709,
+          0.7035373203582379,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 110993,
+      "source_id": 5985,
+      "source_phase": 0.8401162130005699,
+      "source_weight": 1.0103715180426285
+    },
+    {
+      "actual_current_host_m": [
+        -0.48658260703086853,
+        2.3610904216766357,
+        13.766902923583984
+      ],
+      "actual_new_world_sha256": "a1e85b4d07056d4f70db5128d00f3825f9ba52811af8aab90f9dcfd7c6dd2c21",
+      "actual_source_world_sha256": "80aca5a5d631daf58bb3b23143cf018617cf943afe738b9ccb4c28060d6e9953",
+      "source_birth": 0.8226214518198668,
+      "source_calm_pendant_rest": [
+        [
+          -0.26501519066636964,
+          0.9642442370665576,
+          -0.0
+        ],
+        [
+          -0.9642442370665576,
+          -0.26501519066636964,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 111219,
+      "source_id": 6014,
+      "source_phase": 0.4507501033774959,
+      "source_weight": 1.0961742915081278
+    },
+    {
+      "actual_current_host_m": [
+        -0.09084564447402954,
+        2.2045347690582275,
+        14.409454345703125
+      ],
+      "actual_new_world_sha256": "3f8aaa7820f616b2174e54425afcbb9b6d0de769d007951d76aef2e9c57e8448",
+      "actual_source_world_sha256": "b45fdb504bfecdfe66aa807bcadf70a953649c63c472e8cd0456138f7299f6f7",
+      "source_birth": 0.9199298690493705,
+      "source_calm_pendant_rest": [
+        [
+          -0.03528839316588287,
+          0.9993771706957139,
+          -0.0
+        ],
+        [
+          -0.9993771706957139,
+          -0.03528839316588287,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 111879,
+      "source_id": 6093,
+      "source_phase": 0.03908791436526793,
+      "source_weight": 0.9530599761133018
+    },
+    {
+      "actual_current_host_m": [
+        0.6098803281784058,
+        -1.538814902305603,
+        13.371931076049805
+      ],
+      "actual_new_world_sha256": "a6946e62ad7c08cf45493f86b75833abab6a45be4428ead40f78c5a585dbb38b",
+      "actual_source_world_sha256": "0a225c6af321b4547bc50109ae84a5c8d6bf547670b2995c7c8c1df8494cdd46",
+      "source_birth": 0.860158970276566,
+      "source_calm_pendant_rest": [
+        [
+          0.11984112802079679,
+          -0.9927930821851565,
+          0.0
+        ],
+        [
+          0.9927930821851565,
+          0.11984112802079679,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 112173,
+      "source_id": 6127,
+      "source_phase": 0.9629901782509072,
+      "source_weight": 1.0246138528459245
+    },
+    {
+      "actual_current_host_m": [
+        -0.45290523767471313,
+        -1.013745903968811,
+        13.5584716796875
+      ],
+      "actual_new_world_sha256": "768509e1504f5286544d6e3133163c6b1b767260ff79340095c101fecbbd3aab",
+      "actual_source_world_sha256": "901427d58d070e90364e6d9c273382967ae901f8036b211ea21afb4e087595d4",
+      "source_birth": 0.8726689313897041,
+      "source_calm_pendant_rest": [
+        [
+          0.1873667964543681,
+          0.9822900200991698,
+          0.0
+        ],
+        [
+          -0.9822900200991698,
+          0.1873667964543681,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 112311,
+      "source_id": 6144,
+      "source_phase": 0.8040584295015207,
+      "source_weight": 0.8586332659727949
+    },
+    {
+      "actual_current_host_m": [
+        -0.7898796200752258,
+        -1.7551826238632202,
+        13.490310668945312
+      ],
+      "actual_new_world_sha256": "50ab63f3d53121b56b69af4f4d46d1bf4b4c88fd8d1d107bc1ac70431414237e",
+      "actual_source_world_sha256": "7468b2969f80d6f7bbe1011e089e27731a33a08eda8e19d92a56768a0320b0e1",
+      "source_birth": 0.8969980254476856,
+      "source_calm_pendant_rest": [
+        [
+          -0.7248083290945067,
+          -0.6889505686732752,
+          0.0
+        ],
+        [
+          0.6889505686732752,
+          -0.7248083290945067,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 112535,
+      "source_id": 6179,
+      "source_phase": 0.04459745150227101,
+      "source_weight": 1.1299134917748785
+    },
+    {
+      "actual_current_host_m": [
+        -1.8660491704940796,
+        -0.4288899600505829,
+        14.318083763122559
+      ],
+      "actual_new_world_sha256": "13bc413a172abd8bdba024e822fcda2ac72990cb4b6badcd0c5dad482a2b45a7",
+      "actual_source_world_sha256": "7f5e340f455cee248725fd284fb84595f9f7935d28ac247216609d047bd9d445",
+      "source_birth": 0.9495170250953396,
+      "source_calm_pendant_rest": [
+        [
+          0.5121091012482395,
+          -0.8589204086635271,
+          0.0
+        ],
+        [
+          0.8589204086635271,
+          0.5121091012482395,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 113311,
+      "source_id": 6272,
+      "source_phase": 0.7913029326658928,
+      "source_weight": 0.7628359600679249
+    },
+    {
+      "actual_current_host_m": [
+        -1.9844770431518555,
+        -1.5202760696411133,
+        14.622038841247559
+      ],
+      "actual_new_world_sha256": "76e8d85368d9702656296ec9ae0799d3ea15b86d3b328e7517bb45729c16df67",
+      "actual_source_world_sha256": "67892badbb8b9f9525f2e1e0288b47790a9c7154486dd9923bc1e2574350a615",
+      "source_birth": 0.9530354172389829,
+      "source_calm_pendant_rest": [
+        [
+          -0.8675784871315532,
+          -0.49730028017941585,
+          0.0
+        ],
+        [
+          0.49730028017941585,
+          -0.8675784871315532,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 113915,
+      "source_id": 6342,
+      "source_phase": 0.3564835426262549,
+      "source_weight": 0.6699714477522007
+    },
+    {
+      "actual_current_host_m": [
+        4.042829513549805,
+        -1.160414695739746,
+        14.339426040649414
+      ],
+      "actual_new_world_sha256": "22e259420ee8b4da74e1b1854c62cea41fedcedf8e0992837e589f2578b4ac42",
+      "actual_source_world_sha256": "4194128daf0f720861672f5674ed81ddc5434f070b8d7dc62d7575528f16041f",
+      "source_birth": 0.9291701206385115,
+      "source_calm_pendant_rest": [
+        [
+          -0.9991103552781414,
+          0.042172241770932574,
+          -0.0
+        ],
+        [
+          -0.042172241770932574,
+          -0.9991103552781414,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 114829,
+      "source_id": 6456,
+      "source_phase": 0.38342210471832183,
+      "source_weight": 0.9327769419412825
+    },
+    {
+      "actual_current_host_m": [
+        4.460739612579346,
+        -1.7917851209640503,
+        14.49829387664795
+      ],
+      "actual_new_world_sha256": "e86cfcc81e633b34acccb3e146f3eebe404c0cb88bb41edfd87014bf62f38940",
+      "actual_source_world_sha256": "cf69b7c2e17afb34cd1ccdf118138d1826679c2908a04661199e67775518d7db",
+      "source_birth": 0.9279608919813715,
+      "source_calm_pendant_rest": [
+        [
+          0.5877658424021588,
+          -0.8090310961299823,
+          0.0
+        ],
+        [
+          0.8090310961299823,
+          0.5877658424021588,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 114991,
+      "source_id": 6479,
+      "source_phase": 0.3151797763876055,
+      "source_weight": 0.836454555401582
+    },
+    {
+      "actual_current_host_m": [
+        4.368953227996826,
+        0.38746121525764465,
+        14.848251342773438
+      ],
+      "actual_new_world_sha256": "226014e21450c52277dab2708f462856484869df99d0c43c900a270f5cd9e960",
+      "actual_source_world_sha256": "675c04987a66eeee40c6eedb914682ad224b04622ad1e43fe93ae57857d56432",
+      "source_birth": 0.950670230256719,
+      "source_calm_pendant_rest": [
+        [
+          0.3882536746649653,
+          -0.9215525400698277,
+          0.0
+        ],
+        [
+          0.9215525400698277,
+          0.3882536746649653,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 115113,
+      "source_id": 6495,
+      "source_phase": 0.09961951542747383,
+      "source_weight": 0.7048391020664644
+    },
+    {
+      "actual_current_host_m": [
+        -0.06671857833862305,
+        -0.40784358978271484,
+        13.532296180725098
+      ],
+      "actual_new_world_sha256": "36de5e3c8374fcdf4c85e2c3af0e856f643d7b1402c626d0c197d43590f00eb8",
+      "actual_source_world_sha256": "3801f915c3297fe49cc09d8fab1171a14157ee1d96593a21c35fc93f09c3d2fe",
+      "source_birth": 0.9118546528926385,
+      "source_calm_pendant_rest": [
+        [
+          0.7514743607044185,
+          -0.6597622944696714,
+          0.0
+        ],
+        [
+          0.6597622944696714,
+          0.7514743607044185,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 115963,
+      "source_id": 6596,
+      "source_phase": 0.6094785702338265,
+      "source_weight": 0.9050145244540883
+    },
+    {
+      "actual_current_host_m": [
+        0.38593167066574097,
+        0.6910101175308228,
+        13.491151809692383
+      ],
+      "actual_new_world_sha256": "42a2e056cafef101f84bf2c9d6dcb205f862e80b556ea27ec46a0a1d1feaec54",
+      "actual_source_world_sha256": "5f91342755c86c67b8223be7d1f569389dd60f6d7f96dae645e2c884e4747c34",
+      "source_birth": 0.8811428802677179,
+      "source_calm_pendant_rest": [
+        [
+          -0.1987799393639025,
+          0.9800441498761591,
+          -0.0
+        ],
+        [
+          -0.9800441498761591,
+          -0.1987799393639025,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 116247,
+      "source_id": 6629,
+      "source_phase": 0.5466488321597323,
+      "source_weight": 1.0196336605719818
+    },
+    {
+      "actual_current_host_m": [
+        -0.2958078682422638,
+        -0.15641407668590546,
+        13.497086524963379
+      ],
+      "actual_new_world_sha256": "a342d95461fd9a8018ba0b979ee37dff0f6b5ee21022e4a4a5999cb3c843f398",
+      "actual_source_world_sha256": "5999cfd06c2b64c08ef8e2909c276705574b9398e8457a08f38e1bf33b0df10a",
+      "source_birth": 0.8785619544818634,
+      "source_calm_pendant_rest": [
+        [
+          -0.6968413848657424,
+          0.7172252674985693,
+          -0.0
+        ],
+        [
+          -0.7172252674985693,
+          -0.6968413848657424,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 116377,
+      "source_id": 6646,
+      "source_phase": 0.15462241145425248,
+      "source_weight": 0.9718428255007188
+    },
+    {
+      "actual_current_host_m": [
+        -0.6287240386009216,
+        -0.3349744975566864,
+        13.644322395324707
+      ],
+      "actual_new_world_sha256": "c4fb1656652fadd26bac014c7b4040ac340acfeec5f69cbed57a269bd37159c1",
+      "actual_source_world_sha256": "aea6a85d56ca04b5b7e9c0ac75223e916f0403b51c85be21ffc8a970832ffea7",
+      "source_birth": 0.8869743322478976,
+      "source_calm_pendant_rest": [
+        [
+          -0.952448240333607,
+          -0.3047004258044543,
+          0.0
+        ],
+        [
+          0.3047004258044543,
+          -0.952448240333607,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 116603,
+      "source_id": 6678,
+      "source_phase": 0.9504385734691204,
+      "source_weight": 0.8476194846377054
+    },
+    {
+      "actual_current_host_m": [
+        -0.3134247362613678,
+        0.7268720865249634,
+        13.738581657409668
+      ],
+      "actual_new_world_sha256": "e35a875c37b025ce1331cdff17ee8e88070f0ae413c765f2bc7f9a1394ae8a30",
+      "actual_source_world_sha256": "0662db237089a030095bd8b23cfec55d156fe3f08faf0ff50308d09d6d177cfa",
+      "source_birth": 0.9195363854550251,
+      "source_calm_pendant_rest": [
+        [
+          -0.5533079583944838,
+          0.8329767722915977,
+          -0.0
+        ],
+        [
+          -0.8329767722915977,
+          -0.5533079583944838,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 116689,
+      "source_id": 6689,
+      "source_phase": 0.7142914856761318,
+      "source_weight": 0.9688411347682947
+    },
+    {
+      "actual_current_host_m": [
+        -0.18860647082328796,
+        0.8482230305671692,
+        13.666484832763672
+      ],
+      "actual_new_world_sha256": "9ddd7faec72252e7810a78f42d71e72c24a2645cb51cf75b949159c68f31f1f8",
+      "actual_source_world_sha256": "1fc9373817a02c516bee6a304ee61294d36ff4eb15bf8d770c8ac29369b168b4",
+      "source_birth": 0.9507877070379164,
+      "source_calm_pendant_rest": [
+        [
+          0.18951167789925846,
+          -0.9818784669905984,
+          0.0
+        ],
+        [
+          0.9818784669905984,
+          0.18951167789925846,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 116793,
+      "source_id": 6705,
+      "source_phase": 0.5161446259261744,
+      "source_weight": 0.876691089675238
+    },
+    {
+      "actual_current_host_m": [
+        -0.15665605664253235,
+        0.8591057658195496,
+        13.922694206237793
+      ],
+      "actual_new_world_sha256": "363d0f1e4c22f4bd20e3a97256c6c4b887909b58af06dcfce57365d98c1c2fe8",
+      "actual_source_world_sha256": "7b61ea2a244bae4ed1da58fadead5da9c86e8a6fc184fb54e216b924b37edea9",
+      "source_birth": 0.9260841534949956,
+      "source_calm_pendant_rest": [
+        [
+          -0.980754085180105,
+          -0.19524708551611067,
+          0.0
+        ],
+        [
+          0.19524708551611067,
+          -0.980754085180105,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 117167,
+      "source_id": 6751,
+      "source_phase": 0.8631606265110378,
+      "source_weight": 0.9369588989730756
+    },
+    {
+      "actual_current_host_m": [
+        -0.9641363620758057,
+        0.09761420637369156,
+        14.158656120300293
+      ],
+      "actual_new_world_sha256": "b4f9bb7e75b998c279f0c571322bbfdcad484dde1b42d7ee39382f40d48e2097",
+      "actual_source_world_sha256": "6e0648226704da5135a3851fb3a6e7ebb2ef8b95137008ccd0a122faa33e402e",
+      "source_birth": 0.9578399425397729,
+      "source_calm_pendant_rest": [
+        [
+          -0.9991594634845568,
+          0.04099227401904743,
+          -0.0
+        ],
+        [
+          -0.04099227401904743,
+          -0.9991594634845568,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 118117,
+      "source_id": 6874,
+      "source_phase": 0.689689811558954,
+      "source_weight": 0.5534682507991959
+    },
+    {
+      "actual_current_host_m": [
+        2.4501750469207764,
+        -1.2031875848770142,
+        14.544777870178223
+      ],
+      "actual_new_world_sha256": "4a07ca96805b29780ce98e5eb97715b9f212b9ffe9d8eb8756529001a85835c3",
+      "actual_source_world_sha256": "ffa3d0e8f8d571a79032052aa45b8ee9337d3debb28ec20885d205d88428026d",
+      "source_birth": 0.955680101378418,
+      "source_calm_pendant_rest": [
+        [
+          0.1778120537179749,
+          -0.9840644661568652,
+          0.0
+        ],
+        [
+          0.9840644661568652,
+          0.1778120537179749,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 118761,
+      "source_id": 6959,
+      "source_phase": 0.03735602802780502,
+      "source_weight": 0.5778192852320169
+    },
+    {
+      "actual_current_host_m": [
+        2.225959539413452,
+        -2.2248568534851074,
+        14.453067779541016
+      ],
+      "actual_new_world_sha256": "f5dd4ef85a85d16db4a826f205146e1dce6a2bbc6c7a000cc60840b5ddede8c4",
+      "actual_source_world_sha256": "0cce5adee423127e6909c7204622dd19ababa7acc1caf94e04ef161261766205",
+      "source_birth": 0.9362029978934941,
+      "source_calm_pendant_rest": [
+        [
+          -0.9366248205802012,
+          -0.350334048406811,
+          0.0
+        ],
+        [
+          0.350334048406811,
+          -0.9366248205802012,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 119087,
+      "source_id": 6996,
+      "source_phase": 0.07733017505537365,
+      "source_weight": 1.1026572857916868
+    },
+    {
+      "actual_current_host_m": [
+        2.2052197456359863,
+        -2.538011312484741,
+        14.484777450561523
+      ],
+      "actual_new_world_sha256": "ecafa70ae8e047928d59e792f288d59831bb49b900ecbc6008c0f570a9b3bc5f",
+      "actual_source_world_sha256": "3918d5fef538643c8943311d8f30d8d91f4d1bf8423f6d7eb23b231d8572f706",
+      "source_birth": 0.9305752328727419,
+      "source_calm_pendant_rest": [
+        [
+          0.25316780460146737,
+          0.9674223807175815,
+          0.0
+        ],
+        [
+          -0.9674223807175815,
+          0.25316780460146737,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 119247,
+      "source_id": 7021,
+      "source_phase": 0.2865325973074888,
+      "source_weight": 0.861512676989589
+    },
+    {
+      "actual_current_host_m": [
+        2.911107301712036,
+        -2.7011687755584717,
+        14.602721214294434
+      ],
+      "actual_new_world_sha256": "9744fa0ec072bd82bf778c2a9d414bf92a21d8aca78cc4616c3768d475990b8f",
+      "actual_source_world_sha256": "af4e584b9c7e201ae5941b66d658e7585ef17a942f2d09e913fbf5b36117c8f7",
+      "source_birth": 0.9269642310940857,
+      "source_calm_pendant_rest": [
+        [
+          0.9744892029095878,
+          -0.22443438553981918,
+          0.0
+        ],
+        [
+          0.22443438553981918,
+          0.9744892029095878,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 119371,
+      "source_id": 7036,
+      "source_phase": 0.9143879588151677,
+      "source_weight": 1.019364219288046
+    },
+    {
+      "actual_current_host_m": [
+        2.309757709503174,
+        -2.658525228500366,
+        14.920598983764648
+      ],
+      "actual_new_world_sha256": "0ee1e7f45bcebb6c40b70b59515eaf31cee3aaaaac1ee31759b0df0fcd70e58e",
+      "actual_source_world_sha256": "33c2929f9595464a0822b63bfea959e5034d486584bb5c6929e2a49ed325f9d9",
+      "source_birth": 0.9279263266402814,
+      "source_calm_pendant_rest": [
+        [
+          -0.9971223519562914,
+          0.07580907088966111,
+          -0.0
+        ],
+        [
+          -0.07580907088966111,
+          -0.9971223519562914,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 119617,
+      "source_id": 7066,
+      "source_phase": 0.29202965611851395,
+      "source_weight": 0.8377190300481895
+    },
+    {
+      "actual_current_host_m": [
+        0.3177819550037384,
+        -0.43326306343078613,
+        14.881224632263184
+      ],
+      "actual_new_world_sha256": "e3a2b60ab0f8dd5d7996ba0a3bc71fa1354f772dad75aa7f89b563b0bd4bd339",
+      "actual_source_world_sha256": "f924b685d448855f51ba2f8cc4d60067e49fd1d76bdc63330c8834e35a4e4b6b",
+      "source_birth": 0.9234560020600044,
+      "source_calm_pendant_rest": [
+        [
+          -0.305063084423084,
+          -0.9523321450640393,
+          0.0
+        ],
+        [
+          0.9523321450640393,
+          -0.305063084423084,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 122325,
+      "source_id": 7382,
+      "source_phase": 0.06327468143950865,
+      "source_weight": 1.0994853175829382
+    },
+    {
+      "actual_current_host_m": [
+        0.29897940158843994,
+        -0.4524730145931244,
+        14.899696350097656
+      ],
+      "actual_new_world_sha256": "5cede27e68369fcc76175b545cb4728ff090dddb1b0b5800a7747304a09f852d",
+      "actual_source_world_sha256": "6b7ee513f90f652d25e2898729eae2a54751fcf0bbd36e59b5f36b0a7703f533",
+      "source_birth": 0.9436897750722049,
+      "source_calm_pendant_rest": [
+        [
+          -0.7453155793451968,
+          -0.6667118471913737,
+          0.0
+        ],
+        [
+          0.6667118471913737,
+          -0.7453155793451968,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 122435,
+      "source_id": 7395,
+      "source_phase": 0.9482008278575391,
+      "source_weight": 0.9405216685138574
+    },
+    {
+      "actual_current_host_m": [
+        0.10643045604228973,
+        -0.40808403491973877,
+        15.080660820007324
+      ],
+      "actual_new_world_sha256": "18643e137548055bacb0e9e7ce019e454ff886b20557dd7cb4ee53e30d208ad6",
+      "actual_source_world_sha256": "66f0158000456991f312af937536a29d1233386cdf76dfe0cb7211184a2aba06",
+      "source_birth": 0.9548267800433337,
+      "source_calm_pendant_rest": [
+        [
+          0.569771901244268,
+          0.821802884244447,
+          0.0
+        ],
+        [
+          -0.821802884244447,
+          0.569771901244268,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 122813,
+      "source_id": 7433,
+      "source_phase": 0.5652489827412135,
+      "source_weight": 0.6654916483831315
+    },
+    {
+      "actual_current_host_m": [
+        0.19800131022930145,
+        -0.8513759970664978,
+        15.017914772033691
+      ],
+      "actual_new_world_sha256": "42f13e8a7c50f4d93d4415eca0b8e073069ce84c4299f64eb7bcfcbbbf5a5b4e",
+      "actual_source_world_sha256": "15d2d6e0bafc8e00b6d6854486d0a6449c3f3e927b170c5e8714d6f6bb26e2cf",
+      "source_birth": 0.9788062259016996,
+      "source_calm_pendant_rest": [
+        [
+          0.9886149712582132,
+          -0.15046740046974427,
+          0.0
+        ],
+        [
+          0.15046740046974427,
+          0.9886149712582132,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 122971,
+      "source_id": 7459,
+      "source_phase": 0.8116610575347614,
+      "source_weight": 0.22969149021147575
+    },
+    {
+      "actual_current_host_m": [
+        1.5721863508224487,
+        -0.8644857406616211,
+        15.082923889160156
+      ],
+      "actual_new_world_sha256": "fbfcc28bd40fad6b74c14e26a62e0230003b7a9b2313e1612aeda285c92be909",
+      "actual_source_world_sha256": "354523693d918896fc7200c56c9ebf549c2f465c15ed9a3f61641db977e66a79",
+      "source_birth": 0.9833373016164049,
+      "source_calm_pendant_rest": [
+        [
+          -0.9997507890177706,
+          -0.02232397496740224,
+          0.0
+        ],
+        [
+          0.02232397496740224,
+          -0.9997507890177706,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_host": 124427,
+      "source_id": 7628,
+      "source_phase": 0.24387722533266598,
+      "source_weight": 0.13819456114759007
+    }
+  ],
+  "actual_exact_affine_bound_hull_rows": [
+    {
+      "actual_hull_source_vertex_ids": [
+        258,
+        259,
+        279,
+        280,
+        299,
+        300,
+        302,
+        307,
+        310,
+        311,
+        319,
+        320,
+        337,
+        338,
+        339,
+        340,
+        359,
+        360,
+        361,
+        362,
+        363,
+        367,
+        368
+      ],
+      "actual_hull_vertex_count": 23,
+      "full_count": 5404,
+      "variant": 0
+    },
+    {
+      "actual_hull_source_vertex_ids": [
+        258,
+        259,
+        279,
+        285,
+        286,
+        299,
+        300,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        332,
+        333,
+        334,
+        339,
+        342,
+        343,
+        347,
+        349,
+        359,
+        360,
+        361,
+        362,
+        363,
+        368
+      ],
+      "actual_hull_vertex_count": 34,
+      "full_count": 5229,
+      "variant": 1
+    },
+    {
+      "actual_hull_source_vertex_ids": [
+        258,
+        259,
+        260,
+        279,
+        284,
+        285,
+        299,
+        318,
+        319,
+        339,
+        340,
+        341,
+        359,
+        360,
+        361,
+        362,
+        363,
+        368,
+        424
+      ],
+      "actual_hull_vertex_count": 19,
+      "full_count": 5153,
+      "variant": 2
+    },
+    {
+      "actual_hull_source_vertex_ids": [
+        251,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        290,
+        292,
+        294,
+        299,
+        301,
+        320,
+        321,
+        341,
+        342,
+        351,
+        361,
+        362,
+        363,
+        364,
+        365,
+        370
+      ],
+      "actual_hull_vertex_count": 29,
+      "full_count": 5371,
+      "variant": 3
+    }
+  ],
+  "actual_original_actor_source_sha256": "3edd02f7ddc8c13e40464ca84728c57beb3d58f3962df7ddab092835d441520f",
+  "actual_prior_arch_actor_source_sha256": "08cec48375a17c514904de78ee302f023b70597303b01f0b35bf72448c890de2",
+  "actual_repaired_wood_source_sha256": "3c0620d3ead4da502f2d4cbf60284cbc303bba505ae9d473d4f890ef308c7596",
+  "actual_source_camera_fit": {
+    "lens_mm": 52,
+    "location_m": [
+      21.099622681594504,
+      -25.427577642274688,
+      17.598726250160045
+    ],
+    "normalized_screen_bounds": [
+      [
+        -0.7727194188236187,
+        -0.6265600538360834
+      ],
+      [
+        0.8800000000000001,
+        0.7383052110531614
+      ]
+    ],
+    "target_m": [
+      1.8124666213989258,
+      -0.6298055648803711,
+      7.955148220062256
+    ]
+  },
+  "members": {
+    "GrainProjectorDiagonal.f32le": {
+      "bytes": 3695880,
+      "sha256": "94048a365959d20add9fddc49e9ac3d23f1f0914972802c14103f1a374f4d6bd"
+    },
+    "GrainProjectorOffDiagonal.f32le": {
+      "bytes": 3695880,
+      "sha256": "2da139db6775b38c47b0905281b35b855c8d8895e79fb4002c320c9fed3f0b87"
+    },
+    "MatureLeafBounds.f32le": {
+      "bytes": 1176840,
+      "sha256": "4590c016028a05b230cd1448ef3f2e2872a4d41adb4ced03a380d4b046f4d375"
+    },
+    "MatureLeafHostPosition.f32le": {
+      "bytes": 588420,
+      "sha256": "91efef81075b0a72702d22d9d8f51031385a7c9cc50d0d2b9d259869667295f1"
+    },
+    "MatureLeafRest.f64le": {
+      "bytes": 3530520,
+      "sha256": "43b84f085fbc13553dc6091f97d462c4848d41eb70c6e2f8702688b1e7338bda"
+    }
+  },
+  "schema": "anuxeve.sweetgum.dec29.actual.mature.living.leader.actors.hull.source",
+  "scope": "Actual all original 49035 leaf actors and180 fruit transported to same living material seats; original donor meshes, weight, age and annual clocks unchanged. Local grain direction rotates through exact material transfer. All broad crown contact, actual new illumination bands, native and artist acceptance remain held."
+}

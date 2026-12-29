@@ -1,0 +1,373 @@
+{
+  "actual_held_donor": "leaf-2356",
+  "samples": [
+    {
+      "actual_new_vertex_ids": [
+        41712,
+        41713,
+        41729
+      ],
+      "diagonal": 0,
+      "new_role": [
+        2779,
+        "actual_free_source_ring"
+      ],
+      "new_triangle": 1222,
+      "old_face": 3948,
+      "prior_role": [
+        10,
+        "actual_free_source_ring"
+      ]
+    },
+    {
+      "actual_new_vertex_ids": [
+        41712,
+        41729,
+        41728
+      ],
+      "diagonal": 0,
+      "new_role": [
+        2779,
+        "actual_free_source_ring"
+      ],
+      "new_triangle": 1223,
+      "old_face": 3948,
+      "prior_role": [
+        10,
+        "actual_free_source_ring"
+      ]
+    },
+    {
+      "actual_new_vertex_ids": [
+        41712,
+        41729,
+        41728
+      ],
+      "diagonal": 0,
+      "new_role": [
+        2779,
+        "actual_free_source_ring"
+      ],
+      "new_triangle": 1223,
+      "old_face": 3949,
+      "prior_role": [
+        10,
+        "actual_free_source_ring"
+      ]
+    },
+    {
+      "actual_new_vertex_ids": [
+        41712,
+        41729,
+        41728
+      ],
+      "diagonal": 0,
+      "new_role": [
+        2779,
+        "actual_free_source_ring"
+      ],
+      "new_triangle": 1223,
+      "old_face": 3949,
+      "prior_role": [
+        10,
+        "actual_free_source_ring"
+      ]
+    },
+    {
+      "actual_new_vertex_ids": [
+        41713,
+        41714,
+        41730
+      ],
+      "diagonal": 0,
+      "new_role": [
+        2779,
+        "actual_free_source_ring"
+      ],
+      "new_triangle": 1224,
+      "old_face": 3948,
+      "prior_role": [
+        10,
+        "actual_free_source_ring"
+      ]
+    },
+    {
+      "actual_new_vertex_ids": [
+        41713,
+        41730,
+        41729
+      ],
+      "diagonal": 0,
+      "new_role": [
+        2779,
+        "actual_free_source_ring"
+      ],
+      "new_triangle": 1225,
+      "old_face": 3948,
+      "prior_role": [
+        10,
+        "actual_free_source_ring"
+      ]
+    },
+    {
+      "actual_new_vertex_ids": [
+        41713,
+        41730,
+        41729
+      ],
+      "diagonal": 0,
+      "new_role": [
+        2779,
+        "actual_free_source_ring"
+      ],
+      "new_triangle": 1225,
+      "old_face": 3948,
+      "prior_role": [
+        10,
+        "actual_free_source_ring"
+      ]
+    },
+    {
+      "actual_new_vertex_ids": [
+        41714,
+        41715,
+        41731
+      ],
+      "diagonal": 0,
+      "new_role": [
+        2779,
+        "actual_free_source_ring"
+      ],
+      "new_triangle": 1226,
+      "old_face": 3948,
+      "prior_role": [
+        10,
+        "actual_free_source_ring"
+      ]
+    },
+    {
+      "actual_new_vertex_ids": [
+        41714,
+        41731,
+        41730
+      ],
+      "diagonal": 0,
+      "new_role": [
+        2779,
+        "actual_free_source_ring"
+      ],
+      "new_triangle": 1227,
+      "old_face": 3948,
+      "prior_role": [
+        10,
+        "actual_free_source_ring"
+      ]
+    },
+    {
+      "actual_new_vertex_ids": [
+        41714,
+        41731,
+        41730
+      ],
+      "diagonal": 0,
+      "new_role": [
+        2779,
+        "actual_free_source_ring"
+      ],
+      "new_triangle": 1227,
+      "old_face": 3948,
+      "prior_role": [
+        10,
+        "actual_free_source_ring"
+      ]
+    },
+    {
+      "actual_new_vertex_ids": [
+        41713,
+        41729,
+        41728
+      ],
+      "diagonal": 1,
+      "new_role": [
+        2779,
+        "actual_free_source_ring"
+      ],
+      "new_triangle": 1223,
+      "old_face": 3949,
+      "prior_role": [
+        10,
+        "actual_free_source_ring"
+      ]
+    },
+    {
+      "actual_new_vertex_ids": [
+        41713,
+        41729,
+        41728
+      ],
+      "diagonal": 1,
+      "new_role": [
+        2779,
+        "actual_free_source_ring"
+      ],
+      "new_triangle": 1223,
+      "old_face": 3948,
+      "prior_role": [
+        10,
+        "actual_free_source_ring"
+      ]
+    },
+    {
+      "actual_new_vertex_ids": [
+        41713,
+        41729,
+        41728
+      ],
+      "diagonal": 1,
+      "new_role": [
+        2779,
+        "actual_free_source_ring"
+      ],
+      "new_triangle": 1223,
+      "old_face": 3948,
+      "prior_role": [
+        10,
+        "actual_free_source_ring"
+      ]
+    },
+    {
+      "actual_new_vertex_ids": [
+        41713,
+        41729,
+        41728
+      ],
+      "diagonal": 1,
+      "new_role": [
+        2779,
+        "actual_free_source_ring"
+      ],
+      "new_triangle": 1223,
+      "old_face": 3949,
+      "prior_role": [
+        10,
+        "actual_free_source_ring"
+      ]
+    },
+    {
+      "actual_new_vertex_ids": [
+        41713,
+        41714,
+        41729
+      ],
+      "diagonal": 1,
+      "new_role": [
+        2779,
+        "actual_free_source_ring"
+      ],
+      "new_triangle": 1224,
+      "old_face": 3948,
+      "prior_role": [
+        10,
+        "actual_free_source_ring"
+      ]
+    },
+    {
+      "actual_new_vertex_ids": [
+        41714,
+        41730,
+        41729
+      ],
+      "diagonal": 1,
+      "new_role": [
+        2779,
+        "actual_free_source_ring"
+      ],
+      "new_triangle": 1225,
+      "old_face": 3948,
+      "prior_role": [
+        10,
+        "actual_free_source_ring"
+      ]
+    },
+    {
+      "actual_new_vertex_ids": [
+        41714,
+        41715,
+        41730
+      ],
+      "diagonal": 1,
+      "new_role": [
+        2779,
+        "actual_free_source_ring"
+      ],
+      "new_triangle": 1226,
+      "old_face": 3948,
+      "prior_role": [
+        10,
+        "actual_free_source_ring"
+      ]
+    },
+    {
+      "actual_new_vertex_ids": [
+        41715,
+        41731,
+        41730
+      ],
+      "diagonal": 1,
+      "new_role": [
+        2779,
+        "actual_free_source_ring"
+      ],
+      "new_triangle": 1227,
+      "old_face": 3948,
+      "prior_role": [
+        10,
+        "actual_free_source_ring"
+      ]
+    },
+    {
+      "actual_new_vertex_ids": [
+        41715,
+        41731,
+        41730
+      ],
+      "diagonal": 1,
+      "new_role": [
+        2779,
+        "actual_free_source_ring"
+      ],
+      "new_triangle": 1227,
+      "old_face": 3948,
+      "prior_role": [
+        10,
+        "actual_free_source_ring"
+      ]
+    },
+    {
+      "actual_new_vertex_ids": [
+        41715,
+        41716,
+        41731
+      ],
+      "diagonal": 1,
+      "new_role": [
+        2779,
+        "actual_free_source_ring"
+      ],
+      "new_triangle": 1228,
+      "old_face": 3948,
+      "prior_role": [
+        10,
+        "actual_free_source_ring"
+      ]
+    }
+  ],
+  "scope": "Attribute sample of held cross contacts using exact appended source-face/triangle order, not a new contact test; all previous held evidence preserved.",
+  "source_group_sizes": [
+    710,
+    1286,
+    1614,
+    1000,
+    1156
+  ]
+}

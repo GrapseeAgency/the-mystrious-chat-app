@@ -1,0 +1,1 @@
+bounded original 150s command exit=124; no new receipt or completed source construction emitted; no retry; existing rooted19/35 and parent101 local qualification untouched

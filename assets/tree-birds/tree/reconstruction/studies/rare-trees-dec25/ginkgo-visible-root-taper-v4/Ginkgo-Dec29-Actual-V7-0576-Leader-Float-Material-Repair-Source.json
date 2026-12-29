@@ -1,0 +1,113 @@
+{
+  "actual_full_changed_source_face_count": 571226,
+  "actual_full_changed_source_relative_checks": [
+    {
+      "actual_changed_triangles": 1056776,
+      "actual_new_relative_reversed_count": 0,
+      "actual_relative_holds": [],
+      "diag": 0
+    },
+    {
+      "actual_changed_triangles": 1056776,
+      "actual_new_relative_reversed_count": 0,
+      "actual_relative_holds": [],
+      "diag": 1
+    }
+  ],
+  "actual_held": false,
+  "actual_local_nearest_representation_candidates": [
+    {
+      "actual_local_relative_checks": [
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "actual_reverse_face_ids": [],
+          "diag": 0
+        },
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "actual_reverse_face_ids": [],
+          "diag": 1
+        }
+      ],
+      "actual_nearest_representable_coordinate": 1.0225070714950562,
+      "actual_one_ulp_delta_m": 1.1920928955078125e-07,
+      "actual_original_transport_coordinate": 1.0225071907043457,
+      "actual_source_coordinate_axis": 0,
+      "actual_source_vertex": 298781,
+      "source_held_face": 347434
+    },
+    {
+      "actual_local_relative_checks": [
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "actual_reverse_face_ids": [],
+          "diag": 0
+        },
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "actual_reverse_face_ids": [],
+          "diag": 1
+        }
+      ],
+      "actual_nearest_representable_coordinate": 1.16781747341156,
+      "actual_one_ulp_delta_m": 1.1920928955078125e-07,
+      "actual_original_transport_coordinate": 1.1678175926208496,
+      "actual_source_coordinate_axis": 0,
+      "actual_source_vertex": 298888,
+      "source_held_face": 347548
+    },
+    {
+      "actual_local_relative_checks": [
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "actual_reverse_face_ids": [],
+          "diag": 0
+        },
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "actual_reverse_face_ids": [],
+          "diag": 1
+        }
+      ],
+      "actual_nearest_representable_coordinate": 2.0670900344848633,
+      "actual_one_ulp_delta_m": 2.384185791015625e-07,
+      "actual_original_transport_coordinate": 2.067089796066284,
+      "actual_source_coordinate_axis": 2,
+      "actual_source_vertex": 378272,
+      "source_held_face": 436454
+    },
+    {
+      "actual_local_relative_checks": [
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "actual_reverse_face_ids": [],
+          "diag": 0
+        },
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "actual_reverse_face_ids": [],
+          "diag": 1
+        }
+      ],
+      "actual_nearest_representable_coordinate": 1.5221251249313354,
+      "actual_one_ulp_delta_m": 1.1920928955078125e-07,
+      "actual_original_transport_coordinate": 1.522125005722046,
+      "actual_source_coordinate_axis": 0,
+      "actual_source_vertex": 479928,
+      "source_held_face": 549501
+    }
+  ],
+  "actual_prior_arch_source_sha256": "3df9fcd677086d69d88fb5e6d67e99825ca2a0c369ee7373ce6592cff234f02d",
+  "actual_prior_geometry_sha256": "1d3602fa55d7f480f9a3a6f00875a1b94f3805dafc99b0865e9d70627fe4a382",
+  "actual_representable_source_geometry_sha256": "ce5dddc14b0c1a63f3d768abb84466403c62402831ab7785a7532a375a7f6c9c",
+  "schema": "anuxeve.ginkgo.dec29.actual_v7_0576_leader_float_material_repair",
+  "scope": "Actual nearest representable float32 transport choice for four exact tiny source face holds. Original 1e\u221211 area/orientation predicate unchanged and full affected source normal rows rechecked both diagonals. No artificial material dimensional adjustment or full contact/leaf/native/artistic claim."
+}

@@ -1,0 +1,120 @@
+{
+  "actual_new_ground_blade_count": 6920,
+  "actual_new_ground_faces": 297560,
+  "actual_new_ground_palette": [
+    {
+      "lower_linear": [
+        0.035,
+        0.057,
+        0.014
+      ],
+      "tip_linear": [
+        0.13,
+        0.16,
+        0.053
+      ],
+      "upper_linear": [
+        0.085,
+        0.132,
+        0.035
+      ]
+    },
+    {
+      "lower_linear": [
+        0.043,
+        0.07,
+        0.021
+      ],
+      "tip_linear": [
+        0.16,
+        0.2,
+        0.075
+      ],
+      "upper_linear": [
+        0.115,
+        0.18,
+        0.051
+      ]
+    },
+    {
+      "lower_linear": [
+        0.032,
+        0.05,
+        0.016
+      ],
+      "tip_linear": [
+        0.11,
+        0.15,
+        0.054
+      ],
+      "upper_linear": [
+        0.076,
+        0.12,
+        0.038
+      ]
+    },
+    {
+      "lower_linear": [
+        0.06,
+        0.079,
+        0.02
+      ],
+      "tip_linear": [
+        0.25,
+        0.24,
+        0.077
+      ],
+      "upper_linear": [
+        0.15,
+        0.21,
+        0.049
+      ]
+    },
+    {
+      "lower_linear": [
+        0.071,
+        0.081,
+        0.031
+      ],
+      "tip_linear": [
+        0.25,
+        0.23,
+        0.082
+      ],
+      "upper_linear": [
+        0.18,
+        0.21,
+        0.078
+      ]
+    }
+  ],
+  "actual_new_ground_roles": 15,
+  "actual_new_ground_tuft_count": 1062,
+  "actual_new_ground_vertices": 297560,
+  "actual_prior_understory_source_sha256": "37e7c121f6bb08bca632a9733c67147086ba72e2db8fd3d86415568c89449057",
+  "actual_source_original_grass_preserved": 11271,
+  "members": {
+    "UnderstoryFaceIndices.i32le": {
+      "bytes": 4650240,
+      "sha256": "8bbc55c6673871f1b4ad62689ee558a8a831afbc5b0aecf06d1077fb617e667f"
+    },
+    "UnderstoryMaterialRoles.i32le": {
+      "bytes": 1190240,
+      "sha256": "19d43bd197ca0154eb6b9764968176aad023f221a079876ad1d4bd07d594d44a"
+    },
+    "UnderstoryOffsets.i32le": {
+      "bytes": 1190244,
+      "sha256": "3359e7d3ade789ab0ffae989be040df3f6b32d6a44ecd9c000e656a31b92f19b"
+    },
+    "UnderstoryTuftFaceIds.i32le": {
+      "bytes": 1190240,
+      "sha256": "5bbaa11025a93d12eba0d53f502a0f123667d26bfb40f1acb34595163dfc8d2f"
+    },
+    "UnderstoryVertices.f32le": {
+      "bytes": 3570720,
+      "sha256": "3a832575d553c8bd1d686fc3476f8bb12236bca9c6ec1379ffffea9680cd0429"
+    }
+  },
+  "schema": "anuxeve.sweetgum.dec29.actual.mature.rooted.understory.native.source",
+  "scope": "Exact new physical understory source bytes reused without new geometry changes; source tip material assignment is visual design across actual longitudinal physical stations. No native render or peer/full visual claim."
+}

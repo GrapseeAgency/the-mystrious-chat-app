@@ -1,0 +1,478 @@
+{
+  "actualOriginalAnatomySHA256": "a09ff08034c62ccfa022ec45d1b985fe483f9eb2aa96afecfd78054c418f2334",
+  "actualOriginalCultivarSourceSHA256": "f5b251ecc3e5f4b5148630bf058ae1e70fce5af86e98c44d3b457c6542d4409c",
+  "actualOriginalFruitActorGeometryAndClocksUnchanged": true,
+  "actualOriginalPairedLeafSourceSHA256": "2746ffca33798db9c91173dd88e33dac1568c19b17b0bb2390cf309bf6de6acb",
+  "actualRows": [
+    {
+      "actualOriginalCohort": "adult leaf 0",
+      "actualOriginalDarkGreenArtistSwatch": "75a852",
+      "actualOriginalFleckAgeKeys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          430,
+          0.0
+        ],
+        [
+          449,
+          0.14
+        ],
+        [
+          467,
+          0.32
+        ],
+        [
+          511,
+          0.42
+        ],
+        [
+          542,
+          0.31
+        ],
+        [
+          566,
+          0.0
+        ],
+        [
+          672,
+          0.0
+        ]
+      ],
+      "actualOriginalOrangeGoldGreenSeasonKeys": [
+        [
+          1,
+          "d48547"
+        ],
+        [
+          410,
+          "d48547"
+        ],
+        [
+          430,
+          "d9be52"
+        ],
+        [
+          449,
+          "c0d062"
+        ],
+        [
+          467,
+          "a2c76a"
+        ],
+        [
+          511,
+          "92bc66"
+        ],
+        [
+          542,
+          "93b95f"
+        ],
+        [
+          566,
+          "b49b4a"
+        ],
+        [
+          672,
+          "856336"
+        ]
+      ],
+      "actualOriginalSeasonGate": [
+        [
+          1,
+          0.0
+        ],
+        [
+          410,
+          0.0
+        ],
+        [
+          447,
+          1.0
+        ],
+        [
+          542,
+          1.0
+        ],
+        [
+          566,
+          0.0
+        ],
+        [
+          672,
+          0.0
+        ]
+      ],
+      "actualOriginalUpperDonorOpenExtentM": [
+        0.15932872137608228,
+        0.14408485302359533,
+        0.020383216232635056
+      ],
+      "artistApproxMaximumIslandDiameterAtDonorXYM": [
+        0.0022493466547211616,
+        0.002034139101509581
+      ],
+      "artistCellSpacingAtDonorUnscaledXYM": [
+        0.00468613886400242,
+        0.004237789794811628
+      ]
+    },
+    {
+      "actualOriginalCohort": "adult leaf 1",
+      "actualOriginalDarkGreenArtistSwatch": "7eb250",
+      "actualOriginalFleckAgeKeys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          437,
+          0.0
+        ],
+        [
+          456,
+          0.14
+        ],
+        [
+          474,
+          0.32
+        ],
+        [
+          518,
+          0.42
+        ],
+        [
+          549,
+          0.31
+        ],
+        [
+          573,
+          0.0
+        ],
+        [
+          672,
+          0.0
+        ]
+      ],
+      "actualOriginalOrangeGoldGreenSeasonKeys": [
+        [
+          1,
+          "d48547"
+        ],
+        [
+          417,
+          "d48547"
+        ],
+        [
+          437,
+          "dec151"
+        ],
+        [
+          456,
+          "cbd564"
+        ],
+        [
+          474,
+          "aed070"
+        ],
+        [
+          518,
+          "9cc36b"
+        ],
+        [
+          549,
+          "9cbd63"
+        ],
+        [
+          573,
+          "b49b4a"
+        ],
+        [
+          672,
+          "856336"
+        ]
+      ],
+      "actualOriginalSeasonGate": [
+        [
+          1,
+          0.0
+        ],
+        [
+          417,
+          0.0
+        ],
+        [
+          454,
+          1.0
+        ],
+        [
+          549,
+          1.0
+        ],
+        [
+          573,
+          0.0
+        ],
+        [
+          672,
+          0.0
+        ]
+      ],
+      "actualOriginalUpperDonorOpenExtentM": [
+        0.138522313639861,
+        0.1307867076728469,
+        0.0186438071732591
+      ],
+      "artistApproxMaximumIslandDiameterAtDonorXYM": [
+        0.0019556091337392142,
+        0.0018464005789107798
+      ],
+      "artistCellSpacingAtDonorUnscaledXYM": [
+        0.00407418569529003,
+        0.003846667872730791
+      ]
+    },
+    {
+      "actualOriginalCohort": "adult leaf 2",
+      "actualOriginalDarkGreenArtistSwatch": "85b64e",
+      "actualOriginalFleckAgeKeys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          444,
+          0.0
+        ],
+        [
+          463,
+          0.14
+        ],
+        [
+          481,
+          0.32
+        ],
+        [
+          525,
+          0.42
+        ],
+        [
+          556,
+          0.31
+        ],
+        [
+          580,
+          0.0
+        ],
+        [
+          672,
+          0.0
+        ]
+      ],
+      "actualOriginalOrangeGoldGreenSeasonKeys": [
+        [
+          1,
+          "d48547"
+        ],
+        [
+          424,
+          "d48547"
+        ],
+        [
+          444,
+          "e2bb50"
+        ],
+        [
+          463,
+          "d2d463"
+        ],
+        [
+          481,
+          "b6ce64"
+        ],
+        [
+          525,
+          "a6c663"
+        ],
+        [
+          556,
+          "a4c362"
+        ],
+        [
+          580,
+          "b49b4a"
+        ],
+        [
+          672,
+          "856336"
+        ]
+      ],
+      "actualOriginalSeasonGate": [
+        [
+          1,
+          0.0
+        ],
+        [
+          424,
+          0.0
+        ],
+        [
+          461,
+          1.0
+        ],
+        [
+          556,
+          1.0
+        ],
+        [
+          580,
+          0.0
+        ],
+        [
+          672,
+          0.0
+        ]
+      ],
+      "actualOriginalUpperDonorOpenExtentM": [
+        0.11782497833478736,
+        0.11037625427111464,
+        0.015886351049304866
+      ],
+      "artistApproxMaximumIslandDiameterAtDonorXYM": [
+        0.0016634114588440568,
+        0.0015582530014745595
+      ],
+      "artistCellSpacingAtDonorUnscaledXYM": [
+        0.003465440539258452,
+        0.003246360419738666
+      ]
+    },
+    {
+      "actualOriginalCohort": "adult leaf 3",
+      "actualOriginalDarkGreenArtistSwatch": "8eb953",
+      "actualOriginalFleckAgeKeys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          451,
+          0.0
+        ],
+        [
+          470,
+          0.14
+        ],
+        [
+          488,
+          0.32
+        ],
+        [
+          532,
+          0.42
+        ],
+        [
+          563,
+          0.31
+        ],
+        [
+          587,
+          0.0
+        ],
+        [
+          672,
+          0.0
+        ]
+      ],
+      "actualOriginalOrangeGoldGreenSeasonKeys": [
+        [
+          1,
+          "d48547"
+        ],
+        [
+          431,
+          "d48547"
+        ],
+        [
+          451,
+          "dfaf4e"
+        ],
+        [
+          470,
+          "dacc61"
+        ],
+        [
+          488,
+          "c1cf65"
+        ],
+        [
+          532,
+          "afca64"
+        ],
+        [
+          563,
+          "aacc68"
+        ],
+        [
+          587,
+          "b49b4a"
+        ],
+        [
+          672,
+          "856336"
+        ]
+      ],
+      "actualOriginalSeasonGate": [
+        [
+          1,
+          0.0
+        ],
+        [
+          431,
+          0.0
+        ],
+        [
+          468,
+          1.0
+        ],
+        [
+          563,
+          1.0
+        ],
+        [
+          587,
+          0.0
+        ],
+        [
+          672,
+          0.0
+        ]
+      ],
+      "actualOriginalUpperDonorOpenExtentM": [
+        0.14848459067584674,
+        0.1324982684894362,
+        0.01907760132095239
+      ],
+      "artistApproxMaximumIslandDiameterAtDonorXYM": [
+        0.0020962530448354836,
+        0.001870563790439099
+      ],
+      "artistCellSpacingAtDonorUnscaledXYM": [
+        0.004367193843407257,
+        0.0038970078967481233
+      ]
+    }
+  ],
+  "actualSourceReviewNextFoliageBearingSameCamera": "Inspect true twig close-up: younger leaves orange/gold, older yellow-to-light-green with small darker adaxial islands; underside soft and without those spots. Existing fruit source is modeled, not verified cultivar abundance.",
+  "artisticIslandControl": {
+    "cellScale": 34.0,
+    "innerDistance": 0.1,
+    "outerDistance": 0.24,
+    "warpAmount": 0.013,
+    "warpNoiseScale": 17.0
+  },
+  "kind": "Actual original Rising Sun JN2 cohort pigment and donor anatomy custody, no whole-crown overlaid autumn tint; restrained upper surface island material only. No claimed measured swatches or observed fruit abundance.",
+  "nativeStarted": false
+}

@@ -1,0 +1,1394 @@
+{
+  "actualBatch": [
+    0,
+    5
+  ],
+  "actualInputPins": [
+    "3f50c6b504086bb90ba89a5d5cd032e121dc250c589834af9a37a028fcd5c1a2",
+    "eb559887cf083f82b5b9131b0ef7202791711df398cfc73e6e2138fb5913fe32",
+    "f3087c004e19ef736a5727bdb6f387640f38fb9d4f5d2b11c25a1992e78391ab",
+    "b3dc045f88a8b13e018ddfa2d7a9e6fb44f546726b700569d89777c8db97ccb8",
+    "078285c9c0e4447eb8fea488460712474686098d46bdc5d23038397f752b8f96",
+    "5814c9b1293d18003cad4295bc94aa3c80c0040b2fb5618d2888462d16f2e0da",
+    "27e2c4d11e93770b8d124deaa433646da3688fddf78f7a1502ee9743bd54ac00"
+  ],
+  "actualRows": [
+    {
+      "actualBodyGeometryAndClockUnchanged": true,
+      "actualExistingPeerNarrowPairs": 0,
+      "actualExistingPeerStrictPairs": [],
+      "actualMeasuredIntendedRootRegionStrictPairs": [
+        {
+          "actualDonorFace": [
+            1240,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            19051,
+            0,
+            [
+              17896,
+              17897,
+              17909
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1240,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            19051,
+            0,
+            [
+              17896,
+              17897,
+              17909
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1241,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            19051,
+            0,
+            [
+              17896,
+              17897,
+              17909
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1241,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            19051,
+            1,
+            [
+              17896,
+              17909,
+              17908
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1241,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            19051,
+            0,
+            [
+              17896,
+              17897,
+              17909
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1242,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            19050,
+            0,
+            [
+              17895,
+              17896,
+              17908
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1242,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            19051,
+            1,
+            [
+              17896,
+              17909,
+              17908
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1242,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            19051,
+            1,
+            [
+              17896,
+              17909,
+              17908
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1243,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            19050,
+            0,
+            [
+              17895,
+              17896,
+              17908
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1243,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            19051,
+            1,
+            [
+              17896,
+              17909,
+              17908
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1243,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            19050,
+            0,
+            [
+              17895,
+              17896,
+              17908
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1244,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            19051,
+            0,
+            [
+              17896,
+              17897,
+              17909
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1244,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            19051,
+            0,
+            [
+              17896,
+              17897,
+              17909
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1244,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            19051,
+            1,
+            [
+              17896,
+              17909,
+              17908
+            ]
+          ]
+        }
+      ],
+      "actualNonRootOriginalWoodStrictPairs": [],
+      "actualOriginalSourcePoseMatrix": [
+        [
+          -0.21822305395869082,
+          -0.00027648384187147705,
+          0.0008315371642163594,
+          -0.5045658464889322
+        ],
+        [
+          0.000876297535252152,
+          -0.06885235427036118,
+          0.20707644624748217,
+          -1.8656924279656164
+        ],
+        [
+          0.0,
+          0.2070781158030511,
+          0.06885290939303973,
+          1.524429951771164
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "actualOriginalSourceRow": {
+        "actualNewFixedSourceRow": {
+          "axis": [
+            -0.00126696793817446,
+            -0.31551111536177,
+            0.9489210351106226
+          ],
+          "birth": 162.0,
+          "drift": [
+            0.04546055345434925,
+            -0.22987776260982576,
+            0.00425
+          ],
+          "drop": 207.0,
+          "end": 227.1354881558094,
+          "fall": 10.135488155809423,
+          "flutter": 4.907629464102072,
+          "normal": [
+            -0.2011283855696888,
+            -0.040564907657228005,
+            0.9787246092670254
+          ],
+          "owner": "arm/02/00",
+          "scale": 0.74,
+          "seat": 0.8456086233477957,
+          "sourceActualSeatFirstFrame": 161,
+          "sourceNewNodeBarkRadiusAtBirthM": 0.005565248278394563,
+          "sourcePhysicalMinimumSpacingM": 0.06509999999999999,
+          "sourcePhysicalNodeArcM": 1.7758523639763466
+        },
+        "actualOwnerReachF166": 0.925925925925926,
+        "actualPhysicalHostSeatF166": [
+          -0.5045658464889322,
+          -1.8656924279656164,
+          1.524429951771164
+        ],
+        "actualSourceExitSpan": 11.90536744037637,
+        "actualSourceOpenSpan": 11.124293952301096,
+        "actualSourceOpeningFractionF166": 0.3595733821086764,
+        "actualSourceSceneScaleF166": 0.2182248133838771,
+        "group": "juvenile node leaf",
+        "newAppendGroupIndex": 440
+      },
+      "actualRelativeFold": 0.7051016035353013,
+      "actualWoodNarrowPairs": 173,
+      "actualWorldBoundsM": [
+        [
+          -0.513366176809638,
+          -1.8731225200015769,
+          1.5243728415669817
+        ],
+        [
+          -0.49344536235633,
+          -1.8633266146661338,
+          1.5577081916302704
+        ]
+      ],
+      "actualWorldPoseSHA256": "8fd34d4838eb02db4e9fac4c0bdaa62b53fbbefffe5092ec9e7a49b4ebd86da7",
+      "held": false,
+      "index": 440
+    },
+    {
+      "actualBodyGeometryAndClockUnchanged": true,
+      "actualExistingPeerNarrowPairs": 0,
+      "actualExistingPeerStrictPairs": [],
+      "actualMeasuredIntendedRootRegionStrictPairs": [
+        {
+          "actualDonorFace": [
+            1240,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20720,
+            1,
+            [
+              19213,
+              19226,
+              19225
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1240,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20720,
+            1,
+            [
+              19213,
+              19226,
+              19225
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1241,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20720,
+            1,
+            [
+              19213,
+              19226,
+              19225
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1241,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20720,
+            1,
+            [
+              19213,
+              19226,
+              19225
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1242,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20720,
+            1,
+            [
+              19213,
+              19226,
+              19225
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1242,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20720,
+            1,
+            [
+              19213,
+              19226,
+              19225
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1243,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20720,
+            1,
+            [
+              19213,
+              19226,
+              19225
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1243,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20720,
+            1,
+            [
+              19213,
+              19226,
+              19225
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1244,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20720,
+            1,
+            [
+              19213,
+              19226,
+              19225
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1244,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20720,
+            1,
+            [
+              19213,
+              19226,
+              19225
+            ]
+          ]
+        }
+      ],
+      "actualNonRootOriginalWoodStrictPairs": [],
+      "actualOriginalSourcePoseMatrix": [
+        [
+          0.3011037873045266,
+          -0.013843430434653067,
+          0.08915076993267648,
+          -0.0882342449430119
+        ],
+        [
+          0.09021917947857923,
+          0.04620203106757882,
+          -0.29753800270614184,
+          0.49644026207524916
+        ],
+        [
+          -0.0,
+          0.3106070231561886,
+          0.04823140305826275,
+          1.5242608110414417
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "actualOriginalSourceRow": {
+        "actualNewFixedSourceRow": {
+          "axis": [
+            -0.044041152617714185,
+            0.14698601702090364,
+            0.9881576228904141
+          ],
+          "birth": 161.0,
+          "drift": [
+            0.04355405520494741,
+            -0.23007178112337187,
+            0.00425
+          ],
+          "drop": 207.0,
+          "end": 227.12535199049256,
+          "fall": 10.125351990492552,
+          "flutter": 4.899481385640829,
+          "normal": [
+            0.302365996412285,
+            0.2711115835709615,
+            0.9138234585888304
+          ],
+          "owner": "arm/03/01",
+          "scale": 0.74,
+          "seat": 0.20939570481379083,
+          "sourceActualSeatFirstFrame": 160,
+          "sourceNewNodeBarkRadiusAtBirthM": 0.003575089259769501,
+          "sourcePhysicalMinimumSpacingM": 0.06509999999999999,
+          "sourcePhysicalNodeArcM": 0.3998590312857505
+        },
+        "actualOwnerReachF166": 0.37386567434862344,
+        "actualPhysicalHostSeatF166": [
+          -0.0882342449430119,
+          0.49644026207524916,
+          1.5242608110414417
+        ],
+        "actualSourceExitSpan": 11.898883405557333,
+        "actualSourceOpenSpan": 11.119106724445867,
+        "actualSourceOpeningFractionF166": 0.44967641051661733,
+        "actualSourceSceneScaleF166": 0.31432943081251186,
+        "group": "juvenile node leaf",
+        "newAppendGroupIndex": 458
+      },
+      "actualRelativeFold": 0.575230498902011,
+      "actualWoodNarrowPairs": 5296,
+      "actualWorldBoundsM": [
+        [
+          -0.10370077596954602,
+          0.4871251453558375,
+          1.524217289729876
+        ],
+        [
+          -0.07355097428596566,
+          0.49801636197953686,
+          1.5737446387528091
+        ]
+      ],
+      "actualWorldPoseSHA256": "80649e803aafb83c2a88562c4b07fc458cf02d86447fe2d6c883d9b4819f6239",
+      "held": false,
+      "index": 458
+    },
+    {
+      "actualBodyGeometryAndClockUnchanged": true,
+      "actualExistingPeerNarrowPairs": 0,
+      "actualExistingPeerStrictPairs": [],
+      "actualMeasuredIntendedRootRegionStrictPairs": [
+        {
+          "actualDonorFace": [
+            1240,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20736,
+            0,
+            [
+              19229,
+              19230,
+              19242
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1240,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20737,
+            1,
+            [
+              19230,
+              19243,
+              19242
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1240,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20736,
+            0,
+            [
+              19229,
+              19230,
+              19242
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1241,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20737,
+            1,
+            [
+              19230,
+              19243,
+              19242
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1241,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20737,
+            1,
+            [
+              19230,
+              19243,
+              19242
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1242,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20737,
+            1,
+            [
+              19230,
+              19243,
+              19242
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1242,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20737,
+            1,
+            [
+              19230,
+              19243,
+              19242
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1243,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20736,
+            0,
+            [
+              19229,
+              19230,
+              19242
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1243,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20736,
+            0,
+            [
+              19229,
+              19230,
+              19242
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1243,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20737,
+            1,
+            [
+              19230,
+              19243,
+              19242
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1244,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20736,
+            0,
+            [
+              19229,
+              19230,
+              19242
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1244,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20736,
+            0,
+            [
+              19229,
+              19230,
+              19242
+            ]
+          ]
+        }
+      ],
+      "actualNonRootOriginalWoodStrictPairs": [],
+      "actualOriginalSourcePoseMatrix": [
+        [
+          0.016254928014576526,
+          -0.01962195604164703,
+          -0.010080650734856849,
+          -0.18717760084671325
+        ],
+        [
+          0.022059933774571907,
+          0.01445849684869904,
+          0.0074279575682164945,
+          0.4864630990395953
+        ],
+        [
+          -0.0,
+          -0.012521744002869354,
+          0.02437353667451994,
+          1.5554492170726455
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "actualOriginalSourceRow": {
+        "actualNewFixedSourceRow": {
+          "axis": [
+            -0.7160804900869326,
+            0.5276460454483686,
+            -0.4569665003471876
+          ],
+          "birth": 165.0,
+          "drift": [
+            0.12346129849054951,
+            0.19933513582317067,
+            0.00425
+          ],
+          "drop": 207.0,
+          "end": 228.97375163696202,
+          "fall": 11.973751636962009,
+          "flutter": 1.0162590784612426,
+          "normal": [
+            -0.3620516582947365,
+            0.5282640050073608,
+            -0.768020662312945
+          ],
+          "owner": "arm/03/01",
+          "scale": 0.74,
+          "seat": 0.2712485366530479,
+          "sourceActualSeatFirstFrame": 163,
+          "sourceNewNodeBarkRadiusAtBirthM": 0.005241514082229913,
+          "sourcePhysicalMinimumSpacingM": 0.06509999999999999,
+          "sourcePhysicalNodeArcM": 0.5048590312857505
+        },
+        "actualOwnerReachF166": 0.37386567434862344,
+        "actualPhysicalHostSeatF166": [
+          -0.18717760084671325,
+          0.4864630990395953,
+          1.5554492170726455
+        ],
+        "actualSourceExitSpan": 8.808713278995606,
+        "actualSourceOpenSpan": 8.646970623196484,
+        "actualSourceOpeningFractionF166": 0.11564743811172273,
+        "actualSourceSceneScaleF166": 0.027401886119345197,
+        "group": "juvenile node leaf",
+        "newAppendGroupIndex": 459
+      },
+      "actualRelativeFold": 0.962970424163047,
+      "actualWoodNarrowPairs": 68621,
+      "actualWorldBoundsM": [
+        [
+          -0.19060497681786978,
+          0.4862294117115015,
+          1.5539705345016623
+        ],
+        [
+          -0.1871532543759656,
+          0.4887837833277762,
+          1.5556877096924582
+        ]
+      ],
+      "actualWorldPoseSHA256": "1cf0f2543161eb0bb3fefc3a7da8a594136ad6dfa949a550ae5657311e692f8a",
+      "held": false,
+      "index": 459
+    },
+    {
+      "actualBodyGeometryAndClockUnchanged": true,
+      "actualExistingPeerNarrowPairs": 0,
+      "actualExistingPeerStrictPairs": [],
+      "actualMeasuredIntendedRootRegionStrictPairs": [
+        {
+          "actualDonorFace": [
+            1240,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20947,
+            0,
+            [
+              19395,
+              19396,
+              19408
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1240,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20947,
+            0,
+            [
+              19395,
+              19396,
+              19408
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1241,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20947,
+            0,
+            [
+              19395,
+              19396,
+              19408
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1241,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20947,
+            0,
+            [
+              19395,
+              19396,
+              19408
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1242,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20947,
+            0,
+            [
+              19395,
+              19396,
+              19408
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1242,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20947,
+            0,
+            [
+              19395,
+              19396,
+              19408
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1243,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20947,
+            0,
+            [
+              19395,
+              19396,
+              19408
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1243,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20947,
+            0,
+            [
+              19395,
+              19396,
+              19408
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1244,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20947,
+            0,
+            [
+              19395,
+              19396,
+              19408
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1244,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            20947,
+            0,
+            [
+              19395,
+              19396,
+              19408
+            ]
+          ]
+        }
+      ],
+      "actualNonRootOriginalWoodStrictPairs": [],
+      "actualOriginalSourcePoseMatrix": [
+        [
+          0.009175721284405254,
+          0.003046930370303896,
+          -0.014064791459070483,
+          0.23474030942727037
+        ],
+        [
+          -0.01439104386306366,
+          0.0019427210504621725,
+          -0.008967702939391935,
+          1.076073718102617
+        ],
+        [
+          0.0,
+          0.01668046926187392,
+          0.003613578525698464,
+          1.743958404794587
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "actualOriginalSourceRow": {
+        "actualNewFixedSourceRow": {
+          "axis": [
+            0.1785234478066758,
+            0.1138264475733729,
+            0.9773294830383679
+          ],
+          "birth": 165.0,
+          "drift": [
+            0.021245977191748387,
+            -0.24208822904866,
+            0.00425
+          ],
+          "drop": 207.0,
+          "end": 227.55476532225993,
+          "fall": 10.554765322259925,
+          "flutter": 4.799926,
+          "normal": [
+            -0.021950031453810748,
+            -0.17201590406466813,
+            0.9848495950489048
+          ],
+          "owner": "arm/03/02",
+          "scale": 0.74,
+          "seat": 0.1450828471185266,
+          "sourceActualSeatFirstFrame": 164,
+          "sourceNewNodeBarkRadiusAtBirthM": 0.0027811143450868006,
+          "sourcePhysicalMinimumSpacingM": 0.06509999999999999,
+          "sourcePhysicalNodeArcM": 0.17009999999999997
+        },
+        "actualOwnerReachF166": 0.2133246005220423,
+        "actualPhysicalHostSeatF166": [
+          0.23474030942727037,
+          1.076073718102617,
+          1.743958404794587
+        ],
+        "actualSourceExitSpan": 11.819659746876544,
+        "actualSourceOpenSpan": 11.055727797501236,
+        "actualSourceOpeningFractionF166": 0.0904508521117909,
+        "actualSourceSceneScaleF166": 0.017067395951278267,
+        "group": "juvenile node leaf",
+        "newAppendGroupIndex": 461
+      },
+      "actualRelativeFold": 0.9769359514171916,
+      "actualWoodNarrowPairs": 44898,
+      "actualWorldBoundsM": [
+        [
+          0.23410964181921257,
+          1.0754627161664398,
+          1.7439557096146268
+        ],
+        [
+          0.23483554848320864,
+          1.07652011936239,
+          1.746559624634092
+        ]
+      ],
+      "actualWorldPoseSHA256": "2bea2200b73024036db1c03dcd58ac3ef16f5e95c36d2e1edd0ec02fc3307d93",
+      "held": false,
+      "index": 461
+    },
+    {
+      "actualBodyGeometryAndClockUnchanged": true,
+      "actualExistingPeerNarrowPairs": 0,
+      "actualExistingPeerStrictPairs": [],
+      "actualMeasuredIntendedRootRegionStrictPairs": [
+        {
+          "actualDonorFace": [
+            1240,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            35684,
+            0,
+            [
+              30779,
+              30780,
+              30786
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1240,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            35684,
+            0,
+            [
+              30779,
+              30780,
+              30786
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1241,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            35684,
+            0,
+            [
+              30779,
+              30780,
+              30786
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1241,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            35684,
+            0,
+            [
+              30779,
+              30780,
+              30786
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1242,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            35684,
+            0,
+            [
+              30779,
+              30780,
+              30786
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1242,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            35684,
+            0,
+            [
+              30779,
+              30780,
+              30786
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1243,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            35684,
+            0,
+            [
+              30779,
+              30780,
+              30786
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1243,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            35684,
+            0,
+            [
+              30779,
+              30780,
+              30786
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1244,
+            0,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            35684,
+            0,
+            [
+              30779,
+              30780,
+              30786
+            ]
+          ]
+        },
+        {
+          "actualDonorFace": [
+            1244,
+            1,
+            "petiole"
+          ],
+          "actualOriginalWoodFaceFanAndIDs": [
+            35684,
+            0,
+            [
+              30779,
+              30780,
+              30786
+            ]
+          ]
+        }
+      ],
+      "actualNonRootOriginalWoodStrictPairs": [],
+      "actualOriginalSourcePoseMatrix": [
+        [
+          0.03693166486466259,
+          -0.014046943949958167,
+          0.04934036952683587,
+          -0.5761931419695899
+        ],
+        [
+          0.0513009619732221,
+          0.01011242297178256,
+          -0.03552023045132896,
+          -1.0506768798513912
+        ],
+        [
+          -0.0,
+          0.06079604293340341,
+          0.017308313976049258,
+          1.144061173050601
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "actualOriginalSourceRow": {
+        "actualNewFixedSourceRow": {
+          "axis": [
+            -0.22222014433653492,
+            0.15997672521419182,
+            0.961782540307731
+          ],
+          "birth": 164.0,
+          "drift": [
+            0.04050893042156835,
+            -0.21398608532861244,
+            0.00425
+          ],
+          "drop": 207.0,
+          "end": 226.30678251551214,
+          "fall": 9.306782515512127,
+          "flutter": 4.899481385640829,
+          "normal": [
+            0.1236816287449952,
+            0.18270420899916168,
+            0.9753573841033735
+          ],
+          "owner": "arm/02/00/00",
+          "scale": 0.74,
+          "seat": 0.425567040032357,
+          "sourceActualSeatFirstFrame": 163,
+          "sourceNewNodeBarkRadiusAtBirthM": 0.0017751555531372353,
+          "sourcePhysicalMinimumSpacingM": 0.0589,
+          "sourcePhysicalNodeArcM": 0.4224529934768585
+        },
+        "actualOwnerReachF166": 0.5131565447938098,
+        "actualPhysicalHostSeatF166": [
+          -0.5761931419695899,
+          -1.0506768798513912,
+          1.144061173050601
+        ],
+        "actualSourceExitSpan": 11.898883405557333,
+        "actualSourceOpenSpan": 11.119106724445867,
+        "actualSourceOpeningFractionF166": 0.17987056420664693,
+        "actualSourceSceneScaleF166": 0.06321183883620007,
+        "group": "juvenile node leaf",
+        "newAppendGroupIndex": 465
+      },
+      "actualRelativeFold": 0.9145785961672972,
+      "actualWoodNarrowPairs": 21630,
+      "actualWorldBoundsM": [
+        [
+          -0.5780151468199719,
+          -1.0533483488488886,
+          1.1440472957082506
+        ],
+        [
+          -0.5742692361258085,
+          -1.049407449651416,
+          1.1536541094975012
+        ]
+      ],
+      "actualWorldPoseSHA256": "2d74df44f0f735d6e182320d4d57fd3c604f0b80dbbb9ffd49112fdd5ba7547c",
+      "held": false,
+      "index": 465
+    }
+  ],
+  "actualSelectedBothSeamActorIDs": [
+    440,
+    458,
+    459,
+    461,
+    465
+  ],
+  "fan": 0,
+  "kind": "Actual new f166 body source strict for distinct two-fan closed buried petiole emergence candidates. Only measured original root-region host overlap intended; old entire donor/body/peer contact exact checked. Current static source only, continuous age/wind/native and whole scene acceptance held.",
+  "nativeStarted": false,
+  "species": "rising-sun-redbud"
+}
