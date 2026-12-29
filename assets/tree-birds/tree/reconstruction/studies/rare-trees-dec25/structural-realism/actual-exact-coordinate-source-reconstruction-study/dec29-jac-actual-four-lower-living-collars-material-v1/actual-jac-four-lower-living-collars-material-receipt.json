@@ -1,0 +1,24 @@
+{
+  "scope": "Actual provisional Jac asymmetrical natural measured V3 root+four original connected branch collars583/585/587/589; three newly physically qualified collar material/normal source uses exact prior583(root) and retained external child fields. Continuous connected normals; no native/optic/full upper branch junction claim.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-three-lower-living-collars-v1/actual-jac-three-lower-living-collars.npz": "5727f0bf01cde0393203afe713a2f6833fcbc7fb280e048f339914d1da9f66d1",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-three-lower-living-collars-v1/actual-jac-three-lower-living-collars-receipt.json": "ef04a72f30110c76558d5f489096fd74178427eea72033c956a7902894e13485",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-three-lower-living-collars-contacts-v1/actual-jac-three-lower-living-collars-contact-receipt.json": "35c35354464f1a184b82a3135b385ade9bad4acdffd96c49ed1aedff498f8ea4",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-branch583-local-collar-v1/actual-jac-branch583-local-collar.npz": "8596314d7a1a546f8641b3e030ffa0e0a0475fba822b3f5ecec33203b73fde81",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-branch583-living-collar-material-v1/actual-jac-branch583-living-collar-material.npz": "cdc10cde231f581d8a8ca3dc80dc6d29d78fdbab54f9d689a9b2e1b17bb29466",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-static-canopy-seasonal-v3/fresh-jac-mature-static-canopy-seasonal-source.npz": "5a66fdd6077f9d450cd1822ebb696dd606e4640fb386d7162f9f9ef002d96c5c",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-fresh-mature-whole-specimen-source-v1/fresh-jac-mature-whole-specimen-source.npz": "3da08d91419e8973bf87980a9b08714864cf90145d748c8f07fa2ceec39b33f9"
+  },
+  "actual_source_material_pass": true,
+  "actual_exact_old_material_points": 4789,
+  "actual_new_interpolated_material_points": 536,
+  "actual_archive_sha256": "1504f3a06f8d9c8bcf9e80919ab316be9b1e8b9f959f6fe745b715ea91dcabee",
+  "actual_archive_bytes": 137025,
+  "actual_array_hashes": {
+    "actual_wood_bark_color_linear": "d5f29c0fd37430e40f687cdba88077a1be2cb912ecc9e7ddbe4a23125b30c6c2",
+    "actual_wood_roughness": "879881fa5bf71598195f8cec24bb43a040d2beb1b55c56d6bf3b7c539788fd97",
+    "actual_wood_relief_cap_m": "27d054dcfc45effa59006230669c1dcb01fc0ea724467839fe1a1f7223106d9c",
+    "actual_wood_old_cortex_weight": "99d2358d335f71a1a5c94c18e97f8abddb1dbe354d2a6106436739faf1179153",
+    "actual_continuous_vertex_normals": "76a90553000bcf3042db1e3a9863cdbcf1ca6a744711a29c40caaa56ff6d12b9"
+  }
+}

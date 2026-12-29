@@ -1,0 +1,61 @@
+{
+  "scope": "Actual ground-rooted new generic patchy temperate herbaceous habitat for Albizia study; real stable source geometry five selected age stages and actual pressure grade per frame, original grade and root unchanged. Actual physically anchored 1400 irregular tufts, moderate true 11\u201329cm nominal blade lengths, root and low wood conservative exclusion. Not measured local exact plant species, blade/peer contact or native/optical acceptance.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-fresh-adult-nonterminal-canopy-recovery-v1/fresh-silk-adult-nonterminal-canopy-recovery.npz": "ad700a65fc7444913b0e5d035188068df70ca4a44bd9be68d4bbc6639e122e7d",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-complete-adult-seasonal-source-assembly-v3/fresh-silk-complete-adult-seasonal-source-assembly.npz": "2e07498581d99240b83be56bc81f0987ebae4f6ad33a14f9aeee4972164aff32",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-asymmetric-root-two-qualified-collars-v1/silk-asymmetric-root-two-qualified-collars.npz": "c330250d7b414dfe1fc6d16d5deab538112c42a7e65fd2a26cc6e92a4e5c9a87",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-asymmetric-root-two-qualified-collars-contacts-v1/silk-asymmetric-root-two-qualified-collars-contact-receipt.json": "a6b00f6ec460a6ac72f801f714c89f46c9d708e9e8cae292cfd3be614c6de320"
+  },
+  "actual_source_pass": true,
+  "actual_tuft_count": 1400,
+  "actual_blade_count": 8378,
+  "actual_root_low_wood_exclusion": [
+    [
+      -0.7902346253395081,
+      -0.6961367726325989
+    ],
+    [
+      1.0114612579345703,
+      0.9273821115493774
+    ]
+  ],
+  "actual_min_triangle_area_m2": 4.783115237216862e-09,
+  "actual_selected_source_rows": [
+    {
+      "frame": 451,
+      "actual_min_nonbase_corner_clearance_m": 0.007474716241500727,
+      "actual_average_green": 0.755434513092041
+    },
+    {
+      "frame": 553,
+      "actual_min_nonbase_corner_clearance_m": 0.007929243161478779,
+      "actual_average_green": 0.7391886115074158
+    },
+    {
+      "frame": 650,
+      "actual_min_nonbase_corner_clearance_m": 0.006656567785540232,
+      "actual_average_green": 0.5036230087280273
+    },
+    {
+      "frame": 738,
+      "actual_min_nonbase_corner_clearance_m": 0.004293027801654352,
+      "actual_average_green": 0.20307379961013794
+    },
+    {
+      "frame": 840,
+      "actual_min_nonbase_corner_clearance_m": 0.006292946249557788,
+      "actual_average_green": 0.6660820841789246
+    }
+  ],
+  "actual_archive_sha256": "d14e3730d43abb7f987dd32c7678ce62bd3500cb85bc9b26eecf1ed820fbc7ae",
+  "actual_archive_bytes": 8897591,
+  "actual_array_hashes": {
+    "source_frames": "3b844822047a0c5fc07c4e9347c9b5e3e4e2d75b07b1a214e8bf4d9a820ecb80",
+    "actual_grass_vertices": "15b6b072c068925888ddec37acab7032d231fd726409704ed850dfdf1d433216",
+    "actual_grass_triangles": "5ed213606bc31099a3b11f8ef69ba06f234516ef66f31e59ed7faffca8b7d4ad",
+    "actual_grass_green_factor": "3cf01b268a2aa64aadcd0e8a69c630ffacc1de41c4b396e9534d2a8738df88d3",
+    "actual_tuft_centres": "c06459e5a3d34827f0e3dadfc1507708f70ae8584c98898c3bc220bdc4096f74",
+    "actual_blade_root_points": "9d5dbbfb8e56f6ac65dfe94b3e903ba360844aab5fb918a3d35b19fa7fa7e9ea",
+    "actual_blade_tuft_ids": "cea1f2f8e38d0f9275846ca0a0d4f65d65391720668c79e83e970ffc0e544497"
+  }
+}

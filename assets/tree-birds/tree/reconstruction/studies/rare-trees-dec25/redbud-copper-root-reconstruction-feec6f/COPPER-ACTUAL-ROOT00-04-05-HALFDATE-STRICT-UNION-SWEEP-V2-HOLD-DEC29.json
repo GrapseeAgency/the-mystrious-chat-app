@@ -1,0 +1,12 @@
+{
+  "actualExit": 124,
+  "actualResultFileExists": false,
+  "actualStdout": [
+    "FAN 0 21 0"
+  ],
+  "actualWallLimitSeconds": 15,
+  "kind": "Distinct same-date union compiled source strict halfdate check wall timeout, fan0 stdout only; no final receipt or fan1 claim.",
+  "nativeStarted": false,
+  "previousEndpointAndOrientationQualified": true,
+  "sourceSHA256": "a3e627131c4edec672b13867547ad586e31b7894a4bce7d342645b24513301b2"
+}
