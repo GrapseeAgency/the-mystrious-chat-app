@@ -1,0 +1,13 @@
+{
+  "actor_count": 18,
+  "actual_source_proof_sha256": "b48739d3978adbcce9bc8dd63d41f1a9c379707a3197f4828876ca401895f93e",
+  "all_actual_actor_float64_and_faces_exact": true,
+  "all_actual_array_hashes_exact": true,
+  "archive_bytes": 2261416,
+  "expected_receipt_sha256": "36830856018a17ec74273aae175e52fc6f4a478a35f160acf6f03ccfadaec026",
+  "group": "parent100",
+  "independent_archive_sha256": "413e7adebe2c6ecd946db8f6e62dd7301d7efd36a84971e5cb94e299d9e3c0bc",
+  "independent_receipt_sha256": "36830856018a17ec74273aae175e52fc6f4a478a35f160acf6f03ccfadaec026",
+  "scope": "Independent ordinary source reconstruction with no previous NPZ input; archive and every actual source array coordinate/index byte hash exact",
+  "source_array_count": 14
+}

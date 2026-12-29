@@ -1,0 +1,150 @@
+{
+  "files": [
+    {
+      "bytes": 2775,
+      "path": "reconstruct_floral_ap3_camellia_typed_independent_dec29.py",
+      "sha256": "b839a6a95d9d38a1249bee85e422148af2d18873e0c75a260224ad2994cd41c3"
+    },
+    {
+      "bytes": 7100,
+      "path": "floral_ap3_camellia_typed_lossless_source_pack_dec29.py",
+      "sha256": "a7717ff65b559e985deb850b99f25c94e767503c729c97e2bab174367e308c59"
+    },
+    {
+      "bytes": 2306,
+      "path": "floral_ap3_camellia_typed_rooted_crown_dec29.py",
+      "sha256": "65b2bd64ef6f34721ac64511b3aecec63f02ef18fbf436cf1a232038efd88d89"
+    },
+    {
+      "bytes": 3785,
+      "path": "audit_floral_ap3_camellia_typed_rooted_crown_dec29.py",
+      "sha256": "5a2340f9a086909d583213361fd3b6866114ca0477fae49eee0ed647594e128d"
+    },
+    {
+      "bytes": 32078,
+      "path": "floral-ap3-camellia-typed-rooted-crown-f188-dec29-proof.json",
+      "sha256": "859aa85663f4f82e1820dfdf81686f318c1839a6f214236fa4c715764336f27d"
+    },
+    {
+      "bytes": 632,
+      "path": "floral-ap3-camellia-typed-rooted-crown-f188-dec29.log",
+      "sha256": "a14f68520c0bd921099ec3c6a868d703073ea729d36868eda035fe672fe43931"
+    },
+    {
+      "bytes": 28451,
+      "path": "floral-ap3-camellia-typed-ordinary-source-dependencies-dec29.json",
+      "sha256": "639091e6f49bfa8f99aae8b0c1172e1ce6175b13795d216572639189e68f9999"
+    },
+    {
+      "bytes": 8422,
+      "path": "floral_ap3_camellia_typed_crown_native_fields_dec29.py",
+      "sha256": "ff83beb969318e3f92fc6e0f8e2447b219595c4fd4700090c0c2b159fbaea829"
+    },
+    {
+      "bytes": 2585,
+      "path": "floral-ap3-camellia-typed-crown-native-fields-dec29-proof.json",
+      "sha256": "77abf0aac37379296f7be3040199e2f224dfbc08736ddebc552af61bb3cfea55"
+    },
+    {
+      "bytes": 482,
+      "path": "floral-ap3-camellia-typed-crown-native-fields-dec29.log",
+      "sha256": "97acbd085bf3d81a112a5bd62ce7cf626d3ea1016d9a5609608934ea5971df8c"
+    },
+    {
+      "bytes": 2872,
+      "path": "floral_ap3_camellia_typed_crown_native_donor_material_dec29.py",
+      "sha256": "6895a74a842de77dbb9ebb0962ace9d88a8a872369ea7bd9035673a423bcb752"
+    },
+    {
+      "bytes": 158700,
+      "path": "floral-ap3-camellia-typed-crown-native-donor-material-dec29-proof.json",
+      "sha256": "70439f7f0d16102cb762f2009ec9e0bbbabec0f0e9bd291100e898922bb85535"
+    },
+    {
+      "bytes": 73,
+      "path": "floral-ap3-camellia-typed-crown-native-donor-material-dec29.log",
+      "sha256": "4f8b29035e3c773b9a245650000ec20b136d3c6d973af8c4d694b3975f94a2cc"
+    },
+    {
+      "bytes": 7397,
+      "path": "floral_ap3_camellia_typed_crown_native_adapter_dec29.py",
+      "sha256": "783503fd87029002f5ec73850bcf335f46328cd8210b637566520388ba402d77"
+    },
+    {
+      "bytes": 1291,
+      "path": "audit_floral_ap3_camellia_typed_native_adapter_source_dec29.py",
+      "sha256": "8287b5a972c3fb8372a79589f99392426f8ecd511ab7f8ce925c40ddb993d753"
+    },
+    {
+      "bytes": 1195,
+      "path": "floral-ap3-camellia-typed-native-adapter-source-dec29-proof.json",
+      "sha256": "ed9054aaadf98769f4e2443a7ac534a0ed59307e0f084e3d238dd337bced507b"
+    },
+    {
+      "bytes": 1164,
+      "path": "floral-ap3-camellia-typed-native-adapter-source-dec29.log",
+      "sha256": "2d4c3a2ad6b494a4eb543028328ef55f0a26c5f80efda402b753f13f4fc76a73"
+    },
+    {
+      "bytes": 25356,
+      "path": "floral-ap3-camellia-typed-rooted14-dec29-receipt.json",
+      "sha256": "b2754210796142d080a6851b1bbfca48508e1fcda1926c4741960617f6e9e2c0"
+    },
+    {
+      "bytes": 749,
+      "path": "floral-ap3-camellia-independent-rooted14-dec29-proof.json",
+      "sha256": "1cb2d4032c37eff969e55cf35e0ae7f2aeeb409e9acc1ef686d0fccdb2533aea"
+    },
+    {
+      "bytes": 985,
+      "path": "floral-ap3-camellia-independent-rooted14-dec29.log",
+      "sha256": "f3227305a96a415c5e8addeb730afa364eafc9510b16986917f97dbd1a8cec87"
+    },
+    {
+      "bytes": 10290,
+      "path": "floral-ap3-camellia-typed-parent100-dec29-receipt.json",
+      "sha256": "36830856018a17ec74273aae175e52fc6f4a478a35f160acf6f03ccfadaec026"
+    },
+    {
+      "bytes": 750,
+      "path": "floral-ap3-camellia-independent-parent100-dec29-proof.json",
+      "sha256": "490442bbecc97b92e9462ad7d5da5d94abd75160828dc9d3bf4eaac98cad1cbd"
+    },
+    {
+      "bytes": 1264,
+      "path": "floral-ap3-camellia-independent-parent100-dec29.log",
+      "sha256": "b60b855c72e6e7778d1d96698b1bcaf64128462d98bdeca4e591cb3f9c0ae156"
+    },
+    {
+      "bytes": 10659,
+      "path": "floral-ap3-camellia-typed-parent163-dec29-receipt.json",
+      "sha256": "8827b79b994502a72e3e5588963448316a0c02d5c3d2be346021f3c89cd33fae"
+    },
+    {
+      "bytes": 750,
+      "path": "floral-ap3-camellia-independent-parent163-dec29-proof.json",
+      "sha256": "8eecb2dc5857fba98270ddd78b74d51e1431dc883ba72bd3d2130fe701fd7899"
+    },
+    {
+      "bytes": 988,
+      "path": "floral-ap3-camellia-independent-parent163-dec29.log",
+      "sha256": "bfc69373d58009db55455dea7b8077cba27b09478ffc7596019f7a33c7108717"
+    },
+    {
+      "bytes": 9203,
+      "path": "floral-ap3-camellia-typed-parent193-dec29-receipt.json",
+      "sha256": "59655ae22b4a139eb1289fe6368a68b87a5381b48fa94f119364358bf1bb83ea"
+    },
+    {
+      "bytes": 750,
+      "path": "floral-ap3-camellia-independent-parent193-dec29-proof.json",
+      "sha256": "a3f4dd5c4f19cd6ca027a27d6bf5063720acc1e652ce7d2614fcb107cebea949"
+    },
+    {
+      "bytes": 988,
+      "path": "floral-ap3-camellia-independent-parent193-dec29.log",
+      "sha256": "341ac4af95d74571f2fbbf9bdfb65675b3dfbff0545cd37b172a5da85c7a2cab"
+    }
+  ],
+  "scope": "Ordinary-only exact reconstructible Cam f188 typed whole rooted28/114 source. Independent fresh source regeneration exact all52 arrays and archives. Root-only native adapter source preflight, original ordinary dependencies manifest; no NPZ/.blend binaries, no native launch or optical/lifecycle acceptance."
+}

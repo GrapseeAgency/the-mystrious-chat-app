@@ -1,0 +1,88 @@
+{
+  "actual_detail": {
+    "actual_all_owned_vertices": 40943,
+    "actual_legacy_branch_rims": 28,
+    "actual_max_ring_center_error_m": 4.585973723508303e-16,
+    "actual_original_raw_vertices": 35535,
+    "actual_role_counts": {
+      "actual_basal_material_sleeve": 16,
+      "actual_current_terminal_cap": 28,
+      "actual_legacy_free_ring": 4848,
+      "actual_material_rim": 448,
+      "actual_recovered_parent_material": 36,
+      "actual_root_aperture_rim": 32,
+      "original_raw": 35535
+    }
+  },
+  "actual_fields": {
+    "actual_physical_station": {
+      "dtype": "<f8",
+      "sha256": "b99b6bb523f4f753cb27192a8fede7201caef6b6deb02d639a2a7adcc33f571a",
+      "shape": [
+        40943
+      ]
+    },
+    "cam_bark_axis_tangent": {
+      "dtype": "<f8",
+      "sha256": "77ac290c9333d7eacc75a81ef658e3f5288febdf2daa9d4d74ae45a41252f7a5",
+      "shape": [
+        40943,
+        3
+      ]
+    },
+    "cam_collar_tissue": {
+      "dtype": "<f8",
+      "sha256": "32acfa25ab7ddcebdd3e972d04a48ddbc079738dd18d1a39431b2ff30dc1de62",
+      "shape": [
+        40943
+      ]
+    },
+    "juvenile_branch_birth": {
+      "dtype": "<f8",
+      "sha256": "c55eb5c9314c26d959e4836de01ab89badc9c44ea32cf225cb469152fe1854f7",
+      "shape": [
+        40943
+      ]
+    },
+    "juvenile_distal_tissue": {
+      "dtype": "<f8",
+      "sha256": "622134f2d016e5085104e54c6ca2773a2f6fc8a6d9314f3fc499d2d6b58cb91b",
+      "shape": [
+        40943
+      ]
+    },
+    "juvenile_emerging_collar": {
+      "dtype": "<f8",
+      "sha256": "b6e4bb20890c4b2deb303d230d2e1942e7661b554961ba3c4717b4bd346f9b88",
+      "shape": [
+        40943
+      ]
+    },
+    "living_tissue_birth": {
+      "dtype": "<f8",
+      "sha256": "dfbb38ad848819f9ea7dd998b590ea844686e782ace28981269b7e1de1183e95",
+      "shape": [
+        40943
+      ]
+    },
+    "original_material_station": {
+      "dtype": "<f8",
+      "sha256": "6f2599ba91a3508774a3b44f73ae0d4b03c11cc2dc5f4801ad60f3227a7f1f3c",
+      "shape": [
+        40943
+      ]
+    },
+    "source_axis_id": {
+      "dtype": "<i4",
+      "sha256": "7f0d1cc4a67b86da7565f1fe92b00240e5d6a57babf2cb5081e2c2df3ee97881",
+      "shape": [
+        40943
+      ]
+    }
+  },
+  "faces_sha256": "bae1ca8907e0deb9f6c2cc3632f2972389afea61f643996e3d595ad4ce8ef1e3",
+  "native_acceptance": false,
+  "scope": "Actual f188 source native attribute provenance. No material or Blender invocation.",
+  "world_float64_sha256": "25385bbb06b8a2f493154300770696e35093b2003b39f5fd51f817131cee1b6d",
+  "world_sha256": "abb127fb301db40301f90fa030d262d756bde51444ceb820c5cc59a0d35a3877"
+}

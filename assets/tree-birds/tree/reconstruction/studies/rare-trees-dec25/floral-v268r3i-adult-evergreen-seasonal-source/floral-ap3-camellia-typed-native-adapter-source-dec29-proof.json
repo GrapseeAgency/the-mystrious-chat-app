@@ -1,0 +1,27 @@
+{
+  "actual_actors": 114,
+  "actual_diagnostic_not_whole_master": true,
+  "actual_native_point_field_count": 9,
+  "actual_original_blades": 146,
+  "actual_source_attribute_provenance": {
+    "actual_all_owned_vertices": 40943,
+    "actual_legacy_branch_rims": 28,
+    "actual_max_ring_center_error_m": 4.585973723508303e-16,
+    "actual_original_raw_vertices": 35535,
+    "actual_role_counts": {
+      "actual_basal_material_sleeve": 16,
+      "actual_current_terminal_cap": 28,
+      "actual_legacy_free_ring": 4848,
+      "actual_material_rim": 448,
+      "actual_recovered_parent_material": 36,
+      "actual_root_aperture_rim": 32,
+      "original_raw": 35535
+    }
+  },
+  "actual_source_material_face_recipes": 114,
+  "faces_sha256": "bae1ca8907e0deb9f6c2cc3632f2972389afea61f643996e3d595ad4ce8ef1e3",
+  "native_acceptance": false,
+  "scope": "Static root-only adapter exact source and material provenance verification against independently reconstructed packs; no Blender launch or optical/full life claim",
+  "world_float64_sha256": "25385bbb06b8a2f493154300770696e35093b2003b39f5fd51f817131cee1b6d",
+  "world_sha256": "abb127fb301db40301f90fa030d262d756bde51444ceb820c5cc59a0d35a3877"
+}

@@ -1,0 +1,11 @@
+{
+  "actual_master_sha256": "57841b82c19636740ed5c4361b2b13790b08fe34fd3ee0ecfb0b6bfba49e7055",
+  "actual_native_matched_draft_pass": true,
+  "actual_same_geometry_stock_contact_reused": true,
+  "art_accepted": false,
+  "draft_log_sha256": "5366795e49ea78cbb9f3c4b207b5f0476c48c5788bd5dec9c17d04425eba895a",
+  "draft_png_sha256": "24c860b58f4942d5877f873b6f31a65a88a557400b917cfbb23bc731897691fd",
+  "draft_receipt_sha256": "14ed31ad4b67a55f92185df568a596107b1f5be272d06896e997e62ca7b51f43",
+  "same_date_only": true,
+  "stock_seal_sha256": "7233f6d846651b9176c33f024a66a8a5e6849f40ee22380fb979af856bebdea5"
+}
