@@ -1,0 +1,32 @@
+{
+  "actual_author_sha256": "cba4e92b79cd5434e4dce7367f1a219734548580d8a66873fdfcdcfd974c5a41",
+  "actual_independent_stock_sha256": "f8c2962f6d977d4bb51a66e1f21710d2d9e2e31f79ba12196bc384aa46b14d9b",
+  "actual_native_camera_name": "Actual full source mature portrait",
+  "age": 1.0,
+  "camera": "whole",
+  "camera_lens_mm": 52.0,
+  "camera_location_m": [
+    21.28062629699707,
+    -25.44504165649414,
+    17.94855499267578
+  ],
+  "camera_rotation_euler": [
+    1.2729572057724,
+    7.674131552448671e-08,
+    0.6610433459281921
+  ],
+  "denoising": false,
+  "dimensions": [
+    360,
+    540
+  ],
+  "image_bytes": 368443,
+  "image_sha256": "12751039c53d024685b231f61b545d6760e047e061660a04789f7798a62f2c61",
+  "master_sha256": "46469f87c12e245f4c1a3707d413befebe8fdc400074b96fd51740fb61c68c90",
+  "render_engine": "CYCLES CPU",
+  "samples": 16,
+  "schema": "anuxeve.sweetgum.dec29.independent-stock-matched-mature-terminal-yard-draft-camera",
+  "scope": "Actual mature Sweetgum source 49035 original linked material foliage, 180 original fruit,29 physically qualified primary living caps,11271 rooted grass and 20 exposure classes, exact camera and independent author/reopen. Full physical canopy/seasonal and artistic acceptance held.",
+  "season": 0.5,
+  "source_master_untouched": true
+}

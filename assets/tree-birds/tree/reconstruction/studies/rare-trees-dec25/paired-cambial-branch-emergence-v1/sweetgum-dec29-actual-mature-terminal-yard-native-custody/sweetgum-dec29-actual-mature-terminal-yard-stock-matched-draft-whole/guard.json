@@ -1,0 +1,14 @@
+{
+  "camera": "whole",
+  "exit": 0,
+  "held_reason": null,
+  "image_bytes": 368443,
+  "image_sha256": "12751039c53d024685b231f61b545d6760e047e061660a04789f7798a62f2c61",
+  "master_unchanged": true,
+  "native_log_sha256": "ed46b33869508a3b5afaf4fc80edb483d4ba73ad371b93dbbcc935535aad887e",
+  "receipt_sha256": "78ed1fb75dc7c6d651206e02151a75e4136b369d49825fc4047c7ade9feb1eef",
+  "result": "success",
+  "sampled_peak_rss_kib": 989956,
+  "schema": "anuxeve.sweetgum.dec29.mature-terminal-yard-stock-matched-draft-optic-guard",
+  "wall_s": 93.977
+}

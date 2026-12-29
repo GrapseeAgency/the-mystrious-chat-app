@@ -1,0 +1,370 @@
+{
+  "master_bytes": 22250627,
+  "master_sha256": "46469f87c12e245f4c1a3707d413befebe8fdc400074b96fd51740fb61c68c90",
+  "mode": "reopen",
+  "proof": {
+    "actual_native_source_bark_new_points": 14490,
+    "actual_native_source_fruit_actor_count": 180,
+    "actual_native_source_leaf_actor_count": 49035,
+    "actual_native_source_living_cap_count": 29,
+    "actual_native_source_rooted_grass_count": 11271,
+    "fruit": {
+      "f": "f2fa17873a04d23ae083475249556609d83251d021cb2956f552ca677f4256b6",
+      "faces_n": 1913,
+      "offset": "96dc1eb10766195a4ea1f80e3fedffb0bde8fe4118da763b106b6abe02feea86",
+      "r": "1ac307f0f5081576704b1c12f015dba309681c2ee74c47c088b7c962af900f46",
+      "v": "07d367e569c734d9e0c780013ad5346ecefc84dc8234b843d6b7805e2778a865",
+      "vertices_n": 2884
+    },
+    "fruit_seats": "8723beef0e9dd53a7b59656a7719ea29561bac708db41235a8c1d4fcf52befc6",
+    "grass": {
+      "f": "746d3a6462a0947f8974fbe3381b81e61f3946d0fa73a4abafb518cfb2a46d01",
+      "faces_n": 33813,
+      "offset": "263d177ea900e13b485aabede12a0b45d85151c48b8a332b59346cf1027c3576",
+      "r": "b2636c9e01e163b04db39bd221572872bd43f5b52e33e177b29a0aadc23f36cf",
+      "v": "8e2ddb6d5e51937025090da4d08d8310777e69f8ca142ba7440aabd0cbf47b3f",
+      "vertices_n": 56355
+    },
+    "leaf_records": [
+      {
+        "actor_ids": "7b55192b952e4c05fc57cc94f879d0a9c0b6258778bacdcc00e3a174483f0466",
+        "actors": 7641,
+        "donor": {
+          "f": "be7e08fb0c083450d959f07674597e449587bf2b96f814c83b43b82b2dcab2c9",
+          "faces_n": 7465,
+          "offset": "73be975c26c1a21caffdabb200cd427f3d8a5470877e953a1cda354dab361a45",
+          "r": "dea98763ca279960bcc7a428d9df539a4183a1c5fc2ba6822a6af3dc88bd8800",
+          "v": "214fa0f9ce067f8434e72c7875373bfc29a4f0e968d579ca1763f66a22928f01",
+          "vertices_n": 5404
+        },
+        "exposure_band": 0,
+        "rest": "ac72d1c21889b7c7421d95384969871d4a5cd6d3c451fdbd49d05091328daab7",
+        "root_seats": "954de99cb1be3b5bbce38d06e579701b4ca88d8779f14162a6185d2550d38e4c",
+        "variant": 0
+      },
+      {
+        "actor_ids": "ef85a1cd1c03ca2baceee4631c9729620773c7cded77a1771105eff3a6ef71f9",
+        "actors": 2992,
+        "donor": {
+          "f": "be7e08fb0c083450d959f07674597e449587bf2b96f814c83b43b82b2dcab2c9",
+          "faces_n": 7465,
+          "offset": "73be975c26c1a21caffdabb200cd427f3d8a5470877e953a1cda354dab361a45",
+          "r": "dea98763ca279960bcc7a428d9df539a4183a1c5fc2ba6822a6af3dc88bd8800",
+          "v": "214fa0f9ce067f8434e72c7875373bfc29a4f0e968d579ca1763f66a22928f01",
+          "vertices_n": 5404
+        },
+        "exposure_band": 1,
+        "rest": "6c80a7d5592e7b6050d15cf51f613d64022d089cb520746095483f9b5bc5669c",
+        "root_seats": "2764753b1d9cd71ede68a4de62f99296e87ac00a5bec6795178722d0760ac9a1",
+        "variant": 0
+      },
+      {
+        "actor_ids": "ccf9e3680d67aa628a6eceb51e2bb9fe56608289de28a6e396c31050ee4443a3",
+        "actors": 1459,
+        "donor": {
+          "f": "be7e08fb0c083450d959f07674597e449587bf2b96f814c83b43b82b2dcab2c9",
+          "faces_n": 7465,
+          "offset": "73be975c26c1a21caffdabb200cd427f3d8a5470877e953a1cda354dab361a45",
+          "r": "dea98763ca279960bcc7a428d9df539a4183a1c5fc2ba6822a6af3dc88bd8800",
+          "v": "214fa0f9ce067f8434e72c7875373bfc29a4f0e968d579ca1763f66a22928f01",
+          "vertices_n": 5404
+        },
+        "exposure_band": 2,
+        "rest": "27ac4cc172a67cfa8a343eec712fe289b313b37c1dbd32467a31bce513a2a875",
+        "root_seats": "a134613da2e765b4d4574cd199321d0b6cdce9c12f43267291cd5477fa029f81",
+        "variant": 0
+      },
+      {
+        "actor_ids": "214b0058c5d17fd367add94f47183875c1c82c10ee438f0f5e58c675a4fdc9d3",
+        "actors": 656,
+        "donor": {
+          "f": "be7e08fb0c083450d959f07674597e449587bf2b96f814c83b43b82b2dcab2c9",
+          "faces_n": 7465,
+          "offset": "73be975c26c1a21caffdabb200cd427f3d8a5470877e953a1cda354dab361a45",
+          "r": "dea98763ca279960bcc7a428d9df539a4183a1c5fc2ba6822a6af3dc88bd8800",
+          "v": "214fa0f9ce067f8434e72c7875373bfc29a4f0e968d579ca1763f66a22928f01",
+          "vertices_n": 5404
+        },
+        "exposure_band": 3,
+        "rest": "7d67ab0430db24a00a31106814d060c073bca4e9a1a814db9183abb753e42f1e",
+        "root_seats": "9619e8ea49cf47800a3c26057a3c9575eadfab2cba59ae0fdd5086c75577fac7",
+        "variant": 0
+      },
+      {
+        "actor_ids": "ec95c4268e106db6f34d0c9e948f11f35d6ab6d2bcf0bcb3764adbe79dad5594",
+        "actors": 162,
+        "donor": {
+          "f": "be7e08fb0c083450d959f07674597e449587bf2b96f814c83b43b82b2dcab2c9",
+          "faces_n": 7465,
+          "offset": "73be975c26c1a21caffdabb200cd427f3d8a5470877e953a1cda354dab361a45",
+          "r": "dea98763ca279960bcc7a428d9df539a4183a1c5fc2ba6822a6af3dc88bd8800",
+          "v": "214fa0f9ce067f8434e72c7875373bfc29a4f0e968d579ca1763f66a22928f01",
+          "vertices_n": 5404
+        },
+        "exposure_band": 4,
+        "rest": "a4dccbaf926af0a3bb63de4cedd0ea38c0892a233cc098d918895d874a2ef3a0",
+        "root_seats": "f23147c8d8d4c06b0ba386e076d371e4b087254c31d6fca0fb36fb4dbfb44657",
+        "variant": 0
+      },
+      {
+        "actor_ids": "aa2cac13e07f58ede7d3e9c2741a67d6ae413ed96fe192997522977636b8153a",
+        "actors": 7618,
+        "donor": {
+          "f": "321cf53179825926d0afea2ef703e433cc8ff6105db69d9e4ef9ad53564ba89c",
+          "faces_n": 7270,
+          "offset": "60075ba2d2164210eb749f0b6eadf21db5fb2b03308db0d827ed35c47322bae2",
+          "r": "4d8f6c2fcf5d5a77e56678ff153ca9b0adc7b874189caaca4bd26c1a1efff96d",
+          "v": "f88287198d341b10bbaee2dbcfdc39bc51ebfdc401242bab526477eaab478de3",
+          "vertices_n": 5229
+        },
+        "exposure_band": 0,
+        "rest": "e9b1fc8a1ff64b94278a46656fce4245390c4c3802e00a10faabff832b7d29ad",
+        "root_seats": "dbe292991db2410a29f3c07c9d42db197c4325536333210499c3e72e363be261",
+        "variant": 1
+      },
+      {
+        "actor_ids": "bd6843738ce171533c95a5470f173a072c07b44ae5eedff964c9e34832aa6561",
+        "actors": 2989,
+        "donor": {
+          "f": "321cf53179825926d0afea2ef703e433cc8ff6105db69d9e4ef9ad53564ba89c",
+          "faces_n": 7270,
+          "offset": "60075ba2d2164210eb749f0b6eadf21db5fb2b03308db0d827ed35c47322bae2",
+          "r": "4d8f6c2fcf5d5a77e56678ff153ca9b0adc7b874189caaca4bd26c1a1efff96d",
+          "v": "f88287198d341b10bbaee2dbcfdc39bc51ebfdc401242bab526477eaab478de3",
+          "vertices_n": 5229
+        },
+        "exposure_band": 1,
+        "rest": "6a3fc18d7939195e9368ce7fa4e62832b6a1ddbfe475f67f88dff096a8930905",
+        "root_seats": "edcf2d125b92116cb81b0752e073318948e9357c38f007fd05ad471d62167e66",
+        "variant": 1
+      },
+      {
+        "actor_ids": "46abfa37f0799ec243a0f2e5c2312b83c9a5a88d3b59563a8fedea97b5b4f84b",
+        "actors": 1462,
+        "donor": {
+          "f": "321cf53179825926d0afea2ef703e433cc8ff6105db69d9e4ef9ad53564ba89c",
+          "faces_n": 7270,
+          "offset": "60075ba2d2164210eb749f0b6eadf21db5fb2b03308db0d827ed35c47322bae2",
+          "r": "4d8f6c2fcf5d5a77e56678ff153ca9b0adc7b874189caaca4bd26c1a1efff96d",
+          "v": "f88287198d341b10bbaee2dbcfdc39bc51ebfdc401242bab526477eaab478de3",
+          "vertices_n": 5229
+        },
+        "exposure_band": 2,
+        "rest": "e59b3238766a5bfd45335152a4673645e38ac3ae1e773d44ab793f5efa7fc6e6",
+        "root_seats": "08aa877eedc9226c2285a65b61a0d063dbad3a5158ec125d40af5b7864bcf506",
+        "variant": 1
+      },
+      {
+        "actor_ids": "ef7ac5ee8f81c6ab7c2b91d6ad1f62ee7b1c99cdb0ce6fcb74a90ac764c6a0a2",
+        "actors": 628,
+        "donor": {
+          "f": "321cf53179825926d0afea2ef703e433cc8ff6105db69d9e4ef9ad53564ba89c",
+          "faces_n": 7270,
+          "offset": "60075ba2d2164210eb749f0b6eadf21db5fb2b03308db0d827ed35c47322bae2",
+          "r": "4d8f6c2fcf5d5a77e56678ff153ca9b0adc7b874189caaca4bd26c1a1efff96d",
+          "v": "f88287198d341b10bbaee2dbcfdc39bc51ebfdc401242bab526477eaab478de3",
+          "vertices_n": 5229
+        },
+        "exposure_band": 3,
+        "rest": "fb599e83776db97bcb3f0b115f9c6badf6459297d4bd7dd1bb2b3f4c75f86827",
+        "root_seats": "6bee23d86018fb9419a7a9ed07ae2ad15e007e8960090ef2b713a6079365ab74",
+        "variant": 1
+      },
+      {
+        "actor_ids": "13e4496d2039faf16d9ad9d5a4e69d9202033c50068f510729e45a51e752aaa8",
+        "actors": 158,
+        "donor": {
+          "f": "321cf53179825926d0afea2ef703e433cc8ff6105db69d9e4ef9ad53564ba89c",
+          "faces_n": 7270,
+          "offset": "60075ba2d2164210eb749f0b6eadf21db5fb2b03308db0d827ed35c47322bae2",
+          "r": "4d8f6c2fcf5d5a77e56678ff153ca9b0adc7b874189caaca4bd26c1a1efff96d",
+          "v": "f88287198d341b10bbaee2dbcfdc39bc51ebfdc401242bab526477eaab478de3",
+          "vertices_n": 5229
+        },
+        "exposure_band": 4,
+        "rest": "91b82944dbf3276d63a648eb28715fb92cfa02aa6909f34f93f75236b46ead80",
+        "root_seats": "088ac09ea956b624e149ab4b195d80722924a1053b74eb1bba413e8de1d2ce30",
+        "variant": 1
+      },
+      {
+        "actor_ids": "cd95d175c69b46f182d69e6a0e6adffa9e094f02c27eda59520e11ec1bd5c9e2",
+        "actors": 7573,
+        "donor": {
+          "f": "4853af1153934964b23066306bd6e83aadd570da901e49aaf65b36c90d8a8904",
+          "faces_n": 7174,
+          "offset": "7b6e0ef9b0b9d077baed5c965eea113e63f07d4300edb6a17deb52f224f200bf",
+          "r": "dbe083e0c8f6469aa06f5bf358c1491b023070b0d03ef2a51887d05ac4a72437",
+          "v": "7b9b8ecdffab0789dbd7a0a2bc01f6d1440235059c4fd9cb168dfedc9ced3b8b",
+          "vertices_n": 5153
+        },
+        "exposure_band": 0,
+        "rest": "2ad71fd3f2ef288ce8b28c6a3c8cd9e005fdb70cc177eefd4a9a0df6154b9d5d",
+        "root_seats": "6bcdd09c0858a9b989c1c930f92b71e4ecd6c5f89ccf051a24c3f341d310f649",
+        "variant": 2
+      },
+      {
+        "actor_ids": "cacd96acc97e521babfd89f561bd4d58754b7352b4ffc8640a1402d92d06dbfb",
+        "actors": 3014,
+        "donor": {
+          "f": "4853af1153934964b23066306bd6e83aadd570da901e49aaf65b36c90d8a8904",
+          "faces_n": 7174,
+          "offset": "7b6e0ef9b0b9d077baed5c965eea113e63f07d4300edb6a17deb52f224f200bf",
+          "r": "dbe083e0c8f6469aa06f5bf358c1491b023070b0d03ef2a51887d05ac4a72437",
+          "v": "7b9b8ecdffab0789dbd7a0a2bc01f6d1440235059c4fd9cb168dfedc9ced3b8b",
+          "vertices_n": 5153
+        },
+        "exposure_band": 1,
+        "rest": "cc05766a0bab9dab3107780cb3797ce6014edd2f0216eeddc8557441d979a6bb",
+        "root_seats": "07fc4c0b85ad3918614750aa8358ce03d48b58480e67af3f6594c8e41f34c3c5",
+        "variant": 2
+      },
+      {
+        "actor_ids": "bbf502f7a335866214eccbed3ed63755e15dd05c30b38696cc1f422d93df10a6",
+        "actors": 1375,
+        "donor": {
+          "f": "4853af1153934964b23066306bd6e83aadd570da901e49aaf65b36c90d8a8904",
+          "faces_n": 7174,
+          "offset": "7b6e0ef9b0b9d077baed5c965eea113e63f07d4300edb6a17deb52f224f200bf",
+          "r": "dbe083e0c8f6469aa06f5bf358c1491b023070b0d03ef2a51887d05ac4a72437",
+          "v": "7b9b8ecdffab0789dbd7a0a2bc01f6d1440235059c4fd9cb168dfedc9ced3b8b",
+          "vertices_n": 5153
+        },
+        "exposure_band": 2,
+        "rest": "e4ded83b10c6e79da2a640c72a8774a8dd14321e46b57ace53572106a9f18363",
+        "root_seats": "3e79e5583b381d2a6d131d7934ddfcb44691732f025c518fe6434d750d12daca",
+        "variant": 2
+      },
+      {
+        "actor_ids": "3fcce178e5043d70824db00b30a52f1fbae40237695ed8a82faa6250ef554ee2",
+        "actors": 715,
+        "donor": {
+          "f": "4853af1153934964b23066306bd6e83aadd570da901e49aaf65b36c90d8a8904",
+          "faces_n": 7174,
+          "offset": "7b6e0ef9b0b9d077baed5c965eea113e63f07d4300edb6a17deb52f224f200bf",
+          "r": "dbe083e0c8f6469aa06f5bf358c1491b023070b0d03ef2a51887d05ac4a72437",
+          "v": "7b9b8ecdffab0789dbd7a0a2bc01f6d1440235059c4fd9cb168dfedc9ced3b8b",
+          "vertices_n": 5153
+        },
+        "exposure_band": 3,
+        "rest": "b6c97c164a381cae66d768f9e4c2acceffc1ee72dbfd6c481df4941ff02825f4",
+        "root_seats": "974db0b0d69f853ad8f088df3a40ab67470a66775d9f33e6aebca94a1f9f12d4",
+        "variant": 2
+      },
+      {
+        "actor_ids": "885f18ab538075072e458ef71a300fa1f062c6464e250abbb97c107f0df9f5ba",
+        "actors": 182,
+        "donor": {
+          "f": "4853af1153934964b23066306bd6e83aadd570da901e49aaf65b36c90d8a8904",
+          "faces_n": 7174,
+          "offset": "7b6e0ef9b0b9d077baed5c965eea113e63f07d4300edb6a17deb52f224f200bf",
+          "r": "dbe083e0c8f6469aa06f5bf358c1491b023070b0d03ef2a51887d05ac4a72437",
+          "v": "7b9b8ecdffab0789dbd7a0a2bc01f6d1440235059c4fd9cb168dfedc9ced3b8b",
+          "vertices_n": 5153
+        },
+        "exposure_band": 4,
+        "rest": "f9685f89865bd394932b2024bdcc5ddb5160545414929d6d2d06effa464d5c2b",
+        "root_seats": "c467b161928056fb7c650a930a693e3ac2a1cdcdcf20b553570ea8ab77a0e0cc",
+        "variant": 2
+      },
+      {
+        "actor_ids": "472cda9c477237d32146641080817c9202b56084c3b5de0aef95e7a40f4f531f",
+        "actors": 6101,
+        "donor": {
+          "f": "f373f321c6d012355cef4690c89b07a94f42a322c72c5fe5c923380dc3f8f976",
+          "faces_n": 7395,
+          "offset": "3c476c5b84dea9326b2761bb72a8ff55cd2f36f3ec2ab1f9064bd4f978edfbee",
+          "r": "9215bf1c1c6880c2fced049714f6bed2313d6f38366922050fb307597841ed33",
+          "v": "7cddf706e38fc6c65e1b73264f0f014c8daf04ef2a910bba2d79b711a27420da",
+          "vertices_n": 5371
+        },
+        "exposure_band": 0,
+        "rest": "359e3cb71f8605d197adf49c29ba7e0e4215809a9f117ac47ab78ef3dd6c7d68",
+        "root_seats": "bff401ebaf682e65ca63368d459e22dfcd196fb41384ef1b6ce04cc17da48a0e",
+        "variant": 3
+      },
+      {
+        "actor_ids": "5794dc1691f16d8fe0a75cfd8ed3b4bae0655d254a4aed8f62a8faf9144420ca",
+        "actors": 2451,
+        "donor": {
+          "f": "f373f321c6d012355cef4690c89b07a94f42a322c72c5fe5c923380dc3f8f976",
+          "faces_n": 7395,
+          "offset": "3c476c5b84dea9326b2761bb72a8ff55cd2f36f3ec2ab1f9064bd4f978edfbee",
+          "r": "9215bf1c1c6880c2fced049714f6bed2313d6f38366922050fb307597841ed33",
+          "v": "7cddf706e38fc6c65e1b73264f0f014c8daf04ef2a910bba2d79b711a27420da",
+          "vertices_n": 5371
+        },
+        "exposure_band": 1,
+        "rest": "5d72a435d8149b281f59e44e76e3c151484b8d24943e92fca18cc09fc592bf3c",
+        "root_seats": "3a5114c02c2cb8b351c82ec72d16be8a03acac4268499eb3e6319eadb90a2bff",
+        "variant": 3
+      },
+      {
+        "actor_ids": "b71735d0c36669399ad38d723d453c3d05fd5ccf8daa3bc2d19f6fd6e1d61583",
+        "actors": 1172,
+        "donor": {
+          "f": "f373f321c6d012355cef4690c89b07a94f42a322c72c5fe5c923380dc3f8f976",
+          "faces_n": 7395,
+          "offset": "3c476c5b84dea9326b2761bb72a8ff55cd2f36f3ec2ab1f9064bd4f978edfbee",
+          "r": "9215bf1c1c6880c2fced049714f6bed2313d6f38366922050fb307597841ed33",
+          "v": "7cddf706e38fc6c65e1b73264f0f014c8daf04ef2a910bba2d79b711a27420da",
+          "vertices_n": 5371
+        },
+        "exposure_band": 2,
+        "rest": "a3394b88be30090cac75ed67694ff80ee4ffbcf09fb46b272c42940fada92bdf",
+        "root_seats": "fc1cd0f7ce0b8b2a2bbccad0ca5834a57edeaf29bec022af9e10c6132962ecec",
+        "variant": 3
+      },
+      {
+        "actor_ids": "45fb495774b391ec4cc8a361a5aa9b039085be5a898123d5a2e1829f32e590a2",
+        "actors": 557,
+        "donor": {
+          "f": "f373f321c6d012355cef4690c89b07a94f42a322c72c5fe5c923380dc3f8f976",
+          "faces_n": 7395,
+          "offset": "3c476c5b84dea9326b2761bb72a8ff55cd2f36f3ec2ab1f9064bd4f978edfbee",
+          "r": "9215bf1c1c6880c2fced049714f6bed2313d6f38366922050fb307597841ed33",
+          "v": "7cddf706e38fc6c65e1b73264f0f014c8daf04ef2a910bba2d79b711a27420da",
+          "vertices_n": 5371
+        },
+        "exposure_band": 3,
+        "rest": "d7fbc02932384ae7c2c3e48feda2635074d1f380aaa1c8c737389bf7ccc77f6f",
+        "root_seats": "6b0283901cdcb4b8ed6ebad4fbc4e09f56ddb69705f2c1d2b4f9dd52a91fde45",
+        "variant": 3
+      },
+      {
+        "actor_ids": "a24375f55ae8ddc1d79f581d7d7c7228b8c728a395c111e5882598dc941c56ca",
+        "actors": 130,
+        "donor": {
+          "f": "f373f321c6d012355cef4690c89b07a94f42a322c72c5fe5c923380dc3f8f976",
+          "faces_n": 7395,
+          "offset": "3c476c5b84dea9326b2761bb72a8ff55cd2f36f3ec2ab1f9064bd4f978edfbee",
+          "r": "9215bf1c1c6880c2fced049714f6bed2313d6f38366922050fb307597841ed33",
+          "v": "7cddf706e38fc6c65e1b73264f0f014c8daf04ef2a910bba2d79b711a27420da",
+          "vertices_n": 5371
+        },
+        "exposure_band": 4,
+        "rest": "7ea608922790a98e23a33f876461f7c81c9bd7fabdcea7f82db3b502bb9581aa",
+        "root_seats": "42789208c5fd330ccf12ec36c3937d669c017283a6901d9e91e92ffc0f5dcdfc",
+        "variant": 3
+      }
+    ],
+    "terrain": {
+      "f": "6ac5bab147e51af67003668aa57456241db1358bad2a34ac9430d8fe04af7484",
+      "faces_n": 239432,
+      "offset": "81d4c21c42512f78ea2b9c428029e82899468f99eb268beb9ca752477ead512b",
+      "r": "30128dc4ad817341e4d56654ef4239ec4c4bf13de57e90c8692aceb58e52bee4",
+      "v": "e64f47aff999efae02a9ece9e24d66746a686fd30bde575aee3d2483ee9e472b",
+      "vertices_n": 120409
+    },
+    "wood": {
+      "f": "7d47d12bb89a0fa6dc2ea6a7652843c7cc9b8ffaf2df261318dcca9c10584dbb",
+      "faces_n": 341396,
+      "offset": "6d664dbdcb3e99615643e45c6bca2e50f644afedc88fc98f6640a84815959d2f",
+      "r": "67fc221a9d68f0e9f21ffcba9408defca81f6bee8a50471c3ab63d66ac5d4d05",
+      "v": "eeefc8df032d6235d12994adbccc867ab5f90bc6e1a31cdb8a4d68f4d365630c",
+      "vertices_n": 307990
+    }
+  },
+  "schema": "anuxeve.sweetgum.dec29.actual_mature_terminal_yard_native",
+  "scope": "actual full mature terminal yard source optical candidate; physical canopy contacts and artistic acceptance held",
+  "species": "sweetgum"
+}
