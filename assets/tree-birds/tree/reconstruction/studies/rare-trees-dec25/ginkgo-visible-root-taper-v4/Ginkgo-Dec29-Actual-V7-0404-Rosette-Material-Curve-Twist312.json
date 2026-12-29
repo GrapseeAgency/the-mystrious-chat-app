@@ -1,0 +1,139 @@
+{
+  "actual_candidate_attempt_rows": [
+    {
+      "actual_axial_lean": -0.20425957942093434,
+      "actual_candidate_checks": [
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 9,
+          "actual_narrow_peer_pairs": 6661,
+          "actual_narrow_wood_pairs": 4326,
+          "diag": 0
+        },
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 9,
+          "actual_narrow_peer_pairs": 6661,
+          "actual_narrow_wood_pairs": 4016,
+          "diag": 1
+        }
+      ],
+      "actual_curve_donor_sha256": "7a1e9efe70c977631754684977afed4e353550fc2e2f58d98262a1520a3f5216",
+      "actual_curve_source_file": "Ginkgo-Short-Fan-V2-Petiole-z-30.f64le",
+      "actual_same_ring_host": 24100,
+      "actual_twist_degrees": -12,
+      "source_id": 312
+    }
+  ],
+  "actual_changed_source_rows": [
+    {
+      "actual_axial_lean": -0.20425957942093434,
+      "actual_current_source_host": 24100,
+      "actual_current_source_world_bounds_m": [
+        [
+          0.24467964470386505,
+          0.3240286111831665,
+          1.719136357307434
+        ],
+        [
+          0.33734145760536194,
+          0.39765486121177673,
+          1.778264045715332
+        ]
+      ],
+      "actual_current_world_sha256": "31511d64483307e8180da9600ba64d8585638f7d26f7688990dc9940fddadc83",
+      "actual_curve_axis": "z",
+      "actual_curve_donor_sha256": "7a1e9efe70c977631754684977afed4e353550fc2e2f58d98262a1520a3f5216",
+      "actual_curve_source_file": "Ginkgo-Short-Fan-V2-Petiole-z-30.f64le",
+      "actual_curve_tip_bend_degrees": 30.0,
+      "actual_final_checks": [
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 9,
+          "actual_narrow_peer_pairs": 6661,
+          "actual_narrow_wood_pairs": 4326,
+          "diag": 0
+        },
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 9,
+          "actual_narrow_peer_pairs": 6661,
+          "actual_narrow_wood_pairs": 4016,
+          "diag": 1
+        }
+      ],
+      "actual_original_donor_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+      "actual_original_source_actor": {
+        "age": 0.35101741271005305,
+        "branch": 57,
+        "host": 24096,
+        "index": 312,
+        "kind": "leaf",
+        "phase": 0.05925661152135642,
+        "roll": -0.5435614409926903,
+        "scale": 1.1150678495604618,
+        "spin": 10.6771279620555,
+        "spur": 570001,
+        "tilt": -0.9304930820624622,
+        "variant": 2
+      },
+      "actual_source_rest_matrix": [
+        [
+          0.21622293822326522,
+          0.8766104767567839,
+          0.42988569762943046
+        ],
+        [
+          -0.9131107698283034,
+          0.025683266433351264,
+          0.4069018208964869
+        ],
+        [
+          0.34565353030116913,
+          -0.4805147675832216,
+          0.8059957786023331
+        ]
+      ],
+      "actual_source_weight": 0.9360901547428643,
+      "actual_twist_degrees": -12,
+      "source_id": 312
+    }
+  ],
+  "actual_curve_donor_source_sha256": "178272a864e5a9ef199f60761351c6d6a3746404e397c84a0f59b5fea41f03fc",
+  "actual_final_target_rows": [
+    {
+      "actual_final_wood_and_all_peer_rows": [
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 9,
+          "actual_narrow_peer_pairs": 6661,
+          "actual_narrow_wood_pairs": 4326,
+          "diag": 0
+        },
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 9,
+          "actual_narrow_peer_pairs": 6661,
+          "actual_narrow_wood_pairs": 4016,
+          "diag": 1
+        }
+      ],
+      "source_id": 312
+    }
+  ],
+  "actual_held_rows": [],
+  "actual_prior_material_curve_correction_sha256": "409e85754f1a359a6a33801bf609cb9b9017a1a3e48d8e4bf45aeb37114ce826",
+  "actual_prior_root_twist_batch0_sha256": "c93a1a61959e4e333117980d01ba8924db8bf157d86770edac688f0944064aa2",
+  "actual_prior_root_twist_batch1_sha256": "5c17dfa3c6dce049f59f76e472930e477c1be945cf63734a010d019da47514bd",
+  "actual_target_ids": [
+    312
+  ],
+  "schema": "anuxeve.ginkgo.dec29.actual_v7_0404_rosette_material_curve_correction",
+  "scope": "Sole held actor312 actual prequalified Z30 curved petiole plus rigid root twist at exact same source seat, curved donor root shape unchanged; prior accepted source seats and actual 169/2159 curved donor world unchanged. No size or clock change. All current original peers and local wood checked using prior exact strict predicates. No full native/optic/lifecycle or global transfer of prior source clearance."
+}

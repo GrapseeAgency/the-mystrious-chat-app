@@ -1,0 +1,13 @@
+{
+  "exit": 0,
+  "held_reason": null,
+  "master_sha256": "e15e787d75f43718a5f84e788e99f90228e4c82b9a309057e1f0c321cf7c9e06",
+  "mode": "reopen",
+  "native_log_sha256": "274e5bb874ee5caade834b7f6375ad181736d0621b154ba29cc0739145afa8c2",
+  "prior_v2_master_if_present_sha256": null,
+  "receipt_sha256": "14f21139427fd88d6eef26858c002d4bc94612ef5b11a56711f9ba34543d6101",
+  "result": "success",
+  "sampled_peak_rss_kib": 482272,
+  "schema": "anuxeve.ginkgo.dec29.actual-v7-0404-living-native-canonical-static-specimen-guard",
+  "wall_s": 14.334
+}

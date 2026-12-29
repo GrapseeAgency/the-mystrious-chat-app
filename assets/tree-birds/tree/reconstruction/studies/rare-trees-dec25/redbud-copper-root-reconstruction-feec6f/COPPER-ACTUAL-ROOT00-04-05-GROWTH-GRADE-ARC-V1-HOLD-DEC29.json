@@ -1,0 +1,10 @@
+{
+  "actualExit": 124,
+  "actualPreviousRoot01HoldUnchanged": true,
+  "actualResultFileExists": false,
+  "actualWallLimitSeconds": 15,
+  "kind": "Copper juvenile root00 gradual descent composed with previously qualified root04/05, actual unchanged 15s source timeout, no result and no promotion",
+  "nativeStarted": false,
+  "previousQualifiedRoot04And05SHA256": "e58e441c500774108a58c5b54a2e4bf8401228641a5f0c504a9f4e4d7e173e4e",
+  "sourceSHA256": "974d0a9af9daebe38b147188db77af7df12fd930d1a86fe0d2600ecf3ab94723"
+}

@@ -1,0 +1,15 @@
+{
+  "eucalyptus_v7382_independent_stock_sha256": "b8f154e636047068620a07d12c2120951b666c0000ac400c1a40158f698823dd",
+  "eucalyptus_v7382_master_sha256": "7a848fcc5cca0398b6653d9e8dd1968d22993fd909f13401bd47f926e07b88df",
+  "eucalyptus_v7382_matched_png_sha256": "02051b48329c8b814e6d96f01fe96cc87d2fe912fa3ca52032456bea439cca5b",
+  "eucalyptus_v7382_root_optical_rejected": "Irregular broad patches improved, still flat painted camouflage, isolated torn scraps, shallow relief and abrupt patch edges.",
+  "eucalyptus_v7461_held_reason": "Physical broad source host and prior sheets zero; paired self contacts 40/40; no admitted geometry.",
+  "eucalyptus_v746_held_reason": "Physical broad source host and prior sheet checks zero, but 131/135 nonincident self triangle contacts; no admitted geometry.",
+  "maple_v1981_author_sha256": "da1e68c6a832dc5d2b3f7f45b5d2a172a5a6c91ba6a7d9755f48ceaf76ff5f92",
+  "maple_v1981_independent_stock_sha256": "3ed2f005277f2a0f169134928e34a19cb6711ae744101fee6b9d377f58d7b4dc",
+  "maple_v1981_master_sha256": "1d686d610d78ec77148441fa405d171f94186efc5e740100881b604521ded595",
+  "maple_v1981_whole_render_held_log_sha256": "584941e84f9211d0860f5a1c930e1d4d3b88f7f4790208a1e928e81fbeed77a0",
+  "maple_v1981_whole_render_held_reason": "Installed Blender Cycles OPENIMAGEDENOISE enum unavailable; native author and stock preserved; no image generated.",
+  "maple_v199_held_reason": "Actual wood contains n-gons, initial triangle-or-quad schema assertion stopped before source; corrected V1991 true triangulated fan.",
+  "scope": "Actual historical author/stock and held optical/source receipts; preserve old facts, no visual acceptance implied."
+}

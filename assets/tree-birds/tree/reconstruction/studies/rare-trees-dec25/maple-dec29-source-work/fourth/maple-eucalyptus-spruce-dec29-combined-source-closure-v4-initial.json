@@ -1,0 +1,75 @@
+{
+  "files": [
+    {
+      "bytes": 6993,
+      "path": "eucalyptus_actual_age_edge_continuity_v745.py",
+      "sha256": "c6b60e229dd48605a084c7563f7ac9db9b2f2e9a7a50a37cc92d16806748ab3e"
+    },
+    {
+      "bytes": 13033,
+      "path": "eucalyptus_actual_wide_cohort_peeling_v746.py",
+      "sha256": "44abf836ec43a5ed29719c26196bee59877c6ceed98207fc8e9700f706c412e4"
+    },
+    {
+      "bytes": 13379,
+      "path": "eucalyptus_actual_wide_cohort_peeling_v7461.py",
+      "sha256": "629f1c051c5d5abda3dc470070162207a7676524609a6ffa3cbbe558ccf56e4e"
+    },
+    {
+      "bytes": 1678,
+      "path": "fourth-original-holds-and-actual-native-evidence.json",
+      "sha256": "36653423433b10a871533a56b1cdad0008837eb494bba3a477d5d3de41479488"
+    },
+    {
+      "bytes": 9165,
+      "path": "maple_actual_mature_crown_exposure_and_phenology_v199.py",
+      "sha256": "aa9c528e5bd69476018ea7aa2d268107294ea1965f486f37000dc633f42b6aea"
+    },
+    {
+      "bytes": 9363,
+      "path": "maple_actual_mature_crown_exposure_and_phenology_v1991.py",
+      "sha256": "d31a6bf55bb393cb4e3df73f9c619fd0a93de83b206770b6333c8df30298ce13"
+    },
+    {
+      "bytes": 16870,
+      "path": "native_maple_v1981_mature_scene_custody.py",
+      "sha256": "f9b33cc9e2efff342831f968d351dd2513b69e44cd2c8a5fe3698812d07e4e79"
+    },
+    {
+      "bytes": 16878,
+      "path": "native_maple_v1982_mature_undenoised_whole.py",
+      "sha256": "b9babf61c24fd27a4554f10f891bad5f7f86db1bc32cacae42ae7e50ceb33dc7"
+    },
+    {
+      "bytes": 8717,
+      "path": "run_maple_v1981_root_only_same_caps.py",
+      "sha256": "344d89ca021e12a397872d6f88ca1ca9f3286ee64a8702b2959fa8f131fe1f0a"
+    },
+    {
+      "bytes": 5537,
+      "path": "run_maple_v1982_root_only_undenoised_whole.py",
+      "sha256": "dc6a05a08c4ac9155c94a897060cf38270d5f288d5566fd1ff0109b32712cb99"
+    },
+    {
+      "bytes": 12716,
+      "path": "v1991-proof/maple-actual-mature-crown-exposure-and-phenology-v1991-proof.json",
+      "sha256": "fd9061c86ef83bcedf370c1e4440c6ff3165bb1c2765dc405ff2a2dc307b9966"
+    },
+    {
+      "bytes": 3244,
+      "path": "v745-proof/eucalyptus-actual-age-edge-continuity-v745-proof.json",
+      "sha256": "7031f6849c0c9c0dbe4ab73148088628aff5fc2ced7630c8b5dc4d360630ff6f"
+    },
+    {
+      "bytes": 1709,
+      "path": "v746-proof/eucalyptus-actual-wide-cohort-peeling-v746-proof.json",
+      "sha256": "f440a7f0660d11df5f93c85a45cc12b83c7c5f61301a3ce4a9688d8e44ce281d"
+    },
+    {
+      "bytes": 1757,
+      "path": "v7461-proof/eucalyptus-actual-wide-cohort-peeling-v7461-proof.json",
+      "sha256": "10641f2aa7a521cebf347c1c6a9673565dcbab139df66d146397fc74779a875a"
+    }
+  ],
+  "scope": "Fourth initial ordinary source closure, not full lifecycle; V744, R586 and V7462 source stages still running, excluded until complete. No binaries, no native rerun."
+}

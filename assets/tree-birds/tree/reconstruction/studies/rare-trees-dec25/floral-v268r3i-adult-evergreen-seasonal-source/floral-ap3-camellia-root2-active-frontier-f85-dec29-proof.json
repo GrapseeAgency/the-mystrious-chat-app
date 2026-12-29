@@ -1,0 +1,404 @@
+{
+  "actual_predicate_counts": {
+    "conservatively_separated": 56884,
+    "scalar_pairs": 30458,
+    "vector_pairs": 87342
+  },
+  "actual_same_faces_sha256": "e6e6a92f3e9e37a431054ecdd902f07df349e436c461d1807f7893301bbda940",
+  "actual_topology": {
+    "connected": true,
+    "edges": 71375,
+    "euler": 2,
+    "faces": 35817,
+    "vertices": 35560
+  },
+  "checks": [
+    {
+      "actual_pair_tests": 43721,
+      "diagonal": 0,
+      "new_actual_internal_pairs": 0,
+      "new_actual_internal_sample": [],
+      "new_actual_min_area_m2": 2.660815109175277e-09,
+      "new_actual_outside_pairs": 0,
+      "new_actual_outside_sample": [],
+      "old_actual_internal_pairs": 492,
+      "old_actual_min_area_m2": 4.498690283393161e-13,
+      "old_actual_outside_pairs": 0,
+      "pass_local": true
+    },
+    {
+      "actual_pair_tests": 43621,
+      "diagonal": 1,
+      "new_actual_internal_pairs": 0,
+      "new_actual_internal_sample": [],
+      "new_actual_min_area_m2": 2.660815109175277e-09,
+      "new_actual_outside_pairs": 0,
+      "new_actual_outside_sample": [],
+      "old_actual_internal_pairs": 509,
+      "old_actual_min_area_m2": 4.509048934298227e-13,
+      "old_actual_outside_pairs": 0,
+      "pass_local": true
+    }
+  ],
+  "meta": {
+    "actual_original_axis_path_length_m": 0.40705001998248874,
+    "actual_original_distal_ring_rows": [
+      {
+        "actual_center_before_grade_m": [
+          0.019555174088477196,
+          0.017003596887884078,
+          -0.0030197576057069235
+        ],
+        "actual_current_source_station": 0.055926382595294116,
+        "actual_full_section_grade_translation_m": 0.0,
+        "actual_grade_range_m": [
+          -0.00962589478229809,
+          -0.0047808405127465845
+        ],
+        "actual_ring_radius_range_m": [
+          0.0026194278201876688,
+          0.0054924659960432455
+        ],
+        "actual_source_radius_m": 0.00521847637342328,
+        "original_nominal_station": 0.362,
+        "original_ring": 1
+      },
+      {
+        "actual_center_before_grade_m": [
+          0.019853340686448534,
+          0.017261510520958107,
+          -0.003237954041194792
+        ],
+        "actual_current_source_station": 0.05703335028226367,
+        "actual_full_section_grade_translation_m": 0.0,
+        "actual_grade_range_m": [
+          -0.009841973813792551,
+          -0.005001587412797293
+        ],
+        "actual_ring_radius_range_m": [
+          0.0026168910128509183,
+          0.005486775320239905
+        ],
+        "actual_source_radius_m": 0.005212429080523974,
+        "original_nominal_station": 0.3653333333,
+        "original_ring": 2
+      },
+      {
+        "actual_center_before_grade_m": [
+          0.02340152324077094,
+          0.020330682787809865,
+          -0.005834491651647726
+        ],
+        "actual_current_source_station": 0.07020626590000002,
+        "actual_full_section_grade_translation_m": 0.0,
+        "actual_grade_range_m": [
+          -0.012411166532265205,
+          -0.007628481502232793
+        ],
+        "actual_ring_radius_range_m": [
+          0.002586765955629108,
+          0.005418628933170993
+        ],
+        "actual_source_radius_m": 0.005140466294242135,
+        "original_nominal_station": 0.405,
+        "original_ring": 3
+      },
+      {
+        "actual_center_before_grade_m": [
+          0.023908406465372706,
+          0.020769135970999376,
+          -0.006205425597868398
+        ],
+        "actual_current_source_station": 0.07208811099773636,
+        "actual_full_section_grade_translation_m": 0.0,
+        "actual_grade_range_m": [
+          -0.012778161054978872,
+          -0.008003755295015536
+        ],
+        "actual_ring_radius_range_m": [
+          0.002582469192518393,
+          0.005408825432689008
+        ],
+        "actual_source_radius_m": 0.005130185896150038,
+        "original_nominal_station": 0.4106666667,
+        "original_ring": 4
+      },
+      {
+        "actual_center_before_grade_m": [
+          0.027963472235351877,
+          0.024276761413303233,
+          -0.009172897147996111
+        ],
+        "actual_current_source_station": 0.08714287168000001,
+        "actual_full_section_grade_translation_m": 0.0,
+        "actual_grade_range_m": [
+          -0.0157216672075565,
+          -0.011042459348662482
+        ],
+        "actual_ring_radius_range_m": [
+          0.0025481096924138747,
+          0.005329727315123261
+        ],
+        "actual_source_radius_m": 0.00504794271195752,
+        "original_nominal_station": 0.456,
+        "original_ring": 5
+      },
+      {
+        "actual_center_before_grade_m": [
+          0.032045076780084655,
+          0.027773633301641756,
+          -0.012115380977746053
+        ],
+        "actual_current_source_station": 0.10219763236226367,
+        "actual_full_section_grade_translation_m": 0.0,
+        "actual_grade_range_m": [
+          -0.018695309572696817,
+          -0.014078848914291293
+        ],
+        "actual_ring_radius_range_m": [
+          0.0025135570731534816,
+          0.0052490973484395935
+        ],
+        "actual_source_radius_m": 0.004965417095885807,
+        "original_nominal_station": 0.5013333333,
+        "original_ring": 6
+      },
+      {
+        "actual_center_before_grade_m": [
+          0.03625644693897024,
+          0.031217923966993886,
+          -0.014935683338533285
+        ],
+        "actual_current_source_station": 0.11725239307773636,
+        "actual_full_section_grade_translation_m": 0.0,
+        "actual_grade_range_m": [
+          -0.021568689886801825,
+          -0.017007966624754987
+        ],
+        "actual_ring_radius_range_m": [
+          0.0024781778940506935,
+          0.005165833071967034
+        ],
+        "actual_source_radius_m": 0.004881510483559034,
+        "original_nominal_station": 0.5466666667,
+        "original_ring": 7
+      },
+      {
+        "actual_center_before_grade_m": [
+          0.040467817088566053,
+          0.03466221462474832,
+          -0.017755985693099264
+        ],
+        "actual_current_source_station": 0.13230715376000002,
+        "actual_full_section_grade_translation_m": 0.0,
+        "actual_grade_range_m": [
+          -0.0244420887704063,
+          -0.019916323790247117
+        ],
+        "actual_ring_radius_range_m": [
+          0.00244245632011662,
+          0.005081224463494488
+        ],
+        "actual_source_radius_m": 0.004797603871417349,
+        "original_nominal_station": 0.592,
+        "original_ring": 8
+      },
+      {
+        "actual_center_before_grade_m": [
+          0.0447025834761854,
+          0.038094524651719516,
+          -0.020553331602662185
+        ],
+        "actual_current_source_station": 0.14736191444226365,
+        "actual_full_section_grade_translation_m": 0.0,
+        "actual_grade_range_m": [
+          -0.02727023886262076,
+          -0.022808353967853093
+        ],
+        "actual_ring_radius_range_m": [
+          0.002406245382666496,
+          0.004995274740446202
+        ],
+        "actual_source_radius_m": 0.004713649655251078,
+        "original_nominal_station": 0.6373333333,
+        "original_ring": 9
+      },
+      {
+        "actual_center_before_grade_m": [
+          0.04920128466695289,
+          0.0413916802519351,
+          -0.023091704064102814
+        ],
+        "actual_current_source_station": 0.16241667515773636,
+        "actual_full_section_grade_translation_m": 0.0,
+        "actual_grade_range_m": [
+          -0.029893899545610628,
+          -0.025441406315319322
+        ],
+        "actual_ring_radius_range_m": [
+          0.0023691977910893095,
+          0.004907601391509921
+        ],
+        "actual_source_radius_m": 0.0046291584141693555,
+        "original_nominal_station": 0.6826666667,
+        "original_ring": 10
+      },
+      {
+        "actual_center_before_grade_m": [
+          0.05369998584779677,
+          0.04468883584487754,
+          -0.02563007651994409
+        ],
+        "actual_current_source_station": 0.17747143584000002,
+        "actual_full_section_grade_translation_m": 0.0,
+        "actual_grade_range_m": [
+          -0.03222119921147212,
+          -0.02785491364881793
+        ],
+        "actual_ring_radius_range_m": [
+          0.0022757718604341027,
+          0.004703755122848255
+        ],
+        "actual_source_radius_m": 0.00443609926688903,
+        "original_nominal_station": 0.728,
+        "original_ring": 11
+      },
+      {
+        "actual_center_before_grade_m": [
+          0.05823025202113529,
+          0.047968533565311874,
+          -0.028132412991994996
+        ],
+        "actual_current_source_station": 0.1925261965222637,
+        "actual_full_section_grade_translation_m": 0.0,
+        "actual_grade_range_m": [
+          -0.03422493887509519,
+          -0.03042382436462778
+        ],
+        "actual_ring_radius_range_m": [
+          0.0019733967453985854,
+          0.004070123231275582
+        ],
+        "actual_source_radius_m": 0.0038385528003074057,
+        "original_nominal_station": 0.7733333333,
+        "original_ring": 12
+      },
+      {
+        "actual_center_before_grade_m": [
+          0.06289972865929766,
+          0.051171237187164306,
+          -0.03047582069128146
+        ],
+        "actual_current_source_station": 0.20758095723773637,
+        "actual_full_section_grade_translation_m": 0.0,
+        "actual_grade_range_m": [
+          -0.035844139009990554,
+          -0.032835516934493554
+        ],
+        "actual_ring_radius_range_m": [
+          0.0015381057689651922,
+          0.0031666945334771317
+        ],
+        "actual_source_radius_m": 0.0029871309974797205,
+        "original_nominal_station": 0.8186666667,
+        "original_ring": 13
+      },
+      {
+        "actual_center_before_grade_m": [
+          0.0675692052871597,
+          0.05437394080195196,
+          -0.03281922838539865
+        ],
+        "actual_current_source_station": 0.22263571792000006,
+        "actual_full_section_grade_translation_m": 0.0,
+        "actual_grade_range_m": [
+          -0.037230932440952616,
+          -0.03511528686223695
+        ],
+        "actual_ring_radius_range_m": [
+          0.0010587766304419048,
+          0.002179557112756566
+        ],
+        "actual_source_radius_m": 0.0020570023612015917,
+        "original_nominal_station": 0.864,
+        "original_ring": 14
+      },
+      {
+        "actual_center_before_grade_m": [
+          0.07225879612620026,
+          0.057570618298508916,
+          -0.035129082460222484
+        ],
+        "actual_current_source_station": 0.2376904786022637,
+        "actual_full_section_grade_translation_m": 0.0,
+        "actual_grade_range_m": [
+          -0.03842269981527622,
+          -0.03717722597119848
+        ],
+        "actual_ring_radius_range_m": [
+          0.0006220166436292841,
+          0.0012826361362605456
+        ],
+        "actual_source_radius_m": 0.0012114485268046107,
+        "original_nominal_station": 0.9093333333,
+        "original_ring": 15
+      },
+      {
+        "actual_center_before_grade_m": [
+          0.07703115441965563,
+          0.06074249908505035,
+          -0.037300867625404105
+        ],
+        "actual_current_source_station": 0.2527452393177364,
+        "actual_full_section_grade_translation_m": 0.0,
+        "actual_grade_range_m": [
+          -0.0411900404883021,
+          -0.040643359586034766
+        ],
+        "actual_ring_radius_range_m": [
+          0.0003072914105172672,
+          0.0006358667070934132
+        ],
+        "actual_source_radius_m": 0.00060116225428098,
+        "original_nominal_station": 0.9546666667,
+        "original_ring": 16
+      },
+      {
+        "actual_center_before_grade_m": [
+          0.08180351270258374,
+          0.06391437986459497,
+          -0.03947265278579501
+        ],
+        "actual_current_source_station": 0.26780000000000004,
+        "actual_full_section_grade_translation_m": 0.0,
+        "actual_grade_range_m": [
+          -0.04468756364521012,
+          -0.04435501020589156
+        ],
+        "actual_ring_radius_range_m": [
+          0.00018490707118581565,
+          0.00038595002990592423
+        ],
+        "actual_source_radius_m": 0.0003640488167359659,
+        "original_nominal_station": 1.0,
+        "original_ring": 17
+      }
+    ],
+    "actual_original_growth_front": 0.26780000000000004,
+    "actual_physical_path_span_m": 0.0919206096157938,
+    "original_all_vertex_and_face_identities_exact": true,
+    "original_first_material_section_u": 0.041978589600000005,
+    "original_first_root_section_exact": true,
+    "original_parent_material_geometry_exact": true,
+    "original_root_axis": 2,
+    "original_root_clock": [
+      1,
+      248
+    ]
+  },
+  "native_acceptance": false,
+  "new_world_sha256": "909f573e9e612ff9b0a275be4d32bed43459599dfaf9e1b913b77abea6d29876",
+  "pass_local": true,
+  "previous_world_sha256": "b74b563143a1708d39209c9abdad4305d3e38396bf8b0228307801fb151f5517",
+  "scope": "Actual root2 active underground crown material, current source growth clock and true grade sampled at f85. Same original physical aperture and first ring retained, all original vertex/face IDs exact; previous other roots and whole native/continuous held."
+}
