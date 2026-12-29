@@ -1,0 +1,39 @@
+{
+  "actualOtherRootAndChronologyHeld": true,
+  "actualRows": [
+    {
+      "actualActiveMaterialTriangleCount": 1740,
+      "actualCertifiedPositiveContinuousTriangles": 1740,
+      "actualDirectPositiveBernsteinCount": 1740,
+      "actualHeldOriginalFaceIDs": [],
+      "actualHeldOriginalTriangleIDs": [],
+      "actualPositiveBernsteinLowerBoundM4": 5.059736116796887e-18,
+      "actualSubdivisionDepth": 0,
+      "fan": 0
+    },
+    {
+      "actualActiveMaterialTriangleCount": 1740,
+      "actualCertifiedPositiveContinuousTriangles": 1740,
+      "actualDirectPositiveBernsteinCount": 1740,
+      "actualHeldOriginalFaceIDs": [],
+      "actualHeldOriginalTriangleIDs": [],
+      "actualPositiveBernsteinLowerBoundM4": 7.884700815072427e-18,
+      "actualSubdivisionDepth": 0,
+      "fan": 1
+    }
+  ],
+  "actualStrictHalfdateCollisionQualified": true,
+  "kind": "Actual Copper root01 f18\u201328 linear original source keys; numerical quartic area-vector orientation certification across active triangle time intervals. No continuous terrain or strict collision success claimed.",
+  "nativeStarted": false,
+  "pins": [
+    "2dd3f6d074163e2e1cf62afdfee2b18cd063b256e37f1573779051275c957bc4",
+    "e58e441c500774108a58c5b54a2e4bf8401228641a5f0c504a9f4e4d7e173e4e",
+    "1050d236f77d320b64bc0a0dd14c6bc737d11e3979ff746dff31c37b6834799d",
+    "990613916a68a518c1c00f346b9a198c5f6d1764b76847ae44ed78877e28e68a",
+    "6601ecb98678ed68fb342a19941cde5bfc69ffda75991af6875c9a8c9f3bf091",
+    "aea3689ef882d75b29be68f48205878b1b04c3cc0f77d6dc879f34f21b93cd5d",
+    "68c16f48ace935d3a9b4f26f7c9e819493124687148022e23e307acf03b30f26",
+    "3d4e43a6e54446cbcac40a34d326c83e6104f53de41c1185b5e3566db6f3d96d",
+    "b34b3042b8a97a0900b579860712cb0ce80ea5b7bceab6da1195b779da0f29b4"
+  ]
+}

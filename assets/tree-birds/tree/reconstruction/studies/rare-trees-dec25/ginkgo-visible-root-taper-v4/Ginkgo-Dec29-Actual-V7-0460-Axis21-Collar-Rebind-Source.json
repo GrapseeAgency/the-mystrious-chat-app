@@ -1,0 +1,65 @@
+{
+  "actual_axis": 21,
+  "actual_candidate_checks": [
+    {
+      "actual_candidate_crossings": [],
+      "actual_narrow_pairs": 648,
+      "actual_new_relative_normal_holds": [
+        12855
+      ],
+      "actual_new_vs_original": [],
+      "actual_new_vs_previous_transport": [],
+      "actual_original_crossings": [],
+      "actual_prior_transport_crossings": [],
+      "diag": 0
+    },
+    {
+      "actual_candidate_crossings": [],
+      "actual_narrow_pairs": 569,
+      "actual_new_relative_normal_holds": [],
+      "actual_new_vs_original": [],
+      "actual_new_vs_previous_transport": [],
+      "actual_original_crossings": [],
+      "actual_prior_transport_crossings": [],
+      "diag": 1
+    }
+  ],
+  "actual_candidate_key_sha256": "ee050e414c2f9d6c4a1a2dd751cb7f361cbe1bce56bce0d994713af13ee19583",
+  "actual_changed_source_vertices": 20,
+  "actual_held": true,
+  "actual_input_key_sha256": "f83f3a61badb9201d0ed9dc7bbb9d3ecd4746aebdabd82742670984b7d587d3c",
+  "actual_local_possible_face_count": 1651,
+  "actual_max_source_delta_m": 0.001186894503418809,
+  "actual_original_collar1_source_vertex_ids": [
+    501654,
+    501655,
+    501656,
+    501657,
+    501658,
+    501659,
+    501660,
+    501661,
+    501662,
+    501663,
+    501664,
+    501665,
+    501666,
+    501667,
+    501668,
+    501669,
+    501670,
+    501671,
+    501672,
+    501673
+  ],
+  "actual_prior_hold_sha256": "a2a569b72e2b844ed5869caed3269023bbdb9d665bb7f4783531ff224a0b0f6d",
+  "actual_selected_fraction_of_original_shaft_rebind": 0.25,
+  "actual_shaft_source_displacement_m": [
+    -0.013414323329925537,
+    0.002431858330965042,
+    0.2565276622772217
+  ],
+  "actual_source_birth": 0.4561447379532702,
+  "schema": "anuxeve.ginkgo.dec29.actual_v7_0460_axis21_collar1_material_rebind",
+  "scope": "Actual V7 .460 branch21 collar1 existing ring rebind toward its own same-age original shaft material displacement; all other source vertices exact. Compare strict changed collar faces with all possible local peers, both diagonals. If held, no acceptance. Physical leaf/continuous age, full wood scope and native not claimed."
+}

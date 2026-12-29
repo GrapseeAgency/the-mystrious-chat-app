@@ -1,0 +1,8 @@
+{
+  "actualExit": 124,
+  "actualResultFileExists": false,
+  "actualWallLimitSeconds": 15,
+  "kind": "Actual upstream arm00/02 distinct curved root candidate source timeout at unchanged15s; no result or physical claim. Earlier original upstream 19/17 and21/17 contacts and descendant qualification preserved.",
+  "nativeStarted": false,
+  "sourceSHA256": "6dc0e37f5c7b3e2f2e3ef3e2550b678cc1b75a97c016010624c69fe4324cf785"
+}

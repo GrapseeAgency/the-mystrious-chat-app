@@ -1,0 +1,294 @@
+{
+  "actualChangedOriginalSourceIDs": [
+    212804,
+    212805,
+    212806,
+    212807,
+    212808,
+    212809,
+    212810,
+    212811,
+    212812,
+    212813,
+    212814,
+    6770,
+    6771,
+    6772,
+    6773,
+    6774,
+    6775,
+    6776,
+    6777,
+    6778,
+    6779,
+    6780,
+    6781
+  ],
+  "actualChangedWorldXYZ": [
+    [
+      0.010046470910310745,
+      0.03034788928925991,
+      0.0035017021000385284
+    ],
+    [
+      0.006181233562529087,
+      0.031672656536102295,
+      0.0042725177481770515
+    ],
+    [
+      0.0024223760701715946,
+      0.03285306319594383,
+      0.0057816472835838795
+    ],
+    [
+      -0.0008993586525321007,
+      0.03371711075305939,
+      0.008391846902668476
+    ],
+    [
+      -0.003099763300269842,
+      0.03394218161702156,
+      0.012217585928738117
+    ],
+    [
+      -0.003944112453609705,
+      0.033429570496082306,
+      0.016624247655272484
+    ],
+    [
+      -0.0032219882123172283,
+      0.03284595161676407,
+      0.022280529141426086
+    ],
+    [
+      -0.001573424437083304,
+      0.03211120143532753,
+      0.02770601585507393
+    ],
+    [
+      0.0013322537997737527,
+      0.031450964510440826,
+      0.032821837812662125
+    ],
+    [
+      0.004767140839248896,
+      0.0296934824436903,
+      0.03663349896669388
+    ],
+    [
+      0.008556180633604527,
+      0.028143690899014473,
+      0.03664590045809746
+    ],
+    [
+      0.011157277971506119,
+      0.03374743461608887,
+      0.004442329052835703
+    ],
+    [
+      0.007321555633097887,
+      0.035245656967163086,
+      0.005130264908075333
+    ],
+    [
+      0.003457355545833707,
+      0.03672383725643158,
+      0.006496536545455456
+    ],
+    [
+      -0.0003354842774569988,
+      0.03811250254511833,
+      0.008839118294417858
+    ],
+    [
+      -0.0033383709378540516,
+      0.03905179351568222,
+      0.012590880505740643
+    ],
+    [
+      -0.004750494379550219,
+      0.0391993373632431,
+      0.017417658120393753
+    ],
+    [
+      -0.0046494025737047195,
+      0.03865724056959152,
+      0.022433942183852196
+    ],
+    [
+      -0.0035783653147518635,
+      0.0377105213701725,
+      0.027181310579180717
+    ],
+    [
+      -0.001506103086285293,
+      0.036379508674144745,
+      0.031392134726047516
+    ],
+    [
+      0.0017953756032511592,
+      0.034654125571250916,
+      0.03434383496642113
+    ],
+    [
+      0.005837118718773127,
+      0.03281671181321144,
+      0.03557129576802254
+    ],
+    [
+      0.009825264103710651,
+      0.0311579629778862,
+      0.03563106805086136
+    ]
+  ],
+  "actualChangedXYZSHA256": "3a20b5bb4d85a079af2be010bd90e811ee9a13574b8ee6dac250090c06a57917",
+  "actualChecks": [
+    {
+      "actualCurrentStrictPairs": [],
+      "actualOrientations": {
+        "original": {
+          "actualMinimumOrientationDot": 0.9487592446683849,
+          "actualOrientationHolds": []
+        },
+        "prior": {
+          "actualMinimumOrientationDot": 0.9487592446683849,
+          "actualOrientationHolds": []
+        }
+      },
+      "fan": 0
+    },
+    {
+      "actualCurrentStrictPairs": [],
+      "actualOrientations": {
+        "original": {
+          "actualMinimumOrientationDot": 0.9512467129085581,
+          "actualOrientationHolds": []
+        },
+        "prior": {
+          "actualMinimumOrientationDot": 0.9512467129085581,
+          "actualOrientationHolds": []
+        }
+      },
+      "fan": 1
+    }
+  ],
+  "actualFrame": 28,
+  "actualMeasuredNeighborMaximumPlaneM": 0.0008915973393760956,
+  "actualMeasuredNeighborSupportDirection": [
+    0.9883424765949226,
+    0.1513794065352812,
+    -0.016230349202679215
+  ],
+  "actualOriginalRootCapAndDistalExact": true,
+  "actualRingRecords": [
+    {
+      "actualFarHalfUnchanged": true,
+      "actualMaximumCorrectionM": 0.0,
+      "actualNewCenterShiftM": 0.0,
+      "actualOriginalRingIDs": [
+        212780,
+        212781,
+        212782,
+        212783,
+        212784,
+        212785,
+        212786,
+        212787,
+        212788,
+        212789,
+        212790,
+        212791,
+        212792,
+        212793,
+        212794,
+        212795,
+        212796,
+        212797,
+        212798,
+        212799,
+        212800,
+        212801
+      ],
+      "actualProjectedCorrectedMinimumM": 0.001539195270648383,
+      "actualProjectedOriginalMinimumM": 0.001539195270648383,
+      "actualRadialProjectedHalfWidthM": 0.011598636371408828
+    },
+    {
+      "actualFarHalfUnchanged": true,
+      "actualMaximumCorrectionM": 0.0016804282596428494,
+      "actualNewCenterShiftM": 0.0003761415306701111,
+      "actualOriginalRingIDs": [
+        212802,
+        212803,
+        212804,
+        212805,
+        212806,
+        212807,
+        212808,
+        212809,
+        212810,
+        212811,
+        212812,
+        212813,
+        212814,
+        212815,
+        212816,
+        212817,
+        212818,
+        212819,
+        212820,
+        212821,
+        212822,
+        212823
+      ],
+      "actualProjectedCorrectedMinimumM": 0.0008925973273798991,
+      "actualProjectedOriginalMinimumM": -0.0007878309202667537,
+      "actualRadialProjectedHalfWidthM": 0.015371574678893994
+    },
+    {
+      "actualFarHalfUnchanged": true,
+      "actualMaximumCorrectionM": 0.0006523294459734164,
+      "actualNewCenterShiftM": 0.00015762357543382564,
+      "actualOriginalRingIDs": [
+        6768,
+        6769,
+        6770,
+        6771,
+        6772,
+        6773,
+        6774,
+        6775,
+        6776,
+        6777,
+        6778,
+        6779,
+        6780,
+        6781,
+        6782,
+        6783,
+        6784,
+        6785,
+        6786,
+        6787,
+        6788,
+        6789,
+        6790,
+        6791
+      ],
+      "actualProjectedCorrectedMinimumM": 0.0008925973656975935,
+      "actualProjectedOriginalMinimumM": 0.00024026789340267926,
+      "actualRadialProjectedHalfWidthM": 0.016483358123515854
+    }
+  ],
+  "actualTargetSeparationM": 1e-06,
+  "held": false,
+  "kind": "Actual Copper f28 physically measured shared support plane separation of real root01/root02 nearby proximal walls. Source-only, original three other root corrections and f18 root01 qualification untouched.",
+  "nativeStarted": false,
+  "pins": [
+    "2dd3f6d074163e2e1cf62afdfee2b18cd063b256e37f1573779051275c957bc4",
+    "e58e441c500774108a58c5b54a2e4bf8401228641a5f0c504a9f4e4d7e173e4e",
+    "1050d236f77d320b64bc0a0dd14c6bc737d11e3979ff746dff31c37b6834799d",
+    "990613916a68a518c1c00f346b9a198c5f6d1764b76847ae44ed78877e28e68a",
+    "68c16f48ace935d3a9b4f26f7c9e819493124687148022e23e307acf03b30f26"
+  ]
+}

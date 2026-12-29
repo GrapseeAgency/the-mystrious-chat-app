@@ -1,0 +1,13 @@
+{
+  "actual_final_receipt_exists": false,
+  "actual_prior_completed_pair0_sha256": "1510c4d45831dfb516d56c45650ac106f998c77490044fe2b39787160da2ed6a",
+  "actual_prior_completed_pair1_sha256": "fc3a04e4b2a9326dd7346ee11661726b2f09c56c220ff6c32e60fdbdf24be950",
+  "actual_source_pair": [
+    313,
+    316
+  ],
+  "actual_source_sha256": "86b5abb84ae8544c77084601d392a630d0ebffcd82d6d45c67f6350fc1206723",
+  "actual_wall_cap_s": 100,
+  "exit": 124,
+  "scope": "Distinct analytic contact shortlist for large exposed source leaf pair hit stricter 100s cap before receipt. No accepted motion, previous 2 genuine younger separate-root corrections retained. No repeated same route."
+}

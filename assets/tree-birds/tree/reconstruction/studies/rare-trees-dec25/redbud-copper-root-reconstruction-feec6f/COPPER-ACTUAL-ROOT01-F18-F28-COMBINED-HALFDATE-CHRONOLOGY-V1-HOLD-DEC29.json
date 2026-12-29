@@ -1,0 +1,15 @@
+{
+  "actualFinalSourceSHA256": "009104d001a5c1fde7dce2535061e44c9025ad041dce33bcec77ca0b4b1e7073",
+  "actualFirstExit": 1,
+  "actualFirstStdout": [
+    "FAN 0 21 0",
+    "FAN 1 42 0"
+  ],
+  "actualResultFileExists": false,
+  "actualSecondExit": 124,
+  "actualSecondStdout": [
+    "FAN 0 21 0"
+  ],
+  "kind": "Actual root01 combined halfdate source original/corrected union computation prior serialization failure (both fans stdout 42 zero held), corrected serialization retry reached unchanged15s timeout fan0 only. No verified full result receipt; no promotion.",
+  "nativeStarted": false
+}

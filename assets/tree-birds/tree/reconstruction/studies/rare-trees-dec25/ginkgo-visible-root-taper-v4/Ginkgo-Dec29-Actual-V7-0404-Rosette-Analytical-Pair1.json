@@ -1,0 +1,207 @@
+{
+  "actual_analytical_prior_intersecting_face_pair_count": 17,
+  "actual_batch": 1,
+  "actual_candidate_attempt_rows": [
+    {
+      "actual_candidate_checks": [
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 16,
+          "actual_narrow_peer_pairs": 0,
+          "actual_narrow_wood_pairs": 22228,
+          "diag": 0
+        },
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 16,
+          "actual_narrow_peer_pairs": 0,
+          "actual_narrow_wood_pairs": 22228,
+          "diag": 1
+        }
+      ],
+      "actual_candidate_curve_sha256": null,
+      "actual_candidate_new_host": 55602,
+      "actual_rank_score": [
+        0,
+        0.0,
+        0.003019518472456137
+      ],
+      "actual_twist_degrees": 0.0,
+      "source_id": 2168
+    }
+  ],
+  "actual_candidate_geometry_ranking_rows": [
+    {
+      "actor": 2168,
+      "actual_pair_bound_overlap_volume_m3": 0.0,
+      "actual_source_centroid_movement_m": 0.003019518472456137,
+      "curve_angle": null,
+      "curve_axis": null,
+      "new_host": 55602,
+      "prior_contact_face_aabb_possible": 0,
+      "source_motion": "true distinct same-ring material seat",
+      "twist": 0.0
+    },
+    {
+      "actor": 2168,
+      "actual_pair_bound_overlap_volume_m3": 0.0,
+      "actual_source_centroid_movement_m": 0.0051976496217421364,
+      "curve_angle": null,
+      "curve_axis": null,
+      "new_host": 55596,
+      "prior_contact_face_aabb_possible": 0,
+      "source_motion": "true distinct same-ring material seat",
+      "twist": 0.0
+    },
+    {
+      "actor": 2168,
+      "actual_pair_bound_overlap_volume_m3": 4.786964298256908e-09,
+      "actual_source_centroid_movement_m": 0.0015582092841969907,
+      "curve_angle": null,
+      "curve_axis": null,
+      "new_host": 55599,
+      "prior_contact_face_aabb_possible": 0,
+      "source_motion": "true distinct same-ring material seat",
+      "twist": 0.0
+    }
+  ],
+  "actual_changed_source_rows": [
+    {
+      "actual_current_source_host": 55602,
+      "actual_current_source_world_bounds_m": [
+        [
+          0.48387330770492554,
+          0.1889829933643341,
+          1.325114130973816
+        ],
+        [
+          0.4845617115497589,
+          0.19100329279899597,
+          1.3276580572128296
+        ]
+      ],
+      "actual_current_world_sha256": "218e261457724546e264f7ffefffb150ab4c3fe99ff257dea827c36ae5bbcb6a",
+      "actual_donor_source_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+      "actual_final_checks": [
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 16,
+          "actual_narrow_peer_pairs": 0,
+          "actual_narrow_wood_pairs": 22228,
+          "diag": 0
+        },
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 16,
+          "actual_narrow_peer_pairs": 0,
+          "actual_narrow_wood_pairs": 22228,
+          "diag": 1
+        }
+      ],
+      "actual_original_donor_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+      "actual_original_source_actor": {
+        "age": 0.39722113851578805,
+        "branch": 208,
+        "host": 55602,
+        "index": 2168,
+        "kind": "leaf",
+        "phase": 0.15261251915295293,
+        "roll": -0.29160542666314954,
+        "scale": 0.9308990371272655,
+        "spin": 4.752635101629666,
+        "spur": 2080002,
+        "tilt": -0.7599649059983289,
+        "variant": 2
+      },
+      "actual_previous_source_host": 55600,
+      "actual_source_motion": "true distinct same-ring material seat",
+      "actual_source_rest_matrix": [
+        [
+          0.29412370388758163,
+          0.03473083712098001,
+          0.9551361242065587
+        ],
+        [
+          -0.819910119101791,
+          0.522720561938001,
+          0.2334750751615849
+        ],
+        [
+          -0.49116050676529105,
+          -0.8517963272285791,
+          0.18222067257577038
+        ]
+      ],
+      "actual_source_weight": 0.023837366756841748,
+      "actual_twist_degrees": 0.0,
+      "source_id": 2168
+    }
+  ],
+  "actual_current_source_lineage_sha256": "cb1c771a972569569084827e478a6d5d3e8c3ab290806f7fd5687859e75530f3",
+  "actual_durable_per_actor_source_checkpoints": [],
+  "actual_final_target_rows": [
+    {
+      "actual_final_wood_and_all_peer_rows": [
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 7,
+          "actual_narrow_peer_pairs": 3975,
+          "actual_narrow_wood_pairs": 96,
+          "diag": 0
+        },
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 7,
+          "actual_narrow_peer_pairs": 3975,
+          "actual_narrow_wood_pairs": 96,
+          "diag": 1
+        }
+      ],
+      "source_id": 2162
+    },
+    {
+      "actual_final_wood_and_all_peer_rows": [
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 16,
+          "actual_narrow_peer_pairs": 0,
+          "actual_narrow_wood_pairs": 22228,
+          "diag": 0
+        },
+        {
+          "actual_held_peer_pairs": {},
+          "actual_held_wood_pairs": [],
+          "actual_intentional_source_host_pairs": 16,
+          "actual_narrow_peer_pairs": 0,
+          "actual_narrow_wood_pairs": 22228,
+          "diag": 1
+        }
+      ],
+      "source_id": 2168
+    }
+  ],
+  "actual_held_rows": [],
+  "actual_previous_batch_sha256s": [
+    "1510c4d45831dfb516d56c45650ac106f998c77490044fe2b39787160da2ed6a"
+  ],
+  "actual_shared_material_root_diagnosis": true,
+  "actual_target_ids": [
+    2162,
+    2168
+  ],
+  "actual_target_prior_held_pairs": [
+    [
+      2162,
+      2168
+    ]
+  ],
+  "schema": "anuxeve.ginkgo.dec29.actual_v7_0404_rosette_peer_twist_batch",
+  "scope": "Current genuine source306 actors exact. Different analytic contact witness selection, only top3 fully checked. For two different original tiny short rosettes sharing one source host, true distinct same-ring cambial root sectors are selected. No previously accepted source seats changed. Only remaining peer-held original short actors receive actual progressively curved petiole with optional rigid material twist; same source seat/axis/root donor dimensions, rigid fan blade/vein size and original timing. All candidate and final actual source wood and all peer checks on both diagonals with original predicates. Prior three actual curved petiole donors remain exact unchanged. No native or full current aesthetics/lifecycle claim."
+}
