@@ -1,0 +1,67 @@
+{
+  "actual_full_source_sha256": "194f6e31a918b1aa9a6939b58602802d3dbab20fb43d59b74fdfdbb4edd7540a",
+  "current_global_architecture_hold": true,
+  "scope": "Actual broader graceful V271 architecture corrective physical petiole flex branch. V293 original schema hold preserved, exact 157 rigid leaf/arc-preserving corrective poses independently replayed full39108672-byte physical source; V301 exhaustive unchanged-pair carryover and all changed actor pairs source independently verified: 236 peer,252 wood fan held, zero introduced vsV271 but84 peer and100 wood fan introduced vs V260. This whole broader architecture still held from native. Full exact contact arrays replayed V303.",
+  "source_files": {
+    "maple-v303-actual-current-contact-compact.json": {
+      "bytes": 145694,
+      "sha256": "d259f2cbc62fb29b0c2e773b9eed221e176022daf638f69d0e5d3cca587d2eee"
+    },
+    "maple_actual_after_petiolar_flex_whole_contact_v301.py": {
+      "bytes": 8510,
+      "sha256": "e0500ff1f4a65714621af9eeda9af3b0c92d53c67d7a5185137aab3ea6a7d070"
+    },
+    "maple_actual_v2931_exact_corrective_body_replay_v302.py": {
+      "bytes": 4224,
+      "sha256": "d6040f7920d17caa5f76fab70bbef95c3adbd5e421d1b642de724ea0807a4245"
+    },
+    "maple_actual_v301_compact_full_current_contacts_v303.py": {
+      "bytes": 2451,
+      "sha256": "f24217894e1590e2024ca5f00f6448bd88de1c61376423f0b1d35429a59c0e70"
+    },
+    "maple_actual_whole_crown_petiolar_flex_correction_v293.py": {
+      "bytes": 9921,
+      "sha256": "769916287492211047d622641856a459d1560c6e2a0096a725fde162e0b34d46"
+    },
+    "maple_actual_whole_crown_petiolar_flex_correction_v2931.py": {
+      "bytes": 11715,
+      "sha256": "9569be413e0c157a6dff16e16aadf241123ba0444e1bb119740cc0655b0cc039"
+    },
+    "v293-proof/actual-complete-flex-correction-checkpoint.jsonl": {
+      "bytes": 23099,
+      "sha256": "96893c2046cc37cfb1a108fa97f870a655b75aeed20b8dc74f83f9209f172033"
+    },
+    "v293-proof/actual-held-flex-correction-checkpoint.jsonl": {
+      "bytes": 6602,
+      "sha256": "aa0d0187c5bd477812ff276d55f9a9c901eb5fa570b749aa5916dc18d27078f6"
+    },
+    "v2931-proof/actual-already-resolved-new-checkpoint.jsonl": {
+      "bytes": 576,
+      "sha256": "10131728541c891708d545a94df6241096de97aadad85fdbab3c8af95e75bd7a"
+    },
+    "v2931-proof/actual-complete-flex-correction-checkpoint.jsonl": {
+      "bytes": 86438,
+      "sha256": "b1423fceb7bd94a9b175628f5c4bff98162c01cd58eecf50dd1ac32775cf26fd"
+    },
+    "v2931-proof/actual-held-flex-correction-checkpoint.jsonl": {
+      "bytes": 20305,
+      "sha256": "0bfe71364bc95a5cec7e081c5a90f5d6dd70b6370057f6ab48b6aad5f1471c8c"
+    },
+    "v2931-proof/maple-v2931-whole-crown-petiole-flex-proof.json": {
+      "bytes": 88272,
+      "sha256": "9f7a79f88f1de1a4ddc535cb832231a61881f13e248fd9ea5a1c920221966506"
+    },
+    "v301-proof/maple-v301-full-corrected-architecture-contact-proof.json": {
+      "bytes": 963,
+      "sha256": "a0a57d2747ba8e651cfadb515b3692fc0db9d1026985c493ec4464e70cb4833e"
+    },
+    "v302-proof/maple-v302-exact-correction-replay-proof.json": {
+      "bytes": 208,
+      "sha256": "a50f8c3a37dc4a9b0e4665f5e0d6bae77737fcc5b53d102c5b61fc3bc7b4d3b7"
+    },
+    "v303-proof/proof.json": {
+      "bytes": 327,
+      "sha256": "31ec7e6fead6b7a0b9e14a20cf37824e82671277e330d22d685cc8b493a96901"
+    }
+  }
+}

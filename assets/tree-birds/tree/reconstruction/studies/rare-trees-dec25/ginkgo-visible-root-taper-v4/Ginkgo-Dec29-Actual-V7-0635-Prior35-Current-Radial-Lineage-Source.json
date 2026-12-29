@@ -1,0 +1,888 @@
+{
+  "actual_complete_current_camera": {
+    "actual_complete_normalized_screen_bounds_ppb": [
+      [
+        -823729190,
+        -778599610
+      ],
+      [
+        880000001,
+        776725517
+      ]
+    ],
+    "lens_mm": 52.0,
+    "location_m": [
+      8.91417539701454,
+      -11.912556093747177,
+      8.579717817831
+    ],
+    "sensor_height_mm": 36.0,
+    "target_m": [
+      -0.35443639755249023,
+      0.004230499267578125,
+      3.9454119205474854
+    ]
+  },
+  "actual_current_accepted_radial_material_source_rows": [
+    {
+      "actual_complete_current_contact_rows": [
+        {
+          "actual_intentional_host_contact": 7,
+          "actual_peer_held": {},
+          "actual_peer_pairs": 0,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 1433,
+          "diag": 0
+        },
+        {
+          "actual_intentional_host_contact": 7,
+          "actual_peer_held": {},
+          "actual_peer_pairs": 0,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 1240,
+          "diag": 1
+        }
+      ],
+      "actual_source_correction": {
+        "actual_donor_source_sha256": "d938499258ce605d29b6c89f562646a185fbdc525a8b06cdbc303af1cbea3100",
+        "actual_material_slope": 0.32,
+        "actual_material_twist": 0.0,
+        "actual_new_host": 18814,
+        "actual_new_rest": [
+          [
+            0.8377684408580409,
+            -0.4994342797448303,
+            0.22070215159361206
+          ],
+          [
+            0.5303501300052437,
+            0.8404397736464058,
+            -0.11130914821612467
+          ],
+          [
+            -0.12989526206027927,
+            0.21030070634436834,
+            0.96896895399458
+          ]
+        ],
+        "actual_new_source_world_bounds_m": [
+          [
+            0.6444111256336177,
+            0.23770446647646729,
+            2.17324153759686
+          ],
+          [
+            0.7079229848984614,
+            0.31962171850389065,
+            2.196731726320476
+          ]
+        ],
+        "actual_new_source_world_sha256": "cc8504eeaaa9e8feb290f4b4e83904292d653b2e572df7c86bc2995c6aaf57c7",
+        "actual_old_host": 18815,
+        "actual_original_birth": 0.26863696746485444,
+        "actual_original_phase": 0.6484162494045961,
+        "actual_same_original_ring": 4,
+        "actual_unchanged_weight": 0.9260379580854339,
+        "source_id": 10
+      },
+      "source_receipt_sha256": "2eb6e4f62c315d610973391d7b48f2bd8b23bb039ef6f206e5d1b84090fceebd"
+    },
+    {
+      "actual_complete_current_contact_rows": [
+        {
+          "actual_intentional_host_contact": 8,
+          "actual_peer_held": {},
+          "actual_peer_pairs": 2254,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 92,
+          "diag": 0
+        },
+        {
+          "actual_intentional_host_contact": 8,
+          "actual_peer_held": {},
+          "actual_peer_pairs": 2254,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 102,
+          "diag": 1
+        }
+      ],
+      "actual_source_correction": {
+        "actual_donor_source_sha256": "d938499258ce605d29b6c89f562646a185fbdc525a8b06cdbc303af1cbea3100",
+        "actual_material_slope": -0.65,
+        "actual_material_twist": 25.0,
+        "actual_new_host": 18898,
+        "actual_new_rest": [
+          [
+            0.4663168235110482,
+            -0.8839432586131054,
+            -0.034538900720938015
+          ],
+          [
+            0.8755140396326283,
+            0.4555789603878846,
+            0.16100614043585812
+          ],
+          [
+            -0.12658509595020626,
+            -0.10531916446848164,
+            0.986348866820933
+          ]
+        ],
+        "actual_new_source_world_bounds_m": [
+          [
+            0.9252804975120791,
+            0.42659290805045796,
+            2.351692606919889
+          ],
+          [
+            1.002619472318576,
+            0.48715125546562776,
+            2.3653781998189944
+          ]
+        ],
+        "actual_new_source_world_sha256": "3ffe17838150c500fa67af24212e8cf7fbcb5fd5e378d098973669b9b19627c9",
+        "actual_old_host": 18907,
+        "actual_original_birth": 0.28830895830171815,
+        "actual_original_phase": 0.6053480657896556,
+        "actual_same_original_ring": 10,
+        "actual_unchanged_weight": 0.8338914112462192,
+        "source_id": 15
+      },
+      "source_receipt_sha256": "5bfc5e660c3a30d52f9ff0aa4128a9edd6f34397bca669fb2d9367ba325f1647"
+    },
+    {
+      "actual_complete_current_contact_rows": [
+        {
+          "actual_intentional_host_contact": 13,
+          "actual_peer_held": {},
+          "actual_peer_pairs": 64,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 143,
+          "diag": 0
+        },
+        {
+          "actual_intentional_host_contact": 13,
+          "actual_peer_held": {},
+          "actual_peer_pairs": 64,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 163,
+          "diag": 1
+        }
+      ],
+      "actual_source_correction": {
+        "actual_donor_source_sha256": "0b418883575ca71ffdd0b491bbf28b22bd8ede58a3d0c06662072fd81b275994",
+        "actual_material_slope": 0.65,
+        "actual_material_twist": 0.0,
+        "actual_new_host": 18911,
+        "actual_new_rest": [
+          [
+            -0.9917933663535234,
+            0.12151819671618626,
+            -0.039739732309013086
+          ],
+          [
+            0.11831836487321179,
+            0.9901514980952577,
+            0.07483832810429292
+          ],
+          [
+            0.048442574156161725,
+            0.0695222172155244,
+            -0.9964035218336807
+          ]
+        ],
+        "actual_new_source_world_bounds_m": [
+          [
+            0.94544532732176,
+            0.43145761305965924,
+            2.3605399459981182
+          ],
+          [
+            1.0184388686988766,
+            0.5338395587560872,
+            2.3717300700516253
+          ]
+        ],
+        "actual_new_source_world_sha256": "14c0bb94370056b1b7817fd7a8dd0684cb3a01a73075a5f67da8fb688edb9d63",
+        "actual_old_host": 18908,
+        "actual_original_birth": 0.28830895830171815,
+        "actual_original_phase": 0.8591295026015149,
+        "actual_same_original_ring": 10,
+        "actual_unchanged_weight": 0.9060104005433786,
+        "source_id": 17
+      },
+      "source_receipt_sha256": "b61adca25b46a2f5dbb65abdcae82f81599363527a2eed1107a5c70fcd9c093c"
+    },
+    {
+      "actual_complete_current_contact_rows": [
+        {
+          "actual_intentional_host_contact": 8,
+          "actual_peer_held": {},
+          "actual_peer_pairs": 0,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 53,
+          "diag": 0
+        },
+        {
+          "actual_intentional_host_contact": 8,
+          "actual_peer_held": {},
+          "actual_peer_pairs": 0,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 53,
+          "diag": 1
+        }
+      ],
+      "actual_source_correction": {
+        "actual_donor_source_sha256": "d938499258ce605d29b6c89f562646a185fbdc525a8b06cdbc303af1cbea3100",
+        "actual_material_slope": 0.65,
+        "actual_material_twist": 25.0,
+        "actual_new_host": 19036,
+        "actual_new_rest": [
+          [
+            -0.3601725861815956,
+            0.930728117178955,
+            -0.06341040967993998
+          ],
+          [
+            0.04148324591124936,
+            -0.05192609770088509,
+            -0.9977889660074537
+          ],
+          [
+            -0.9319629008023482,
+            -0.36200670196845086,
+            -0.019907266462201968
+          ]
+        ],
+        "actual_new_source_world_bounds_m": [
+          [
+            0.90646674121764,
+            -0.33854240409839076,
+            2.1426885939187503
+          ],
+          [
+            1.0003644478234157,
+            -0.3246184344759937,
+            2.218048392488872
+          ]
+        ],
+        "actual_new_source_world_sha256": "31934ebac672981c2d487688efedd253c1ee1c0a5786492dddaa24d6dd5e6757",
+        "actual_old_host": 19025,
+        "actual_original_birth": 0.28137448279799904,
+        "actual_original_phase": 0.08406233864352852,
+        "actual_same_original_ring": 4,
+        "actual_unchanged_weight": 0.991396512628859,
+        "source_id": 23
+      },
+      "source_receipt_sha256": "cdfc25545188204fab5c9e0d258a76c9f1757292a3aaed0d367eaf6c56d76d0e"
+    },
+    {
+      "actual_complete_current_contact_rows": [
+        {
+          "actual_intentional_host_contact": 9,
+          "actual_peer_held": {},
+          "actual_peer_pairs": 0,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 87,
+          "diag": 0
+        },
+        {
+          "actual_intentional_host_contact": 9,
+          "actual_peer_held": {},
+          "actual_peer_pairs": 0,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 87,
+          "diag": 1
+        }
+      ],
+      "actual_source_correction": {
+        "actual_donor_source_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+        "actual_material_slope": -0.65,
+        "actual_material_twist": 25.0,
+        "actual_new_host": 19064,
+        "actual_new_rest": [
+          [
+            -0.14111197870011827,
+            0.07821761344738153,
+            -0.9868988876343583
+          ],
+          [
+            0.8761741108269214,
+            0.4739458472798139,
+            -0.08771693885944791
+          ],
+          [
+            0.46087561986287606,
+            -0.8770731661570863,
+            -0.13541168421962196
+          ]
+        ],
+        "actual_new_source_world_bounds_m": [
+          [
+            1.0052883602975278,
+            -0.39637313569644805,
+            2.1611618275670885
+          ],
+          [
+            1.0233092900481413,
+            -0.3105139370821852,
+            2.2713937067903847
+          ]
+        ],
+        "actual_new_source_world_sha256": "8f88397c3c7679a7b2b68525beebf1442f5c5319529d2c8d8b960100421d5cc4",
+        "actual_old_host": 19057,
+        "actual_original_birth": 0.2957103818221519,
+        "actual_original_phase": 0.1272255842018608,
+        "actual_same_original_ring": 6,
+        "actual_unchanged_weight": 1.0042647793688302,
+        "source_id": 27
+      },
+      "source_receipt_sha256": "659bb1a522ffde9d6a1f8b4f78ac6a5d942352f2f708020d5ad8516cf0016188"
+    },
+    {
+      "actual_complete_current_contact_rows": [
+        {
+          "actual_intentional_host_contact": 10,
+          "actual_peer_held": {},
+          "actual_peer_pairs": 0,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 65,
+          "diag": 0
+        },
+        {
+          "actual_intentional_host_contact": 10,
+          "actual_peer_held": {},
+          "actual_peer_pairs": 0,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 65,
+          "diag": 1
+        }
+      ],
+      "actual_source_correction": {
+        "actual_donor_source_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+        "actual_material_slope": -0.65,
+        "actual_material_twist": -25.0,
+        "actual_new_host": 19331,
+        "actual_new_rest": [
+          [
+            -0.5210890790419549,
+            -0.8347644841691721,
+            -0.17786069738135807
+          ],
+          [
+            0.08407781522475365,
+            0.15717055222666973,
+            -0.9839859442592638
+          ],
+          [
+            0.8493509832161491,
+            -0.5276984683344642,
+            -0.0117146842561483
+          ]
+        ],
+        "actual_new_source_world_bounds_m": [
+          [
+            1.2055610695621908,
+            0.352130495810129,
+            2.18195070170564
+          ],
+          [
+            1.3143455935060124,
+            0.37441710959344743,
+            2.2713954209191782
+          ]
+        ],
+        "actual_new_source_world_sha256": "ea22d1f5b1753bcc7431aa942ce26141cb721557f185127ea3e96efdb71cb460",
+        "actual_old_host": 19323,
+        "actual_original_birth": 0.3522006883127963,
+        "actual_original_phase": 0.5389146559730332,
+        "actual_same_original_ring": 10,
+        "actual_unchanged_weight": 1.0292049759576571,
+        "source_id": 39
+      },
+      "source_receipt_sha256": "e1bdcbb065495b9a39fd76cce9e6961930a1b50ea38a604ce390ba3ae57a0a08"
+    },
+    {
+      "actual_complete_current_contact_rows": [
+        {
+          "actual_intentional_host_contact": 11,
+          "actual_peer_held": {},
+          "actual_peer_pairs": 0,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 80,
+          "diag": 0
+        },
+        {
+          "actual_intentional_host_contact": 11,
+          "actual_peer_held": {},
+          "actual_peer_pairs": 0,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 87,
+          "diag": 1
+        }
+      ],
+      "actual_source_correction": {
+        "actual_donor_source_sha256": "a774fb02f9599afd68cc5d09521679813a4050abeea266588723ca85112c442f",
+        "actual_material_slope": -0.65,
+        "actual_material_twist": -55.0,
+        "actual_new_host": 19537,
+        "actual_new_rest": [
+          [
+            -0.7823099584544969,
+            -0.5735875200822012,
+            -0.24287545308011937
+          ],
+          [
+            0.52111889994993,
+            -0.389096333445435,
+            -0.7596309205227839
+          ],
+          [
+            0.34121286760305025,
+            -0.7208338228088834,
+            0.6033012339427409
+          ]
+        ],
+        "actual_new_source_world_bounds_m": [
+          [
+            1.3008817708287157,
+            -0.5447541985483555,
+            2.3034487376739237
+          ],
+          [
+            1.377746870424307,
+            -0.4795151480667418,
+            2.384749959149529
+          ]
+        ],
+        "actual_new_source_world_sha256": "8a2f9447423671e86e9824608d2d095d381684573a2419355bce016a17356ca7",
+        "actual_old_host": 19540,
+        "actual_original_birth": 0.4066257149046716,
+        "actual_original_phase": 0.8388613248467345,
+        "actual_same_original_ring": 10,
+        "actual_unchanged_weight": 0.8962032710428458,
+        "source_id": 48
+      },
+      "source_receipt_sha256": "67b87c16551387bb1867cf39a5ed1bff62c08d974e80b60d3b4a550654ea6315"
+    },
+    {
+      "actual_complete_current_contact_rows": [
+        {
+          "actual_intentional_host_contact": 7,
+          "actual_peer_held": {},
+          "actual_peer_pairs": 0,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 71,
+          "diag": 0
+        },
+        {
+          "actual_intentional_host_contact": 7,
+          "actual_peer_held": {},
+          "actual_peer_pairs": 0,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 71,
+          "diag": 1
+        }
+      ],
+      "actual_source_correction": {
+        "actual_donor_source_sha256": "d938499258ce605d29b6c89f562646a185fbdc525a8b06cdbc303af1cbea3100",
+        "actual_material_slope": 0.0,
+        "actual_material_twist": -55.0,
+        "actual_new_host": 19665,
+        "actual_new_rest": [
+          [
+            -0.2637881628759168,
+            0.17272198530220859,
+            -0.9489904746201685
+          ],
+          [
+            0.8136724868645666,
+            0.5682148598382507,
+            -0.12275568084055913
+          ],
+          [
+            0.5180278846222286,
+            -0.8045489350264909,
+            -0.2904274813125619
+          ]
+        ],
+        "actual_new_source_world_bounds_m": [
+          [
+            1.287240765302732,
+            0.2080876606487711,
+            2.3515504881988614
+          ],
+          [
+            1.3114494885577848,
+            0.280546157309456,
+            2.4356903690911165
+          ]
+        ],
+        "actual_new_source_world_sha256": "70148da63edac677384d58ec2c1a589a887e2779e9716434203f0b90920e054d",
+        "actual_old_host": 19661,
+        "actual_original_birth": 0.3367564506172111,
+        "actual_original_phase": 0.6888026768264119,
+        "actual_same_original_ring": 4,
+        "actual_unchanged_weight": 0.9710421275129552,
+        "source_id": 53
+      },
+      "source_receipt_sha256": "292a1593bbe275ff068ac380d45e59f2a3945c24edc0ac10e107b8444690c68d"
+    }
+  ],
+  "actual_current_contact_qualified_ids": [
+    10,
+    11,
+    12,
+    13,
+    15,
+    17,
+    20,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    30,
+    31,
+    32,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    48,
+    53,
+    2253
+  ],
+  "actual_current_failed_candidate_rows": [
+    {
+      "source_id": 16,
+      "source_receipt_sha256": "dba3de6d935581ee4b1089d7aad2459d9c2a06b8468da226c40f073af08939a0"
+    },
+    {
+      "source_id": 18,
+      "source_receipt_sha256": "40713e76dad049e340041cf728e4278cbc92f71ed2517a401b04200c33a5ee10"
+    },
+    {
+      "source_id": 24,
+      "source_receipt_sha256": "108376dd661d6eb603deda4a1eb7a4ec4802a4a3a11abf0f2203f7a59b886db7"
+    },
+    {
+      "source_id": 29,
+      "source_receipt_sha256": "977eb4ae752596254b15bcc429de04ec4bbf5159e837e0406b2bd5845f36baaa"
+    }
+  ],
+  "actual_current_original_known_peer_holds": [
+    [
+      10,
+      59708
+    ],
+    [
+      15,
+      2257
+    ],
+    [
+      15,
+      78398
+    ],
+    [
+      16,
+      78385
+    ],
+    [
+      17,
+      2257
+    ],
+    [
+      18,
+      2252
+    ],
+    [
+      18,
+      57218
+    ],
+    [
+      18,
+      78395
+    ],
+    [
+      18,
+      78401
+    ],
+    [
+      23,
+      59779
+    ],
+    [
+      27,
+      59856
+    ],
+    [
+      39,
+      13166
+    ],
+    [
+      48,
+      21670
+    ],
+    [
+      53,
+      60563
+    ]
+  ],
+  "actual_current_original_known_wood_holds": [
+    10,
+    18,
+    24,
+    27,
+    29,
+    39
+  ],
+  "actual_current_packed_wood_source_sha256": "ee82521454c7130ba05d4c3d8e5162bafdfe0631776d1244a408e05037489050",
+  "actual_current_prior35_raw_audit_rows": [
+    {
+      "actual_peer_held_pairs": [
+        [
+          10,
+          59708
+        ],
+        [
+          15,
+          2257
+        ],
+        [
+          15,
+          78398
+        ]
+      ],
+      "actual_source_ids": [
+        10,
+        11,
+        12,
+        13,
+        15
+      ],
+      "actual_source_receipt_sha256s": [
+        "0c054cb61951281b615534dd1d4270953b45fd874433d843d05642eded7fd2a7",
+        "49cc7451a70afdc55b13f78f78af455c511bb30036486955e6e37b9acdf670c4"
+      ],
+      "actual_wood_held_ids": [
+        10
+      ],
+      "partition": 0
+    },
+    {
+      "actual_peer_held_pairs": [
+        [
+          16,
+          78385
+        ],
+        [
+          17,
+          2257
+        ],
+        [
+          18,
+          2252
+        ],
+        [
+          18,
+          57218
+        ],
+        [
+          18,
+          78395
+        ],
+        [
+          18,
+          78401
+        ]
+      ],
+      "actual_source_ids": [
+        16,
+        17,
+        18,
+        20,
+        21
+      ],
+      "actual_source_receipt_sha256s": [
+        "c30cefb45773f49dfa436ee31679716a29cd42e53e77fe64537cc601409921c1",
+        "271f2aa26ba014046c25e596176dfad593e4218f227ba3fb9e5f0418e78f4f66"
+      ],
+      "actual_wood_held_ids": [
+        18
+      ],
+      "partition": 1
+    },
+    {
+      "actual_peer_held_pairs": [
+        [
+          23,
+          59779
+        ]
+      ],
+      "actual_source_ids": [
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "actual_source_receipt_sha256s": [
+        "eab5cdccdbb67a44b3ca9b0420d563dd078db0ddfda163ebf9caca2a340dc4c0",
+        "47ceabdf5545ff5630fe7f055d557e1392547714e91b79bf020a0aec3983134d"
+      ],
+      "actual_wood_held_ids": [
+        24
+      ],
+      "partition": 2
+    },
+    {
+      "actual_peer_held_pairs": [
+        [
+          27,
+          59856
+        ]
+      ],
+      "actual_source_ids": [
+        27,
+        29,
+        30,
+        31,
+        32
+      ],
+      "actual_source_receipt_sha256s": [
+        "c54d69a28e99a3c0354647dd5e99cf87847c1733dc14ca777fb894f3d1e1ba50",
+        "a85ca627118483b5c55c7af5147f086ef2cd675c26c9951d5e4426ebc482bbc1"
+      ],
+      "actual_wood_held_ids": [
+        27,
+        29
+      ],
+      "partition": 3
+    },
+    {
+      "actual_peer_held_pairs": [],
+      "actual_source_ids": [
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "actual_source_receipt_sha256s": [
+        "ab99a1d17ace56157180b18f6cc6d266a12919fa579e1b98d1b8fa099e52670b",
+        "92dc7752a1f136b1b508f0bdb32c471fe6bb9c62d24d53382e0e61c59e12a67f"
+      ],
+      "actual_wood_held_ids": [],
+      "partition": 4
+    },
+    {
+      "actual_peer_held_pairs": [
+        [
+          39,
+          13166
+        ]
+      ],
+      "actual_source_ids": [
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "actual_source_receipt_sha256s": [
+        "a594493d775b84135cff434d0260dff2d0065d8a721ac808b5624d297a12c322",
+        "31201106951d9a8fae3bd65aabad75888362d8ff597883ef158fd17e843b00e6"
+      ],
+      "actual_wood_held_ids": [
+        39
+      ],
+      "partition": 5
+    },
+    {
+      "actual_peer_held_pairs": [
+        [
+          48,
+          21670
+        ],
+        [
+          53,
+          60563
+        ]
+      ],
+      "actual_source_ids": [
+        44,
+        45,
+        48,
+        53,
+        2253
+      ],
+      "actual_source_receipt_sha256s": [
+        "1e03a57b3e73624cf870a9098333272248cfd2412859878bcc8938940a748393",
+        "30e88f1d9ddac11b0de306475a08f992d820646280282bdb4d522b04e7340c19"
+      ],
+      "actual_wood_held_ids": [],
+      "partition": 6
+    }
+  ],
+  "actual_current_remaining_peer_holds": [
+    [
+      16,
+      78385
+    ],
+    [
+      18,
+      2252
+    ],
+    [
+      18,
+      57218
+    ],
+    [
+      18,
+      78395
+    ],
+    [
+      18,
+      78401
+    ]
+  ],
+  "actual_current_remaining_scoped_held_ids": [
+    16,
+    18,
+    24,
+    29
+  ],
+  "actual_current_remaining_wood_holds": [
+    18,
+    24,
+    29
+  ],
+  "actual_full_current_source_bounds_m": [
+    [
+      -3.4381237030029297,
+      -2.7745654582977295,
+      -0.1726222187280655
+    ],
+    [
+      2.729250907897949,
+      2.7830264568328857,
+      8.063446044921875
+    ]
+  ],
+  "actual_original_full_actor_bank_sha256": "bf4a314318f56f53a5f2c2350c79ae965b4d6d60969f1174e4346b65adbfa95b",
+  "actual_original_full_actor_count": 8041,
+  "actual_preserved_other_original_actor_count": 8033,
+  "actual_previous_0576_prior35_source_sha256": "faac2c6ad9797378d247efeea48ff871d4b139f9b8120253dd6cf64891c9e8e0",
+  "schema": "anuxeve.ginkgo.actual.0635.prior35.current_radial_lineage_compact",
+  "scope": "Compact material correction layer on all 8041 exact original current actor records. Only explicitly physically qualified actual same-ring radial rests altered; all other actors and all known holds retained. Scope current 35 later material actors vs all current peers; no full global contact, native or production acceptance."
+}
