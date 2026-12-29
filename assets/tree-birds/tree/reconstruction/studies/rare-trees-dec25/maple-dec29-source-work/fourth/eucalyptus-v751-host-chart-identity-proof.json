@@ -1,0 +1,126 @@
+{
+  "actual_source_identity_rows": [
+    {
+      "actual_edge_ratio": [
+        1.0,
+        1.0
+      ],
+      "actual_mapped_f32_sha256": "4c8e24d2aef584873d7c54b24bb6be36f7e3f156c730872c9c148fbc8d690e95",
+      "actual_mapped_f64_sha256": "82505ea3a6e59f3698a4b68cfeeaefa925c9c79cc40c7e2501b751386c87d074",
+      "actual_max_chart_seat_discrepancy_m": 0.0,
+      "actual_max_paper_vertex_transport_m": 0.0,
+      "actual_min_transported_triangle_dot": 0.9999999999999993,
+      "actual_native_host_sha256": "94141edfddaa200d1d5d7ff36fc4c6ee3aa43a7838405b1cd42c0b585368bff0",
+      "actual_original_host_chart_vertex_count": 275,
+      "actual_paired_thickness_error_m": 0.0,
+      "actual_source_host_sha256": "94141edfddaa200d1d5d7ff36fc4c6ee3aa43a7838405b1cd42c0b585368bff0",
+      "id": 3000000,
+      "identical_host_identity_max_error_m": 0.0
+    },
+    {
+      "actual_edge_ratio": [
+        1.0,
+        1.0
+      ],
+      "actual_mapped_f32_sha256": "cc981dabfcbf63dd4989c60efe40061ce3ac04c1002dfe3a6eab9f9290755b12",
+      "actual_mapped_f64_sha256": "994051a554ca65d1641fba717028c902b7a7018a770a1e9b77d3ecf7a60adb85",
+      "actual_max_chart_seat_discrepancy_m": 0.0,
+      "actual_max_paper_vertex_transport_m": 0.0,
+      "actual_min_transported_triangle_dot": 0.9999999999999993,
+      "actual_native_host_sha256": "94141edfddaa200d1d5d7ff36fc4c6ee3aa43a7838405b1cd42c0b585368bff0",
+      "actual_original_host_chart_vertex_count": 275,
+      "actual_paired_thickness_error_m": 0.0,
+      "actual_source_host_sha256": "94141edfddaa200d1d5d7ff36fc4c6ee3aa43a7838405b1cd42c0b585368bff0",
+      "id": 3001000,
+      "identical_host_identity_max_error_m": 0.0
+    },
+    {
+      "actual_edge_ratio": [
+        1.0,
+        1.0
+      ],
+      "actual_mapped_f32_sha256": "366568e09cf54f9d158165f2f36bfdd40b3b1c6a7db3fd24a5ef7476cb1dbd8e",
+      "actual_mapped_f64_sha256": "25597430655184f7451611b94decab887cef58790c57ef4f212f0f983f1c8b38",
+      "actual_max_chart_seat_discrepancy_m": 0.0,
+      "actual_max_paper_vertex_transport_m": 0.0,
+      "actual_min_transported_triangle_dot": 0.9999999999999993,
+      "actual_native_host_sha256": "94141edfddaa200d1d5d7ff36fc4c6ee3aa43a7838405b1cd42c0b585368bff0",
+      "actual_original_host_chart_vertex_count": 275,
+      "actual_paired_thickness_error_m": 0.0,
+      "actual_source_host_sha256": "94141edfddaa200d1d5d7ff36fc4c6ee3aa43a7838405b1cd42c0b585368bff0",
+      "id": 3001001,
+      "identical_host_identity_max_error_m": 0.0
+    },
+    {
+      "actual_edge_ratio": [
+        1.0,
+        1.0
+      ],
+      "actual_mapped_f32_sha256": "69326b3393717d636656245cbecb4c798b384a977568809f2a8c8edbbcaa29c2",
+      "actual_mapped_f64_sha256": "cfb07ff448f845120c4573cf62dc2e34dd90b024c0e0f0b8b17c865cf9cd6167",
+      "actual_max_chart_seat_discrepancy_m": 0.0,
+      "actual_max_paper_vertex_transport_m": 0.0,
+      "actual_min_transported_triangle_dot": 0.9999999999999992,
+      "actual_native_host_sha256": "94141edfddaa200d1d5d7ff36fc4c6ee3aa43a7838405b1cd42c0b585368bff0",
+      "actual_original_host_chart_vertex_count": 275,
+      "actual_paired_thickness_error_m": 0.0,
+      "actual_source_host_sha256": "94141edfddaa200d1d5d7ff36fc4c6ee3aa43a7838405b1cd42c0b585368bff0",
+      "id": 3001002,
+      "identical_host_identity_max_error_m": 0.0
+    },
+    {
+      "actual_edge_ratio": [
+        0.9999999999999954,
+        1.0000000000000002
+      ],
+      "actual_mapped_f32_sha256": "81b572f5f7f94f05d5866a166d8acd47f37601a7313a44a86d37976404865da6",
+      "actual_mapped_f64_sha256": "33aa8d6f579bc13b0775a29086752b19cb0b598e92e07557a3f1f66a62ae89a9",
+      "actual_max_chart_seat_discrepancy_m": 0.0,
+      "actual_max_paper_vertex_transport_m": 5.204170427930421e-18,
+      "actual_min_transported_triangle_dot": 0.9999999999999993,
+      "actual_native_host_sha256": "94141edfddaa200d1d5d7ff36fc4c6ee3aa43a7838405b1cd42c0b585368bff0",
+      "actual_original_host_chart_vertex_count": 275,
+      "actual_paired_thickness_error_m": 1.734723475976807e-18,
+      "actual_source_host_sha256": "94141edfddaa200d1d5d7ff36fc4c6ee3aa43a7838405b1cd42c0b585368bff0",
+      "id": 3001003,
+      "identical_host_identity_max_error_m": 5.204170427930421e-18
+    },
+    {
+      "actual_edge_ratio": [
+        1.0,
+        1.0
+      ],
+      "actual_mapped_f32_sha256": "b37aad9a83d2d708ab4a0873b2f50cf82f5874ef816187d8812ed67087f94334",
+      "actual_mapped_f64_sha256": "cea9bc70629e554960031396d0676a1fa438b07dc6433f1c20f039041941b848",
+      "actual_max_chart_seat_discrepancy_m": 0.0,
+      "actual_max_paper_vertex_transport_m": 0.0,
+      "actual_min_transported_triangle_dot": 0.9999999999999996,
+      "actual_native_host_sha256": "94141edfddaa200d1d5d7ff36fc4c6ee3aa43a7838405b1cd42c0b585368bff0",
+      "actual_original_host_chart_vertex_count": 275,
+      "actual_paired_thickness_error_m": 0.0,
+      "actual_source_host_sha256": "94141edfddaa200d1d5d7ff36fc4c6ee3aa43a7838405b1cd42c0b585368bff0",
+      "id": 3001004,
+      "identical_host_identity_max_error_m": 0.0
+    },
+    {
+      "actual_edge_ratio": [
+        1.0,
+        1.0
+      ],
+      "actual_mapped_f32_sha256": "dbb342a9ce418fdc7b2207225ca34ea9adaa41ac2ae1a39c958d197a43ff0ace",
+      "actual_mapped_f64_sha256": "8ddc5fb25bbd398fa65a97a7f34f97668fdd9ff91df53e1df47a77b6236e1bec",
+      "actual_max_chart_seat_discrepancy_m": 0.0,
+      "actual_max_paper_vertex_transport_m": 0.0,
+      "actual_min_transported_triangle_dot": 0.9999999999999993,
+      "actual_native_host_sha256": "94141edfddaa200d1d5d7ff36fc4c6ee3aa43a7838405b1cd42c0b585368bff0",
+      "actual_original_host_chart_vertex_count": 275,
+      "actual_paired_thickness_error_m": 0.0,
+      "actual_source_host_sha256": "94141edfddaa200d1d5d7ff36fc4c6ee3aa43a7838405b1cd42c0b585368bff0",
+      "id": 3001005,
+      "identical_host_identity_max_error_m": 0.0
+    }
+  ],
+  "native_host_prior_sha256": "a94ada5dda099cc4f866127f5dc662c93338d0800cb4df72055c6bcaf6fb40dc",
+  "scope": "Pure physical mapping identity check all seven source sheets; exact actual native host hash differs, local native coordinate values not available outside root; no new native contact claim.",
+  "source_host_sha256": "94141edfddaa200d1d5d7ff36fc4c6ee3aa43a7838405b1cd42c0b585368bff0"
+}

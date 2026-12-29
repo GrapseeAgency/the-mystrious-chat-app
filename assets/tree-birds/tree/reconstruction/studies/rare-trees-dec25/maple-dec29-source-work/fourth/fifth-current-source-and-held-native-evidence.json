@@ -1,0 +1,12 @@
+{
+  "eucalyptus_V749_actual_native_host_contact_held": true,
+  "eucalyptus_V749_author_held_log": "8f51062c48963baede4da0f3943b0ac43088cc41df4b0d54d2f2bbbf8eb7b733",
+  "eucalyptus_V750_inverse_station_schema_held": true,
+  "eucalyptus_v751_parent_actual_native_host_sha256": "a94ada5dda099cc4f866127f5dc662c93338d0800cb4df72055c6bcaf6fb40dc",
+  "eucalyptus_v751_pure_source_host_sha256": "94141edfddaa200d1d5d7ff36fc4c6ee3aa43a7838405b1cd42c0b585368bff0",
+  "maple_V203_prior_written_source_serializer_held": true,
+  "maple_V204_author_path_held_log": "d4a9917cf26ae27e7b93bc99249540b90ed269e3f41bbeb01a66db5c57e41f30",
+  "maple_prior_exact_actual_stock_path": "actual-stock.json",
+  "maple_prior_exact_actual_stock_sha256": "4534cecb8801e829d342c6846da2b226964d58605058bd64e39eedda23b28420",
+  "scope": "Exact actual native holds and source initial serializer/schema failures retained; distinct corrections root-only."
+}

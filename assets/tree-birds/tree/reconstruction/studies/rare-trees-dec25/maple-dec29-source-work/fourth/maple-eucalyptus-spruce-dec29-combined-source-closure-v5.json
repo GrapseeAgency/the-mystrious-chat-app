@@ -1,0 +1,360 @@
+{
+  "files": [
+    {
+      "bytes": 6266,
+      "path": "eucalyptus-v751-host-chart-identity-proof.json",
+      "sha256": "637ef75e465b0019f4610d99924555616dbfa8bd5761c8a3b68d708cc10f1de7"
+    },
+    {
+      "bytes": 6993,
+      "path": "eucalyptus_actual_age_edge_continuity_v745.py",
+      "sha256": "c6b60e229dd48605a084c7563f7ac9db9b2f2e9a7a50a37cc92d16806748ab3e"
+    },
+    {
+      "bytes": 14844,
+      "path": "eucalyptus_actual_older_cohort_longitudinal_runs_v748.py",
+      "sha256": "6deab406ea6d417ba1e14cc4f333cb6d5bfc947fc3eae5f70e59eb76dc2a52f2"
+    },
+    {
+      "bytes": 4631,
+      "path": "eucalyptus_actual_paper_host_chart_transport_v751.py",
+      "sha256": "2ea641f5fd3d5216404361e2a3faa2894fec8c763bb9501fc260137f0ee6ebe8"
+    },
+    {
+      "bytes": 6989,
+      "path": "eucalyptus_actual_successor_unfolding_v744.py",
+      "sha256": "3fae6cff039bb8e0a95977ea6e63ecae86c6fc54bf52467fe753999005d66a27"
+    },
+    {
+      "bytes": 6496,
+      "path": "eucalyptus_actual_support_gated_season_v750.py",
+      "sha256": "625cd70722ebeabafb54e627ac178869c828749f8ebee552d4be005b87bd3337"
+    },
+    {
+      "bytes": 6479,
+      "path": "eucalyptus_actual_support_gated_season_v7501.py",
+      "sha256": "24c3e99a205a4225193933c102528c6008cce08be0b4fa7ee89f77f37fd670c9"
+    },
+    {
+      "bytes": 13033,
+      "path": "eucalyptus_actual_wide_cohort_peeling_v746.py",
+      "sha256": "44abf836ec43a5ed29719c26196bee59877c6ceed98207fc8e9700f706c412e4"
+    },
+    {
+      "bytes": 13379,
+      "path": "eucalyptus_actual_wide_cohort_peeling_v7461.py",
+      "sha256": "629f1c051c5d5abda3dc470070162207a7676524609a6ffa3cbbe558ccf56e4e"
+    },
+    {
+      "bytes": 13749,
+      "path": "eucalyptus_actual_wide_cohort_peeling_v7462.py",
+      "sha256": "2b3e599e59a1ec6786b973f1fbd8f1da763de0b436092b65c6496a155174e086"
+    },
+    {
+      "bytes": 13888,
+      "path": "eucalyptus_actual_wide_cohort_peeling_v7463.py",
+      "sha256": "b9cc798e6d4ffa75dd04e72ed22726edca24b4dcb3deaef0f2f30e6e34c67dac"
+    },
+    {
+      "bytes": 922,
+      "path": "fifth-current-source-and-held-native-evidence.json",
+      "sha256": "a491674f89780083c56b1a4591f35b469c03de4a736d91802ab8235bdb14922e"
+    },
+    {
+      "bytes": 1678,
+      "path": "fourth-original-holds-and-actual-native-evidence.json",
+      "sha256": "36653423433b10a871533a56b1cdad0008837eb494bba3a477d5d3de41479488"
+    },
+    {
+      "bytes": 7593,
+      "path": "maple_actual_layered_crown_payload_v206.py",
+      "sha256": "aa541b95703ad32aebe72ca4d78b0762e7e856a449b9f18ad54d736237ea9981"
+    },
+    {
+      "bytes": 9165,
+      "path": "maple_actual_mature_crown_exposure_and_phenology_v199.py",
+      "sha256": "aa9c528e5bd69476018ea7aa2d268107294ea1965f486f37000dc633f42b6aea"
+    },
+    {
+      "bytes": 9363,
+      "path": "maple_actual_mature_crown_exposure_and_phenology_v1991.py",
+      "sha256": "d31a6bf55bb393cb4e3df73f9c619fd0a93de83b206770b6333c8df30298ce13"
+    },
+    {
+      "bytes": 8357,
+      "path": "maple_actual_mature_habitat_v202.py",
+      "sha256": "74a1a879d5a9871b9b1f35841cfa5b74be090338ab8d8b60904a4815c915e801"
+    },
+    {
+      "bytes": 8685,
+      "path": "maple_actual_mature_more_complete_payload_v204.py",
+      "sha256": "af3e71372a971025bc70af10d87dd44a238ebf6fc6ebfaf50d0d2608e92db109"
+    },
+    {
+      "bytes": 8368,
+      "path": "maple_actual_new_terminal_leaf_pairs_v201.py",
+      "sha256": "e834e975971bbd35fc30722ac9a5aa301e580c29a7a44effe7d80e03f14c5e35"
+    },
+    {
+      "bytes": 9212,
+      "path": "maple_actual_opposed_branchlet_foliage_v205.py",
+      "sha256": "4c96be4904c9c5c77c32658adc09dc876daa8044c59251a261753159bce2e718"
+    },
+    {
+      "bytes": 12268,
+      "path": "maple_actual_opposed_secondary_branchlets_v203.py",
+      "sha256": "b5ac83f2f58ea36be56f7056c3c102aa988a7c57861f7aa350be51858e65ca62"
+    },
+    {
+      "bytes": 12904,
+      "path": "maple_actual_polar_collared_opposed_branchlets_v2032.py",
+      "sha256": "9d3f295167572a1e13e2db1f0e4c42928fbcc14ebd588996ee0500747f59fa35"
+    },
+    {
+      "bytes": 11240,
+      "path": "maple_actual_terminal_renewal_v200.py",
+      "sha256": "fa53ee36613b64dbddbdb24f9507b92d317c6728bde3531cfcc625fe78cfca61"
+    },
+    {
+      "bytes": 6527,
+      "path": "maple_v2031_actual_written_branch_readback.py",
+      "sha256": "ef9a8257d554fd7e0f036e65e0fb807604c68f3ab453f89b59da2361b52b85c7"
+    },
+    {
+      "bytes": 16034,
+      "path": "native_eucalyptus_v747_age_and_paper_source.py",
+      "sha256": "52220608428325cb47d043b1929d9083c741bc2a0732c7d35ca4e28d9c296a33"
+    },
+    {
+      "bytes": 17178,
+      "path": "native_eucalyptus_v749_age_and_seven_papers_source.py",
+      "sha256": "1dd66367c612e2aec06c2407b1273c6b87611ec091ff26c4b63868fcb3ba2867"
+    },
+    {
+      "bytes": 17626,
+      "path": "native_eucalyptus_v751_actual_host_mapped_seven_papers.py",
+      "sha256": "ba4392a5732b224ff02bcc979014ffd9e3b78d4c33794d2e2a762a3669d21faa"
+    },
+    {
+      "bytes": 16870,
+      "path": "native_maple_v1981_mature_scene_custody.py",
+      "sha256": "f9b33cc9e2efff342831f968d351dd2513b69e44cd2c8a5fe3698812d07e4e79"
+    },
+    {
+      "bytes": 16878,
+      "path": "native_maple_v1982_mature_undenoised_whole.py",
+      "sha256": "b9babf61c24fd27a4554f10f891bad5f7f86db1bc32cacae42ae7e50ceb33dc7"
+    },
+    {
+      "bytes": 19247,
+      "path": "native_maple_v2041_mature_habitat_exact_prior_receipt.py",
+      "sha256": "cc4d4d3fb3b6545f2793a4f35204c3b68771a080c029f4615f6437c29ae40fb9"
+    },
+    {
+      "bytes": 19239,
+      "path": "native_maple_v204_mature_habitat_scene.py",
+      "sha256": "0f747872b27f819162225369e51618920e5a036ab95a70dce6ca73f8eb1b59d7"
+    },
+    {
+      "bytes": 2646,
+      "path": "r586-proof/spruce-actual-new-needle-elongation-r586-proof.json",
+      "sha256": "49e69da87e4684033695980b1fd0fa731374f55bb37e47f75be07dd480d0a5fe"
+    },
+    {
+      "bytes": 328,
+      "path": "r586-proof/variant-0-fraction-0.25.json",
+      "sha256": "336bd3f720bce2dbfe228cbb73c093dd3db308d49f7f223ca427dd08ca4d30eb"
+    },
+    {
+      "bytes": 328,
+      "path": "r586-proof/variant-0-fraction-0.5.json",
+      "sha256": "fe70c5cae27e8b1ac86ad3ecb58f3890f59f606774fcca358f65c8f5290a7b78"
+    },
+    {
+      "bytes": 329,
+      "path": "r586-proof/variant-0-fraction-0.75.json",
+      "sha256": "651f3396ea2d3fed81dd7c745a90803eb4f016ebde142fde59b59e708e2f3820"
+    },
+    {
+      "bytes": 328,
+      "path": "r586-proof/variant-1-fraction-0.25.json",
+      "sha256": "049c6f09cccc5662e9d80a1d7352f6a33c996879ab9ffa819dc0e7fee8bf2955"
+    },
+    {
+      "bytes": 328,
+      "path": "r586-proof/variant-1-fraction-0.5.json",
+      "sha256": "00dab2af2abe4f878b05e28172b95f7b68965887a72e3090380aa521eef95070"
+    },
+    {
+      "bytes": 329,
+      "path": "r586-proof/variant-1-fraction-0.75.json",
+      "sha256": "8e39f6e941bbab0f0d71a99e60612ef787a36492476d3d75fcf3db26ce93f564"
+    },
+    {
+      "bytes": 2893,
+      "path": "r587-proof/spruce-actual-support-gated-season-r587-proof.json",
+      "sha256": "0b195e588bbdbcde74fb5f4a5d0cc0ea27a50b1f2d96b88abff57d0cf4a69132"
+    },
+    {
+      "bytes": 9621,
+      "path": "run_euc_v747_root_only_same_caps.py",
+      "sha256": "95f4c9b70d2d767c67d0700d40ccf2f6f2cdaa27e6dd4cec5d7774d50e928f59"
+    },
+    {
+      "bytes": 10227,
+      "path": "run_euc_v749_root_only_same_caps.py",
+      "sha256": "2943b48055ce8d954173c5dc5d99874403fd3143f9a581599c313c17c7414176"
+    },
+    {
+      "bytes": 11211,
+      "path": "run_euc_v751_root_only_same_caps.py",
+      "sha256": "52d6c6d3f74469ece2bbf7807d0074a50f1b1d382264c0c4d1819f2e45aeac8f"
+    },
+    {
+      "bytes": 8717,
+      "path": "run_maple_v1981_root_only_same_caps.py",
+      "sha256": "344d89ca021e12a397872d6f88ca1ca9f3286ee64a8702b2959fa8f131fe1f0a"
+    },
+    {
+      "bytes": 5537,
+      "path": "run_maple_v1982_root_only_undenoised_whole.py",
+      "sha256": "dc6a05a08c4ac9155c94a897060cf38270d5f288d5566fd1ff0109b32712cb99"
+    },
+    {
+      "bytes": 10244,
+      "path": "run_maple_v2041_root_only_same_caps.py",
+      "sha256": "c8d8814eb163f0260ecca6c295cd0f88e472b3a02e5332364dac4ba59b6160c0"
+    },
+    {
+      "bytes": 9708,
+      "path": "run_maple_v204_root_only_same_caps.py",
+      "sha256": "394ade8c5fd87b4a5d182287278df58ac2efd0378ef8ab4d6675293848ff5f10"
+    },
+    {
+      "bytes": 6593,
+      "path": "spruce_actual_new_needle_elongation_r586.py",
+      "sha256": "e9484e06e27db0a1388cda075e2321c2833318a97a9896991c1401f615e21ce7"
+    },
+    {
+      "bytes": 7651,
+      "path": "spruce_actual_support_gated_season_instances_r587.py",
+      "sha256": "1ccb7d08cee607e837db1d4d939bd4765ed9a9ac743c2b863be9a75a1fd2fe01"
+    },
+    {
+      "bytes": 12716,
+      "path": "v1991-proof/maple-actual-mature-crown-exposure-and-phenology-v1991-proof.json",
+      "sha256": "fd9061c86ef83bcedf370c1e4440c6ff3165bb1c2765dc405ff2a2dc307b9966"
+    },
+    {
+      "bytes": 1248,
+      "path": "v200-proof/maple-actual-terminal-renewal-v200-proof.json",
+      "sha256": "0578fc4a7e2a36e6fd5d539daede97aef6e1cbc6531aee22be704a59dbafe437"
+    },
+    {
+      "bytes": 9251,
+      "path": "v201-proof/maple-actual-new-terminal-leaf-pairs-v201-proof.json",
+      "sha256": "3a6b64c09e3d21251693637136e377eec66180ef0f656d3fcc888656439088ce"
+    },
+    {
+      "bytes": 5585,
+      "path": "v202-proof/maple-actual-mature-habitat-v202-proof.json",
+      "sha256": "0c186c97c34dd8013aa09014a225cfad83f2eb52f6f8c30bd05a00f11658f283"
+    },
+    {
+      "bytes": 1697,
+      "path": "v2031-proof/maple-v2031-actual-written-branch-readback-proof.json",
+      "sha256": "894db15576c67a6d60519d08e313db84864df6688453fc3ae1fc76313e6f2945"
+    },
+    {
+      "bytes": 1208,
+      "path": "v2032-proof/maple-actual-polar-collared-opposed-branchlets-v2032-proof.json",
+      "sha256": "d5d05274854c07898aa7fe8dadbc2db7f5b2aee109858bc5259e7e9f065afc58"
+    },
+    {
+      "bytes": 4511,
+      "path": "v204-proof/maple-coherent-mature-payload-v204-proof.json",
+      "sha256": "fa21c4fffba9a7a5ffdde429e07bdf374784f56e49e3148d065bb11b6b0c01c6"
+    },
+    {
+      "bytes": 16378,
+      "path": "v205-proof/maple-actual-opposed-branchlet-foliage-v205-proof.json",
+      "sha256": "a27ffd53c39a12046dc2712271a243245369d538831ecc85390047ac5bc43222"
+    },
+    {
+      "bytes": 4394,
+      "path": "v206-proof/maple-coherent-mature-payload-v206-proof.json",
+      "sha256": "a2574060f77aecbbecf6f0e4564cc20ec7f23321318869b4158ddd6c94fa8a0c"
+    },
+    {
+      "bytes": 2613,
+      "path": "v744-proof/eucalyptus-actual-successor-unfolding-v744-proof.json",
+      "sha256": "4cbad1daf6b03334a6deb87b4904d4fce3caabc6ded4002c0072689cbdbe023b"
+    },
+    {
+      "bytes": 304,
+      "path": "v744-proof/variant-0-fraction-0.25.json",
+      "sha256": "1a720bff6ec24ae914a58cbe9db9955c349d95d53995ce3103b39e9a8ceddafc"
+    },
+    {
+      "bytes": 370,
+      "path": "v744-proof/variant-0-fraction-0.5.json",
+      "sha256": "e7e3d0f0399eacf7c3b4c065b217bea5bb5af8d636d3dfe188f4300fffe1ff77"
+    },
+    {
+      "bytes": 305,
+      "path": "v744-proof/variant-0-fraction-0.75.json",
+      "sha256": "827be1fef54427ba8f56caf5887bb23752e0b57285d77b92d35ed9a164be96ea"
+    },
+    {
+      "bytes": 367,
+      "path": "v744-proof/variant-1-fraction-0.25.json",
+      "sha256": "4ae2e22694cf71b1ec91e2e24a889a1cf2c94cb51b19474c2b807af4ab6f7925"
+    },
+    {
+      "bytes": 365,
+      "path": "v744-proof/variant-1-fraction-0.5.json",
+      "sha256": "3f597548e30017c387a93034d4a551edf2fd7d52aa5cee5c08d014081d8bf9ac"
+    },
+    {
+      "bytes": 305,
+      "path": "v744-proof/variant-1-fraction-0.75.json",
+      "sha256": "141c300152233f15d4f1ed022ca1077d293f723e7bbdcd34683c21bebeebc83f"
+    },
+    {
+      "bytes": 3244,
+      "path": "v745-proof/eucalyptus-actual-age-edge-continuity-v745-proof.json",
+      "sha256": "7031f6849c0c9c0dbe4ab73148088628aff5fc2ced7630c8b5dc4d360630ff6f"
+    },
+    {
+      "bytes": 1709,
+      "path": "v746-proof/eucalyptus-actual-wide-cohort-peeling-v746-proof.json",
+      "sha256": "f440a7f0660d11df5f93c85a45cc12b83c7c5f61301a3ce4a9688d8e44ce281d"
+    },
+    {
+      "bytes": 1757,
+      "path": "v7461-proof/eucalyptus-actual-wide-cohort-peeling-v7461-proof.json",
+      "sha256": "10641f2aa7a521cebf347c1c6a9673565dcbab139df66d146397fc74779a875a"
+    },
+    {
+      "bytes": 2404,
+      "path": "v7462-proof/eucalyptus-actual-wide-cohort-peeling-v7462-proof.json",
+      "sha256": "267d0b1f92c77b02182261743fc3c6e327d025801921a3a7a7c590b6c62e6b00"
+    },
+    {
+      "bytes": 1910,
+      "path": "v7463-proof/eucalyptus-actual-wide-cohort-peeling-v7463-proof.json",
+      "sha256": "8d8edf95a6ba148e92dcd9a2feb8f61b310a264ec61b65f8bb12408c2fa6bc25"
+    },
+    {
+      "bytes": 14438,
+      "path": "v748-proof/eucalyptus-actual-older-cohort-longitudinal-runs-v748-proof.json",
+      "sha256": "495e5d262f69af863df229a38a2d6c4bc8f2a8f16706ce66cc8ecbfaa0cc8964"
+    },
+    {
+      "bytes": 2986,
+      "path": "v7501-proof/eucalyptus-actual-support-gated-season-v7501-proof.json",
+      "sha256": "7937b7d57f23b190b4814a777e76d48e71fa295d491b0c520d471489b58f6d8c"
+    }
+  ],
+  "scope": "Fifth combined exact ordinary source closure (no binaries). V744 complete stage proof with three specific contact holds, V7501/R587 true support source, V748/V751 physical aging candidate, V2032/V205/V206 actual layered Maple, V2041 path-only correction. V207/V7441 still running excluded; older source/native optical and full lifecycle holds preserved."
+}
