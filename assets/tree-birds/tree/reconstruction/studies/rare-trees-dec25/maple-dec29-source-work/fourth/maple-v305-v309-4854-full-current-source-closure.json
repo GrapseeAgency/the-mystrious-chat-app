@@ -1,0 +1,53 @@
+{
+  "scope": "Full current mature 4854 actors, 459 shoots, V297 4800 original geometry and habitat/wood untouched; V300 added54 true physically qualified leaves. V306 exact incremental all33978 physical rays,33,411 old first hits unchanged,189 changed solely due new leaf geometry,378 independently cast new rays, zero ties. Compact55,075B V307 reproduces whole5,867,978B exact ray source; V308 independently reconstructs entire 90 x4854x10 f32 phenology source. V309 full source pigment current, prior global/lifecycle/native/artist holds preserved.",
+  "source_files": {
+    "maple-v307-delta-compact-ray-source.json": {
+      "bytes": 55075,
+      "sha256": "d9bc5308eb1a728bb766e29bc4616963dd7155fd08723dd9a31218a4d44980e4"
+    },
+    "maple-v307-delta-proof.json": {
+      "bytes": 363,
+      "sha256": "b61e92dfd67021b247d7cfbedf886128cbb0a587b59fc2cdffd079e0a48652f0"
+    },
+    "maple-v307-independent-proof.json": {
+      "bytes": 171,
+      "sha256": "55716e2db3f18e4757cb5f0ff8e64f75d643883a4063ec493922d52eda820bee"
+    },
+    "maple-v308-independent-calendar-proof.json": {
+      "bytes": 291,
+      "sha256": "fedb0aa3dad2b0154cdc0f2079c3f3d5ca8968b95bba96edf3e034587fb7cd22"
+    },
+    "maple_actual_fine_crown_material_payload_v309.py": {
+      "bytes": 3008,
+      "sha256": "7952c6316ea744b18de64847d351e4928c5b06ad857967d0868289fb54a227a7"
+    },
+    "maple_actual_incremental_exact_exposure_v306.py": {
+      "bytes": 10996,
+      "sha256": "64ff26caa48f24730f825ef34d5870c98140ddb1e285c0cf7780607b0236bffa"
+    },
+    "maple_actual_integrated_remaining_opposite_payload_v305.py": {
+      "bytes": 5400,
+      "sha256": "7d8d667eddc58094b238138910d40bbbbdbee956a3615d71b8eb9bd0a866cf6c"
+    },
+    "maple_actual_v306_calendar_reconstruct_v308.py": {
+      "bytes": 2343,
+      "sha256": "8a856b87c11b9a12de01b1af785fef120c0816b029e04cb60250d362ba0eab38"
+    },
+    "maple_actual_v306_delta_reconstruction_v307.py": {
+      "bytes": 6554,
+      "sha256": "72038c50c309ccb71394537256693c8464aa97acd37930afbf092535e8b63d90"
+    },
+    "v305-proof/maple-coherent-mature-payload-v305-proof.json": {
+      "bytes": 10777,
+      "sha256": "146d0bce04c20d15b0ebca5fa693a02d0ec0d0c4ebf43a697e7c7fb27f9e7421"
+    },
+    "v306-proof/maple-actual-deeper-crown-exposure-v306-proof.json": {
+      "bytes": 13093,
+      "sha256": "1406244f466929048413602f6844eb4750e3f3d31bc64c5feceb12119476b3cd"
+    },
+    "v309-proof/maple-coherent-mature-payload-v309-proof.json": {
+      "bytes": 11182,
+      "sha256": "7a0029de7cc7243ff513fa6e9eec6326523f502c1716ce9b24ccf89df5fb3d78"
+    }
+  }
+}

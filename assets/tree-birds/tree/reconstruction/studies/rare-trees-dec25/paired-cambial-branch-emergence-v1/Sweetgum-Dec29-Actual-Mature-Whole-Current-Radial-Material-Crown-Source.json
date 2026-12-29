@@ -1,0 +1,381 @@
+{
+  "actual_current_all_source_bounds_m": [
+    [
+      -4.506515026092529,
+      -6.806196689605713,
+      -0.20781999826431274
+    ],
+    [
+      8.11357307434082,
+      5.6669182777404785,
+      16.119949340820312
+    ]
+  ],
+  "actual_current_complete_tree_camera": {
+    "actual_normalized_complete_screen_bounds_ppb": [
+      [
+        -782139116,
+        -627008052
+      ],
+      [
+        880000001,
+        736037108
+      ]
+    ],
+    "lens_mm": 52.0,
+    "location_m": [
+      21.1497602503781,
+      -25.443365068259137,
+      17.6291803142073
+    ],
+    "target_m": [
+      1.8035290241241455,
+      -0.5696392059326172,
+      7.956064701080322
+    ]
+  },
+  "actual_current_corrected_outward_dot_quantiles": [
+    0.5500265751390719,
+    0.771605935900517,
+    0.8930285549745878,
+    0.9933491632779291,
+    0.9999999983422226
+  ],
+  "actual_current_exact_wood_sha256": "abee7e787d2f34a2185f9d2bb6bd5eae98fbde736c35de157517ce9b8ef63d43",
+  "actual_current_source_41_outward_sha256": "3fcc4ebf644c2abd9bd0e6e2314e299c9b7177d475c099a6bfd4e75bb9128722",
+  "actual_current_true_unmapped_source_rows": [],
+  "actual_exact_local_47_source_rows": [
+    {
+      "actual_original_source_annual_phase": 0.018895651845162953,
+      "actual_original_source_birth": 0.7967701539534054,
+      "actual_source_world_sha256": "45ef04322bcd65704179047f6918b3a98406776477ddfbcd2a31dcf00cbb3fae",
+      "source_id": 3842
+    },
+    {
+      "actual_original_source_annual_phase": 0.04672405625694509,
+      "actual_original_source_birth": 0.8026070806868156,
+      "actual_source_world_sha256": "cc93264e0f04db6c7177f46dd5ae9e8408778e7352691f685483fa16e8ec52d6",
+      "source_id": 3843
+    },
+    {
+      "actual_original_source_annual_phase": 0.0445840643726676,
+      "actual_original_source_birth": 0.8067807616162781,
+      "actual_source_world_sha256": "1a3c5adc638ccd9416522e0e2b7e893d996d1b489fd703e59145ad7490458c2b",
+      "source_id": 3844
+    },
+    {
+      "actual_original_source_annual_phase": 0.019887633006763883,
+      "actual_original_source_birth": 0.8151555908894658,
+      "actual_source_world_sha256": "1bb7870dcadb4e093f96428eb5e66cfac2bdfdecefad54819cf74cbdf3c2362b",
+      "source_id": 3845
+    },
+    {
+      "actual_original_source_annual_phase": 0.7499296431549523,
+      "actual_original_source_birth": 0.8197910863161255,
+      "actual_source_world_sha256": "01ffc09d0dcc51d32fd0b76b817bf6563330cf0a33c0361f37d0080ddb13761d",
+      "source_id": 3846
+    },
+    {
+      "actual_original_source_annual_phase": 0.8654623870166231,
+      "actual_original_source_birth": 0.8274442274622072,
+      "actual_source_world_sha256": "285eafb404f556b960596b66183d8da28406f506e65b35cac732b543bc1fb017",
+      "source_id": 3847
+    },
+    {
+      "actual_original_source_annual_phase": 0.21712700521439687,
+      "actual_original_source_birth": 0.834045095446903,
+      "actual_source_world_sha256": "7512c3de77bcabafddfa742957a932879bed1ddd9095821deb964df948632769",
+      "source_id": 3848
+    },
+    {
+      "actual_original_source_annual_phase": 0.037785260561592704,
+      "actual_original_source_birth": 0.7971174822605204,
+      "actual_source_world_sha256": "affb4d9fe6133055348598f0a7811a996a372a95ca0570f706d7c2c1316963a9",
+      "source_id": 10410
+    },
+    {
+      "actual_original_source_annual_phase": 0.22521115504778744,
+      "actual_original_source_birth": 0.8062481404314137,
+      "actual_source_world_sha256": "dacf0758f73f401e894f57e7ca03613612dc7947250d350ce5c571ae4c0f5156",
+      "source_id": 10411
+    },
+    {
+      "actual_original_source_annual_phase": 0.20556746139675186,
+      "actual_original_source_birth": 0.8136183659981789,
+      "actual_source_world_sha256": "355a11d67cdc9696f061d4e8a90454b237c0a0354b9309a1ca5fbaedd24cd832",
+      "source_id": 10412
+    },
+    {
+      "actual_original_source_annual_phase": 0.9589230182146146,
+      "actual_original_source_birth": 0.8206390066163006,
+      "actual_source_world_sha256": "6c0c3bc004ae9cf7ada8c673badf73906de46fe73f1c27af473e04ed0a1ee669",
+      "source_id": 10413
+    },
+    {
+      "actual_original_source_annual_phase": 0.807804157646401,
+      "actual_original_source_birth": 0.8288506878031454,
+      "actual_source_world_sha256": "6f6e16c16b6fb127f8b3ef1a2e24ec389ac26810c9031f9f4a6ba12a39d04a2a",
+      "source_id": 10414
+    },
+    {
+      "actual_original_source_annual_phase": 0.77405721108494,
+      "actual_original_source_birth": 0.8365033750592504,
+      "actual_source_world_sha256": "c05c82eb34c7653b01bc769af207dc4e7b356a14488c980f64ce3c497357ae63",
+      "source_id": 10415
+    },
+    {
+      "actual_original_source_annual_phase": 0.26006894494747845,
+      "actual_original_source_birth": 0.8407225600000001,
+      "actual_source_world_sha256": "165f209dae71caf3a7bdaae8e428a2cab4265f81f9146db53d2e9e7587c96d75",
+      "source_id": 22769
+    },
+    {
+      "actual_original_source_annual_phase": 0.5400541323848495,
+      "actual_original_source_birth": 0.8458555600000001,
+      "actual_source_world_sha256": "a5eb298c4712d1111808625d8a87dcdefc113f83c86d4412ebd537c7841e63c4",
+      "source_id": 22770
+    },
+    {
+      "actual_original_source_annual_phase": 0.023644330023823823,
+      "actual_original_source_birth": 0.8509885600000001,
+      "actual_source_world_sha256": "47cd9f129d1eab912f64244bebf1f584956992c649a5f74502c3f878e1e88e36",
+      "source_id": 22771
+    },
+    {
+      "actual_original_source_annual_phase": 0.8515011321848089,
+      "actual_original_source_birth": 0.8561215600000001,
+      "actual_source_world_sha256": "ee1b5e31848daaa751126fc4402acffbee9c2245b54149994c8669c5e5830e21",
+      "source_id": 22772
+    },
+    {
+      "actual_original_source_annual_phase": 0.33256447259145683,
+      "actual_original_source_birth": 0.8612545600000001,
+      "actual_source_world_sha256": "e587cad3ed389f17bc55b88cacdfaf24081c6e6572036fe7e13b230cc0c2c92b",
+      "source_id": 22773
+    },
+    {
+      "actual_original_source_annual_phase": 0.5796955448234558,
+      "actual_original_source_birth": 0.8663875600000001,
+      "actual_source_world_sha256": "aaa41c4d017ca75f159a515d415afaf845ec5f82a0811fd9f6f5c19784227d84",
+      "source_id": 22774
+    },
+    {
+      "actual_original_source_annual_phase": 0.46643861416816756,
+      "actual_original_source_birth": 0.8715205600000001,
+      "actual_source_world_sha256": "0111d5f7edb54cdeb3ee015148fef01421d9d3bf2fe826dfe54e42ce044b9e02",
+      "source_id": 22775
+    },
+    {
+      "actual_original_source_annual_phase": 0.4251216353280348,
+      "actual_original_source_birth": 0.87665356,
+      "actual_source_world_sha256": "e161f19d9abecffaee75be24c32b465888e798396d46146d571051269b95e297",
+      "source_id": 22776
+    },
+    {
+      "actual_original_source_annual_phase": 0.24324392945744855,
+      "actual_original_source_birth": 0.8817865600000001,
+      "actual_source_world_sha256": "3a8a61a1b5dbdf4997042ea858e1e1a6704befd260a6577e3e5c9982ff0bb819",
+      "source_id": 22777
+    },
+    {
+      "actual_original_source_annual_phase": 0.07445974487938312,
+      "actual_original_source_birth": 0.88691956,
+      "actual_source_world_sha256": "8efb5a9e4011368ab84deb159837faa4049860dd936c00fdc55488f615c0d91d",
+      "source_id": 22778
+    },
+    {
+      "actual_original_source_annual_phase": 0.47016215828680175,
+      "actual_original_source_birth": 0.8411332,
+      "actual_source_world_sha256": "d5589032f30799c1725384abf0c97f2926dad2fddaaa0c9bbbc9ad1f5e4bec14",
+      "source_id": 22779
+    },
+    {
+      "actual_original_source_annual_phase": 0.7486534346380554,
+      "actual_original_source_birth": 0.84754945,
+      "actual_source_world_sha256": "d660a0865d0ede2116785fb8c766e057601b5c896ec97dc4b258d388fec9ac7a",
+      "source_id": 22780
+    },
+    {
+      "actual_original_source_annual_phase": 0.4999958170842991,
+      "actual_original_source_birth": 0.8539657,
+      "actual_source_world_sha256": "4a7ebebefa06de573cc5802730c88c5c048a62bd8ceb75b09691f2988ff00000",
+      "source_id": 22781
+    },
+    {
+      "actual_original_source_annual_phase": 0.7780046526199416,
+      "actual_original_source_birth": 0.8603819500000001,
+      "actual_source_world_sha256": "8b27998a0c8a29d1d5e2ca686b68b4051707a388763edd57dbcc2cee83fbf4fd",
+      "source_id": 22782
+    },
+    {
+      "actual_original_source_annual_phase": 0.7069102574947296,
+      "actual_original_source_birth": 0.8667982000000001,
+      "actual_source_world_sha256": "cc51cf0117cc1a0585fb3b1e9b50a0d4de10c09d09995555a59d4a07ea32eeb1",
+      "source_id": 22783
+    },
+    {
+      "actual_original_source_annual_phase": 0.9197135841663108,
+      "actual_original_source_birth": 0.8732144500000001,
+      "actual_source_world_sha256": "6f341466695e189f74c285b56c21a0a4b330cfac2cca97aaba6d789411bcee77",
+      "source_id": 22784
+    },
+    {
+      "actual_original_source_annual_phase": 0.7685573666611633,
+      "actual_original_source_birth": 0.8796307000000001,
+      "actual_source_world_sha256": "7ba4da6359ae0b14e0f1404078b9da2acac3d1beeaec2eea9017228b097d108c",
+      "source_id": 22785
+    },
+    {
+      "actual_original_source_annual_phase": 0.608654308173204,
+      "actual_original_source_birth": 0.8860469500000001,
+      "actual_source_world_sha256": "2c786b71f7e3d5aa29f2432aef6db14650c5fd473117cb71c43517260471a439",
+      "source_id": 22786
+    },
+    {
+      "actual_original_source_annual_phase": 0.2590233202664409,
+      "actual_original_source_birth": 0.8411332,
+      "actual_source_world_sha256": "cbf70c47b9e82bda590f6129b0eb905a1019040530cd1713e61705ce09a9b052",
+      "source_id": 22787
+    },
+    {
+      "actual_original_source_annual_phase": 0.9870298188509876,
+      "actual_original_source_birth": 0.84754945,
+      "actual_source_world_sha256": "5ac3dcfaba1f9f9f75ee94b3fc34f2869474bb38443721018781cfc8445c96cd",
+      "source_id": 22788
+    },
+    {
+      "actual_original_source_annual_phase": 0.1331701816211639,
+      "actual_original_source_birth": 0.8539657,
+      "actual_source_world_sha256": "9df4593143ab0c3a404802cf55ffdc8a034f204a2cca4420bfe75bba985bc15d",
+      "source_id": 22789
+    },
+    {
+      "actual_original_source_annual_phase": 0.1682341395460778,
+      "actual_original_source_birth": 0.8603819500000001,
+      "actual_source_world_sha256": "a852e9da77b7c0142afb7c87c26789142c4fff09aaae9497674107cb78c55827",
+      "source_id": 22790
+    },
+    {
+      "actual_original_source_annual_phase": 0.19417516092499676,
+      "actual_original_source_birth": 0.8667982000000001,
+      "actual_source_world_sha256": "ebfed9c7d2737ba0eb9494d0fa5c6823124264e6f3f3bb2fb897e6fb7d2eda28",
+      "source_id": 22791
+    },
+    {
+      "actual_original_source_annual_phase": 0.06329695793214696,
+      "actual_original_source_birth": 0.8732144500000001,
+      "actual_source_world_sha256": "9e475d9ac2100be44a37239aa32e19250233f1c9c456b40562e4c051b9c92944",
+      "source_id": 22792
+    },
+    {
+      "actual_original_source_annual_phase": 0.05754515124109727,
+      "actual_original_source_birth": 0.8796307000000001,
+      "actual_source_world_sha256": "844f3e5dfe5877859a540b02f7525a659a16ddb8e24d6d72c29ce85319f62716",
+      "source_id": 22793
+    },
+    {
+      "actual_original_source_annual_phase": 0.2579743898526311,
+      "actual_original_source_birth": 0.8860469500000001,
+      "actual_source_world_sha256": "28c2d86bdfa938b19c9f646a6ab25a94442ac162e024ce93b8edd29f0d8b73ec",
+      "source_id": 22794
+    },
+    {
+      "actual_original_source_annual_phase": 0.8289695879056864,
+      "actual_original_source_birth": 0.8411332,
+      "actual_source_world_sha256": "537e60053de1400f75a64500befd07014cf9ea66816aeb2ead9c2646232a92c4",
+      "source_id": 22795
+    },
+    {
+      "actual_original_source_annual_phase": 0.7054843892973818,
+      "actual_original_source_birth": 0.84754945,
+      "actual_source_world_sha256": "3cfabc140ef9e0822e6f78a88618da590d6c003709a3664b7fea13bb92139058",
+      "source_id": 22796
+    },
+    {
+      "actual_original_source_annual_phase": 0.54388105141706,
+      "actual_original_source_birth": 0.8539657,
+      "actual_source_world_sha256": "bc1989152c14ef85e5231d81d7431fe1fc8a2d095daf886766cf47876a0b4812",
+      "source_id": 22797
+    },
+    {
+      "actual_original_source_annual_phase": 0.630942773127223,
+      "actual_original_source_birth": 0.8603819500000001,
+      "actual_source_world_sha256": "0b9630116c6bd4288934a1d87cf76e561e9439bf0be9ffdb06bf276d6d47f599",
+      "source_id": 22798
+    },
+    {
+      "actual_original_source_annual_phase": 0.20504809617914044,
+      "actual_original_source_birth": 0.8667982000000001,
+      "actual_source_world_sha256": "b5f71615d360de84ca36569200f384218233eb7f20577c43bfed1ec0b61f0823",
+      "source_id": 22799
+    },
+    {
+      "actual_original_source_annual_phase": 0.42730548088198017,
+      "actual_original_source_birth": 0.8732144500000001,
+      "actual_source_world_sha256": "ce33e2d556fcd0622bce581b4b1261a658fe9542c0a579512425ae572a5699da",
+      "source_id": 22800
+    },
+    {
+      "actual_original_source_annual_phase": 0.1593845386833268,
+      "actual_original_source_birth": 0.8796307000000001,
+      "actual_source_world_sha256": "ebcf1d59fe3cfb09c49716fc0eec3e16c0d987f43473fdc8a811a25e39e46e97",
+      "source_id": 22801
+    },
+    {
+      "actual_original_source_annual_phase": 0.5273788390695997,
+      "actual_original_source_birth": 0.8860469500000001,
+      "actual_source_world_sha256": "38d1a3cac43e114f34b8907e382d6146157b41598fa4effc7a5d3a1ba01b9d9d",
+      "source_id": 22802
+    }
+  ],
+  "actual_new_material_orientation_actor_count": 38409,
+  "actual_original_actor_count": 49035,
+  "actual_original_current_dot_quantiles": [
+    -0.9999712239949965,
+    -0.8201338879868474,
+    -0.014131698465508644,
+    0.8051787124803504,
+    0.9999999934510069
+  ],
+  "actual_original_current_inward_actor_count": 24889,
+  "actual_original_current_radial_mapped_actor_count": 48988,
+  "actual_previous_mature_living_leader_source_sha256": "764c24e90f2e5395c038db5b56ac5d9d88070110cd0970c33f9caee39fccb0ee",
+  "actual_source_original_clock_weight_hashes": {
+    "birth": "6b22eb910e93d5355ae50c7da74244b5c96ccdb39e5a2cfea599ac845b3f6593",
+    "phase": "05407ecb9eb6663c24bcf568da0416acdbb3ae8e911b25f745d6f62039ba445d",
+    "weight": "0494136838e96c54c8d6f22c711a029a73ffd73ab9ca2c5c1d83e6b8d4f643a7"
+  },
+  "actual_source_original_instancing_sha256": "3edd02f7ddc8c13e40464ca84728c57beb3d58f3962df7ddab092835d441520f",
+  "members": {
+    "ActualCandidateCurrentRadialDot.f64le": {
+      "bytes": 392280,
+      "sha256": "dbeebc5d2c66eed10f4f044329e7bfc2e7c14b35a80a51c10794d39a633c84bd"
+    },
+    "ActualMappedRadial.u8": {
+      "bytes": 49035,
+      "sha256": "33668ba3248a5ae23df40decdc069860d142fa1cb740e0d8b091acfa7e689361"
+    },
+    "ActualOriginalCurrentRadialDot.f64le": {
+      "bytes": 392280,
+      "sha256": "980ce526effa50cf4938e08ecd4ca927d769bc7cb6d4ddd90f2f73f585014d28"
+    },
+    "ActualSourceHostId.i32le": {
+      "bytes": 196140,
+      "sha256": "1a86fc6e101c0a4feb3856dd05ca5147c722ee5a4396568dd71670abf6029945"
+    },
+    "ActualSourceRest.f64le": {
+      "bytes": 3530520,
+      "sha256": "abbea74a60f4c300d5ac14715c3558c6f09954d5e527a1405a45c917c9065929"
+    },
+    "ActualSourceWorldHullBounds.f32le": {
+      "bytes": 1176840,
+      "sha256": "cccc57146494332949d4d0b7f142833f17741aed5c11e88b50ae5852ff15c36e"
+    },
+    "SourceActorId.i32le": {
+      "bytes": 196140,
+      "sha256": "53023ad6389b487f408bd59453efa127379261090778d96ff873268517e70595"
+    }
+  },
+  "schema": "anuxeve.sweetgum.dec29.actual_mature_whole_current_radial_material_crown_candidate",
+  "scope": "Distinct actual whole mature crown original actors with physically outward material rest corrected using actual current source mesh. Exact local 47 donor body overlays preserved. Original leaf dimensions/weight/annual timing and material seats unchanged. True unmapped sites remain held. Whole leaf contacts, source biological vessel/tissue shape beyond local cohort, native and optical acceptance not yet qualified."
+}

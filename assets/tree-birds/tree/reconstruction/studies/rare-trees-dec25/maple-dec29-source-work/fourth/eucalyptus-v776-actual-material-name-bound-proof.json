@@ -1,0 +1,22 @@
+{
+  "actual_ID_name_field": [
+    "char",
+    "name[66]",
+    1
+  ],
+  "actual_Material_first_field": [
+    "ID",
+    "id",
+    208
+  ],
+  "actual_master_sha256": "5446cd8caff6fa56157216a68ea50082fbec9581878de8b8bea8831564a50f95",
+  "actual_native_max_name_bytes": 63,
+  "actual_native_postassign_geometry_unobserved": true,
+  "actual_new_name": "V776 natural layered age cortex and edge microrelief",
+  "actual_new_name_bytes": 52,
+  "actual_old_name": "V773 actual sharply layered living cortex boundaries and weathered edge microrelief",
+  "actual_old_name_bytes": 83,
+  "actual_sdna_sha256": "26245ba53e256375178f5cd806cdcfdbed9a3b1d40e3a5f7f525afefd6eeceaa",
+  "actual_v775_hold_log_sha256": "9689db7280196a7509a817de508e34853658ac1f33d3be5a64951a5f7af55ed4",
+  "scope": "Actual V7703 immutable Blender v403 SDNA ID.name 66-byte field shared by Material, two-byte ID prefix and NUL imply max63 user-name bytes. V775 requested83 ASCII bytes, which cannot fit this schema; failure log did not print actual postassign fingerprint, so this is definite name bound incompatibility, not proof it was the sole mismatch. V776 uses distinct 51-byte explicit name/readback before assignment and same entire exact snapshot check plus failure diff. No native launch or tolerance changes."
+}

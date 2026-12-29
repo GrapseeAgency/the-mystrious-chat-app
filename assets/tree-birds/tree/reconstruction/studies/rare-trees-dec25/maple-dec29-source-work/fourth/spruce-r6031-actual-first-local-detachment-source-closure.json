@@ -1,0 +1,21 @@
+{
+  "scope": "Actual dry scale first local sampled release 56 actual local template donors across 14 productive stems and4 annual generations. R603 original missing collections import held, distinct R6031 exact fixed import source. All 56 exact donor roots and original R600 modeled timing retained; first 12 sample poses (50ms) clear same-host complete annual wood and all 8663 original same-host paper geometry checked, no linked needles/world wind/continuous sweep/full fall/native claim.",
+  "source_files": {
+    "r6031-proof/spruce-actual-dry-scale-first-detachment-r6031-proof.json": {
+      "bytes": 1157,
+      "sha256": "1ec04e86638bcbe82d24d69878efbee48b2de0d6e1520cb57cec4b4b1539ee68"
+    },
+    "r6031-proof/spruce-actual-dry-scale-first-detachment-r6031-source.json": {
+      "bytes": 115390,
+      "sha256": "8900808403b87cdd2e42c95bf21443d5c59b2fbf21d0641d28eb90a2a69c7eaa"
+    },
+    "spruce_actual_dry_scale_first_detachment_r603.py": {
+      "bytes": 7112,
+      "sha256": "8559e137250b9e8f32d9cb9181ac9540c27fbe9977af8590db406b0adab73d1d"
+    },
+    "spruce_actual_dry_scale_first_detachment_r6031.py": {
+      "bytes": 7126,
+      "sha256": "029c31f2a6aaa4b52a588725dd8bb73bc72a6a9ceef0ab3c5bad67e47495e1d7"
+    }
+  }
+}

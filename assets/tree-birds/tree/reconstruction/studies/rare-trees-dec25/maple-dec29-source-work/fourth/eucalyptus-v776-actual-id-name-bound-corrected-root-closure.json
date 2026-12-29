@@ -1,0 +1,29 @@
+{
+  "actual_parent_master_sha256": "5446cd8caff6fa56157216a68ea50082fbec9581878de8b8bea8831564a50f95",
+  "actual_parent_stock_sha256": "f1650e963a85f067333dbecc8a6f965eca45738e0c78560f057201e59e01bb22",
+  "actual_read_only_guard_pass": true,
+  "actual_v775_held_log_sha256": "9689db7280196a7509a817de508e34853658ac1f33d3be5a64951a5f7af55ed4",
+  "scope": "Distinct actual metadata capacity correction V776 on exact V7703 parent. Saved actual v403 SDNA ID.name[66], prior proposed83 bytes cannot fit visible63 bytes; new52 ASCII bytes native assigned exact explicit readback before material slot mutation. Prior held V775 exact log, no new master. All original optical material fields, entire previous 74 native geometry/clock/material body custody and same full fingerprint and all caps unchanged. No source worker native launch.",
+  "source_files": {
+    "eucalyptus-v776-actual-material-name-bound-proof.json": {
+      "bytes": 1283,
+      "sha256": "1fd21af29229a92504623305fae7d4f1a301c0a86536280b981a23bdb98a4f00"
+    },
+    "eucalyptus_actual_v775_saved_sdna_id_name_bound_v776.py": {
+      "bytes": 3501,
+      "sha256": "860a1c3ae233cf5872e552ae82eea5cc6f73743f988f4bb3e442902cf1fd16cd"
+    },
+    "native_eucalyptus_v776_actual_edge_material.py": {
+      "bytes": 7880,
+      "sha256": "2a37dc19088035abc84b94037345ef285baeb5ff3273e45554d973919d39f1b9"
+    },
+    "native_eucalyptus_v776_edge_material_74_child.py": {
+      "bytes": 7620,
+      "sha256": "4ec0a632b243b55c84dc6762402efd5de3ed99247edbd2b88d214fbf6d18bbcf"
+    },
+    "run_euc_v776_edge_material_74_root_same_caps.py": {
+      "bytes": 11515,
+      "sha256": "0e03f345942e3f27bc28d3b014001a2651e5bd3f3890d08a4d41919288b3dc37"
+    }
+  }
+}
