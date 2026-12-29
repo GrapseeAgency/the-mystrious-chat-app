@@ -1,0 +1,4 @@
+actual combined broader rooted source {'vertices': 42107, 'faces': 43091, 'edges': 85196, 'euler': 2, 'connected': True} 1156 35 5
+0 False 26 [] [('leaf-2356', {'prior_changed_wood_hits': 138, 'actual_tests': 4210, 'actual_prior_peer_contacts': {}})]
+1 False 26 [] [('leaf-2356', {'prior_changed_wood_hits': 140, 'actual_tests': 4224, 'actual_prior_peer_contacts': {}})]
+9d17309368e09d86d27d00c12b1fc41b8114f17a1c32f235902eae3128ebcb7c False

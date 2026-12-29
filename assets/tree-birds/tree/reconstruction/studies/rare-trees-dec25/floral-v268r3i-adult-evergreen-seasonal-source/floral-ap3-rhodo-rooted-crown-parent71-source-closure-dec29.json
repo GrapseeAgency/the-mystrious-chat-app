@@ -1,0 +1,35 @@
+{
+  "files": [
+    {
+      "bytes": 1560,
+      "path": "floral-ap3-rhodo-parent71-crown-source-closure-dec29.json",
+      "sha256": "e1d2a0dfd89cf2a2fcb499213df85c7b2f43aa14f8f8245a13d0ad7f32ee90c9"
+    },
+    {
+      "bytes": 61856,
+      "path": "floral-ap3-rhodo-rooted-crown-parent8-f188-dec29-proof.json",
+      "sha256": "e6fdae08874a5cc00b5283737f0c62b41dde07e6cfb5a04176d65f7d975f815b"
+    },
+    {
+      "bytes": 2433,
+      "path": "floral_ap3_rhodo_rooted_crown_parent71_dec29.py",
+      "sha256": "10bfc018e9edb70e8752a281edd18a4b2077caf8d7d6f623447a53330ec0f556"
+    },
+    {
+      "bytes": 4108,
+      "path": "audit_floral_ap3_rhodo_rooted_crown_parent71_dec29.py",
+      "sha256": "ac00fef2cfd7255248fbd18dbd5e7e309a7387b0b647d37435c6da0777b648ef"
+    },
+    {
+      "bytes": 442,
+      "path": "floral-ap3-rhodo-rooted-crown-parent71-f188-dec29.log",
+      "sha256": "57bf18a8e9fd481fdc575a0d81f9303dd2c6f5afd53f45055beff487d8cd0ba6"
+    },
+    {
+      "bytes": 75431,
+      "path": "floral-ap3-rhodo-rooted-crown-parent71-f188-dec29-proof.json",
+      "sha256": "9d17309368e09d86d27d00c12b1fc41b8114f17a1c32f235902eae3128ebcb7c"
+    }
+  ],
+  "scope": "Same-date actual roots5/6 +26 branch/40 donor composition HOLD cross contacts. Earlier local parent71 and rooted19/35 remain individually qualified, no previous source changed."
+}

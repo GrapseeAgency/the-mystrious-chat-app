@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "bytes": 1290,
+      "path": "diagnose_floral_ap3_rhodo_parent101_source_actors_dec29.py",
+      "sha256": "826a78ef4cff58baac39c5ce34aa189912437a7018a55b6f978e750094691261"
+    },
+    {
+      "bytes": 618,
+      "path": "floral-ap3-rhodo-parent101-original-actors-dec29.log",
+      "sha256": "a6b7db7b6c1c9665e4d219bc7944d904d3d93de1ac72fa5a84f7825904e08f55"
+    },
+    {
+      "bytes": 809,
+      "path": "floral-ap3-rhodo-parent101-original-actors-dec29-proof.json",
+      "sha256": "af67ea1287004cc60c5f135e12ce48d20805f404a9b7622a2de62b75fdf96525"
+    },
+    {
+      "bytes": 15204,
+      "path": "floral_ap3_rhodo_parent101_living_crown_dec29.py",
+      "sha256": "0ebc54acf0e46c8cd86a3553ef5709a05562e864fdb627d65ebb8cf5a6e3728d"
+    },
+    {
+      "bytes": 4197,
+      "path": "audit_floral_ap3_rhodo_parent101_living_crown_dec29.py",
+      "sha256": "25634a6a33e4bd0f6ea66eb9c9fdc9ff3280de8358b9d3cea7280050aee71a92"
+    },
+    {
+      "bytes": 251,
+      "path": "floral-ap3-rhodo-parent101-crown-v1-f188-dec29.log",
+      "sha256": "1d0eca353173b0c4ee4225c5a28937f8e7e641f955aae4c338bdeb3b06d3bef0"
+    },
+    {
+      "bytes": 36166,
+      "path": "floral-ap3-rhodo-parent101-crown-v1-f188-dec29-proof.json",
+      "sha256": "38863f70e560af01dbd76d6949f5282812be56564fe51ff5091c850773470774"
+    }
+  ],
+  "scope": "Five real parent101 original developmental branch surfaces and three real current-date foliage actors; source-local qualification only, prior rooted and parent71 HOLD unchanged."
+}

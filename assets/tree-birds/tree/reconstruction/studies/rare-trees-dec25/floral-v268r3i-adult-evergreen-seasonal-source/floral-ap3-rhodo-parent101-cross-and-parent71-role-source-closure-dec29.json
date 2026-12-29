@@ -1,0 +1,50 @@
+{
+  "files": [
+    {
+      "bytes": 1534,
+      "path": "floral-ap3-rhodo-parent101-crown-source-closure-dec29.json",
+      "sha256": "ed6952fada961e18b5a94ec15062d0f49516831b76067d6749375c87139bafef"
+    },
+    {
+      "bytes": 61856,
+      "path": "floral-ap3-rhodo-rooted-crown-parent8-f188-dec29-proof.json",
+      "sha256": "e6fdae08874a5cc00b5283737f0c62b41dde07e6cfb5a04176d65f7d975f815b"
+    },
+    {
+      "bytes": 2440,
+      "path": "floral_ap3_rhodo_rooted_crown_parent101_dec29.py",
+      "sha256": "654640d51cc11d2c12141951d866a0f7418dbf7ef0f81ebc43da718c73df6fa9"
+    },
+    {
+      "bytes": 4110,
+      "path": "audit_floral_ap3_rhodo_rooted_crown_parent101_dec29.py",
+      "sha256": "ca76a22127a3c45fce7002aabddbd7d7a178d7bc24155bb9fdbe9dcb5b10f80f"
+    },
+    {
+      "bytes": 0,
+      "path": "floral-ap3-rhodo-rooted-crown-parent101-f188-dec29.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 172,
+      "path": "floral-ap3-rhodo-rooted-crown-parent101-f188-dec29-held-status.txt",
+      "sha256": "8781c085b1f62b7c211449c1095fef06b57f8de6ce5bbb2478100a889c5dae6f"
+    },
+    {
+      "bytes": 2728,
+      "path": "diagnose_floral_ap3_rhodo_parent71_cross_roles_dec29.py",
+      "sha256": "b14244f8c0c278dd06339fea5b8e36b42b07838ee4a5382bc29b11fdc5f92fd8"
+    },
+    {
+      "bytes": 136,
+      "path": "floral-ap3-rhodo-parent71-cross-role-dec29.log",
+      "sha256": "1e2810f5fb68b25390f3cc19ed6b7ec906bc670359025b2c9e2ac81403978532"
+    },
+    {
+      "bytes": 6802,
+      "path": "floral-ap3-rhodo-parent71-cross-role-receipt-dec29.json",
+      "sha256": "5acaaa9c781a7050cb508247de683783f2b1777441648d59d58dec2389384fcb"
+    }
+  ],
+  "scope": "Parent101 rooted composition original timeout held; independent existing prior and local sources remain; distinct read-only parent71 held cross sample material roles."
+}

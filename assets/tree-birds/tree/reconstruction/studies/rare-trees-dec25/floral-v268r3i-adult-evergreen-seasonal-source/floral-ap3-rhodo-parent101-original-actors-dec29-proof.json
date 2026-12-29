@@ -1,0 +1,47 @@
+{
+  "axes": [
+    102,
+    103,
+    110,
+    2786,
+    2787
+  ],
+  "parent101_material_holes": [],
+  "parent101_ring_count": 16,
+  "rows": [
+    {
+      "axis": 101,
+      "birth": 181,
+      "site": 2376,
+      "source_pose": [
+        "pioneer",
+        0.24814814814814817,
+        0.0
+      ],
+      "station": 0.25
+    },
+    {
+      "axis": 101,
+      "birth": 184,
+      "site": 2377,
+      "source_pose": [
+        "pioneer",
+        0.10770370370370372,
+        0.0
+      ],
+      "station": 0.45
+    },
+    {
+      "axis": 101,
+      "birth": 187,
+      "site": 2378,
+      "source_pose": [
+        "pioneer",
+        0.04192592592592593,
+        0.0
+      ],
+      "station": 0.65
+    }
+  ],
+  "scope": "Actual parent101 original actor identities and material ring plan f188; not geometry proof"
+}

@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "bytes": 1288,
+      "path": "diagnose_floral_ap3_rhodo_parent71_source_actors_dec29.py",
+      "sha256": "aa355b0bdd4d7734662a9e33d669502aadda6cd06d3deec5ab493ae788320d79"
+    },
+    {
+      "bytes": 844,
+      "path": "floral-ap3-rhodo-parent71-original-actors-dec29.log",
+      "sha256": "ced4e7721ab7c820ddc61739cf01f56a92c9e54056fdb7ea4f41f852740cef76"
+    },
+    {
+      "bytes": 1187,
+      "path": "floral-ap3-rhodo-parent71-original-actors-dec29-proof.json",
+      "sha256": "a69149115ac905c55c4a5c742ef897e9fa45af991d1c7f7947dd1d4da6fef637"
+    },
+    {
+      "bytes": 15210,
+      "path": "floral_ap3_rhodo_parent71_living_crown_dec29.py",
+      "sha256": "5fdb6e0c99ed25c6bb0ca662f4cdc43d21466e9a04b228cdde9b3331c3d6aff0"
+    },
+    {
+      "bytes": 4193,
+      "path": "audit_floral_ap3_rhodo_parent71_living_crown_dec29.py",
+      "sha256": "a306de71de8a44671b7c76162479ea7b2711744bf0d2f121a98434036fb98467"
+    },
+    {
+      "bytes": 251,
+      "path": "floral-ap3-rhodo-parent71-crown-v1-f188-dec29.log",
+      "sha256": "444e4488d169dc94728db145c4bbd043fbc80c87cf039083f795f5c1ee2aca6d"
+    },
+    {
+      "bytes": 52195,
+      "path": "floral-ap3-rhodo-parent71-crown-v1-f188-dec29-proof.json",
+      "sha256": "3f614eaedd3bc7ee8bac85492b05e2e84c324171c9ec89d2beee07b720ed9671"
+    }
+  ],
+  "scope": "Seven original living parent71 branches and five exact current-date pioneer donors; local pass only. Audit inherited scope string says four but seven source meta rows and actual topology explicitly correct it."
+}
