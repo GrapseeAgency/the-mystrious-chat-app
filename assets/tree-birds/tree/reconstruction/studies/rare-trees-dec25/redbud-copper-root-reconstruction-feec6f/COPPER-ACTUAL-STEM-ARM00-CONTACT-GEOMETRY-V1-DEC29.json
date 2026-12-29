@@ -1,0 +1,6762 @@
+{
+  "actualRows": [
+    {
+      "actualFirstShaftRadiusM": 0.23072690800903448,
+      "actualFirstShaftToSecondCenterDistanceM": 0.19529215460173188,
+      "actualParentApertureSpanM": [
+        0.9324361750295839,
+        0.2060661312112943
+      ],
+      "actualSourceParentRingSpan": [
+        37,
+        40
+      ],
+      "actualSourceParentSectorIDs": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "actualStrictCandidatePairs": 1276,
+      "actualStrictContactPairs": [
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2497,
+              2498,
+              2562
+            ],
+            [
+              213013,
+              213014,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2329,
+              0
+            ],
+            [
+              11658,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2497,
+              2498,
+              2562
+            ],
+            [
+              213013,
+              213034,
+              213033
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2329,
+              0
+            ],
+            [
+              11658,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2497,
+              2498,
+              2562
+            ],
+            [
+              213014,
+              213035,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2329,
+              0
+            ],
+            [
+              11659,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2497,
+              2498,
+              2562
+            ],
+            [
+              213033,
+              10863,
+              10862
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2329,
+              0
+            ],
+            [
+              11691,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2497,
+              2498,
+              2562
+            ],
+            [
+              213033,
+              213034,
+              10863
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2329,
+              0
+            ],
+            [
+              11692,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2499,
+              2563
+            ],
+            [
+              10861,
+              10862,
+              10884
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              0
+            ],
+            [
+              11021,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2499,
+              2563
+            ],
+            [
+              10862,
+              10863,
+              10885
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              0
+            ],
+            [
+              11022,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2499,
+              2563
+            ],
+            [
+              10862,
+              10885,
+              10884
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              0
+            ],
+            [
+              11022,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2499,
+              2563
+            ],
+            [
+              213014,
+              213015,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              0
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2499,
+              2563
+            ],
+            [
+              213014,
+              213035,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              0
+            ],
+            [
+              11659,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2499,
+              2563
+            ],
+            [
+              213033,
+              10863,
+              10862
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              0
+            ],
+            [
+              11691,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2563,
+              2562
+            ],
+            [
+              213014,
+              213035,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              1
+            ],
+            [
+              11659,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2563,
+              2562
+            ],
+            [
+              213033,
+              10863,
+              10862
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              1
+            ],
+            [
+              11691,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2500,
+              2564
+            ],
+            [
+              10861,
+              10862,
+              10884
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11021,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2500,
+              2564
+            ],
+            [
+              2566,
+              213016,
+              213015
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11640,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2564,
+              2563
+            ],
+            [
+              10861,
+              10862,
+              10884
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11021,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2564,
+              2563
+            ],
+            [
+              2567,
+              2566,
+              213015
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11639,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2564,
+              2563
+            ],
+            [
+              2567,
+              213015,
+              213014
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11639,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2564,
+              2563
+            ],
+            [
+              2566,
+              213016,
+              213015
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11640,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2564,
+              2563
+            ],
+            [
+              213014,
+              213015,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2507,
+              2508,
+              2572
+            ],
+            [
+              213009,
+              213010,
+              213030
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2339,
+              0
+            ],
+            [
+              11654,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2507,
+              2508,
+              2572
+            ],
+            [
+              213009,
+              213030,
+              213029
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2339,
+              0
+            ],
+            [
+              11654,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2507,
+              2508,
+              2572
+            ],
+            [
+              213029,
+              213030,
+              10859
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2339,
+              0
+            ],
+            [
+              11684,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2507,
+              2508,
+              2572
+            ],
+            [
+              213029,
+              10859,
+              10858
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2339,
+              0
+            ],
+            [
+              11684,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2507,
+              2572,
+              2571
+            ],
+            [
+              10858,
+              10859,
+              10881
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2339,
+              1
+            ],
+            [
+              11018,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2507,
+              2572,
+              2571
+            ],
+            [
+              213029,
+              10859,
+              10858
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2339,
+              1
+            ],
+            [
+              11684,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10858,
+              10859,
+              10881
+            ],
+            [
+              2507,
+              2571,
+              213010
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11018,
+              0
+            ],
+            [
+              11634,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10861,
+              10862,
+              10884
+            ],
+            [
+              2564,
+              2500,
+              213018
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11021,
+              0
+            ],
+            [
+              11642,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10861,
+              10862,
+              10884
+            ],
+            [
+              2564,
+              213018,
+              213017
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11021,
+              0
+            ],
+            [
+              11642,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              213014,
+              213015,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              213014,
+              213035,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11659,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              213015,
+              213016,
+              213036
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11660,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              213015,
+              213036,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              213016,
+              213037,
+              213036
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11661,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10885,
+              10884
+            ],
+            [
+              2564,
+              213018,
+              213017
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              1
+            ],
+            [
+              11642,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10885,
+              10884
+            ],
+            [
+              213015,
+              213016,
+              213036
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              1
+            ],
+            [
+              11660,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10885,
+              10884
+            ],
+            [
+              213015,
+              213036,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              1
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10885,
+              10884
+            ],
+            [
+              213016,
+              213017,
+              213037
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              1
+            ],
+            [
+              11661,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10885,
+              10884
+            ],
+            [
+              213016,
+              213037,
+              213036
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              1
+            ],
+            [
+              11661,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10885,
+              10884
+            ],
+            [
+              213017,
+              213018,
+              213038
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              1
+            ],
+            [
+              11662,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10885,
+              10884
+            ],
+            [
+              213017,
+              213038,
+              213037
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              1
+            ],
+            [
+              11662,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2507,
+              2571,
+              213010
+            ],
+            [
+              213029,
+              10859,
+              10858
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11634,
+              0
+            ],
+            [
+              11684,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2507,
+              213010,
+              213009
+            ],
+            [
+              213029,
+              10859,
+              10858
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11634,
+              1
+            ],
+            [
+              11684,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2566,
+              2565,
+              213016
+            ],
+            [
+              2564,
+              2500,
+              213018
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11640,
+              0
+            ],
+            [
+              11642,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2566,
+              213016,
+              213015
+            ],
+            [
+              2564,
+              2500,
+              213018
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11640,
+              1
+            ],
+            [
+              11642,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2565,
+              2564,
+              213017
+            ],
+            [
+              213016,
+              213037,
+              213036
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11641,
+              0
+            ],
+            [
+              11661,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2565,
+              213017,
+              213016
+            ],
+            [
+              2564,
+              2500,
+              213018
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11641,
+              1
+            ],
+            [
+              11642,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2564,
+              213018,
+              213017
+            ],
+            [
+              213016,
+              213037,
+              213036
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11642,
+              1
+            ],
+            [
+              11661,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              213009,
+              213010,
+              213030
+            ],
+            [
+              213029,
+              10859,
+              10858
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11654,
+              0
+            ],
+            [
+              11684,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              213014,
+              213035,
+              213034
+            ],
+            [
+              213033,
+              10863,
+              10862
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11659,
+              1
+            ],
+            [
+              11691,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        }
+      ],
+      "fan": 0,
+      "frame": 193,
+      "held": true
+    },
+    {
+      "actualFirstShaftRadiusM": 0.23072690800903448,
+      "actualFirstShaftToSecondCenterDistanceM": 0.19529215460173188,
+      "actualParentApertureSpanM": [
+        0.9324361750295839,
+        0.2060661312112943
+      ],
+      "actualSourceParentRingSpan": [
+        37,
+        40
+      ],
+      "actualSourceParentSectorIDs": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "actualStrictCandidatePairs": 871,
+      "actualStrictContactPairs": [
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2562,
+              2561
+            ],
+            [
+              213015,
+              213035,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2329,
+              0
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2562,
+              2561
+            ],
+            [
+              10863,
+              10862,
+              213033
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2329,
+              0
+            ],
+            [
+              11691,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2562,
+              2561
+            ],
+            [
+              213034,
+              10863,
+              213033
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2329,
+              0
+            ],
+            [
+              11692,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2561,
+              2497
+            ],
+            [
+              213014,
+              213034,
+              213033
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2329,
+              1
+            ],
+            [
+              11658,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2561,
+              2497
+            ],
+            [
+              213015,
+              213035,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2329,
+              1
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2561,
+              2497
+            ],
+            [
+              213015,
+              213034,
+              213014
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2329,
+              1
+            ],
+            [
+              11659,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2561,
+              2497
+            ],
+            [
+              213034,
+              10863,
+              213033
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2329,
+              1
+            ],
+            [
+              11692,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2563,
+              2562
+            ],
+            [
+              10862,
+              10884,
+              10883
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              0
+            ],
+            [
+              11021,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2563,
+              2562
+            ],
+            [
+              213015,
+              213035,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              0
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2562,
+              2498
+            ],
+            [
+              10862,
+              10884,
+              10883
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              1
+            ],
+            [
+              11021,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2562,
+              2498
+            ],
+            [
+              10863,
+              10884,
+              10862
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              1
+            ],
+            [
+              11022,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2562,
+              2498
+            ],
+            [
+              213015,
+              213035,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              1
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2562,
+              2498
+            ],
+            [
+              10863,
+              10862,
+              213033
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              1
+            ],
+            [
+              11691,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2564,
+              2563
+            ],
+            [
+              10862,
+              10883,
+              10861
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11021,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2564,
+              2563
+            ],
+            [
+              2566,
+              213015,
+              213014
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11639,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2564,
+              2563
+            ],
+            [
+              2565,
+              213016,
+              213015
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11640,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2564,
+              2563
+            ],
+            [
+              2565,
+              213015,
+              2566
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11640,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2563,
+              2499
+            ],
+            [
+              10862,
+              10884,
+              10883
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11021,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2563,
+              2499
+            ],
+            [
+              10862,
+              10883,
+              10861
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11021,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2563,
+              2499
+            ],
+            [
+              2566,
+              213015,
+              213014
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11639,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2563,
+              2499
+            ],
+            [
+              213015,
+              213035,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2563,
+              2499
+            ],
+            [
+              213015,
+              213034,
+              213014
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11659,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2508,
+              2571,
+              2507
+            ],
+            [
+              10859,
+              10880,
+              10858
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2339,
+              1
+            ],
+            [
+              11018,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2508,
+              2571,
+              2507
+            ],
+            [
+              213010,
+              213030,
+              213029
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2339,
+              1
+            ],
+            [
+              11654,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2508,
+              2571,
+              2507
+            ],
+            [
+              213010,
+              213029,
+              213009
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2339,
+              1
+            ],
+            [
+              11654,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2508,
+              2571,
+              2507
+            ],
+            [
+              213030,
+              10859,
+              10858
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2339,
+              1
+            ],
+            [
+              11684,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2508,
+              2571,
+              2507
+            ],
+            [
+              213030,
+              10858,
+              213029
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2339,
+              1
+            ],
+            [
+              11684,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10859,
+              10880,
+              10858
+            ],
+            [
+              2571,
+              213009,
+              2507
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11018,
+              1
+            ],
+            [
+              11634,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10884,
+              10883
+            ],
+            [
+              2500,
+              213017,
+              2564
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11021,
+              0
+            ],
+            [
+              11642,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10883,
+              10861
+            ],
+            [
+              2500,
+              213017,
+              2564
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11021,
+              1
+            ],
+            [
+              11642,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10884,
+              10862
+            ],
+            [
+              2500,
+              213018,
+              213017
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              1
+            ],
+            [
+              11642,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10884,
+              10862
+            ],
+            [
+              2500,
+              213017,
+              2564
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              1
+            ],
+            [
+              11642,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10884,
+              10862
+            ],
+            [
+              213015,
+              213035,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              1
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10884,
+              10862
+            ],
+            [
+              213016,
+              213036,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              1
+            ],
+            [
+              11660,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10884,
+              10862
+            ],
+            [
+              213016,
+              213035,
+              213015
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              1
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10884,
+              10862
+            ],
+            [
+              213017,
+              213037,
+              213036
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              1
+            ],
+            [
+              11661,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10884,
+              10862
+            ],
+            [
+              213017,
+              213036,
+              213016
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              1
+            ],
+            [
+              11661,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10884,
+              10862
+            ],
+            [
+              213018,
+              213037,
+              213017
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              1
+            ],
+            [
+              11662,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2571,
+              213010,
+              213009
+            ],
+            [
+              213030,
+              10859,
+              10858
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11634,
+              0
+            ],
+            [
+              11684,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2571,
+              213009,
+              2507
+            ],
+            [
+              213030,
+              10859,
+              10858
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11634,
+              1
+            ],
+            [
+              11684,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2565,
+              213016,
+              213015
+            ],
+            [
+              2500,
+              213017,
+              2564
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11640,
+              0
+            ],
+            [
+              11642,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              213010,
+              213029,
+              213009
+            ],
+            [
+              213030,
+              10859,
+              10858
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11654,
+              1
+            ],
+            [
+              11684,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              213015,
+              213035,
+              213034
+            ],
+            [
+              10863,
+              10862,
+              213033
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11659,
+              0
+            ],
+            [
+              11691,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        }
+      ],
+      "fan": 1,
+      "frame": 193,
+      "held": true
+    },
+    {
+      "actualFirstShaftRadiusM": 0.2370758335138409,
+      "actualFirstShaftToSecondCenterDistanceM": 0.20089353845551464,
+      "actualParentApertureSpanM": [
+        0.9245994841167129,
+        0.2914970828662866
+      ],
+      "actualSourceParentRingSpan": [
+        37,
+        40
+      ],
+      "actualSourceParentSectorIDs": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "actualStrictCandidatePairs": 1066,
+      "actualStrictContactPairs": [
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2434,
+              2499,
+              2498
+            ],
+            [
+              213014,
+              213015,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2266,
+              1
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2434,
+              2499,
+              2498
+            ],
+            [
+              213014,
+              213035,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2266,
+              1
+            ],
+            [
+              11659,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2434,
+              2499,
+              2498
+            ],
+            [
+              213034,
+              213035,
+              10864
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2266,
+              1
+            ],
+            [
+              11694,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2499,
+              2563
+            ],
+            [
+              213014,
+              213015,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              0
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2499,
+              2563
+            ],
+            [
+              213015,
+              213036,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              0
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2499,
+              2563
+            ],
+            [
+              213034,
+              10864,
+              10863
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              0
+            ],
+            [
+              11693,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2499,
+              2563
+            ],
+            [
+              213034,
+              213035,
+              10864
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              0
+            ],
+            [
+              11694,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2500,
+              2564
+            ],
+            [
+              10862,
+              10863,
+              10885
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11022,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2500,
+              2564
+            ],
+            [
+              10863,
+              10864,
+              10886
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11023,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2500,
+              2564
+            ],
+            [
+              10863,
+              10886,
+              10885
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11023,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2500,
+              2564
+            ],
+            [
+              2566,
+              213016,
+              213015
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11640,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2500,
+              2564
+            ],
+            [
+              213015,
+              213016,
+              213036
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11660,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2500,
+              2564
+            ],
+            [
+              213015,
+              213036,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2500,
+              2564
+            ],
+            [
+              213034,
+              10864,
+              10863
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11693,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2564,
+              2563
+            ],
+            [
+              213015,
+              213036,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2564,
+              2563
+            ],
+            [
+              213034,
+              10864,
+              10863
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11693,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              2564,
+              2500,
+              213018
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11642,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              2564,
+              213018,
+              213017
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11642,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              213014,
+              213015,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              213014,
+              213035,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11659,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              213015,
+              213016,
+              213036
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11660,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              213015,
+              213036,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              213016,
+              213017,
+              213037
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11661,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              213016,
+              213037,
+              213036
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11661,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              213017,
+              213018,
+              213038
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11662,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              213017,
+              213038,
+              213037
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11662,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10864,
+              10886
+            ],
+            [
+              213014,
+              213015,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              0
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10864,
+              10886
+            ],
+            [
+              213015,
+              213036,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              0
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10886,
+              10885
+            ],
+            [
+              213014,
+              213015,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              1
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10886,
+              10885
+            ],
+            [
+              213015,
+              213016,
+              213036
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              1
+            ],
+            [
+              11660,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10886,
+              10885
+            ],
+            [
+              213015,
+              213036,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              1
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10886,
+              10885
+            ],
+            [
+              213016,
+              213017,
+              213037
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              1
+            ],
+            [
+              11661,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10886,
+              10885
+            ],
+            [
+              213016,
+              213037,
+              213036
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              1
+            ],
+            [
+              11661,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10886,
+              10885
+            ],
+            [
+              213017,
+              213038,
+              213037
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              1
+            ],
+            [
+              11662,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2566,
+              2565,
+              213016
+            ],
+            [
+              2564,
+              2500,
+              213018
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11640,
+              0
+            ],
+            [
+              11642,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2566,
+              213016,
+              213015
+            ],
+            [
+              2564,
+              2500,
+              213018
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11640,
+              1
+            ],
+            [
+              11642,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2565,
+              213017,
+              213016
+            ],
+            [
+              2564,
+              2500,
+              213018
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11641,
+              1
+            ],
+            [
+              11642,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2564,
+              213018,
+              213017
+            ],
+            [
+              213016,
+              213037,
+              213036
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11642,
+              1
+            ],
+            [
+              11661,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              213014,
+              213015,
+              213035
+            ],
+            [
+              213034,
+              10864,
+              10863
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11659,
+              0
+            ],
+            [
+              11693,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              213014,
+              213035,
+              213034
+            ],
+            [
+              213033,
+              10863,
+              10862
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11659,
+              1
+            ],
+            [
+              11691,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              213015,
+              213036,
+              213035
+            ],
+            [
+              213034,
+              10864,
+              10863
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11660,
+              1
+            ],
+            [
+              11693,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              213016,
+              213037,
+              213036
+            ],
+            [
+              213017,
+              213018,
+              213038
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11661,
+              1
+            ],
+            [
+              11662,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        }
+      ],
+      "fan": 0,
+      "frame": 282,
+      "held": true
+    },
+    {
+      "actualFirstShaftRadiusM": 0.2370758335138409,
+      "actualFirstShaftToSecondCenterDistanceM": 0.20089353845551464,
+      "actualParentApertureSpanM": [
+        0.9245994841167129,
+        0.2914970828662866
+      ],
+      "actualSourceParentRingSpan": [
+        37,
+        40
+      ],
+      "actualSourceParentSectorIDs": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "actualStrictCandidatePairs": 734,
+      "actualStrictContactPairs": [
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2435,
+              2499,
+              2498
+            ],
+            [
+              213015,
+              213035,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2266,
+              0
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2435,
+              2499,
+              2498
+            ],
+            [
+              213035,
+              10864,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2266,
+              0
+            ],
+            [
+              11694,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2563,
+              2562
+            ],
+            [
+              213016,
+              213035,
+              213015
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              0
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2563,
+              2562
+            ],
+            [
+              10864,
+              10863,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              0
+            ],
+            [
+              11693,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2563,
+              2562
+            ],
+            [
+              213035,
+              10864,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              0
+            ],
+            [
+              11694,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2562,
+              2498
+            ],
+            [
+              213015,
+              213035,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              1
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2562,
+              2498
+            ],
+            [
+              213016,
+              213035,
+              213015
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              1
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2562,
+              2498
+            ],
+            [
+              213035,
+              10864,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              1
+            ],
+            [
+              11694,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2564,
+              2563
+            ],
+            [
+              10863,
+              10884,
+              10862
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11022,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2564,
+              2563
+            ],
+            [
+              2565,
+              213016,
+              213015
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11640,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2564,
+              2563
+            ],
+            [
+              213016,
+              213035,
+              213015
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2563,
+              2499
+            ],
+            [
+              10863,
+              10885,
+              10884
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11022,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2563,
+              2499
+            ],
+            [
+              10863,
+              10884,
+              10862
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11022,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2563,
+              2499
+            ],
+            [
+              10864,
+              10885,
+              10863
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11023,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2563,
+              2499
+            ],
+            [
+              213016,
+              213035,
+              213015
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2563,
+              2499
+            ],
+            [
+              10864,
+              10863,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11693,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10885,
+              10884
+            ],
+            [
+              2500,
+              213018,
+              213017
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11642,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10885,
+              10884
+            ],
+            [
+              213018,
+              213037,
+              213017
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11662,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10884,
+              10862
+            ],
+            [
+              2500,
+              213018,
+              213017
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              1
+            ],
+            [
+              11642,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10884,
+              10862
+            ],
+            [
+              2500,
+              213017,
+              2564
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              1
+            ],
+            [
+              11642,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10864,
+              10885,
+              10863
+            ],
+            [
+              213016,
+              213036,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              1
+            ],
+            [
+              11660,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10864,
+              10885,
+              10863
+            ],
+            [
+              213017,
+              213037,
+              213036
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              1
+            ],
+            [
+              11661,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10864,
+              10885,
+              10863
+            ],
+            [
+              213017,
+              213036,
+              213016
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              1
+            ],
+            [
+              11661,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10864,
+              10885,
+              10863
+            ],
+            [
+              213018,
+              213037,
+              213017
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              1
+            ],
+            [
+              11662,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2565,
+              213016,
+              213015
+            ],
+            [
+              2500,
+              213017,
+              2564
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11640,
+              0
+            ],
+            [
+              11642,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              213018,
+              213017
+            ],
+            [
+              213016,
+              213036,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11642,
+              0
+            ],
+            [
+              11660,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              213017,
+              2564
+            ],
+            [
+              213016,
+              213036,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11642,
+              1
+            ],
+            [
+              11660,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              213017,
+              2564
+            ],
+            [
+              213016,
+              213035,
+              213015
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11642,
+              1
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              213016,
+              213036,
+              213035
+            ],
+            [
+              10864,
+              10863,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11660,
+              0
+            ],
+            [
+              11693,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        }
+      ],
+      "fan": 1,
+      "frame": 282,
+      "held": true
+    },
+    {
+      "actualExactMatureSourceReusedFrom282": true,
+      "actualFirstShaftRadiusM": 0.2370758335138409,
+      "actualFirstShaftToSecondCenterDistanceM": 0.20089353845551464,
+      "actualParentApertureSpanM": [
+        0.9245994841167129,
+        0.2914970828662866
+      ],
+      "actualSourceParentRingSpan": [
+        37,
+        40
+      ],
+      "actualSourceParentSectorIDs": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "actualStrictCandidatePairs": 1066,
+      "actualStrictContactPairs": [
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2434,
+              2499,
+              2498
+            ],
+            [
+              213014,
+              213015,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2266,
+              1
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2434,
+              2499,
+              2498
+            ],
+            [
+              213014,
+              213035,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2266,
+              1
+            ],
+            [
+              11659,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2434,
+              2499,
+              2498
+            ],
+            [
+              213034,
+              213035,
+              10864
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2266,
+              1
+            ],
+            [
+              11694,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2499,
+              2563
+            ],
+            [
+              213014,
+              213015,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              0
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2499,
+              2563
+            ],
+            [
+              213015,
+              213036,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              0
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2499,
+              2563
+            ],
+            [
+              213034,
+              10864,
+              10863
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              0
+            ],
+            [
+              11693,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2498,
+              2499,
+              2563
+            ],
+            [
+              213034,
+              213035,
+              10864
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              0
+            ],
+            [
+              11694,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2500,
+              2564
+            ],
+            [
+              10862,
+              10863,
+              10885
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11022,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2500,
+              2564
+            ],
+            [
+              10863,
+              10864,
+              10886
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11023,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2500,
+              2564
+            ],
+            [
+              10863,
+              10886,
+              10885
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11023,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2500,
+              2564
+            ],
+            [
+              2566,
+              213016,
+              213015
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11640,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2500,
+              2564
+            ],
+            [
+              213015,
+              213016,
+              213036
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11660,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2500,
+              2564
+            ],
+            [
+              213015,
+              213036,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2500,
+              2564
+            ],
+            [
+              213034,
+              10864,
+              10863
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11693,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2564,
+              2563
+            ],
+            [
+              213015,
+              213036,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2564,
+              2563
+            ],
+            [
+              213034,
+              10864,
+              10863
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11693,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              2564,
+              2500,
+              213018
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11642,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              2564,
+              213018,
+              213017
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11642,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              213014,
+              213015,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              213014,
+              213035,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11659,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              213015,
+              213016,
+              213036
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11660,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              213015,
+              213036,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              213016,
+              213017,
+              213037
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11661,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              213016,
+              213037,
+              213036
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11661,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              213017,
+              213018,
+              213038
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11662,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10862,
+              10863,
+              10885
+            ],
+            [
+              213017,
+              213038,
+              213037
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11662,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10864,
+              10886
+            ],
+            [
+              213014,
+              213015,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              0
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10864,
+              10886
+            ],
+            [
+              213015,
+              213036,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              0
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10886,
+              10885
+            ],
+            [
+              213014,
+              213015,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              1
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10886,
+              10885
+            ],
+            [
+              213015,
+              213016,
+              213036
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              1
+            ],
+            [
+              11660,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10886,
+              10885
+            ],
+            [
+              213015,
+              213036,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              1
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10886,
+              10885
+            ],
+            [
+              213016,
+              213017,
+              213037
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              1
+            ],
+            [
+              11661,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10886,
+              10885
+            ],
+            [
+              213016,
+              213037,
+              213036
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              1
+            ],
+            [
+              11661,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10886,
+              10885
+            ],
+            [
+              213017,
+              213038,
+              213037
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              1
+            ],
+            [
+              11662,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2566,
+              2565,
+              213016
+            ],
+            [
+              2564,
+              2500,
+              213018
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11640,
+              0
+            ],
+            [
+              11642,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2566,
+              213016,
+              213015
+            ],
+            [
+              2564,
+              2500,
+              213018
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11640,
+              1
+            ],
+            [
+              11642,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2565,
+              213017,
+              213016
+            ],
+            [
+              2564,
+              2500,
+              213018
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11641,
+              1
+            ],
+            [
+              11642,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2564,
+              213018,
+              213017
+            ],
+            [
+              213016,
+              213037,
+              213036
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11642,
+              1
+            ],
+            [
+              11661,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              213014,
+              213015,
+              213035
+            ],
+            [
+              213034,
+              10864,
+              10863
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11659,
+              0
+            ],
+            [
+              11693,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              213014,
+              213035,
+              213034
+            ],
+            [
+              213033,
+              10863,
+              10862
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11659,
+              1
+            ],
+            [
+              11691,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              213015,
+              213036,
+              213035
+            ],
+            [
+              213034,
+              10864,
+              10863
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11660,
+              1
+            ],
+            [
+              11693,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              213016,
+              213037,
+              213036
+            ],
+            [
+              213017,
+              213018,
+              213038
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11661,
+              1
+            ],
+            [
+              11662,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        }
+      ],
+      "fan": 0,
+      "frame": 506,
+      "held": true
+    },
+    {
+      "actualExactMatureSourceReusedFrom282": true,
+      "actualFirstShaftRadiusM": 0.2370758335138409,
+      "actualFirstShaftToSecondCenterDistanceM": 0.20089353845551464,
+      "actualParentApertureSpanM": [
+        0.9245994841167129,
+        0.2914970828662866
+      ],
+      "actualSourceParentRingSpan": [
+        37,
+        40
+      ],
+      "actualSourceParentSectorIDs": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "actualStrictCandidatePairs": 734,
+      "actualStrictContactPairs": [
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2435,
+              2499,
+              2498
+            ],
+            [
+              213015,
+              213035,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2266,
+              0
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2435,
+              2499,
+              2498
+            ],
+            [
+              213035,
+              10864,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2266,
+              0
+            ],
+            [
+              11694,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2563,
+              2562
+            ],
+            [
+              213016,
+              213035,
+              213015
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              0
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2563,
+              2562
+            ],
+            [
+              10864,
+              10863,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              0
+            ],
+            [
+              11693,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2563,
+              2562
+            ],
+            [
+              213035,
+              10864,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              0
+            ],
+            [
+              11694,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2562,
+              2498
+            ],
+            [
+              213015,
+              213035,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              1
+            ],
+            [
+              11659,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2562,
+              2498
+            ],
+            [
+              213016,
+              213035,
+              213015
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              1
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2499,
+              2562,
+              2498
+            ],
+            [
+              213035,
+              10864,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2330,
+              1
+            ],
+            [
+              11694,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "other actual original local material",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2564,
+              2563
+            ],
+            [
+              10863,
+              10884,
+              10862
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11022,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2564,
+              2563
+            ],
+            [
+              2565,
+              213016,
+              213015
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11640,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2564,
+              2563
+            ],
+            [
+              213016,
+              213035,
+              213015
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              0
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2563,
+              2499
+            ],
+            [
+              10863,
+              10885,
+              10884
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11022,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2563,
+              2499
+            ],
+            [
+              10863,
+              10884,
+              10862
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11022,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2563,
+              2499
+            ],
+            [
+              10864,
+              10885,
+              10863
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11023,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream first shaft"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2563,
+              2499
+            ],
+            [
+              213016,
+              213035,
+              213015
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              2563,
+              2499
+            ],
+            [
+              10864,
+              10863,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              2331,
+              1
+            ],
+            [
+              11693,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual parent aperture periphery",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10885,
+              10884
+            ],
+            [
+              2500,
+              213018,
+              213017
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11642,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10885,
+              10884
+            ],
+            [
+              213018,
+              213037,
+              213017
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              0
+            ],
+            [
+              11662,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10884,
+              10862
+            ],
+            [
+              2500,
+              213018,
+              213017
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              1
+            ],
+            [
+              11642,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10863,
+              10884,
+              10862
+            ],
+            [
+              2500,
+              213017,
+              2564
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11022,
+              1
+            ],
+            [
+              11642,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10864,
+              10885,
+              10863
+            ],
+            [
+              213016,
+              213036,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              1
+            ],
+            [
+              11660,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10864,
+              10885,
+              10863
+            ],
+            [
+              213017,
+              213037,
+              213036
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              1
+            ],
+            [
+              11661,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10864,
+              10885,
+              10863
+            ],
+            [
+              213017,
+              213036,
+              213016
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              1
+            ],
+            [
+              11661,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              10864,
+              10885,
+              10863
+            ],
+            [
+              213018,
+              213037,
+              213017
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11023,
+              1
+            ],
+            [
+              11662,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream first shaft",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2565,
+              213016,
+              213015
+            ],
+            [
+              2500,
+              213017,
+              2564
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11640,
+              0
+            ],
+            [
+              11642,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              213018,
+              213017
+            ],
+            [
+              213016,
+              213036,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11642,
+              0
+            ],
+            [
+              11660,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              213017,
+              2564
+            ],
+            [
+              213016,
+              213036,
+              213035
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11642,
+              1
+            ],
+            [
+              11660,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              2500,
+              213017,
+              2564
+            ],
+            [
+              213016,
+              213035,
+              213015
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11642,
+              1
+            ],
+            [
+              11660,
+              1
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        },
+        {
+          "actualOriginalVertexIDs": [
+            [
+              213016,
+              213036,
+              213035
+            ],
+            [
+              10864,
+              10863,
+              213034
+            ]
+          ],
+          "actualPairLabels": [
+            [
+              11660,
+              0
+            ],
+            [
+              11693,
+              0
+            ]
+          ],
+          "actualRoles": [
+            "actual upstream transition",
+            "actual upstream transition"
+          ]
+        }
+      ],
+      "fan": 1,
+      "frame": 506,
+      "held": true
+    }
+  ],
+  "kind": "Actual Copper original upstream collar contact/shape source. Descendant qualified mature compound and all source unchanged. Root anatomical replacement only with a later true measured geometry; no native.",
+  "nativeStarted": false,
+  "pins": [
+    "3224d32795d06ef82a45500621425238fc723fa496f5bf01d09ff23fcfef22c4",
+    "02726d94e98e140bc16da3f2796095cb0bfcc0c22bd6fbf92d3b0505ee0f50f5",
+    "7696402d17c21102c7935773d510ec01b0aafd604646c07583b97891c855a943",
+    "b5fcff8385b0fdd1e9849f97eb9a787d6666b522e7fff832ce7b7a3058c269e3"
+  ]
+}
