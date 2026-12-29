@@ -1,0 +1,175 @@
+{
+  "files": [
+    {
+      "bytes": 1050,
+      "path": "eucalyptus-actual-successor-wood-root-clearance-v739-proof.json",
+      "sha256": "9ccbb9a34d98d4f06d67375ffee05036803e8b44d39d3d4172be95526b222150"
+    },
+    {
+      "bytes": 990,
+      "path": "eucalyptus-v7382-exact-custody-numeric-equivalence.json",
+      "sha256": "6e2d861bc1e1e87730a2f08dc86e7dc6ccb50663bcd138ef3a2e626e5576787b"
+    },
+    {
+      "bytes": 5620,
+      "path": "eucalyptus_actual_evergreen_local_season_payload_v743.py",
+      "sha256": "ae73db779eda43ba9af3ebb710619bab72f63feacee1933f027f63032a7718f5"
+    },
+    {
+      "bytes": 7487,
+      "path": "eucalyptus_actual_successor_leaf_donors_v740.py",
+      "sha256": "e8e97fbef39e2f7a352d5f91aa49e9b417ac6004a80bfce8591c0728d445a77b"
+    },
+    {
+      "bytes": 8242,
+      "path": "eucalyptus_actual_successor_opposed_pairs_v741.py",
+      "sha256": "fa73af485c89be384b711f167d26cf9c6a6d44fad0364a4943d1d1c31e71ac99"
+    },
+    {
+      "bytes": 8669,
+      "path": "eucalyptus_actual_successor_opposed_pairs_v742.py",
+      "sha256": "7024575e52a9b76661d59bc5959e9f080e863960114d7484d4bc1e8eb0b47d07"
+    },
+    {
+      "bytes": 5379,
+      "path": "eucalyptus_actual_successor_wood_root_clearance_v739.py",
+      "sha256": "0a21d372197788ba36b6a20f0aa29496cda1df1929d7e3f470adb014f47c4f79"
+    },
+    {
+      "bytes": 14542,
+      "path": "maple_actual_decussate_nodes_v1961.py",
+      "sha256": "a9043b6803949627f7e1fee1b58c6b413b2504effb197718ba3a1ace55fe21a9"
+    },
+    {
+      "bytes": 13619,
+      "path": "maple_actual_decusssate_nodes_v196.py",
+      "sha256": "e07d26b7087b2ec66aa0ce1cdbeff5f270760213f705e1c413bc0d546d0c478d"
+    },
+    {
+      "bytes": 7733,
+      "path": "maple_actual_root_grade_crest_v197.py",
+      "sha256": "ed8d067e82f7d5677dc4a3408c6e081dd1f3095d5f5d141e7a45cb01b02b880a"
+    },
+    {
+      "bytes": 10195,
+      "path": "native_eucalyptus_v7381_broad_cortex_material_typed.py",
+      "sha256": "687bbe24b88dd52a03780aab4892ec935f54aef64bd418256884325223ce64b8"
+    },
+    {
+      "bytes": 11503,
+      "path": "native_eucalyptus_v7381_typed_author_reopen_matched_close.py",
+      "sha256": "9a8584ae32ba7c207c0bd8044353d804a651acc22eb41dd072b798061fe6ad6b"
+    },
+    {
+      "bytes": 11647,
+      "path": "native_eucalyptus_v7382_efficient_reopen_matched_close.py",
+      "sha256": "af699679a2bea00c754798c9f496b01252e8e4b737724a0c254bdbe837847f40"
+    },
+    {
+      "bytes": 11073,
+      "path": "native_eucalyptus_v7382_exact_efficient_custody.py",
+      "sha256": "83ee423286b2504d409df0995524c83681f8a3a91182806f32cf5f56f81d74ef"
+    },
+    {
+      "bytes": 11490,
+      "path": "native_eucalyptus_v738_author_reopen_matched_close.py",
+      "sha256": "ea3974164344c4a196217d9463ff27f2cd04c05e160fee6fb7dd30745b74d76d"
+    },
+    {
+      "bytes": 1727,
+      "path": "r5821-proof/spruce-actual-linked-tissue-seasons-r5821-proof.json",
+      "sha256": "488eab22bb6a0c863c1030a00d371b5a60de7c748fd6478a651109888309cb23"
+    },
+    {
+      "bytes": 2080,
+      "path": "r583-proof/spruce-actual-annual-terminal-renewal-r583-proof.json",
+      "sha256": "5866ad32f8342d3a6478d20d59ec7fe0583046911fb2ab0bc39bddce9ef254fa"
+    },
+    {
+      "bytes": 1228,
+      "path": "r584-proof/spruce-actual-annual-needle-donors-r584-proof.json",
+      "sha256": "393c51441aed15113da9ec9b2443f19efa54df2b54588c121f563612ff93dc79"
+    },
+    {
+      "bytes": 4370,
+      "path": "r5851-proof/spruce-actual-evergreen-local-season-payload-r5851-proof.json",
+      "sha256": "f51cb724e6effc19225bd63cfe6299a5ea7617717177af1f29fd991905c4deef"
+    },
+    {
+      "bytes": 11382,
+      "path": "run_euc_v7381_typed_root_only_same_cap_guarded.py",
+      "sha256": "fc8b7e2731239a9bb8cdf97667adc13ee334fdf09abe8f66d07d78cf1d25d284"
+    },
+    {
+      "bytes": 7887,
+      "path": "run_euc_v7382_efficient_stock_same_cap_guarded.py",
+      "sha256": "dd1ff0a97a6cee95c201efbc5f32973ce8757df3ae3692237930a3ee58183e3a"
+    },
+    {
+      "bytes": 10740,
+      "path": "run_euc_v738_root_only_same_cap_guarded.py",
+      "sha256": "d108bb02f37697c934ae7d32d2999d8c29aaee8c1c8b3298f82bf5154c70b4b0"
+    },
+    {
+      "bytes": 6649,
+      "path": "spruce_actual_annual_needle_donors_r584.py",
+      "sha256": "bb8277bb8588402fab07e5204737113452e7de701112c94c679c9cafde4568df"
+    },
+    {
+      "bytes": 11012,
+      "path": "spruce_actual_annual_terminal_renewal_r583.py",
+      "sha256": "30a59fdca711e5e07aaa174b2a3d6d875babefb2c81a704d558db8e3f9bdd96d"
+    },
+    {
+      "bytes": 7044,
+      "path": "spruce_actual_evergreen_local_season_payload_r585.py",
+      "sha256": "cd271a01860a494c7ae5c76aa11bec0da8050b50f155848906bfa27ed2ef58e9"
+    },
+    {
+      "bytes": 7046,
+      "path": "spruce_actual_evergreen_local_season_payload_r5851.py",
+      "sha256": "234703c7fe32b4bcd455afb0880e43bb2f7a5d6328291bfecc7a7d4afda5f26e"
+    },
+    {
+      "bytes": 6987,
+      "path": "spruce_actual_linked_tissue_seasons_r582.py",
+      "sha256": "0eec9de0bedce06122d76f3bc8d3bf85bf3baf77455dd68c606d4bb80e759c24"
+    },
+    {
+      "bytes": 7158,
+      "path": "spruce_actual_linked_tissue_seasons_r5821.py",
+      "sha256": "9ef45dab5ca28ff1035185a332459a4d7dce269f80acc28d814bdb9bf9c54933"
+    },
+    {
+      "bytes": 1192,
+      "path": "third-held-native-and-source-evidence.json",
+      "sha256": "5c76183ad337b440bc5865fb3e47c69f878b6ac7850aeb5985088706e9cc575a"
+    },
+    {
+      "bytes": 23026,
+      "path": "v197-proof/maple-actual-root-grade-crest-v197-proof.json",
+      "sha256": "b9d89ad52de2f7beea433f51bf64c4662a48553dfc648383c4a9e2e4d6eb8800"
+    },
+    {
+      "bytes": 2072,
+      "path": "v740-proof/eucalyptus-actual-successor-leaf-donors-v740-proof.json",
+      "sha256": "197acd0a9c88b6f2f38dd6c64a9041200efa89533678f496bae8300abd013fc1"
+    },
+    {
+      "bytes": 15719,
+      "path": "v741-proof/eucalyptus-actual-successor-opposed-pairs-v741-proof.json",
+      "sha256": "bfbd010e181572bd63193b2696933652ba8f0a700b973fbd405e1a4fc19fa6f0"
+    },
+    {
+      "bytes": 3447,
+      "path": "v742-proof/eucalyptus-actual-successor-opposed-pairs-v742-proof.json",
+      "sha256": "651c83f319ac66ccd53c55d17e9b1b50707c412526aa95215daf9f2f52f0a0a1"
+    },
+    {
+      "bytes": 4079,
+      "path": "v743-proof/eucalyptus-actual-evergreen-local-season-payload-v743-proof.json",
+      "sha256": "7ea04ff21f11e6cbdf3bea2edbccfdc3b24541b506f5be2b505976aabaeaada3"
+    }
+  ],
+  "scope": "Ordinary source closure only; no native binaries or reproducing cache. V1961 source checkpoint in progress; V198 compiler is not included until qualified. Prior full crown holds preserved."
+}

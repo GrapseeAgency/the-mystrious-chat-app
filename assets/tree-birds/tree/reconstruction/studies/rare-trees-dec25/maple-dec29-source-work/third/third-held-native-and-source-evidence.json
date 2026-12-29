@@ -1,0 +1,10 @@
+{
+  "eucalyptus_v7381_actual_author_sha256": "efebfdc574080307adfd0b786e78df141f9d7e7ce554d0580ca63adb07b7c2ff",
+  "eucalyptus_v7381_actual_master_sha256": "7a848fcc5cca0398b6653d9e8dd1968d22993fd909f13401bd47f926e07b88df",
+  "eucalyptus_v7381_stock_held_log_sha256": "8e124fff62fe89fc6cd701e2af6414a8d1155bff6f62cdad6c1cf68198303c12",
+  "eucalyptus_v738_initial_held_log_sha256": "42faa2deadad9de71746d1b4d49b1682c4415da6609b25fee2ea4a2e76451ebc",
+  "maple_V196_held": "actual traversal terminated during final JSON serialization of numpy int32; no typed original output, distinct V1961 durable output pending",
+  "scope": "Third source closure; Maple V196 initial traversal ended on typed JSON failure, V1961 ongoing durable per-pair checkpoints. No finished claim until final receipt. R582 and R585 initial serializer attempts held. Eucalyptus V7381 native actual author passed, independent stock held unchanged 120s; V7382 efficient exact predicate source prepared, no new native claim.",
+  "spruce_R582_held": "final serializer variable name shadowed raw bytes with float before output",
+  "spruce_R585_held": "actual renewsite schema key site, original erroneous index before output"
+}
