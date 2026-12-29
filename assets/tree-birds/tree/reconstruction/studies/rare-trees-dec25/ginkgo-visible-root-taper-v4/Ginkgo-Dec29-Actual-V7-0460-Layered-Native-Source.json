@@ -1,0 +1,177 @@
+{
+  "actual_current_bark_source_sha256": "a939a06e64ac8f3973b386d9d2bf9e202744ea5ebf70dff5a7acdd4f8094a23a",
+  "actual_current_cap8_leaf81_source_sha256": "112e8fb4ae86b2a86e39a88a9ecee095ab9fe81664dac1e412256b5ec9c167c2",
+  "actual_current_cap_rows": [
+    {
+      "actual_extra_vertex_count": 211,
+      "actual_new_patch_face_count": 252,
+      "actual_removed_flat_face": 3336,
+      "actual_source_cap_material_role": 0,
+      "source_axis": 0
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 5349,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 8
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 5912,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 9
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 6485,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 10
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 7052,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 11
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 7617,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 12
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 8184,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 13
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 8757,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 14
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 9324,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 15
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 9907,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 16
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 10496,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 17
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 11066,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 18
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 11643,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 19
+    }
+  ],
+  "actual_current_cap_source_sha256": "064772ba49d2527a68119f9dd4bb4fc10679176f269104df7310efb5f8b6fef5",
+  "actual_current_crown_source_sha256": "2180d2a57c0b89d119ab0d1e8524ae56f1c402c8d85377cf52e2f8b7976645e3",
+  "actual_current_rooted_yard_blades": 11424,
+  "actual_current_source_camera": {
+    "actual_bound_unit": 1e-09,
+    "actual_camera_lens_mm": 52.0,
+    "actual_camera_location_m": [
+      5.104528494594884,
+      -6.584742530650402,
+      4.173494037448561
+    ],
+    "actual_camera_sensor_fit": "VERTICAL",
+    "actual_camera_sensor_height_mm": 36.0,
+    "actual_camera_target_m": [
+      -0.006029605865478516,
+      -0.014024972915649414,
+      1.61821498721838
+    ],
+    "actual_conservative_normalized_screen_bounds_ppb": [
+      [
+        -880000001,
+        -607764607
+      ],
+      [
+        713794486,
+        576067132
+      ]
+    ]
+  },
+  "actual_current_source_leaf_actor_count": 747,
+  "actual_current_source_short_actor_count": 644,
+  "actual_current_wood_faces": 574523,
+  "actual_current_wood_vertices": 531413,
+  "actual_current_yard_source_sha256": "abe518e63dcebfab562f24f2e6fc13e4135619d3627471e55b9e20273fa00626",
+  "actual_source_original_wood_faces": 572844,
+  "actual_source_original_wood_vertices": 529990,
+  "members": {
+    "WoodFaceIndices.i32le": {
+      "bytes": 8847472,
+      "sha256": "eee166268140764a408fb17797b72c3d9acce8411f27d5153d4ea429b256db6b"
+    },
+    "WoodMaterialRoles.i32le": {
+      "bytes": 2298092,
+      "sha256": "379ef195fa689734ec8dca0542cffeac8815767884669e0bb13e5b4cb79c6b28"
+    },
+    "WoodOffsets.i32le": {
+      "bytes": 2298096,
+      "sha256": "e1e1746686f47cd86fe91fb2be8cde0d4fe62b116d4d90fcfba8378a8cdbedb3"
+    },
+    "WoodVertices.f32le": {
+      "bytes": 6376956,
+      "sha256": "91cedf611d2ef4c2ed3e9eafcf51400e99313afd5eb22bc60c4bfffef64ad49f"
+    },
+    "physical_root_site.f32le": {
+      "bytes": 2125652,
+      "sha256": "72fc584fe88cd284f16cbfd983aa27295da4022e94b9b80e64204348e73c8ffa"
+    },
+    "source_axial_direction.f32le": {
+      "bytes": 6376956,
+      "sha256": "8768b86a4bcadcd7c18424d9439306913978f24605ad4b82d27c91952a2ee220"
+    },
+    "source_axis_birth.f32le": {
+      "bytes": 2125652,
+      "sha256": "0a5bb0b5d0039c8c35be2619c303300af77429fa84a086272e21235ef1ff023d"
+    },
+    "source_axis_order.f32le": {
+      "bytes": 2125652,
+      "sha256": "59b4b871575f50746082ff77239240c34bae781b5c3e18e7d78d5181145b0d6b"
+    },
+    "source_grain_projector_diag.f32le": {
+      "bytes": 6376956,
+      "sha256": "40adb009455daa14e71cbab3d0c59915b26c9d95c665d1af7917dd5b8db0acfa"
+    },
+    "source_grain_projector_offdiag.f32le": {
+      "bytes": 6376956,
+      "sha256": "0e3f5bcad140eef1594365fa3aca37445528c411d1cc21608277c63b61b3a170"
+    }
+  },
+  "schema": "anuxeve.ginkgo.dec29.actual_v7_0460_layered_native_source",
+  "scope": "Diagnostic native-source only: actual original wood topology except thirteen locally qualified true terminal grafts; later real branch curvature and root/habitat source, 747 actual original material fan actor source. Global arch wood contacts and all later fan/peer contacts not qualified, visual/lifecycle/native held. No original actor loss."
+}

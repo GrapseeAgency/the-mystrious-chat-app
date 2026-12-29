@@ -1,0 +1,21 @@
+{
+  "actual_cap_axis": 8,
+  "actual_cap_leaf_contact_rows": [
+    {
+      "actual_held_strict_cap_leaf_pairs": [],
+      "actual_narrow_candidate_pairs": 0,
+      "diag": 0
+    },
+    {
+      "actual_held_strict_cap_leaf_pairs": [],
+      "actual_narrow_candidate_pairs": 0,
+      "diag": 1
+    }
+  ],
+  "actual_current_crown_source_sha256": "2180d2a57c0b89d119ab0d1e8524ae56f1c402c8d85377cf52e2f8b7976645e3",
+  "actual_held": false,
+  "actual_only_candidate_source_leaf": 81,
+  "actual_prior_cap_source_sha256": "064772ba49d2527a68119f9dd4bb4fc10679176f269104df7310efb5f8b6fef5",
+  "schema": "anuxeve.ginkgo.dec29.actual_v7_0460_primary8_cap_fan81",
+  "scope": "Actual source primary8 organic tip cap versus sole actual leaf broad overlap in full747 source bounds. Original unchanged cap ring and leaf world geometry, both source strict narrow diagonals. No other wood/leaf/full crown/lifecycle/native acceptance."
+}
