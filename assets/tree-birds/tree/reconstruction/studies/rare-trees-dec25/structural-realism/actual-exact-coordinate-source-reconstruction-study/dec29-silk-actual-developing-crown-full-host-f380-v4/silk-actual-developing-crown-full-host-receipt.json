@@ -1,0 +1,3583 @@
+{
+  "scope": "V4 actual exact actor-group vs real wood-triangle broad filtering, no whole axis loose bounding cost. V3 peer passed; V1/V2/V3 host f380 bounded attempts held. Exact complete actual positive-affine physical compound donor geometry at one developmental source age, actual adaptive root patch and source poses. Every selected active adult stage actor vs actual old born wood both fans, finite original basal triangle intentional; every simultaneous selected adult actor pair conservative broad then strict complete narrow until first held witness. Original protected juvenile actor full source geometry separate, no complete whole historical lifecycle/native/optical claim. Actual held pairs not asserted fully counted.",
+  "source_hashes": {
+    "persian-silk-tree/v4-structural-clean-native-source/persian-silk-tree-native-v4-living-junctions.author.json": "0a3e26294e3e515e4f386295730d66b7a4dd160e7cdacc31755472db6c856dbe",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-bipinnate-leaf-donors-v5/fresh-silk-mature-bipinnate-leaf-donors.npz": "43cd810e756e7b5c5f3bad2173a645c23fb18a4465e082d4bf8e337295f76f85",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-leaf-instancing-partition-v1/fresh-silk-mature-leaf-instancing-partition-source.npz": "0cf2581967b60fd42c3dcbe01844de931ae2411f63897e6aed592a231093b83a",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-whole-adult-transition-material-seats-v1/silk-whole-adult-transition-material-seats.npz": "9a644149ce0bba0ce02d9750440e7a761de3dedf8fa41d221c3af886c9078738",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-persistent-adult-crown-growth-shape-v2/silk-persistent-adult-crown-growth-shape.npz": "e0285d8422965353a40d3f0cb2e88a35f864b047881407e17533197814730470",
+    "structural-realism/native-upper-cambium-source-study/native_changed_triangle_collision_kernel.py": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-actual-developing-crown-stage-broad-f380-v1/silk-actual-developing-crown-stage-broad-receipt.json": "07694b3bb6fc53e233c43c80aa1ed9e3ead2c2c00315a25c5a9ba5301acfada1",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-actual-developing-crown-stage-broad-f380-v1/silk-actual-developing-crown-stage-broad.npz": "bd0e554f65c001aedae182db01b03cd836d59cb0b2e77670bcead670c0e00e92",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_dec29_silk_jac_actual_developing_crown_full_host_peer_v3.py": "927229f47ed1dd7886b908e9e795378c7047ed0b4328793cd6480618327c0464"
+  },
+  "actual_source_age_frame": 380.0,
+  "actual_active_old_wood_axis_count": 388,
+  "actual_selected_developing_source_actor_count": 73,
+  "actual_lane": "host",
+  "actual_old_original_protected_juvenile_actor_geometry_held": true,
+  "actual_active_actor_world_geometry_receipt_sha256": "07694b3bb6fc53e233c43c80aa1ed9e3ead2c2c00315a25c5a9ba5301acfada1",
+  "actual_complete_actor_pairs": 2628,
+  "actual_peer_actor_broad_pairs": 0,
+  "actual_peer_group_narrow_checks": 0,
+  "actual_peer_triangle_narrow_checks": 0,
+  "actual_host_actor_axis_broad_pairs": 414,
+  "actual_host_group_narrow_checks": 1667,
+  "actual_host_triangle_narrow_checks": 813127,
+  "actual_host_rows": [
+    {
+      "actual_source_actor": 333,
+      "fan": 0,
+      "actual_expected_host": 124,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          122,
+          0,
+          0
+        ],
+        [
+          124,
+          2,
+          2544
+        ],
+        [
+          126,
+          1,
+          0
+        ],
+        [
+          132,
+          0,
+          0
+        ],
+        [
+          190,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 333,
+      "fan": 1,
+      "actual_expected_host": 124,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          122,
+          0,
+          0
+        ],
+        [
+          124,
+          2,
+          2544
+        ],
+        [
+          126,
+          1,
+          0
+        ],
+        [
+          132,
+          0,
+          0
+        ],
+        [
+          190,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1124,
+      "fan": 0,
+      "actual_expected_host": 401,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          312,
+          0,
+          0
+        ],
+        [
+          345,
+          0,
+          0
+        ],
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          401,
+          2,
+          2403
+        ],
+        [
+          403,
+          1,
+          196
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1124,
+      "fan": 1,
+      "actual_expected_host": 401,
+      "actual_finite_basal_root_hits": 19,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          312,
+          0,
+          0
+        ],
+        [
+          345,
+          0,
+          0
+        ],
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          401,
+          2,
+          2403
+        ],
+        [
+          403,
+          1,
+          196
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1294,
+      "fan": 0,
+      "actual_expected_host": 456,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          456,
+          1,
+          217
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1294,
+      "fan": 1,
+      "actual_expected_host": 456,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          456,
+          1,
+          217
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1295,
+      "fan": 0,
+      "actual_expected_host": 456,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          456,
+          1,
+          306
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1295,
+      "fan": 1,
+      "actual_expected_host": 456,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          456,
+          1,
+          306
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1296,
+      "fan": 0,
+      "actual_expected_host": 456,
+      "actual_finite_basal_root_hits": 19,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          456,
+          1,
+          571
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1296,
+      "fan": 1,
+      "actual_expected_host": 456,
+      "actual_finite_basal_root_hits": 17,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          456,
+          1,
+          588
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1297,
+      "fan": 0,
+      "actual_expected_host": 456,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          456,
+          1,
+          334
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1297,
+      "fan": 1,
+      "actual_expected_host": 456,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          456,
+          1,
+          334
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1298,
+      "fan": 0,
+      "actual_expected_host": 456,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          456,
+          1,
+          490
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1298,
+      "fan": 1,
+      "actual_expected_host": 456,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          456,
+          1,
+          490
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1335,
+      "fan": 0,
+      "actual_expected_host": 17,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          17,
+          2,
+          2492
+        ],
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          71,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1335,
+      "fan": 1,
+      "actual_expected_host": 17,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          17,
+          2,
+          2492
+        ],
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          71,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1350,
+      "fan": 0,
+      "actual_expected_host": 21,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          21,
+          2,
+          544
+        ],
+        [
+          82,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1350,
+      "fan": 1,
+      "actual_expected_host": 21,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          21,
+          2,
+          544
+        ],
+        [
+          82,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1394,
+      "fan": 0,
+      "actual_expected_host": 35,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          35,
+          2,
+          2326
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1394,
+      "fan": 1,
+      "actual_expected_host": 35,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          35,
+          2,
+          2326
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1516,
+      "fan": 0,
+      "actual_expected_host": 79,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          72,
+          0,
+          0
+        ],
+        [
+          79,
+          2,
+          2422
+        ],
+        [
+          122,
+          1,
+          0
+        ],
+        [
+          190,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1516,
+      "fan": 1,
+      "actual_expected_host": 79,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          72,
+          0,
+          0
+        ],
+        [
+          79,
+          2,
+          2422
+        ],
+        [
+          122,
+          1,
+          0
+        ],
+        [
+          190,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1567,
+      "fan": 0,
+      "actual_expected_host": 96,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          95,
+          0,
+          0
+        ],
+        [
+          96,
+          2,
+          2449
+        ],
+        [
+          103,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1567,
+      "fan": 1,
+      "actual_expected_host": 96,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          95,
+          0,
+          0
+        ],
+        [
+          96,
+          2,
+          2445
+        ],
+        [
+          103,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1625,
+      "fan": 0,
+      "actual_expected_host": 115,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          111,
+          0,
+          0
+        ],
+        [
+          115,
+          2,
+          2193
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1625,
+      "fan": 1,
+      "actual_expected_host": 115,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          111,
+          0,
+          0
+        ],
+        [
+          115,
+          2,
+          2193
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1635,
+      "fan": 0,
+      "actual_expected_host": 118,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          118,
+          2,
+          2464
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1635,
+      "fan": 1,
+      "actual_expected_host": 118,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          118,
+          2,
+          2464
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1649,
+      "fan": 0,
+      "actual_expected_host": 124,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          122,
+          0,
+          0
+        ],
+        [
+          124,
+          2,
+          2419
+        ],
+        [
+          190,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1649,
+      "fan": 1,
+      "actual_expected_host": 124,
+      "actual_finite_basal_root_hits": 17,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          122,
+          0,
+          0
+        ],
+        [
+          124,
+          2,
+          2419
+        ],
+        [
+          190,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1650,
+      "fan": 0,
+      "actual_expected_host": 124,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          122,
+          0,
+          0
+        ],
+        [
+          124,
+          2,
+          1640
+        ],
+        [
+          125,
+          1,
+          0
+        ],
+        [
+          190,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1650,
+      "fan": 1,
+      "actual_expected_host": 124,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          122,
+          0,
+          0
+        ],
+        [
+          124,
+          2,
+          1640
+        ],
+        [
+          125,
+          1,
+          0
+        ],
+        [
+          190,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1651,
+      "fan": 0,
+      "actual_expected_host": 124,
+      "actual_finite_basal_root_hits": 14,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          122,
+          0,
+          0
+        ],
+        [
+          124,
+          1,
+          347
+        ],
+        [
+          125,
+          0,
+          0
+        ],
+        [
+          127,
+          19,
+          7801
+        ],
+        [
+          190,
+          0,
+          0
+        ],
+        [
+          495,
+          114,
+          57503
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1651,
+      "fan": 1,
+      "actual_expected_host": 124,
+      "actual_finite_basal_root_hits": 14,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          122,
+          0,
+          0
+        ],
+        [
+          124,
+          1,
+          347
+        ],
+        [
+          125,
+          0,
+          0
+        ],
+        [
+          127,
+          19,
+          7807
+        ],
+        [
+          190,
+          0,
+          0
+        ],
+        [
+          495,
+          114,
+          57503
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1663,
+      "fan": 0,
+      "actual_expected_host": 128,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          122,
+          0,
+          0
+        ],
+        [
+          128,
+          2,
+          2422
+        ],
+        [
+          190,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1663,
+      "fan": 1,
+      "actual_expected_host": 128,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          122,
+          0,
+          0
+        ],
+        [
+          128,
+          2,
+          2422
+        ],
+        [
+          190,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1677,
+      "fan": 0,
+      "actual_expected_host": 132,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          132,
+          2,
+          2613
+        ],
+        [
+          190,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1677,
+      "fan": 1,
+      "actual_expected_host": 132,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          132,
+          2,
+          2613
+        ],
+        [
+          190,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1687,
+      "fan": 0,
+      "actual_expected_host": 136,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          122,
+          0,
+          0
+        ],
+        [
+          135,
+          0,
+          0
+        ],
+        [
+          136,
+          2,
+          1869
+        ],
+        [
+          143,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1687,
+      "fan": 1,
+      "actual_expected_host": 136,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          122,
+          0,
+          0
+        ],
+        [
+          135,
+          0,
+          0
+        ],
+        [
+          136,
+          2,
+          1869
+        ],
+        [
+          143,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1711,
+      "fan": 0,
+      "actual_expected_host": 143,
+      "actual_finite_basal_root_hits": 14,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          122,
+          0,
+          0
+        ],
+        [
+          143,
+          2,
+          977
+        ],
+        [
+          144,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1711,
+      "fan": 1,
+      "actual_expected_host": 143,
+      "actual_finite_basal_root_hits": 14,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          122,
+          0,
+          0
+        ],
+        [
+          143,
+          2,
+          977
+        ],
+        [
+          144,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1712,
+      "fan": 0,
+      "actual_expected_host": 143,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          122,
+          0,
+          0
+        ],
+        [
+          143,
+          2,
+          701
+        ],
+        [
+          144,
+          1,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1712,
+      "fan": 1,
+      "actual_expected_host": 143,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          122,
+          0,
+          0
+        ],
+        [
+          143,
+          2,
+          746
+        ],
+        [
+          144,
+          1,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1713,
+      "fan": 0,
+      "actual_expected_host": 144,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          122,
+          0,
+          0
+        ],
+        [
+          144,
+          2,
+          2417
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1713,
+      "fan": 1,
+      "actual_expected_host": 144,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          122,
+          0,
+          0
+        ],
+        [
+          144,
+          2,
+          2417
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1721,
+      "fan": 0,
+      "actual_expected_host": 146,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          71,
+          0,
+          0
+        ],
+        [
+          122,
+          0,
+          0
+        ],
+        [
+          146,
+          2,
+          2206
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1721,
+      "fan": 1,
+      "actual_expected_host": 146,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          71,
+          0,
+          0
+        ],
+        [
+          122,
+          0,
+          0
+        ],
+        [
+          146,
+          2,
+          2206
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1748,
+      "fan": 0,
+      "actual_expected_host": 155,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          150,
+          0,
+          0
+        ],
+        [
+          155,
+          2,
+          1913
+        ],
+        [
+          162,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1748,
+      "fan": 1,
+      "actual_expected_host": 155,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          150,
+          0,
+          0
+        ],
+        [
+          155,
+          2,
+          1913
+        ],
+        [
+          162,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1758,
+      "fan": 0,
+      "actual_expected_host": 158,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          150,
+          0,
+          0
+        ],
+        [
+          158,
+          2,
+          2422
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1758,
+      "fan": 1,
+      "actual_expected_host": 158,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          150,
+          0,
+          0
+        ],
+        [
+          158,
+          2,
+          2422
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1768,
+      "fan": 0,
+      "actual_expected_host": 162,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          150,
+          0,
+          0
+        ],
+        [
+          155,
+          0,
+          0
+        ],
+        [
+          156,
+          0,
+          0
+        ],
+        [
+          162,
+          3,
+          2033
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1768,
+      "fan": 1,
+      "actual_expected_host": 162,
+      "actual_finite_basal_root_hits": 14,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          150,
+          0,
+          0
+        ],
+        [
+          155,
+          0,
+          0
+        ],
+        [
+          156,
+          0,
+          0
+        ],
+        [
+          162,
+          3,
+          2033
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1769,
+      "fan": 0,
+      "actual_expected_host": 162,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          150,
+          0,
+          0
+        ],
+        [
+          162,
+          2,
+          1556
+        ],
+        [
+          163,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1769,
+      "fan": 1,
+      "actual_expected_host": 162,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          150,
+          0,
+          0
+        ],
+        [
+          162,
+          2,
+          1556
+        ],
+        [
+          163,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1782,
+      "fan": 0,
+      "actual_expected_host": 166,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          166,
+          2,
+          2422
+        ],
+        [
+          174,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1782,
+      "fan": 1,
+      "actual_expected_host": 166,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          166,
+          2,
+          2422
+        ],
+        [
+          174,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1795,
+      "fan": 0,
+      "actual_expected_host": 170,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          170,
+          1,
+          305
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1795,
+      "fan": 1,
+      "actual_expected_host": 170,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          170,
+          1,
+          305
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1829,
+      "fan": 0,
+      "actual_expected_host": 181,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          175,
+          0,
+          0
+        ],
+        [
+          181,
+          2,
+          2422
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1829,
+      "fan": 1,
+      "actual_expected_host": 181,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          175,
+          0,
+          0
+        ],
+        [
+          181,
+          2,
+          2422
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1830,
+      "fan": 0,
+      "actual_expected_host": 181,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          181,
+          2,
+          1122
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1830,
+      "fan": 1,
+      "actual_expected_host": 181,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          181,
+          2,
+          1122
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1839,
+      "fan": 0,
+      "actual_expected_host": 184,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          184,
+          2,
+          1045
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1839,
+      "fan": 1,
+      "actual_expected_host": 184,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          184,
+          2,
+          1045
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1840,
+      "fan": 0,
+      "actual_expected_host": 184,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          184,
+          1,
+          340
+        ],
+        [
+          185,
+          0,
+          0
+        ],
+        [
+          186,
+          0,
+          0
+        ],
+        [
+          187,
+          0,
+          0
+        ],
+        [
+          515,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1840,
+      "fan": 1,
+      "actual_expected_host": 184,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          184,
+          1,
+          340
+        ],
+        [
+          185,
+          0,
+          0
+        ],
+        [
+          186,
+          0,
+          0
+        ],
+        [
+          187,
+          0,
+          0
+        ],
+        [
+          515,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1858,
+      "fan": 0,
+      "actual_expected_host": 192,
+      "actual_finite_basal_root_hits": 14,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          190,
+          0,
+          0
+        ],
+        [
+          191,
+          0,
+          0
+        ],
+        [
+          192,
+          2,
+          1818
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1858,
+      "fan": 1,
+      "actual_expected_host": 192,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          190,
+          0,
+          0
+        ],
+        [
+          191,
+          0,
+          0
+        ],
+        [
+          192,
+          2,
+          1818
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1859,
+      "fan": 0,
+      "actual_expected_host": 192,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          190,
+          0,
+          0
+        ],
+        [
+          191,
+          0,
+          0
+        ],
+        [
+          192,
+          2,
+          897
+        ],
+        [
+          193,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1859,
+      "fan": 1,
+      "actual_expected_host": 192,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          190,
+          0,
+          0
+        ],
+        [
+          191,
+          0,
+          0
+        ],
+        [
+          192,
+          2,
+          897
+        ],
+        [
+          193,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1878,
+      "fan": 0,
+      "actual_expected_host": 198,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          190,
+          0,
+          0
+        ],
+        [
+          198,
+          1,
+          385
+        ],
+        [
+          246,
+          0,
+          0
+        ],
+        [
+          264,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1878,
+      "fan": 1,
+      "actual_expected_host": 198,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          190,
+          0,
+          0
+        ],
+        [
+          198,
+          1,
+          385
+        ],
+        [
+          246,
+          0,
+          0
+        ],
+        [
+          264,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1898,
+      "fan": 0,
+      "actual_expected_host": 205,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          190,
+          0,
+          0
+        ],
+        [
+          205,
+          2,
+          2479
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1898,
+      "fan": 1,
+      "actual_expected_host": 205,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          190,
+          0,
+          0
+        ],
+        [
+          205,
+          2,
+          2479
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1933,
+      "fan": 0,
+      "actual_expected_host": 216,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          190,
+          0,
+          0
+        ],
+        [
+          216,
+          48,
+          25020
+        ],
+        [
+          229,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1933,
+      "fan": 1,
+      "actual_expected_host": 216,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          190,
+          0,
+          0
+        ],
+        [
+          216,
+          48,
+          25020
+        ],
+        [
+          229,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1943,
+      "fan": 0,
+      "actual_expected_host": 219,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          219,
+          3,
+          2675
+        ],
+        [
+          225,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1943,
+      "fan": 1,
+      "actual_expected_host": 219,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          219,
+          3,
+          2675
+        ],
+        [
+          225,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1953,
+      "fan": 0,
+      "actual_expected_host": 222,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          222,
+          2,
+          2422
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1953,
+      "fan": 1,
+      "actual_expected_host": 222,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          222,
+          2,
+          2422
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1974,
+      "fan": 0,
+      "actual_expected_host": 229,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          229,
+          2,
+          2422
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 1974,
+      "fan": 1,
+      "actual_expected_host": 229,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          229,
+          2,
+          2422
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2001,
+      "fan": 0,
+      "actual_expected_host": 237,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          237,
+          35,
+          10124
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2001,
+      "fan": 1,
+      "actual_expected_host": 237,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          237,
+          36,
+          10105
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2031,
+      "fan": 0,
+      "actual_expected_host": 248,
+      "actual_finite_basal_root_hits": 21,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          246,
+          0,
+          0
+        ],
+        [
+          248,
+          2,
+          2384
+        ],
+        [
+          249,
+          1,
+          196
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2031,
+      "fan": 1,
+      "actual_expected_host": 248,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          246,
+          0,
+          0
+        ],
+        [
+          248,
+          2,
+          2384
+        ],
+        [
+          249,
+          1,
+          196
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2065,
+      "fan": 0,
+      "actual_expected_host": 258,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          258,
+          2,
+          2422
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2065,
+      "fan": 1,
+      "actual_expected_host": 258,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          258,
+          2,
+          2422
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2122,
+      "fan": 0,
+      "actual_expected_host": 276,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          190,
+          0,
+          0
+        ],
+        [
+          246,
+          0,
+          0
+        ],
+        [
+          276,
+          2,
+          1914
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2122,
+      "fan": 1,
+      "actual_expected_host": 276,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          190,
+          0,
+          0
+        ],
+        [
+          246,
+          0,
+          0
+        ],
+        [
+          276,
+          2,
+          1914
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2132,
+      "fan": 0,
+      "actual_expected_host": 280,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          280,
+          2,
+          2403
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2132,
+      "fan": 1,
+      "actual_expected_host": 280,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          280,
+          2,
+          2403
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2159,
+      "fan": 0,
+      "actual_expected_host": 288,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          288,
+          2,
+          1531
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2159,
+      "fan": 1,
+      "actual_expected_host": 288,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          288,
+          2,
+          1531
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2192,
+      "fan": 0,
+      "actual_expected_host": 300,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          300,
+          2,
+          2012
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2192,
+      "fan": 1,
+      "actual_expected_host": 300,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          300,
+          2,
+          2012
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2227,
+      "fan": 0,
+      "actual_expected_host": 313,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          312,
+          0,
+          0
+        ],
+        [
+          313,
+          5,
+          2664
+        ],
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          396,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2227,
+      "fan": 1,
+      "actual_expected_host": 313,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          312,
+          0,
+          0
+        ],
+        [
+          313,
+          5,
+          2638
+        ],
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          396,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2237,
+      "fan": 0,
+      "actual_expected_host": 316,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          312,
+          0,
+          0
+        ],
+        [
+          316,
+          2,
+          866
+        ],
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          401,
+          0,
+          0
+        ],
+        [
+          403,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2237,
+      "fan": 1,
+      "actual_expected_host": 316,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          312,
+          0,
+          0
+        ],
+        [
+          316,
+          2,
+          866
+        ],
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          401,
+          0,
+          0
+        ],
+        [
+          403,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2296,
+      "fan": 0,
+      "actual_expected_host": 334,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          325,
+          0,
+          0
+        ],
+        [
+          334,
+          2,
+          2422
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2296,
+      "fan": 1,
+      "actual_expected_host": 334,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          325,
+          0,
+          0
+        ],
+        [
+          334,
+          2,
+          2422
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2297,
+      "fan": 0,
+      "actual_expected_host": 334,
+      "actual_finite_basal_root_hits": 14,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          334,
+          2,
+          2159
+        ],
+        [
+          335,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2297,
+      "fan": 1,
+      "actual_expected_host": 334,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          334,
+          2,
+          2159
+        ],
+        [
+          335,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2343,
+      "fan": 0,
+      "actual_expected_host": 349,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          345,
+          0,
+          0
+        ],
+        [
+          349,
+          2,
+          1149
+        ],
+        [
+          364,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2343,
+      "fan": 1,
+      "actual_expected_host": 349,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          345,
+          0,
+          0
+        ],
+        [
+          349,
+          2,
+          1163
+        ],
+        [
+          364,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2344,
+      "fan": 0,
+      "actual_expected_host": 349,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          345,
+          0,
+          0
+        ],
+        [
+          349,
+          2,
+          1912
+        ],
+        [
+          350,
+          2,
+          0
+        ],
+        [
+          364,
+          0,
+          0
+        ],
+        [
+          408,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2344,
+      "fan": 1,
+      "actual_expected_host": 349,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          345,
+          0,
+          0
+        ],
+        [
+          349,
+          2,
+          1912
+        ],
+        [
+          350,
+          2,
+          0
+        ],
+        [
+          364,
+          0,
+          0
+        ],
+        [
+          408,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2394,
+      "fan": 0,
+      "actual_expected_host": 365,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          350,
+          0,
+          0
+        ],
+        [
+          364,
+          0,
+          0
+        ],
+        [
+          365,
+          2,
+          2422
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2394,
+      "fan": 1,
+      "actual_expected_host": 365,
+      "actual_finite_basal_root_hits": 17,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          350,
+          0,
+          0
+        ],
+        [
+          364,
+          0,
+          0
+        ],
+        [
+          365,
+          2,
+          2422
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2431,
+      "fan": 0,
+      "actual_expected_host": 378,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          378,
+          69,
+          26208
+        ],
+        [
+          385,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2431,
+      "fan": 1,
+      "actual_expected_host": 378,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          378,
+          69,
+          24682
+        ],
+        [
+          385,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2441,
+      "fan": 0,
+      "actual_expected_host": 381,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          377,
+          0,
+          0
+        ],
+        [
+          381,
+          2,
+          2422
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2441,
+      "fan": 1,
+      "actual_expected_host": 381,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          377,
+          0,
+          0
+        ],
+        [
+          381,
+          2,
+          2422
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2456,
+      "fan": 0,
+      "actual_expected_host": 385,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          380,
+          0,
+          0
+        ],
+        [
+          385,
+          2,
+          2618
+        ],
+        [
+          392,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2456,
+      "fan": 1,
+      "actual_expected_host": 385,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          380,
+          0,
+          0
+        ],
+        [
+          385,
+          2,
+          2618
+        ],
+        [
+          392,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2493,
+      "fan": 0,
+      "actual_expected_host": 397,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          397,
+          49,
+          15111
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2493,
+      "fan": 1,
+      "actual_expected_host": 397,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          397,
+          48,
+          14959
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2494,
+      "fan": 0,
+      "actual_expected_host": 397,
+      "actual_finite_basal_root_hits": 14,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          397,
+          2,
+          1323
+        ],
+        [
+          398,
+          0,
+          0
+        ],
+        [
+          404,
+          0,
+          0
+        ],
+        [
+          405,
+          1,
+          196
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2494,
+      "fan": 1,
+      "actual_expected_host": 397,
+      "actual_finite_basal_root_hits": 14,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          397,
+          2,
+          1323
+        ],
+        [
+          398,
+          0,
+          0
+        ],
+        [
+          404,
+          0,
+          0
+        ],
+        [
+          405,
+          1,
+          196
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2496,
+      "fan": 0,
+      "actual_expected_host": 398,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          397,
+          1,
+          120
+        ],
+        [
+          398,
+          2,
+          2210
+        ],
+        [
+          399,
+          3,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2496,
+      "fan": 1,
+      "actual_expected_host": 398,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          397,
+          1,
+          120
+        ],
+        [
+          398,
+          2,
+          2210
+        ],
+        [
+          399,
+          3,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2507,
+      "fan": 0,
+      "actual_expected_host": 401,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          312,
+          0,
+          0
+        ],
+        [
+          316,
+          51,
+          20818
+        ],
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          396,
+          0,
+          0
+        ],
+        [
+          401,
+          9,
+          3517
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2507,
+      "fan": 1,
+      "actual_expected_host": 401,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          312,
+          0,
+          0
+        ],
+        [
+          316,
+          51,
+          20052
+        ],
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          396,
+          0,
+          0
+        ],
+        [
+          401,
+          8,
+          3300
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2508,
+      "fan": 0,
+      "actual_expected_host": 401,
+      "actual_finite_basal_root_hits": 0,
+      "actual_first_nonseat_contact": [
+        317,
+        [
+          488,
+          24078,
+          42
+        ]
+      ],
+      "actual_checked_source_axes": [
+        [
+          312,
+          0,
+          0
+        ],
+        [
+          317,
+          148,
+          87757
+        ]
+      ],
+      "actual_host_scope_pass": false
+    },
+    {
+      "actual_source_actor": 2508,
+      "fan": 1,
+      "actual_expected_host": 401,
+      "actual_finite_basal_root_hits": 0,
+      "actual_first_nonseat_contact": [
+        317,
+        [
+          488,
+          24078,
+          43
+        ]
+      ],
+      "actual_checked_source_axes": [
+        [
+          312,
+          0,
+          0
+        ],
+        [
+          317,
+          148,
+          87761
+        ]
+      ],
+      "actual_host_scope_pass": false
+    },
+    {
+      "actual_source_actor": 2509,
+      "fan": 0,
+      "actual_expected_host": 401,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          316,
+          0,
+          0
+        ],
+        [
+          318,
+          0,
+          0
+        ],
+        [
+          345,
+          104,
+          26252
+        ],
+        [
+          346,
+          0,
+          0
+        ],
+        [
+          349,
+          0,
+          0
+        ],
+        [
+          353,
+          1,
+          0
+        ],
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          396,
+          0,
+          0
+        ],
+        [
+          401,
+          1,
+          256
+        ],
+        [
+          407,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2509,
+      "fan": 1,
+      "actual_expected_host": 401,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          316,
+          0,
+          0
+        ],
+        [
+          318,
+          0,
+          0
+        ],
+        [
+          345,
+          102,
+          27572
+        ],
+        [
+          346,
+          0,
+          0
+        ],
+        [
+          349,
+          0,
+          0
+        ],
+        [
+          353,
+          1,
+          0
+        ],
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          396,
+          0,
+          0
+        ],
+        [
+          401,
+          1,
+          256
+        ],
+        [
+          407,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2517,
+      "fan": 0,
+      "actual_expected_host": 404,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          397,
+          0,
+          0
+        ],
+        [
+          404,
+          2,
+          2492
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2517,
+      "fan": 1,
+      "actual_expected_host": 404,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          397,
+          0,
+          0
+        ],
+        [
+          404,
+          2,
+          2492
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2518,
+      "fan": 0,
+      "actual_expected_host": 404,
+      "actual_finite_basal_root_hits": 14,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          361,
+          0,
+          0
+        ],
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          397,
+          0,
+          0
+        ],
+        [
+          404,
+          2,
+          889
+        ],
+        [
+          405,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2518,
+      "fan": 1,
+      "actual_expected_host": 404,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          361,
+          0,
+          0
+        ],
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          397,
+          0,
+          0
+        ],
+        [
+          404,
+          2,
+          889
+        ],
+        [
+          405,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2527,
+      "fan": 0,
+      "actual_expected_host": 407,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          322,
+          1,
+          0
+        ],
+        [
+          345,
+          0,
+          0
+        ],
+        [
+          353,
+          12,
+          1827
+        ],
+        [
+          354,
+          1,
+          0
+        ],
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          402,
+          1,
+          0
+        ],
+        [
+          407,
+          3,
+          2488
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2527,
+      "fan": 1,
+      "actual_expected_host": 407,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          322,
+          1,
+          0
+        ],
+        [
+          345,
+          0,
+          0
+        ],
+        [
+          353,
+          12,
+          1769
+        ],
+        [
+          354,
+          1,
+          0
+        ],
+        [
+          376,
+          0,
+          0
+        ],
+        [
+          402,
+          1,
+          0
+        ],
+        [
+          407,
+          3,
+          2488
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2538,
+      "fan": 0,
+      "actual_expected_host": 411,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          411,
+          2,
+          2422
+        ],
+        [
+          412,
+          1,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2538,
+      "fan": 1,
+      "actual_expected_host": 411,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          411,
+          2,
+          2422
+        ],
+        [
+          412,
+          1,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2618,
+      "fan": 0,
+      "actual_expected_host": 437,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          437,
+          23,
+          6234
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2618,
+      "fan": 1,
+      "actual_expected_host": 437,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          437,
+          23,
+          6910
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2645,
+      "fan": 0,
+      "actual_expected_host": 445,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          445,
+          10,
+          3164
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2645,
+      "fan": 1,
+      "actual_expected_host": 445,
+      "actual_finite_basal_root_hits": 18,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          445,
+          10,
+          3337
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2646,
+      "fan": 0,
+      "actual_expected_host": 445,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          445,
+          2,
+          2422
+        ],
+        [
+          446,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2646,
+      "fan": 1,
+      "actual_expected_host": 445,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          445,
+          2,
+          2422
+        ],
+        [
+          446,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    },
+    {
+      "actual_source_actor": 2108,
+      "fan": 0,
+      "actual_expected_host": 272,
+      "actual_finite_basal_root_hits": 14,
+      "actual_first_nonseat_contact": [
+        272,
+        [
+          0,
+          22,
+          46
+        ]
+      ],
+      "actual_checked_source_axes": [
+        [
+          246,
+          0,
+          0
+        ],
+        [
+          272,
+          2,
+          930
+        ]
+      ],
+      "actual_host_scope_pass": false
+    },
+    {
+      "actual_source_actor": 2108,
+      "fan": 1,
+      "actual_expected_host": 272,
+      "actual_finite_basal_root_hits": 16,
+      "actual_first_nonseat_contact": null,
+      "actual_checked_source_axes": [
+        [
+          246,
+          0,
+          0
+        ],
+        [
+          272,
+          2,
+          930
+        ],
+        [
+          276,
+          0,
+          0
+        ],
+        [
+          291,
+          0,
+          0
+        ]
+      ],
+      "actual_host_scope_pass": true
+    }
+  ],
+  "actual_peer_rows": [],
+  "actual_host_scope_pass": false,
+  "actual_peer_scope_pass": false
+}

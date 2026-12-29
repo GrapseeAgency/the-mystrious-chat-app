@@ -1,0 +1,113 @@
+{
+  "scope": "V3 actual verified complete-stage broad pair replay, lazy exact world mesh and only requested full host/peer lane; V1 and V2 bounded f380 attempts held. Exact complete actual positive-affine physical compound donor geometry at one developmental source age, actual adaptive root patch and source poses. Every selected active adult stage actor vs actual old born wood both fans, finite original basal triangle intentional; every simultaneous selected adult actor pair conservative broad then strict complete narrow until first held witness. Original protected juvenile actor full source geometry separate, no complete whole historical lifecycle/native/optical claim. Actual held pairs not asserted fully counted.",
+  "source_hashes": {
+    "persian-silk-tree/v4-structural-clean-native-source/persian-silk-tree-native-v4-living-junctions.author.json": "0a3e26294e3e515e4f386295730d66b7a4dd160e7cdacc31755472db6c856dbe",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-bipinnate-leaf-donors-v5/fresh-silk-mature-bipinnate-leaf-donors.npz": "43cd810e756e7b5c5f3bad2173a645c23fb18a4465e082d4bf8e337295f76f85",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-leaf-instancing-partition-v1/fresh-silk-mature-leaf-instancing-partition-source.npz": "0cf2581967b60fd42c3dcbe01844de931ae2411f63897e6aed592a231093b83a",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-whole-adult-transition-material-seats-v1/silk-whole-adult-transition-material-seats.npz": "9a644149ce0bba0ce02d9750440e7a761de3dedf8fa41d221c3af886c9078738",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-persistent-adult-crown-growth-shape-v2/silk-persistent-adult-crown-growth-shape.npz": "e0285d8422965353a40d3f0cb2e88a35f864b047881407e17533197814730470",
+    "structural-realism/native-upper-cambium-source-study/native_changed_triangle_collision_kernel.py": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-actual-developing-crown-stage-broad-f380-v1/silk-actual-developing-crown-stage-broad-receipt.json": "07694b3bb6fc53e233c43c80aa1ed9e3ead2c2c00315a25c5a9ba5301acfada1",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-actual-developing-crown-stage-broad-f380-v1/silk-actual-developing-crown-stage-broad.npz": "bd0e554f65c001aedae182db01b03cd836d59cb0b2e77670bcead670c0e00e92",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_dec29_silk_jac_actual_developing_crown_full_host_peer_v1.py": "0d106f0618a0786ad5eb57d694b6ab5dc6f955cb88217fde9bf4d86cbd2b31e1"
+  },
+  "actual_source_age_frame": 380.0,
+  "actual_active_old_wood_axis_count": 388,
+  "actual_selected_developing_source_actor_count": 73,
+  "actual_lane": "peer",
+  "actual_old_original_protected_juvenile_actor_geometry_held": true,
+  "actual_active_actor_world_geometry_receipt_sha256": "07694b3bb6fc53e233c43c80aa1ed9e3ead2c2c00315a25c5a9ba5301acfada1",
+  "actual_complete_actor_pairs": 2628,
+  "actual_peer_actor_broad_pairs": 9,
+  "actual_peer_group_narrow_checks": 1133,
+  "actual_peer_triangle_narrow_checks": 1604,
+  "actual_host_actor_axis_broad_pairs": 0,
+  "actual_host_group_narrow_checks": 0,
+  "actual_host_triangle_narrow_checks": 0,
+  "actual_host_rows": [],
+  "actual_peer_rows": [
+    {
+      "actual_actor_A": 333,
+      "actual_actor_B": 1677,
+      "actual_group_AABB_candidates": 640,
+      "actual_narrow_groups_checked": 640,
+      "actual_exact_triangle_pairs": 1604,
+      "actual_first_nonseat_peer_contact": null,
+      "actual_peer_scope_pass": true
+    },
+    {
+      "actual_actor_A": 1294,
+      "actual_actor_B": 1296,
+      "actual_group_AABB_candidates": 0,
+      "actual_narrow_groups_checked": 0,
+      "actual_exact_triangle_pairs": 0,
+      "actual_first_nonseat_peer_contact": null,
+      "actual_peer_scope_pass": true
+    },
+    {
+      "actual_actor_A": 1294,
+      "actual_actor_B": 1297,
+      "actual_group_AABB_candidates": 0,
+      "actual_narrow_groups_checked": 0,
+      "actual_exact_triangle_pairs": 0,
+      "actual_first_nonseat_peer_contact": null,
+      "actual_peer_scope_pass": true
+    },
+    {
+      "actual_actor_A": 1295,
+      "actual_actor_B": 1297,
+      "actual_group_AABB_candidates": 1,
+      "actual_narrow_groups_checked": 1,
+      "actual_exact_triangle_pairs": 0,
+      "actual_first_nonseat_peer_contact": null,
+      "actual_peer_scope_pass": true
+    },
+    {
+      "actual_actor_A": 1296,
+      "actual_actor_B": 1298,
+      "actual_group_AABB_candidates": 14,
+      "actual_narrow_groups_checked": 14,
+      "actual_exact_triangle_pairs": 0,
+      "actual_first_nonseat_peer_contact": null,
+      "actual_peer_scope_pass": true
+    },
+    {
+      "actual_actor_A": 1297,
+      "actual_actor_B": 1298,
+      "actual_group_AABB_candidates": 0,
+      "actual_narrow_groups_checked": 0,
+      "actual_exact_triangle_pairs": 0,
+      "actual_first_nonseat_peer_contact": null,
+      "actual_peer_scope_pass": true
+    },
+    {
+      "actual_actor_A": 2237,
+      "actual_actor_B": 2507,
+      "actual_group_AABB_candidates": 2,
+      "actual_narrow_groups_checked": 2,
+      "actual_exact_triangle_pairs": 0,
+      "actual_first_nonseat_peer_contact": null,
+      "actual_peer_scope_pass": true
+    },
+    {
+      "actual_actor_A": 2494,
+      "actual_actor_B": 2517,
+      "actual_group_AABB_candidates": 318,
+      "actual_narrow_groups_checked": 318,
+      "actual_exact_triangle_pairs": 0,
+      "actual_first_nonseat_peer_contact": null,
+      "actual_peer_scope_pass": true
+    },
+    {
+      "actual_actor_A": 2508,
+      "actual_actor_B": 2527,
+      "actual_group_AABB_candidates": 158,
+      "actual_narrow_groups_checked": 158,
+      "actual_exact_triangle_pairs": 0,
+      "actual_first_nonseat_peer_contact": null,
+      "actual_peer_scope_pass": true
+    }
+  ],
+  "actual_host_scope_pass": false,
+  "actual_peer_scope_pass": true
+}

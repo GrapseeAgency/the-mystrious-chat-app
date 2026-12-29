@@ -1,0 +1,144 @@
+{
+  "actual_old_source_hashes": [
+    "08a5d1706f76b6216f738875c0bc7201875248d721794bbd9ef92410dfe6339f",
+    "020a99fdac15434fbf5b5f0843bf7af51b857ecb34203b60860ae768b21b8989"
+  ],
+  "actual_results": [
+    {
+      "closest": [
+        {
+          "actual_old_triangles": 154,
+          "all_original_indices_normals_points_byte_exact": true,
+          "fan": 0
+        },
+        {
+          "actual_old_triangles": 153,
+          "all_original_indices_normals_points_byte_exact": true,
+          "fan": 1
+        }
+      ],
+      "id": 3000000,
+      "selfcontact_count": [
+        5315,
+        0
+      ]
+    },
+    {
+      "closest": [
+        {
+          "actual_old_triangles": 168,
+          "all_original_indices_normals_points_byte_exact": true,
+          "fan": 0
+        },
+        {
+          "actual_old_triangles": 168,
+          "all_original_indices_normals_points_byte_exact": true,
+          "fan": 1
+        }
+      ],
+      "id": 3001000,
+      "selfcontact_count": [
+        4603,
+        0
+      ]
+    },
+    {
+      "closest": [
+        {
+          "actual_old_triangles": 91,
+          "all_original_indices_normals_points_byte_exact": true,
+          "fan": 0
+        },
+        {
+          "actual_old_triangles": 90,
+          "all_original_indices_normals_points_byte_exact": true,
+          "fan": 1
+        }
+      ],
+      "id": 3001001,
+      "selfcontact_count": [
+        3541,
+        0
+      ]
+    },
+    {
+      "closest": [
+        {
+          "actual_old_triangles": 105,
+          "all_original_indices_normals_points_byte_exact": true,
+          "fan": 0
+        },
+        {
+          "actual_old_triangles": 106,
+          "all_original_indices_normals_points_byte_exact": true,
+          "fan": 1
+        }
+      ],
+      "id": 3001002,
+      "selfcontact_count": [
+        4592,
+        0
+      ]
+    },
+    {
+      "closest": [
+        {
+          "actual_old_triangles": 119,
+          "all_original_indices_normals_points_byte_exact": true,
+          "fan": 0
+        },
+        {
+          "actual_old_triangles": 118,
+          "all_original_indices_normals_points_byte_exact": true,
+          "fan": 1
+        }
+      ],
+      "id": 3001003,
+      "selfcontact_count": [
+        4225,
+        0
+      ]
+    },
+    {
+      "closest": [
+        {
+          "actual_old_triangles": 157,
+          "all_original_indices_normals_points_byte_exact": true,
+          "fan": 0
+        },
+        {
+          "actual_old_triangles": 157,
+          "all_original_indices_normals_points_byte_exact": true,
+          "fan": 1
+        }
+      ],
+      "id": 3001004,
+      "selfcontact_count": [
+        5285,
+        0
+      ]
+    },
+    {
+      "closest": [
+        {
+          "actual_old_triangles": 130,
+          "all_original_indices_normals_points_byte_exact": true,
+          "fan": 0
+        },
+        {
+          "actual_old_triangles": 133,
+          "all_original_indices_normals_points_byte_exact": true,
+          "fan": 1
+        }
+      ],
+      "id": 3001005,
+      "selfcontact_count": [
+        8165,
+        0
+      ]
+    }
+  ],
+  "new_wall_s": 6.029556995999883,
+  "old_wall_s": 32.710609991976526,
+  "scope": "Exact numerical equivalence for actual seven source sheets and same original V702 source host, both fans, every original closest result and self contacts count identical. Native validation still required. No cap/predicate changes."
+}
