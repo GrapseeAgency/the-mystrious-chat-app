@@ -1,0 +1,269 @@
+{
+  "actual_actors": [
+    {
+      "faces_sha256": "a6f86b2b27ca52766dca28276ffcbb9d2123e297a8d919421492dc934236ae1f",
+      "name": "leaf-129",
+      "original_world": "c321fd7b42d56bb817dd5214cfd57ff84c94bbad089c080919c158b6d88eccdf",
+      "previous_world": "2a7d08dc477369ddc7ee066e1610f4885ddf7da205ea112c084c1691153ee10f",
+      "world_sha256": "2a7d08dc477369ddc7ee066e1610f4885ddf7da205ea112c084c1691153ee10f"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2295",
+      "original_world": "e6ca2420ed8f16619e86952678599f81dcc77554333d333c7aa01df684b4d22f",
+      "previous_world": "447d2fbd0e4b0dec07e4dae868ac03de7635030fe2a7310c1885a1fce1fe0513",
+      "world_sha256": "ef19294bf8ce69c15c407e9991f4599d60d416bb1f6f9e574240540261095ae3"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-2296",
+      "original_world": "d10d63dd92d7a3639d35fbfc9d89ece158c0183b0a751ea59a3868f3a19f4876",
+      "previous_world": "eb2838d6afa38ef7928383fabdc5d851d86ec326c0a6b1d90f7a93c93e34c1ce",
+      "world_sha256": "eb2838d6afa38ef7928383fabdc5d851d86ec326c0a6b1d90f7a93c93e34c1ce"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2297",
+      "original_world": "6de18001daefa1996d92672c00bef4898dbf4acd8d3334cb41c24ecebdf73110",
+      "previous_world": "b13e2ce12e8baedf6305bf0e7f1a4726172c7df83c87874e83deb831dd26262c",
+      "world_sha256": "b13e2ce12e8baedf6305bf0e7f1a4726172c7df83c87874e83deb831dd26262c"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2298",
+      "original_world": "45de10c28f5fdac9d3903418fdd30761bc2a810ed197749c9d1af0baebec5f00",
+      "previous_world": "cd95d192b01117c7f2e76724f2a6725941c6bd53c15edd9b63fa508d7bdc990b",
+      "world_sha256": "cd95d192b01117c7f2e76724f2a6725941c6bd53c15edd9b63fa508d7bdc990b"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2299",
+      "original_world": "553a1ab29b3bdcc21c4466ec1b6de7406983fa0162415a3e9c05d5f9bfce55fc",
+      "previous_world": "188576c199f977d3e640a91cf8b8fc7985659922424ec55be4c02bfd1dd2bbd9",
+      "world_sha256": "188576c199f977d3e640a91cf8b8fc7985659922424ec55be4c02bfd1dd2bbd9"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2300",
+      "original_world": "bb5653024ae55bbf90146190406674e354f5e8d53d51de386c10d5d9948de0f9",
+      "previous_world": "e37d7c702e67ba99777a933d0bdf29e44d2ec7a2dae6bae259f8f0e77f5e9364",
+      "world_sha256": "e37d7c702e67ba99777a933d0bdf29e44d2ec7a2dae6bae259f8f0e77f5e9364"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2301",
+      "original_world": "426a974b92b0f0303975ff131b9a10a61169fdc74166268e41fc2d023f9d564e",
+      "previous_world": "c127fb254ed81aa333d1752aa393a3b63bc046c705ad7a0e4ad39e3e4a8eb2e3",
+      "world_sha256": "c127fb254ed81aa333d1752aa393a3b63bc046c705ad7a0e4ad39e3e4a8eb2e3"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2302",
+      "original_world": "b9366c6d5a7d0848cdc26b99be7e1a6597554e27c5ca1e40bb1689b7e6c13f27",
+      "previous_world": "74689c1db9434639665c31a6f3c43013dae53f7a4b7974ba2fb78ba6cb43ffca",
+      "world_sha256": "74689c1db9434639665c31a6f3c43013dae53f7a4b7974ba2fb78ba6cb43ffca"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-2303",
+      "original_world": "ee21ce2e390ad7334e4d362fc66d90ad574c8c78cfc463e1805aac6e39601e6e",
+      "previous_world": "6a9d69dc9a50e0eafbb194708185420253ae9a777a57dcce7aa14c671cb50707",
+      "world_sha256": "6a9d69dc9a50e0eafbb194708185420253ae9a777a57dcce7aa14c671cb50707"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2304",
+      "original_world": "f745e41df5485d8712d7d15c3e59dbc19b22c262ebc34c0417fdee035994b7c4",
+      "previous_world": "7dbadfd81c58009cc87daae7890bde4e6888605bbac339b29e8d55b0b1ddf3b8",
+      "world_sha256": "7dbadfd81c58009cc87daae7890bde4e6888605bbac339b29e8d55b0b1ddf3b8"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2305",
+      "original_world": "01213fde69081e1d73ff4c211a1cb63c7b7c4431e8a39ce98ef1754c1cc7da5d",
+      "previous_world": "13b9f99dab26d6ac328cff4d1d8cc2b46e3edf07482ab35df70fa8e59596a141",
+      "world_sha256": "13b9f99dab26d6ac328cff4d1d8cc2b46e3edf07482ab35df70fa8e59596a141"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2306",
+      "original_world": "09b83624d4639085b6c87ce6f621629dcc40d83888bab814e508cdb299360264",
+      "previous_world": "ce19e02e5aa0d04d1692ea98c3b5ff6cf37134bd2ffc7d35ce7bf5c9551a5bb9",
+      "world_sha256": "ce19e02e5aa0d04d1692ea98c3b5ff6cf37134bd2ffc7d35ce7bf5c9551a5bb9"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2307",
+      "original_world": "a848275401b07072d9f91b76ce35fe5287932c3c66c929bb654bada871e87fe0",
+      "previous_world": "548ed96b6b55d4563c8920b0f2686861d7eba35667c38d5a2252e914c3e47f6f",
+      "world_sha256": "548ed96b6b55d4563c8920b0f2686861d7eba35667c38d5a2252e914c3e47f6f"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-2308",
+      "original_world": "5fbeb485536e45251f3ca5970c69086f153c323d31da48420431285840d41f2d",
+      "previous_world": "3cac3061d05ce3e6b2d35e1b9aebcc1e0bbd8e5e24c93fe1f50635abbbd0108f",
+      "world_sha256": "3cac3061d05ce3e6b2d35e1b9aebcc1e0bbd8e5e24c93fe1f50635abbbd0108f"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-2309",
+      "original_world": "005a92f533c6474ef04ffe40ecc01176f8af4abdaf984efd4ef28154b213cc08",
+      "previous_world": "4c48f33fffec37300c3c30f13fc4c319df9d997d1d6f2b56a3633ef7cf66f331",
+      "world_sha256": "4c48f33fffec37300c3c30f13fc4c319df9d997d1d6f2b56a3633ef7cf66f331"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-2310",
+      "original_world": "2d39eed272f27ab1151492cf0010aacee2398e42d70339cb97ece5f70f77a1f2",
+      "previous_world": "692aada3faa239b7c0885aa15677fc31040c338f56744d77f712c8d1599a1e2c",
+      "world_sha256": "692aada3faa239b7c0885aa15677fc31040c338f56744d77f712c8d1599a1e2c"
+    },
+    {
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-2311",
+      "original_world": "ccf352d5ca0b3ca6552cc8c67d642d85e60be0641571a0721350b776ae89c187",
+      "previous_world": "59450304c6d33227db4f7e38b252d42ba5d0f1ce2a01826f9bcf54622eae1bf7",
+      "world_sha256": "59450304c6d33227db4f7e38b252d42ba5d0f1ce2a01826f9bcf54622eae1bf7"
+    },
+    {
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-2312",
+      "original_world": "17cacc086ef35a9638a8c4b42787c0bf2c36e72269c7035726d41ff1aa265fae",
+      "previous_world": "b894126d560820af8940b7ab6e5152cb3fd29bb4ee0c4c92bb6113b1ac71303c",
+      "world_sha256": "b894126d560820af8940b7ab6e5152cb3fd29bb4ee0c4c92bb6113b1ac71303c"
+    }
+  ],
+  "actual_hinge_axis": [
+    -0.1303971098392148,
+    0.48361445655020774,
+    -0.8655135187628366
+  ],
+  "actual_original_birth": 162,
+  "actual_original_root_center_m": [
+    0.032336019443231334,
+    0.35652621217874375,
+    1.4698508977452367
+  ],
+  "actual_original_scale": 0.9085511111111111,
+  "actual_original_station": 0.25,
+  "actual_outward_material_normal": [
+    0.8952985762941935,
+    0.4324821150955311,
+    0.1067692812005688
+  ],
+  "actual_selected_angle_rad": 0.30000000000000004,
+  "actual_source_material_faces": [
+    7268,
+    7269,
+    7270
+  ],
+  "actual_trajectory": [
+    {
+      "actual_whole_axis160_contacts": [
+        132,
+        132
+      ],
+      "angle_rad": 0.05
+    },
+    {
+      "actual_whole_axis160_contacts": [
+        132,
+        132
+      ],
+      "angle_rad": -0.05
+    },
+    {
+      "actual_whole_axis160_contacts": [
+        108,
+        108
+      ],
+      "angle_rad": 0.1
+    },
+    {
+      "actual_whole_axis160_contacts": [
+        140,
+        142
+      ],
+      "angle_rad": -0.1
+    },
+    {
+      "actual_whole_axis160_contacts": [
+        92,
+        90
+      ],
+      "angle_rad": 0.15000000000000002
+    },
+    {
+      "actual_whole_axis160_contacts": [
+        122,
+        124
+      ],
+      "angle_rad": -0.15000000000000002
+    },
+    {
+      "actual_whole_axis160_contacts": [
+        62,
+        60
+      ],
+      "angle_rad": 0.2
+    },
+    {
+      "actual_whole_axis160_contacts": [
+        122,
+        120
+      ],
+      "angle_rad": -0.2
+    },
+    {
+      "actual_whole_axis160_contacts": [
+        20,
+        16
+      ],
+      "angle_rad": 0.25
+    },
+    {
+      "actual_whole_axis160_contacts": [
+        126,
+        126
+      ],
+      "angle_rad": -0.25
+    },
+    {
+      "actual_whole_axis160_contacts": [
+        0,
+        0
+      ],
+      "angle_rad": 0.30000000000000004
+    },
+    {
+      "actual_whole_axis160_contacts": [
+        124,
+        126
+      ],
+      "angle_rad": -0.30000000000000004
+    }
+  ],
+  "checks": [
+    {
+      "actual_forbidden_sample": [],
+      "actual_forbidden_wood": 0,
+      "actual_intended_root": 14,
+      "actual_peer_contacts": {},
+      "diagonal": 0,
+      "pass_local": true
+    },
+    {
+      "actual_forbidden_sample": [],
+      "actual_forbidden_wood": 0,
+      "actual_intended_root": 14,
+      "actual_peer_contacts": {},
+      "diagonal": 1,
+      "pass_local": true
+    }
+  ],
+  "faces_sha256": "e0ec8c1829cd9a48189853a8fd3c230dd234943ba242e0bb8da31e44ee039d4b",
+  "pass_local": true,
+  "scope": "Actual original leaf2295 whole rooted geometry, prior Parent163 wood and 18 original donors byte exact. Both actual full wood and peer geometry checks; cross rooted/native/lifecycle held.",
+  "wood_sha256": "b5ea753d6d197fd69ac9ee9de21de958a989ce475047b4d911fbe18a4ff3cfb5"
+}

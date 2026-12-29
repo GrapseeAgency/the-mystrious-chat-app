@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "bytes": 1877,
+      "path": "diagnose_floral_ap3_camellia_next_crown_maturity_dec29.py",
+      "sha256": "36f15a32e34bc5881c2909f6a96b480a7a6c3586da4c9bbc775637d92825c696"
+    },
+    {
+      "bytes": 407,
+      "path": "floral-ap3-camellia-next-crown-maturity-dec29.log",
+      "sha256": "f87055183f3bfe61a4a13dbb07ad03970bc46b0b8048ba96ccbba3fb461bbafe"
+    },
+    {
+      "bytes": 38187,
+      "path": "floral-ap3-camellia-next-crown-maturity-dec29-proof.json",
+      "sha256": "a09a93aef41058bd56bb0cf178b76626c82177ff77a008f01d4a2762c10ce289"
+    },
+    {
+      "bytes": 12205,
+      "path": "floral_ap3_camellia_parent163_crown_source_dec29.py",
+      "sha256": "d44f937a434fb5037b10752e22f6f4ad92e83c5c9db5628a7a84feec26c13b8b"
+    },
+    {
+      "bytes": 4125,
+      "path": "audit_floral_ap3_camellia_parent163_crown_source_dec29.py",
+      "sha256": "e7670f5ce624c7caa33d2ca1d1bcc3a6facffd8b4372cac12683ee23d7dd8f0c"
+    },
+    {
+      "bytes": 299,
+      "path": "floral-ap3-camellia-parent163-crown-v1-f188-dec29.log",
+      "sha256": "89cea2a83f6070926cf62e8d3c20491ae47e73f148717c1290f5e1b511253a81"
+    },
+    {
+      "bytes": 60459,
+      "path": "floral-ap3-camellia-parent163-crown-v1-f188-dec29-proof.json",
+      "sha256": "da93002323b329f759c67289d66db329fdebf166ad09d9d8c0e7c65656db6773"
+    }
+  ],
+  "scope": "Five real Parent163 original f188 developmental branch surfaces and 19 true visible donors; wood and 18 actors pass both fans, leaf2295 actual wood hold. Inherited audit prose says Parent70, source meta and topology explicitly identify Parent163. Prior sources unchanged."
+}

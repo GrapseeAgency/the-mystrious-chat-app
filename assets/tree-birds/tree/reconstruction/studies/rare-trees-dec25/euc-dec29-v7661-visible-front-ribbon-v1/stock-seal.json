@@ -1,0 +1,175 @@
+{
+  "actual_independent_stock_pass": true,
+  "actual_master_sha256": "57841b82c19636740ed5c4361b2b13790b08fe34fd3ee0ecfb0b6bfba49e7055",
+  "art_accepted": false,
+  "author_seal_sha256": "a9b05478045258a627d690aba9ec8f6a729299a4caf7e71d57cf00162ae87320",
+  "same_date_only": true,
+  "source_closure": {
+    "actual_new_source_pins": {
+      "eucalyptus-actual-older-cohort-longitudinal-runs-v765-proof.json": "9690a6e392f42979b1466cd090a74ecbbb9d8a248a2b3f1ace14b627833c4f2f",
+      "eucalyptus-actual-older-cohort-longitudinal-runs-v765-source.json": "58160b5c0f7a7f1367a8c0bc09dfc0ac239aa3de337dedee8c3118e043e07580",
+      "eucalyptus-v7661-source-paired-f32-thickness-proof.json": "a32ad36b9d2b3b636798c6307d2479da8729c209dc4bfd4269958ecfdb9920a3",
+      "eucalyptus_actual_camera_visible_older_cortex_ribbons_v765.py": "8d3517a0e196bd7b6001c2eeef79ebab32c2c2af1b070bf84e95aef17bf66c46",
+      "eucalyptus_actual_paired_f32_thickness_quantization_v7661.py": "77d842896d965e65747dde91fffd1627e0554d692698e2054d01c7aea47e01fe",
+      "native_eucalyptus_v7661_visible_front_ribbon_paired_f32.py": "cc4e8f90cacb766c650bc2e32fe5e30bfe5d6072bea3cf3a738a7af84bb05aec",
+      "run_euc_v7643_exact_stock_render_root_same_cap.py": "8b35e77392be40c912ccda5488891f384245ad3477d2e4e3ca988ceeb4371485"
+    },
+    "actual_prior_V7643_render_hold_log_sha256": "62cc222898a689497c89757f3a2f03f985f7bf431517894c5ea2ba2a7481b69f",
+    "actual_prior_V7643_render_hold_preserved": true,
+    "actual_prior_V766_hold_log_sha256": "b0eeebb10e3e1a666c4c5848f526ffe3154bfe33451d7680de2fd4bf3c98f57c",
+    "actual_prior_V766_thickness_hold_preserved": true,
+    "actual_prior_master_sha256": "8786e06ffbc35524030846a9cd68518e4b7069f1f674ca6dbc2be6efd94f0f5f",
+    "actual_prior_stock_seal_sha256": "a6f8d096057d4d37d3c5dbcafde819a95833f5b61bc36e4136750feccfca2420",
+    "actual_prior_stock_source_closure": {
+      "actual_new_source_pins": {
+        "eucalyptus-v7642-exact-targeted-substrate-source-proof.json": "cb2a4849ab1d3437b6d18b9c86c07cfc71d70e2ff0dd5f8b595aed47d28733eb",
+        "eucalyptus_actual_v7642_targeted_substrate_source_equivalence.py": "ce209193986a43c4fe445007cf6df1505d7c56d9f354afb06a3842b7e1a2eb29",
+        "native_eucalyptus_v7642_targeted_independent_stock.py": "1b9ef35b79e443c22b49d2bc21e08c3f809372e75189ed9f5c44020ee29eee97"
+      },
+      "actual_prior_author_seal_sha256": "c15f78839cb54b0ffdb8870e3f8cd0d08a7f70b9f7c11a56d9804512e56ad6ec",
+      "actual_prior_author_source_closure": {
+        "actual_new_source_pins": {
+          "eucalyptus-actual-layered-outer-rind-v757-proof.json": "f9182dbff29820491a29d01d47fa0a5f45b8b1739227a526640f46a4dfab3925",
+          "eucalyptus-actual-layered-outer-rind-v757-source.json": "2dbdc8498109917556051ea9fdfa2a7e77673984df741d935329b8ca6acbac1d",
+          "eucalyptus-actual-torn-outer-rind-v7621-proof.json": "3b739931c9e59eda1532542ecd1a8d057030e502cd46b7122c359117f9d77eb7",
+          "eucalyptus-actual-torn-outer-rind-v7621-source.json": "d0270a2ff353851638e06c3dc3224a0d8fcd67388e08e7f646658aa9e21b0e75",
+          "eucalyptus-v7601-exact-substrate-transport-proof.json": "90820d0eb7aabd69c521797993bc7890731ac246a696f5e8dbcc0bcb5b8ff34c",
+          "eucalyptus-v763-exact-torn-substrate-transport-proof.json": "582e8c086c7597b51d53978da94e7ec1b3f76013f260e4d57a3a4a75d411208e",
+          "eucalyptus_actual_outer_rind_substrate_transport_v7601.py": "e1b23d6d51678a449b062019bafb4cb4b054ccc459b2feddbd6b04928db9bd02",
+          "eucalyptus_actual_torn_rind_substrate_transport_v763.py": "dfe549b521492ba08e0cd4915b32bf6c969768e692fb21f35c08bcbf64894d15",
+          "native_eucalyptus_v7641_layered_outer_rind.py": "2e3580b44dc5aa2d8264315ed51a70c1df373f70166e0d561679f8c10250bd15",
+          "run_euc_v7561_broad_multiphase_root_same_caps.py": "55456ae152f4369b46292804c7d483ba9fa651750246b9f6f3c716d44245e93a"
+        },
+        "actual_prior7_receipt_sha256": "615b867049fc906b2075ddf9bfae852b60f55f8335426ff3209d82aabf34fb66",
+        "actual_prior_V7561_render_hold_preserved": true,
+        "actual_prior_close_seal_sha256": "52b65630c7e134b443a1289a2cdf62cb76ca27c9283204617cabe0ed2fbfd033",
+        "actual_prior_close_sha256": "69237b6c4c1e5e19fb634e68e9ba0f8863559ef8a9244c72b7099d25fe95b531",
+        "actual_prior_master_sha256": "d01d08b8ccdcff44f5f72d622ad30dbc4d94b86e2cbbc22c86356bc6b3bd7aa0",
+        "actual_prior_stock_seal_sha256": "dcd5bbd4183ed08a073b38cbc4e57e0bda9755f03be2c2ef9f3f4a0868f41c05",
+        "actual_prior_stock_source_closure": {
+          "actual_new_source_pins": {
+            "eucalyptus-actual-older-cohort-longitudinal-runs-v7531-proof.json": "cef93522f8faece9836ea1aecfe8d327945f94a92aa5e78fbadb31a8645fb82d",
+            "eucalyptus-actual-older-cohort-longitudinal-runs-v7531-source.json": "afff9868afd8bb017c38f98efc5a3fb77b9135d8f49a0f97c8eb73b3154d9ecd",
+            "eucalyptus-actual-older-cohort-longitudinal-runs-v754-proof.json": "84007294b7d93192603102a26584fd450d93e7274afa46533ff0ed23bd7d7f5b",
+            "eucalyptus-actual-older-cohort-longitudinal-runs-v754-source.json": "443610c3da1fbeab3bca2fa53d8904ddd5365705486e0acd6655e1f720b16ffb",
+            "eucalyptus-v7561-exact-peer-literal-proof.json": "d9672697f36a91e14775e5c86dbcce0a38f717fb8c0ad4b3614ce97aa00e51fc",
+            "eucalyptus_actual_continuous_older_cortex_laminae_v754.py": "036e382d36950b088de3a2c2538beba9789bc8479386a70a5ad8d935067dfb55",
+            "native_eucalyptus_v7561_broad_multiphase_paper.py": "106a4ebd6c8e9a13ed2d08668df823b6ae3777edac6ce2e4137370bbeb6cdadb",
+            "native_eucalyptus_v756_broad_multiphase_paper.py": "9b400e1eddc402fd23ba273c3c9e75120a6232fa37eeb98c8df7ff8259e64abc",
+            "run_euc_v7512_exact_spatial_stock_same_cap.py": "d686927f82c2d9fe249e8a85f9e119973a7c75c14151b965291d1cfd37071914",
+            "run_euc_v756_broad_multiphase_root_same_caps.py": "76c1ccc8c6abfe0b5d71e47f159c4002ffa0bf5ce64a9b1dd3a82d5e2384ac27"
+          },
+          "actual_prior_close_sha256": "823bebfee327b0c19712c7008324dea70ed56d3b2d8a95dab7635b3f02821252",
+          "actual_prior_master_sha256": "007cdf6c354df9249c8c218e9b1574dfe1a89690adfd88bf9e9b0715ef1e2099",
+          "actual_prior_stock_seal_sha256": "a6dfb70b02fae9101ae02c380ca800f6652438afb448bdf71a5a2533c46da08c",
+          "actual_prior_stock_source_closure": {
+            "actual_author_seal_sha256": "c338320e289bbd2cd02031e4f622db4dcb1a69921faad983107327df7b81c092",
+            "actual_master_sha256": "007cdf6c354df9249c8c218e9b1574dfe1a89690adfd88bf9e9b0715ef1e2099",
+            "art_accepted": false,
+            "exact_spatial_source_pins": {
+              "eucalyptus-v7512-exact-kernel-source-equivalence.json": "ded4e50d58870a1b2f13404c54f11cc0f40e20105f49269c2a213109f4337b05",
+              "eucalyptus_actual_exact_spatial_kernel_v7512.py": "3783d011095693fe3990e947a18a3a2266cd57dfce38fc63b7c2534cbc047935",
+              "eucalyptus_v7512_exact_kernel_source_equivalence.py": "0f8cd32fed1890131ac09c23f90607d25364aa91e70cfedc74e9942531566dc7",
+              "native_eucalyptus_v7512_exact_spatial_stock.py": "eab7e26177948caa862770840dce88a94c214af52d64c3405d87410853f02687",
+              "run_euc_v7511_root_only_same_caps.py": "3fe7530d33f511c05951a18f66bdab9084c790aa1c202337aa0197a2e1d6ad3d"
+            },
+            "original_actual_author_source_closure": {
+              "art_accepted": false,
+              "new_source_pins": {
+                "eucalyptus-actual-age-edge-continuity-v745-proof.json": "7031f6849c0c9c0dbe4ab73148088628aff5fc2ced7630c8b5dc4d360630ff6f",
+                "eucalyptus-actual-older-cohort-longitudinal-runs-v748-proof.json": "495e5d262f69af863df229a38a2d6c4bc8f2a8f16706ce66cc8ecbfaa0cc8964",
+                "eucalyptus-actual-older-cohort-longitudinal-runs-v748-source.json": "020a99fdac15434fbf5b5f0843bf7af51b857ecb34203b60860ae768b21b8989",
+                "eucalyptus-actual-wide-cohort-peeling-v7463-proof.json": "8d8edf95a6ba148e92dcd9a2feb8f61b310a264ec61b65f8bb12408c2fa6bc25",
+                "eucalyptus-actual-wide-cohort-peeling-v7463-source.json": "08a5d1706f76b6216f738875c0bc7201875248d721794bbd9ef92410dfe6339f",
+                "eucalyptus-age-edge-continuity-v745-neighbor.raw": "33201655c1641d51c936bd067cdefd6fadc6a58493f7018459a5a6fc41f23ff1",
+                "eucalyptus-age-edge-continuity-v745-primary.raw": "7be9d58baf0e60dc4c9adf19f853eb85b626d934fed6d742691bea9aef55db71",
+                "eucalyptus-v751-host-chart-identity-proof.json": "637ef75e465b0019f4610d99924555616dbfa8bd5761c8a3b68d708cc10f1de7",
+                "eucalyptus_actual_age_edge_continuity_v745.py": "c6b60e229dd48605a084c7563f7ac9db9b2f2e9a7a50a37cc92d16806748ab3e",
+                "eucalyptus_actual_older_cohort_longitudinal_runs_v748.py": "6deab406ea6d417ba1e14cc4f333cb6d5bfc947fc3eae5f70e59eb76dc2a52f2",
+                "eucalyptus_actual_paper_host_chart_transport_v751.py": "2ea641f5fd3d5216404361e2a3faa2894fec8c763bb9501fc260137f0ee6ebe8",
+                "eucalyptus_actual_wide_cohort_peeling_v7463.py": "b9cc798e6d4ffa75dd04e72ed22726edca24b4dcb3deaef0f2f30e6e34c67dac",
+                "native_eucalyptus_v7511_actual_host_mapped_seven_papers.py": "52586d4189eb37a8f9070e1e1d912a123c530ba07bd279ce8780f812e6e683da",
+                "run_euc_v7382_efficient_stock_same_cap_guarded.py": "dd1ff0a97a6cee95c201efbc5f32973ce8757df3ae3692237930a3ee58183e3a",
+                "run_euc_v749_root_only_same_caps.py": "2943b48055ce8d954173c5dc5d99874403fd3143f9a581599c313c17c7414176",
+                "run_euc_v751_root_only_same_caps.py": "52d6c6d3f74469ece2bbf7807d0074a50f1b1d382264c0c4d1819f2e45aeac8f"
+              },
+              "prior_V749_actual_native_host_contact_held_log_sha256": "8f51062c48963baede4da0f3943b0ac43088cc41df4b0d54d2f2bbbf8eb7b733",
+              "prior_V751_import_hold_log_sha256": "c3300959e7998679773646a55671d02bcb0212baeecfad5ff87aca6e29df6e4f",
+              "prior_author_sha256": "efebfdc574080307adfd0b786e78df141f9d7e7ce554d0580ca63adb07b7c2ff",
+              "prior_master_sha256": "7a848fcc5cca0398b6653d9e8dd1968d22993fd909f13401bd47f926e07b88df",
+              "prior_match_draft_sha256": "02051b48329c8b814e6d96f01fe96cc87d2fe912fa3ca52032456bea439cca5b",
+              "prior_source_closure": {
+                "new_efficient_same_predicate_source_pins": {
+                  "eucalyptus-v7382-exact-custody-numeric-equivalence.json": "6e2d861bc1e1e87730a2f08dc86e7dc6ccb50663bcd138ef3a2e626e5576787b",
+                  "native_eucalyptus_v7382_efficient_reopen_matched_close.py": "af699679a2bea00c754798c9f496b01252e8e4b737724a0c254bdbe837847f40",
+                  "native_eucalyptus_v7382_exact_efficient_custody.py": "83ee423286b2504d409df0995524c83681f8a3a91182806f32cf5f56f81d74ef",
+                  "run_euc_v7381_typed_root_only_same_cap_guarded.py": "fc8b7e2731239a9bb8cdf97667adc13ee334fdf09abe8f66d07d78cf1d25d284"
+                },
+                "prior_actual_material_master_sha256": "7a848fcc5cca0398b6653d9e8dd1968d22993fd909f13401bd47f926e07b88df",
+                "prior_author_seal_sha256": "efebfdc574080307adfd0b786e78df141f9d7e7ce554d0580ca63adb07b7c2ff",
+                "prior_source_closure": {
+                  "new_source_pins": {
+                    "eucalyptus-coherent-living-cortex-v738-neighbor.raw": "8873f2372f92b30d4f652a491ddbb4bcbdaed6537d78d7db007b9b8dc8ff02d7",
+                    "eucalyptus-coherent-living-cortex-v738-primary.raw": "524d38020ba5129f7acb022f3b85c55ec9901a75d88017ed2c9aafd0d81a906c",
+                    "eucalyptus-coherent-living-cortex-v738-proof.json": "8cade181da3b14707a295b8290f3f9db621e976f6a8105e2237aa3b3f6954737",
+                    "eucalyptus_actual_exposure_edge_metric_v7371.py": "74cce842f4076e82ee98909fb83722dfd821fddf7f0e9c6b28a4b5c49f145b68",
+                    "eucalyptus_coherent_living_cortex_cohorts_v738.py": "8e5cd5b3b95d62ccc939785b4312f669e0dc30c09de394e687f3e2e03815415f",
+                    "native_eucalyptus_v7381_broad_cortex_material_typed.py": "687bbe24b88dd52a03780aab4892ec935f54aef64bd418256884325223ce64b8",
+                    "native_eucalyptus_v7381_typed_author_reopen_matched_close.py": "9a8584ae32ba7c207c0bd8044353d804a651acc22eb41dd072b798061fe6ad6b",
+                    "native_eucalyptus_v738_author_reopen_matched_close.py": "ea3974164344c4a196217d9463ff27f2cd04c05e160fee6fb7dd30745b74d76d",
+                    "native_eucalyptus_v738_broad_cortex_material_source.py": "4b85091a6055084d35551f4329e1caf911e678051f4d5124bef02562e107dfbc"
+                  },
+                  "prior_source_closure": {
+                    "baseline_master_sha256": "a10598955388ac7ee0b203aa3ca986ce30b538095bb2b928cbe8805cdf9131c8",
+                    "baseline_source_closure": {
+                      "contract_sha256": "d2b0bf2c060dc4113b2693cca2479a7bb389be8dd2f875461f6a46521b00a759",
+                      "exact_generated_outputs": 60,
+                      "historical_gate_passed": false,
+                      "new_wrapper_pins": {
+                        "author_euc_v703_fresh_v65_v66_baseline.py": "0a4b40cc17307f34c2d75bcd72cdb9fe2d14625eda0a874b7f04d287da227f5f",
+                        "blender": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+                        "installed432_euc_offline_child.py": "1dc9f76d83020d46b53b7786f9aa0376b8361a6f5d59387a73bceb3a85a3b02b",
+                        "stock_euc_v703_fresh_installed432_f423.py": "7cf403bdb31977156d842d9f9791591fbfd6f618e5e6750d5cc40e7cb4353bdf"
+                      },
+                      "recovered_source_inputs": 142,
+                      "source_reconstruction_receipt_sha256": "e292b0b9c12c1678d3f4d9f6c5b4f3c975b776b9006acf9fbb53c07394ce16c7"
+                    },
+                    "baseline_stock_seal_sha256": "53540dbbd6bdce9e5f9c0597ea418cb330d531ac9cdb15ca8745d14bf6f1d70e",
+                    "entry_sha256": "98063d426a4554bc88a4828bccbbef57841c2324e383ca54a94ead4bbf1808bd",
+                    "helper_sha256": "c7933d0855f277b7781867d006258fda504d64e079b2b67b81fcb2e3592dba22",
+                    "three_lip_source_pins": {
+                      "audit_v702_current_actual_three_lip_host_adjacent.py": "41d548b07e5e68b0981b861314fbd9f434f090557fbf407635bba6f8e6fef3d6",
+                      "audit_v702_current_actual_three_lip_signed_self.py": "816648ddce537890da5a34e7e5468576794b3a449857ee9bf1cb847b42412d87",
+                      "compose_v703_current_date_three_admitted_lips.py": "ad086b7a2abcaf36a3a81b0257bd7c6e32af334307da92aa3f33fb8fc55f0d7d",
+                      "derive_v701_current_actual_isometric_row_strip.py": "a717c09c38a96de7f51b039bc07ec88f8f41b17b36aadf90625a68e80ef9ce56",
+                      "derive_v702_current_actual_midsurface_normal_transport.py": "82d4291e2b58ec3f073c9d824ac6a81f7b8fa07ad88c4513cd3aae363b26e716"
+                    }
+                  },
+                  "source_author_sha256": "83a037041be94ebb10782d4e40cadbb66e3a7a47e4b460b7cbde5fdcee89307b",
+                  "source_master_sha256": "b0518c7d3d228be82b297a6001de210b63179c93359f362f3852938b82843cda",
+                  "source_stock_sha256": "9688bf42c2fa60a34fe0b7e0f72126fbd65b23c5a05194b8cddbadff41a2acb7"
+                },
+                "prior_stock_timeout_log_sha256": "8e124fff62fe89fc6cd701e2af6414a8d1155bff6f62cdad6c1cf68198303c12"
+              },
+              "prior_stock_sha256": "b8f154e636047068620a07d12c2120951b666c0000ac400c1a40158f698823dd",
+              "same_date_only": true
+            },
+            "original_stock_hold_log_sha256": "957f4cc88e47a3589169dab51a1beea54fe69b6790e89f1d16cdd1dcf8c0a2e9",
+            "same_date_only": true
+          },
+          "art_accepted": false,
+          "same_date_only": true
+        },
+        "art_accepted": false,
+        "same_date_only": true
+      },
+      "actual_prior_master_sha256": "8786e06ffbc35524030846a9cd68518e4b7069f1f674ca6dbc2be6efd94f0f5f",
+      "actual_prior_stock_hold_log_sha256": "86b6d8b1ed34453f9ba64ab41719bbc487fd4c193f645d72fe5342623f8ddfc4",
+      "actual_source_targeted_parity_sha256": "cb2a4849ab1d3437b6d18b9c86c07cfc71d70e2ff0dd5f8b595aed47d28733eb"
+    },
+    "art_accepted": false,
+    "same_date_only": true
+  },
+  "stock_log_sha256": "d0adcc4e0964f83493f0c64f98fd6229c3f99d2378fa63b19aa3196b93a6c544",
+  "stock_receipt_sha256": "1e1746401b498d5769cb4bc539a51737e17e883a7fb42f710b7d3ecc5b377484"
+}

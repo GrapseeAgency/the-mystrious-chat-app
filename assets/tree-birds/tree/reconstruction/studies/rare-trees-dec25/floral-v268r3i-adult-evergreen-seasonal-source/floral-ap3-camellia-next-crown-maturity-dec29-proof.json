@@ -1,0 +1,1831 @@
+{
+  "rows": [
+    {
+      "children": [
+        {
+          "axis": 8,
+          "birth": 142,
+          "depth": 0.681019698782118,
+          "end": 154,
+          "front": 1.0
+        },
+        {
+          "axis": 9,
+          "birth": 151,
+          "depth": 0.672729532437608,
+          "end": 163,
+          "front": 1.0
+        }
+      ],
+      "material_holes": 5,
+      "parent": 7,
+      "ring_count": 24,
+      "visible_donors": [
+        {
+          "axis": 8,
+          "birth": 157,
+          "kind": "foliage",
+          "site": 0,
+          "station": 1.0
+        },
+        {
+          "axis": 9,
+          "birth": 166,
+          "kind": "foliage",
+          "site": 1,
+          "station": 1.0
+        },
+        {
+          "axis": 7,
+          "birth": 132,
+          "kind": "pioneer",
+          "site": 2183,
+          "station": 0.16
+        },
+        {
+          "axis": 7,
+          "birth": 138,
+          "kind": "pioneer",
+          "site": 2184,
+          "station": 0.32
+        },
+        {
+          "axis": 7,
+          "birth": 143,
+          "kind": "pioneer",
+          "site": 2185,
+          "station": 0.48
+        },
+        {
+          "axis": 7,
+          "birth": 148,
+          "kind": "pioneer",
+          "site": 2186,
+          "station": 0.63
+        },
+        {
+          "axis": 7,
+          "birth": 153,
+          "kind": "pioneer",
+          "site": 2187,
+          "station": 0.78
+        },
+        {
+          "axis": 7,
+          "birth": 160,
+          "kind": "pioneer",
+          "site": 2188,
+          "station": 0.93
+        }
+      ]
+    },
+    {
+      "children": [
+        {
+          "axis": 11,
+          "birth": 151,
+          "depth": 0.672729532437608,
+          "end": 163,
+          "front": 1.0
+        },
+        {
+          "axis": 12,
+          "birth": 147,
+          "depth": 0.6736319640348305,
+          "end": 162,
+          "front": 1.0
+        },
+        {
+          "axis": 19,
+          "birth": 150,
+          "depth": 0.6711144,
+          "end": 165,
+          "front": 1.0
+        },
+        {
+          "axis": 26,
+          "birth": 154,
+          "depth": 0.6681917398362928,
+          "end": 169,
+          "front": 1.0
+        },
+        {
+          "axis": 33,
+          "birth": 157,
+          "depth": 0.6658435480480959,
+          "end": 172,
+          "front": 1.0
+        }
+      ],
+      "material_holes": 0,
+      "parent": 10,
+      "ring_count": 16,
+      "visible_donors": [
+        {
+          "axis": 11,
+          "birth": 166,
+          "kind": "foliage",
+          "site": 2,
+          "station": 1.0
+        },
+        {
+          "axis": 10,
+          "birth": 146,
+          "kind": "pioneer",
+          "site": 2189,
+          "station": 0.25
+        },
+        {
+          "axis": 10,
+          "birth": 149,
+          "kind": "pioneer",
+          "site": 2190,
+          "station": 0.45
+        },
+        {
+          "axis": 10,
+          "birth": 152,
+          "kind": "pioneer",
+          "site": 2191,
+          "station": 0.65
+        },
+        {
+          "axis": 10,
+          "birth": 155,
+          "kind": "pioneer",
+          "site": 2192,
+          "station": 0.85
+        },
+        {
+          "axis": 12,
+          "birth": 157,
+          "kind": "pioneer",
+          "site": 2193,
+          "station": 0.38
+        },
+        {
+          "axis": 12,
+          "birth": 159,
+          "kind": "pioneer",
+          "site": 2194,
+          "station": 0.59
+        },
+        {
+          "axis": 12,
+          "birth": 161,
+          "kind": "pioneer",
+          "site": 2195,
+          "station": 0.8
+        },
+        {
+          "axis": 12,
+          "birth": 163,
+          "kind": "pioneer",
+          "site": 2196,
+          "station": 0.95
+        },
+        {
+          "axis": 19,
+          "birth": 160,
+          "kind": "pioneer",
+          "site": 2197,
+          "station": 0.38
+        },
+        {
+          "axis": 19,
+          "birth": 162,
+          "kind": "pioneer",
+          "site": 2198,
+          "station": 0.59
+        },
+        {
+          "axis": 19,
+          "birth": 164,
+          "kind": "pioneer",
+          "site": 2199,
+          "station": 0.8
+        },
+        {
+          "axis": 19,
+          "birth": 166,
+          "kind": "pioneer",
+          "site": 2200,
+          "station": 0.95
+        },
+        {
+          "axis": 26,
+          "birth": 164,
+          "kind": "pioneer",
+          "site": 2201,
+          "station": 0.38
+        },
+        {
+          "axis": 26,
+          "birth": 166,
+          "kind": "pioneer",
+          "site": 2202,
+          "station": 0.59
+        },
+        {
+          "axis": 26,
+          "birth": 168,
+          "kind": "pioneer",
+          "site": 2203,
+          "station": 0.8
+        },
+        {
+          "axis": 26,
+          "birth": 170,
+          "kind": "pioneer",
+          "site": 2204,
+          "station": 0.95
+        },
+        {
+          "axis": 33,
+          "birth": 167,
+          "kind": "pioneer",
+          "site": 2205,
+          "station": 0.38
+        },
+        {
+          "axis": 33,
+          "birth": 169,
+          "kind": "pioneer",
+          "site": 2206,
+          "station": 0.59
+        },
+        {
+          "axis": 33,
+          "birth": 171,
+          "kind": "pioneer",
+          "site": 2207,
+          "station": 0.8
+        },
+        {
+          "axis": 33,
+          "birth": 173,
+          "kind": "pioneer",
+          "site": 2208,
+          "station": 0.95
+        }
+      ]
+    },
+    {
+      "children": [
+        {
+          "axis": 41,
+          "birth": 158,
+          "depth": 0.6674244272492794,
+          "end": 170,
+          "front": 1.0
+        },
+        {
+          "axis": 42,
+          "birth": 154,
+          "depth": 0.6681917398362928,
+          "end": 169,
+          "front": 1.0
+        },
+        {
+          "axis": 49,
+          "birth": 158,
+          "depth": 0.6653548177083334,
+          "end": 173,
+          "front": 1.0
+        },
+        {
+          "axis": 56,
+          "birth": 161,
+          "depth": 0.6638264806216432,
+          "end": 176,
+          "front": 1.0
+        },
+        {
+          "axis": 63,
+          "birth": 166,
+          "depth": 0.6614455083422373,
+          "end": 181,
+          "front": 1.0
+        }
+      ],
+      "material_holes": 0,
+      "parent": 40,
+      "ring_count": 16,
+      "visible_donors": [
+        {
+          "axis": 41,
+          "birth": 173,
+          "kind": "foliage",
+          "site": 27,
+          "station": 1.0
+        },
+        {
+          "axis": 40,
+          "birth": 153,
+          "kind": "pioneer",
+          "site": 2209,
+          "station": 0.25
+        },
+        {
+          "axis": 40,
+          "birth": 156,
+          "kind": "pioneer",
+          "site": 2210,
+          "station": 0.45
+        },
+        {
+          "axis": 40,
+          "birth": 159,
+          "kind": "pioneer",
+          "site": 2211,
+          "station": 0.65
+        },
+        {
+          "axis": 40,
+          "birth": 162,
+          "kind": "pioneer",
+          "site": 2212,
+          "station": 0.85
+        },
+        {
+          "axis": 42,
+          "birth": 164,
+          "kind": "pioneer",
+          "site": 2213,
+          "station": 0.38
+        },
+        {
+          "axis": 42,
+          "birth": 166,
+          "kind": "pioneer",
+          "site": 2214,
+          "station": 0.59
+        },
+        {
+          "axis": 42,
+          "birth": 168,
+          "kind": "pioneer",
+          "site": 2215,
+          "station": 0.8
+        },
+        {
+          "axis": 42,
+          "birth": 170,
+          "kind": "pioneer",
+          "site": 2216,
+          "station": 0.95
+        },
+        {
+          "axis": 49,
+          "birth": 168,
+          "kind": "pioneer",
+          "site": 2217,
+          "station": 0.38
+        },
+        {
+          "axis": 49,
+          "birth": 170,
+          "kind": "pioneer",
+          "site": 2218,
+          "station": 0.59
+        },
+        {
+          "axis": 49,
+          "birth": 172,
+          "kind": "pioneer",
+          "site": 2219,
+          "station": 0.8
+        },
+        {
+          "axis": 49,
+          "birth": 174,
+          "kind": "pioneer",
+          "site": 2220,
+          "station": 0.95
+        },
+        {
+          "axis": 56,
+          "birth": 171,
+          "kind": "pioneer",
+          "site": 2221,
+          "station": 0.38
+        },
+        {
+          "axis": 56,
+          "birth": 173,
+          "kind": "pioneer",
+          "site": 2222,
+          "station": 0.59
+        },
+        {
+          "axis": 56,
+          "birth": 175,
+          "kind": "pioneer",
+          "site": 2223,
+          "station": 0.8
+        },
+        {
+          "axis": 56,
+          "birth": 177,
+          "kind": "pioneer",
+          "site": 2224,
+          "station": 0.95
+        },
+        {
+          "axis": 63,
+          "birth": 176,
+          "kind": "pioneer",
+          "site": 2225,
+          "station": 0.38
+        },
+        {
+          "axis": 63,
+          "birth": 178,
+          "kind": "pioneer",
+          "site": 2226,
+          "station": 0.59
+        },
+        {
+          "axis": 63,
+          "birth": 180,
+          "kind": "pioneer",
+          "site": 2227,
+          "station": 0.8
+        },
+        {
+          "axis": 63,
+          "birth": 182,
+          "kind": "pioneer",
+          "site": 2228,
+          "station": 0.95
+        }
+      ]
+    },
+    {
+      "children": [
+        {
+          "axis": 71,
+          "birth": 163,
+          "depth": 0.6643465228167371,
+          "end": 175,
+          "front": 1.0
+        },
+        {
+          "axis": 72,
+          "birth": 159,
+          "depth": 0.6648558878314481,
+          "end": 174,
+          "front": 1.0
+        },
+        {
+          "axis": 79,
+          "birth": 162,
+          "depth": 0.6632955125550216,
+          "end": 177,
+          "front": 1.0
+        },
+        {
+          "axis": 86,
+          "birth": 166,
+          "depth": 0.6614455083422373,
+          "end": 181,
+          "front": 1.0
+        },
+        {
+          "axis": 93,
+          "birth": 170,
+          "depth": 0.6606469135802469,
+          "end": 185,
+          "front": 1.0
+        }
+      ],
+      "material_holes": 0,
+      "parent": 70,
+      "ring_count": 16,
+      "visible_donors": [
+        {
+          "axis": 71,
+          "birth": 178,
+          "kind": "foliage",
+          "site": 52,
+          "station": 1.0
+        },
+        {
+          "axis": 70,
+          "birth": 158,
+          "kind": "pioneer",
+          "site": 2229,
+          "station": 0.25
+        },
+        {
+          "axis": 70,
+          "birth": 161,
+          "kind": "pioneer",
+          "site": 2230,
+          "station": 0.45
+        },
+        {
+          "axis": 70,
+          "birth": 164,
+          "kind": "pioneer",
+          "site": 2231,
+          "station": 0.65
+        },
+        {
+          "axis": 70,
+          "birth": 167,
+          "kind": "pioneer",
+          "site": 2232,
+          "station": 0.85
+        },
+        {
+          "axis": 72,
+          "birth": 169,
+          "kind": "pioneer",
+          "site": 2233,
+          "station": 0.38
+        },
+        {
+          "axis": 72,
+          "birth": 171,
+          "kind": "pioneer",
+          "site": 2234,
+          "station": 0.59
+        },
+        {
+          "axis": 72,
+          "birth": 173,
+          "kind": "pioneer",
+          "site": 2235,
+          "station": 0.8
+        },
+        {
+          "axis": 72,
+          "birth": 175,
+          "kind": "pioneer",
+          "site": 2236,
+          "station": 0.95
+        },
+        {
+          "axis": 79,
+          "birth": 172,
+          "kind": "pioneer",
+          "site": 2237,
+          "station": 0.38
+        },
+        {
+          "axis": 79,
+          "birth": 174,
+          "kind": "pioneer",
+          "site": 2238,
+          "station": 0.59
+        },
+        {
+          "axis": 79,
+          "birth": 176,
+          "kind": "pioneer",
+          "site": 2239,
+          "station": 0.8
+        },
+        {
+          "axis": 79,
+          "birth": 178,
+          "kind": "pioneer",
+          "site": 2240,
+          "station": 0.95
+        },
+        {
+          "axis": 86,
+          "birth": 176,
+          "kind": "pioneer",
+          "site": 2241,
+          "station": 0.38
+        },
+        {
+          "axis": 86,
+          "birth": 178,
+          "kind": "pioneer",
+          "site": 2242,
+          "station": 0.59
+        },
+        {
+          "axis": 86,
+          "birth": 180,
+          "kind": "pioneer",
+          "site": 2243,
+          "station": 0.8
+        },
+        {
+          "axis": 86,
+          "birth": 182,
+          "kind": "pioneer",
+          "site": 2244,
+          "station": 0.95
+        },
+        {
+          "axis": 93,
+          "birth": 180,
+          "kind": "pioneer",
+          "site": 2245,
+          "station": 0.38
+        },
+        {
+          "axis": 93,
+          "birth": 182,
+          "kind": "pioneer",
+          "site": 2246,
+          "station": 0.59
+        },
+        {
+          "axis": 93,
+          "birth": 184,
+          "kind": "pioneer",
+          "site": 2247,
+          "station": 0.8
+        },
+        {
+          "axis": 93,
+          "birth": 186,
+          "kind": "pioneer",
+          "site": 2248,
+          "station": 0.95
+        }
+      ]
+    },
+    {
+      "children": [
+        {
+          "axis": 101,
+          "birth": 169,
+          "depth": 0.6614455083422373,
+          "end": 181,
+          "front": 1.0
+        },
+        {
+          "axis": 102,
+          "birth": 165,
+          "depth": 0.6616344619272304,
+          "end": 180,
+          "front": 1.0
+        },
+        {
+          "axis": 109,
+          "birth": 168,
+          "depth": 0.6610549769033044,
+          "end": 183,
+          "front": 1.0
+        },
+        {
+          "axis": 116,
+          "birth": 172,
+          "depth": 0.6602204352248112,
+          "end": 187,
+          "front": 1.0
+        },
+        {
+          "axis": 123,
+          "birth": 176,
+          "depth": 0.59812,
+          "end": 191,
+          "front": 0.8961040000000001
+        }
+      ],
+      "material_holes": 0,
+      "parent": 100,
+      "ring_count": 16,
+      "visible_donors": [
+        {
+          "axis": 101,
+          "birth": 184,
+          "kind": "foliage",
+          "site": 77,
+          "station": 1.0
+        },
+        {
+          "axis": 100,
+          "birth": 164,
+          "kind": "pioneer",
+          "site": 2249,
+          "station": 0.25
+        },
+        {
+          "axis": 100,
+          "birth": 167,
+          "kind": "pioneer",
+          "site": 2250,
+          "station": 0.45
+        },
+        {
+          "axis": 100,
+          "birth": 170,
+          "kind": "pioneer",
+          "site": 2251,
+          "station": 0.65
+        },
+        {
+          "axis": 100,
+          "birth": 173,
+          "kind": "pioneer",
+          "site": 2252,
+          "station": 0.85
+        },
+        {
+          "axis": 102,
+          "birth": 175,
+          "kind": "pioneer",
+          "site": 2253,
+          "station": 0.38
+        },
+        {
+          "axis": 102,
+          "birth": 177,
+          "kind": "pioneer",
+          "site": 2254,
+          "station": 0.59
+        },
+        {
+          "axis": 102,
+          "birth": 179,
+          "kind": "pioneer",
+          "site": 2255,
+          "station": 0.8
+        },
+        {
+          "axis": 102,
+          "birth": 181,
+          "kind": "pioneer",
+          "site": 2256,
+          "station": 0.95
+        },
+        {
+          "axis": 109,
+          "birth": 178,
+          "kind": "pioneer",
+          "site": 2257,
+          "station": 0.38
+        },
+        {
+          "axis": 109,
+          "birth": 180,
+          "kind": "pioneer",
+          "site": 2258,
+          "station": 0.59
+        },
+        {
+          "axis": 109,
+          "birth": 182,
+          "kind": "pioneer",
+          "site": 2259,
+          "station": 0.8
+        },
+        {
+          "axis": 109,
+          "birth": 184,
+          "kind": "pioneer",
+          "site": 2260,
+          "station": 0.95
+        },
+        {
+          "axis": 116,
+          "birth": 182,
+          "kind": "pioneer",
+          "site": 2261,
+          "station": 0.38
+        },
+        {
+          "axis": 116,
+          "birth": 184,
+          "kind": "pioneer",
+          "site": 2262,
+          "station": 0.59
+        },
+        {
+          "axis": 116,
+          "birth": 186,
+          "kind": "pioneer",
+          "site": 2263,
+          "station": 0.8
+        },
+        {
+          "axis": 116,
+          "birth": 188,
+          "kind": "pioneer",
+          "site": 2264,
+          "station": 0.95
+        },
+        {
+          "axis": 123,
+          "birth": 186,
+          "kind": "pioneer",
+          "site": 2265,
+          "station": 0.38
+        },
+        {
+          "axis": 123,
+          "birth": 188,
+          "kind": "pioneer",
+          "site": 2266,
+          "station": 0.59
+        }
+      ]
+    },
+    {
+      "children": [
+        {
+          "axis": 131,
+          "birth": 177,
+          "depth": 0.6290104166666666,
+          "end": 189,
+          "front": 0.94796875
+        },
+        {
+          "axis": 132,
+          "birth": 173,
+          "depth": 0.6599999999999999,
+          "end": 188,
+          "front": 1.0
+        },
+        {
+          "axis": 139,
+          "birth": 176,
+          "depth": 0.59812,
+          "end": 191,
+          "front": 0.8961040000000001
+        },
+        {
+          "axis": 146,
+          "birth": 180,
+          "depth": 0.39185333333333333,
+          "end": 195,
+          "front": 0.549784
+        },
+        {
+          "axis": 153,
+          "birth": 183,
+          "depth": 0.22525333333333336,
+          "end": 198,
+          "front": 0.2700640000000001
+        }
+      ],
+      "material_holes": 0,
+      "parent": 130,
+      "ring_count": 16,
+      "visible_donors": [
+        {
+          "axis": 130,
+          "birth": 172,
+          "kind": "pioneer",
+          "site": 2269,
+          "station": 0.25
+        },
+        {
+          "axis": 130,
+          "birth": 175,
+          "kind": "pioneer",
+          "site": 2270,
+          "station": 0.45
+        },
+        {
+          "axis": 130,
+          "birth": 178,
+          "kind": "pioneer",
+          "site": 2271,
+          "station": 0.65
+        },
+        {
+          "axis": 130,
+          "birth": 181,
+          "kind": "pioneer",
+          "site": 2272,
+          "station": 0.85
+        },
+        {
+          "axis": 132,
+          "birth": 183,
+          "kind": "pioneer",
+          "site": 2273,
+          "station": 0.38
+        },
+        {
+          "axis": 132,
+          "birth": 185,
+          "kind": "pioneer",
+          "site": 2274,
+          "station": 0.59
+        },
+        {
+          "axis": 132,
+          "birth": 187,
+          "kind": "pioneer",
+          "site": 2275,
+          "station": 0.8
+        },
+        {
+          "axis": 139,
+          "birth": 186,
+          "kind": "pioneer",
+          "site": 2277,
+          "station": 0.38
+        },
+        {
+          "axis": 139,
+          "birth": 188,
+          "kind": "pioneer",
+          "site": 2278,
+          "station": 0.59
+        }
+      ]
+    },
+    {
+      "children": [
+        {
+          "axis": 161,
+          "birth": 158,
+          "depth": 0.6674244272492794,
+          "end": 170,
+          "front": 1.0
+        },
+        {
+          "axis": 162,
+          "birth": 168,
+          "depth": 0.6616344619272304,
+          "end": 180,
+          "front": 1.0
+        }
+      ],
+      "material_holes": 5,
+      "parent": 160,
+      "ring_count": 24,
+      "visible_donors": [
+        {
+          "axis": 161,
+          "birth": 173,
+          "kind": "foliage",
+          "site": 127,
+          "station": 1.0
+        },
+        {
+          "axis": 162,
+          "birth": 183,
+          "kind": "foliage",
+          "site": 128,
+          "station": 1.0
+        },
+        {
+          "axis": 160,
+          "birth": 149,
+          "kind": "pioneer",
+          "site": 2289,
+          "station": 0.16
+        },
+        {
+          "axis": 160,
+          "birth": 155,
+          "kind": "pioneer",
+          "site": 2290,
+          "station": 0.32
+        },
+        {
+          "axis": 160,
+          "birth": 160,
+          "kind": "pioneer",
+          "site": 2291,
+          "station": 0.48
+        },
+        {
+          "axis": 160,
+          "birth": 165,
+          "kind": "pioneer",
+          "site": 2292,
+          "station": 0.63
+        },
+        {
+          "axis": 160,
+          "birth": 170,
+          "kind": "pioneer",
+          "site": 2293,
+          "station": 0.78
+        },
+        {
+          "axis": 160,
+          "birth": 176,
+          "kind": "pioneer",
+          "site": 2294,
+          "station": 0.93
+        }
+      ]
+    },
+    {
+      "children": [
+        {
+          "axis": 164,
+          "birth": 167,
+          "depth": 0.6621997695053317,
+          "end": 179,
+          "front": 1.0
+        },
+        {
+          "axis": 165,
+          "birth": 163,
+          "depth": 0.6627533630627463,
+          "end": 178,
+          "front": 1.0
+        },
+        {
+          "axis": 172,
+          "birth": 167,
+          "depth": 0.661252380889443,
+          "end": 182,
+          "front": 1.0
+        },
+        {
+          "axis": 179,
+          "birth": 169,
+          "depth": 0.6608531907211461,
+          "end": 184,
+          "front": 1.0
+        },
+        {
+          "axis": 186,
+          "birth": 175,
+          "depth": 0.6187466666666667,
+          "end": 190,
+          "front": 0.9307360000000001
+        }
+      ],
+      "material_holes": 0,
+      "parent": 163,
+      "ring_count": 16,
+      "visible_donors": [
+        {
+          "axis": 164,
+          "birth": 182,
+          "kind": "foliage",
+          "site": 129,
+          "station": 1.0
+        },
+        {
+          "axis": 163,
+          "birth": 162,
+          "kind": "pioneer",
+          "site": 2295,
+          "station": 0.25
+        },
+        {
+          "axis": 163,
+          "birth": 165,
+          "kind": "pioneer",
+          "site": 2296,
+          "station": 0.45
+        },
+        {
+          "axis": 163,
+          "birth": 168,
+          "kind": "pioneer",
+          "site": 2297,
+          "station": 0.65
+        },
+        {
+          "axis": 163,
+          "birth": 171,
+          "kind": "pioneer",
+          "site": 2298,
+          "station": 0.85
+        },
+        {
+          "axis": 165,
+          "birth": 173,
+          "kind": "pioneer",
+          "site": 2299,
+          "station": 0.38
+        },
+        {
+          "axis": 165,
+          "birth": 175,
+          "kind": "pioneer",
+          "site": 2300,
+          "station": 0.59
+        },
+        {
+          "axis": 165,
+          "birth": 177,
+          "kind": "pioneer",
+          "site": 2301,
+          "station": 0.8
+        },
+        {
+          "axis": 165,
+          "birth": 179,
+          "kind": "pioneer",
+          "site": 2302,
+          "station": 0.95
+        },
+        {
+          "axis": 172,
+          "birth": 177,
+          "kind": "pioneer",
+          "site": 2303,
+          "station": 0.38
+        },
+        {
+          "axis": 172,
+          "birth": 179,
+          "kind": "pioneer",
+          "site": 2304,
+          "station": 0.59
+        },
+        {
+          "axis": 172,
+          "birth": 181,
+          "kind": "pioneer",
+          "site": 2305,
+          "station": 0.8
+        },
+        {
+          "axis": 172,
+          "birth": 183,
+          "kind": "pioneer",
+          "site": 2306,
+          "station": 0.95
+        },
+        {
+          "axis": 179,
+          "birth": 179,
+          "kind": "pioneer",
+          "site": 2307,
+          "station": 0.38
+        },
+        {
+          "axis": 179,
+          "birth": 181,
+          "kind": "pioneer",
+          "site": 2308,
+          "station": 0.59
+        },
+        {
+          "axis": 179,
+          "birth": 183,
+          "kind": "pioneer",
+          "site": 2309,
+          "station": 0.8
+        },
+        {
+          "axis": 179,
+          "birth": 185,
+          "kind": "pioneer",
+          "site": 2310,
+          "station": 0.95
+        },
+        {
+          "axis": 186,
+          "birth": 185,
+          "kind": "pioneer",
+          "site": 2311,
+          "station": 0.38
+        },
+        {
+          "axis": 186,
+          "birth": 187,
+          "kind": "pioneer",
+          "site": 2312,
+          "station": 0.59
+        }
+      ]
+    },
+    {
+      "children": [
+        {
+          "axis": 194,
+          "birth": 173,
+          "depth": 0.6606469135802469,
+          "end": 185,
+          "front": 1.0
+        },
+        {
+          "axis": 195,
+          "birth": 169,
+          "depth": 0.6608531907211461,
+          "end": 184,
+          "front": 1.0
+        },
+        {
+          "axis": 202,
+          "birth": 172,
+          "depth": 0.6602204352248112,
+          "end": 187,
+          "front": 1.0
+        },
+        {
+          "axis": 209,
+          "birth": 175,
+          "depth": 0.6187466666666667,
+          "end": 190,
+          "front": 0.9307360000000001
+        },
+        {
+          "axis": 216,
+          "birth": 181,
+          "depth": 0.3331466666666667,
+          "end": 196,
+          "front": 0.45121600000000006
+        }
+      ],
+      "material_holes": 0,
+      "parent": 193,
+      "ring_count": 16,
+      "visible_donors": [
+        {
+          "axis": 194,
+          "birth": 188,
+          "kind": "foliage",
+          "site": 154,
+          "station": 1.0
+        },
+        {
+          "axis": 193,
+          "birth": 168,
+          "kind": "pioneer",
+          "site": 2315,
+          "station": 0.25
+        },
+        {
+          "axis": 193,
+          "birth": 171,
+          "kind": "pioneer",
+          "site": 2316,
+          "station": 0.45
+        },
+        {
+          "axis": 193,
+          "birth": 174,
+          "kind": "pioneer",
+          "site": 2317,
+          "station": 0.65
+        },
+        {
+          "axis": 193,
+          "birth": 177,
+          "kind": "pioneer",
+          "site": 2318,
+          "station": 0.85
+        },
+        {
+          "axis": 195,
+          "birth": 179,
+          "kind": "pioneer",
+          "site": 2319,
+          "station": 0.38
+        },
+        {
+          "axis": 195,
+          "birth": 181,
+          "kind": "pioneer",
+          "site": 2320,
+          "station": 0.59
+        },
+        {
+          "axis": 195,
+          "birth": 183,
+          "kind": "pioneer",
+          "site": 2321,
+          "station": 0.8
+        },
+        {
+          "axis": 195,
+          "birth": 185,
+          "kind": "pioneer",
+          "site": 2322,
+          "station": 0.95
+        },
+        {
+          "axis": 202,
+          "birth": 182,
+          "kind": "pioneer",
+          "site": 2323,
+          "station": 0.38
+        },
+        {
+          "axis": 202,
+          "birth": 184,
+          "kind": "pioneer",
+          "site": 2324,
+          "station": 0.59
+        },
+        {
+          "axis": 202,
+          "birth": 186,
+          "kind": "pioneer",
+          "site": 2325,
+          "station": 0.8
+        },
+        {
+          "axis": 202,
+          "birth": 188,
+          "kind": "pioneer",
+          "site": 2326,
+          "station": 0.95
+        },
+        {
+          "axis": 209,
+          "birth": 185,
+          "kind": "pioneer",
+          "site": 2327,
+          "station": 0.38
+        },
+        {
+          "axis": 209,
+          "birth": 187,
+          "kind": "pioneer",
+          "site": 2328,
+          "station": 0.59
+        }
+      ]
+    },
+    {
+      "children": [
+        {
+          "axis": 224,
+          "birth": 178,
+          "depth": 0.5980208333333332,
+          "end": 190,
+          "front": 0.8959374999999999
+        },
+        {
+          "axis": 225,
+          "birth": 174,
+          "depth": 0.6393733333333332,
+          "end": 189,
+          "front": 0.965368
+        },
+        {
+          "axis": 232,
+          "birth": 178,
+          "depth": 0.4997466666666667,
+          "end": 193,
+          "front": 0.730936
+        },
+        {
+          "axis": 239,
+          "birth": 181,
+          "depth": 0.3331466666666667,
+          "end": 196,
+          "front": 0.45121600000000006
+        },
+        {
+          "axis": 246,
+          "birth": 184,
+          "depth": 0.17606666666666668,
+          "end": 199,
+          "front": 0.18748000000000004
+        }
+      ],
+      "material_holes": 0,
+      "parent": 223,
+      "ring_count": 16,
+      "visible_donors": [
+        {
+          "axis": 223,
+          "birth": 173,
+          "kind": "pioneer",
+          "site": 2335,
+          "station": 0.25
+        },
+        {
+          "axis": 223,
+          "birth": 176,
+          "kind": "pioneer",
+          "site": 2336,
+          "station": 0.45
+        },
+        {
+          "axis": 223,
+          "birth": 179,
+          "kind": "pioneer",
+          "site": 2337,
+          "station": 0.65
+        },
+        {
+          "axis": 223,
+          "birth": 182,
+          "kind": "pioneer",
+          "site": 2338,
+          "station": 0.85
+        },
+        {
+          "axis": 225,
+          "birth": 184,
+          "kind": "pioneer",
+          "site": 2339,
+          "station": 0.38
+        },
+        {
+          "axis": 225,
+          "birth": 186,
+          "kind": "pioneer",
+          "site": 2340,
+          "station": 0.59
+        },
+        {
+          "axis": 225,
+          "birth": 188,
+          "kind": "pioneer",
+          "site": 2341,
+          "station": 0.8
+        },
+        {
+          "axis": 232,
+          "birth": 188,
+          "kind": "pioneer",
+          "site": 2343,
+          "station": 0.38
+        }
+      ]
+    },
+    {
+      "children": [
+        {
+          "axis": 254,
+          "birth": 186,
+          "depth": 0.12697916666666667,
+          "end": 198,
+          "front": 0.1050625
+        },
+        {
+          "axis": 255,
+          "birth": 183,
+          "depth": 0.22525333333333336,
+          "end": 198,
+          "front": 0.2700640000000001
+        },
+        {
+          "axis": 262,
+          "birth": 185,
+          "depth": 0.12688000000000002,
+          "end": 200,
+          "front": 0.10489600000000003
+        },
+        {
+          "axis": 269,
+          "birth": 188,
+          "depth": 0.065,
+          "end": 203,
+          "front": 0.001
+        }
+      ],
+      "material_holes": 0,
+      "parent": 253,
+      "ring_count": 16,
+      "visible_donors": [
+        {
+          "axis": 253,
+          "birth": 181,
+          "kind": "pioneer",
+          "site": 2355,
+          "station": 0.25
+        },
+        {
+          "axis": 253,
+          "birth": 184,
+          "kind": "pioneer",
+          "site": 2356,
+          "station": 0.45
+        },
+        {
+          "axis": 253,
+          "birth": 187,
+          "kind": "pioneer",
+          "site": 2357,
+          "station": 0.65
+        }
+      ]
+    },
+    {
+      "children": [
+        {
+          "axis": 314,
+          "birth": 173,
+          "depth": 0.6606469135802469,
+          "end": 185,
+          "front": 1.0
+        },
+        {
+          "axis": 315,
+          "birth": 182,
+          "depth": 0.36249999999999993,
+          "end": 194,
+          "front": 0.5005
+        }
+      ],
+      "material_holes": 5,
+      "parent": 313,
+      "ring_count": 24,
+      "visible_donors": [
+        {
+          "axis": 314,
+          "birth": 188,
+          "kind": "foliage",
+          "site": 254,
+          "station": 1.0
+        },
+        {
+          "axis": 313,
+          "birth": 164,
+          "kind": "pioneer",
+          "site": 2395,
+          "station": 0.16
+        },
+        {
+          "axis": 313,
+          "birth": 169,
+          "kind": "pioneer",
+          "site": 2396,
+          "station": 0.32
+        },
+        {
+          "axis": 313,
+          "birth": 174,
+          "kind": "pioneer",
+          "site": 2397,
+          "station": 0.48
+        },
+        {
+          "axis": 313,
+          "birth": 179,
+          "kind": "pioneer",
+          "site": 2398,
+          "station": 0.63
+        },
+        {
+          "axis": 313,
+          "birth": 184,
+          "kind": "pioneer",
+          "site": 2399,
+          "station": 0.78
+        }
+      ]
+    },
+    {
+      "children": [
+        {
+          "axis": 317,
+          "birth": 181,
+          "depth": 0.43067708333333327,
+          "end": 193,
+          "front": 0.61496875
+        },
+        {
+          "axis": 318,
+          "birth": 178,
+          "depth": 0.4997466666666667,
+          "end": 193,
+          "front": 0.730936
+        },
+        {
+          "axis": 325,
+          "birth": 181,
+          "depth": 0.3331466666666667,
+          "end": 196,
+          "front": 0.45121600000000006
+        },
+        {
+          "axis": 332,
+          "birth": 183,
+          "depth": 0.22525333333333336,
+          "end": 198,
+          "front": 0.2700640000000001
+        },
+        {
+          "axis": 339,
+          "birth": 188,
+          "depth": 0.065,
+          "end": 203,
+          "front": 0.001
+        }
+      ],
+      "material_holes": 0,
+      "parent": 316,
+      "ring_count": 16,
+      "visible_donors": [
+        {
+          "axis": 316,
+          "birth": 176,
+          "kind": "pioneer",
+          "site": 2401,
+          "station": 0.25
+        },
+        {
+          "axis": 316,
+          "birth": 179,
+          "kind": "pioneer",
+          "site": 2402,
+          "station": 0.45
+        },
+        {
+          "axis": 316,
+          "birth": 182,
+          "kind": "pioneer",
+          "site": 2403,
+          "station": 0.65
+        },
+        {
+          "axis": 316,
+          "birth": 185,
+          "kind": "pioneer",
+          "site": 2404,
+          "station": 0.85
+        },
+        {
+          "axis": 318,
+          "birth": 188,
+          "kind": "pioneer",
+          "site": 2405,
+          "station": 0.38
+        }
+      ]
+    },
+    {
+      "children": [
+        {
+          "axis": 347,
+          "birth": 188,
+          "depth": 0.065,
+          "end": 200,
+          "front": 0.001
+        },
+        {
+          "axis": 348,
+          "birth": 184,
+          "depth": 0.17606666666666668,
+          "end": 199,
+          "front": 0.18748000000000004
+        },
+        {
+          "axis": 355,
+          "birth": 187,
+          "depth": 0.08562666666666667,
+          "end": 202,
+          "front": 0.035632000000000004
+        }
+      ],
+      "material_holes": 0,
+      "parent": 346,
+      "ring_count": 16,
+      "visible_donors": [
+        {
+          "axis": 346,
+          "birth": 183,
+          "kind": "pioneer",
+          "site": 2421,
+          "station": 0.25
+        },
+        {
+          "axis": 346,
+          "birth": 186,
+          "kind": "pioneer",
+          "site": 2422,
+          "station": 0.45
+        }
+      ]
+    },
+    {
+      "children": [
+        {
+          "axis": 467,
+          "birth": 178,
+          "depth": 0.5980208333333332,
+          "end": 190,
+          "front": 0.8959374999999999
+        },
+        {
+          "axis": 468,
+          "birth": 187,
+          "depth": 0.09598958333333334,
+          "end": 199,
+          "front": 0.05303125
+        }
+      ],
+      "material_holes": 5,
+      "parent": 466,
+      "ring_count": 24,
+      "visible_donors": [
+        {
+          "axis": 466,
+          "birth": 170,
+          "kind": "pioneer",
+          "site": 2501,
+          "station": 0.16
+        },
+        {
+          "axis": 466,
+          "birth": 175,
+          "kind": "pioneer",
+          "site": 2502,
+          "station": 0.32
+        },
+        {
+          "axis": 466,
+          "birth": 180,
+          "kind": "pioneer",
+          "site": 2503,
+          "station": 0.48
+        },
+        {
+          "axis": 466,
+          "birth": 184,
+          "kind": "pioneer",
+          "site": 2504,
+          "station": 0.63
+        }
+      ]
+    },
+    {
+      "children": [
+        {
+          "axis": 470,
+          "birth": 187,
+          "depth": 0.09598958333333334,
+          "end": 199,
+          "front": 0.05303125
+        },
+        {
+          "axis": 471,
+          "birth": 183,
+          "depth": 0.22525333333333336,
+          "end": 198,
+          "front": 0.2700640000000001
+        },
+        {
+          "axis": 478,
+          "birth": 186,
+          "depth": 0.10625333333333334,
+          "end": 201,
+          "front": 0.07026400000000001
+        }
+      ],
+      "material_holes": 0,
+      "parent": 469,
+      "ring_count": 16,
+      "visible_donors": [
+        {
+          "axis": 469,
+          "birth": 182,
+          "kind": "pioneer",
+          "site": 2507,
+          "station": 0.25
+        },
+        {
+          "axis": 469,
+          "birth": 185,
+          "kind": "pioneer",
+          "site": 2508,
+          "station": 0.45
+        },
+        {
+          "axis": 469,
+          "birth": 188,
+          "kind": "pioneer",
+          "site": 2509,
+          "station": 0.65
+        }
+      ]
+    },
+    {
+      "children": [
+        {
+          "axis": 620,
+          "birth": 185,
+          "depth": 0.15796875,
+          "end": 197,
+          "front": 0.15709375
+        }
+      ],
+      "material_holes": 5,
+      "parent": 619,
+      "ring_count": 24,
+      "visible_donors": [
+        {
+          "axis": 619,
+          "birth": 176,
+          "kind": "pioneer",
+          "site": 2607,
+          "station": 0.16
+        },
+        {
+          "axis": 619,
+          "birth": 182,
+          "kind": "pioneer",
+          "site": 2608,
+          "station": 0.32
+        },
+        {
+          "axis": 619,
+          "birth": 186,
+          "kind": "pioneer",
+          "site": 2609,
+          "station": 0.48
+        }
+      ]
+    }
+  ],
+  "scope": "Actual original f188 legacy groups and current visible original leaf IDs, not geometry proof"
+}

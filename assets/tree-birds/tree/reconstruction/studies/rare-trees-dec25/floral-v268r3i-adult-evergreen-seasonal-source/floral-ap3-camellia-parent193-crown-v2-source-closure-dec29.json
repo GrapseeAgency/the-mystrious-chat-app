@@ -1,0 +1,60 @@
+{
+  "files": [
+    {
+      "bytes": 38187,
+      "path": "floral-ap3-camellia-next-crown-maturity-dec29-proof.json",
+      "sha256": "a09a93aef41058bd56bb0cf178b76626c82177ff77a008f01d4a2762c10ce289"
+    },
+    {
+      "bytes": 12205,
+      "path": "floral_ap3_camellia_parent193_crown_source_dec29.py",
+      "sha256": "f757970f76baab2eb7206beeb33ba16dbfd97576d816cac04876b4239bfb1429"
+    },
+    {
+      "bytes": 4165,
+      "path": "audit_floral_ap3_camellia_parent193_crown_source_dec29.py",
+      "sha256": "64fbd5fc7db021f0cef0c342b73d7349d3823a3559402fd707e5da71e14ba749"
+    },
+    {
+      "bytes": 297,
+      "path": "floral-ap3-camellia-parent193-crown-v1-f188-dec29.log",
+      "sha256": "accf55423c2b3a8008375ee57920c6e356c92e97f90316745e9536d3dc1d1036"
+    },
+    {
+      "bytes": 54481,
+      "path": "floral-ap3-camellia-parent193-crown-v1-f188-dec29-proof.json",
+      "sha256": "00364f9b1794851badad3e064199be3c5bada4ba1bc06baddcf4fbc201cf3c14"
+    },
+    {
+      "bytes": 212,
+      "path": "floral-ap3-camellia-parent193-leaf2320-script-preflight-held-dec29.log",
+      "sha256": "9fe32be2c422a95ebe4abb9b82665cacd2ceba8137ce96e090bcffab774fe479"
+    },
+    {
+      "bytes": 5436,
+      "path": "audit_floral_ap3_camellia_parent193_leaf2320_living_hinge_dec29.py",
+      "sha256": "ae9a47f90d1cb5b8ed5fbca9957481ec218597d871bb764a4498951d86c63a5b"
+    },
+    {
+      "bytes": 1645,
+      "path": "floral-ap3-camellia-parent193-leaf2320-living-hinge-dec29.log",
+      "sha256": "458110437ed30a1c0bec1e28b0566b71f223d71ea006b26f414a6b8558cf5e4f"
+    },
+    {
+      "bytes": 9531,
+      "path": "floral-ap3-camellia-parent193-leaf2320-living-hinge-dec29-proof.json",
+      "sha256": "42ab66c9f8107205ba57403351c6bbc04f1a55f0e86b3cf1077b459fa0a666ea"
+    },
+    {
+      "bytes": 1687,
+      "path": "floral_ap3_camellia_parent193_crown_source_v2_dec29.py",
+      "sha256": "3eada5bd9e18b504983ff8ad9c8d5d7fcb71de05fb2ed77d776c3b65dc1cc930"
+    },
+    {
+      "bytes": 260,
+      "path": "floral-ap3-camellia-parent193-crown-v2-source-replay-dec29.log",
+      "sha256": "0bc13fdea404d477dccec469946f8799f70a7a438c479f6da1af70bb9f6d7673"
+    }
+  ],
+  "scope": "Actual Parent193 five original branches and15 original current-date donors local qualification; leaf2320 same root intact physiological hinge .45rad; earlier held and source script preflight retained; exact replay and no cross/native claim."
+}

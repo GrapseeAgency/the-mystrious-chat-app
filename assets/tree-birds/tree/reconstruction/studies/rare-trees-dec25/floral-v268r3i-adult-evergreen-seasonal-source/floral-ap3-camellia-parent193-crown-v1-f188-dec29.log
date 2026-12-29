@@ -1,0 +1,4 @@
+parent193 full five branch source {'vertices': 36436, 'faces': 36789, 'edges': 73223, 'euler': 2, 'connected': True} 15
+0 wood True new pass 14 held [('leaf-2320', 80, {})]
+1 wood True new pass 14 held [('leaf-2320', 80, {})]
+00364f9b1794851badad3e064199be3c5bada4ba1bc06baddcf4fbc201cf3c14 False
