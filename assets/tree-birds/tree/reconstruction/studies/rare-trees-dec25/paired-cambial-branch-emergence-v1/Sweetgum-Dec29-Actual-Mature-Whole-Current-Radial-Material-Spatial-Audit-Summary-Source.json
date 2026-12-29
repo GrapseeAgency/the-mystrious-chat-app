@@ -1,0 +1,3067 @@
+{
+  "actual_current_sample_bounded_unknown_peer_pairs": [
+    [
+      6845,
+      6846
+    ],
+    [
+      6845,
+      6847
+    ],
+    [
+      6845,
+      34800
+    ],
+    [
+      6845,
+      35031
+    ],
+    [
+      6845,
+      35034
+    ],
+    [
+      6845,
+      35036
+    ],
+    [
+      6845,
+      35039
+    ],
+    [
+      6845,
+      35041
+    ],
+    [
+      6845,
+      35057
+    ],
+    [
+      6845,
+      35058
+    ],
+    [
+      6845,
+      35060
+    ],
+    [
+      6845,
+      35061
+    ],
+    [
+      6845,
+      35070
+    ],
+    [
+      6845,
+      35077
+    ],
+    [
+      6845,
+      35078
+    ],
+    [
+      6845,
+      48313
+    ],
+    [
+      6845,
+      48316
+    ],
+    [
+      6845,
+      48318
+    ],
+    [
+      38195,
+      38179
+    ],
+    [
+      38195,
+      38182
+    ],
+    [
+      38195,
+      38194
+    ],
+    [
+      38195,
+      38196
+    ],
+    [
+      38195,
+      38200
+    ],
+    [
+      38195,
+      38205
+    ],
+    [
+      38195,
+      38217
+    ],
+    [
+      38195,
+      38220
+    ],
+    [
+      38195,
+      38222
+    ],
+    [
+      38195,
+      49334
+    ],
+    [
+      38195,
+      49335
+    ],
+    [
+      38195,
+      49337
+    ],
+    [
+      38195,
+      49339
+    ],
+    [
+      48909,
+      11497
+    ],
+    [
+      48909,
+      11499
+    ],
+    [
+      48909,
+      11500
+    ],
+    [
+      48909,
+      11522
+    ],
+    [
+      48909,
+      11523
+    ],
+    [
+      48909,
+      11524
+    ],
+    [
+      48909,
+      36575
+    ],
+    [
+      48909,
+      36585
+    ],
+    [
+      48909,
+      36586
+    ],
+    [
+      48909,
+      36588
+    ],
+    [
+      48909,
+      36590
+    ],
+    [
+      48909,
+      36591
+    ],
+    [
+      48909,
+      36605
+    ],
+    [
+      48909,
+      36606
+    ],
+    [
+      48909,
+      36608
+    ],
+    [
+      48909,
+      36611
+    ],
+    [
+      48909,
+      36622
+    ],
+    [
+      48909,
+      36627
+    ],
+    [
+      48909,
+      36631
+    ],
+    [
+      48909,
+      36633
+    ],
+    [
+      48909,
+      36635
+    ],
+    [
+      48909,
+      36638
+    ],
+    [
+      48909,
+      36992
+    ],
+    [
+      48909,
+      37054
+    ],
+    [
+      48909,
+      37056
+    ],
+    [
+      48909,
+      48848
+    ],
+    [
+      48909,
+      48850
+    ],
+    [
+      48909,
+      48914
+    ],
+    [
+      48909,
+      48952
+    ],
+    [
+      49424,
+      1078
+    ],
+    [
+      49424,
+      38337
+    ],
+    [
+      49424,
+      38367
+    ],
+    [
+      49424,
+      38411
+    ],
+    [
+      49424,
+      38416
+    ],
+    [
+      49424,
+      38443
+    ],
+    [
+      49424,
+      38491
+    ],
+    [
+      49424,
+      38560
+    ],
+    [
+      49424,
+      49423
+    ],
+    [
+      49424,
+      49425
+    ],
+    [
+      49424,
+      49429
+    ],
+    [
+      49424,
+      49431
+    ],
+    [
+      49424,
+      49445
+    ],
+    [
+      49424,
+      49509
+    ],
+    [
+      49424,
+      49517
+    ]
+  ],
+  "actual_current_sample_held_ids": [
+    735,
+    6845,
+    10994,
+    14875,
+    15948,
+    21227,
+    25028,
+    31461,
+    38195,
+    38351,
+    41911,
+    43914,
+    44621,
+    47027,
+    48021,
+    48909,
+    49424
+  ],
+  "actual_current_sample_known_peer_held_pairs": [
+    [
+      735,
+      10970
+    ],
+    [
+      735,
+      30039
+    ],
+    [
+      735,
+      46590
+    ],
+    [
+      735,
+      46593
+    ],
+    [
+      10993,
+      10994
+    ],
+    [
+      14875,
+      14880
+    ],
+    [
+      21227,
+      21228
+    ],
+    [
+      21227,
+      43580
+    ],
+    [
+      21227,
+      43583
+    ],
+    [
+      22158,
+      43914
+    ],
+    [
+      25028,
+      25029
+    ],
+    [
+      31461,
+      31462
+    ],
+    [
+      38350,
+      38351
+    ],
+    [
+      41911,
+      41912
+    ],
+    [
+      43914,
+      43917
+    ],
+    [
+      47025,
+      47027
+    ]
+  ],
+  "actual_current_sample_qualified_ids": [
+    140,
+    14490,
+    46351
+  ],
+  "actual_current_sample_rows": [
+    {
+      "actual_current_bounded_unknown_peer_ids": [],
+      "actual_current_peer_held_ids": [
+        14880
+      ],
+      "actual_current_strict_contact_qualified": false,
+      "actual_current_true_seat_contacts_each_diagonal": [
+        5,
+        5
+      ],
+      "actual_current_wood_held_pairs": [],
+      "actual_source_receipt_sha256": "42801d35eb12e80aec0ea6c33535547e3e35b301ddd565d3353092999b2e62ea",
+      "actual_target_body_sha256": "ebd398d46a9a86b4d503de2ff3584b79c2ae2e3c35a811e8df9be18478c07c6c",
+      "predeclared_target": {
+        "actual_candidate_radial_dot": 0.8930285549745873,
+        "actual_material_branch": 2343,
+        "actual_original_current_radial_dot": -0.44104648317509665,
+        "actual_source_body_center_m": [
+          2.2424639463424683,
+          2.1380492448806763,
+          6.508270740509033
+        ],
+        "actual_spatial_stratum_population": 1296,
+        "azimuth_quadrant": 0,
+        "height_quartile": 0,
+        "source_id": 14875,
+        "source_type": "original inward\u2192corrected outward"
+      }
+    },
+    {
+      "actual_current_bounded_unknown_peer_ids": [],
+      "actual_current_peer_held_ids": [],
+      "actual_current_strict_contact_qualified": false,
+      "actual_current_true_seat_contacts_each_diagonal": [
+        6,
+        6
+      ],
+      "actual_current_wood_held_pairs": [
+        [
+          596,
+          221624
+        ],
+        [
+          596,
+          221626
+        ],
+        [
+          597,
+          221624
+        ]
+      ],
+      "actual_source_receipt_sha256": "d03db1a82151b139b6a51d182efc2309a019c23ba1cc2e455678a7755ef3daaf",
+      "actual_target_body_sha256": "5529b81b3be01629c1db601f42ba90f7dbeae4ace25291c6e7234cf980895cd2",
+      "predeclared_target": {
+        "actual_candidate_radial_dot": 0.8930285549745876,
+        "actual_material_branch": 2449,
+        "actual_original_current_radial_dot": -0.29163707385736215,
+        "actual_source_body_center_m": [
+          -2.063391387462616,
+          0.9822223782539368,
+          7.108733892440796
+        ],
+        "actual_spatial_stratum_population": 2257,
+        "azimuth_quadrant": 1,
+        "height_quartile": 0,
+        "source_id": 15948,
+        "source_type": "original inward\u2192corrected outward"
+      }
+    },
+    {
+      "actual_current_bounded_unknown_peer_ids": [],
+      "actual_current_peer_held_ids": [
+        41912
+      ],
+      "actual_current_strict_contact_qualified": false,
+      "actual_current_true_seat_contacts_each_diagonal": [
+        4,
+        4
+      ],
+      "actual_current_wood_held_pairs": [
+        [
+          598,
+          310022
+        ],
+        [
+          598,
+          310025
+        ],
+        [
+          598,
+          310026
+        ]
+      ],
+      "actual_source_receipt_sha256": "02373532d426ea5c0c1b4a7d5f1772ed6db2e0d4dbb5315899d2e866b89ed67a",
+      "actual_target_body_sha256": "00ac590d1a6b0ce37b2c01ef1acb821f8a89e4193c2d2e997ac20bf828d1cde5",
+      "predeclared_target": {
+        "actual_candidate_radial_dot": 0.8930285549745878,
+        "actual_material_branch": 5050,
+        "actual_original_current_radial_dot": -0.601054015951224,
+        "actual_source_body_center_m": [
+          -2.109388589859009,
+          -1.2160108089447021,
+          7.28283429145813
+        ],
+        "actual_spatial_stratum_population": 1406,
+        "azimuth_quadrant": 2,
+        "height_quartile": 0,
+        "source_id": 41911,
+        "source_type": "original inward\u2192corrected outward"
+      }
+    },
+    {
+      "actual_current_bounded_unknown_peer_ids": [],
+      "actual_current_peer_held_ids": [],
+      "actual_current_strict_contact_qualified": true,
+      "actual_current_true_seat_contacts_each_diagonal": [
+        5,
+        5
+      ],
+      "actual_current_wood_held_pairs": [],
+      "actual_source_receipt_sha256": "d8e82799b6882c7948d33a1ac70111ed360e68c7acd53650b8e1cf7a5cd6c9bf",
+      "actual_target_body_sha256": "d4ff019d86d219122e944fd2e7044330d7ad79cf2883efcb81e23bf68139f9ad",
+      "predeclared_target": {
+        "actual_candidate_radial_dot": 0.9693161760031354,
+        "actual_material_branch": 2303,
+        "actual_original_current_radial_dot": -0.2312226449429177,
+        "actual_source_body_center_m": [
+          1.499272346496582,
+          -2.418551802635193,
+          5.69582986831665
+        ],
+        "actual_spatial_stratum_population": 1379,
+        "azimuth_quadrant": 3,
+        "height_quartile": 0,
+        "source_id": 14490,
+        "source_type": "original inward\u2192corrected outward"
+      }
+    },
+    {
+      "actual_current_bounded_unknown_peer_ids": [],
+      "actual_current_peer_held_ids": [
+        25029
+      ],
+      "actual_current_strict_contact_qualified": false,
+      "actual_current_true_seat_contacts_each_diagonal": [
+        4,
+        4
+      ],
+      "actual_current_wood_held_pairs": [
+        [
+          597,
+          252581
+        ],
+        [
+          597,
+          252582
+        ],
+        [
+          597,
+          252583
+        ]
+      ],
+      "actual_source_receipt_sha256": "c0902ed65c70fe3fc49fb1d4a6d12efd6ef16fedce385408b2c17616355cfde4",
+      "actual_target_body_sha256": "528478a11ef70890c628b2490c24b2261eda01210e5a271228c7d7cb17d22d6d",
+      "predeclared_target": {
+        "actual_candidate_radial_dot": 0.8930285549745877,
+        "actual_material_branch": 3361,
+        "actual_original_current_radial_dot": -0.11971042946985977,
+        "actual_source_body_center_m": [
+          3.5093259811401367,
+          2.168786406517029,
+          11.525651931762695
+        ],
+        "actual_spatial_stratum_population": 914,
+        "azimuth_quadrant": 0,
+        "height_quartile": 1,
+        "source_id": 25028,
+        "source_type": "original inward\u2192corrected outward"
+      }
+    },
+    {
+      "actual_current_bounded_unknown_peer_ids": [],
+      "actual_current_peer_held_ids": [
+        21228,
+        43580,
+        43583
+      ],
+      "actual_current_strict_contact_qualified": false,
+      "actual_current_true_seat_contacts_each_diagonal": [
+        4,
+        4
+      ],
+      "actual_current_wood_held_pairs": [
+        [
+          596,
+          239566
+        ],
+        [
+          596,
+          239569
+        ],
+        [
+          596,
+          239570
+        ]
+      ],
+      "actual_source_receipt_sha256": "e72d6b8048d574377c2c33b6fd5a2ccf297e5c7d220e1eba91e62d775974f4ab",
+      "actual_target_body_sha256": "8decb18e93aaf7f644a671d6c360f28ef3da790ec513cf826455f09d37ccd550",
+      "predeclared_target": {
+        "actual_candidate_radial_dot": 0.8930285549745876,
+        "actual_material_branch": 2977,
+        "actual_original_current_radial_dot": -0.4985530563251859,
+        "actual_source_body_center_m": [
+          -2.532117009162903,
+          1.8176568150520325,
+          9.716497898101807
+        ],
+        "actual_spatial_stratum_population": 1723,
+        "azimuth_quadrant": 1,
+        "height_quartile": 1,
+        "source_id": 21227,
+        "source_type": "original inward\u2192corrected outward"
+      }
+    },
+    {
+      "actual_current_bounded_unknown_peer_ids": [],
+      "actual_current_peer_held_ids": [],
+      "actual_current_strict_contact_qualified": false,
+      "actual_current_true_seat_contacts_each_diagonal": [
+        4,
+        4
+      ],
+      "actual_current_wood_held_pairs": [
+        [
+          597,
+          319227
+        ],
+        [
+          597,
+          319228
+        ],
+        [
+          597,
+          319229
+        ]
+      ],
+      "actual_source_receipt_sha256": "89a4cba948d2cda04e54186a540cc02f16fedf26cf785111b3528e2d55be5ac3",
+      "actual_target_body_sha256": "19e09beacf58be0391ee2e1aea16bf9d425709eb6e0a907b9f3b8342eab33373",
+      "predeclared_target": {
+        "actual_candidate_radial_dot": 0.8930285549745874,
+        "actual_material_branch": 5321,
+        "actual_original_current_radial_dot": -0.6791413706967178,
+        "actual_source_body_center_m": [
+          -1.6161490678787231,
+          -1.9250064492225647,
+          10.787882328033447
+        ],
+        "actual_spatial_stratum_population": 1895,
+        "azimuth_quadrant": 2,
+        "height_quartile": 1,
+        "source_id": 44621,
+        "source_type": "original inward\u2192corrected outward"
+      }
+    },
+    {
+      "actual_current_bounded_unknown_peer_ids": [],
+      "actual_current_peer_held_ids": [
+        22158,
+        43917
+      ],
+      "actual_current_strict_contact_qualified": false,
+      "actual_current_true_seat_contacts_each_diagonal": [
+        3,
+        3
+      ],
+      "actual_current_wood_held_pairs": [],
+      "actual_source_receipt_sha256": "5f2e14af2d4c43e274bdb680d5f0714e4cb20cc4fe3a1e87568d7a31c2a072cc",
+      "actual_target_body_sha256": "d692bad1461b9e2c0c66109b1251df2dbdfe3529dbeec1fa986a3cd324bdae73",
+      "predeclared_target": {
+        "actual_candidate_radial_dot": 0.9907401873608559,
+        "actual_material_branch": 5250,
+        "actual_original_current_radial_dot": -0.47095087332788316,
+        "actual_source_body_center_m": [
+          2.9180277585983276,
+          -3.5136728286743164,
+          10.962432384490967
+        ],
+        "actual_spatial_stratum_population": 1540,
+        "azimuth_quadrant": 3,
+        "height_quartile": 1,
+        "source_id": 43914,
+        "source_type": "original inward\u2192corrected outward"
+      }
+    },
+    {
+      "actual_current_bounded_unknown_peer_ids": [],
+      "actual_current_peer_held_ids": [
+        47025
+      ],
+      "actual_current_strict_contact_qualified": false,
+      "actual_current_true_seat_contacts_each_diagonal": [
+        3,
+        3
+      ],
+      "actual_current_wood_held_pairs": [],
+      "actual_source_receipt_sha256": "d05883ff0c7d37d9ea93bd35e42293a6bffa71ca44f218b58dc8d5777d827aa9",
+      "actual_target_body_sha256": "7df35619f1bc60e36905f5e92cd78cbbcc31eff18aae827c1b36044d373bab42",
+      "predeclared_target": {
+        "actual_candidate_radial_dot": 0.9971871934097468,
+        "actual_material_branch": 5557,
+        "actual_original_current_radial_dot": -0.9143132683595646,
+        "actual_source_body_center_m": [
+          0.5411849319934845,
+          1.0616962611675262,
+          12.953715324401855
+        ],
+        "actual_spatial_stratum_population": 710,
+        "azimuth_quadrant": 0,
+        "height_quartile": 2,
+        "source_id": 47027,
+        "source_type": "original inward\u2192corrected outward"
+      }
+    },
+    {
+      "actual_current_bounded_unknown_peer_ids": [],
+      "actual_current_peer_held_ids": [
+        31462
+      ],
+      "actual_current_strict_contact_qualified": false,
+      "actual_current_true_seat_contacts_each_diagonal": [
+        4,
+        4
+      ],
+      "actual_current_wood_held_pairs": [
+        [
+          596,
+          274521
+        ],
+        [
+          596,
+          274522
+        ],
+        [
+          596,
+          274523
+        ]
+      ],
+      "actual_source_receipt_sha256": "d4e4e3f618dae0324b70840e3c281895fe59289f698deff697e62928ddf672d9",
+      "actual_target_body_sha256": "05a863ab797d9a3c07e67569dde9d7c6cf1d552a9c2ed456f1bb31a47becd9aa",
+      "predeclared_target": {
+        "actual_candidate_radial_dot": 0.8930285549745879,
+        "actual_material_branch": 4006,
+        "actual_original_current_radial_dot": -0.6296875840034777,
+        "actual_source_body_center_m": [
+          -0.9394578635692596,
+          1.1007609963417053,
+          13.405667304992676
+        ],
+        "actual_spatial_stratum_population": 1915,
+        "azimuth_quadrant": 1,
+        "height_quartile": 2,
+        "source_id": 31461,
+        "source_type": "original inward\u2192corrected outward"
+      }
+    },
+    {
+      "actual_current_bounded_unknown_peer_ids": [],
+      "actual_current_peer_held_ids": [],
+      "actual_current_strict_contact_qualified": true,
+      "actual_current_true_seat_contacts_each_diagonal": [
+        3,
+        3
+      ],
+      "actual_current_wood_held_pairs": [],
+      "actual_source_receipt_sha256": "4177f20375721aa1f79532b03fbe8ed55a8c9c4bab47ddf5313ca67c0e4fb4ad",
+      "actual_target_body_sha256": "8b4144899a8c9e2fa4e6c28b26378af8488b0402386d19e89d06c4eba3c976b0",
+      "predeclared_target": {
+        "actual_candidate_radial_dot": 0.9930379945292087,
+        "actual_material_branch": 5490,
+        "actual_original_current_radial_dot": -0.9874625180200258,
+        "actual_source_body_center_m": [
+          -1.5934176445007324,
+          -0.9986234605312347,
+          12.92788553237915
+        ],
+        "actual_spatial_stratum_population": 1748,
+        "azimuth_quadrant": 2,
+        "height_quartile": 2,
+        "source_id": 46351,
+        "source_type": "original inward\u2192corrected outward"
+      }
+    },
+    {
+      "actual_current_bounded_unknown_peer_ids": [],
+      "actual_current_peer_held_ids": [
+        10993
+      ],
+      "actual_current_strict_contact_qualified": false,
+      "actual_current_true_seat_contacts_each_diagonal": [
+        4,
+        4
+      ],
+      "actual_current_wood_held_pairs": [
+        [
+          597,
+          203669
+        ],
+        [
+          597,
+          203670
+        ],
+        [
+          597,
+          326137
+        ],
+        [
+          597,
+          326138
+        ],
+        [
+          597,
+          326139
+        ],
+        [
+          597,
+          326140
+        ],
+        [
+          597,
+          326141
+        ]
+      ],
+      "actual_source_receipt_sha256": "e94e33119663a0d059a5d0d463d2981c18edca6c40575e0d23f21a0410f4eb58",
+      "actual_target_body_sha256": "3dec61507f1c56d91308347c28d5ac9d08a7f72c4de9cf04daa61898dd1bca16",
+      "predeclared_target": {
+        "actual_candidate_radial_dot": 0.8930285549745874,
+        "actual_material_branch": 1861,
+        "actual_original_current_radial_dot": -0.5122646569055321,
+        "actual_source_body_center_m": [
+          3.571094036102295,
+          -2.331358790397644,
+          12.922278881072998
+        ],
+        "actual_spatial_stratum_population": 2020,
+        "azimuth_quadrant": 3,
+        "height_quartile": 2,
+        "source_id": 10994,
+        "source_type": "original inward\u2192corrected outward"
+      }
+    },
+    {
+      "actual_current_bounded_unknown_peer_ids": [
+        11497,
+        11499,
+        11500,
+        11522,
+        11523,
+        11524,
+        36575,
+        36585,
+        36586,
+        36588,
+        36590,
+        36591,
+        36605,
+        36606,
+        36608,
+        36611,
+        36622,
+        36627,
+        36631,
+        36633,
+        36635,
+        36638,
+        36992,
+        37054,
+        37056,
+        48848,
+        48850,
+        48914,
+        48952
+      ],
+      "actual_current_peer_held_ids": [],
+      "actual_current_strict_contact_qualified": false,
+      "actual_current_true_seat_contacts_each_diagonal": [
+        5,
+        5
+      ],
+      "actual_current_wood_held_pairs": [
+        [
+          149,
+          292084
+        ],
+        [
+          149,
+          292085
+        ],
+        [
+          149,
+          292088
+        ],
+        [
+          150,
+          292084
+        ],
+        [
+          150,
+          292085
+        ],
+        [
+          150,
+          292086
+        ],
+        [
+          150,
+          292087
+        ],
+        [
+          150,
+          292088
+        ],
+        [
+          159,
+          178085
+        ],
+        [
+          159,
+          178086
+        ],
+        [
+          159,
+          178087
+        ],
+        [
+          159,
+          178088
+        ],
+        [
+          159,
+          178089
+        ],
+        [
+          159,
+          178092
+        ],
+        [
+          159,
+          178093
+        ],
+        [
+          159,
+          178094
+        ],
+        [
+          159,
+          178095
+        ],
+        [
+          160,
+          178090
+        ],
+        [
+          160,
+          178091
+        ],
+        [
+          160,
+          292144
+        ],
+        [
+          160,
+          292145
+        ],
+        [
+          160,
+          292146
+        ],
+        [
+          160,
+          292147
+        ],
+        [
+          160,
+          292151
+        ],
+        [
+          162,
+          206041
+        ],
+        [
+          162,
+          206042
+        ],
+        [
+          162,
+          206043
+        ],
+        [
+          163,
+          206041
+        ],
+        [
+          163,
+          206042
+        ],
+        [
+          163,
+          206043
+        ],
+        [
+          164,
+          206040
+        ],
+        [
+          164,
+          206041
+        ],
+        [
+          164,
+          206042
+        ],
+        [
+          164,
+          206043
+        ],
+        [
+          164,
+          292119
+        ],
+        [
+          164,
+          292120
+        ],
+        [
+          164,
+          292121
+        ],
+        [
+          165,
+          206040
+        ],
+        [
+          165,
+          206041
+        ],
+        [
+          165,
+          206042
+        ],
+        [
+          165,
+          206043
+        ],
+        [
+          165,
+          292118
+        ],
+        [
+          165,
+          292119
+        ],
+        [
+          165,
+          292120
+        ],
+        [
+          165,
+          292121
+        ],
+        [
+          165,
+          292122
+        ],
+        [
+          165,
+          333451
+        ],
+        [
+          166,
+          206040
+        ],
+        [
+          166,
+          206041
+        ],
+        [
+          166,
+          206042
+        ],
+        [
+          166,
+          206043
+        ],
+        [
+          166,
+          292119
+        ],
+        [
+          166,
+          292120
+        ],
+        [
+          166,
+          292121
+        ],
+        [
+          167,
+          206040
+        ],
+        [
+          167,
+          206041
+        ],
+        [
+          167,
+          206042
+        ],
+        [
+          167,
+          206043
+        ],
+        [
+          167,
+          292118
+        ],
+        [
+          167,
+          292119
+        ],
+        [
+          167,
+          292121
+        ],
+        [
+          167,
+          292122
+        ],
+        [
+          167,
+          333451
+        ],
+        [
+          168,
+          206040
+        ],
+        [
+          168,
+          206041
+        ],
+        [
+          168,
+          206042
+        ],
+        [
+          168,
+          206043
+        ],
+        [
+          168,
+          292118
+        ],
+        [
+          168,
+          292119
+        ],
+        [
+          168,
+          292121
+        ],
+        [
+          168,
+          292122
+        ],
+        [
+          168,
+          333451
+        ],
+        [
+          169,
+          206040
+        ],
+        [
+          169,
+          206041
+        ],
+        [
+          169,
+          206043
+        ],
+        [
+          169,
+          333447
+        ],
+        [
+          169,
+          333448
+        ],
+        [
+          169,
+          333449
+        ],
+        [
+          169,
+          333450
+        ],
+        [
+          169,
+          333451
+        ],
+        [
+          173,
+          206041
+        ],
+        [
+          173,
+          206043
+        ],
+        [
+          175,
+          206041
+        ],
+        [
+          175,
+          206043
+        ],
+        [
+          177,
+          206041
+        ],
+        [
+          177,
+          206042
+        ],
+        [
+          177,
+          206043
+        ],
+        [
+          178,
+          206041
+        ],
+        [
+          178,
+          206042
+        ],
+        [
+          178,
+          206043
+        ],
+        [
+          180,
+          206041
+        ],
+        [
+          180,
+          206042
+        ],
+        [
+          180,
+          206043
+        ],
+        [
+          182,
+          206041
+        ],
+        [
+          182,
+          206042
+        ],
+        [
+          182,
+          206043
+        ],
+        [
+          183,
+          206040
+        ],
+        [
+          183,
+          206041
+        ],
+        [
+          183,
+          206042
+        ],
+        [
+          183,
+          206043
+        ],
+        [
+          183,
+          333447
+        ],
+        [
+          183,
+          333448
+        ],
+        [
+          183,
+          333449
+        ],
+        [
+          183,
+          333450
+        ],
+        [
+          183,
+          333451
+        ],
+        [
+          185,
+          206041
+        ],
+        [
+          185,
+          206042
+        ],
+        [
+          185,
+          206043
+        ],
+        [
+          186,
+          206041
+        ],
+        [
+          186,
+          206042
+        ],
+        [
+          187,
+          206041
+        ],
+        [
+          187,
+          206042
+        ],
+        [
+          187,
+          206043
+        ],
+        [
+          189,
+          206040
+        ],
+        [
+          189,
+          206041
+        ],
+        [
+          189,
+          206042
+        ],
+        [
+          189,
+          206043
+        ],
+        [
+          189,
+          333451
+        ],
+        [
+          190,
+          206041
+        ],
+        [
+          190,
+          206042
+        ],
+        [
+          192,
+          206041
+        ],
+        [
+          192,
+          206042
+        ],
+        [
+          192,
+          206043
+        ],
+        [
+          193,
+          206040
+        ],
+        [
+          193,
+          206041
+        ],
+        [
+          193,
+          206042
+        ],
+        [
+          193,
+          206043
+        ],
+        [
+          193,
+          333451
+        ],
+        [
+          194,
+          206041
+        ],
+        [
+          194,
+          206042
+        ],
+        [
+          195,
+          206040
+        ],
+        [
+          195,
+          206041
+        ],
+        [
+          195,
+          206043
+        ],
+        [
+          195,
+          333451
+        ],
+        [
+          196,
+          206040
+        ],
+        [
+          196,
+          206041
+        ],
+        [
+          196,
+          206043
+        ],
+        [
+          196,
+          333451
+        ],
+        [
+          197,
+          206040
+        ],
+        [
+          197,
+          206041
+        ],
+        [
+          197,
+          206043
+        ],
+        [
+          197,
+          333447
+        ],
+        [
+          197,
+          333448
+        ],
+        [
+          197,
+          333449
+        ],
+        [
+          197,
+          333450
+        ],
+        [
+          197,
+          333451
+        ],
+        [
+          198,
+          206040
+        ],
+        [
+          198,
+          206041
+        ],
+        [
+          198,
+          206043
+        ],
+        [
+          198,
+          333451
+        ],
+        [
+          199,
+          206040
+        ],
+        [
+          199,
+          206041
+        ],
+        [
+          199,
+          206043
+        ],
+        [
+          199,
+          333447
+        ],
+        [
+          199,
+          333448
+        ],
+        [
+          199,
+          333449
+        ],
+        [
+          199,
+          333450
+        ],
+        [
+          199,
+          333451
+        ],
+        [
+          200,
+          206040
+        ],
+        [
+          200,
+          206041
+        ],
+        [
+          200,
+          206043
+        ],
+        [
+          200,
+          333447
+        ],
+        [
+          200,
+          333448
+        ],
+        [
+          200,
+          333449
+        ],
+        [
+          200,
+          333450
+        ],
+        [
+          200,
+          333451
+        ],
+        [
+          201,
+          206040
+        ],
+        [
+          201,
+          206043
+        ],
+        [
+          201,
+          333447
+        ],
+        [
+          201,
+          333448
+        ],
+        [
+          201,
+          333449
+        ],
+        [
+          201,
+          333450
+        ],
+        [
+          201,
+          333451
+        ],
+        [
+          202,
+          206040
+        ],
+        [
+          202,
+          206043
+        ],
+        [
+          202,
+          333447
+        ],
+        [
+          202,
+          333448
+        ],
+        [
+          202,
+          333449
+        ],
+        [
+          202,
+          333450
+        ],
+        [
+          202,
+          333451
+        ],
+        [
+          203,
+          206040
+        ],
+        [
+          203,
+          333447
+        ],
+        [
+          203,
+          333448
+        ],
+        [
+          203,
+          333449
+        ],
+        [
+          203,
+          333450
+        ],
+        [
+          203,
+          333451
+        ],
+        [
+          207,
+          333448
+        ],
+        [
+          207,
+          333449
+        ],
+        [
+          207,
+          333450
+        ],
+        [
+          207,
+          333451
+        ],
+        [
+          208,
+          333448
+        ],
+        [
+          208,
+          333449
+        ],
+        [
+          208,
+          333450
+        ],
+        [
+          208,
+          333451
+        ],
+        [
+          209,
+          206040
+        ],
+        [
+          209,
+          333447
+        ],
+        [
+          209,
+          333448
+        ],
+        [
+          209,
+          333449
+        ],
+        [
+          209,
+          333450
+        ],
+        [
+          209,
+          333451
+        ],
+        [
+          211,
+          206040
+        ],
+        [
+          211,
+          333447
+        ],
+        [
+          211,
+          333448
+        ],
+        [
+          211,
+          333449
+        ],
+        [
+          211,
+          333450
+        ],
+        [
+          211,
+          333451
+        ],
+        [
+          212,
+          206040
+        ],
+        [
+          212,
+          333447
+        ],
+        [
+          212,
+          333448
+        ],
+        [
+          212,
+          333449
+        ],
+        [
+          212,
+          333450
+        ],
+        [
+          212,
+          333451
+        ],
+        [
+          214,
+          206040
+        ],
+        [
+          214,
+          206041
+        ],
+        [
+          214,
+          206043
+        ],
+        [
+          214,
+          333447
+        ],
+        [
+          214,
+          333448
+        ],
+        [
+          214,
+          333449
+        ],
+        [
+          214,
+          333450
+        ],
+        [
+          214,
+          333451
+        ],
+        [
+          215,
+          206040
+        ],
+        [
+          215,
+          206041
+        ],
+        [
+          215,
+          206043
+        ],
+        [
+          215,
+          333451
+        ],
+        [
+          217,
+          206040
+        ],
+        [
+          217,
+          333447
+        ],
+        [
+          217,
+          333448
+        ],
+        [
+          217,
+          333449
+        ],
+        [
+          217,
+          333450
+        ],
+        [
+          217,
+          333451
+        ],
+        [
+          218,
+          206040
+        ],
+        [
+          218,
+          333447
+        ],
+        [
+          218,
+          333448
+        ],
+        [
+          218,
+          333449
+        ],
+        [
+          218,
+          333450
+        ],
+        [
+          218,
+          333451
+        ],
+        [
+          219,
+          206040
+        ],
+        [
+          219,
+          333447
+        ],
+        [
+          219,
+          333448
+        ],
+        [
+          219,
+          333449
+        ],
+        [
+          219,
+          333450
+        ],
+        [
+          219,
+          333451
+        ],
+        [
+          238,
+          206040
+        ],
+        [
+          238,
+          206041
+        ],
+        [
+          238,
+          206043
+        ],
+        [
+          238,
+          333447
+        ],
+        [
+          238,
+          333448
+        ],
+        [
+          238,
+          333449
+        ],
+        [
+          238,
+          333450
+        ],
+        [
+          238,
+          333451
+        ],
+        [
+          239,
+          206041
+        ],
+        [
+          239,
+          206043
+        ],
+        [
+          240,
+          206040
+        ],
+        [
+          240,
+          206041
+        ],
+        [
+          240,
+          206043
+        ],
+        [
+          240,
+          333451
+        ],
+        [
+          241,
+          206040
+        ],
+        [
+          241,
+          206041
+        ],
+        [
+          241,
+          206043
+        ],
+        [
+          241,
+          333451
+        ],
+        [
+          242,
+          206040
+        ],
+        [
+          242,
+          206041
+        ],
+        [
+          242,
+          206043
+        ],
+        [
+          242,
+          333451
+        ],
+        [
+          243,
+          206041
+        ],
+        [
+          243,
+          206043
+        ],
+        [
+          322,
+          292018
+        ],
+        [
+          322,
+          292019
+        ],
+        [
+          332,
+          292018
+        ],
+        [
+          332,
+          292019
+        ],
+        [
+          334,
+          292018
+        ],
+        [
+          334,
+          292019
+        ],
+        [
+          336,
+          292018
+        ],
+        [
+          336,
+          292019
+        ],
+        [
+          337,
+          292016
+        ],
+        [
+          337,
+          292017
+        ],
+        [
+          337,
+          292018
+        ],
+        [
+          337,
+          292019
+        ],
+        [
+          337,
+          292020
+        ],
+        [
+          338,
+          292016
+        ],
+        [
+          338,
+          292017
+        ],
+        [
+          339,
+          292018
+        ],
+        [
+          339,
+          292019
+        ],
+        [
+          427,
+          292084
+        ],
+        [
+          427,
+          292085
+        ],
+        [
+          427,
+          292087
+        ],
+        [
+          427,
+          292088
+        ],
+        [
+          428,
+          292084
+        ],
+        [
+          428,
+          292088
+        ],
+        [
+          429,
+          292085
+        ],
+        [
+          429,
+          292087
+        ],
+        [
+          429,
+          292088
+        ],
+        [
+          463,
+          178090
+        ],
+        [
+          463,
+          178091
+        ],
+        [
+          463,
+          292144
+        ],
+        [
+          463,
+          292145
+        ],
+        [
+          463,
+          292146
+        ],
+        [
+          463,
+          292147
+        ],
+        [
+          463,
+          292151
+        ],
+        [
+          464,
+          178089
+        ],
+        [
+          464,
+          178090
+        ],
+        [
+          464,
+          178091
+        ],
+        [
+          464,
+          178092
+        ],
+        [
+          464,
+          292144
+        ],
+        [
+          464,
+          292145
+        ],
+        [
+          464,
+          292146
+        ],
+        [
+          464,
+          292147
+        ],
+        [
+          464,
+          292151
+        ],
+        [
+          471,
+          206041
+        ],
+        [
+          471,
+          206042
+        ],
+        [
+          471,
+          206043
+        ],
+        [
+          475,
+          206041
+        ],
+        [
+          475,
+          206042
+        ],
+        [
+          475,
+          206043
+        ],
+        [
+          491,
+          206040
+        ],
+        [
+          491,
+          206041
+        ],
+        [
+          491,
+          206043
+        ],
+        [
+          491,
+          333447
+        ],
+        [
+          491,
+          333448
+        ],
+        [
+          491,
+          333449
+        ],
+        [
+          491,
+          333450
+        ],
+        [
+          491,
+          333451
+        ],
+        [
+          492,
+          206041
+        ],
+        [
+          492,
+          206043
+        ],
+        [
+          517,
+          206040
+        ],
+        [
+          517,
+          206041
+        ],
+        [
+          517,
+          206042
+        ],
+        [
+          517,
+          206043
+        ],
+        [
+          517,
+          333447
+        ],
+        [
+          517,
+          333448
+        ],
+        [
+          517,
+          333449
+        ],
+        [
+          517,
+          333450
+        ],
+        [
+          517,
+          333451
+        ],
+        [
+          518,
+          206041
+        ],
+        [
+          518,
+          206042
+        ],
+        [
+          518,
+          206043
+        ],
+        [
+          594,
+          206040
+        ],
+        [
+          594,
+          333447
+        ],
+        [
+          594,
+          333448
+        ],
+        [
+          594,
+          333449
+        ],
+        [
+          594,
+          333450
+        ],
+        [
+          594,
+          333451
+        ],
+        [
+          595,
+          206040
+        ],
+        [
+          595,
+          333447
+        ],
+        [
+          595,
+          333448
+        ],
+        [
+          595,
+          333449
+        ],
+        [
+          595,
+          333450
+        ],
+        [
+          595,
+          333451
+        ],
+        [
+          2692,
+          206041
+        ],
+        [
+          2692,
+          206043
+        ],
+        [
+          2693,
+          206041
+        ],
+        [
+          2693,
+          206043
+        ],
+        [
+          2722,
+          206041
+        ],
+        [
+          2722,
+          206043
+        ],
+        [
+          2723,
+          206041
+        ],
+        [
+          2723,
+          206043
+        ],
+        [
+          2724,
+          206041
+        ],
+        [
+          2724,
+          206043
+        ],
+        [
+          2752,
+          206041
+        ],
+        [
+          2752,
+          206043
+        ],
+        [
+          2753,
+          206041
+        ],
+        [
+          2753,
+          206043
+        ],
+        [
+          2765,
+          206041
+        ],
+        [
+          2765,
+          206043
+        ],
+        [
+          2766,
+          206041
+        ],
+        [
+          2766,
+          206043
+        ],
+        [
+          2767,
+          206041
+        ],
+        [
+          2767,
+          206043
+        ],
+        [
+          2800,
+          206040
+        ],
+        [
+          2800,
+          206041
+        ],
+        [
+          2936,
+          206041
+        ],
+        [
+          2936,
+          206042
+        ],
+        [
+          2936,
+          206043
+        ],
+        [
+          2937,
+          206041
+        ],
+        [
+          2937,
+          206043
+        ],
+        [
+          2938,
+          206041
+        ],
+        [
+          2938,
+          206043
+        ],
+        [
+          2975,
+          206041
+        ],
+        [
+          2975,
+          206042
+        ],
+        [
+          2976,
+          206041
+        ],
+        [
+          2976,
+          206042
+        ],
+        [
+          2977,
+          206041
+        ],
+        [
+          2977,
+          206042
+        ],
+        [
+          2978,
+          206041
+        ],
+        [
+          2978,
+          206042
+        ],
+        [
+          2979,
+          206041
+        ],
+        [
+          2979,
+          206042
+        ],
+        [
+          6526,
+          206040
+        ],
+        [
+          6526,
+          206041
+        ],
+        [
+          6526,
+          206043
+        ],
+        [
+          6526,
+          333447
+        ],
+        [
+          6527,
+          206041
+        ],
+        [
+          6527,
+          206043
+        ],
+        [
+          6555,
+          206041
+        ],
+        [
+          6555,
+          206043
+        ],
+        [
+          6556,
+          206041
+        ],
+        [
+          6556,
+          206043
+        ]
+      ],
+      "actual_source_receipt_sha256": "93512047c5556a8657c7ef9ecfbadb895aec822275f66fc6aca70f338700aa44",
+      "actual_target_body_sha256": "91a8b9aecf529aacad3fd12f90f96f7e84da2f8f9277f53fd559254a6c690f29",
+      "predeclared_target": {
+        "actual_candidate_radial_dot": 0.997851856159789,
+        "actual_material_branch": 5745,
+        "actual_original_current_radial_dot": -0.8044775131175336,
+        "actual_source_body_center_m": [
+          1.773908793926239,
+          0.45217204093933105,
+          14.736650466918945
+        ],
+        "actual_spatial_stratum_population": 960,
+        "azimuth_quadrant": 0,
+        "height_quartile": 3,
+        "source_id": 48909,
+        "source_type": "original inward\u2192corrected outward"
+      }
+    },
+    {
+      "actual_current_bounded_unknown_peer_ids": [
+        6846,
+        6847,
+        34800,
+        35031,
+        35034,
+        35036,
+        35039,
+        35041,
+        35057,
+        35058,
+        35060,
+        35061,
+        35070,
+        35077,
+        35078,
+        48313,
+        48316,
+        48318
+      ],
+      "actual_current_peer_held_ids": [],
+      "actual_current_strict_contact_qualified": false,
+      "actual_current_true_seat_contacts_each_diagonal": [
+        5,
+        6
+      ],
+      "actual_current_wood_held_pairs": [
+        [
+          144,
+          195446
+        ],
+        [
+          144,
+          195447
+        ],
+        [
+          144,
+          195448
+        ],
+        [
+          144,
+          195449
+        ],
+        [
+          144,
+          195450
+        ],
+        [
+          149,
+          195446
+        ],
+        [
+          149,
+          195447
+        ],
+        [
+          149,
+          195448
+        ],
+        [
+          149,
+          195449
+        ],
+        [
+          149,
+          195450
+        ],
+        [
+          248,
+          195446
+        ],
+        [
+          248,
+          195447
+        ],
+        [
+          248,
+          195448
+        ],
+        [
+          248,
+          195449
+        ],
+        [
+          248,
+          195450
+        ],
+        [
+          250,
+          195446
+        ],
+        [
+          250,
+          195447
+        ],
+        [
+          250,
+          195448
+        ],
+        [
+          250,
+          195449
+        ],
+        [
+          250,
+          195450
+        ],
+        [
+          427,
+          195446
+        ],
+        [
+          427,
+          195447
+        ],
+        [
+          427,
+          195448
+        ],
+        [
+          427,
+          195449
+        ],
+        [
+          427,
+          195450
+        ],
+        [
+          600,
+          173367
+        ],
+        [
+          600,
+          173369
+        ],
+        [
+          600,
+          173370
+        ],
+        [
+          600,
+          173371
+        ],
+        [
+          600,
+          173372
+        ],
+        [
+          600,
+          173373
+        ],
+        [
+          600,
+          173374
+        ],
+        [
+          600,
+          173375
+        ],
+        [
+          600,
+          173376
+        ],
+        [
+          600,
+          173377
+        ],
+        [
+          600,
+          286876
+        ],
+        [
+          600,
+          286877
+        ],
+        [
+          2099,
+          195446
+        ],
+        [
+          2099,
+          195449
+        ],
+        [
+          2099,
+          195450
+        ],
+        [
+          2100,
+          195446
+        ],
+        [
+          2100,
+          195449
+        ],
+        [
+          2124,
+          195446
+        ],
+        [
+          2124,
+          195447
+        ],
+        [
+          2124,
+          195448
+        ],
+        [
+          2124,
+          195449
+        ],
+        [
+          2124,
+          195450
+        ],
+        [
+          2165,
+          195447
+        ],
+        [
+          2165,
+          195448
+        ],
+        [
+          2165,
+          195449
+        ],
+        [
+          2166,
+          195447
+        ],
+        [
+          2166,
+          195449
+        ],
+        [
+          3756,
+          195446
+        ],
+        [
+          3756,
+          195447
+        ],
+        [
+          3756,
+          195448
+        ],
+        [
+          3756,
+          195449
+        ],
+        [
+          3756,
+          195450
+        ],
+        [
+          3802,
+          195446
+        ],
+        [
+          3802,
+          195447
+        ],
+        [
+          3802,
+          195448
+        ],
+        [
+          3802,
+          195449
+        ],
+        [
+          3802,
+          195450
+        ],
+        [
+          5221,
+          195446
+        ],
+        [
+          5221,
+          195449
+        ],
+        [
+          5221,
+          195450
+        ]
+      ],
+      "actual_source_receipt_sha256": "c2f0b17ca5dd8a3f00c5996ecb017a1851f87292ee1d247d23a4ab09a64ced13",
+      "actual_target_body_sha256": "2b31cb05d6bbf8fc240184cfa0d1b56e6b03027a10c3da99f5fef44cb854987a",
+      "predeclared_target": {
+        "actual_candidate_radial_dot": 0.893028554974588,
+        "actual_material_branch": 1049,
+        "actual_original_current_radial_dot": -0.334637911199325,
+        "actual_source_body_center_m": [
+          -0.5550954341888428,
+          0.9740967452526093,
+          14.190024852752686
+        ],
+        "actual_spatial_stratum_population": 472,
+        "azimuth_quadrant": 1,
+        "height_quartile": 3,
+        "source_id": 6845,
+        "source_type": "original inward\u2192corrected outward"
+      }
+    },
+    {
+      "actual_current_bounded_unknown_peer_ids": [
+        38179,
+        38182,
+        38194,
+        38196,
+        38200,
+        38205,
+        38217,
+        38220,
+        38222,
+        49334,
+        49335,
+        49337,
+        49339
+      ],
+      "actual_current_peer_held_ids": [],
+      "actual_current_strict_contact_qualified": false,
+      "actual_current_true_seat_contacts_each_diagonal": [
+        4,
+        4
+      ],
+      "actual_current_wood_held_pairs": [
+        [
+          596,
+          297427
+        ],
+        [
+          596,
+          297428
+        ],
+        [
+          596,
+          297429
+        ]
+      ],
+      "actual_source_receipt_sha256": "4da85c20054e99caeb30e25210840baa75c0cd1dd60046ccc752dc26d012126a",
+      "actual_target_body_sha256": "8f7b2a827320ebf44ed439bf781c7edcea1cbbb82c558d02f0d4107b87c265b6",
+      "predeclared_target": {
+        "actual_candidate_radial_dot": 0.8930285549745876,
+        "actual_material_branch": 4680,
+        "actual_original_current_radial_dot": -0.7355834933597449,
+        "actual_source_body_center_m": [
+          -0.5900781601667404,
+          -0.8354543745517731,
+          15.17029094696045
+        ],
+        "actual_spatial_stratum_population": 1227,
+        "azimuth_quadrant": 2,
+        "height_quartile": 3,
+        "source_id": 38195,
+        "source_type": "original inward\u2192corrected outward"
+      }
+    },
+    {
+      "actual_current_bounded_unknown_peer_ids": [
+        1078,
+        38337,
+        38367,
+        38411,
+        38416,
+        38443,
+        38491,
+        38560,
+        49423,
+        49425,
+        49429,
+        49431,
+        49445,
+        49509,
+        49517
+      ],
+      "actual_current_peer_held_ids": [],
+      "actual_current_strict_contact_qualified": false,
+      "actual_current_true_seat_contacts_each_diagonal": [
+        4,
+        4
+      ],
+      "actual_current_wood_held_pairs": [
+        [
+          599,
+          335368
+        ],
+        [
+          599,
+          335369
+        ],
+        [
+          599,
+          335370
+        ]
+      ],
+      "actual_source_receipt_sha256": "a622559460d148e9c453407fcda45e09194eafeb7bf4212e8cacf9f5207fc3e8",
+      "actual_target_body_sha256": "3f6feedcf47985abecd66e14ebb97770ec97c4b8b6f0c6e12fdc3816dfdbe1ba",
+      "predeclared_target": {
+        "actual_candidate_radial_dot": 0.8930285549745876,
+        "actual_material_branch": 5796,
+        "actual_original_current_radial_dot": -0.3720222611777998,
+        "actual_source_body_center_m": [
+          1.64208322763443,
+          -1.1435436606407166,
+          15.211366176605225
+        ],
+        "actual_spatial_stratum_population": 3427,
+        "azimuth_quadrant": 3,
+        "height_quartile": 3,
+        "source_id": 49424,
+        "source_type": "original inward\u2192corrected outward"
+      }
+    },
+    {
+      "actual_current_bounded_unknown_peer_ids": [],
+      "actual_current_peer_held_ids": [],
+      "actual_current_strict_contact_qualified": true,
+      "actual_current_true_seat_contacts_each_diagonal": [
+        5,
+        5
+      ],
+      "actual_current_wood_held_pairs": [],
+      "actual_source_receipt_sha256": "d3057fe9ca0255e801d37b24fddc55f0ff651e1c6511a835cdd73800cabbac8a",
+      "actual_target_body_sha256": "1e05ad06820d804e50ed1afcb510d5efbdacbc189757c2d1ab28a53e671cf10d",
+      "predeclared_target": {
+        "actual_candidate_radial_dot": 0.9810750153980204,
+        "actual_material_branch": 61,
+        "actual_original_current_radial_dot": 0.9810750153980204,
+        "actual_source_body_center_m": [
+          2.071643590927124,
+          1.7764814496040344,
+          6.297383069992065
+        ],
+        "actual_spatial_stratum_population": 1456,
+        "height_quartile": 0,
+        "source_id": 140,
+        "source_type": "original already-outward control"
+      }
+    },
+    {
+      "actual_current_bounded_unknown_peer_ids": [],
+      "actual_current_peer_held_ids": [
+        10970,
+        30039,
+        46590,
+        46593
+      ],
+      "actual_current_strict_contact_qualified": false,
+      "actual_current_true_seat_contacts_each_diagonal": [
+        10,
+        10
+      ],
+      "actual_current_wood_held_pairs": [],
+      "actual_source_receipt_sha256": "da5b7b53c1dc06bed25830f66e2036910c1cee52a2cbbdfe2ec11a81e614f1d2",
+      "actual_target_body_sha256": "4914710bf9deb10996c7fdeb2e4d18e30ccd59f39c0ff0cf4db40ae32a328f2e",
+      "predeclared_target": {
+        "actual_candidate_radial_dot": 0.8305730826357358,
+        "actual_material_branch": 188,
+        "actual_original_current_radial_dot": 0.8305730826357358,
+        "actual_source_body_center_m": [
+          2.206140398979187,
+          -0.7938654720783234,
+          11.548430442810059
+        ],
+        "actual_spatial_stratum_population": 1627,
+        "height_quartile": 1,
+        "source_id": 735,
+        "source_type": "original already-outward control"
+      }
+    },
+    {
+      "actual_current_bounded_unknown_peer_ids": [],
+      "actual_current_peer_held_ids": [],
+      "actual_current_strict_contact_qualified": false,
+      "actual_current_true_seat_contacts_each_diagonal": [
+        4,
+        4
+      ],
+      "actual_current_wood_held_pairs": [
+        [
+          598,
+          330650
+        ],
+        [
+          598,
+          330651
+        ],
+        [
+          598,
+          330652
+        ]
+      ],
+      "actual_source_receipt_sha256": "a0110efd518c2d01d8f6ed7313812079570397f4d4c46d2011f87ffe429f8fc1",
+      "actual_target_body_sha256": "6b0c3fbad93a4be60e6c2d9176f7b3703ee199ae44aaf00615de4ded23db43fd",
+      "predeclared_target": {
+        "actual_candidate_radial_dot": 0.9676162520263595,
+        "actual_material_branch": 5657,
+        "actual_original_current_radial_dot": 0.9676162520263595,
+        "actual_source_body_center_m": [
+          0.4694397300481796,
+          -0.3482182174921036,
+          13.3417329788208
+        ],
+        "actual_spatial_stratum_population": 1465,
+        "height_quartile": 2,
+        "source_id": 48021,
+        "source_type": "original already-outward control"
+      }
+    },
+    {
+      "actual_current_bounded_unknown_peer_ids": [],
+      "actual_current_peer_held_ids": [
+        38350
+      ],
+      "actual_current_strict_contact_qualified": false,
+      "actual_current_true_seat_contacts_each_diagonal": [
+        4,
+        4
+      ],
+      "actual_current_wood_held_pairs": [
+        [
+          597,
+          297918
+        ],
+        [
+          597,
+          297919
+        ],
+        [
+          597,
+          297920
+        ]
+      ],
+      "actual_source_receipt_sha256": "7f7e0852f013808b29f440be2e804fbefd970e131453a73c5e0edbebc0852109",
+      "actual_target_body_sha256": "464225db56e5c805b89ea82583e6f0e08309f230b95f8dc8e2081b9d6262e540",
+      "predeclared_target": {
+        "actual_candidate_radial_dot": 0.8587482349058309,
+        "actual_material_branch": 4694,
+        "actual_original_current_radial_dot": 0.8587482349058309,
+        "actual_source_body_center_m": [
+          1.5554882884025574,
+          -0.682898610830307,
+          15.14563274383545
+        ],
+        "actual_spatial_stratum_population": 1642,
+        "height_quartile": 3,
+        "source_id": 38351,
+        "source_type": "original already-outward control"
+      }
+    }
+  ],
+  "actual_current_sample_wood_held_ids": [
+    6845,
+    10994,
+    15948,
+    21227,
+    25028,
+    31461,
+    38195,
+    38351,
+    41911,
+    44621,
+    48021,
+    48909,
+    49424
+  ],
+  "actual_current_source_wood_sha256": "abee7e787d2f34a2185f9d2bb6bd5eae98fbde736c35de157517ce9b8ef63d43",
+  "actual_original_actor_count": 49035,
+  "actual_predeclared_sample_sha256": "457e1c697752bf4139f40f992acb6f7dba35c02bbb132dfb6c5ddfcf5ed0d40d",
+  "actual_whole_current_source_radial_crown_sha256": "dd2cf37265ae867f2b179497e2d6cee29da9cfe8aa84ae6bd43453e835b24e66",
+  "schema": "anuxeve.sweetgum.actual_whole_mature_full_radial_current_spatial_representative_contact_summary",
+  "scope": "Representative predeclared whole current radial material source audit: 16 formerly inward positions and four already-outward controls, both strict diagonals against original complete 49,035 source body roster and actual wood. Known local holds and bounded unresolved peer pairs retained; no extrapolation to global clearance, later terminal16 source or native/visual acceptance."
+}

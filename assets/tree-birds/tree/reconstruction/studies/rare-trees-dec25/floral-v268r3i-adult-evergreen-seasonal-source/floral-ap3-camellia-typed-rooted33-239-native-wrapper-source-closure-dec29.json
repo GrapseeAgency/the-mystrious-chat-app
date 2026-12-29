@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "bytes": 7370,
+      "path": "ap3_dec29_camellia_typed_rooted33_239_artist_author.py",
+      "sha256": "87932de491f0e2cb05a48fe3bf8f360c16088c0ed7f2095043a827d4a88855bf"
+    },
+    {
+      "bytes": 3322,
+      "path": "ap3_dec29_camellia_typed_rooted33_239_artist_stock.py",
+      "sha256": "ab250a0b343bf1a7be4ec838072eefbf489ae64b0aa937cf45d3abf6f7b1aeac"
+    },
+    {
+      "bytes": 9171,
+      "path": "guard_floral_dec29_cam_typed_rooted33_239_native.py",
+      "sha256": "2c028fc3f2b7da1895a2bd37a1f129f8e7999c2f31df8f60f44aa2a3d5126ffd"
+    },
+    {
+      "bytes": 34837,
+      "path": "ap3-dec29-camellia-typed-rooted33-239-native-source-contract.json",
+      "sha256": "ca7af7a30c2b1febe048e095eb7eff6a1f8ba43c88b91b882e832f659ea18b9b"
+    },
+    {
+      "bytes": 1068,
+      "path": "floral-ap3-camellia-rooted33-239-native-adapter-source-closure-dec29.json",
+      "sha256": "3e359ff727df975b62026cd0866d83176ba60c46cb2402b6ed31d5100814381b"
+    }
+  ],
+  "scope": "Root-only actual living33/239 f188 native diagnostic source; exact graph replay cache, actual anatomical field/material source, independent old temporary source packs. Static check passed; unchanged original supervisor/root lock/author and stock separate permits; no native launch, old stock hold unchanged."
+}

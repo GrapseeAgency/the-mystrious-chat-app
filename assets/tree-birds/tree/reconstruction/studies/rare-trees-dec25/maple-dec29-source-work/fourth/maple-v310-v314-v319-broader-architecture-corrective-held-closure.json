@@ -1,0 +1,45 @@
+{
+  "scope": "Actual broader V2931 retained architecture, further81 exact petiole torsion and flex on literal old root, rigid lamina and source petiole segment arc unchanged. Independent complete changed pair V314 merge reduced peer236\u2192158, wood252\u2192198, no new vs V2931; 17 peer and56 wood fan introduced vs V260 remain held. Geometry exact original39,108,672B replay from source params V319; all three contact reports exact from typed compact. No native/artist claim.",
+  "source_files": {
+    "maple-v319-actual-current-contact-compact.json": {
+      "bytes": 114570,
+      "sha256": "59a09a28ffa09ea2d0db2ced8f22020f99d069fb2513f3df3168f31fd3296eb7"
+    },
+    "maple_actual_after_petiolar_torsion_whole_contact_v314.py": {
+      "bytes": 8559,
+      "sha256": "85ce157f07ceede00bc8e2f42f8bb873bad0b2bf1ad66470f21c798b97007a3d"
+    },
+    "maple_actual_broad_crown_remaining_petiolar_torsion_v310.py": {
+      "bytes": 10891,
+      "sha256": "1c7007dd76728aa6e585b7d85c060dd3f6d44723d904696b2b2349077c9c222d"
+    },
+    "maple_actual_v310_exact_corrective_body_replay_v319.py": {
+      "bytes": 4302,
+      "sha256": "9a0b34e4fb63e1cdd06329dd3b88fa2858a215096c8227c77349ca4ba45b14f6"
+    },
+    "v310-proof/actual-complete-flex-correction-checkpoint.jsonl": {
+      "bytes": 46341,
+      "sha256": "7db14f20086c78fa2c70b8631f78a1fd8e785882500d0db94fb7492a87388a7d"
+    },
+    "v310-proof/actual-held-flex-correction-checkpoint.jsonl": {
+      "bytes": 21481,
+      "sha256": "1c1ce3ba7f1191070b165a8a8763aff0f09a18db7a414e1b80a17b0d15357681"
+    },
+    "v310-proof/maple-v310-whole-crown-petiole-torsion-proof.json": {
+      "bytes": 47323,
+      "sha256": "5f0ff8ebd72ecb50bf59ebd3b52d1c5c73dd0befe0a1af698d106e610c88a739"
+    },
+    "v314-proof/maple-v314-full-corrected-architecture-contact-proof.json": {
+      "bytes": 962,
+      "sha256": "a403970fe15933b5a9f87b1bcf6748952782f640ea2b0a3b295ba0fc377cf9d3"
+    },
+    "v319-contact-proof/proof.json": {
+      "bytes": 327,
+      "sha256": "cb5b5388c1dff7232d770df0d07c3a0aeed6ae091aa3c71b06693e9cc6610696"
+    },
+    "v319-proof/maple-v319-exact-correction-replay-proof.json": {
+      "bytes": 207,
+      "sha256": "f0167fbdc6e3c3f976784bcb5b1cf3a001903dfe091893b75d9f1dff7fba82e0"
+    }
+  }
+}
