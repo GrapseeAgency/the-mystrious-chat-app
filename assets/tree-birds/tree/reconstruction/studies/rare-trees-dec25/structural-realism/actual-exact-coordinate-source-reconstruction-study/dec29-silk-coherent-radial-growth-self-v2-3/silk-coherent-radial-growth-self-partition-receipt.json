@@ -1,0 +1,24 @@
+{
+  "scope": "Actual adaptive cortex refined source exact physical triangle nonincident self contact, broad and strict original tolerance. Canonical common grid cell ensures every qualifying pair has one deterministic assignment. Disjoint part of full physical source scope; external/artist/native held.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-bole-source-coherent-radial-growth-v5/silk-mature-bole-source-coherent-radial-growth.npz": "12dbd325e953540f8977e8214ae75978c5cecb004f94306399a428b698ffb3e5",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-bole-source-coherent-radial-growth-v5/silk-mature-bole-source-coherent-radial-growth-receipt.json": "106ab5810785f9e8f1336b77f9309c86ee885ffadb7a0e7952a8fc4c4987dfd7",
+    "structural-realism/native-upper-cambium-source-study/native_changed_triangle_collision_kernel.py": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8"
+  },
+  "actual_mode": "relief",
+  "actual_partition": [
+    3,
+    4
+  ],
+  "actual_total_cells": 336,
+  "actual_partition_cell_range": [
+    252,
+    336
+  ],
+  "actual_changed_faces": 13364,
+  "actual_broad_unique_pairs": 22682,
+  "actual_exact_nonincident_narrow_pairs": 1268,
+  "actual_strict_hits": 0,
+  "actual_first_witnesses": [],
+  "actual_partition_pass": true
+}

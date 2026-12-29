@@ -1,0 +1,183 @@
+{
+  "scope": "Ordinary compact reconstructive source recipe, deterministic algorithms, source dependencies and expected exact numerical array hashes. No encoded binary chunks, no independent original historical binary or locally missing source reconstruction claim.",
+  "actual_mature_taper": {
+    "source_archive_sha256": "12dbd325e953540f8977e8214ae75978c5cecb004f94306399a428b698ffb3e5",
+    "source_receipt_sha256": "106ab5810785f9e8f1336b77f9309c86ee885ffadb7a0e7952a8fc4c4987dfd7",
+    "field": {
+      "centerline": "C1 PCHIP interpolates true original measured trunk XY ring centers by z",
+      "radial_support_m": 0.23,
+      "axial_band_m": [
+        1.9,
+        2.29
+      ],
+      "rise_fall_m": 0.08,
+      "alpha": 0.19,
+      "radial_formula": "r' = r*(1+alpha(z)*max(0,1-(r/.23)^2)^2)",
+      "actual_source_below_or_above_band_exact": true
+    },
+    "actual_original_new_ring_profiles": [
+      {
+        "actual_original_ring_z": -0.037501334942961956,
+        "actual_old_mean_radius_m": 0.42077104902512646,
+        "actual_coherent_new_mean_radius_m": 0.42077104902512646,
+        "actual_difference_m": 0.0
+      },
+      {
+        "actual_original_ring_z": 0.2696471038189801,
+        "actual_old_mean_radius_m": 0.3156083608367947,
+        "actual_coherent_new_mean_radius_m": 0.3156083608367947,
+        "actual_difference_m": 0.0
+      },
+      {
+        "actual_original_ring_z": 0.5578016476197676,
+        "actual_old_mean_radius_m": 0.2342235151986446,
+        "actual_coherent_new_mean_radius_m": 0.2342235151986446,
+        "actual_difference_m": 0.0
+      },
+      {
+        "actual_original_ring_z": 0.837512341412631,
+        "actual_old_mean_radius_m": 0.1930689970832276,
+        "actual_coherent_new_mean_radius_m": 0.1930689970832276,
+        "actual_difference_m": 0.0
+      },
+      {
+        "actual_original_ring_z": 1.1167268753051758,
+        "actual_old_mean_radius_m": 0.1700058497623076,
+        "actual_coherent_new_mean_radius_m": 0.1700058497623076,
+        "actual_difference_m": 0.0
+      },
+      {
+        "actual_original_ring_z": 1.3959008346904407,
+        "actual_old_mean_radius_m": 0.15010852069277306,
+        "actual_coherent_new_mean_radius_m": 0.15010852069277306,
+        "actual_difference_m": 0.0
+      },
+      {
+        "actual_original_ring_z": 1.6750463355671277,
+        "actual_old_mean_radius_m": 0.13066499305067072,
+        "actual_coherent_new_mean_radius_m": 0.13066499305067072,
+        "actual_difference_m": 0.0
+      },
+      {
+        "actual_original_ring_z": 1.9542313814163208,
+        "actual_old_mean_radius_m": 0.11158449621304443,
+        "actual_coherent_new_mean_radius_m": 0.12047118113870105,
+        "actual_difference_m": 0.008886684925656613
+      },
+      {
+        "actual_original_ring_z": 2.2334868907928467,
+        "actual_old_mean_radius_m": 0.09306183360716237,
+        "actual_coherent_new_mean_radius_m": 0.1027848063966172,
+        "actual_difference_m": 0.009722972789454831
+      },
+      {
+        "actual_original_ring_z": 2.5127559791911733,
+        "actual_old_mean_radius_m": 0.07517256989662684,
+        "actual_coherent_new_mean_radius_m": 0.07517256989662684,
+        "actual_difference_m": 0.0
+      },
+      {
+        "actual_original_ring_z": 2.7919786193154077,
+        "actual_old_mean_radius_m": 0.05470937485621472,
+        "actual_coherent_new_mean_radius_m": 0.05470937485621472,
+        "actual_difference_m": 0.0
+      },
+      {
+        "actual_original_ring_z": 3.071164282885465,
+        "actual_old_mean_radius_m": 0.03367246638561596,
+        "actual_coherent_new_mean_radius_m": 0.03367246638561596,
+        "actual_difference_m": 0.0
+      },
+      {
+        "actual_original_ring_z": 3.350359158082442,
+        "actual_old_mean_radius_m": 0.012069507426164493,
+        "actual_coherent_new_mean_radius_m": 0.012069507426164493,
+        "actual_difference_m": 0.0
+      }
+    ],
+    "expected_actual_array_hashes": {
+      "actual_old_physical_cortex_vertices": "f4d494e1645b484c40d59251c5488f60927e7450049652de9d5ffe50d250d73d",
+      "actual_new_physical_cortex_vertices": "daedf6f451237d37e524314fa3cb5106d472c22de077d6065a280fe8bdec1771",
+      "actual_physical_cortex_triangles": "aaf8abada8ac00e8d5abdfb56f801dec6bdbd6300de5384ee98ab3f67019602a",
+      "actual_new_physical_cortex_normals": "04a01ee94c6ba49583368f6e0b1a356a5f85878b8f6902bdbd56e803081942bc",
+      "actual_new_cortex_changed_points": "5ed60b4f60b63d22a2d8b0901f4f803e3d7f802b87df4cc1e194cb28afc92de8",
+      "actual_new_cortex_changed_triangle_indices": "2a1df4e08bf313b17da8b1a4da790a7868c4932058b8280610c60f3fd3673749",
+      "actual_old_raw_wood": "262cb0866b32c9b2a8d1ad74b41e8ee64d4ea713f3c661e9ac8a02cb7793448e",
+      "actual_new_raw_wood": "13b7153425e5ffe6496f3455ca1359c0260084f7c31fc015348ff647dd249628",
+      "actual_raw_wood_ring_offsets": "c22a82f840330dfe55c323bd51f71cc183ece9c55d3e375fe9ca1eac069ca481",
+      "actual_raw_wood_ring_shapes": "e6304ea9a247b5e2721fdf1fd3c269f29f07c95af5a30d52d3c96d2cdee56b58"
+    },
+    "actual_changed_cortex_count": 6514,
+    "actual_changed_raw_trunk_rows": 22,
+    "exact_regeneration_instructions": "Use linked original physical cortical source data and actual raw source geometry with generator compose_dec29_silk_mature_bole_source_coherent_radial_growth_v5.py. Regeneration exactness is checked against the stored per-array SHA-256. Original numerical archive retained locally; this recipe is ordinary source, not an independently self-contained original binary."
+  },
+  "actual_cork_source": {
+    "actual_source_receipt_sha256": "9676930edf33f941a3d2ab29eb22d766db7720ac145261b66c75280af2565b98",
+    "actual_source_archive_sha256": "014adc877ad6f8e1186e6b8f679fb75f5944ec7fe49e292c903760e4489599db",
+    "actual_patch_count": 1100,
+    "actual_patch_topology": "22 vertices/40 triangles each, immutable exact generation sequence in source script; measured support face, raised lenticular cork physical source",
+    "expected_actual_array_hashes": {
+      "actual_lenticel_vertices": "838c3649d3673365a6f1f8ce25e9ceddaa150f72f1ea64ddbad2e65f394b1ccb",
+      "actual_lenticel_triangles": "6407b0c1eb63ddaa8a50f581ff4283a7c26c3dfc686f47d1e4211d30552290af",
+      "actual_lenticel_color_linear": "38608202e9d2740752aac08ba030e0eb251d74973ee03838bfa0e295949f6c03",
+      "actual_source_face_ids": "49f238909ce0f30dc0cf6caf7f7755f6bbe2e349065a31dda442ffaf1492c09c",
+      "actual_source_center_m": "b526d7d6513bb602ac5ead9dd53bcb2c3441425bad6466f3fb8e7db9cba3aca8"
+    },
+    "exact_regeneration_instructions": "Use actual V5 surface plus original foliage/wood source with deterministic PCG64 seed 535741 and actual generator compose_dec29_silk_actual_mature_bole_cork_lenticels_v1.py. The complete receipt retains accepted source face IDs, centers, measured authored half-length, width, height, color and contact proof; verify generated arrays against supplied hashes. No large encoded geometry or split transfer."
+  },
+  "actual_early_compact_source": {
+    "actual_source_receipt_sha256": "a25dcfb79722a0df41f565e74fff7c2a19bc7e90c72a8d3d7cb9f2490c849659",
+    "actual_source_archive_sha256": "5038100c2f95b8eb5145be4fb1d5c775ba44dfadc270ea20330bc3d186a684ec",
+    "actual_fixed_collar_top_m": 0.015,
+    "actual_original_full_support_bands": [
+      [
+        "first+second+third+fourth+fifth",
+        0.04653934981822967,
+        0.1276731655359268
+      ]
+    ],
+    "actual_interband_gaps": [
+      [
+        0.015,
+        0.04653934981822967
+      ],
+      [
+        0.1276731655359268,
+        0.13536952435970306
+      ]
+    ],
+    "actual_rigid_leaf_z_deltas_m": {
+      "first": -0.005677082967281338,
+      "second": -0.005677082967281338,
+      "third": -0.005677082967281338,
+      "fourth": -0.005677082967281338,
+      "fifth": -0.005677082967281338
+    },
+    "actual_gap_compression_fraction": 0.18,
+    "actual_monotone_growth_map": "C1 smoothstep compression only in exact untouched gaps; leaf/full original support bands rigidly translated; original source historical clock not replaced",
+    "expected_actual_array_hashes": {
+      "first_old_world": "ae4beaceeabd42a2c192c6ccacd28754f0e7a8168ed8b75af7bc8ea21b503f32",
+      "first_new_world": "b1c389322ea8f98ca2f54cd99700de85fb05d05a531326cc4be32d88882f33c0",
+      "first_triangles": "9cf38f05d44068bdba05e1939a13a39e4f89ed5dce1b5ced120862799f6a2bae",
+      "second_old_world": "5e975f32691e7c5d0d07a2e3636b8046c6c683003406941b9e63ef956d10e272",
+      "second_new_world": "4a0b0262568693f9a94e272241c30f6ba7d1a94574d20f9d0ed21b9dae61c44f",
+      "second_triangles": "60021327f1838fd09ddf545f57bce387844868dd0a8a7cfdf233c01ff069027f",
+      "third_old_world": "37648eb5c75418edd550ecee1e79412ccd9753bae58160019607094cd2279eea",
+      "third_new_world": "c7835a9cc86865a3cbfa8172cdfbb3dd03e30dfffa911321842f8ba90c33b3b1",
+      "third_triangles": "120d57a3a46c4b3de884351ab82342330e284a9ff2fff40c02d747c096a06a55",
+      "fourth_old_world": "4710ce60b83aaf1129de71be1b8310bb0d70ac41c331f5fe7ec1b740a11311c9",
+      "fourth_new_world": "5ff9d3240a46688c0e2f948baf922a898cf34a3a3fd04e00e1a94f57732d3d6c",
+      "fourth_triangles": "120d57a3a46c4b3de884351ab82342330e284a9ff2fff40c02d747c096a06a55",
+      "fifth_old_world": "41392b0974b1d7e0de65e4408419bbeb3bb303424ea7bcb4f8921b073b466581",
+      "fifth_new_world": "3999d2571978d6e07408d473e26c0a6feff02f39a238343c0e6b965d507e0027",
+      "fifth_triangles": "6ac47947ecfdd365f9307ccc6dbd793f60bdde6aee9213b77bff343cb3f427f1",
+      "host_fan_0_old_world": "b556387f87cef6d1d664e3c267eb414bfab0dc1bc90cf00305e82c2dd85ce3ae",
+      "host_fan_0_new_world": "ba0c3943b8541d8452bf6d775df8f99764f16ce251e492e511fc183bf38856ad",
+      "host_fan_0_triangles": "9409b5d3b899254184437992ad4eadd1ea322607d7b3c1df8f7a5f9fc928efba",
+      "host_fan_1_old_world": "7535ace330661d63fee2ef1a3666ede30a6478069987bc9975a575613a50949c",
+      "host_fan_1_new_world": "c04177b13a183adaa1cc4558697fb1595d43f597f1cc74f0d6c13d85d2b0a939",
+      "host_fan_1_triangles": "ae29e2a10389202e00f8b0362d6ca7e8cc2bcb1198d6f703429551f6cb6de20a"
+    },
+    "exact_regeneration_instructions": "Use exact original f22 five-leaf source and original all13 source arrays, generator compose_dec29_silk_f22_actual_compact_internode_source_v3.py, original host support triangle sets and exact source clock kept unchanged. Verify regenerated array hashes."
+  }
+}

@@ -1,0 +1,2788 @@
+{
+  "scope": "85 actual f553 complete anthesis head donor partition; exact local distal mesh shared, only original adaptive six proximal ring points moved. Actual reconstructed full world vertices and ordered original faces/material identities byte-exact. Full original flowering population and native scene remain held.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-actual-f553-flowering-cohort-v3/silk-actual-f553-flowering-cohort-receipt.json": "541f3a0832d0d822ef8595eb50ffe456fc97009991d62d40fac6a13ee2b4a83d",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-reproductive-donors-v2/fresh-silk-mature-reproductive-donors.npz": "6163926b6f61d9a3f27aa5529999ff0f833f60af09cf6ee5d7131e9a8f9aaa52"
+  },
+  "actual_source_pass": true,
+  "actual_unique_shared_distal_donors": 6,
+  "actual_independent_head_count": 85,
+  "actual_donors": {
+    "3": {
+      "actual_root_vertex_count": 13,
+      "actual_root_face_count": 18,
+      "actual_shared_distal_vertex_count": 33989,
+      "actual_shared_distal_face_count": 62158,
+      "actual_shared_distal_hash": "d1511da35bc8f40ea0408ad081be3584cb5a40b849522e464b920bd635bad094",
+      "actual_root_index_hash": "2190f1026c00d0901d0a7c09f37ba01c8c8f30f7b949ffddecc41b73d57f7fcb",
+      "actual_distal_index_hash": "895acddee7119a46aefa0acf03c8730d9fd89aa1276a2adac3a7bea75eb7e3f9"
+    },
+    "1": {
+      "actual_root_vertex_count": 13,
+      "actual_root_face_count": 18,
+      "actual_shared_distal_vertex_count": 30505,
+      "actual_shared_distal_face_count": 55782,
+      "actual_shared_distal_hash": "bce89e004ea6c32bb599c669d9a0193f2e48e79a383f07bd94a8420258e6c310",
+      "actual_root_index_hash": "2190f1026c00d0901d0a7c09f37ba01c8c8f30f7b949ffddecc41b73d57f7fcb",
+      "actual_distal_index_hash": "383a860556bb7039abbf090d5000af018d16c37088839b69577e030011e17f2b"
+    },
+    "0": {
+      "actual_root_vertex_count": 13,
+      "actual_root_face_count": 18,
+      "actual_shared_distal_vertex_count": 28469,
+      "actual_shared_distal_face_count": 52054,
+      "actual_shared_distal_hash": "3ddeb8ac6c928eb19e3487b829316ce46a746c8df1de31d4de6821c37469bb79",
+      "actual_root_index_hash": "2190f1026c00d0901d0a7c09f37ba01c8c8f30f7b949ffddecc41b73d57f7fcb",
+      "actual_distal_index_hash": "f98901b04daff8d2f5ca2a0f5924bebba92fe91a441a1dc90e2d3659f52a6452"
+    },
+    "5": {
+      "actual_root_vertex_count": 13,
+      "actual_root_face_count": 18,
+      "actual_shared_distal_vertex_count": 34288,
+      "actual_shared_distal_face_count": 62684,
+      "actual_shared_distal_hash": "c0748e93b8c1627ae134040c9b035d0ec09a84e2e8468e4a6a0f92165caee4c3",
+      "actual_root_index_hash": "2190f1026c00d0901d0a7c09f37ba01c8c8f30f7b949ffddecc41b73d57f7fcb",
+      "actual_distal_index_hash": "81f9a8748f90cfa1dde644b55c0d2ea9db61a7490335e35583e50bcae270689c"
+    },
+    "4": {
+      "actual_root_vertex_count": 13,
+      "actual_root_face_count": 18,
+      "actual_shared_distal_vertex_count": 35780,
+      "actual_shared_distal_face_count": 65436,
+      "actual_shared_distal_hash": "50f9b908f1a4ccb621683c28384b63eaf7ce41532d90474dd91918f686244847",
+      "actual_root_index_hash": "2190f1026c00d0901d0a7c09f37ba01c8c8f30f7b949ffddecc41b73d57f7fcb",
+      "actual_distal_index_hash": "8541fa803de37acc41bb924dc2849d2ed43669ecbebb11cbfcd7716e94b26a8b"
+    },
+    "2": {
+      "actual_root_vertex_count": 13,
+      "actual_root_face_count": 18,
+      "actual_shared_distal_vertex_count": 31806,
+      "actual_shared_distal_face_count": 58160,
+      "actual_shared_distal_hash": "af9e14174df06b6f099e3e292c3848c18d1725c681f09317e8b66da6cc8ee46f",
+      "actual_root_index_hash": "2190f1026c00d0901d0a7c09f37ba01c8c8f30f7b949ffddecc41b73d57f7fcb",
+      "actual_distal_index_hash": "89af8999d4d23e3ddc350ec2912e151e4d26426a203b7044ea41f43aa253f2f2"
+    }
+  },
+  "actual_rows": [
+    {
+      "actor": 1002,
+      "variant": 3,
+      "source_location": [
+        2.6409454345703125,
+        -0.16571073234081268,
+        4.888771057128906
+      ],
+      "source_basis": [
+        [
+          0.9967454671859741,
+          0.024188797920942307,
+          -0.07689821720123291
+        ],
+        [
+          -0.0,
+          0.9539199471473694,
+          0.30006125569343567
+        ],
+        [
+          0.08061286062002182,
+          -0.29908472299575806,
+          0.9508153796195984
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "81c62c6758c5ad305dc80887dc13ead9107f8503fa6362251721b7211d3b29cd",
+      "exact_root_local": "905c215952e47f4bd266b8615dcad884275327a37e9aacad5c2a10afd82db2ce",
+      "shared_distal_local": "d1511da35bc8f40ea0408ad081be3584cb5a40b849522e464b920bd635bad094",
+      "exact_source_faces": "d93e81c3de8c4a3ade654eff9e93a01ffc725d54ecba321a44e8967d9409b23f",
+      "exact_material": "91da1cd0bd3ad47bbe760a59c98f1dfa9df6c46c845609a40bb72feffa75a878"
+    },
+    {
+      "actor": 28,
+      "variant": 3,
+      "source_location": [
+        2.4966483116149902,
+        -0.5595260262489319,
+        4.871791362762451
+      ],
+      "source_basis": [
+        [
+          0.9965863823890686,
+          0.00515561131760478,
+          -0.08239535242319107
+        ],
+        [
+          -0.0,
+          0.9980481266975403,
+          0.06244949251413345
+        ],
+        [
+          0.08255649358034134,
+          -0.06223631650209427,
+          0.9946411848068237
+        ]
+      ],
+      "root_ratio": 0.5763317766665289,
+      "exact_world": "91cbaaee5b73a5c18b578312e6b0731efbb7a9ea31a656f27fa3e2619827b562",
+      "exact_root_local": "edd23c668bb489a67e9ebd0ab04d55af5e5c7a93afc93977b68b399166e28348",
+      "shared_distal_local": "d1511da35bc8f40ea0408ad081be3584cb5a40b849522e464b920bd635bad094",
+      "exact_source_faces": "d93e81c3de8c4a3ade654eff9e93a01ffc725d54ecba321a44e8967d9409b23f",
+      "exact_material": "91da1cd0bd3ad47bbe760a59c98f1dfa9df6c46c845609a40bb72feffa75a878"
+    },
+    {
+      "actor": 1212,
+      "variant": 3,
+      "source_location": [
+        -3.9448814392089844,
+        -0.45709583163261414,
+        5.789314270019531
+      ],
+      "source_basis": [
+        [
+          0.9999989867210388,
+          -0.00031750043854117393,
+          -0.001375689753331244
+        ],
+        [
+          -0.0,
+          0.9743859767913818,
+          -0.2248820811510086
+        ],
+        [
+          0.001411853008903563,
+          0.2248818576335907,
+          0.9743850231170654
+        ]
+      ],
+      "root_ratio": 0.7068615187425749,
+      "exact_world": "712423d01fc297e8181d3638fc9c3587a90c6bdcff7113c1b33668d01b3cfbd9",
+      "exact_root_local": "ee1360a5d925a083cb78be8f4267513baa05252cfc63b91c561a27f54d7cdb79",
+      "shared_distal_local": "d1511da35bc8f40ea0408ad081be3584cb5a40b849522e464b920bd635bad094",
+      "exact_source_faces": "d93e81c3de8c4a3ade654eff9e93a01ffc725d54ecba321a44e8967d9409b23f",
+      "exact_material": "91da1cd0bd3ad47bbe760a59c98f1dfa9df6c46c845609a40bb72feffa75a878"
+    },
+    {
+      "actor": 734,
+      "variant": 1,
+      "source_location": [
+        -2.953641891479492,
+        2.292790651321411,
+        4.938046932220459
+      ],
+      "source_basis": [
+        [
+          0.942788302898407,
+          0.014221424236893654,
+          0.3330884873867035
+        ],
+        [
+          0.0,
+          0.999089777469635,
+          -0.04265677556395531
+        ],
+        [
+          -0.333391934633255,
+          0.04021630808711052,
+          0.9419301748275757
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "b083c1ee5b8952a95db7ce3b340f8bfc68bc4bd70047ad0d4957f7a9c4246a7b",
+      "exact_root_local": "a681fcf006ebac6328b8cc47daa4223d3e236766c10d8d398b55da01799b2573",
+      "shared_distal_local": "bce89e004ea6c32bb599c669d9a0193f2e48e79a383f07bd94a8420258e6c310",
+      "exact_source_faces": "ffc6889b272e7b6c469ab28908f2b84831aee14bb02f773d0e80c6610422ce94",
+      "exact_material": "c8b2924bc8b3972df216206820b08070e39f2522e4621657ee9098b1b7e13255"
+    },
+    {
+      "actor": 116,
+      "variant": 0,
+      "source_location": [
+        1.3708937168121338,
+        3.2679638862609863,
+        5.748169422149658
+      ],
+      "source_basis": [
+        [
+          0.9768361449241638,
+          0.004061507526785135,
+          -0.21395008265972137
+        ],
+        [
+          -0.0,
+          0.9998198747634888,
+          0.018980015069246292
+        ],
+        [
+          0.21398863196372986,
+          -0.018540365621447563,
+          0.9766601920127869
+        ]
+      ],
+      "root_ratio": 0.6040464799791849,
+      "exact_world": "7f30521be688ceb24e11cc6013c1a968d73c4f9094d5def0366adc615b0d0445",
+      "exact_root_local": "0f1bf174e7d85167c6891f40d2e325317efe620f3b22b2c818f2a235ea34aeb7",
+      "shared_distal_local": "3ddeb8ac6c928eb19e3487b829316ce46a746c8df1de31d4de6821c37469bb79",
+      "exact_source_faces": "ebf803dc251a790d196e682986e5bdaacf908b60b2ff7aecc2f1354b51ff8bc3",
+      "exact_material": "d823fd541933fbbbb8e5ef4cbf4f4504ef41af5bb6e9f29c3b14bfd78e2775cd"
+    },
+    {
+      "actor": 219,
+      "variant": 0,
+      "source_location": [
+        -2.7476937770843506,
+        2.08363676071167,
+        5.141115665435791
+      ],
+      "source_basis": [
+        [
+          0.9998762607574463,
+          -0.0016332525992766023,
+          -0.015644744038581848
+        ],
+        [
+          -0.0,
+          0.9945948719978333,
+          -0.10383196175098419
+        ],
+        [
+          0.015729766339063644,
+          0.1038191169500351,
+          0.9944717884063721
+        ]
+      ],
+      "root_ratio": 0.7607319496596889,
+      "exact_world": "5a5cc28e3ffc0a0bca76c322b9762c9f79c93954c60a5be5f1c457c385231bc0",
+      "exact_root_local": "21537198c093d62774f8fe0fd87b94b90a6003034f5982f65084c28a53746e3f",
+      "shared_distal_local": "3ddeb8ac6c928eb19e3487b829316ce46a746c8df1de31d4de6821c37469bb79",
+      "exact_source_faces": "ebf803dc251a790d196e682986e5bdaacf908b60b2ff7aecc2f1354b51ff8bc3",
+      "exact_material": "d823fd541933fbbbb8e5ef4cbf4f4504ef41af5bb6e9f29c3b14bfd78e2775cd"
+    },
+    {
+      "actor": 456,
+      "variant": 5,
+      "source_location": [
+        1.9513161182403564,
+        -2.255161762237549,
+        6.0147385597229
+      ],
+      "source_basis": [
+        [
+          0.9943885207176208,
+          -0.0297052301466465,
+          -0.10153385251760483
+        ],
+        [
+          -0.0,
+          0.9597679972648621,
+          -0.28079429268836975
+        ],
+        [
+          0.10579000413417816,
+          0.2792186141014099,
+          0.9543822407722473
+        ]
+      ],
+      "root_ratio": 0.7656353627821398,
+      "exact_world": "57ca9be956863486e1b72ba0e696fc8a4a72d5b94edbe3bd3d5e692c6b65914d",
+      "exact_root_local": "c749220a5043aebbe59cd3b3069519bff098dce12ed93fc3aa909f759947eac1",
+      "shared_distal_local": "c0748e93b8c1627ae134040c9b035d0ec09a84e2e8468e4a6a0f92165caee4c3",
+      "exact_source_faces": "96b91f81f5af47b4714ad466b2c65f1604b4aca3d9c59167c441d821d21900e2",
+      "exact_material": "b59bda71cb5f93bc7d6896f2dd7b2369ea96dcb0cec611a014ddf22732aedea2"
+    },
+    {
+      "actor": 1059,
+      "variant": 4,
+      "source_location": [
+        -0.5461432337760925,
+        1.886513113975525,
+        5.855324745178223
+      ],
+      "source_basis": [
+        [
+          0.9501465559005737,
+          0.065909244120121,
+          0.30475813150405884
+        ],
+        [
+          0.0,
+          0.9774038195610046,
+          -0.21138058602809906
+        ],
+        [
+          -0.3118036985397339,
+          0.20084254443645477,
+          0.9286769032478333
+        ]
+      ],
+      "root_ratio": 0.8305601846812578,
+      "exact_world": "da5ca452d999bc30bddfe93ba5cc61c8a704bd08846425a68d8d4d74b93ff904",
+      "exact_root_local": "c6a40224cf46dae7ce169695a9749f7a78b8ed0d77c9760f879a5ec7dcab49a7",
+      "shared_distal_local": "50f9b908f1a4ccb621683c28384b63eaf7ce41532d90474dd91918f686244847",
+      "exact_source_faces": "f249ab4ba7fa3be4eff0b6236bc762b60eeb8b6588c277f045925e4938c73af9",
+      "exact_material": "9dda42a13c22f15d9b02b062e820612aed38e7e7bb5aded78a5cab4f40261e88"
+    },
+    {
+      "actor": 13,
+      "variant": 1,
+      "source_location": [
+        0.6511173844337463,
+        1.3058733940124512,
+        4.839513301849365
+      ],
+      "source_basis": [
+        [
+          0.9792072176933289,
+          0.014861514791846275,
+          0.20231735706329346
+        ],
+        [
+          0.0,
+          0.9973129630088806,
+          -0.07325907051563263
+        ],
+        [
+          -0.2028624564409256,
+          0.07173581421375275,
+          0.976576030254364
+        ]
+      ],
+      "root_ratio": 0.7712063595358987,
+      "exact_world": "d041125dfb8aa50bdb1add4464e41ba480f74c700b45f79a377d8811b6eb64b6",
+      "exact_root_local": "d57e3770085616d57a5a489344d81e90fbd8066f2faf322dd16e2e126b3c2561",
+      "shared_distal_local": "bce89e004ea6c32bb599c669d9a0193f2e48e79a383f07bd94a8420258e6c310",
+      "exact_source_faces": "ffc6889b272e7b6c469ab28908f2b84831aee14bb02f773d0e80c6610422ce94",
+      "exact_material": "c8b2924bc8b3972df216206820b08070e39f2522e4621657ee9098b1b7e13255"
+    },
+    {
+      "actor": 711,
+      "variant": 0,
+      "source_location": [
+        -2.464218854904175,
+        0.9958956241607666,
+        4.640016555786133
+      ],
+      "source_basis": [
+        [
+          0.9992693662643433,
+          0.009135313332080841,
+          -0.03711133077740669
+        ],
+        [
+          -0.0,
+          0.9710135459899902,
+          0.23902438580989838
+        ],
+        [
+          0.03821916878223419,
+          -0.23884974420070648,
+          0.9703041315078735
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "4977b6f240168242acda68573b0a5621c0118f7fe3e547544e6110dda2b41ffc",
+      "exact_root_local": "a7dff3edd3f94a68677531c683ae9961490b8ec77683639ac99801c28ca17d62",
+      "shared_distal_local": "3ddeb8ac6c928eb19e3487b829316ce46a746c8df1de31d4de6821c37469bb79",
+      "exact_source_faces": "ebf803dc251a790d196e682986e5bdaacf908b60b2ff7aecc2f1354b51ff8bc3",
+      "exact_material": "d823fd541933fbbbb8e5ef4cbf4f4504ef41af5bb6e9f29c3b14bfd78e2775cd"
+    },
+    {
+      "actor": 803,
+      "variant": 4,
+      "source_location": [
+        -1.8647801876068115,
+        -1.3567696809768677,
+        5.241796016693115
+      ],
+      "source_basis": [
+        [
+          0.9999194741249084,
+          -0.004099254030734301,
+          0.012012138962745667
+        ],
+        [
+          0.0,
+          0.9464089274406433,
+          0.32297083735466003
+        ],
+        [
+          -0.012692335061728954,
+          -0.3229448199272156,
+          0.9463326930999756
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "bc76029efb1d8b766787ec0a2f34ed576b6b9fca4c4f5f5996320b29e02bf353",
+      "exact_root_local": "90e00b3cb74796aaad1352583267f65f0a43ae11fcd7d2360fb470915ece2a55",
+      "shared_distal_local": "50f9b908f1a4ccb621683c28384b63eaf7ce41532d90474dd91918f686244847",
+      "exact_source_faces": "f249ab4ba7fa3be4eff0b6236bc762b60eeb8b6588c277f045925e4938c73af9",
+      "exact_material": "9dda42a13c22f15d9b02b062e820612aed38e7e7bb5aded78a5cab4f40261e88"
+    },
+    {
+      "actor": 791,
+      "variant": 0,
+      "source_location": [
+        -2.1750125885009766,
+        0.19074563682079315,
+        4.818032741546631
+      ],
+      "source_basis": [
+        [
+          0.9586504697799683,
+          0.10026417672634125,
+          0.26633894443511963
+        ],
+        [
+          0.0,
+          0.9358812570571899,
+          -0.35231560468673706
+        ],
+        [
+          -0.28458625078201294,
+          0.3377475142478943,
+          0.8971830010414124
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "2ca4ebdcad034e788252a337828f5da4ab744d94768be92d778fd1cdf5dd1eea",
+      "exact_root_local": "a7dff3edd3f94a68677531c683ae9961490b8ec77683639ac99801c28ca17d62",
+      "shared_distal_local": "3ddeb8ac6c928eb19e3487b829316ce46a746c8df1de31d4de6821c37469bb79",
+      "exact_source_faces": "ebf803dc251a790d196e682986e5bdaacf908b60b2ff7aecc2f1354b51ff8bc3",
+      "exact_material": "d823fd541933fbbbb8e5ef4cbf4f4504ef41af5bb6e9f29c3b14bfd78e2775cd"
+    },
+    {
+      "actor": 240,
+      "variant": 2,
+      "source_location": [
+        -3.654709815979004,
+        2.518599033355713,
+        5.412689685821533
+      ],
+      "source_basis": [
+        [
+          0.970476508140564,
+          -0.0031892345286905766,
+          0.24117447435855865
+        ],
+        [
+          0.0,
+          0.9999125599861145,
+          0.013222608715295792
+        ],
+        [
+          -0.24119555950164795,
+          -0.012832230888307095,
+          0.9703916907310486
+        ]
+      ],
+      "root_ratio": 0.7386887095187565,
+      "exact_world": "77adfeceab60bb2296ec2dc9698d9baded218dfb2ec2f90fa318c5aa29e1e2a6",
+      "exact_root_local": "bbffebcc38f8ecb02bf24028c2389ba6dc2045e8a033a931f687380abcae15fd",
+      "shared_distal_local": "af9e14174df06b6f099e3e292c3848c18d1725c681f09317e8b66da6cc8ee46f",
+      "exact_source_faces": "7a28c2d4b4294f46656b5fa4646e31217185964cd3805773b122ba795d462d3a",
+      "exact_material": "71c7c10b8e7b61b44801d48ab098aed1ea2ad31e79c48e623b8826475feec8dc"
+    },
+    {
+      "actor": 239,
+      "variant": 5,
+      "source_location": [
+        -3.6159310340881348,
+        2.454373598098755,
+        5.390998840332031
+      ],
+      "source_basis": [
+        [
+          0.9710355401039124,
+          -0.07123502343893051,
+          -0.22806918621063232
+        ],
+        [
+          -0.0,
+          0.9545235633850098,
+          -0.2981354296207428
+        ],
+        [
+          0.23893509805202484,
+          0.2895001173019409,
+          0.9268763065338135
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "428a57a6d24a978b0be6063925aa58e04d4333ab17d0518bef3d52759af0195f",
+      "exact_root_local": "8d217a5f0c3fc4fbbb2e8bce327e1603bf19a66d0467e5a789f007d09054d141",
+      "shared_distal_local": "c0748e93b8c1627ae134040c9b035d0ec09a84e2e8468e4a6a0f92165caee4c3",
+      "exact_source_faces": "96b91f81f5af47b4714ad466b2c65f1604b4aca3d9c59167c441d821d21900e2",
+      "exact_material": "b59bda71cb5f93bc7d6896f2dd7b2369ea96dcb0cec611a014ddf22732aedea2"
+    },
+    {
+      "actor": 63,
+      "variant": 5,
+      "source_location": [
+        3.521665334701538,
+        0.38796672224998474,
+        4.9181809425354
+      ],
+      "source_basis": [
+        [
+          0.9669495820999146,
+          -0.05295729264616966,
+          -0.24940742552280426
+        ],
+        [
+          -0.0,
+          0.978192150592804,
+          -0.20770195126533508
+        ],
+        [
+          0.25496771931648254,
+          0.20083729922771454,
+          0.9458624720573425
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "b940089a25ec69239a44931936f52fa2f8832bed4f26c20093fdb53502d12b38",
+      "exact_root_local": "8d217a5f0c3fc4fbbb2e8bce327e1603bf19a66d0467e5a789f007d09054d141",
+      "shared_distal_local": "c0748e93b8c1627ae134040c9b035d0ec09a84e2e8468e4a6a0f92165caee4c3",
+      "exact_source_faces": "96b91f81f5af47b4714ad466b2c65f1604b4aca3d9c59167c441d821d21900e2",
+      "exact_material": "b59bda71cb5f93bc7d6896f2dd7b2369ea96dcb0cec611a014ddf22732aedea2"
+    },
+    {
+      "actor": 160,
+      "variant": 5,
+      "source_location": [
+        -0.7842457890510559,
+        3.144580125808716,
+        5.742617607116699
+      ],
+      "source_basis": [
+        [
+          0.9737834930419922,
+          0.006729563232511282,
+          -0.2273772954940796
+        ],
+        [
+          -0.0,
+          0.9995623230934143,
+          0.029583508148789406
+        ],
+        [
+          0.22747685015201569,
+          -0.028807930648326874,
+          0.9733572602272034
+        ]
+      ],
+      "root_ratio": 0.5171189886768642,
+      "exact_world": "3ccc0d970149683d7b8bdcd876bfb84b6c6f5d2eae25a553d64b1b9afa4687ce",
+      "exact_root_local": "de16a9a51d5a1aa0afa2513258be6282b50377e755cb542bb1e3f192726812c7",
+      "shared_distal_local": "c0748e93b8c1627ae134040c9b035d0ec09a84e2e8468e4a6a0f92165caee4c3",
+      "exact_source_faces": "96b91f81f5af47b4714ad466b2c65f1604b4aca3d9c59167c441d821d21900e2",
+      "exact_material": "b59bda71cb5f93bc7d6896f2dd7b2369ea96dcb0cec611a014ddf22732aedea2"
+    },
+    {
+      "actor": 353,
+      "variant": 0,
+      "source_location": [
+        -1.5828365087509155,
+        -2.2257981300354004,
+        4.977116584777832
+      ],
+      "source_basis": [
+        [
+          0.9910885095596313,
+          -0.02636011317372322,
+          0.1305709332227707
+        ],
+        [
+          0.0,
+          0.9802240133285522,
+          0.1978910267353058
+        ],
+        [
+          -0.13320519030094147,
+          -0.1961275190114975,
+          0.9714887142181396
+        ]
+      ],
+      "root_ratio": 0.6151581472968073,
+      "exact_world": "fb76ade502f289078eb71dfcec7c713738df5f1ea66fbf538dbdb6a3abf18f9b",
+      "exact_root_local": "a3eac930e5461cb37050ef9b9753959777cb04e1d6826cd707ccd8cd5d3d16a3",
+      "shared_distal_local": "3ddeb8ac6c928eb19e3487b829316ce46a746c8df1de31d4de6821c37469bb79",
+      "exact_source_faces": "ebf803dc251a790d196e682986e5bdaacf908b60b2ff7aecc2f1354b51ff8bc3",
+      "exact_material": "d823fd541933fbbbb8e5ef4cbf4f4504ef41af5bb6e9f29c3b14bfd78e2775cd"
+    },
+    {
+      "actor": 421,
+      "variant": 0,
+      "source_location": [
+        1.413025975227356,
+        -0.6073606014251709,
+        5.4188947677612305
+      ],
+      "source_basis": [
+        [
+          0.9977108836174011,
+          -0.01215115375816822,
+          -0.06652284413576126
+        ],
+        [
+          -0.0,
+          0.9837235808372498,
+          -0.17968828976154327
+        ],
+        [
+          0.06762351095676422,
+          0.1792769730091095,
+          0.9814717769622803
+        ]
+      ],
+      "root_ratio": 0.8736597541192105,
+      "exact_world": "daea7b6217e8739323931d316cdac1d8019449247fedec15201e46c954c794c9",
+      "exact_root_local": "d27f0e48e68ea95971f22dbaeade5a047092d74262eb4da2445882708ab3d810",
+      "shared_distal_local": "3ddeb8ac6c928eb19e3487b829316ce46a746c8df1de31d4de6821c37469bb79",
+      "exact_source_faces": "ebf803dc251a790d196e682986e5bdaacf908b60b2ff7aecc2f1354b51ff8bc3",
+      "exact_material": "d823fd541933fbbbb8e5ef4cbf4f4504ef41af5bb6e9f29c3b14bfd78e2775cd"
+    },
+    {
+      "actor": 318,
+      "variant": 1,
+      "source_location": [
+        0.2901577949523926,
+        -0.5536235570907593,
+        4.432182312011719
+      ],
+      "source_basis": [
+        [
+          0.9600642919540405,
+          -0.009629743173718452,
+          -0.279613733291626
+        ],
+        [
+          -0.0,
+          0.9994074702262878,
+          -0.034419044852256775
+        ],
+        [
+          0.27977949380874634,
+          0.033044494688510895,
+          0.9594954252243042
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "7e7732b61ae8eda775abe96773fc6091db010e34183b374d00b3ba54f4506001",
+      "exact_root_local": "a681fcf006ebac6328b8cc47daa4223d3e236766c10d8d398b55da01799b2573",
+      "shared_distal_local": "bce89e004ea6c32bb599c669d9a0193f2e48e79a383f07bd94a8420258e6c310",
+      "exact_source_faces": "ffc6889b272e7b6c469ab28908f2b84831aee14bb02f773d0e80c6610422ce94",
+      "exact_material": "c8b2924bc8b3972df216206820b08070e39f2522e4621657ee9098b1b7e13255"
+    },
+    {
+      "actor": 718,
+      "variant": 0,
+      "source_location": [
+        -2.6378726959228516,
+        1.6377471685409546,
+        4.959967136383057
+      ],
+      "source_basis": [
+        [
+          0.9616997838020325,
+          0.03471536189317703,
+          0.2718976140022278
+        ],
+        [
+          0.0,
+          0.9919474720954895,
+          -0.12664993107318878
+        ],
+        [
+          -0.27410486340522766,
+          0.12179921567440033,
+          0.9539557099342346
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "a20d9db27ca62d8cd391e4a5484a9d9e0a91446e31206d500508964941e3c991",
+      "exact_root_local": "a7dff3edd3f94a68677531c683ae9961490b8ec77683639ac99801c28ca17d62",
+      "shared_distal_local": "3ddeb8ac6c928eb19e3487b829316ce46a746c8df1de31d4de6821c37469bb79",
+      "exact_source_faces": "ebf803dc251a790d196e682986e5bdaacf908b60b2ff7aecc2f1354b51ff8bc3",
+      "exact_material": "d823fd541933fbbbb8e5ef4cbf4f4504ef41af5bb6e9f29c3b14bfd78e2775cd"
+    },
+    {
+      "actor": 816,
+      "variant": 3,
+      "source_location": [
+        -2.9268367290496826,
+        -0.3935600519180298,
+        5.312714576721191
+      ],
+      "source_basis": [
+        [
+          0.992073655128479,
+          0.02753320336341858,
+          0.12260395288467407
+        ],
+        [
+          0.0,
+          0.9756994843482971,
+          -0.21911309659481049
+        ],
+        [
+          -0.12565749883651733,
+          0.21737633645534515,
+          0.9679657816886902
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "9f71ed4924a21f636f96a8ebb7ca5b4219fc070605a4a1ecc8d0ed646f2669f8",
+      "exact_root_local": "905c215952e47f4bd266b8615dcad884275327a37e9aacad5c2a10afd82db2ce",
+      "shared_distal_local": "d1511da35bc8f40ea0408ad081be3584cb5a40b849522e464b920bd635bad094",
+      "exact_source_faces": "d93e81c3de8c4a3ade654eff9e93a01ffc725d54ecba321a44e8967d9409b23f",
+      "exact_material": "91da1cd0bd3ad47bbe760a59c98f1dfa9df6c46c845609a40bb72feffa75a878"
+    },
+    {
+      "actor": 490,
+      "variant": 5,
+      "source_location": [
+        2.3344221115112305,
+        -0.19461098313331604,
+        4.749627590179443
+      ],
+      "source_basis": [
+        [
+          0.9731172323226929,
+          -0.012316524051129818,
+          -0.22998085618019104
+        ],
+        [
+          -0.0,
+          0.9985690116882324,
+          -0.053477928042411804
+        ],
+        [
+          0.23031041026115417,
+          0.05204029008746147,
+          0.9717246890068054
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "7c8174a040b472c31a2ee009dc14c5895d07f0636088b5c9119ab166a80dff4d",
+      "exact_root_local": "8d217a5f0c3fc4fbbb2e8bce327e1603bf19a66d0467e5a789f007d09054d141",
+      "shared_distal_local": "c0748e93b8c1627ae134040c9b035d0ec09a84e2e8468e4a6a0f92165caee4c3",
+      "exact_source_faces": "96b91f81f5af47b4714ad466b2c65f1604b4aca3d9c59167c441d821d21900e2",
+      "exact_material": "b59bda71cb5f93bc7d6896f2dd7b2369ea96dcb0cec611a014ddf22732aedea2"
+    },
+    {
+      "actor": 495,
+      "variant": 0,
+      "source_location": [
+        2.014853000640869,
+        -0.7154982686042786,
+        5.073448181152344
+      ],
+      "source_basis": [
+        [
+          0.9520373344421387,
+          -0.020349131897091866,
+          0.30530449748039246
+        ],
+        [
+          0.0,
+          0.9977861046791077,
+          0.06650436669588089
+        ],
+        [
+          -0.30598190426826477,
+          -0.06331463903188705,
+          0.9499296545982361
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "386486f15926b9cec8ca1e95a7289ad6afff883b9d72fb0e038ea5843d18027c",
+      "exact_root_local": "a7dff3edd3f94a68677531c683ae9961490b8ec77683639ac99801c28ca17d62",
+      "shared_distal_local": "3ddeb8ac6c928eb19e3487b829316ce46a746c8df1de31d4de6821c37469bb79",
+      "exact_source_faces": "ebf803dc251a790d196e682986e5bdaacf908b60b2ff7aecc2f1354b51ff8bc3",
+      "exact_material": "d823fd541933fbbbb8e5ef4cbf4f4504ef41af5bb6e9f29c3b14bfd78e2775cd"
+    },
+    {
+      "actor": 460,
+      "variant": 2,
+      "source_location": [
+        0.8170214891433716,
+        0.8785550594329834,
+        4.228405952453613
+      ],
+      "source_basis": [
+        [
+          0.9973338842391968,
+          0.0184350423514843,
+          0.07060661911964417
+        ],
+        [
+          0.0,
+          0.9675639271736145,
+          -0.2526262104511261
+        ],
+        [
+          -0.0729735940694809,
+          0.2519526779651642,
+          0.9649842977523804
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "6009d730e312bd37dd14e5c0fe6250d1ccdd21e5905b14d05f9e076fe57cc30a",
+      "exact_root_local": "4360e0587b85e389dcf9d072eaacfb5a960d0ff1dbd32c8d0cedbab3ef6905a4",
+      "shared_distal_local": "af9e14174df06b6f099e3e292c3848c18d1725c681f09317e8b66da6cc8ee46f",
+      "exact_source_faces": "7a28c2d4b4294f46656b5fa4646e31217185964cd3805773b122ba795d462d3a",
+      "exact_material": "71c7c10b8e7b61b44801d48ab098aed1ea2ad31e79c48e623b8826475feec8dc"
+    },
+    {
+      "actor": 741,
+      "variant": 4,
+      "source_location": [
+        -3.5385148525238037,
+        2.337402105331421,
+        5.33119010925293
+      ],
+      "source_basis": [
+        [
+          0.9662243723869324,
+          0.022937865927815437,
+          0.256679505109787
+        ],
+        [
+          0.0,
+          0.9960308074951172,
+          -0.089009128510952
+        ],
+        [
+          -0.25770238041877747,
+          0.08600278943777084,
+          0.9623892307281494
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "dab151f5f9ddef696c04b1868d64b163c74cfa9ab7f9f935529a44d93dc03487",
+      "exact_root_local": "90e00b3cb74796aaad1352583267f65f0a43ae11fcd7d2360fb470915ece2a55",
+      "shared_distal_local": "50f9b908f1a4ccb621683c28384b63eaf7ce41532d90474dd91918f686244847",
+      "exact_source_faces": "f249ab4ba7fa3be4eff0b6236bc762b60eeb8b6588c277f045925e4938c73af9",
+      "exact_material": "9dda42a13c22f15d9b02b062e820612aed38e7e7bb5aded78a5cab4f40261e88"
+    },
+    {
+      "actor": 223,
+      "variant": 2,
+      "source_location": [
+        -3.065049409866333,
+        1.60624361038208,
+        4.906777858734131
+      ],
+      "source_basis": [
+        [
+          0.9661808013916016,
+          0.03490763530135155,
+          0.25549185276031494
+        ],
+        [
+          0.0,
+          0.9907948970794678,
+          -0.13537147641181946
+        ],
+        [
+          -0.2578655183315277,
+          0.13079333305358887,
+          0.9572870135307312
+        ]
+      ],
+      "root_ratio": 0.9375331128815294,
+      "exact_world": "e3bbc9222c4750f8fb6816018ca4150ed959c4271e0fbf8df8ff548567aa1d98",
+      "exact_root_local": "2194b835c7bcf07208b489034debf082c72208b5c4bdfa53a5ea8301325527b0",
+      "shared_distal_local": "af9e14174df06b6f099e3e292c3848c18d1725c681f09317e8b66da6cc8ee46f",
+      "exact_source_faces": "7a28c2d4b4294f46656b5fa4646e31217185964cd3805773b122ba795d462d3a",
+      "exact_material": "71c7c10b8e7b61b44801d48ab098aed1ea2ad31e79c48e623b8826475feec8dc"
+    },
+    {
+      "actor": 222,
+      "variant": 0,
+      "source_location": [
+        -3.046738862991333,
+        1.2168985605239868,
+        4.913707256317139
+      ],
+      "source_basis": [
+        [
+          0.9813507795333862,
+          -0.005094928201287985,
+          0.19215793907642365
+        ],
+        [
+          0.0,
+          0.9996486902236938,
+          0.026504958048462868
+        ],
+        [
+          -0.19222547113895416,
+          -0.026010662317276,
+          0.9810060262680054
+        ]
+      ],
+      "root_ratio": 0.7147970269856524,
+      "exact_world": "ba0f777355fe11149c8269a281c1c38c75f185b17008d833102e3800d301a342",
+      "exact_root_local": "a27c6a02593ca33d367850f6d1a6f87a7fa2e50bab7ac9005cb0b3ebce01c0ed",
+      "shared_distal_local": "3ddeb8ac6c928eb19e3487b829316ce46a746c8df1de31d4de6821c37469bb79",
+      "exact_source_faces": "ebf803dc251a790d196e682986e5bdaacf908b60b2ff7aecc2f1354b51ff8bc3",
+      "exact_material": "d823fd541933fbbbb8e5ef4cbf4f4504ef41af5bb6e9f29c3b14bfd78e2775cd"
+    },
+    {
+      "actor": 721,
+      "variant": 0,
+      "source_location": [
+        -2.8317739963531494,
+        0.9580785632133484,
+        4.860245227813721
+      ],
+      "source_basis": [
+        [
+          0.9940868020057678,
+          0.03329220414161682,
+          -0.10335901379585266
+        ],
+        [
+          -0.0,
+          0.9518414735794067,
+          0.30659058690071106
+        ],
+        [
+          0.10858847945928574,
+          -0.3047776520252228,
+          0.9462130665779114
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "f4fefc8fef1fc1ae985caf58de2e604868b96965c2a0de8df835dafcea0fb5a1",
+      "exact_root_local": "a7dff3edd3f94a68677531c683ae9961490b8ec77683639ac99801c28ca17d62",
+      "shared_distal_local": "3ddeb8ac6c928eb19e3487b829316ce46a746c8df1de31d4de6821c37469bb79",
+      "exact_source_faces": "ebf803dc251a790d196e682986e5bdaacf908b60b2ff7aecc2f1354b51ff8bc3",
+      "exact_material": "d823fd541933fbbbb8e5ef4cbf4f4504ef41af5bb6e9f29c3b14bfd78e2775cd"
+    },
+    {
+      "actor": 383,
+      "variant": 4,
+      "source_location": [
+        -0.1632969230413437,
+        -2.8565995693206787,
+        5.186731815338135
+      ],
+      "source_basis": [
+        [
+          0.9991343021392822,
+          -0.006278999615460634,
+          0.04112490266561508
+        ],
+        [
+          0.0,
+          0.9885441064834595,
+          0.15093210339546204
+        ],
+        [
+          -0.04160148650407791,
+          -0.15080145001411438,
+          0.9876883029937744
+        ]
+      ],
+      "root_ratio": 0.4059866867444282,
+      "exact_world": "e222cda3e07930e888b8f77d9651931545e4fe4a73a2b226d9491a863b0345fa",
+      "exact_root_local": "fce997da3142d0f2e9357334970aee04db0d19cfd63737f614a90e11ca1f2daf",
+      "shared_distal_local": "50f9b908f1a4ccb621683c28384b63eaf7ce41532d90474dd91918f686244847",
+      "exact_source_faces": "f249ab4ba7fa3be4eff0b6236bc762b60eeb8b6588c277f045925e4938c73af9",
+      "exact_material": "9dda42a13c22f15d9b02b062e820612aed38e7e7bb5aded78a5cab4f40261e88"
+    },
+    {
+      "actor": 964,
+      "variant": 4,
+      "source_location": [
+        0.8020414710044861,
+        -2.0984065532684326,
+        5.139487266540527
+      ],
+      "source_basis": [
+        [
+          0.9967097043991089,
+          -0.01316133700311184,
+          0.07997855544090271
+        ],
+        [
+          0.0,
+          0.9867287874221802,
+          0.16237691044807434
+        ],
+        [
+          -0.08105424046516418,
+          -0.16184262931346893,
+          0.9834821820259094
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "61d15d814a5025a70d04ea1ef0ff647c10452990185c22165ce5c04d1378b034",
+      "exact_root_local": "90e00b3cb74796aaad1352583267f65f0a43ae11fcd7d2360fb470915ece2a55",
+      "shared_distal_local": "50f9b908f1a4ccb621683c28384b63eaf7ce41532d90474dd91918f686244847",
+      "exact_source_faces": "f249ab4ba7fa3be4eff0b6236bc762b60eeb8b6588c277f045925e4938c73af9",
+      "exact_material": "9dda42a13c22f15d9b02b062e820612aed38e7e7bb5aded78a5cab4f40261e88"
+    },
+    {
+      "actor": 98,
+      "variant": 1,
+      "source_location": [
+        -0.24453794956207275,
+        2.1084887981414795,
+        5.514998912811279
+      ],
+      "source_basis": [
+        [
+          0.9786983132362366,
+          0.00305936299264431,
+          0.20528078079223633
+        ],
+        [
+          0.0,
+          0.9998889565467834,
+          -0.014901654794812202
+        ],
+        [
+          -0.20530357956886292,
+          0.014584225602447987,
+          0.978589653968811
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "753deeb56cc51b16dec3b84c416cbe6ceaf109abfd81a304683da927d3ccbfc8",
+      "exact_root_local": "a681fcf006ebac6328b8cc47daa4223d3e236766c10d8d398b55da01799b2573",
+      "shared_distal_local": "bce89e004ea6c32bb599c669d9a0193f2e48e79a383f07bd94a8420258e6c310",
+      "exact_source_faces": "ffc6889b272e7b6c469ab28908f2b84831aee14bb02f773d0e80c6610422ce94",
+      "exact_material": "c8b2924bc8b3972df216206820b08070e39f2522e4621657ee9098b1b7e13255"
+    },
+    {
+      "actor": 83,
+      "variant": 4,
+      "source_location": [
+        1.127957820892334,
+        1.6675465106964111,
+        5.145219326019287
+      ],
+      "source_basis": [
+        [
+          0.9815587997436523,
+          -0.009943383745849133,
+          -0.19090156257152557
+        ],
+        [
+          -0.0,
+          0.9986462593078613,
+          -0.05201593041419983
+        ],
+        [
+          0.19116035103797913,
+          0.051056697964668274,
+          0.9802300333976746
+        ]
+      ],
+      "root_ratio": 0.8785460541901656,
+      "exact_world": "b5af1150be01703a3d61048a4780402182570c541b6be211b2f6b21ee627c405",
+      "exact_root_local": "a9d1120239302db7a54c977cb27d9651a48161a705f0719e6dcf7a53d43b48e4",
+      "shared_distal_local": "50f9b908f1a4ccb621683c28384b63eaf7ce41532d90474dd91918f686244847",
+      "exact_source_faces": "f249ab4ba7fa3be4eff0b6236bc762b60eeb8b6588c277f045925e4938c73af9",
+      "exact_material": "9dda42a13c22f15d9b02b062e820612aed38e7e7bb5aded78a5cab4f40261e88"
+    },
+    {
+      "actor": 560,
+      "variant": 0,
+      "source_location": [
+        1.040805459022522,
+        1.049554705619812,
+        4.85646915435791
+      ],
+      "source_basis": [
+        [
+          0.8894160985946655,
+          -0.039682935923337936,
+          -0.45537272095680237
+        ],
+        [
+          -0.0,
+          0.9962244629859924,
+          -0.08681484311819077
+        ],
+        [
+          0.45709851384162903,
+          0.07721451669931412,
+          0.8860580325126648
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "f2a94c8dde75e73f64a5ea00151807643fa02ef9b2fef72cbd89d4fdd6e41239",
+      "exact_root_local": "a7dff3edd3f94a68677531c683ae9961490b8ec77683639ac99801c28ca17d62",
+      "shared_distal_local": "3ddeb8ac6c928eb19e3487b829316ce46a746c8df1de31d4de6821c37469bb79",
+      "exact_source_faces": "ebf803dc251a790d196e682986e5bdaacf908b60b2ff7aecc2f1354b51ff8bc3",
+      "exact_material": "d823fd541933fbbbb8e5ef4cbf4f4504ef41af5bb6e9f29c3b14bfd78e2775cd"
+    },
+    {
+      "actor": 823,
+      "variant": 5,
+      "source_location": [
+        -3.143610715866089,
+        -0.7698938250541687,
+        5.554511547088623
+      ],
+      "source_basis": [
+        [
+          0.9345135688781738,
+          0.004410655703395605,
+          0.3559001386165619
+        ],
+        [
+          0.0,
+          0.9999232292175293,
+          -0.012392007745802402
+        ],
+        [
+          -0.3559274673461914,
+          0.01158049888908863,
+          0.9344418048858643
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "f63774cc74637ed5b67dde28c5c2ac128f80802383dda8119a1dbe668797cca2",
+      "exact_root_local": "8d217a5f0c3fc4fbbb2e8bce327e1603bf19a66d0467e5a789f007d09054d141",
+      "shared_distal_local": "c0748e93b8c1627ae134040c9b035d0ec09a84e2e8468e4a6a0f92165caee4c3",
+      "exact_source_faces": "96b91f81f5af47b4714ad466b2c65f1604b4aca3d9c59167c441d821d21900e2",
+      "exact_material": "b59bda71cb5f93bc7d6896f2dd7b2369ea96dcb0cec611a014ddf22732aedea2"
+    },
+    {
+      "actor": 444,
+      "variant": 5,
+      "source_location": [
+        0.9274604320526123,
+        -2.651827812194824,
+        5.380979537963867
+      ],
+      "source_basis": [
+        [
+          0.9925775527954102,
+          0.01653318479657173,
+          -0.12048443406820297
+        ],
+        [
+          -0.0,
+          0.9907159209251404,
+          0.13594858348369598
+        ],
+        [
+          0.121613509953022,
+          -0.1349395215511322,
+          0.9833623170852661
+        ]
+      ],
+      "root_ratio": 0.9186630632245762,
+      "exact_world": "238a465405ab0df5cd7af79cfee44d2a75b73559e7d0ad369153fb7716203018",
+      "exact_root_local": "7680c4004044cb66e530d856456aaa9d995bd24d5404892bd5e90914617cf202",
+      "shared_distal_local": "c0748e93b8c1627ae134040c9b035d0ec09a84e2e8468e4a6a0f92165caee4c3",
+      "exact_source_faces": "96b91f81f5af47b4714ad466b2c65f1604b4aca3d9c59167c441d821d21900e2",
+      "exact_material": "b59bda71cb5f93bc7d6896f2dd7b2369ea96dcb0cec611a014ddf22732aedea2"
+    },
+    {
+      "actor": 646,
+      "variant": 1,
+      "source_location": [
+        -1.2738171815872192,
+        2.306107521057129,
+        5.314866065979004
+      ],
+      "source_basis": [
+        [
+          0.982958972454071,
+          -0.010641176253557205,
+          0.1835167109966278
+        ],
+        [
+          0.0,
+          0.9983230829238892,
+          0.05788755044341087
+        ],
+        [
+          -0.18382495641708374,
+          -0.05690108984708786,
+          0.9813106656074524
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "58e6f1ee8f7b71a1943567c939d20d5ef8b89acd728ade4418c515f685b7f843",
+      "exact_root_local": "a681fcf006ebac6328b8cc47daa4223d3e236766c10d8d398b55da01799b2573",
+      "shared_distal_local": "bce89e004ea6c32bb599c669d9a0193f2e48e79a383f07bd94a8420258e6c310",
+      "exact_source_faces": "ffc6889b272e7b6c469ab28908f2b84831aee14bb02f773d0e80c6610422ce94",
+      "exact_material": "c8b2924bc8b3972df216206820b08070e39f2522e4621657ee9098b1b7e13255"
+    },
+    {
+      "actor": 702,
+      "variant": 5,
+      "source_location": [
+        -1.8020691871643066,
+        1.7223559617996216,
+        4.5348920822143555
+      ],
+      "source_basis": [
+        [
+          0.9923695921897888,
+          -0.03304171562194824,
+          -0.11878904700279236
+        ],
+        [
+          -0.0,
+          0.9634242653846741,
+          -0.2679808437824249
+        ],
+        [
+          0.12329879403114319,
+          0.2659360468387604,
+          0.9560729265213013
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "5ca73b8383eed455d9f62c93ce359e68c9b3571d81c5aae5e6be9d6f9e99934f",
+      "exact_root_local": "8d217a5f0c3fc4fbbb2e8bce327e1603bf19a66d0467e5a789f007d09054d141",
+      "shared_distal_local": "c0748e93b8c1627ae134040c9b035d0ec09a84e2e8468e4a6a0f92165caee4c3",
+      "exact_source_faces": "96b91f81f5af47b4714ad466b2c65f1604b4aca3d9c59167c441d821d21900e2",
+      "exact_material": "b59bda71cb5f93bc7d6896f2dd7b2369ea96dcb0cec611a014ddf22732aedea2"
+    },
+    {
+      "actor": 386,
+      "variant": 0,
+      "source_location": [
+        0.4014459252357483,
+        -2.1846020221710205,
+        5.468138217926025
+      ],
+      "source_basis": [
+        [
+          0.996655285358429,
+          -0.014006379060447216,
+          -0.08051101118326187
+        ],
+        [
+          -0.0,
+          0.9852025508880615,
+          -0.17139418423175812
+        ],
+        [
+          0.081720270216465,
+          0.1708209216594696,
+          0.981907308101654
+        ]
+      ],
+      "root_ratio": 0.7428207547554202,
+      "exact_world": "a606de129200951a4dade767ccab206c4dbf5c0d0311d89180798a3818f7af50",
+      "exact_root_local": "72c99e7a10d40f5fb5069c40026a621ff69b69071a582cd6e78b499ce2abfd2c",
+      "shared_distal_local": "3ddeb8ac6c928eb19e3487b829316ce46a746c8df1de31d4de6821c37469bb79",
+      "exact_source_faces": "ebf803dc251a790d196e682986e5bdaacf908b60b2ff7aecc2f1354b51ff8bc3",
+      "exact_material": "d823fd541933fbbbb8e5ef4cbf4f4504ef41af5bb6e9f29c3b14bfd78e2775cd"
+    },
+    {
+      "actor": 294,
+      "variant": 3,
+      "source_location": [
+        -1.3440555334091187,
+        -1.6161530017852783,
+        5.570044040679932
+      ],
+      "source_basis": [
+        [
+          0.9975779056549072,
+          0.008096061646938324,
+          -0.06908489018678665
+        ],
+        [
+          -0.0,
+          0.9932031631469727,
+          0.11639352887868881
+        ],
+        [
+          0.06955765932798386,
+          -0.11611161381006241,
+          0.9907975792884827
+        ]
+      ],
+      "root_ratio": 0.5789794684127412,
+      "exact_world": "728dd2cae8db9a10bb6818bae6153d4545b9d635e27f1e6b940a13affac98362",
+      "exact_root_local": "63d65ade0fc9cf10a45bfaf53fa91ab966057aef666d82d8b2ec0ef0440ccd19",
+      "shared_distal_local": "d1511da35bc8f40ea0408ad081be3584cb5a40b849522e464b920bd635bad094",
+      "exact_source_faces": "d93e81c3de8c4a3ade654eff9e93a01ffc725d54ecba321a44e8967d9409b23f",
+      "exact_material": "91da1cd0bd3ad47bbe760a59c98f1dfa9df6c46c845609a40bb72feffa75a878"
+    },
+    {
+      "actor": 322,
+      "variant": 0,
+      "source_location": [
+        0.7241213917732239,
+        -1.085412621498108,
+        4.896935939788818
+      ],
+      "source_basis": [
+        [
+          0.9769829511642456,
+          0.03979475423693657,
+          -0.20957274734973907
+        ],
+        [
+          -0.0,
+          0.9824451208114624,
+          0.1865517497062683
+        ],
+        [
+          0.21331751346588135,
+          -0.18225787580013275,
+          0.9598321318626404
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "5202f16e6461712a3a36bf0c1931aea021b11f6931aa1b0387dcbc1967e6a93a",
+      "exact_root_local": "a7dff3edd3f94a68677531c683ae9961490b8ec77683639ac99801c28ca17d62",
+      "shared_distal_local": "3ddeb8ac6c928eb19e3487b829316ce46a746c8df1de31d4de6821c37469bb79",
+      "exact_source_faces": "ebf803dc251a790d196e682986e5bdaacf908b60b2ff7aecc2f1354b51ff8bc3",
+      "exact_material": "d823fd541933fbbbb8e5ef4cbf4f4504ef41af5bb6e9f29c3b14bfd78e2775cd"
+    },
+    {
+      "actor": 225,
+      "variant": 1,
+      "source_location": [
+        -3.3410651683807373,
+        0.7112369537353516,
+        4.88406229019165
+      ],
+      "source_basis": [
+        [
+          0.9838765263557434,
+          0.054104626178741455,
+          -0.17046886682510376
+        ],
+        [
+          -0.0,
+          0.953144371509552,
+          0.30251577496528625
+        ],
+        [
+          0.17884893715381622,
+          -0.2976381778717041,
+          0.9377763867378235
+        ]
+      ],
+      "root_ratio": 0.8546791681194328,
+      "exact_world": "a50ff4ff090ae2168a6da7a111a6563aa82be7797735ba555f2027694a91c632",
+      "exact_root_local": "471b65e4fd60089170983ed5172f88abd520c1851f152348d5e6b369e4518480",
+      "shared_distal_local": "bce89e004ea6c32bb599c669d9a0193f2e48e79a383f07bd94a8420258e6c310",
+      "exact_source_faces": "ffc6889b272e7b6c469ab28908f2b84831aee14bb02f773d0e80c6610422ce94",
+      "exact_material": "c8b2924bc8b3972df216206820b08070e39f2522e4621657ee9098b1b7e13255"
+    },
+    {
+      "actor": 708,
+      "variant": 1,
+      "source_location": [
+        -2.0077061653137207,
+        2.2564656734466553,
+        4.863357067108154
+      ],
+      "source_basis": [
+        [
+          0.9979913830757141,
+          0.014859190210700035,
+          0.06158273667097092
+        ],
+        [
+          0.0,
+          0.9721024036407471,
+          -0.2345568835735321
+        ],
+        [
+          -0.06335005164146423,
+          0.23408573865890503,
+          0.97014981508255
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "d57c1e71602643597b25e6fdd87c00e4a5a35700cba2ed1ee7fc24b8adfb4aba",
+      "exact_root_local": "a681fcf006ebac6328b8cc47daa4223d3e236766c10d8d398b55da01799b2573",
+      "shared_distal_local": "bce89e004ea6c32bb599c669d9a0193f2e48e79a383f07bd94a8420258e6c310",
+      "exact_source_faces": "ffc6889b272e7b6c469ab28908f2b84831aee14bb02f773d0e80c6610422ce94",
+      "exact_material": "c8b2924bc8b3972df216206820b08070e39f2522e4621657ee9098b1b7e13255"
+    },
+    {
+      "actor": 503,
+      "variant": 3,
+      "source_location": [
+        2.584257125854492,
+        0.6940925121307373,
+        4.80265998840332
+      ],
+      "source_basis": [
+        [
+          0.9989830255508423,
+          0.013544028624892235,
+          -0.043005384504795074
+        ],
+        [
+          -0.0,
+          0.9538155794143677,
+          0.300392746925354
+        ],
+        [
+          0.04508773237466812,
+          -0.3000872731208801,
+          0.952845573425293
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "472f8fce46b93c508d1b4ab371491ea3b4080a675a4832c7b466cb4091c99ac2",
+      "exact_root_local": "905c215952e47f4bd266b8615dcad884275327a37e9aacad5c2a10afd82db2ce",
+      "shared_distal_local": "d1511da35bc8f40ea0408ad081be3584cb5a40b849522e464b920bd635bad094",
+      "exact_source_faces": "d93e81c3de8c4a3ade654eff9e93a01ffc725d54ecba321a44e8967d9409b23f",
+      "exact_material": "91da1cd0bd3ad47bbe760a59c98f1dfa9df6c46c845609a40bb72feffa75a878"
+    },
+    {
+      "actor": 75,
+      "variant": 4,
+      "source_location": [
+        -0.03919105976819992,
+        2.1786084175109863,
+        4.3639750480651855
+      ],
+      "source_basis": [
+        [
+          0.9939411282539368,
+          0.013799133710563183,
+          0.10904403775930405
+        ],
+        [
+          0.0,
+          0.9920879006385803,
+          -0.1255451738834381
+        ],
+        [
+          -0.10991368442773819,
+          0.12478452175855637,
+          0.9860769510269165
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "1fb377f568e217411c64548ab5165da98c38e3f121d4c8ad1ec507d3217c7a30",
+      "exact_root_local": "90e00b3cb74796aaad1352583267f65f0a43ae11fcd7d2360fb470915ece2a55",
+      "shared_distal_local": "50f9b908f1a4ccb621683c28384b63eaf7ce41532d90474dd91918f686244847",
+      "exact_source_faces": "f249ab4ba7fa3be4eff0b6236bc762b60eeb8b6588c277f045925e4938c73af9",
+      "exact_material": "9dda42a13c22f15d9b02b062e820612aed38e7e7bb5aded78a5cab4f40261e88"
+    },
+    {
+      "actor": 498,
+      "variant": 0,
+      "source_location": [
+        1.9824634790420532,
+        0.8448275923728943,
+        4.50392484664917
+      ],
+      "source_basis": [
+        [
+          0.9273735880851746,
+          0.07457368075847626,
+          0.3666292726993561
+        ],
+        [
+          0.0,
+          0.97993403673172,
+          -0.19932202994823456
+        ],
+        [
+          -0.37413665652275085,
+          0.18484598398208618,
+          0.9087649583816528
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "5a8698c5c68f4e4be702e1c169b171db58563a0e82a31d84915b9dc3c216d269",
+      "exact_root_local": "a7dff3edd3f94a68677531c683ae9961490b8ec77683639ac99801c28ca17d62",
+      "shared_distal_local": "3ddeb8ac6c928eb19e3487b829316ce46a746c8df1de31d4de6821c37469bb79",
+      "exact_source_faces": "ebf803dc251a790d196e682986e5bdaacf908b60b2ff7aecc2f1354b51ff8bc3",
+      "exact_material": "d823fd541933fbbbb8e5ef4cbf4f4504ef41af5bb6e9f29c3b14bfd78e2775cd"
+    },
+    {
+      "actor": 808,
+      "variant": 4,
+      "source_location": [
+        -1.428071141242981,
+        -1.3706903457641602,
+        5.444386005401611
+      ],
+      "source_basis": [
+        [
+          0.9994733333587646,
+          0.011230941861867905,
+          -0.030444882810115814
+        ],
+        [
+          -0.0,
+          0.9381990432739258,
+          0.3460962176322937
+        ],
+        [
+          0.032450344413518906,
+          -0.34591394662857056,
+          0.9377049207687378
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "cbd3fcd87f877082b57c3e4b08f55f47a36607c11b60c2e16bd65fd7be439e04",
+      "exact_root_local": "90e00b3cb74796aaad1352583267f65f0a43ae11fcd7d2360fb470915ece2a55",
+      "shared_distal_local": "50f9b908f1a4ccb621683c28384b63eaf7ce41532d90474dd91918f686244847",
+      "exact_source_faces": "f249ab4ba7fa3be4eff0b6236bc762b60eeb8b6588c277f045925e4938c73af9",
+      "exact_material": "9dda42a13c22f15d9b02b062e820612aed38e7e7bb5aded78a5cab4f40261e88"
+    },
+    {
+      "actor": 574,
+      "variant": 3,
+      "source_location": [
+        0.09064103662967682,
+        1.9293752908706665,
+        5.255561351776123
+      ],
+      "source_basis": [
+        [
+          0.9668905735015869,
+          0.006283893249928951,
+          0.25511398911476135
+        ],
+        [
+          0.0,
+          0.9996967911720276,
+          -0.024624239653348923
+        ],
+        [
+          -0.2551913559436798,
+          0.02380894497036934,
+          0.9665973782539368
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "be75d9c420dce0d69129519fd29d30dbd1e4ed3257ff32a6270fab391c6f36f6",
+      "exact_root_local": "905c215952e47f4bd266b8615dcad884275327a37e9aacad5c2a10afd82db2ce",
+      "shared_distal_local": "d1511da35bc8f40ea0408ad081be3584cb5a40b849522e464b920bd635bad094",
+      "exact_source_faces": "d93e81c3de8c4a3ade654eff9e93a01ffc725d54ecba321a44e8967d9409b23f",
+      "exact_material": "91da1cd0bd3ad47bbe760a59c98f1dfa9df6c46c845609a40bb72feffa75a878"
+    },
+    {
+      "actor": 23,
+      "variant": 2,
+      "source_location": [
+        1.7577826976776123,
+        -0.33127641677856445,
+        4.611754894256592
+      ],
+      "source_basis": [
+        [
+          0.9934239387512207,
+          -0.008671009913086891,
+          0.11416542530059814
+        ],
+        [
+          0.0,
+          0.9971281290054321,
+          0.07573315501213074
+        ],
+        [
+          -0.11449424177408218,
+          -0.07523512840270996,
+          0.9905709028244019
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "6792e582c664feaa2ce4268ae489fb4e92ede735ed3c3575764fb3c4388784b8",
+      "exact_root_local": "4360e0587b85e389dcf9d072eaacfb5a960d0ff1dbd32c8d0cedbab3ef6905a4",
+      "shared_distal_local": "af9e14174df06b6f099e3e292c3848c18d1725c681f09317e8b66da6cc8ee46f",
+      "exact_source_faces": "7a28c2d4b4294f46656b5fa4646e31217185964cd3805773b122ba795d462d3a",
+      "exact_material": "71c7c10b8e7b61b44801d48ab098aed1ea2ad31e79c48e623b8826475feec8dc"
+    },
+    {
+      "actor": 726,
+      "variant": 3,
+      "source_location": [
+        -2.9786787033081055,
+        1.3729275465011597,
+        4.800661087036133
+      ],
+      "source_basis": [
+        [
+          0.967814564704895,
+          -0.024657277390360832,
+          0.25045353174209595
+        ],
+        [
+          0.0,
+          0.9951887130737305,
+          0.09797682613134384
+        ],
+        [
+          -0.2516643702983856,
+          -0.09482340514659882,
+          0.963158130645752
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "b125d8aab6cb4b8932b72b7db5bb0d2ed50fda597d5f2cd698b41f25c4b6c9d9",
+      "exact_root_local": "905c215952e47f4bd266b8615dcad884275327a37e9aacad5c2a10afd82db2ce",
+      "shared_distal_local": "d1511da35bc8f40ea0408ad081be3584cb5a40b849522e464b920bd635bad094",
+      "exact_source_faces": "d93e81c3de8c4a3ade654eff9e93a01ffc725d54ecba321a44e8967d9409b23f",
+      "exact_material": "91da1cd0bd3ad47bbe760a59c98f1dfa9df6c46c845609a40bb72feffa75a878"
+    },
+    {
+      "actor": 214,
+      "variant": 1,
+      "source_location": [
+        -2.5441689491271973,
+        0.903319776058197,
+        4.67671012878418
+      ],
+      "source_basis": [
+        [
+          0.9794796109199524,
+          0.004464162979274988,
+          0.20149394869804382
+        ],
+        [
+          0.0,
+          0.9997546672821045,
+          -0.022149883210659027
+        ],
+        [
+          -0.2015434056520462,
+          0.02169535867869854,
+          0.979239284992218
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "ad9378fb05fb54d10e1b5fa00a40f400d0adfd8c7322f26fe43385771dc24b31",
+      "exact_root_local": "a681fcf006ebac6328b8cc47daa4223d3e236766c10d8d398b55da01799b2573",
+      "shared_distal_local": "bce89e004ea6c32bb599c669d9a0193f2e48e79a383f07bd94a8420258e6c310",
+      "exact_source_faces": "ffc6889b272e7b6c469ab28908f2b84831aee14bb02f773d0e80c6610422ce94",
+      "exact_material": "c8b2924bc8b3972df216206820b08070e39f2522e4621657ee9098b1b7e13255"
+    },
+    {
+      "actor": 641,
+      "variant": 3,
+      "source_location": [
+        0.10352659225463867,
+        2.649843692779541,
+        4.785191535949707
+      ],
+      "source_basis": [
+        [
+          0.9725894927978516,
+          0.010068797506392002,
+          -0.23231086134910583
+        ],
+        [
+          -0.0,
+          0.9990620613098145,
+          0.043301261961460114
+        ],
+        [
+          0.23252896964550018,
+          -0.04211435094475746,
+          0.9716772437095642
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "1dab74fdc388a15e935c5732ab8cf1a94ab2d84f113c6e67dfe45c7f55ec92d3",
+      "exact_root_local": "905c215952e47f4bd266b8615dcad884275327a37e9aacad5c2a10afd82db2ce",
+      "shared_distal_local": "d1511da35bc8f40ea0408ad081be3584cb5a40b849522e464b920bd635bad094",
+      "exact_source_faces": "d93e81c3de8c4a3ade654eff9e93a01ffc725d54ecba321a44e8967d9409b23f",
+      "exact_material": "91da1cd0bd3ad47bbe760a59c98f1dfa9df6c46c845609a40bb72feffa75a878"
+    },
+    {
+      "actor": 203,
+      "variant": 1,
+      "source_location": [
+        -1.8166276216506958,
+        1.7807366847991943,
+        4.558590412139893
+      ],
+      "source_basis": [
+        [
+          0.9619649052619934,
+          0.022067945450544357,
+          0.272280216217041
+        ],
+        [
+          0.0,
+          0.9967316389083862,
+          -0.08078376203775406
+        ],
+        [
+          -0.2731730341911316,
+          0.07771114259958267,
+          0.9588208794593811
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "4e8ebc894d95ff566085179997d9f4960867ba63e049ebf733f8fec7d8657a55",
+      "exact_root_local": "a681fcf006ebac6328b8cc47daa4223d3e236766c10d8d398b55da01799b2573",
+      "shared_distal_local": "bce89e004ea6c32bb599c669d9a0193f2e48e79a383f07bd94a8420258e6c310",
+      "exact_source_faces": "ffc6889b272e7b6c469ab28908f2b84831aee14bb02f773d0e80c6610422ce94",
+      "exact_material": "c8b2924bc8b3972df216206820b08070e39f2522e4621657ee9098b1b7e13255"
+    },
+    {
+      "actor": 132,
+      "variant": 3,
+      "source_location": [
+        -1.168792963027954,
+        1.4258064031600952,
+        4.6333770751953125
+      ],
+      "source_basis": [
+        [
+          0.9977561831474304,
+          -0.019631557166576385,
+          -0.06400954723358154
+        ],
+        [
+          -0.0,
+          0.9560459852218628,
+          -0.293216735124588
+        ],
+        [
+          0.06695237755775452,
+          0.29255881905555725,
+          0.9539008140563965
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "fd7d6d67a223f1f16713d20f65daaff89e4bc3c4895567663867f499dc4245d5",
+      "exact_root_local": "905c215952e47f4bd266b8615dcad884275327a37e9aacad5c2a10afd82db2ce",
+      "shared_distal_local": "d1511da35bc8f40ea0408ad081be3584cb5a40b849522e464b920bd635bad094",
+      "exact_source_faces": "d93e81c3de8c4a3ade654eff9e93a01ffc725d54ecba321a44e8967d9409b23f",
+      "exact_material": "91da1cd0bd3ad47bbe760a59c98f1dfa9df6c46c845609a40bb72feffa75a878"
+    },
+    {
+      "actor": 694,
+      "variant": 4,
+      "source_location": [
+        -1.6208627223968506,
+        0.4542524814605713,
+        4.417785167694092
+      ],
+      "source_basis": [
+        [
+          0.9329725503921509,
+          -0.05464032292366028,
+          0.3557761609554291
+        ],
+        [
+          0.0,
+          0.9884111285209656,
+          0.15180079638957977
+        ],
+        [
+          -0.35994753241539,
+          -0.14162597060203552,
+          0.9221604466438293
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "ef641a3c0dd726cfda6022a0d97f1a6d0b9636448970088fefe2c924430005d5",
+      "exact_root_local": "90e00b3cb74796aaad1352583267f65f0a43ae11fcd7d2360fb470915ece2a55",
+      "shared_distal_local": "50f9b908f1a4ccb621683c28384b63eaf7ce41532d90474dd91918f686244847",
+      "exact_source_faces": "f249ab4ba7fa3be4eff0b6236bc762b60eeb8b6588c277f045925e4938c73af9",
+      "exact_material": "9dda42a13c22f15d9b02b062e820612aed38e7e7bb5aded78a5cab4f40261e88"
+    },
+    {
+      "actor": 906,
+      "variant": 4,
+      "source_location": [
+        1.2575749158859253,
+        -0.22140099108219147,
+        4.52256441116333
+      ],
+      "source_basis": [
+        [
+          0.9548784494400024,
+          0.020938266068696976,
+          -0.29625794291496277
+        ],
+        [
+          -0.0,
+          0.9975118041038513,
+          0.07049993425607681
+        ],
+        [
+          0.29699695110321045,
+          -0.0673188716173172,
+          0.9525024890899658
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "625538c87950f07c3c98c73d6946d92b59572f97bcf06df58ac5c744cb8fd9b4",
+      "exact_root_local": "90e00b3cb74796aaad1352583267f65f0a43ae11fcd7d2360fb470915ece2a55",
+      "shared_distal_local": "50f9b908f1a4ccb621683c28384b63eaf7ce41532d90474dd91918f686244847",
+      "exact_source_faces": "f249ab4ba7fa3be4eff0b6236bc762b60eeb8b6588c277f045925e4938c73af9",
+      "exact_material": "9dda42a13c22f15d9b02b062e820612aed38e7e7bb5aded78a5cab4f40261e88"
+    },
+    {
+      "actor": 841,
+      "variant": 2,
+      "source_location": [
+        0.4007711708545685,
+        -0.8037887215614319,
+        4.351487636566162
+      ],
+      "source_basis": [
+        [
+          0.9999976754188538,
+          -0.0005328624974936247,
+          -0.002095759380608797
+        ],
+        [
+          -0.0,
+          0.9691638350486755,
+          -0.24641717970371246
+        ],
+        [
+          0.0021624406799674034,
+          0.2464165985584259,
+          0.9691615700721741
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "af735d363dc078a6a63db035d3fb3ede506df2a65a9843a4bf1ab3dc7c34cc03",
+      "exact_root_local": "4360e0587b85e389dcf9d072eaacfb5a960d0ff1dbd32c8d0cedbab3ef6905a4",
+      "shared_distal_local": "af9e14174df06b6f099e3e292c3848c18d1725c681f09317e8b66da6cc8ee46f",
+      "exact_source_faces": "7a28c2d4b4294f46656b5fa4646e31217185964cd3805773b122ba795d462d3a",
+      "exact_material": "71c7c10b8e7b61b44801d48ab098aed1ea2ad31e79c48e623b8826475feec8dc"
+    },
+    {
+      "actor": 177,
+      "variant": 1,
+      "source_location": [
+        -0.9723302125930786,
+        4.004963397979736,
+        5.622347831726074
+      ],
+      "source_basis": [
+        [
+          0.9986992478370667,
+          0.008535357192158699,
+          0.05026846379041672
+        ],
+        [
+          0.0,
+          0.9858891367912292,
+          -0.16739951074123383
+        ],
+        [
+          -0.05098794400691986,
+          0.16718177497386932,
+          0.9846067428588867
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "26c07a22b91f4e30da15687a11f51eec8b2c021c1c1b34e70b6ab8c11e4d49a1",
+      "exact_root_local": "a681fcf006ebac6328b8cc47daa4223d3e236766c10d8d398b55da01799b2573",
+      "shared_distal_local": "bce89e004ea6c32bb599c669d9a0193f2e48e79a383f07bd94a8420258e6c310",
+      "exact_source_faces": "ffc6889b272e7b6c469ab28908f2b84831aee14bb02f773d0e80c6610422ce94",
+      "exact_material": "c8b2924bc8b3972df216206820b08070e39f2522e4621657ee9098b1b7e13255"
+    },
+    {
+      "actor": 485,
+      "variant": 3,
+      "source_location": [
+        1.812390923500061,
+        -0.26133492588996887,
+        4.584437847137451
+      ],
+      "source_basis": [
+        [
+          0.9724661111831665,
+          -0.008111119270324707,
+          0.2329031080007553
+        ],
+        [
+          0.0,
+          0.9993941187858582,
+          0.0348050557076931
+        ],
+        [
+          -0.23304429650306702,
+          -0.03384673595428467,
+          0.9718769192695618
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "020907af8f21849466814a87678f64c56a54b1fb4c3960aecf2a2e8272bc48cc",
+      "exact_root_local": "905c215952e47f4bd266b8615dcad884275327a37e9aacad5c2a10afd82db2ce",
+      "shared_distal_local": "d1511da35bc8f40ea0408ad081be3584cb5a40b849522e464b920bd635bad094",
+      "exact_source_faces": "d93e81c3de8c4a3ade654eff9e93a01ffc725d54ecba321a44e8967d9409b23f",
+      "exact_material": "91da1cd0bd3ad47bbe760a59c98f1dfa9df6c46c845609a40bb72feffa75a878"
+    },
+    {
+      "actor": 679,
+      "variant": 2,
+      "source_location": [
+        -0.3681919574737549,
+        3.6563754081726074,
+        5.399590969085693
+      ],
+      "source_basis": [
+        [
+          0.9867907166481018,
+          -0.058396581560373306,
+          -0.15110915899276733
+        ],
+        [
+          -0.0,
+          0.9327701330184937,
+          -0.36047178506851196
+        ],
+        [
+          0.16200043261051178,
+          0.3557101786136627,
+          0.920448899269104
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "b95b9e77c22657f0c6513259317f092cbdb28686449ee5af3fc6e109c3ad0c5c",
+      "exact_root_local": "4360e0587b85e389dcf9d072eaacfb5a960d0ff1dbd32c8d0cedbab3ef6905a4",
+      "shared_distal_local": "af9e14174df06b6f099e3e292c3848c18d1725c681f09317e8b66da6cc8ee46f",
+      "exact_source_faces": "7a28c2d4b4294f46656b5fa4646e31217185964cd3805773b122ba795d462d3a",
+      "exact_material": "71c7c10b8e7b61b44801d48ab098aed1ea2ad31e79c48e623b8826475feec8dc"
+    },
+    {
+      "actor": 657,
+      "variant": 0,
+      "source_location": [
+        -1.3473204374313354,
+        2.792775869369507,
+        5.473357200622559
+      ],
+      "source_basis": [
+        [
+          0.9404021501541138,
+          0.008793709799647331,
+          0.33995071053504944
+        ],
+        [
+          0.0,
+          0.9996656179428101,
+          -0.02585895173251629
+        ],
+        [
+          -0.3400644361972809,
+          0.02431781403720379,
+          0.9400876760482788
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "10558f69849d3a9d00f2f1df21d35419cc0ab9b56258130d538886b513ffbe41",
+      "exact_root_local": "a7dff3edd3f94a68677531c683ae9961490b8ec77683639ac99801c28ca17d62",
+      "shared_distal_local": "3ddeb8ac6c928eb19e3487b829316ce46a746c8df1de31d4de6821c37469bb79",
+      "exact_source_faces": "ebf803dc251a790d196e682986e5bdaacf908b60b2ff7aecc2f1354b51ff8bc3",
+      "exact_material": "d823fd541933fbbbb8e5ef4cbf4f4504ef41af5bb6e9f29c3b14bfd78e2775cd"
+    },
+    {
+      "actor": 988,
+      "variant": 4,
+      "source_location": [
+        1.7499312162399292,
+        -2.448465347290039,
+        5.794711112976074
+      ],
+      "source_basis": [
+        [
+          0.9989168047904968,
+          0.014532704837620258,
+          -0.04420440271496773
+        ],
+        [
+          -0.0,
+          0.9499781727790833,
+          0.31231623888015747
+        ],
+        [
+          0.04653201997280121,
+          -0.31197792291641235,
+          0.9489491581916809
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "9e09101b57de805e1d4275ae440dad10ab956ce9f1032f58a3ebff2049fe985f",
+      "exact_root_local": "90e00b3cb74796aaad1352583267f65f0a43ae11fcd7d2360fb470915ece2a55",
+      "shared_distal_local": "50f9b908f1a4ccb621683c28384b63eaf7ce41532d90474dd91918f686244847",
+      "exact_source_faces": "f249ab4ba7fa3be4eff0b6236bc762b60eeb8b6588c277f045925e4938c73af9",
+      "exact_material": "9dda42a13c22f15d9b02b062e820612aed38e7e7bb5aded78a5cab4f40261e88"
+    },
+    {
+      "actor": 991,
+      "variant": 1,
+      "source_location": [
+        1.2232741117477417,
+        -2.5492238998413086,
+        5.659887790679932
+      ],
+      "source_basis": [
+        [
+          0.9990903735160828,
+          0.015047763474285603,
+          -0.03989938646554947
+        ],
+        [
+          -0.0,
+          0.935668408870697,
+          0.3528805375099182
+        ],
+        [
+          0.042642656713724136,
+          -0.35255953669548035,
+          0.9348173141479492
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "90b0601469944a83da301a9b587f445d7127143a1ce02935f802b83f4bf59ea6",
+      "exact_root_local": "a681fcf006ebac6328b8cc47daa4223d3e236766c10d8d398b55da01799b2573",
+      "shared_distal_local": "bce89e004ea6c32bb599c669d9a0193f2e48e79a383f07bd94a8420258e6c310",
+      "exact_source_faces": "ffc6889b272e7b6c469ab28908f2b84831aee14bb02f773d0e80c6610422ce94",
+      "exact_material": "c8b2924bc8b3972df216206820b08070e39f2522e4621657ee9098b1b7e13255"
+    },
+    {
+      "actor": 109,
+      "variant": 3,
+      "source_location": [
+        0.5077904462814331,
+        2.4686172008514404,
+        5.30366325378418
+      ],
+      "source_basis": [
+        [
+          0.9796806573867798,
+          0.025740301236510277,
+          0.19890522956848145
+        ],
+        [
+          0.0,
+          0.991730272769928,
+          -0.12833969295024872
+        ],
+        [
+          -0.20056383311748505,
+          0.1257319152355194,
+          0.9715789556503296
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "b4aacdd70e4dd7ff815323ed4dfe06bbe9caaf0d37b5117763de62e31914a6de",
+      "exact_root_local": "905c215952e47f4bd266b8615dcad884275327a37e9aacad5c2a10afd82db2ce",
+      "shared_distal_local": "d1511da35bc8f40ea0408ad081be3584cb5a40b849522e464b920bd635bad094",
+      "exact_source_faces": "d93e81c3de8c4a3ade654eff9e93a01ffc725d54ecba321a44e8967d9409b23f",
+      "exact_material": "91da1cd0bd3ad47bbe760a59c98f1dfa9df6c46c845609a40bb72feffa75a878"
+    },
+    {
+      "actor": 869,
+      "variant": 5,
+      "source_location": [
+        -1.3719829320907593,
+        -2.0228970050811768,
+        4.698365688323975
+      ],
+      "source_basis": [
+        [
+          0.9748903512954712,
+          0.07389068603515625,
+          -0.2100689858198166
+        ],
+        [
+          -0.0,
+          0.943343997001648,
+          0.3318164050579071
+        ],
+        [
+          0.22268545627593994,
+          -0.3234845995903015,
+          0.9196569323539734
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "949d80c64a9e66e633816086fbd0a9cc2126195b7be595dba0d729cee8b52eb2",
+      "exact_root_local": "8d217a5f0c3fc4fbbb2e8bce327e1603bf19a66d0467e5a789f007d09054d141",
+      "shared_distal_local": "c0748e93b8c1627ae134040c9b035d0ec09a84e2e8468e4a6a0f92165caee4c3",
+      "exact_source_faces": "96b91f81f5af47b4714ad466b2c65f1604b4aca3d9c59167c441d821d21900e2",
+      "exact_material": "b59bda71cb5f93bc7d6896f2dd7b2369ea96dcb0cec611a014ddf22732aedea2"
+    },
+    {
+      "actor": 549,
+      "variant": 5,
+      "source_location": [
+        -0.0784112885594368,
+        2.0383949279785156,
+        4.332727432250977
+      ],
+      "source_basis": [
+        [
+          0.9433369040489197,
+          0.05983901396393776,
+          0.3263966739177704
+        ],
+        [
+          0.0,
+          0.98360675573349,
+          -0.18032677471637726
+        ],
+        [
+          -0.3318365514278412,
+          0.17010889947414398,
+          0.9278725385665894
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "e7ffd6668cd102acc5b30b1e9133b91e4bc23c6186de80c4f8692704ae74e476",
+      "exact_root_local": "8d217a5f0c3fc4fbbb2e8bce327e1603bf19a66d0467e5a789f007d09054d141",
+      "shared_distal_local": "c0748e93b8c1627ae134040c9b035d0ec09a84e2e8468e4a6a0f92165caee4c3",
+      "exact_source_faces": "96b91f81f5af47b4714ad466b2c65f1604b4aca3d9c59167c441d821d21900e2",
+      "exact_material": "b59bda71cb5f93bc7d6896f2dd7b2369ea96dcb0cec611a014ddf22732aedea2"
+    },
+    {
+      "actor": 674,
+      "variant": 4,
+      "source_location": [
+        -0.9524403214454651,
+        3.868830680847168,
+        5.561448097229004
+      ],
+      "source_basis": [
+        [
+          0.9287536144256592,
+          0.04657650366425514,
+          0.3677598834037781
+        ],
+        [
+          0.0,
+          0.9920752048492432,
+          -0.12564554810523987
+        ],
+        [
+          -0.37069758772850037,
+          0.11669375747442245,
+          0.9213934540748596
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "1af0994aa141ecf25c3659f26d3edd7ba8bcc3d771dce4f3dc5394b5547d7392",
+      "exact_root_local": "90e00b3cb74796aaad1352583267f65f0a43ae11fcd7d2360fb470915ece2a55",
+      "shared_distal_local": "50f9b908f1a4ccb621683c28384b63eaf7ce41532d90474dd91918f686244847",
+      "exact_source_faces": "f249ab4ba7fa3be4eff0b6236bc762b60eeb8b6588c277f045925e4938c73af9",
+      "exact_material": "9dda42a13c22f15d9b02b062e820612aed38e7e7bb5aded78a5cab4f40261e88"
+    },
+    {
+      "actor": 217,
+      "variant": 1,
+      "source_location": [
+        -2.7418394088745117,
+        1.819696307182312,
+        5.057811260223389
+      ],
+      "source_basis": [
+        [
+          0.9782095551490784,
+          0.013995823450386524,
+          0.20714765787124634
+        ],
+        [
+          0.0,
+          0.9977253079414368,
+          -0.06741078943014145
+        ],
+        [
+          -0.20761992037296295,
+          0.06594187766313553,
+          0.9759844541549683
+        ]
+      ],
+      "root_ratio": 0.9320752136075535,
+      "exact_world": "96106cc2ceca84b466cdab923868940f8f6992af58f627d75e900efcc4176751",
+      "exact_root_local": "4b896e42097e2c507de5d631d11231748a56e2453ac74770341dd64c3be19496",
+      "shared_distal_local": "bce89e004ea6c32bb599c669d9a0193f2e48e79a383f07bd94a8420258e6c310",
+      "exact_source_faces": "ffc6889b272e7b6c469ab28908f2b84831aee14bb02f773d0e80c6610422ce94",
+      "exact_material": "c8b2924bc8b3972df216206820b08070e39f2522e4621657ee9098b1b7e13255"
+    },
+    {
+      "actor": 981,
+      "variant": 3,
+      "source_location": [
+        1.1611868143081665,
+        -2.5294387340545654,
+        5.8374433517456055
+      ],
+      "source_basis": [
+        [
+          0.9560995101928711,
+          -0.0284296665340662,
+          0.291659951210022
+        ],
+        [
+          0.0,
+          0.9952828884124756,
+          0.09701558947563171
+        ],
+        [
+          -0.29304227232933044,
+          -0.09275655448436737,
+          0.9515894651412964
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "9ff8e958b6d40d0e2699c725242c236acf3d459049e32999deae3989ac20a87c",
+      "exact_root_local": "905c215952e47f4bd266b8615dcad884275327a37e9aacad5c2a10afd82db2ce",
+      "shared_distal_local": "d1511da35bc8f40ea0408ad081be3584cb5a40b849522e464b920bd635bad094",
+      "exact_source_faces": "d93e81c3de8c4a3ade654eff9e93a01ffc725d54ecba321a44e8967d9409b23f",
+      "exact_material": "91da1cd0bd3ad47bbe760a59c98f1dfa9df6c46c845609a40bb72feffa75a878"
+    },
+    {
+      "actor": 626,
+      "variant": 3,
+      "source_location": [
+        -0.5651172399520874,
+        2.4724206924438477,
+        4.622374057769775
+      ],
+      "source_basis": [
+        [
+          0.9709556698799133,
+          0.03548618406057358,
+          0.23661333322525024
+        ],
+        [
+          0.0,
+          0.9889399409294128,
+          -0.1483166664838791
+        ],
+        [
+          -0.23925957083702087,
+          0.14400890469551086,
+          0.9602168202400208
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "16f7c53448d957ba44089c81f82d865ec7238dc60150c6bbd2d1275c5e465a96",
+      "exact_root_local": "905c215952e47f4bd266b8615dcad884275327a37e9aacad5c2a10afd82db2ce",
+      "shared_distal_local": "d1511da35bc8f40ea0408ad081be3584cb5a40b849522e464b920bd635bad094",
+      "exact_source_faces": "d93e81c3de8c4a3ade654eff9e93a01ffc725d54ecba321a44e8967d9409b23f",
+      "exact_material": "91da1cd0bd3ad47bbe760a59c98f1dfa9df6c46c845609a40bb72feffa75a878"
+    },
+    {
+      "actor": 886,
+      "variant": 2,
+      "source_location": [
+        0.3983232378959656,
+        -2.1624138355255127,
+        4.919240951538086
+      ],
+      "source_basis": [
+        [
+          0.9908555150032043,
+          -0.026045795530080795,
+          0.1323896050453186
+        ],
+        [
+          0.0,
+          0.9811917543411255,
+          0.19303569197654724
+        ],
+        [
+          -0.13492736220359802,
+          -0.19127047061920166,
+          0.9722192287445068
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "7d5c5fbe64d3ad69bd4d4485efe72986438b96195ef6af27b927504c5eb43170",
+      "exact_root_local": "4360e0587b85e389dcf9d072eaacfb5a960d0ff1dbd32c8d0cedbab3ef6905a4",
+      "shared_distal_local": "af9e14174df06b6f099e3e292c3848c18d1725c681f09317e8b66da6cc8ee46f",
+      "exact_source_faces": "7a28c2d4b4294f46656b5fa4646e31217185964cd3805773b122ba795d462d3a",
+      "exact_material": "71c7c10b8e7b61b44801d48ab098aed1ea2ad31e79c48e623b8826475feec8dc"
+    },
+    {
+      "actor": 877,
+      "variant": 0,
+      "source_location": [
+        0.07043113559484482,
+        -2.03580379486084,
+        4.775114059448242
+      ],
+      "source_basis": [
+        [
+          0.9622427821159363,
+          0.06570297479629517,
+          -0.26414379477500916
+        ],
+        [
+          -0.0,
+          0.9704296588897705,
+          0.2413841187953949
+        ],
+        [
+          0.2721926271915436,
+          -0.23227012157440186,
+          0.9337889552116394
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "3b660d3de68f3417213be946f53c8c466c78091ab477b1d2910a4e33b5d1171f",
+      "exact_root_local": "a7dff3edd3f94a68677531c683ae9961490b8ec77683639ac99801c28ca17d62",
+      "shared_distal_local": "3ddeb8ac6c928eb19e3487b829316ce46a746c8df1de31d4de6821c37469bb79",
+      "exact_source_faces": "ebf803dc251a790d196e682986e5bdaacf908b60b2ff7aecc2f1354b51ff8bc3",
+      "exact_material": "d823fd541933fbbbb8e5ef4cbf4f4504ef41af5bb6e9f29c3b14bfd78e2775cd"
+    },
+    {
+      "actor": 567,
+      "variant": 5,
+      "source_location": [
+        1.162750482559204,
+        1.5816105604171753,
+        4.810966491699219
+      ],
+      "source_basis": [
+        [
+          0.9977850914001465,
+          0.016884420067071915,
+          0.06434110552072525
+        ],
+        [
+          0.0,
+          0.967249870300293,
+          -0.2538261115550995
+        ],
+        [
+          -0.06651963293552399,
+          0.253263920545578,
+          0.9651075005531311
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "84bfddef514ce3452f713e26e870af3303b5a83eb832f18ae41b625324d4624c",
+      "exact_root_local": "8d217a5f0c3fc4fbbb2e8bce327e1603bf19a66d0467e5a789f007d09054d141",
+      "shared_distal_local": "c0748e93b8c1627ae134040c9b035d0ec09a84e2e8468e4a6a0f92165caee4c3",
+      "exact_source_faces": "96b91f81f5af47b4714ad466b2c65f1604b4aca3d9c59167c441d821d21900e2",
+      "exact_material": "b59bda71cb5f93bc7d6896f2dd7b2369ea96dcb0cec611a014ddf22732aedea2"
+    },
+    {
+      "actor": 584,
+      "variant": 5,
+      "source_location": [
+        -0.13054591417312622,
+        1.922394037246704,
+        5.529793739318848
+      ],
+      "source_basis": [
+        [
+          0.9542834162712097,
+          0.03369852527976036,
+          0.2969974875450134
+        ],
+        [
+          0.0,
+          0.9936244487762451,
+          -0.11274061352014542
+        ],
+        [
+          -0.2989031672477722,
+          0.10758649557828903,
+          0.9481993913650513
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "1275bbceb6f035583d72ef4701b3faf67ceeec3e79ba0351bf1108e0b4407e47",
+      "exact_root_local": "8d217a5f0c3fc4fbbb2e8bce327e1603bf19a66d0467e5a789f007d09054d141",
+      "shared_distal_local": "c0748e93b8c1627ae134040c9b035d0ec09a84e2e8468e4a6a0f92165caee4c3",
+      "exact_source_faces": "96b91f81f5af47b4714ad466b2c65f1604b4aca3d9c59167c441d821d21900e2",
+      "exact_material": "b59bda71cb5f93bc7d6896f2dd7b2369ea96dcb0cec611a014ddf22732aedea2"
+    },
+    {
+      "actor": 667,
+      "variant": 3,
+      "source_location": [
+        -1.4497687816619873,
+        3.0631227493286133,
+        5.49151611328125
+      ],
+      "source_basis": [
+        [
+          0.9329580068588257,
+          -0.09659618139266968,
+          0.3467831611633301
+        ],
+        [
+          0.0,
+          0.9633260369300842,
+          0.26833370327949524
+        ],
+        [
+          -0.35998526215553284,
+          -0.25034406781196594,
+          0.8987427353858948
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "579601b2fcd29ced192854fe230903252814d4acb261ef1ddc4fe1195b95cc3c",
+      "exact_root_local": "905c215952e47f4bd266b8615dcad884275327a37e9aacad5c2a10afd82db2ce",
+      "shared_distal_local": "d1511da35bc8f40ea0408ad081be3584cb5a40b849522e464b920bd635bad094",
+      "exact_source_faces": "d93e81c3de8c4a3ade654eff9e93a01ffc725d54ecba321a44e8967d9409b23f",
+      "exact_material": "91da1cd0bd3ad47bbe760a59c98f1dfa9df6c46c845609a40bb72feffa75a878"
+    },
+    {
+      "actor": 181,
+      "variant": 0,
+      "source_location": [
+        -0.25228598713874817,
+        3.6445794105529785,
+        5.430676460266113
+      ],
+      "source_basis": [
+        [
+          0.9935821294784546,
+          1.8590335457702167e-05,
+          -0.11311274766921997
+        ],
+        [
+          -0.0,
+          1.0,
+          0.00016435225552413613
+        ],
+        [
+          0.11311274766921997,
+          -0.00016329747450072318,
+          0.9935821294784546
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "23160f32cce0979dad4ae0d52abe1732c96a27b83a09fb22792f4c2a6e37a7bd",
+      "exact_root_local": "a7dff3edd3f94a68677531c683ae9961490b8ec77683639ac99801c28ca17d62",
+      "shared_distal_local": "3ddeb8ac6c928eb19e3487b829316ce46a746c8df1de31d4de6821c37469bb79",
+      "exact_source_faces": "ebf803dc251a790d196e682986e5bdaacf908b60b2ff7aecc2f1354b51ff8bc3",
+      "exact_material": "d823fd541933fbbbb8e5ef4cbf4f4504ef41af5bb6e9f29c3b14bfd78e2775cd"
+    },
+    {
+      "actor": 434,
+      "variant": 0,
+      "source_location": [
+        0.6975634098052979,
+        -2.151367425918579,
+        5.1683573722839355
+      ],
+      "source_basis": [
+        [
+          0.9724188446998596,
+          0.06564763933420181,
+          0.22381249070167542
+        ],
+        [
+          0.0,
+          0.9595736265182495,
+          -0.28145766258239746
+        ],
+        [
+          -0.23324160277843475,
+          0.2736947238445282,
+          0.9331074953079224
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "12739ff0cea62f2a2626b6718f2dd1a7abd287d656143ccb9790a3869f4d814e",
+      "exact_root_local": "a7dff3edd3f94a68677531c683ae9961490b8ec77683639ac99801c28ca17d62",
+      "shared_distal_local": "3ddeb8ac6c928eb19e3487b829316ce46a746c8df1de31d4de6821c37469bb79",
+      "exact_source_faces": "ebf803dc251a790d196e682986e5bdaacf908b60b2ff7aecc2f1354b51ff8bc3",
+      "exact_material": "d823fd541933fbbbb8e5ef4cbf4f4504ef41af5bb6e9f29c3b14bfd78e2775cd"
+    },
+    {
+      "actor": 71,
+      "variant": 4,
+      "source_location": [
+        -0.6721224188804626,
+        1.2452784776687622,
+        4.676648139953613
+      ],
+      "source_basis": [
+        [
+          0.9833453297615051,
+          -0.014166254550218582,
+          0.18119403719902039
+        ],
+        [
+          0.0,
+          0.9969576597213745,
+          0.07794492691755295
+        ],
+        [
+          -0.1817469745874405,
+          -0.07664678245782852,
+          0.9803536534309387
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "eb36b0d80b9ea98ec67f3bcb24540962962855eb70f2c713b6be8e593254168a",
+      "exact_root_local": "90e00b3cb74796aaad1352583267f65f0a43ae11fcd7d2360fb470915ece2a55",
+      "shared_distal_local": "50f9b908f1a4ccb621683c28384b63eaf7ce41532d90474dd91918f686244847",
+      "exact_source_faces": "f249ab4ba7fa3be4eff0b6236bc762b60eeb8b6588c277f045925e4938c73af9",
+      "exact_material": "9dda42a13c22f15d9b02b062e820612aed38e7e7bb5aded78a5cab4f40261e88"
+    },
+    {
+      "actor": 976,
+      "variant": 1,
+      "source_location": [
+        1.6251224279403687,
+        -2.2682149410247803,
+        5.4079084396362305
+      ],
+      "source_basis": [
+        [
+          0.9906185865402222,
+          0.012416457757353783,
+          -0.13609041273593903
+        ],
+        [
+          -0.0,
+          0.9958637356758118,
+          0.09085945039987564
+        ],
+        [
+          0.13665565848350525,
+          -0.09000706672668457,
+          0.9865211248397827
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "35b88b8414b283fb2c0a0129e5632c4944e0dd5141518682060a86b948d3fdb4",
+      "exact_root_local": "a681fcf006ebac6328b8cc47daa4223d3e236766c10d8d398b55da01799b2573",
+      "shared_distal_local": "bce89e004ea6c32bb599c669d9a0193f2e48e79a383f07bd94a8420258e6c310",
+      "exact_source_faces": "ffc6889b272e7b6c469ab28908f2b84831aee14bb02f773d0e80c6610422ce94",
+      "exact_material": "c8b2924bc8b3972df216206820b08070e39f2522e4621657ee9098b1b7e13255"
+    },
+    {
+      "actor": 401,
+      "variant": 1,
+      "source_location": [
+        1.2822365760803223,
+        -0.939095675945282,
+        4.785581588745117
+      ],
+      "source_basis": [
+        [
+          0.9973137378692627,
+          0.016724789515137672,
+          -0.07131332904100418
+        ],
+        [
+          -0.0,
+          0.9735837578773499,
+          0.22833013534545898
+        ],
+        [
+          0.07324827462434769,
+          -0.22771678864955902,
+          0.97096848487854
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "a740c90408b2d1b5486b705868c30eb19f3ce8ea3d0ac804456de00bc753928b",
+      "exact_root_local": "a681fcf006ebac6328b8cc47daa4223d3e236766c10d8d398b55da01799b2573",
+      "shared_distal_local": "bce89e004ea6c32bb599c669d9a0193f2e48e79a383f07bd94a8420258e6c310",
+      "exact_source_faces": "ffc6889b272e7b6c469ab28908f2b84831aee14bb02f773d0e80c6610422ce94",
+      "exact_material": "c8b2924bc8b3972df216206820b08070e39f2522e4621657ee9098b1b7e13255"
+    },
+    {
+      "actor": 610,
+      "variant": 5,
+      "source_location": [
+        -0.841352641582489,
+        1.0408635139465332,
+        4.55834436416626
+      ],
+      "source_basis": [
+        [
+          0.9307306408882141,
+          -0.03654605522751808,
+          0.36387473344802856
+        ],
+        [
+          0.0,
+          0.9949941635131836,
+          0.09993304312229156
+        ],
+        [
+          -0.3657054007053375,
+          -0.09301074594259262,
+          0.9260715842247009
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "43eca684ce30bef60a7d0541602da9ce95640d27361e7e5c16581c759d19c160",
+      "exact_root_local": "8d217a5f0c3fc4fbbb2e8bce327e1603bf19a66d0467e5a789f007d09054d141",
+      "shared_distal_local": "c0748e93b8c1627ae134040c9b035d0ec09a84e2e8468e4a6a0f92165caee4c3",
+      "exact_source_faces": "96b91f81f5af47b4714ad466b2c65f1604b4aca3d9c59167c441d821d21900e2",
+      "exact_material": "b59bda71cb5f93bc7d6896f2dd7b2369ea96dcb0cec611a014ddf22732aedea2"
+    },
+    {
+      "actor": 600,
+      "variant": 1,
+      "source_location": [
+        0.47029057145118713,
+        2.673342227935791,
+        5.5508809089660645
+      ],
+      "source_basis": [
+        [
+          0.9523239135742188,
+          0.023285867646336555,
+          0.30419886112213135
+        ],
+        [
+          0.0,
+          0.9970830082893372,
+          -0.07632488757371902
+        ],
+        [
+          -0.3050887882709503,
+          0.07268601655960083,
+          0.9495459794998169
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "bd1e873ff5a6a6dd96ec60ffb575b4c15cbbf9c1101e895e712d69d919014298",
+      "exact_root_local": "a681fcf006ebac6328b8cc47daa4223d3e236766c10d8d398b55da01799b2573",
+      "shared_distal_local": "bce89e004ea6c32bb599c669d9a0193f2e48e79a383f07bd94a8420258e6c310",
+      "exact_source_faces": "ffc6889b272e7b6c469ab28908f2b84831aee14bb02f773d0e80c6610422ce94",
+      "exact_material": "c8b2924bc8b3972df216206820b08070e39f2522e4621657ee9098b1b7e13255"
+    },
+    {
+      "actor": 943,
+      "variant": 5,
+      "source_location": [
+        0.6880175471305847,
+        -1.729248285293579,
+        4.670132637023926
+      ],
+      "source_basis": [
+        [
+          0.978894829750061,
+          -0.054098233580589294,
+          0.1970742791891098
+        ],
+        [
+          0.0,
+          0.9643268585205078,
+          0.2647143006324768
+        ],
+        [
+          -0.204364612698555,
+          -0.2591274678707123,
+          0.9439746141433716
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "077ed9650ac4128fdbb94a0dd4592d75bd4823d2d93f2fe3fcf77282a2a121f9",
+      "exact_root_local": "8d217a5f0c3fc4fbbb2e8bce327e1603bf19a66d0467e5a789f007d09054d141",
+      "shared_distal_local": "c0748e93b8c1627ae134040c9b035d0ec09a84e2e8468e4a6a0f92165caee4c3",
+      "exact_source_faces": "96b91f81f5af47b4714ad466b2c65f1604b4aca3d9c59167c441d821d21900e2",
+      "exact_material": "b59bda71cb5f93bc7d6896f2dd7b2369ea96dcb0cec611a014ddf22732aedea2"
+    },
+    {
+      "actor": 921,
+      "variant": 4,
+      "source_location": [
+        1.288956880569458,
+        -0.8574099540710449,
+        4.738336563110352
+      ],
+      "source_basis": [
+        [
+          0.9357938766479492,
+          0.08489267528057098,
+          -0.3421740233898163
+        ],
+        [
+          -0.0,
+          0.9705753326416016,
+          0.2407977432012558
+        ],
+        [
+          0.35254761576652527,
+          -0.22533705830574036,
+          0.9082584381103516
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "8d95dd6a66fd54644a7a490b5c71562b100409d3856c1deae18ce68c8cfb35c7",
+      "exact_root_local": "90e00b3cb74796aaad1352583267f65f0a43ae11fcd7d2360fb470915ece2a55",
+      "shared_distal_local": "50f9b908f1a4ccb621683c28384b63eaf7ce41532d90474dd91918f686244847",
+      "exact_source_faces": "f249ab4ba7fa3be4eff0b6236bc762b60eeb8b6588c277f045925e4938c73af9",
+      "exact_material": "9dda42a13c22f15d9b02b062e820612aed38e7e7bb5aded78a5cab4f40261e88"
+    },
+    {
+      "actor": 337,
+      "variant": 1,
+      "source_location": [
+        -1.2343275547027588,
+        -1.4647562503814697,
+        4.675931930541992
+      ],
+      "source_basis": [
+        [
+          0.9745062589645386,
+          0.01819789595901966,
+          0.2236211746931076
+        ],
+        [
+          0.0,
+          0.996705174446106,
+          -0.08111010491847992
+        ],
+        [
+          -0.2243604063987732,
+          0.07904230803251266,
+          0.9712953567504883
+        ]
+      ],
+      "root_ratio": 0.8224710082206675,
+      "exact_world": "4ab38601e344135acc4e962b744503fba982e7a019a9f1793ea8dbd0709f6ddc",
+      "exact_root_local": "8671948f935dbc10ca09ffe1a55fa4e5f46c77c4cc6e1b5c6e294452e62e39d5",
+      "shared_distal_local": "bce89e004ea6c32bb599c669d9a0193f2e48e79a383f07bd94a8420258e6c310",
+      "exact_source_faces": "ffc6889b272e7b6c469ab28908f2b84831aee14bb02f773d0e80c6610422ce94",
+      "exact_material": "c8b2924bc8b3972df216206820b08070e39f2522e4621657ee9098b1b7e13255"
+    },
+    {
+      "actor": 409,
+      "variant": 1,
+      "source_location": [
+        0.8394704461097717,
+        -1.6561005115509033,
+        4.793138027191162
+      ],
+      "source_basis": [
+        [
+          0.9480438828468323,
+          -0.07164492458105087,
+          0.30996742844581604
+        ],
+        [
+          0.0,
+          0.9743126630783081,
+          0.2251996397972107
+        ],
+        [
+          -0.31813961267471313,
+          -0.21349914371967316,
+          0.9236911535263062
+        ]
+      ],
+      "root_ratio": 1.0,
+      "exact_world": "9e90fa3c460d807fdeccf3c533030bf9125639ca233b3851fab49cc43241f52c",
+      "exact_root_local": "a681fcf006ebac6328b8cc47daa4223d3e236766c10d8d398b55da01799b2573",
+      "shared_distal_local": "bce89e004ea6c32bb599c669d9a0193f2e48e79a383f07bd94a8420258e6c310",
+      "exact_source_faces": "ffc6889b272e7b6c469ab28908f2b84831aee14bb02f773d0e80c6610422ce94",
+      "exact_material": "c8b2924bc8b3972df216206820b08070e39f2522e4621657ee9098b1b7e13255"
+    }
+  ]
+}

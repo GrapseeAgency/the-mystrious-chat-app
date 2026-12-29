@@ -1,0 +1,519 @@
+{
+  "actual_actor": {
+    "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+    "name": "leaf-2186",
+    "old_world": "cb3303fa45058b213def0c4b388826d96daa2908feafda33b93a0064e3aba8e5",
+    "world_sha256": "cb3303fa45058b213def0c4b388826d96daa2908feafda33b93a0064e3aba8e5"
+  },
+  "actual_correction": {
+    "actual_hinge_axis": [
+      0.06142159692322515,
+      -0.8678122830137611,
+      -0.49308136132066954
+    ],
+    "actual_parent_only_ray_bearing_rad": -0.35000000000000003,
+    "actual_parent_only_ray_root_center": [
+      0.5345578831443686,
+      -0.20713577223157284,
+      1.2804138950242054
+    ],
+    "actual_source_tangent": [
+      0.6771843916840202,
+      -0.2663611819273539,
+      0.6859103588821257
+    ],
+    "actual_surface_normal": [
+      -0.710841265923388,
+      -0.3848264352694887,
+      0.5887387445872858
+    ],
+    "hold": "No finite anatomically oriented intact petiole at actual parent-only seat cleared previous strict mixed-collar predicate; original source preserved",
+    "original_axis": 7,
+    "original_birth": 148,
+    "original_root_center": [
+      0.535318894213763,
+      -0.20979678546329064,
+      1.278629207809957
+    ],
+    "original_scale": 1.0,
+    "original_station": 0.63,
+    "trajectory": [
+      {
+        "actual_forbidden": [
+          3,
+          3
+        ],
+        "actual_intended": [
+          13,
+          11
+        ],
+        "angle_rad": 0.05
+      },
+      {
+        "actual_forbidden": [
+          3,
+          3
+        ],
+        "actual_intended": [
+          13,
+          11
+        ],
+        "angle_rad": -0.05
+      },
+      {
+        "actual_forbidden": [
+          3,
+          3
+        ],
+        "actual_intended": [
+          13,
+          11
+        ],
+        "angle_rad": 0.1
+      },
+      {
+        "actual_forbidden": [
+          3,
+          4
+        ],
+        "actual_intended": [
+          13,
+          10
+        ],
+        "angle_rad": -0.1
+      },
+      {
+        "actual_forbidden": [
+          3,
+          3
+        ],
+        "actual_intended": [
+          13,
+          11
+        ],
+        "angle_rad": 0.15000000000000002
+      },
+      {
+        "actual_forbidden": [
+          3,
+          4
+        ],
+        "actual_intended": [
+          13,
+          10
+        ],
+        "angle_rad": -0.15000000000000002
+      },
+      {
+        "actual_forbidden": [
+          3,
+          3
+        ],
+        "actual_intended": [
+          13,
+          11
+        ],
+        "angle_rad": 0.2
+      },
+      {
+        "actual_forbidden": [
+          3,
+          4
+        ],
+        "actual_intended": [
+          13,
+          10
+        ],
+        "angle_rad": -0.2
+      },
+      {
+        "actual_forbidden": [
+          3,
+          3
+        ],
+        "actual_intended": [
+          13,
+          11
+        ],
+        "angle_rad": 0.25
+      },
+      {
+        "actual_forbidden": [
+          3,
+          4
+        ],
+        "actual_intended": [
+          15,
+          12
+        ],
+        "angle_rad": -0.25
+      },
+      {
+        "actual_forbidden": [
+          3,
+          3
+        ],
+        "actual_intended": [
+          13,
+          11
+        ],
+        "angle_rad": 0.30000000000000004
+      },
+      {
+        "actual_forbidden": [
+          3,
+          6
+        ],
+        "actual_intended": [
+          16,
+          14
+        ],
+        "angle_rad": -0.30000000000000004
+      },
+      {
+        "actual_forbidden": [
+          3,
+          3
+        ],
+        "actual_intended": [
+          13,
+          11
+        ],
+        "angle_rad": 0.35000000000000003
+      },
+      {
+        "actual_forbidden": [
+          7,
+          6
+        ],
+        "actual_intended": [
+          17,
+          14
+        ],
+        "angle_rad": -0.35000000000000003
+      },
+      {
+        "actual_forbidden": [
+          3,
+          3
+        ],
+        "actual_intended": [
+          13,
+          11
+        ],
+        "angle_rad": 0.4
+      },
+      {
+        "actual_forbidden": [
+          5,
+          6
+        ],
+        "actual_intended": [
+          17,
+          14
+        ],
+        "angle_rad": -0.4
+      },
+      {
+        "actual_forbidden": [
+          3,
+          3
+        ],
+        "actual_intended": [
+          13,
+          11
+        ],
+        "angle_rad": 0.45
+      },
+      {
+        "actual_forbidden": [
+          5,
+          5
+        ],
+        "actual_intended": [
+          19,
+          17
+        ],
+        "angle_rad": -0.45
+      },
+      {
+        "actual_forbidden": [
+          3,
+          3
+        ],
+        "actual_intended": [
+          13,
+          11
+        ],
+        "angle_rad": 0.5
+      },
+      {
+        "actual_forbidden": [
+          5,
+          5
+        ],
+        "actual_intended": [
+          19,
+          17
+        ],
+        "angle_rad": -0.5
+      },
+      {
+        "actual_forbidden": [
+          3,
+          3
+        ],
+        "actual_intended": [
+          13,
+          11
+        ],
+        "angle_rad": 0.55
+      },
+      {
+        "actual_forbidden": [
+          4,
+          4
+        ],
+        "actual_intended": [
+          20,
+          18
+        ],
+        "angle_rad": -0.55
+      },
+      {
+        "actual_forbidden": [
+          3,
+          3
+        ],
+        "actual_intended": [
+          13,
+          11
+        ],
+        "angle_rad": 0.6000000000000001
+      },
+      {
+        "actual_forbidden": [
+          6,
+          4
+        ],
+        "actual_intended": [
+          20,
+          18
+        ],
+        "angle_rad": -0.6000000000000001
+      },
+      {
+        "actual_forbidden": [
+          3,
+          3
+        ],
+        "actual_intended": [
+          13,
+          11
+        ],
+        "angle_rad": 0.65
+      },
+      {
+        "actual_forbidden": [
+          5,
+          4
+        ],
+        "actual_intended": [
+          21,
+          20
+        ],
+        "angle_rad": -0.65
+      },
+      {
+        "actual_forbidden": [
+          3,
+          3
+        ],
+        "actual_intended": [
+          13,
+          11
+        ],
+        "angle_rad": 0.7000000000000001
+      },
+      {
+        "actual_forbidden": [
+          4,
+          4
+        ],
+        "actual_intended": [
+          22,
+          20
+        ],
+        "angle_rad": -0.7000000000000001
+      }
+    ]
+  },
+  "checks": [
+    {
+      "actual_forbidden_sample": [
+        [
+          0,
+          32895,
+          [
+            0,
+            1,
+            7
+          ]
+        ],
+        [
+          1,
+          32895,
+          [
+            0,
+            7,
+            6
+          ]
+        ],
+        [
+          2,
+          32896,
+          [
+            1,
+            2,
+            8
+          ]
+        ],
+        [
+          2,
+          32895,
+          [
+            1,
+            2,
+            8
+          ]
+        ],
+        [
+          2,
+          32897,
+          [
+            1,
+            2,
+            8
+          ]
+        ],
+        [
+          3,
+          32895,
+          [
+            1,
+            8,
+            7
+          ]
+        ],
+        [
+          4,
+          32897,
+          [
+            2,
+            3,
+            9
+          ]
+        ],
+        [
+          5,
+          32897,
+          [
+            2,
+            9,
+            8
+          ]
+        ]
+      ],
+      "actual_forbidden_wood": 16,
+      "actual_intended_root": 0,
+      "actual_peer_contacts": {},
+      "diagonal": 0,
+      "pass_local": false
+    },
+    {
+      "actual_forbidden_sample": [
+        [
+          0,
+          32895,
+          [
+            0,
+            1,
+            6
+          ]
+        ],
+        [
+          1,
+          32895,
+          [
+            1,
+            7,
+            6
+          ]
+        ],
+        [
+          2,
+          32895,
+          [
+            1,
+            2,
+            7
+          ]
+        ],
+        [
+          3,
+          32896,
+          [
+            2,
+            8,
+            7
+          ]
+        ],
+        [
+          3,
+          32895,
+          [
+            2,
+            8,
+            7
+          ]
+        ],
+        [
+          3,
+          32897,
+          [
+            2,
+            8,
+            7
+          ]
+        ],
+        [
+          4,
+          32897,
+          [
+            2,
+            3,
+            8
+          ]
+        ],
+        [
+          5,
+          32897,
+          [
+            3,
+            9,
+            8
+          ]
+        ]
+      ],
+      "actual_forbidden_wood": 16,
+      "actual_intended_root": 0,
+      "actual_peer_contacts": {},
+      "diagonal": 1,
+      "pass_local": false
+    }
+  ],
+  "faces_sha256": "bae1ca8907e0deb9f6c2cc3632f2972389afea61f643996e3d595ad4ce8ef1e3",
+  "pass_local": false,
+  "scope": "True current pure parent7 material seat then finite biological whole neck hinge, actual original full prior185 peers both diagonals, source shape intact and clocks unchanged. No native/life or art claim.",
+  "world_sha256": "abb127fb301db40301f90fa030d262d756bde51444ceb820c5cc59a0d35a3877"
+}

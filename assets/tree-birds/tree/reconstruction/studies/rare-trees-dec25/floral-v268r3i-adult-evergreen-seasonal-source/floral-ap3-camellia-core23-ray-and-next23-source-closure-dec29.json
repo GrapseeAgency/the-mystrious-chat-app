@@ -1,0 +1,35 @@
+{
+  "files": [
+    {
+      "bytes": 8224,
+      "path": "audit_floral_ap3_camellia_core23_leaf2186_actual_material_ray_dec29.py",
+      "sha256": "fbcf0138e4ead490ac10d120388c30a46f56e299f2450e402b9c7aba29a6c7ae"
+    },
+    {
+      "bytes": 37079,
+      "path": "floral-ap3-camellia-core23-leaf2186-actual-material-ray-dec29-proof.json",
+      "sha256": "340f7dadeefc19b6ceeaa3dd190a53e4e7f5228ac2bb520dfece1ef88678c7c7"
+    },
+    {
+      "bytes": 3301,
+      "path": "floral_ap3_camellia_typed_core_pioneer_group2_compact_dec29.py",
+      "sha256": "4194e51c0129cf45cc1f9dc057a9b4646fbf233b7e6594b7b906fb92bacceecf"
+    },
+    {
+      "bytes": 3951,
+      "path": "audit_floral_ap3_camellia_typed_core_pioneer_group2_compact_dec29.py",
+      "sha256": "e85ed3d01c8faf51faf3853690e38cc8dc1b34e215310e755acd8259269f84f8"
+    },
+    {
+      "bytes": 39165,
+      "path": "floral-ap3-camellia-typed-core-pioneer-group2-compact-dec29-proof.json",
+      "sha256": "c81e547d4b89475ae7f4a53a0e6e2e3a3c6910897fbeba4c5c4f0466d1cef3fa"
+    },
+    {
+      "bytes": 1677,
+      "path": "floral-ap3-camellia-core23-living-contacts-source-closure-dec29.json",
+      "sha256": "5b5c8b5cb6991e6a6d86e7422703119e77bcc07eb652ccb6e0b184e556ec5826"
+    }
+  ],
+  "scope": "Actual leaf2186 current material ray remains held: at original bearing true mixed collar extends farther, two parent-only finite rotated rays still collide at neck. Original unchanged. Independent seven additional actual core axes23: 22 qualified against full wood and prior163 including held2186 and all new peers; leaf2397 hold retained. No full assembly or optical/native acceptance."
+}

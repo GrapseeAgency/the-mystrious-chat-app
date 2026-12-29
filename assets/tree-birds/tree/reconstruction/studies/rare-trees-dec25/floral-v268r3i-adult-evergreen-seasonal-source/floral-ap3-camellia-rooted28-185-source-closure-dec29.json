@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "bytes": 1669,
+      "path": "floral-ap3-camellia-rooted28-184-and-leaf2397-source-closure-dec29.json",
+      "sha256": "c0ebbb5049469b42c5576600173c04ada55223f8206e3afc01305a551dfc1ac6"
+    },
+    {
+      "bytes": 6337,
+      "path": "audit_floral_ap3_camellia_core46_leaf2186_neck_hinge_dec29.py",
+      "sha256": "551b6f084633f34aa3614bdf34b98386743923eb8b5c8197167c743a3eb637f1"
+    },
+    {
+      "bytes": 9119,
+      "path": "floral-ap3-camellia-core46-leaf2186-neck-hinge-dec29-proof.json",
+      "sha256": "40cea93e9a5ea52a29f845249e9b44badc90fbc7f9877c32bfb4e7b69662df1f"
+    },
+    {
+      "bytes": 3163,
+      "path": "floral_ap3_camellia_rooted28_185_material_dec29.py",
+      "sha256": "63bfa1e771e6c4f6d145068115b9aa8ae15f1d33d1c3a88ec0e8f99c525f36de"
+    },
+    {
+      "bytes": 256860,
+      "path": "floral-ap3-camellia-rooted28-185-material-dec29-proof.json",
+      "sha256": "7a27cc881c888c4adcb287d1a223be1abcf4479acbfb5e9f5ba917730d5f849b"
+    },
+    {
+      "bytes": 3392,
+      "path": "audit_floral_ap3_camellia_rooted28_185_composition_dec29.py",
+      "sha256": "740bc84278e34bb7e70abe9616bf848a5e290b5818e5d76d826d97edb7f43309"
+    },
+    {
+      "bytes": 60419,
+      "path": "floral-ap3-camellia-rooted28-185-composition-dec29-proof.json",
+      "sha256": "ed5d12d3eb4f6e6ab6b2c8a5d76e818575c76e8236e731e952a15c1ad03fda65"
+    }
+  ],
+  "scope": "Exact compact composable root28/185 source and authentic material fields, previous184 raw float64 actor arrays exact, qualified2397 included, original held2186 unchanged after true parent seat neck orientation proof. No native/lifecycle/visual claim."
+}

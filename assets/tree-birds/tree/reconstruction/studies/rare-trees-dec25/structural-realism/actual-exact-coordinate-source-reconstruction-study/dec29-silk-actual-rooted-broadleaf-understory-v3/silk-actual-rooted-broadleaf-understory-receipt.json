@@ -1,0 +1,3570 @@
+{
+  "scope": "Generic rooted low broadleaf herbaceous understory, physically exact seasonal pressure terrain, real closed petiole/lamina forms. Old root/grass/litter all-season conservative footprint exclusion; dry color/length authored biological approximation, not an identified species or measured habitat site. All original sources unchanged, no native/optic/art claim.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-fresh-adult-nonterminal-canopy-recovery-v1/fresh-silk-adult-nonterminal-canopy-recovery.npz": "ad700a65fc7444913b0e5d035188068df70ca4a44bd9be68d4bbc6639e122e7d",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-complete-adult-seasonal-source-assembly-v3/fresh-silk-complete-adult-seasonal-source-assembly.npz": "2e07498581d99240b83be56bc81f0987ebae4f6ad33a14f9aeee4972164aff32",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-graded-patchy-herbaceous-habitat-v1/fresh-silk-mature-graded-patchy-habitat.npz": "d14e3730d43abb7f987dd32c7678ce62bd3500cb85bc9b26eecf1ed820fbc7ae",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-dense-near-field-patchy-herbaceous-habitat-v1/fresh-silk-mature-dense-near-field-patchy-herbaceous-habitat.npz": "4a7084a7d9fc70badf378f371881ff9e080a5b9e74831689c15f1754b4135478",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-actual-settled-leaf-rachis-habitat-litter-v1/silk-actual-settled-leaf-rachis-habitat-litter.npz": "d2b1e04a6469cafd5a2f9b204eb0fcff8e968c2d31c20a2f5091d65688b2ecd8",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-bole-source-coherent-radial-growth-v5/silk-mature-bole-source-coherent-radial-growth.npz": "12dbd325e953540f8977e8214ae75978c5cecb004f94306399a428b698ffb3e5",
+    "structural-realism/native-upper-cambium-source-study/native_changed_triangle_collision_kernel.py": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8"
+  },
+  "actual_source_pass": true,
+  "actual_source_selected_plant_count": 350,
+  "actual_source_selected_leaf_count": 1770,
+  "actual_peer_rejected_plant_count": 0,
+  "actual_peer_strict_narrow_count": 1768,
+  "actual_rejected_peer_source_rows": [],
+  "actual_old_habitat_broad_rejections": 2555,
+  "actual_closed_leaf_topology_pass": true,
+  "actual_min_triangle_area_m2": 5.433917110256337e-09,
+  "actual_terrain_rows": [
+    {
+      "frame": 451.0,
+      "actual_ground_root_vertices": 14160,
+      "actual_nonroot_vertices": 169920,
+      "actual_min_nonroot_clearance_m": 0.002064104223536008,
+      "actual_ground_fan_error_max_m": 0.0017734758422700888
+    },
+    {
+      "frame": 553.0,
+      "actual_ground_root_vertices": 14160,
+      "actual_nonroot_vertices": 169920,
+      "actual_min_nonroot_clearance_m": 0.002247069630216862,
+      "actual_ground_fan_error_max_m": 0.0017629646381812063
+    },
+    {
+      "frame": 650.0,
+      "actual_ground_root_vertices": 14160,
+      "actual_nonroot_vertices": 169920,
+      "actual_min_nonroot_clearance_m": 0.0019268801685253679,
+      "actual_ground_fan_error_max_m": 0.0017625223790431847
+    },
+    {
+      "frame": 738.0,
+      "actual_ground_root_vertices": 14160,
+      "actual_nonroot_vertices": 169920,
+      "actual_min_nonroot_clearance_m": 0.0012636305693072732,
+      "actual_ground_fan_error_max_m": 0.0017625223790431847
+    },
+    {
+      "frame": 840.0,
+      "actual_ground_root_vertices": 14160,
+      "actual_nonroot_vertices": 169920,
+      "actual_min_nonroot_clearance_m": 0.001972621520195582,
+      "actual_ground_fan_error_max_m": 0.0017650309341013456
+    }
+  ],
+  "actual_plant_rows": [
+    {
+      "actual_plant_id": 0,
+      "actual_root_xy": [
+        -0.2137482195844811,
+        4.783928567259449
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.073547095665093,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 1,
+      "actual_root_xy": [
+        5.961774248163329,
+        -1.690180992837381
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05426040750293472,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 2,
+      "actual_root_xy": [
+        -4.695725195797519,
+        -0.46089977203648314
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.046346502871222356,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 3,
+      "actual_root_xy": [
+        -3.861847266567045,
+        -2.1868888784527467
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06276028389271246,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 4,
+      "actual_root_xy": [
+        -4.26324255568643,
+        -0.13567437823952133
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.059314778253920716,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 5,
+      "actual_root_xy": [
+        3.8932217891657546,
+        -1.8588574664050928
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.053410083019223224,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 6,
+      "actual_root_xy": [
+        -1.960795746725509,
+        1.5960070737292202
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05716698959175377,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 7,
+      "actual_root_xy": [
+        0.6346207083746886,
+        5.715572033034296
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07938148338870071,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 8,
+      "actual_root_xy": [
+        -4.141202516091733,
+        0.9980773279487067
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06868939354052143,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 9,
+      "actual_root_xy": [
+        2.828076841494167,
+        -3.7440710378946496
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07480348636783493,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 10,
+      "actual_root_xy": [
+        0.7820000839219494,
+        5.5001712015949
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.07414393815379461,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 11,
+      "actual_root_xy": [
+        4.973450026277384,
+        -1.4313209294778728
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.0801668053164599,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 12,
+      "actual_root_xy": [
+        -3.0000405688104186,
+        -0.7190452573221897
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05846486374292483,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 13,
+      "actual_root_xy": [
+        5.170658963363279,
+        -1.7392670374263375
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.0768442893437411,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 14,
+      "actual_root_xy": [
+        -0.596702177679564,
+        4.260004572738143
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.048084016184993215,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 15,
+      "actual_root_xy": [
+        -1.8646164653449402,
+        -2.4834551246575782
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06144638060369502,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 16,
+      "actual_root_xy": [
+        -1.9522560478859088,
+        -0.48941578820210196
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.055731481672493755,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 17,
+      "actual_root_xy": [
+        -3.410103399541725,
+        -5.285141359454753
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.07596798172997621,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 18,
+      "actual_root_xy": [
+        -3.2711334052066396,
+        1.632527482397312
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.08212495906061588,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 19,
+      "actual_root_xy": [
+        0.9149813554787078,
+        1.3013169439316323
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06642684662816808,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 20,
+      "actual_root_xy": [
+        -0.04163204009190391,
+        5.114487009691351
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06810835767525356,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 21,
+      "actual_root_xy": [
+        -4.751673280311943,
+        -2.0804262394514375
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.057688573667801085,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 22,
+      "actual_root_xy": [
+        -0.7131590725368495,
+        -4.328121279304725
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05731248720296412,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 23,
+      "actual_root_xy": [
+        5.795828888661695,
+        -0.7240071980504981
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.07494347856347533,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 24,
+      "actual_root_xy": [
+        -4.70746330943541,
+        0.914234949407418
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.055683559944941445,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 25,
+      "actual_root_xy": [
+        -0.4584412069920134,
+        2.691199857163645
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06890168982838606,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 26,
+      "actual_root_xy": [
+        4.621716983398103,
+        0.4161670568831406
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.07516804815233033,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 27,
+      "actual_root_xy": [
+        -3.660211054243831,
+        0.8790562453049677
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.049186418426222636,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 28,
+      "actual_root_xy": [
+        -3.0334607692503375,
+        0.8397675521813692
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07028966703047176,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 29,
+      "actual_root_xy": [
+        2.6761202795279013,
+        -3.446880116579294
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06698677976500422,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 30,
+      "actual_root_xy": [
+        3.339752094619569,
+        -2.609652540928233
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06326094656053319,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 31,
+      "actual_root_xy": [
+        4.5974489272198555,
+        -1.038027619878795
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.062284366212125006,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 32,
+      "actual_root_xy": [
+        -0.5502902443760389,
+        5.36496710452857
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.08162792166880656,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 33,
+      "actual_root_xy": [
+        0.166650773067758,
+        3.408462342269334
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05304830899797763,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 34,
+      "actual_root_xy": [
+        -3.101283824450456,
+        0.5028187942310192
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06359946619977143,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 35,
+      "actual_root_xy": [
+        3.255649758249958,
+        -2.7513702012243386
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.0565377969865062,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 36,
+      "actual_root_xy": [
+        3.0033265354366145,
+        -3.722446955507343
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05672313083919064,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 37,
+      "actual_root_xy": [
+        1.2446846431198022,
+        4.182756278293266
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05092397599223761,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 38,
+      "actual_root_xy": [
+        -1.5848932179084887,
+        5.858687316429294
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.047995471585613875,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 39,
+      "actual_root_xy": [
+        -1.985174939645109,
+        -0.7738714622345553
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.058598779110711624,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 40,
+      "actual_root_xy": [
+        -2.074084457846289,
+        -3.6936763093813494
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.05001260846906464,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 41,
+      "actual_root_xy": [
+        -2.983025154246067,
+        0.07396741451312216
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07178763277312739,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 42,
+      "actual_root_xy": [
+        -2.434072365787697,
+        1.0442574790494143
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.048257872509585964,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 43,
+      "actual_root_xy": [
+        1.7344252860730558,
+        -2.4454206363488202
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.04970043391410779,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 44,
+      "actual_root_xy": [
+        -2.8854081789209984,
+        1.083115405089167
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.07751885178096474,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 45,
+      "actual_root_xy": [
+        4.843662913886434,
+        2.2023664970729433
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.046803616606498996,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 46,
+      "actual_root_xy": [
+        -1.4678392226617438,
+        2.74850181293736
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.07097045124572415,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 47,
+      "actual_root_xy": [
+        -5.04869256988539,
+        -2.0987874455595374
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.04958040838319187,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 48,
+      "actual_root_xy": [
+        -2.1620663666439803,
+        -1.8641452689231768
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.05226678394463401,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 49,
+      "actual_root_xy": [
+        -4.233791049609325,
+        4.332257192243504
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.04557982431519831,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 50,
+      "actual_root_xy": [
+        -4.903284328380175,
+        -3.270354181252308
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06447481192125254,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 51,
+      "actual_root_xy": [
+        -5.120326618329031,
+        -1.707694287582206
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05262171046942911,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 52,
+      "actual_root_xy": [
+        -1.8603021376181061,
+        -0.6957937869162931
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.07094689486376396,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 53,
+      "actual_root_xy": [
+        -3.794102214302744,
+        0.7832564437415321
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06760414988988375,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 54,
+      "actual_root_xy": [
+        1.5537294609170313,
+        -3.4103965475927738
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.0531747910892217,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 55,
+      "actual_root_xy": [
+        4.108349692844889,
+        -1.3631066264606773
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06173239021191463,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 56,
+      "actual_root_xy": [
+        3.6701262230164486,
+        -3.0542073284294293
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.061101146816107316,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 57,
+      "actual_root_xy": [
+        -2.971471541241678,
+        0.38350926020684284
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07270983870839415,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 58,
+      "actual_root_xy": [
+        5.7594945897818475,
+        -0.22020517453215405
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.04824812417429443,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 59,
+      "actual_root_xy": [
+        -4.3628390484365465,
+        -4.488411289519021
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.062447553848908835,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 60,
+      "actual_root_xy": [
+        -5.069373308771473,
+        -0.8881818963331822
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06574538126183642,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 61,
+      "actual_root_xy": [
+        -1.6100033765946833,
+        1.7179201391486947
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.056318317433327214,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 62,
+      "actual_root_xy": [
+        -5.825378700738151,
+        -0.35186973552716694
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.08031818595685714,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 63,
+      "actual_root_xy": [
+        4.547252278056688,
+        -2.7642882322729943
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.05726568058852469,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 64,
+      "actual_root_xy": [
+        0.8283275154170395,
+        1.7302897694668617
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.047590975093673826,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 65,
+      "actual_root_xy": [
+        -1.938550557569184,
+        0.17189557715934978
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.04772918782834105,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 66,
+      "actual_root_xy": [
+        0.5403387198963578,
+        6.156057714328198
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.0769185805914162,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 67,
+      "actual_root_xy": [
+        -2.459029695592242,
+        0.9026769846737688
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.047646309274621344,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 68,
+      "actual_root_xy": [
+        5.302129105395982,
+        1.0036378358724498
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07424424203354033,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 69,
+      "actual_root_xy": [
+        -3.7437569729256577,
+        -0.19906519758554975
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05621739221545283,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 70,
+      "actual_root_xy": [
+        5.231802853596288,
+        -1.5552111070132675
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06753941071842753,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 71,
+      "actual_root_xy": [
+        -0.11253971368751792,
+        3.0982509142399204
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05203306630125275,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 72,
+      "actual_root_xy": [
+        0.9699780579926385,
+        -0.33132112766129485
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.057226369539175495,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 73,
+      "actual_root_xy": [
+        -2.1867275049943062,
+        4.070949538461703
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05720140768478602,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 74,
+      "actual_root_xy": [
+        -1.3854547106535442,
+        6.127618726878622
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06966136607687899,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 75,
+      "actual_root_xy": [
+        -6.187839491174664,
+        -0.7391941780587352
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.060864043135932494,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 76,
+      "actual_root_xy": [
+        -2.8080208254678976,
+        2.0143680470153376
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.07416380825960141,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 77,
+      "actual_root_xy": [
+        -1.080825453862726,
+        -2.3886911168931366
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.07441490603514919,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 78,
+      "actual_root_xy": [
+        -3.0143560042990414,
+        -5.629209851275558
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.0694631687792571,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 79,
+      "actual_root_xy": [
+        -5.645715207358952,
+        -2.0151427289369774
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.052914131960582776,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 80,
+      "actual_root_xy": [
+        -0.38029382914095233,
+        2.033390669777206
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05072438154362862,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 81,
+      "actual_root_xy": [
+        -0.5566272506408971,
+        5.868183688294759
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.04884180832112375,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 82,
+      "actual_root_xy": [
+        0.4880804567304393,
+        1.2479777148226479
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06495082212633564,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 83,
+      "actual_root_xy": [
+        0.110331657151991,
+        4.461327906895284
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06930049196686333,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 84,
+      "actual_root_xy": [
+        -1.765903787878595,
+        -0.2597562862039897
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.07392597254778357,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 85,
+      "actual_root_xy": [
+        -0.8813987849028333,
+        0.15450380309582368
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.059780455215843346,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 86,
+      "actual_root_xy": [
+        -3.1888733987657,
+        3.753604638471816
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06311731213936572,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 87,
+      "actual_root_xy": [
+        -4.712160193826636,
+        -2.4240725868604156
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.055729320065592794,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 88,
+      "actual_root_xy": [
+        4.036537667763365,
+        3.615495386110438
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.05766480165745554,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 89,
+      "actual_root_xy": [
+        2.2311649188103546,
+        -1.9559249765682347
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.07832229926984507,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 90,
+      "actual_root_xy": [
+        0.9456960774079128,
+        0.9138158103690328
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07645988975248195,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 91,
+      "actual_root_xy": [
+        -2.2535488623204856,
+        1.4652600444832284
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06608868083757283,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 92,
+      "actual_root_xy": [
+        -4.234171042280529,
+        3.2438990056209116
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.05287554330882691,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 93,
+      "actual_root_xy": [
+        -2.805806798859877,
+        -1.986567750104748
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.04590568733904457,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 94,
+      "actual_root_xy": [
+        -1.1056832095925815,
+        1.4748216988908602
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07854236487543712,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 95,
+      "actual_root_xy": [
+        2.48615243164907,
+        -1.743365862752344
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.04575324576911218,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 96,
+      "actual_root_xy": [
+        5.741581306858312,
+        -1.6793427202450477
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.0712576248025244,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 97,
+      "actual_root_xy": [
+        -4.40000522665542,
+        -0.17888436479041125
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06806926470687148,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 98,
+      "actual_root_xy": [
+        -3.6392694992768395,
+        -5.247053379075173
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06522906294821393,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 99,
+      "actual_root_xy": [
+        -2.5054669611878047,
+        1.8984432467727776
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06150160649588131,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 100,
+      "actual_root_xy": [
+        -0.25459892253753313,
+        4.365706788285821
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06327139443259097,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 101,
+      "actual_root_xy": [
+        -3.12434928839341,
+        5.377521447793293
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.055992614147800095,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 102,
+      "actual_root_xy": [
+        0.43345412568081265,
+        4.067481163559031
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.04615987831273101,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 103,
+      "actual_root_xy": [
+        -5.275283787619501,
+        -1.6680688205423166
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06982265035857099,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 104,
+      "actual_root_xy": [
+        5.335524549921362,
+        2.9156263146585735
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06175141932264975,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 105,
+      "actual_root_xy": [
+        -2.17446561163358,
+        1.268706529982813
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06738588704659518,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 106,
+      "actual_root_xy": [
+        -3.345469373298309,
+        -4.586653654212267
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07678990037034741,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 107,
+      "actual_root_xy": [
+        0.5515894941631272,
+        2.291940423767868
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05017344389405681,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 108,
+      "actual_root_xy": [
+        -3.8856004122311636,
+        4.5104422134539375
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.0526942162768793,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 109,
+      "actual_root_xy": [
+        -3.568090240216575,
+        1.4443929841484788
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.049054607810586105,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 110,
+      "actual_root_xy": [
+        -3.2490442600929392,
+        0.2283385708366774
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07829518243265499,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 111,
+      "actual_root_xy": [
+        2.5068365692191206,
+        -2.7494808607934647
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07558465691150812,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 112,
+      "actual_root_xy": [
+        2.3615207285751323,
+        5.828907631192215
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.052182192506944336,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 113,
+      "actual_root_xy": [
+        -3.112439107855998,
+        -4.068134766363796
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.05653735823806681,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 114,
+      "actual_root_xy": [
+        0.889260271246382,
+        -3.476512568639264
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.07952812952923853,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 115,
+      "actual_root_xy": [
+        -0.8628495450742921,
+        3.1177918183891036
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06719313483895352,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 116,
+      "actual_root_xy": [
+        3.258549162978901,
+        -5.101999008971048
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.05860092907575782,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 117,
+      "actual_root_xy": [
+        -2.3203049273319416,
+        1.1736493053980155
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.04676118878258205,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 118,
+      "actual_root_xy": [
+        -5.420414259752351,
+        -2.0069568143660197
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.07334818165850447,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 119,
+      "actual_root_xy": [
+        -1.5490861974641295,
+        5.261818803432397
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.050656682390966885,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 120,
+      "actual_root_xy": [
+        -1.9893173650055687,
+        4.006765973583417
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.049791665526571056,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 121,
+      "actual_root_xy": [
+        4.007211470979855,
+        -0.967394310429996
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06404397374184939,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 122,
+      "actual_root_xy": [
+        -5.659346897439925,
+        -2.87064638056104
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.049999350825293484,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 123,
+      "actual_root_xy": [
+        -4.087672231459407,
+        0.8051441688960903
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05290098614446652,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 124,
+      "actual_root_xy": [
+        -6.169288521123943,
+        -1.3755279371917037
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.0828359230642706,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 125,
+      "actual_root_xy": [
+        4.172110630659897,
+        -4.149419830487249
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06087612262567041,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 126,
+      "actual_root_xy": [
+        -4.08391627865314,
+        0.2908538999374972
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.051341705153433205,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 127,
+      "actual_root_xy": [
+        -5.01917347535401,
+        -2.3958157314376294
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.0636084453453514,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 128,
+      "actual_root_xy": [
+        -0.3632194121981227,
+        -2.201294713076675
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.058725417566378835,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 129,
+      "actual_root_xy": [
+        1.7638203795312775,
+        -3.0841930934940622
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06325864426557527,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 130,
+      "actual_root_xy": [
+        -0.7453749073670144,
+        -3.3298290771681573
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07075036529419282,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 131,
+      "actual_root_xy": [
+        -0.23758707263671397,
+        1.0392490235456462
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.0714868001872492,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 132,
+      "actual_root_xy": [
+        -4.116636766412927,
+        1.3946045393053623
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.062359567138073245,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 133,
+      "actual_root_xy": [
+        -2.5150934612845295,
+        3.2438300061219936
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.049530803246869974,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 134,
+      "actual_root_xy": [
+        -3.0872548851364616,
+        -4.537549783916102
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.07304113153779344,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 135,
+      "actual_root_xy": [
+        -0.8277334113539867,
+        1.1560853602453118
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05342061730521179,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 136,
+      "actual_root_xy": [
+        -4.547423296934303,
+        -4.429513148698185
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.054390580808183736,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 137,
+      "actual_root_xy": [
+        -3.924234317818211,
+        -3.8226466547234437
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.0743055024810427,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 138,
+      "actual_root_xy": [
+        -5.7657372927553565,
+        -2.708751688344983
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06476467372539994,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 139,
+      "actual_root_xy": [
+        2.616242508252685,
+        -0.15488353588589732
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.07649046035518028,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 140,
+      "actual_root_xy": [
+        -3.817147032542282,
+        -0.8356848334924774
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.051353917211813135,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 141,
+      "actual_root_xy": [
+        0.753087521295793,
+        3.1111846160708962
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.04606613295535086,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 142,
+      "actual_root_xy": [
+        -1.695057678004944,
+        1.5783024668268952
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06729528753371841,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 143,
+      "actual_root_xy": [
+        -3.957401798770637,
+        0.1629087176753563
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.049149847458636514,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 144,
+      "actual_root_xy": [
+        -1.3665083603714212,
+        3.8697929109187
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05790197421787746,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 145,
+      "actual_root_xy": [
+        -0.8469695925678504,
+        5.48872658268806
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05367334770790092,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 146,
+      "actual_root_xy": [
+        -5.436574841686769,
+        2.4630251808731716
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.07223199561774052,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 147,
+      "actual_root_xy": [
+        -4.409347495903424,
+        -1.5518586014694051
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05162097899559213,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 148,
+      "actual_root_xy": [
+        -4.512102507445837,
+        1.1415674351790175
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.046903714893394184,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 149,
+      "actual_root_xy": [
+        -2.264024250700526,
+        1.814590686028704
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.0639827566122747,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 150,
+      "actual_root_xy": [
+        -3.482874914635101,
+        -4.839069470393933
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07870640088798021,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 151,
+      "actual_root_xy": [
+        -4.3502966020869,
+        1.451735668546866
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06320064817885862,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 152,
+      "actual_root_xy": [
+        -0.9152735925652014,
+        -0.1704973889237582
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06647513896554397,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 153,
+      "actual_root_xy": [
+        5.84840752604912,
+        -0.05011280831964804
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.067667375092917,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 154,
+      "actual_root_xy": [
+        -2.6010604008471425,
+        0.3060262675272618
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.05508048352798278,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 155,
+      "actual_root_xy": [
+        1.5395766010172967,
+        3.9421507131627456
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.07681767077179605,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 156,
+      "actual_root_xy": [
+        -1.9450582484061796,
+        1.1117801486363126
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06240428432066475,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 157,
+      "actual_root_xy": [
+        -3.9388419008980184,
+        -5.034762586648352
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06386371283290734,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 158,
+      "actual_root_xy": [
+        -3.4629574340607445,
+        0.8394480177839627
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.04570538229407114,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 159,
+      "actual_root_xy": [
+        -1.1910173944518236,
+        5.414901852480278
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05350319112624631,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 160,
+      "actual_root_xy": [
+        -5.421944850416564,
+        -2.1865032621472116
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.058469794257281126,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 161,
+      "actual_root_xy": [
+        -4.429387053198269,
+        0.5802290844421654
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05372345727573953,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 162,
+      "actual_root_xy": [
+        -0.8286758318184342,
+        0.7628166129460539
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07443172481805195,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 163,
+      "actual_root_xy": [
+        1.9378977907156552,
+        2.6163081346088886
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.04520205096451133,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 164,
+      "actual_root_xy": [
+        -1.586604570060402,
+        3.264792136837131
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05631639114959084,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 165,
+      "actual_root_xy": [
+        4.129778295709246,
+        -2.124969714242556
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.051279587623037845,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 166,
+      "actual_root_xy": [
+        0.17472089248307388,
+        4.667208781925745
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.04840387452804703,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 167,
+      "actual_root_xy": [
+        -3.657103435318718,
+        2.7004294969546807
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05483986307917922,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 168,
+      "actual_root_xy": [
+        -3.8918529580100687,
+        -0.07210048156035409
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.07234993277175271,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 169,
+      "actual_root_xy": [
+        4.64882628001049,
+        4.285295707685923
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.053202551417153285,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 170,
+      "actual_root_xy": [
+        -0.1086148156550566,
+        -0.6889898877785718
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06282036568336469,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 171,
+      "actual_root_xy": [
+        1.0588661075123014,
+        5.510870770415965
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.0808959738521615,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 172,
+      "actual_root_xy": [
+        1.3217495532184884,
+        3.201085391376181
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06114786976610784,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 173,
+      "actual_root_xy": [
+        0.5405927057873274,
+        5.880807235764203
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.048015502899228055,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 174,
+      "actual_root_xy": [
+        -6.079575006703356,
+        -1.9565615220652797
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.051090536442411995,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 175,
+      "actual_root_xy": [
+        -3.9107006736648238,
+        1.4681372942114583
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07733719433305954,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 176,
+      "actual_root_xy": [
+        -2.868036950844966,
+        -0.4391259464826529
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.047214024953987146,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 177,
+      "actual_root_xy": [
+        1.6889656233490502,
+        -2.745866786942262
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.0689594994598809,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 178,
+      "actual_root_xy": [
+        -0.6827048121160058,
+        -3.1538933943832004
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05139149652561,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 179,
+      "actual_root_xy": [
+        -3.9491089379811743,
+        0.8810149436395927
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.05833630257166935,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 180,
+      "actual_root_xy": [
+        -3.586287944715148,
+        3.809916897621034
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05416380499901012,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 181,
+      "actual_root_xy": [
+        -2.2628057693986117,
+        0.9493128690117283
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.05371167127288136,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 182,
+      "actual_root_xy": [
+        -0.650233991266564,
+        5.74280950054347
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07340114652289735,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 183,
+      "actual_root_xy": [
+        -3.70372995298308,
+        -5.0252162153758775
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.045533939124984116,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 184,
+      "actual_root_xy": [
+        -1.01220506280199,
+        -1.8383314949615928
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.0664054820500725,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 185,
+      "actual_root_xy": [
+        -1.7762269221851783,
+        -2.199793451489054
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.057898645200701954,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 186,
+      "actual_root_xy": [
+        -1.4097737192807278,
+        -1.5426520167959419
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.04652998039585435,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 187,
+      "actual_root_xy": [
+        -1.9318371353738852,
+        -1.706962661530361
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07279013774906012,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 188,
+      "actual_root_xy": [
+        -1.240124319104547,
+        4.232125751425451
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06966970685193377,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 189,
+      "actual_root_xy": [
+        2.0803161975866855,
+        -1.401541392488327
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.04845210530754033,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 190,
+      "actual_root_xy": [
+        -5.119501927433479,
+        -2.2239039897972503
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06664250746229877,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 191,
+      "actual_root_xy": [
+        2.82105922814027,
+        4.204530627957598
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06736504449634015,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 192,
+      "actual_root_xy": [
+        5.492254980146742,
+        3.055980832459528
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.08112440789519827,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 193,
+      "actual_root_xy": [
+        -0.7262356925792934,
+        -2.6003141338186957
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.053538686309808056,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 194,
+      "actual_root_xy": [
+        2.7545587795816866,
+        -0.043614320610505075
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.07000197004276204,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 195,
+      "actual_root_xy": [
+        5.829303483805911,
+        -2.1123225994719474
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.05897803820793825,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 196,
+      "actual_root_xy": [
+        -1.6529068872745851,
+        5.137102336468753
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.08221033832872791,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 197,
+      "actual_root_xy": [
+        -2.643783673322006,
+        2.993144586676883
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.04852686912388687,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 198,
+      "actual_root_xy": [
+        0.1860979867551773,
+        3.615070241290737
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05267196427829024,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 199,
+      "actual_root_xy": [
+        0.9572078825246892,
+        -2.586818242096614
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05446955615056942,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 200,
+      "actual_root_xy": [
+        -1.6901798273916757,
+        -0.6829537685117453
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.07266985400805107,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 201,
+      "actual_root_xy": [
+        -1.8130228855991506,
+        -0.9485805468423161
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05051097751806951,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 202,
+      "actual_root_xy": [
+        5.78786111314369,
+        -0.43450659965144567
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06523970434952561,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 203,
+      "actual_root_xy": [
+        -4.589211879749291,
+        0.2084053320350927
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.04819120844165179,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 204,
+      "actual_root_xy": [
+        1.3980045861869472,
+        -3.206456944213242
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.04525076492083312,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 205,
+      "actual_root_xy": [
+        -3.8335320590523154,
+        -1.013204931066654
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.050908538621775634,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 206,
+      "actual_root_xy": [
+        -1.3693037802899921,
+        -2.605316466441893
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.04693830386232184,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 207,
+      "actual_root_xy": [
+        1.0263534850093556,
+        0.7013195125719864
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.058750099891906195,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 208,
+      "actual_root_xy": [
+        3.165452307470235,
+        -2.3150297125875285
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.050799379944085156,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 209,
+      "actual_root_xy": [
+        5.890049548308258,
+        -1.5580471781390344
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.0467186621215721,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 210,
+      "actual_root_xy": [
+        1.045861454512015,
+        1.1924864042530299
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.08261641315065216,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 211,
+      "actual_root_xy": [
+        5.8125005185422784,
+        -1.8563631818901039
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.08040885166811995,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 212,
+      "actual_root_xy": [
+        -0.2695777194017035,
+        2.4614651053542227
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.049439852761390554,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 213,
+      "actual_root_xy": [
+        -3.116672048516363,
+        -5.396161273209776
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.07816186617637122,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 214,
+      "actual_root_xy": [
+        -0.5145753566203215,
+        1.015249368707706
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06362061330105567,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 215,
+      "actual_root_xy": [
+        1.3727021756435658,
+        4.273219827128286
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.04997204132873282,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 216,
+      "actual_root_xy": [
+        0.9187221557832164,
+        3.766255700088654
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06216575282118986,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 217,
+      "actual_root_xy": [
+        -2.112443467507685,
+        4.902130844446634
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.04619792011334759,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 218,
+      "actual_root_xy": [
+        0.6286173863836746,
+        0.8659031835225246
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.051099322258854274,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 219,
+      "actual_root_xy": [
+        -4.3453750200047665,
+        -1.020707058734863
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.05723310411843762,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 220,
+      "actual_root_xy": [
+        -2.066276114938643,
+        -2.032042116260012
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05925379135542434,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 221,
+      "actual_root_xy": [
+        3.382823552252437,
+        -2.3969849100529266
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05923357502218284,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 222,
+      "actual_root_xy": [
+        -1.2625824434213007,
+        2.073592560902367
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06369761602532484,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 223,
+      "actual_root_xy": [
+        -1.0699915581128785,
+        5.20894787605796
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.051282160002952576,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 224,
+      "actual_root_xy": [
+        -4.64989687751702,
+        -1.9690923343199396
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07965113343340013,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 225,
+      "actual_root_xy": [
+        1.933444651091004,
+        -3.3422948857384167
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.04535826297787064,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 226,
+      "actual_root_xy": [
+        -0.6437467224779416,
+        5.22993483773537
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07974470407928713,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 227,
+      "actual_root_xy": [
+        -1.66168431559404,
+        2.436655690978319
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.054606146770223844,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 228,
+      "actual_root_xy": [
+        -1.0359062525191254,
+        -2.058536145534159
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06593137042754166,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 229,
+      "actual_root_xy": [
+        -5.343910128652233,
+        -1.8869589058635112
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.049762470633117964,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 230,
+      "actual_root_xy": [
+        1.1085474719079658,
+        6.268093739539114
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.04506512083813751,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 231,
+      "actual_root_xy": [
+        -2.3995937826540668,
+        -0.4298390882334928
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.05665421734845764,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 232,
+      "actual_root_xy": [
+        -2.742186308170427,
+        2.1447721204616164
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.08111249249606398,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 233,
+      "actual_root_xy": [
+        -4.552993521504927,
+        -1.5762878121335957
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05124493391794693,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 234,
+      "actual_root_xy": [
+        -0.16316813540436126,
+        2.935801760942378
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.04704646576813586,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 235,
+      "actual_root_xy": [
+        4.795719142421686,
+        -1.292776994617335
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.053137710882633665,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 236,
+      "actual_root_xy": [
+        3.3779596535887313,
+        -3.5670867356690037
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.07954355075847294,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 237,
+      "actual_root_xy": [
+        -2.706783268447185,
+        -5.782770583617066
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06803356012639238,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 238,
+      "actual_root_xy": [
+        -3.252143074213452,
+        0.3802834619030131
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.052720902015196476,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 239,
+      "actual_root_xy": [
+        -4.737492256221912,
+        -2.5823457785364794
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.04645848843245107,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 240,
+      "actual_root_xy": [
+        -5.7715343982473595,
+        -1.905092677244891
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06106130679014207,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 241,
+      "actual_root_xy": [
+        3.985064279961276,
+        -1.454613475441045
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.057449639332189495,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 242,
+      "actual_root_xy": [
+        -3.0567452866618594,
+        4.874440678479837
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.04934457158362575,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 243,
+      "actual_root_xy": [
+        -1.901044576825825,
+        0.9786468348332935
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05156626806372931,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 244,
+      "actual_root_xy": [
+        -2.4937241803905006,
+        0.6949687821301778
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.050426582013358354,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 245,
+      "actual_root_xy": [
+        -1.650523103406238,
+        1.423720106284665
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.0771416926508223,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 246,
+      "actual_root_xy": [
+        0.7956607015426691,
+        6.093427704267696
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.07298381751480262,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 247,
+      "actual_root_xy": [
+        1.6387041256803503,
+        2.3594772219631883
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05611462038137169,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 248,
+      "actual_root_xy": [
+        0.6128696664384581,
+        5.547080467665784
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05056513637070482,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 249,
+      "actual_root_xy": [
+        5.395571326617515,
+        3.31414504838368
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05019290832219166,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 250,
+      "actual_root_xy": [
+        1.5801999692610025,
+        2.8463825319744815
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06982187885842907,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 251,
+      "actual_root_xy": [
+        -6.253855504938375,
+        -1.2553936372490382
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.07592598840271794,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 252,
+      "actual_root_xy": [
+        2.664854982470678,
+        -3.672370053671427
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06434318863950267,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 253,
+      "actual_root_xy": [
+        -5.556688560316472,
+        -2.288574527488384
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.0760117438687825,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 254,
+      "actual_root_xy": [
+        3.7868101946715305,
+        -4.578318947856987
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07754382832868886,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 255,
+      "actual_root_xy": [
+        4.979919112482841,
+        3.2116612310369517
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.04562986654705648,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 256,
+      "actual_root_xy": [
+        3.670711750082755,
+        5.227950938628044
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.0801742498026198,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 257,
+      "actual_root_xy": [
+        -5.2801177579964875,
+        -3.4892767382062075
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.04941938337858215,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 258,
+      "actual_root_xy": [
+        0.6676556288442006,
+        4.680067427018927
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.05667608363698645,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 259,
+      "actual_root_xy": [
+        -0.9705571681250529,
+        3.3560727525670204
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.04826836465630185,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 260,
+      "actual_root_xy": [
+        1.269979119489169,
+        5.473411867598165
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.04762796578960394,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 261,
+      "actual_root_xy": [
+        -3.4295354663722004,
+        1.5078856036390684
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05088570860421965,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 262,
+      "actual_root_xy": [
+        -3.844002973930583,
+        2.3744533484204213
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05056596747598976,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 263,
+      "actual_root_xy": [
+        -2.630281298212694,
+        1.0380658147238346
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.055242652030995,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 264,
+      "actual_root_xy": [
+        2.0630084530406085,
+        -2.636848391861985
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.0547232481725603,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 265,
+      "actual_root_xy": [
+        1.0890293742250927,
+        4.8430315386057865
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06857364648943279,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 266,
+      "actual_root_xy": [
+        6.182654377476754,
+        -1.1298812539478407
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.04679716591836277,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 267,
+      "actual_root_xy": [
+        -2.3148364432892907,
+        0.42469697083682956
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05539581714227937,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 268,
+      "actual_root_xy": [
+        -1.88416315459581,
+        3.1023102191219065
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05201201217957161,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 269,
+      "actual_root_xy": [
+        2.6719492865496344,
+        -1.8620072905939198
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06434203854122103,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 270,
+      "actual_root_xy": [
+        -4.156619761517359,
+        -4.051144012675042
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.04573855322003663,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 271,
+      "actual_root_xy": [
+        -2.933218079697217,
+        -0.05996255857936372
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.057600367875508436,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 272,
+      "actual_root_xy": [
+        -1.463384109153555,
+        4.069798203478013
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07756218584332145,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 273,
+      "actual_root_xy": [
+        2.8143667439963957,
+        -2.38289253857675
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.07902759809147808,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 274,
+      "actual_root_xy": [
+        -4.102959039564178,
+        -0.16759757464197822
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.07169335884054565,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 275,
+      "actual_root_xy": [
+        0.34454312143056853,
+        4.924193166544849
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.08237225154631748,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 276,
+      "actual_root_xy": [
+        -3.104977629510986,
+        1.6793613589313239
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06696697734022616,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 277,
+      "actual_root_xy": [
+        -1.7468794683829483,
+        0.42848310647299837
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.05615674908614608,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 278,
+      "actual_root_xy": [
+        5.873698815998128,
+        -1.0876222022475623
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.05928605872170464,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 279,
+      "actual_root_xy": [
+        -4.249111843298692,
+        0.25170019801996535
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.04787548786132657,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 280,
+      "actual_root_xy": [
+        3.7724678594915177,
+        1.5846522524073539
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.060790024236903495,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 281,
+      "actual_root_xy": [
+        3.773550814627911,
+        -1.2588907864425591
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.055908714521157234,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 282,
+      "actual_root_xy": [
+        -0.5545527855672043,
+        2.793732224799661
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06903612090236172,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 283,
+      "actual_root_xy": [
+        0.5865258162110871,
+        3.409649939914856
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06059559901836535,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 284,
+      "actual_root_xy": [
+        -3.7793242999278807,
+        1.1952767984531638
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06285431116500013,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 285,
+      "actual_root_xy": [
+        3.0849206173202655,
+        -2.6204975947756246
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.0558727435279054,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 286,
+      "actual_root_xy": [
+        2.3274442127547657,
+        -4.083070139216488
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.08200661662254792,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 287,
+      "actual_root_xy": [
+        -4.463845377163105,
+        -1.9195958090619953
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06600127114155452,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 288,
+      "actual_root_xy": [
+        -1.9691527412291379,
+        -2.3586651170375244
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06659639560933533,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 289,
+      "actual_root_xy": [
+        -3.3529280096564795,
+        5.125525905903783
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06503045263285354,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 290,
+      "actual_root_xy": [
+        0.755255354526116,
+        1.223316099931794
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.04891500139603232,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 291,
+      "actual_root_xy": [
+        3.9302387169408766,
+        -2.4795129777008467
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06293215024416829,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 292,
+      "actual_root_xy": [
+        -0.19913038044126186,
+        3.4090474041044745
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.08070131516068119,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 293,
+      "actual_root_xy": [
+        3.137810193140999,
+        -3.843113206509187
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05409752969470311,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 294,
+      "actual_root_xy": [
+        0.03161442407698356,
+        -3.0086995409263
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05173463916661444,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 295,
+      "actual_root_xy": [
+        -0.12445422345177182,
+        1.6089486424676345
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07441604046173196,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 296,
+      "actual_root_xy": [
+        2.7203804361978934,
+        -3.2602347619990497
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07368335583546447,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 297,
+      "actual_root_xy": [
+        5.175163069997793,
+        2.731632127837826
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06302877437050891,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 298,
+      "actual_root_xy": [
+        0.9809828581933209,
+        3.437309353584827
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.0492430602030657,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 299,
+      "actual_root_xy": [
+        -1.5037458441195328,
+        3.440543643440317
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.08277166945061852,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 300,
+      "actual_root_xy": [
+        -0.7285622228201145,
+        0.6300056393284734
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06103465251998419,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 301,
+      "actual_root_xy": [
+        2.313172493527863,
+        0.9759777112057284
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.05237380704440627,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 302,
+      "actual_root_xy": [
+        4.156209226766626,
+        -1.5801553753551687
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.08108860143881194,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 303,
+      "actual_root_xy": [
+        -0.5976778065640653,
+        -3.930096949575149
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.046241460976152234,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 304,
+      "actual_root_xy": [
+        2.315225942324381,
+        -2.22815033392268
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.056253514196716994,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 305,
+      "actual_root_xy": [
+        -1.0053569041198998,
+        -0.3508225115963812
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06702109837866849,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 306,
+      "actual_root_xy": [
+        2.269529019352883,
+        1.8676848471340497
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05662151201872128,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 307,
+      "actual_root_xy": [
+        -0.9424553426279365,
+        6.000302385083219
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.07267095588131676,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 308,
+      "actual_root_xy": [
+        -2.1970522182179053,
+        2.00826545373321
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.051822714652381,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 309,
+      "actual_root_xy": [
+        -1.0832756268992831,
+        0.9625611662817306
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.052070240114179246,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 310,
+      "actual_root_xy": [
+        5.947420558479442,
+        -0.6356427212918607
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06710962275630783,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 311,
+      "actual_root_xy": [
+        -5.681604397694782,
+        -2.406753122681856
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05843177429540963,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 312,
+      "actual_root_xy": [
+        1.101373690002382,
+        -2.9517848029607703
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05572036467707218,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 313,
+      "actual_root_xy": [
+        -3.3043846431800845,
+        4.840664679732716
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.057131070681005494,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 314,
+      "actual_root_xy": [
+        -1.7895560980954448,
+        5.044403676413741
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06066425147964322,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 315,
+      "actual_root_xy": [
+        -3.1083418767972977,
+        -0.826680969985711
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06156940411564438,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 316,
+      "actual_root_xy": [
+        -2.495606189564199,
+        2.142422539047508
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.04602980398252432,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 317,
+      "actual_root_xy": [
+        1.245271665277114,
+        -2.847935075205162
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05485669782028201,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 318,
+      "actual_root_xy": [
+        -5.849489194690882,
+        0.057811706141106534
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.058388943570675415,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 319,
+      "actual_root_xy": [
+        -2.3289102584055104,
+        -0.24703816600916184
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.04588327874113024,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 320,
+      "actual_root_xy": [
+        -2.449092912957899,
+        2.4486815368808577
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.08180023878471587,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 321,
+      "actual_root_xy": [
+        -1.0825423940729983,
+        1.7165836591543941
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05489630589003175,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 322,
+      "actual_root_xy": [
+        4.487502111926154,
+        -0.06438009834500669
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.046603214702317215,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 323,
+      "actual_root_xy": [
+        -4.285300094675628,
+        -0.7716672345893159
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05219150413552598,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 324,
+      "actual_root_xy": [
+        -3.7531616280580993,
+        1.521823649426774
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.053667489563712416,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 325,
+      "actual_root_xy": [
+        3.039478595910883,
+        -5.392808033514303
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.04966942082979887,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 326,
+      "actual_root_xy": [
+        -0.21166123589489683,
+        3.840960893239987
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.05701566314236449,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 327,
+      "actual_root_xy": [
+        -2.8393279271091263,
+        0.5289614124617863
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.047480669825058275,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 328,
+      "actual_root_xy": [
+        2.8253768412336457,
+        5.114628123244301
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.04904081108179494,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 329,
+      "actual_root_xy": [
+        -3.987172267523168,
+        1.0309292547698545
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.05897269280743776,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 330,
+      "actual_root_xy": [
+        1.5670689721575846,
+        1.8002214237812106
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.046699259976328476,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 331,
+      "actual_root_xy": [
+        4.515031319751144,
+        3.551170172790772
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.0567558415461193,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 332,
+      "actual_root_xy": [
+        -3.032501563755174,
+        2.077167733464239
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05503638809914635,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 333,
+      "actual_root_xy": [
+        0.44381138960625854,
+        5.608248308836054
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06685424843267218,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 334,
+      "actual_root_xy": [
+        2.285304509524436,
+        -2.769123082545848
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06896630649448433,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 335,
+      "actual_root_xy": [
+        -5.186505113260807,
+        -1.1943307004742358
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.0683510937424973,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 336,
+      "actual_root_xy": [
+        -0.9453068812141945,
+        0.33294706258114104
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.06838829661890938,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 337,
+      "actual_root_xy": [
+        -2.9486466643773617,
+        -4.569779734001052
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.061798219481734425,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 338,
+      "actual_root_xy": [
+        3.195631489220408,
+        5.211391491691825
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.04863525779599134,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 339,
+      "actual_root_xy": [
+        -0.35666216972634057,
+        4.703382796441519
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.06268381507931658,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 340,
+      "actual_root_xy": [
+        -1.3337323587699093,
+        -3.2590042884296837
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.055165015767789864,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 341,
+      "actual_root_xy": [
+        2.0757084128198278,
+        -3.132065585533362
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.0757830043865081,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 342,
+      "actual_root_xy": [
+        1.8918430403555453,
+        -2.3656801661441778
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.05090940496964216,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 343,
+      "actual_root_xy": [
+        -5.300059155320818,
+        -1.4681501548681943
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.07230587047182183,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 344,
+      "actual_root_xy": [
+        1.1694856709520556,
+        -1.78825116900635
+      ],
+      "actual_leaf_count": 5,
+      "actual_max_bounding_radius_m": 0.05023435368956668,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 345,
+      "actual_root_xy": [
+        -2.362092667506834,
+        -0.9084165302941791
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.057397756216713336,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 346,
+      "actual_root_xy": [
+        -0.7445719311523966,
+        0.4493184516553086
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.059666972091870475,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 347,
+      "actual_root_xy": [
+        -0.9493552015325992,
+        2.811947477397628
+      ],
+      "actual_leaf_count": 6,
+      "actual_max_bounding_radius_m": 0.05028368738859049,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 348,
+      "actual_root_xy": [
+        -4.216409040642347,
+        0.41748072304733164
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.06613955464428202,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    },
+    {
+      "actual_plant_id": 349,
+      "actual_root_xy": [
+        3.8386161637352254,
+        4.758142459874393
+      ],
+      "actual_leaf_count": 4,
+      "actual_max_bounding_radius_m": 0.049905450594591366,
+      "actual_original_grass_litter_all_season_broad_excluded": true
+    }
+  ],
+  "actual_archive_sha256": "9775ca12286783e17111d633107270a142168d668e327081dea84e51c57866dc",
+  "actual_archive_bytes": 10708569,
+  "actual_array_hashes": {
+    "actual_source_frames": "3b844822047a0c5fc07c4e9347c9b5e3e4e2d75b07b1a214e8bf4d9a820ecb80",
+    "actual_broadleaf_vertices": "4ddd264c4e156f87e49f8cd6cc0043c5b4c3f54c1569e192224ecb05dfa620b5",
+    "actual_broadleaf_triangles": "027add56234d2ee75588f847fbb059df57a302a1288e35ae443cac463f8808b7",
+    "actual_broadleaf_color_linear": "4becfcf64834e111fa04b4fa047334a767610956671883303f66aed9e1695fc6",
+    "actual_source_plant_ids": "fdc12caefad460c9ad481b4b8efb46259523d2887e9447f08d502b42433f8900",
+    "actual_root_centers": "e1dce2d93adf92cc253fec3357aefa711a67cc41eba2f3a0d192c6d2c5412ddd"
+  }
+}

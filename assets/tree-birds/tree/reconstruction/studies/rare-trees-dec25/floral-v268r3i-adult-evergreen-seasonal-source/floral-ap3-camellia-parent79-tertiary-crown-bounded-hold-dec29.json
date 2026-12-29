@@ -1,0 +1,22 @@
+{
+  "complete_receipt_exists": false,
+  "exit": 124,
+  "files": [
+    {
+      "bytes": 4896,
+      "path": "floral_ap3_camellia_parent79_tertiary_crown_dec29.py",
+      "sha256": "db9eaa44f7cf65b31a9e502514c9c7e8bc1131bd5d9ce69a780f6f863e205fc4"
+    },
+    {
+      "bytes": 4755,
+      "path": "audit_floral_ap3_camellia_parent79_tertiary_crown_dec29.py",
+      "sha256": "1f69fb94ebe382161745be52e5700803893b6034e5272daff4335312cc34323a"
+    },
+    {
+      "bytes": 160,
+      "path": "floral-ap3-camellia-parent79-tertiary-crown-f188-dec29.log",
+      "sha256": "311c2d0d8cab2ad1a19f72b9d909276b445679a3cd38990a18772374540f90db"
+    }
+  ],
+  "scope": "Actual parent79 four original tertiary branches and three visible original sprays generated connected Euler2 source; fan0 wood and all new donor physical checks passed. Original 150s cap crossed before full fan1/proof. No full source acceptance or automatic same-route repeat. Prior33/239 intact."
+}
