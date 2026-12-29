@@ -1,0 +1,942 @@
+{
+  "scope": "Fresh same-original-actor subapical material reseat subset for 32 actual held nonterminal adult Albizia leaves. Closest actual living material coordinate in within halfway to either adjacent original node, exact original actor/rank/clock/donor, all five selected dates and both source fan parent ray/min .35mm and actual neighboring pulvinus-root strict checks. Old source original station and all old canopy retained. Full distal leaf/branch and cross-crown contacts, continuous, native/art held.",
+  "source_hashes": {
+    "persian-silk-tree/v4-structural-clean-native-source/persian-silk-tree-native-v4-living-junctions.author.json": "0a3e26294e3e515e4f386295730d66b7a4dd160e7cdacc31755472db6c856dbe",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-whole-canopy-common-subset-v4/fresh-silk-mature-whole-canopy-common-subset-source.npz": "f2d0528b4d8a043c7b444ec685b51db640dbe19988fef5e5bc54d1d13c15a90a",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-whole-canopy-common-subset-v4/fresh-silk-mature-whole-canopy-common-subset-source-receipt.json": "d12a11b7bd570bd9f8d64f70e6c7928e7ad8147eaf1c74a89df52702b9429f8b",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-adult-canopy-original-terminal-recovery-v1/fresh-silk-adult-canopy-original-terminal-recovery.npz": "ace1c6a06327d3a08828ec56fd2bdae58639cfb405370f1bd6e9aaf5ff7d45b9",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-adult-canopy-original-terminal-recovery-v1/fresh-silk-adult-canopy-original-terminal-recovery-receipt.json": "de5683211b4156cf32698885b359c1543f2f067244b3bb3d8814d073d56b2a33",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-leaf-instancing-partition-v1/fresh-silk-mature-leaf-instancing-partition-source.npz": "0cf2581967b60fd42c3dcbe01844de931ae2411f63897e6aed592a231093b83a",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-bipinnate-leaf-donors-v5/fresh-silk-mature-bipinnate-leaf-donors-receipt.json": "aedc3f1b96f3d290b3d577efc7a2ad41c37408ca33d3745a17f73acdbfe86aab",
+    "structural-realism/native-upper-cambium-source-study/native_changed_triangle_collision_kernel.py": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8"
+  },
+  "actual_old_nonterminal_held_count": 32,
+  "actual_selected_fresh_same_actor_count": 15,
+  "actual_other_held_count": 17,
+  "actual_simultaneous_new_root_holds": [],
+  "actual_original_whole_canopy_hold_preserved": true,
+  "actual_source_subset_pass": true,
+  "actual_rows": [
+    {
+      "actual_old_actor_id": 107,
+      "actual_original_parent_axis": 42,
+      "actual_old_station": 0.7,
+      "actual_previous_original_station": 0.48,
+      "actual_next_original_station": 1.0,
+      "fresh_same_internode_actual_material_station": 0.6965625,
+      "actual_original_rank": 3,
+      "actual_original_adult_donor": 3,
+      "actual_leaf_clock_unchanged": true,
+      "actual_five_date_parent_radii": [
+        0.0003596740865752324,
+        0.0004224744955192938,
+        0.000422688985731682,
+        0.00042260887109212545,
+        0.0004225199802089956
+      ],
+      "actual_neighbor_root_narrow_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual_five_date_fan_exits": [
+        [
+          0.0003596740865752324,
+          0.0003599386725177845
+        ],
+        [
+          0.0004224744955192938,
+          0.0004226361137100489
+        ],
+        [
+          0.000422688985731682,
+          0.0004227898729801162
+        ],
+        [
+          0.00042260887109212545,
+          0.0004227340120867364
+        ],
+        [
+          0.0004225199802089956,
+          0.0004226569961981989
+        ]
+      ]
+    },
+    {
+      "actual_old_actor_id": 829,
+      "actual_original_parent_axis": 298,
+      "actual_old_station": 0.9,
+      "actual_previous_original_station": 0.79,
+      "actual_next_original_station": 1.0,
+      "fresh_same_internode_actual_material_station": 0.8690625,
+      "actual_original_rank": 6,
+      "actual_original_adult_donor": 4,
+      "actual_leaf_clock_unchanged": true,
+      "actual_five_date_parent_radii": [
+        0.00035534289088029117,
+        0.0004959085273132581,
+        0.0004956949954405368,
+        0.0004960167620815772,
+        0.0004958033468861934
+      ],
+      "actual_neighbor_root_narrow_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual_five_date_fan_exits": [
+        [
+          0.00035534289088029117,
+          0.0003561392100417322
+        ],
+        [
+          0.0004959085273132581,
+          0.0004969653633411891
+        ],
+        [
+          0.0004956949954405368,
+          0.0004967432836172019
+        ],
+        [
+          0.0004960167620815772,
+          0.0004970733538171449
+        ],
+        [
+          0.0004958033468861934,
+          0.0004968077361215951
+        ]
+      ]
+    },
+    {
+      "actual_old_actor_id": 972,
+      "actual_original_parent_axis": 348,
+      "actual_old_station": 0.7,
+      "actual_previous_original_station": 0.59,
+      "actual_next_original_station": 0.9,
+      "fresh_same_internode_actual_material_station": 0.69828125,
+      "actual_original_rank": 4,
+      "actual_original_adult_donor": 6,
+      "actual_leaf_clock_unchanged": true,
+      "actual_five_date_parent_radii": [
+        0.0003565811378353531,
+        0.0003565830735559119,
+        0.0003565047241045113,
+        0.0003565080516018138,
+        0.0003566649683690578
+      ],
+      "actual_neighbor_root_narrow_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual_five_date_fan_exits": [
+        [
+          0.00035690592158636383,
+          0.0003565811378353531
+        ],
+        [
+          0.0003569966043899877,
+          0.0003565830735559119
+        ],
+        [
+          0.0003567972555507613,
+          0.0003565047241045113
+        ],
+        [
+          0.0003568525722625731,
+          0.0003565080516018138
+        ],
+        [
+          0.00035699754165816023,
+          0.0003566649683690578
+        ]
+      ]
+    },
+    {
+      "actual_old_actor_id": 1188,
+      "actual_original_parent_axis": 424,
+      "actual_old_station": 0.7,
+      "actual_previous_original_station": 0.59,
+      "actual_next_original_station": 0.9,
+      "fresh_same_internode_actual_material_station": 0.68796875,
+      "actual_original_rank": 3,
+      "actual_original_adult_donor": 4,
+      "actual_leaf_clock_unchanged": true,
+      "actual_five_date_parent_radii": [
+        0.00035113292733604317,
+        0.00035103048817018245,
+        0.0003511485760418812,
+        0.00035111319528588795,
+        0.00035113927801770395
+      ],
+      "actual_neighbor_root_narrow_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual_five_date_fan_exits": [
+        [
+          0.00035138956870790257,
+          0.00035113292733604317
+        ],
+        [
+          0.00035127391888761767,
+          0.00035103048817018245
+        ],
+        [
+          0.00035139264956227497,
+          0.0003511485760418812
+        ],
+        [
+          0.0003513687621229607,
+          0.00035111319528588795
+        ],
+        [
+          0.0003513901403626544,
+          0.00035113927801770395
+        ]
+      ]
+    },
+    {
+      "actual_old_actor_id": 1472,
+      "actual_original_parent_axis": 63,
+      "actual_old_station": 0.59,
+      "actual_previous_original_station": 0.48,
+      "actual_next_original_station": 0.7,
+      "fresh_same_internode_actual_material_station": 0.5796874999999999,
+      "actual_original_rank": 3,
+      "actual_original_adult_donor": 3,
+      "actual_leaf_clock_unchanged": true,
+      "actual_five_date_parent_radii": [
+        0.0003517647616666969,
+        0.0003515594020634976,
+        0.0003515152633930996,
+        0.0003516276311247426,
+        0.00035162444024425976
+      ],
+      "actual_neighbor_root_narrow_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual_five_date_fan_exits": [
+        [
+          0.00035258472857089526,
+          0.0003517647616666969
+        ],
+        [
+          0.00035254680896253804,
+          0.0003515594020634976
+        ],
+        [
+          0.00035249394001145474,
+          0.0003515152633930996
+        ],
+        [
+          0.000352470429200815,
+          0.0003516276311247426
+        ],
+        [
+          0.00035265776585748863,
+          0.00035162444024425976
+        ]
+      ]
+    },
+    {
+      "actual_old_actor_id": 1486,
+      "actual_original_parent_axis": 67,
+      "actual_old_station": 0.79,
+      "actual_previous_original_station": 0.7,
+      "actual_next_original_station": 0.9,
+      "fresh_same_internode_actual_material_station": 0.78578125,
+      "actual_original_rank": 5,
+      "actual_original_adult_donor": 2,
+      "actual_leaf_clock_unchanged": true,
+      "actual_five_date_parent_radii": [
+        0.00035152422725806835,
+        0.00035138537470287226,
+        0.00035156564815097037,
+        0.0003514433476356921,
+        0.000351411150500421
+      ],
+      "actual_neighbor_root_narrow_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual_five_date_fan_exits": [
+        [
+          0.0003516245937135195,
+          0.00035152422725806835
+        ],
+        [
+          0.0003514845973176585,
+          0.00035138537470287226
+        ],
+        [
+          0.000351668297307075,
+          0.00035156564815097037
+        ],
+        [
+          0.00035154151890446977,
+          0.0003514433476356921
+        ],
+        [
+          0.0003515105739826253,
+          0.000351411150500421
+        ]
+      ]
+    },
+    {
+      "actual_old_actor_id": 1775,
+      "actual_original_parent_axis": 164,
+      "actual_old_station": 0.21,
+      "actual_previous_original_station": 0.0,
+      "actual_next_original_station": 0.48,
+      "fresh_same_internode_actual_material_station": 0.21843749999999998,
+      "actual_original_rank": 0,
+      "actual_original_adult_donor": 3,
+      "actual_leaf_clock_unchanged": true,
+      "actual_five_date_parent_radii": [
+        0.0022056653910192165,
+        0.0022099851498430046,
+        0.0022095721212865467,
+        0.002217292742379242,
+        0.0022161111140412124
+      ],
+      "actual_neighbor_root_narrow_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual_five_date_fan_exits": [
+        [
+          0.0030682222548171984,
+          0.0022056653910192165
+        ],
+        [
+          0.0030724230375182844,
+          0.0022099851498430046
+        ],
+        [
+          0.003072051592872085,
+          0.0022095721212865467
+        ],
+        [
+          0.0030799182409948396,
+          0.002217292742379242
+        ],
+        [
+          0.0030788815949600143,
+          0.0022161111140412124
+        ]
+      ]
+    },
+    {
+      "actual_old_actor_id": 1785,
+      "actual_original_parent_axis": 167,
+      "actual_old_station": 0.21,
+      "actual_previous_original_station": 0.0,
+      "actual_next_original_station": 0.36,
+      "fresh_same_internode_actual_material_station": 0.21703124999999998,
+      "actual_original_rank": 0,
+      "actual_original_adult_donor": 6,
+      "actual_leaf_clock_unchanged": true,
+      "actual_five_date_parent_radii": [
+        0.0017867945130495453,
+        0.00178737885451648,
+        0.001785598289271209,
+        0.0017921485639195123,
+        0.0017925077648999633
+      ],
+      "actual_neighbor_root_narrow_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual_five_date_fan_exits": [
+        [
+          0.0025037638527427497,
+          0.0017867945130495453
+        ],
+        [
+          0.0025028431552197444,
+          0.00178737885451648
+        ],
+        [
+          0.0025001926763535396,
+          0.001785598289271209
+        ],
+        [
+          0.0025138528210288604,
+          0.0017921485639195123
+        ],
+        [
+          0.0025118759754758596,
+          0.0017925077648999633
+        ]
+      ]
+    },
+    {
+      "actual_old_actor_id": 2108,
+      "actual_original_parent_axis": 272,
+      "actual_old_station": 0.43,
+      "actual_previous_original_station": 0.0,
+      "actual_next_original_station": 0.65,
+      "fresh_same_internode_actual_material_station": 0.4165625,
+      "actual_original_rank": 0,
+      "actual_original_adult_donor": 4,
+      "actual_leaf_clock_unchanged": true,
+      "actual_five_date_parent_radii": [
+        0.0064493829612466075,
+        0.006455012866304455,
+        0.006460552563500587,
+        0.0064940977507354815,
+        0.006482545406608459
+      ],
+      "actual_neighbor_root_narrow_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual_five_date_fan_exits": [
+        [
+          0.008823756496347826,
+          0.0064493829612466075
+        ],
+        [
+          0.008827040777436927,
+          0.006455012866304455
+        ],
+        [
+          0.008830323046929286,
+          0.006460552563500587
+        ],
+        [
+          0.00885103698571069,
+          0.0064940977507354815
+        ],
+        [
+          0.008844002325695665,
+          0.006482545406608459
+        ]
+      ]
+    },
+    {
+      "actual_old_actor_id": 2162,
+      "actual_original_parent_axis": 289,
+      "actual_old_station": 0.21,
+      "actual_previous_original_station": 0.0,
+      "actual_next_original_station": 0.36,
+      "fresh_same_internode_actual_material_station": 0.22171875,
+      "actual_original_rank": 0,
+      "actual_original_adult_donor": 3,
+      "actual_leaf_clock_unchanged": true,
+      "actual_five_date_parent_radii": [
+        0.0036109526597992306,
+        0.003613214279417833,
+        0.0036132999662126302,
+        0.0036204718900408033,
+        0.0036202912448964055
+      ],
+      "actual_neighbor_root_narrow_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual_five_date_fan_exits": [
+        [
+          0.0036109526597992306,
+          0.00514121328575388
+        ],
+        [
+          0.003613214279417833,
+          0.0051440354182728035
+        ],
+        [
+          0.0036132999662126302,
+          0.0051442011654555305
+        ],
+        [
+          0.0036204718900408033,
+          0.005153068517743332
+        ],
+        [
+          0.0036202912448964055,
+          0.005152389959953742
+        ]
+      ]
+    },
+    {
+      "actual_old_actor_id": 2692,
+      "actual_original_parent_axis": 469,
+      "actual_old_station": 0.43,
+      "actual_previous_original_station": 0.24,
+      "actual_next_original_station": 1.0,
+      "fresh_same_internode_actual_material_station": 0.42109375,
+      "actual_original_rank": 1,
+      "actual_original_adult_donor": 2,
+      "actual_leaf_clock_unchanged": true,
+      "actual_five_date_parent_radii": [
+        0.00035296085689144016,
+        0.0007354774027347167,
+        0.0007353281622814146,
+        0.0007354407984517287,
+        0.0007354071141490353
+      ],
+      "actual_neighbor_root_narrow_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual_five_date_fan_exits": [
+        [
+          0.0003529655649721457,
+          0.00035296085689144016
+        ],
+        [
+          0.0007354774027347167,
+          0.0007355162327673067
+        ],
+        [
+          0.0007353281622814146,
+          0.0007353643466216113
+        ],
+        [
+          0.0007354407984517287,
+          0.0007354425391655658
+        ],
+        [
+          0.0007354071141490353,
+          0.0007354132068933775
+        ]
+      ]
+    },
+    {
+      "actual_old_actor_id": 2752,
+      "actual_original_parent_axis": 489,
+      "actual_old_station": 0.64,
+      "actual_previous_original_station": 0.24,
+      "actual_next_original_station": 1.0,
+      "fresh_same_internode_actual_material_station": 0.6025,
+      "actual_original_rank": 1,
+      "actual_original_adult_donor": 4,
+      "actual_leaf_clock_unchanged": true,
+      "actual_five_date_parent_radii": [
+        0.00036200886595279686,
+        0.0006957083661393123,
+        0.0006957644290010342,
+        0.0006957169581502073,
+        0.0006956940223230738
+      ],
+      "actual_neighbor_root_narrow_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual_five_date_fan_exits": [
+        [
+          0.00036913774757772446,
+          0.00036200886595279686
+        ],
+        [
+          0.0007094697903453552,
+          0.0006957083661393123
+        ],
+        [
+          0.0007094828080362886,
+          0.0006957644290010342
+        ],
+        [
+          0.0007095169354955352,
+          0.0006957169581502073
+        ],
+        [
+          0.000709475030183407,
+          0.0006956940223230738
+        ]
+      ]
+    },
+    {
+      "actual_old_actor_id": 2842,
+      "actual_original_parent_axis": 512,
+      "actual_old_station": 0.85,
+      "actual_previous_original_station": 0.64,
+      "actual_next_original_station": 1.0,
+      "fresh_same_internode_actual_material_station": 0.8434375,
+      "actual_original_rank": 3,
+      "actual_original_adult_donor": 6,
+      "actual_leaf_clock_unchanged": true,
+      "actual_five_date_parent_radii": [
+        0.0003530633015138486,
+        0.00035302443659584765,
+        0.0003530294196227542,
+        0.00035308855424465846,
+        0.00035306050795247304
+      ],
+      "actual_neighbor_root_narrow_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual_five_date_fan_exits": [
+        [
+          0.0003530633015138486,
+          0.0003543421908096355
+        ],
+        [
+          0.00035302443659584765,
+          0.0003543333287426599
+        ],
+        [
+          0.0003530294196227542,
+          0.00035433198025493885
+        ],
+        [
+          0.00035308855424465846,
+          0.00035455134062055426
+        ],
+        [
+          0.00035306050795247304,
+          0.0003545179776252634
+        ]
+      ]
+    },
+    {
+      "actual_old_actor_id": 2978,
+      "actual_original_parent_axis": 550,
+      "actual_old_station": 0.85,
+      "actual_previous_original_station": 0.64,
+      "actual_next_original_station": 1.0,
+      "fresh_same_internode_actual_material_station": 0.82375,
+      "actual_original_rank": 3,
+      "actual_original_adult_donor": 2,
+      "actual_leaf_clock_unchanged": true,
+      "actual_five_date_parent_radii": [
+        0.0003574705760749559,
+        0.00035757479026148525,
+        0.00035743416880338263,
+        0.00035741185502356895,
+        0.0003574895907775702
+      ],
+      "actual_neighbor_root_narrow_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual_five_date_fan_exits": [
+        [
+          0.00036006175494450595,
+          0.0003574705760749559
+        ],
+        [
+          0.0003600913055399449,
+          0.00035757479026148525
+        ],
+        [
+          0.00036003116962878923,
+          0.00035743416880338263
+        ],
+        [
+          0.00035995413118776064,
+          0.00035741185502356895
+        ],
+        [
+          0.00035997912221815835,
+          0.0003574895907775702
+        ]
+      ]
+    },
+    {
+      "actual_old_actor_id": 3033,
+      "actual_original_parent_axis": 563,
+      "actual_old_station": 0.85,
+      "actual_previous_original_station": 0.64,
+      "actual_next_original_station": 1.0,
+      "fresh_same_internode_actual_material_station": 0.80078125,
+      "actual_original_rank": 3,
+      "actual_original_adult_donor": 5,
+      "actual_leaf_clock_unchanged": true,
+      "actual_five_date_parent_radii": [
+        0.00036130802642524303,
+        0.00036131587576234325,
+        0.000361203928499302,
+        0.0003612832117287172,
+        0.00036126817299922674
+      ],
+      "actual_neighbor_root_narrow_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual_five_date_fan_exits": [
+        [
+          0.0003616386974083679,
+          0.00036130802642524303
+        ],
+        [
+          0.00036162331485612635,
+          0.00036131587576234325
+        ],
+        [
+          0.00036153862792331085,
+          0.000361203928499302
+        ],
+        [
+          0.00036163414455989764,
+          0.0003612832117287172
+        ],
+        [
+          0.0003615960985231684,
+          0.00036126817299922674
+        ]
+      ]
+    }
+  ],
+  "actual_holds": [
+    [
+      2679,
+      465,
+      0.24,
+      0.0,
+      "no actual five-date subapical material support and proximal neighbor clearance"
+    ],
+    [
+      2686,
+      467,
+      0.64,
+      0.43,
+      "no actual five-date subapical material support and proximal neighbor clearance"
+    ],
+    [
+      2693,
+      470,
+      0.24,
+      0.0,
+      "no actual five-date subapical material support and proximal neighbor clearance"
+    ],
+    [
+      2696,
+      472,
+      0.24,
+      0.0,
+      "no actual five-date subapical material support and proximal neighbor clearance"
+    ],
+    [
+      2702,
+      474,
+      0.24,
+      0.0,
+      "no actual five-date subapical material support and proximal neighbor clearance"
+    ],
+    [
+      2703,
+      474,
+      0.43,
+      0.24,
+      "no actual five-date subapical material support and proximal neighbor clearance"
+    ],
+    [
+      2750,
+      488,
+      0.43,
+      0.24,
+      "no actual five-date subapical material support and proximal neighbor clearance"
+    ],
+    [
+      2753,
+      490,
+      0.24,
+      0.0,
+      "no actual five-date subapical material support and proximal neighbor clearance"
+    ],
+    [
+      2798,
+      501,
+      0.24,
+      0.0,
+      "no actual five-date subapical material support and proximal neighbor clearance"
+    ],
+    [
+      2799,
+      501,
+      0.43,
+      0.24,
+      "no actual five-date subapical material support and proximal neighbor clearance"
+    ],
+    [
+      2866,
+      518,
+      0.24,
+      0.0,
+      "no actual five-date subapical material support and proximal neighbor clearance"
+    ],
+    [
+      2941,
+      539,
+      0.24,
+      0.0,
+      "no actual five-date subapical material support and proximal neighbor clearance"
+    ],
+    [
+      2950,
+      543,
+      0.24,
+      0.0,
+      "no actual five-date subapical material support and proximal neighbor clearance"
+    ],
+    [
+      2951,
+      543,
+      0.43,
+      0.24,
+      "no actual five-date subapical material support and proximal neighbor clearance"
+    ],
+    [
+      2965,
+      547,
+      0.24,
+      0.0,
+      "no actual five-date subapical material support and proximal neighbor clearance"
+    ],
+    [
+      3062,
+      571,
+      0.24,
+      0.0,
+      "no actual five-date subapical material support and proximal neighbor clearance"
+    ],
+    [
+      3063,
+      571,
+      0.43,
+      0.24,
+      "no actual five-date subapical material support and proximal neighbor clearance"
+    ]
+  ],
+  "actual_simultaneous_checks": [],
+  "actual_archive_sha256": "9585a89aa063c1a3710bca2994248c568d43d5f1617ff3c96926d7302b3f56c1",
+  "actual_archive_bytes": 23502,
+  "actual_array_hashes": {
+    "actor_0107_locations": "fbe0c9d1dbf66ddfaa11c597f9fc775447d67ba921d701f571487c35ac8d078a",
+    "actor_0107_basis": "2caa0d919905a5fe56170a5684d9eafbdfd77e5fd935392487573d7d17fd1d15",
+    "actor_0107_radii": "55362a316f8ed3a1e642a8608158f4f6ab9f306728c0cb45fc8d771ccf0c06c3",
+    "actor_0107_generation": "15f2f1a4339f5f2a313b95015cad8124d054a171ac2f31cf529dda7cfb6a38b4",
+    "actor_0107_gate": "aaa2c593325a6e943911dfd53b725c28a68b27938765c83dbe2ec87827f002d3",
+    "actor_0107_opening": "b5571793400d3b50825af31dd6d015ceab2d9a3f99be24f6b0ef91c730d11472",
+    "actor_0829_locations": "4de516807e96c2bd99ec3c4ef65d44c69a281845f4e28be80a6cec1fec814cf5",
+    "actor_0829_basis": "b7742d9b9baa58a64f1104be3de8f394d67e7d00380105b3bd701e9fec8cd549",
+    "actor_0829_radii": "3ccae47e1d494fa9dbcd72a3bbd8dcc754b37e540ddcff4e2f09900ce8c82ab2",
+    "actor_0829_generation": "15f2f1a4339f5f2a313b95015cad8124d054a171ac2f31cf529dda7cfb6a38b4",
+    "actor_0829_gate": "de354bac1c67073a87dc4ed9b675287373e4698cdf168b803b29f122e3892618",
+    "actor_0829_opening": "5076f219747a44d644abe83dee219ac26e4727141b885803f5096f5b7250eeb9",
+    "actor_0972_locations": "9744618293acc0f6f7fbcc668a9ff4de31c45b87762ff7f787d7a328443a5530",
+    "actor_0972_basis": "74f3da71bf3fd01e50561e75b54e3893627d2e95032244942888f91eb046373d",
+    "actor_0972_radii": "a84d4538540ba4181810de5acee4dde16cdfc31fd61746ff9d1dece43216739d",
+    "actor_0972_generation": "15f2f1a4339f5f2a313b95015cad8124d054a171ac2f31cf529dda7cfb6a38b4",
+    "actor_0972_gate": "aaa2c593325a6e943911dfd53b725c28a68b27938765c83dbe2ec87827f002d3",
+    "actor_0972_opening": "b5571793400d3b50825af31dd6d015ceab2d9a3f99be24f6b0ef91c730d11472",
+    "actor_1188_locations": "edf37c1c81edae26c82890fab3e0e3b14567362397a30574a818e06ca1357083",
+    "actor_1188_basis": "7d9d13857d2996f2c1b529605a03d6f60a12c95ff34c9ca01bcba243dbd47c04",
+    "actor_1188_radii": "6cb63e30511195f33fc652de427365b2665cb78623c5d0036e2a197952cd98a1",
+    "actor_1188_generation": "15f2f1a4339f5f2a313b95015cad8124d054a171ac2f31cf529dda7cfb6a38b4",
+    "actor_1188_gate": "aaa2c593325a6e943911dfd53b725c28a68b27938765c83dbe2ec87827f002d3",
+    "actor_1188_opening": "b5571793400d3b50825af31dd6d015ceab2d9a3f99be24f6b0ef91c730d11472",
+    "actor_1472_locations": "41e3b212bdcdce77ac6ba47380d75ccd1e18f2dc76f12626a7d7fb6e57abbe45",
+    "actor_1472_basis": "25c32ea8820177f7efd2f12c9fa574032058bc354d9c16a7c9723d95939cf9fe",
+    "actor_1472_radii": "e85ac2303dba45a3e2005b179c82fd6c1ac280c548d0dcb120ec9c669e06f719",
+    "actor_1472_generation": "15f2f1a4339f5f2a313b95015cad8124d054a171ac2f31cf529dda7cfb6a38b4",
+    "actor_1472_gate": "aaa2c593325a6e943911dfd53b725c28a68b27938765c83dbe2ec87827f002d3",
+    "actor_1472_opening": "b5571793400d3b50825af31dd6d015ceab2d9a3f99be24f6b0ef91c730d11472",
+    "actor_1486_locations": "ffb49c4cf7e7322c9620271eb57554c82ce7f8efd5604aa010cbe6905e2b4691",
+    "actor_1486_basis": "3c601241daa87ff18402654c34061b729e042d7002d6d65eecfa3524e3e08e92",
+    "actor_1486_radii": "3cf4f88ac0e8be54e25864eb250ac8068ed990ee673552ff8819db3f3cdda3e6",
+    "actor_1486_generation": "15f2f1a4339f5f2a313b95015cad8124d054a171ac2f31cf529dda7cfb6a38b4",
+    "actor_1486_gate": "aaa2c593325a6e943911dfd53b725c28a68b27938765c83dbe2ec87827f002d3",
+    "actor_1486_opening": "b5571793400d3b50825af31dd6d015ceab2d9a3f99be24f6b0ef91c730d11472",
+    "actor_1775_locations": "fec4f716c13a963b4728e7626d00b8af71f585d5c4fa3a7bfdfaf7d5cb992921",
+    "actor_1775_basis": "3f0ee9c8d96ec29c52f0b8abb50dd3a0505db7ffd5319db3c3c6b9aa25b51adb",
+    "actor_1775_radii": "3df7ab315b5b6bba9d07bc40362e4fde0a7a415a4b9ffe1ce52dc1a135be4756",
+    "actor_1775_generation": "15f2f1a4339f5f2a313b95015cad8124d054a171ac2f31cf529dda7cfb6a38b4",
+    "actor_1775_gate": "aaa2c593325a6e943911dfd53b725c28a68b27938765c83dbe2ec87827f002d3",
+    "actor_1775_opening": "b5571793400d3b50825af31dd6d015ceab2d9a3f99be24f6b0ef91c730d11472",
+    "actor_1785_locations": "4e1e08744c857646080c87e595bb1f3cbd3c4b209793040bce005a6846546069",
+    "actor_1785_basis": "f1c9f8a8d85b2f20c0c8a27877b14139b3bca1891f1de02cf61a05d681814bda",
+    "actor_1785_radii": "93a05bc0b7c49d0aa5065fd44a04f4497de5f45d185b08add689f9f8e8507bdf",
+    "actor_1785_generation": "15f2f1a4339f5f2a313b95015cad8124d054a171ac2f31cf529dda7cfb6a38b4",
+    "actor_1785_gate": "aaa2c593325a6e943911dfd53b725c28a68b27938765c83dbe2ec87827f002d3",
+    "actor_1785_opening": "b5571793400d3b50825af31dd6d015ceab2d9a3f99be24f6b0ef91c730d11472",
+    "actor_2108_locations": "59c4e76bf04fe695c854bd51698a9130af5b614e921b95ea60187d330d33e610",
+    "actor_2108_basis": "7820ff7ee757ae4f28ee25ba7201ea25ab52e7f72986a823d42a6b9b5170d629",
+    "actor_2108_radii": "b5050de0b766bce6d4cc3998160b42ace10083f72e7c61e1cbb21f1cd3eac5f3",
+    "actor_2108_generation": "15f2f1a4339f5f2a313b95015cad8124d054a171ac2f31cf529dda7cfb6a38b4",
+    "actor_2108_gate": "de354bac1c67073a87dc4ed9b675287373e4698cdf168b803b29f122e3892618",
+    "actor_2108_opening": "5076f219747a44d644abe83dee219ac26e4727141b885803f5096f5b7250eeb9",
+    "actor_2162_locations": "1a1d5be628c735f129453441740dab3fa00314bf8b7850e0c60931986a41d1d8",
+    "actor_2162_basis": "f69ce2a7bcc1706904cd72e4f55a1ad7ad636ff4fa3318b553434e81c88d09db",
+    "actor_2162_radii": "b4384fff340827262b8424ae23109e3e71fa18d0440479d09173d8bfa0553596",
+    "actor_2162_generation": "15f2f1a4339f5f2a313b95015cad8124d054a171ac2f31cf529dda7cfb6a38b4",
+    "actor_2162_gate": "de354bac1c67073a87dc4ed9b675287373e4698cdf168b803b29f122e3892618",
+    "actor_2162_opening": "5076f219747a44d644abe83dee219ac26e4727141b885803f5096f5b7250eeb9",
+    "actor_2692_locations": "ac2f1fb5ea35e70889e29d40585f150d18f5e81252138b9906647db5e6704527",
+    "actor_2692_basis": "38af9d264bceede4a39e82c61019f317a8f470fe67dde32e8459744d13054a16",
+    "actor_2692_radii": "c0916b37de923ac59e21f4fb7211b3873ee75896d1421d364e98bfcf437fdd87",
+    "actor_2692_generation": "15f2f1a4339f5f2a313b95015cad8124d054a171ac2f31cf529dda7cfb6a38b4",
+    "actor_2692_gate": "de354bac1c67073a87dc4ed9b675287373e4698cdf168b803b29f122e3892618",
+    "actor_2692_opening": "5076f219747a44d644abe83dee219ac26e4727141b885803f5096f5b7250eeb9",
+    "actor_2752_locations": "ea068a515dc23ba03737608f477fef61f3f90baf8d6c2288eaa9f3750960441b",
+    "actor_2752_basis": "261050cb0f81559c23c165cd87821cbd341af001fa3d0088d5809d04d396a7fe",
+    "actor_2752_radii": "7a255f7aa432252d79d51af2341a224a43ddf37721e5aa27ed032b5f3f312d4e",
+    "actor_2752_generation": "15f2f1a4339f5f2a313b95015cad8124d054a171ac2f31cf529dda7cfb6a38b4",
+    "actor_2752_gate": "aaa2c593325a6e943911dfd53b725c28a68b27938765c83dbe2ec87827f002d3",
+    "actor_2752_opening": "b5571793400d3b50825af31dd6d015ceab2d9a3f99be24f6b0ef91c730d11472",
+    "actor_2842_locations": "f7b1eb24b7f00ac12a1747a24dd54d85dfafc473a47673259b9c277d979ade2c",
+    "actor_2842_basis": "16e8cc6a759c326e9950c0dd0915b5317d01f9bb5cc9772c7d3d66dd65f354dc",
+    "actor_2842_radii": "08f12661d02ec58f57d7b02eb507bea863b6b2a9dc3d1f8aa7754663e892771c",
+    "actor_2842_generation": "15f2f1a4339f5f2a313b95015cad8124d054a171ac2f31cf529dda7cfb6a38b4",
+    "actor_2842_gate": "de354bac1c67073a87dc4ed9b675287373e4698cdf168b803b29f122e3892618",
+    "actor_2842_opening": "5076f219747a44d644abe83dee219ac26e4727141b885803f5096f5b7250eeb9",
+    "actor_2978_locations": "c9a08b47be5f3db66b1bf907791a624029f665110d126d51f7c2c641021243e4",
+    "actor_2978_basis": "d101c5b61cdf7a4fdb9eefcfc240b6e80592625e55422e8a2f35340589fde0bb",
+    "actor_2978_radii": "af219b17016abcad4cddee50528ac538e8d3967a1919cc2609acb8e495ff5022",
+    "actor_2978_generation": "15f2f1a4339f5f2a313b95015cad8124d054a171ac2f31cf529dda7cfb6a38b4",
+    "actor_2978_gate": "de354bac1c67073a87dc4ed9b675287373e4698cdf168b803b29f122e3892618",
+    "actor_2978_opening": "5076f219747a44d644abe83dee219ac26e4727141b885803f5096f5b7250eeb9",
+    "actor_3033_locations": "5779800c23591a8700002f784f384005c832f8f73f0f56e43d967084f6e55fbf",
+    "actor_3033_basis": "3625c647c648f91e611a3b968e8c1c16eb169aad1c045a4d3989689ae5e83323",
+    "actor_3033_radii": "a02258fba2712124d7b71c3899140b3d6ba9244e89a5616dda3fce2ba2ab5e02",
+    "actor_3033_generation": "15f2f1a4339f5f2a313b95015cad8124d054a171ac2f31cf529dda7cfb6a38b4",
+    "actor_3033_gate": "aaa2c593325a6e943911dfd53b725c28a68b27938765c83dbe2ec87827f002d3",
+    "actor_3033_opening": "b5571793400d3b50825af31dd6d015ceab2d9a3f99be24f6b0ef91c730d11472"
+  }
+}

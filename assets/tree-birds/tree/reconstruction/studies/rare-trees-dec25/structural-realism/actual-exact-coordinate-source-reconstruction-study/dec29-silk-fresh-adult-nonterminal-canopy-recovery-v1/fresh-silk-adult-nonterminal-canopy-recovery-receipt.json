@@ -1,0 +1,102 @@
+{
+  "scope": "Exact original common canopy source only. Original 2835 leaves retained byte-identically, 15 previously held genuine source actors restored at physical original between-adjacent-node envelopes across five dates and original clocks. Remaining 24 physical and 156 fallback actors explicitly held. Full mesh/cross-crown continuous contacts and native/optic remain unverified.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-adult-canopy-original-terminal-recovery-v1/fresh-silk-adult-canopy-original-terminal-recovery.npz": "ace1c6a06327d3a08828ec56fd2bdae58639cfb405370f1bd6e9aaf5ff7d45b9",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-adult-canopy-original-terminal-recovery-v1/fresh-silk-adult-canopy-original-terminal-recovery-receipt.json": "de5683211b4156cf32698885b359c1543f2f067244b3bb3d8814d073d56b2a33",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-fresh-nonterminal-leaf-material-reseat-v1/fresh-silk-nonterminal-leaf-material-reseat.npz": "9585a89aa063c1a3710bca2994248c568d43d5f1617ff3c96926d7302b3f56c1",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-fresh-nonterminal-leaf-material-reseat-v1/fresh-silk-nonterminal-leaf-material-reseat-receipt.json": "351bae9e075eb80412786b03289a4aef925b9d17cdbedb7cb8b574287a6410b9",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-mature-bipinnate-leaf-donors-v5/fresh-silk-mature-bipinnate-leaf-donors-receipt.json": "aedc3f1b96f3d290b3d577efc7a2ad41c37408ca33d3745a17f73acdbfe86aab"
+  },
+  "actual_source_subset_pass": true,
+  "actual_old_source_qualified_count": 2835,
+  "actual_new_recovered_original_actor_count": 15,
+  "actual_new_source_qualified_count": 2850,
+  "actual_remaining_original_physical_holds": 24,
+  "actual_remaining_original_fallback_holds": 156,
+  "actual_unchanged_old_prefix_sha256": {
+    "source_actor_ids": "5deeda724af2e7d4578a5fd32adfe92f56315251ebde3ea0f10875f8af4707cf",
+    "source_actor_axis": "b258f3a4eede549e9eff71c96b92295f93cb65624391dbd8709f22fb33e6be6e",
+    "source_actor_stations": "c5a2264a73fe293cb8c9f16a89a20f76ee375fb2f88e824252af3d472a1ee6f0",
+    "source_actor_events": "a421099fa0b4cc9fcee265e0a2efc2d4ecddae40a31ebe818c827cb7fb7997fa",
+    "source_actor_donor_variants": "9eb988dcf6de9b75a03ad655e916bb36ee462a244c16728908e0b9db796b5e65",
+    "source_actor_donor_lengths": "b6d58049ad127decb4ad07146e5c94fd0ae6b6e4a51de2052cbf2a99d8b8002d",
+    "source_actor_world_locations": "94d3c2f46acc18aefd51c5da2cae6e1e9dc2931c8f627e6601bcd6a48ac1e4c6",
+    "source_actor_world_basis": "002175a4be95811225363f60d8f483f55a2cff2147134ac083b270f9dca6169b",
+    "source_actor_parent_radius_and_petiole_base": "ad5e7586a156091cd5964a48058d36139921583a444de5b42f2a37269d5a8e69",
+    "source_actor_generation": "d46c0a13b81e37c678eef8933657b083a74c4f669cd2da70dcc20fdf9efb8070",
+    "source_actor_gate": "e13a087a44324a910ef395ddc8db558ce943789e68ac9ef338caed16674da220",
+    "source_actor_open_fraction": "87d0900b1d7197b96a172173fc23a801e7b19634f4b7b7b795605eaa5b2eefd7",
+    "source_actor_original_stations": "fa9d3c3c33ba938cee9ea5e47a76d092213b2e026313868f054390ac59dfd3b2",
+    "source_actor_fresh_subapical_reseat_flag": "945e1a1968a5e1690b7feca3e368e0d51e9547f20048ff0fe365687e2d3341bd"
+  },
+  "actual_unchanged_all_source_arrays_sha256": {
+    "source_frames": "3b844822047a0c5fc07c4e9347c9b5e3e4e2d75b07b1a214e8bf4d9a820ecb80",
+    "actual_wood_ring_world": "3694d2ffc39f3cd0e8f0bffb30e07e76a24c7b7c9ef507da661572c28c389a93",
+    "actual_wood_ring_offsets": "c22a82f840330dfe55c323bd51f71cc183ece9c55d3e375fe9ca1eac069ca481",
+    "actual_wood_ring_shapes": "e6304ea9a247b5e2721fdf1fd3c269f29f07c95af5a30d52d3c96d2cdee56b58",
+    "all_original_adult_actor_ids": "6cd330668a22bf58f0418a395501e0f5ac6ccd6b3547af1d33d0ebf11720d243",
+    "all_original_actor_events": "26e5f3e5b84e36a04ffdb3f66e9a1e276bc2d82cb0a86e0d00df4625d7efeb34"
+  },
+  "actual_selected_frame_rows": [
+    {
+      "source_frame": 451.0,
+      "actual_old_attached": 2835,
+      "actual_original_held_actor_recovered_attached": 15,
+      "actual_new_total_attached": 2850,
+      "actual_new_recovered_leaflet_count": 11216
+    },
+    {
+      "source_frame": 553.0,
+      "actual_old_attached": 2835,
+      "actual_original_held_actor_recovered_attached": 15,
+      "actual_new_total_attached": 2850,
+      "actual_new_recovered_leaflet_count": 11216
+    },
+    {
+      "source_frame": 650.0,
+      "actual_old_attached": 1821,
+      "actual_original_held_actor_recovered_attached": 9,
+      "actual_new_total_attached": 1830,
+      "actual_new_recovered_leaflet_count": 7040
+    },
+    {
+      "source_frame": 738.0,
+      "actual_old_attached": 0,
+      "actual_original_held_actor_recovered_attached": 0,
+      "actual_new_total_attached": 0,
+      "actual_new_recovered_leaflet_count": 0
+    },
+    {
+      "source_frame": 840.0,
+      "actual_old_attached": 2835,
+      "actual_original_held_actor_recovered_attached": 15,
+      "actual_new_total_attached": 2850,
+      "actual_new_recovered_leaflet_count": 11216
+    }
+  ],
+  "actual_archive_sha256": "ad700a65fc7444913b0e5d035188068df70ca4a44bd9be68d4bbc6639e122e7d",
+  "actual_archive_bytes": 2915137,
+  "actual_array_hashes": {
+    "source_frames": "3b844822047a0c5fc07c4e9347c9b5e3e4e2d75b07b1a214e8bf4d9a820ecb80",
+    "actual_wood_ring_world": "3694d2ffc39f3cd0e8f0bffb30e07e76a24c7b7c9ef507da661572c28c389a93",
+    "actual_wood_ring_offsets": "c22a82f840330dfe55c323bd51f71cc183ece9c55d3e375fe9ca1eac069ca481",
+    "actual_wood_ring_shapes": "e6304ea9a247b5e2721fdf1fd3c269f29f07c95af5a30d52d3c96d2cdee56b58",
+    "all_original_adult_actor_ids": "6cd330668a22bf58f0418a395501e0f5ac6ccd6b3547af1d33d0ebf11720d243",
+    "all_original_actor_events": "26e5f3e5b84e36a04ffdb3f66e9a1e276bc2d82cb0a86e0d00df4625d7efeb34",
+    "source_actor_ids": "e6d4976b22328dc8d3cf19c8e283806a9e8c024d5ca2dc8f3bc0fd8a0a45193c",
+    "source_actor_axis": "b9f1f4e33a5d313e072bfaef1f10d9e267517c82296539faa0a0801876d87df0",
+    "source_actor_stations": "b51dbceaba66e91f9af9d7e6d65593cce8750a776464a98298fee30b23266938",
+    "source_actor_events": "292c63afc2539b1a2a6461c20f219e568982543bea8d3f5b1e239cc3c4891b29",
+    "source_actor_donor_variants": "b1be143b54d4cd2b31e05dc09d6f11049e2df0e47339fbc930b4980ace711de2",
+    "source_actor_donor_lengths": "10053ccc0b74b2ac98fef0fc17b8df83692ea39402ef1c94b7ddf121f77d9ccc",
+    "source_actor_world_locations": "26e94b79dd3a133c0f97df6780d0c375d477ecd3e704bf2f36fd02d94d631a5a",
+    "source_actor_world_basis": "17dbb895c5c05656c79f24fa34a27dc3215d717ab985125b4f3ed729327a970e",
+    "source_actor_parent_radius_and_petiole_base": "76ca345dde801744111b35b28d4949b40d5ae5d124271a31cac84091eec8d3e6",
+    "source_actor_generation": "8a5faf380c882493885f31e375f596d584b0e68487bbec0f6031879c2d1d305b",
+    "source_actor_gate": "04c7f36e476ac78922991c09fb4c92c7829cf84814e6b63852c76aa03e60bf75",
+    "source_actor_open_fraction": "29ac53e7d4022a212744a892585f3b478bf5989751e4c1aa3cc556429dc30e86",
+    "source_actor_original_stations": "b3943359c56d97ac6ef268e74958d8e2dedb28b2adde6c59cf20b387c99dca94",
+    "source_actor_fresh_subapical_reseat_flag": "5b1e2a116a4e6b3ae16876ca785ae56c789bf8c71d581b291520a79d3b025271",
+    "source_actor_fresh_nonterminal_reseat_flag": "8d02622bd55aea3ea3a07ed47b860e816a36beadbdd29e76a3119e0d7b9a8288"
+  }
+}
