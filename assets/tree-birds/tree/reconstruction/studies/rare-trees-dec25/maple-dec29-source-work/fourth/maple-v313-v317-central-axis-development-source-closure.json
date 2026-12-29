@@ -1,0 +1,51 @@
+{
+  "actual_source_leaf_sha256": "8e7f895335bfb287b48c625cf20dae4cb3b01788424112cc0f6c5201da0acc96",
+  "actual_source_wood_sha256": "2c7eb768aaa32ae04b44c811820abf6c6eae96582acb449d5bddbd3560ee2da5",
+  "scope": "Actual V309 central axis natural lean candidate source, V312/V3121/V3122 nonlinear S-curve held source triangle reversals and actual V3121 eight crossed-knot diagnostics preserved. V313 distinct lower .40-.61m smooth onset and one distal affine development; all384 root vertices exact, both fan triangle orientations .983881 minimum and physical strain bounded, all4854 leaf bodies rigid and literal seat relative geometry preserved. V317 exact source transition affected contacts both fans 0 old/0 new. Upper affine intersection invariance mathematical only; exact full leaf/wood and native/artist still pending.",
+  "source_files": {
+    "maple_actual_mature_central_leader_curve_v312.py": {
+      "bytes": 6160,
+      "sha256": "5734eb138b480ed9c19634bd7bdc07604ba0d33390a8d97303b0de012738131b"
+    },
+    "maple_actual_mature_central_leader_curve_v3121.py": {
+      "bytes": 7529,
+      "sha256": "887eee7810e58ebaecf57ecd99829d4b7f9034ee24c0f2bf88a220a746e9a8a7"
+    },
+    "maple_actual_mature_central_leader_curve_v3121_diagnostic.py": {
+      "bytes": 8168,
+      "sha256": "ebd6a35153f1a16e118f7bcbb4769e74cfbb35a84b21a671ac542ebc90544ca5"
+    },
+    "maple_actual_mature_central_leader_curve_v3122.py": {
+      "bytes": 8024,
+      "sha256": "21d5e630e06f6db3d6084ddc8c92e408128cd20d3af93259bb16a2689d0cc12d"
+    },
+    "maple_actual_mature_central_leader_single_affine_lean_v313.py": {
+      "bytes": 6405,
+      "sha256": "23ca1d9014a69c30608aae626bb1ce7e2221014388443d100f3682bc17b3e6ed"
+    },
+    "maple_actual_mature_leaning_transition_wood_contact_v317.py": {
+      "bytes": 4372,
+      "sha256": "e78a554b49965144ac701bf281a994908c13272f7c4fe357b2c81b0719a4607e"
+    },
+    "v3121-held-proof/maple-v3121-held-orientation-root-diagnostic.json": {
+      "bytes": 2015,
+      "sha256": "ca4c59fa2e764f07e309dd0195ae5216cb1480588fa30dcb788ba33f21bfb0a0"
+    },
+    "v313-proof/maple-v313-actual-central-axis-curve-proof.json": {
+      "bytes": 6317,
+      "sha256": "ff39599e8f1326d74cc3d372f5addbba501e7620991a1cb4107ff5171ddc06a3"
+    },
+    "v317-proof/fan0-exact-contact-checkpoint.json": {
+      "bytes": 270,
+      "sha256": "97af44a066c2275f22cebaf8fe21fb1f1ff333cc77434ea92004e1c6eba4ff46"
+    },
+    "v317-proof/fan1-exact-contact-checkpoint.json": {
+      "bytes": 270,
+      "sha256": "c3635857d71baff16dcc77f03ece98d8a649c353ee612a04666da1f7e7258541"
+    },
+    "v317-proof/maple-v317-whole-wood-contact-proof.json": {
+      "bytes": 1178,
+      "sha256": "ef71d0a51850324cf9d47e74c805fe0bf03bfd1875a4591af853b35928248597"
+    }
+  }
+}

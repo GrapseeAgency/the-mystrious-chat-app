@@ -1,0 +1,1324 @@
+{
+  "scope": "Prospective established provisional Jacaranda cuspidifolia true additional subordinate branch source and two full real adult compound organs at exact unoccupied original material ring. Exact original material source identities remain, no historical clock claim. Physically measured larger source parent and finite proximal new shaft contact, true new axillary node leaf support, actual old crown/wood and prior new shoot/leaf full triangle clear, compact adult donor transform and expected exact world source hashes; continuous/native/art held.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-static-canopy-seasonal-v3/fresh-jac-mature-static-canopy-seasonal-source.npz": "5a66fdd6077f9d450cd1822ebb696dd606e4640fb386d7162f9f9ef002d96c5c",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-leaf-instancing-partition-v1/fresh-jac-mature-leaf-instancing-partition.npz": "a874f34cd3042a554a32a8ab43e2ff41285936fc6a774284be62001717cead92",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-sessile-winged-bipinnate-donors-v3/fresh-jac-mature-sessile-winged-bipinnate-donors-receipt.json": "d443456f38c0792c74f41356269099886cc46857b19f6408fea1adc71c3343d8",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-bole-source-coherent-radial-growth-v4/jac-mature-bole-source-coherent-radial-growth.npz": "d1a2b0e79edad4b3618bada99ae0c7bf77a0bb36b5ab921f3f79bc61ebbf0641",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-six-complete-new-shoot-growth-assembly-v1/jac-six-complete-new-shoot-growth-assembly.npz": "bcf3c7e8add3e1b644883cd36bdd6707f48f1ad838725a085fef5123faae8d1b",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-six-complete-new-shoot-growth-assembly-v1/jac-six-complete-new-shoot-growth-assembly-receipt.json": "13fcd5ccb3632d866e9c61649053f05d423c4d0833be88af62f4dce6809c788e",
+    "cerrado-jacaranda-study/v3-structural-native-author-attempt1/cerrado-jacaranda-native-v3-living-junctions.author.json": "965c6144f57c91de20395476b50e6e3a07f470dcbe6ba601ec972a36c0ca1220",
+    "structural-realism/native-upper-cambium-source-study/native_changed_triangle_collision_kernel.py": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8"
+  },
+  "actual_source_pass": true,
+  "actual_eligible_parent_node_count": 741,
+  "actual_qualified_complete_new_mature_subordinate_branches": 4,
+  "actual_qualified_full_new_adult_compounds": 8,
+  "actual_old_5304_actors_preserved": true,
+  "actual_existing_6_new_shoots_preserved": true,
+  "actual_node_status": "Prospective botanical dormant bud on exact unoccupied physical parent material ring, not historical actor",
+  "actual_rows": [
+    {
+      "prospective_new_dormant_source_bud_id": 7507,
+      "existing_actual_parent_axis": 75,
+      "existing_actual_material_station": 0.5833333333333334,
+      "existing_actual_material_ring": 7,
+      "actual_prospective_azimuth_radians": 0.0,
+      "actual_new_mature_shaft_base_radius_m": 0.0042,
+      "actual_new_mature_shaft_length_m": 0.5370775141907712,
+      "actual_branch_finite_parent_contacts": [
+        [
+          0,
+          1294,
+          20,
+          true
+        ],
+        [
+          1,
+          1228,
+          21,
+          true
+        ]
+      ],
+      "actual_branch_external_rows": [
+        [
+          "physical_cortex",
+          0,
+          0
+        ],
+        [
+          "old_leaf",
+          3117,
+          0,
+          0
+        ]
+      ],
+      "actual_mature_adult_compounds": [
+        {
+          "index": 0,
+          "actual_new_material_station": 0.61,
+          "actual_adult_donor_variant": 2,
+          "actual_leaf_parent_radius_m": 0.0027088802319491746,
+          "actual_adaptive_root_ratio": 0.5608589246427973,
+          "actual_source_location_f64": [
+            0.5708540971862902,
+            1.2202559271920803,
+            5.829514803731214
+          ],
+          "actual_source_basis_f64": [
+            [
+              0.9674879328936137,
+              0.25192398389958554,
+              0.022392097744603795
+            ],
+            [
+              -0.25291717953757614,
+              0.9636886465164868,
+              0.0856568320099419
+            ],
+            [
+              0.0,
+              -0.08853529754500912,
+              0.9960730400370331
+            ]
+          ],
+          "actual_root_world_sha256": "c0343728c11306df9aa3f865b85eb00d81d883fc15bd4eb44175dcdae381fe07",
+          "actual_distal_world_sha256": "c9085929a8b657fb2a599731f734b32ea1c481d63b9c9a3e1cd4fdd071fa9f4b",
+          "actual_root_faces_sha256": "326a578083104c71cbc9d75ad70a16944abc7d8de34112eb3722e0b0a866198d",
+          "actual_distal_faces_sha256": "f53e06659cbdc92646ec01003a3a13f84f056eed0fd09d6161ab9f9becdcc1b2",
+          "actual_host_both_fans": [
+            [
+              0,
+              290,
+              20,
+              0,
+              0
+            ],
+            [
+              1,
+              290,
+              20,
+              0,
+              0
+            ]
+          ],
+          "actual_external_rows": [
+            [
+              "wood",
+              75,
+              0,
+              3930,
+              0
+            ],
+            [
+              "wood",
+              75,
+              1,
+              3930,
+              0
+            ],
+            [
+              "wood",
+              108,
+              0,
+              0,
+              0
+            ],
+            [
+              "wood",
+              108,
+              1,
+              0,
+              0
+            ],
+            [
+              "wood",
+              157,
+              0,
+              0,
+              0
+            ],
+            [
+              "wood",
+              157,
+              1,
+              0,
+              0
+            ],
+            [
+              "physical_cortex",
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "index": 1,
+          "actual_new_material_station": 0.61,
+          "actual_adult_donor_variant": 2,
+          "actual_leaf_parent_radius_m": 0.00260415630288967,
+          "actual_adaptive_root_ratio": 0.5391764044841193,
+          "actual_source_location_f64": [
+            0.5698086773458745,
+            1.216256866779264,
+            5.830302994974181
+          ],
+          "actual_source_basis_f64": [
+            [
+              -0.9674879328936136,
+              -0.24274683063952793,
+              0.07100053464380995
+            ],
+            [
+              0.2529171795375761,
+              -0.9285831425975573,
+              0.2715994248491746
+            ],
+            [
+              0.0,
+              0.2807264210901947,
+              0.9597878288986014
+            ]
+          ],
+          "actual_root_world_sha256": "e5b3c798dafc85fbe87a01937d743fe8e75cc5bd4cac05a38ca7a71469c79b71",
+          "actual_distal_world_sha256": "32d9354f6e02499570262b55632ce121813fc3288e2ab4dbfe391e02268590d7",
+          "actual_root_faces_sha256": "326a578083104c71cbc9d75ad70a16944abc7d8de34112eb3722e0b0a866198d",
+          "actual_distal_faces_sha256": "f53e06659cbdc92646ec01003a3a13f84f056eed0fd09d6161ab9f9becdcc1b2",
+          "actual_host_both_fans": [
+            [
+              0,
+              136,
+              22,
+              0,
+              0
+            ],
+            [
+              1,
+              132,
+              22,
+              0,
+              0
+            ]
+          ],
+          "actual_external_rows": [
+            [
+              "wood",
+              75,
+              0,
+              0,
+              0
+            ],
+            [
+              "wood",
+              75,
+              1,
+              0,
+              0
+            ],
+            [
+              "wood",
+              89,
+              0,
+              0,
+              0
+            ],
+            [
+              "wood",
+              89,
+              1,
+              0,
+              0
+            ],
+            [
+              "physical_cortex",
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "prospective_new_dormant_source_bud_id": 21904,
+      "existing_actual_parent_axis": 219,
+      "existing_actual_material_station": 0.3333333333333333,
+      "existing_actual_material_ring": 4,
+      "actual_prospective_azimuth_radians": -1.0,
+      "actual_new_mature_shaft_base_radius_m": 0.0042,
+      "actual_new_mature_shaft_length_m": 0.4871869254323418,
+      "actual_branch_finite_parent_contacts": [
+        [
+          0,
+          1666,
+          21,
+          true
+        ],
+        [
+          1,
+          1867,
+          22,
+          true
+        ]
+      ],
+      "actual_branch_external_rows": [
+        [
+          "wood",
+          307,
+          0,
+          0,
+          0
+        ],
+        [
+          "wood",
+          307,
+          1,
+          0,
+          0
+        ],
+        [
+          "physical_cortex",
+          0,
+          0
+        ],
+        [
+          "new_crown_peer",
+          0,
+          0,
+          0
+        ],
+        [
+          "new_crown_peer",
+          1,
+          0,
+          0
+        ],
+        [
+          "new_crown_peer",
+          2,
+          0,
+          0
+        ]
+      ],
+      "actual_mature_adult_compounds": [
+        {
+          "index": 0,
+          "actual_new_material_station": 0.61,
+          "actual_adult_donor_variant": 2,
+          "actual_leaf_parent_radius_m": 0.002616161737223898,
+          "actual_adaptive_root_ratio": 0.5416620643930182,
+          "actual_source_location_f64": [
+            -0.7355069106324008,
+            0.7915229015166263,
+            4.2605882815870295
+          ],
+          "actual_source_basis_f64": [
+            [
+              0.7149628915134258,
+              -0.6584196190380454,
+              -0.23518432988733862
+            ],
+            [
+              0.6991624015625849,
+              0.673299355921488,
+              0.24049930053317864
+            ],
+            [
+              -0.0,
+              -0.3363801162100767,
+              0.9417262964463164
+            ]
+          ],
+          "actual_root_world_sha256": "8530bb7dad7334aa2b13f8680726684040098d2845cc9095b6bf335f1944292e",
+          "actual_distal_world_sha256": "73556489380f03e6242166250f5d69e3420cc64abb8200de30d48dc001335a7f",
+          "actual_root_faces_sha256": "326a578083104c71cbc9d75ad70a16944abc7d8de34112eb3722e0b0a866198d",
+          "actual_distal_faces_sha256": "f53e06659cbdc92646ec01003a3a13f84f056eed0fd09d6161ab9f9becdcc1b2",
+          "actual_host_both_fans": [
+            [
+              0,
+              249,
+              20,
+              0,
+              0
+            ],
+            [
+              1,
+              246,
+              20,
+              0,
+              0
+            ]
+          ],
+          "actual_external_rows": [
+            [
+              "wood",
+              219,
+              0,
+              5334,
+              0
+            ],
+            [
+              "wood",
+              219,
+              1,
+              9920,
+              0
+            ],
+            [
+              "wood",
+              220,
+              0,
+              7426,
+              0
+            ],
+            [
+              "wood",
+              220,
+              1,
+              8635,
+              0
+            ],
+            [
+              "wood",
+              307,
+              0,
+              0,
+              0
+            ],
+            [
+              "wood",
+              307,
+              1,
+              0,
+              0
+            ],
+            [
+              "physical_cortex",
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              0,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              1,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              2,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "index": 1,
+          "actual_new_material_station": 0.61,
+          "actual_adult_donor_variant": 2,
+          "actual_leaf_parent_radius_m": 0.0026515606513013703,
+          "actual_adaptive_root_ratio": 0.5489912170993112,
+          "actual_source_location_f64": [
+            -0.7328645699124179,
+            0.788820846089589,
+            4.262355431120332
+          ],
+          "actual_source_basis_f64": [
+            [
+              -0.7149628915134257,
+              0.6053275200067374,
+              -0.3498666278473187
+            ],
+            [
+              -0.699162401562585,
+              -0.619007419520009,
+              0.35777332323751876
+            ],
+            [
+              0.0,
+              0.5004082414405984,
+              0.8657895771481242
+            ]
+          ],
+          "actual_root_world_sha256": "6a71a5fc41e1d6d836407478e11d124a879c9e4624051dfafaccdb460ed7e451",
+          "actual_distal_world_sha256": "3b111d14d6304ee46b7e89ef61df0bb02fce2823c71ea22e9c2e5675c97964de",
+          "actual_root_faces_sha256": "326a578083104c71cbc9d75ad70a16944abc7d8de34112eb3722e0b0a866198d",
+          "actual_distal_faces_sha256": "f53e06659cbdc92646ec01003a3a13f84f056eed0fd09d6161ab9f9becdcc1b2",
+          "actual_host_both_fans": [
+            [
+              0,
+              187,
+              20,
+              0,
+              0
+            ],
+            [
+              1,
+              187,
+              20,
+              0,
+              0
+            ]
+          ],
+          "actual_external_rows": [
+            [
+              "wood",
+              219,
+              0,
+              0,
+              0
+            ],
+            [
+              "wood",
+              219,
+              1,
+              0,
+              0
+            ],
+            [
+              "wood",
+              307,
+              0,
+              0,
+              0
+            ],
+            [
+              "wood",
+              307,
+              1,
+              0,
+              0
+            ],
+            [
+              "physical_cortex",
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              0,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              1,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              2,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "prospective_new_dormant_source_bud_id": 43904,
+      "existing_actual_parent_axis": 439,
+      "existing_actual_material_station": 0.3333333333333333,
+      "existing_actual_material_ring": 4,
+      "actual_prospective_azimuth_radians": 1.0,
+      "actual_new_mature_shaft_base_radius_m": 0.0042,
+      "actual_new_mature_shaft_length_m": 0.6085713837033031,
+      "actual_branch_finite_parent_contacts": [
+        [
+          0,
+          530,
+          23,
+          true
+        ],
+        [
+          1,
+          528,
+          22,
+          true
+        ]
+      ],
+      "actual_branch_external_rows": [
+        [
+          "wood",
+          393,
+          0,
+          0,
+          0
+        ],
+        [
+          "wood",
+          393,
+          1,
+          0,
+          0
+        ],
+        [
+          "wood",
+          394,
+          0,
+          0,
+          0
+        ],
+        [
+          "wood",
+          394,
+          1,
+          0,
+          0
+        ],
+        [
+          "wood",
+          440,
+          0,
+          0,
+          0
+        ],
+        [
+          "wood",
+          440,
+          1,
+          0,
+          0
+        ],
+        [
+          "physical_cortex",
+          0,
+          0
+        ],
+        [
+          "new_crown_peer",
+          0,
+          0,
+          0
+        ],
+        [
+          "new_crown_peer",
+          1,
+          0,
+          0
+        ],
+        [
+          "new_crown_peer",
+          2,
+          0,
+          0
+        ],
+        [
+          "new_crown_peer",
+          3,
+          0,
+          0
+        ],
+        [
+          "new_crown_peer",
+          4,
+          0,
+          0
+        ],
+        [
+          "new_crown_peer",
+          5,
+          0,
+          0
+        ]
+      ],
+      "actual_mature_adult_compounds": [
+        {
+          "index": 0,
+          "actual_new_material_station": 0.61,
+          "actual_adult_donor_variant": 2,
+          "actual_leaf_parent_radius_m": 0.0026281790229852535,
+          "actual_adaptive_root_ratio": 0.5441501780754712,
+          "actual_source_location_f64": [
+            -0.3488718339514038,
+            -1.0007663035598633,
+            4.953235896590582
+          ],
+          "actual_source_basis_f64": [
+            [
+              -0.9999559086243498,
+              0.009073041325974135,
+              0.0024208941216329683
+            ],
+            [
+              -0.009390463633441724,
+              -0.966154775445896,
+              -0.25779210437063294
+            ],
+            [
+              0.0,
+              -0.2578034712803291,
+              0.9661973764173719
+            ]
+          ],
+          "actual_root_world_sha256": "dc0ab8fa6f42963366a521fb3a79911a50d9de92384671697b390e9870301a79",
+          "actual_distal_world_sha256": "8b18a680950bed4a28b576961951099ad381a1e17568c1e9909e135327a54d41",
+          "actual_root_faces_sha256": "326a578083104c71cbc9d75ad70a16944abc7d8de34112eb3722e0b0a866198d",
+          "actual_distal_faces_sha256": "f53e06659cbdc92646ec01003a3a13f84f056eed0fd09d6161ab9f9becdcc1b2",
+          "actual_host_both_fans": [
+            [
+              0,
+              525,
+              20,
+              0,
+              0
+            ],
+            [
+              1,
+              525,
+              22,
+              0,
+              0
+            ]
+          ],
+          "actual_external_rows": [
+            [
+              "wood",
+              393,
+              0,
+              0,
+              0
+            ],
+            [
+              "wood",
+              393,
+              1,
+              0,
+              0
+            ],
+            [
+              "wood",
+              439,
+              0,
+              1188,
+              0
+            ],
+            [
+              "wood",
+              439,
+              1,
+              1188,
+              0
+            ],
+            [
+              "physical_cortex",
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              0,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              1,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              2,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              3,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              4,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              5,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "index": 1,
+          "actual_new_material_station": 0.61,
+          "actual_adult_donor_variant": 2,
+          "actual_leaf_parent_radius_m": 0.002633686415309534,
+          "actual_adaptive_root_ratio": 0.5452904537141469,
+          "actual_source_location_f64": [
+            -0.34890849323697726,
+            -0.996862591171843,
+            4.9546942816577175
+          ],
+          "actual_source_basis_f64": [
+            [
+              0.9999559086243499,
+              -0.008464653184790238,
+              0.004065766067079193
+            ],
+            [
+              0.009390463633441756,
+              0.9013697615997928,
+              -0.4329484635222554
+            ],
+            [
+              -0.0,
+              0.4329675536573081,
+              0.9014095059849357
+            ]
+          ],
+          "actual_root_world_sha256": "05000e8607531d1567eb6df0267a20e5941715e6b884a7b91b02335762a18325",
+          "actual_distal_world_sha256": "e84b4724c2f4d6e6d4c6be1963c3df96698b47b804c1043cd1a6e3b0f5713994",
+          "actual_root_faces_sha256": "326a578083104c71cbc9d75ad70a16944abc7d8de34112eb3722e0b0a866198d",
+          "actual_distal_faces_sha256": "f53e06659cbdc92646ec01003a3a13f84f056eed0fd09d6161ab9f9becdcc1b2",
+          "actual_host_both_fans": [
+            [
+              0,
+              308,
+              20,
+              0,
+              0
+            ],
+            [
+              1,
+              308,
+              20,
+              0,
+              0
+            ]
+          ],
+          "actual_external_rows": [
+            [
+              "wood",
+              393,
+              0,
+              0,
+              0
+            ],
+            [
+              "wood",
+              393,
+              1,
+              0,
+              0
+            ],
+            [
+              "wood",
+              394,
+              0,
+              0,
+              0
+            ],
+            [
+              "wood",
+              394,
+              1,
+              0,
+              0
+            ],
+            [
+              "wood",
+              439,
+              0,
+              0,
+              0
+            ],
+            [
+              "wood",
+              439,
+              1,
+              0,
+              0
+            ],
+            [
+              "physical_cortex",
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              0,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              1,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              2,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              3,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              4,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              5,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "prospective_new_dormant_source_bud_id": 30703,
+      "existing_actual_parent_axis": 307,
+      "existing_actual_material_station": 0.25,
+      "existing_actual_material_ring": 3,
+      "actual_prospective_azimuth_radians": 1.0,
+      "actual_new_mature_shaft_base_radius_m": 0.0042,
+      "actual_new_mature_shaft_length_m": 0.64296926240182,
+      "actual_branch_finite_parent_contacts": [
+        [
+          0,
+          746,
+          24,
+          true
+        ],
+        [
+          1,
+          684,
+          24,
+          true
+        ]
+      ],
+      "actual_branch_external_rows": [
+        [
+          "wood",
+          219,
+          0,
+          0,
+          0
+        ],
+        [
+          "wood",
+          219,
+          1,
+          0,
+          0
+        ],
+        [
+          "physical_cortex",
+          0,
+          0
+        ],
+        [
+          "new_crown_peer",
+          0,
+          0,
+          0
+        ],
+        [
+          "new_crown_peer",
+          1,
+          0,
+          0
+        ],
+        [
+          "new_crown_peer",
+          2,
+          0,
+          0
+        ],
+        [
+          "new_crown_peer",
+          3,
+          0,
+          0
+        ],
+        [
+          "new_crown_peer",
+          4,
+          0,
+          0
+        ],
+        [
+          "new_crown_peer",
+          5,
+          0,
+          0
+        ],
+        [
+          "new_crown_peer",
+          6,
+          0,
+          0
+        ],
+        [
+          "new_crown_peer",
+          7,
+          0,
+          0
+        ],
+        [
+          "new_crown_peer",
+          8,
+          0,
+          0
+        ]
+      ],
+      "actual_mature_adult_compounds": [
+        {
+          "index": 0,
+          "actual_new_material_station": 0.61,
+          "actual_adult_donor_variant": 2,
+          "actual_leaf_parent_radius_m": 0.0026092326389922163,
+          "actual_adaptive_root_ratio": 0.5402274322756104,
+          "actual_source_location_f64": [
+            -0.9342631244450073,
+            0.43275626591134103,
+            4.357342995917432
+          ],
+          "actual_source_basis_f64": [
+            [
+              0.11230597720620766,
+              -0.9726125240881837,
+              -0.20349998887118242
+            ],
+            [
+              0.9936736725322649,
+              0.10992562546450371,
+              0.02299976918316556
+            ],
+            [
+              -0.0,
+              -0.20479559285553556,
+              0.978804763549376
+            ]
+          ],
+          "actual_root_world_sha256": "8217261355f2d2749ea9bd6ccc6ec4012293126a4e06195e77f0140f33e9f144",
+          "actual_distal_world_sha256": "8894996cf2742967c61963c65e7e7e9aff51ff27962a0f62c04d1833d953076d",
+          "actual_root_faces_sha256": "326a578083104c71cbc9d75ad70a16944abc7d8de34112eb3722e0b0a866198d",
+          "actual_distal_faces_sha256": "f53e06659cbdc92646ec01003a3a13f84f056eed0fd09d6161ab9f9becdcc1b2",
+          "actual_host_both_fans": [
+            [
+              0,
+              528,
+              20,
+              0,
+              0
+            ],
+            [
+              1,
+              528,
+              20,
+              0,
+              0
+            ]
+          ],
+          "actual_external_rows": [
+            [
+              "wood",
+              219,
+              0,
+              0,
+              0
+            ],
+            [
+              "wood",
+              219,
+              1,
+              0,
+              0
+            ],
+            [
+              "wood",
+              307,
+              0,
+              600,
+              0
+            ],
+            [
+              "wood",
+              307,
+              1,
+              542,
+              0
+            ],
+            [
+              "physical_cortex",
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              0,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              1,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              2,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              3,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              4,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              5,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              6,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              7,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              8,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "index": 1,
+          "actual_new_material_station": 0.61,
+          "actual_adult_donor_variant": 2,
+          "actual_leaf_parent_radius_m": 0.0026699854258572515,
+          "actual_adaptive_root_ratio": 0.5528059665010453,
+          "actual_source_location_f64": [
+            -0.9302993046493443,
+            0.43230827109380016,
+            4.358595741256963
+          ],
+          "actual_source_basis_f64": [
+            [
+              -0.11230597720620765,
+              0.9165216588518249,
+              -0.3838950590190738
+            ],
+            [
+              -0.9936736725322649,
+              -0.10358618062779204,
+              0.04338819769462286
+            ],
+            [
+              0.0,
+              0.38633916710378446,
+              0.9223567899471192
+            ]
+          ],
+          "actual_root_world_sha256": "84706f2d6714b23def60e76afb3a44c7b488bfab414be921cd0ecf7f92bc5487",
+          "actual_distal_world_sha256": "475dab8f00da70207645c7f48ae1b972c4a429c21acd500bdbf86ceabbaf3afe",
+          "actual_root_faces_sha256": "326a578083104c71cbc9d75ad70a16944abc7d8de34112eb3722e0b0a866198d",
+          "actual_distal_faces_sha256": "f53e06659cbdc92646ec01003a3a13f84f056eed0fd09d6161ab9f9becdcc1b2",
+          "actual_host_both_fans": [
+            [
+              0,
+              274,
+              20,
+              0,
+              0
+            ],
+            [
+              1,
+              274,
+              20,
+              0,
+              0
+            ]
+          ],
+          "actual_external_rows": [
+            [
+              "wood",
+              219,
+              0,
+              0,
+              0
+            ],
+            [
+              "wood",
+              219,
+              1,
+              0,
+              0
+            ],
+            [
+              "wood",
+              307,
+              0,
+              0,
+              0
+            ],
+            [
+              "wood",
+              307,
+              1,
+              0,
+              0
+            ],
+            [
+              "physical_cortex",
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              0,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              1,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              2,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              3,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              4,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              5,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              6,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              7,
+              0,
+              0
+            ],
+            [
+              "new_crown_peer",
+              8,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "actual_holds": [
+    [
+      39304,
+      0,
+      "adult leaf exterior source",
+      [
+        [
+          "wood",
+          393,
+          0,
+          209485,
+          20
+        ]
+      ]
+    ],
+    [
+      22002,
+      0,
+      "adult leaf exterior source",
+      [
+        [
+          "wood",
+          219,
+          0,
+          95111,
+          264
+        ]
+      ]
+    ],
+    [
+      43904,
+      0,
+      "adult leaf exterior source",
+      [
+        [
+          "wood",
+          440,
+          0,
+          204523,
+          1187
+        ]
+      ]
+    ]
+  ],
+  "actual_archive_sha256": "14319b641115d348a10473a805ed26c733cdb19ccd1a74487808a8f20c77f0d6",
+  "actual_archive_bytes": 19650,
+  "actual_array_hashes": {
+    "actor_7507_new_branch_vertices": "039b57b69b633161e4b633b51b55293a8d35d7c1df9cae835721d7615817ac47",
+    "actor_7507_new_branch_triangles": "b5f8553d0afa3b7f4decc4a1b773814d6997ab272c0838f17263d51d6a04db41",
+    "actor_7507_new_branch_centerline": "108c752949898e7a5b2880090ea5e4ca2cea6b6f7fd2d11409807ff291815bed",
+    "actor_21904_new_branch_vertices": "73f2ca192dbcbf3cf1215c3e20da401e7e28c3a99b9d9e2465285d277492d762",
+    "actor_21904_new_branch_triangles": "b5f8553d0afa3b7f4decc4a1b773814d6997ab272c0838f17263d51d6a04db41",
+    "actor_21904_new_branch_centerline": "c74da6dfa549c4fb6ccdc91fa3f30d828f83e20c8b5e593979ef4e77576c6c44",
+    "actor_43904_new_branch_vertices": "d218a75878c210331f14c8b4f48d7a5bf00765e6c48f241f43fc42d6d91ef4d6",
+    "actor_43904_new_branch_triangles": "b5f8553d0afa3b7f4decc4a1b773814d6997ab272c0838f17263d51d6a04db41",
+    "actor_43904_new_branch_centerline": "8b7f09d9449410f6dd693a54daac19aa499a28d9b642bad7c861c07c232b8a0d",
+    "actor_30703_new_branch_vertices": "558017418cd483603dfe01c505c1dd9c071c9c7a63e41d7c46e82ec9c0c5afaa",
+    "actor_30703_new_branch_triangles": "b5f8553d0afa3b7f4decc4a1b773814d6997ab272c0838f17263d51d6a04db41",
+    "actor_30703_new_branch_centerline": "8b067b46f8a16ddbae2310f9d1a1672396ea5c201a703b82dd0bd9a4047bd7e9"
+  }
+}

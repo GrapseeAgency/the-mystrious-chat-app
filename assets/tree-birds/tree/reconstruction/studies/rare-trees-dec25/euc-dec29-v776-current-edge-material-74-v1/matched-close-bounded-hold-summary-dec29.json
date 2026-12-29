@@ -1,0 +1,14 @@
+{
+  "actual_native_exit": 124,
+  "actual_wall_seconds": 184.901,
+  "completed_png": false,
+  "completed_receipt": false,
+  "last_completed_sample_logged": "5/8",
+  "master_sha256": "21624df24ed6207055b95e94661d27963a0a22a36c2fd7da9c0a2d8415d50412",
+  "no_blind_retry": true,
+  "original_log_bytes": 1386948,
+  "original_log_sha256": "f32c3422c00d9664c09b4fbc7d855296bfa8f288573bbe2636ea66aaacbb4985",
+  "original_wall_limit_s": 180,
+  "scope": "Actual V776 independently stocked material scene; root matched optical attempt only, no completed image or optical acceptance. Original large exact native log remains local, not split or uploaded.",
+  "stock_seal_sha256": "9030416247d6f28cf1c802a4ade796daafe7541522062930b730dc2906362df7"
+}
