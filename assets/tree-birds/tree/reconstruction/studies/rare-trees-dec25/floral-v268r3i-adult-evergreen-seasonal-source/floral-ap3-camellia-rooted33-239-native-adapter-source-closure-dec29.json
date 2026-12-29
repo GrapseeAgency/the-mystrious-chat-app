@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "bytes": 7752,
+      "path": "floral_ap3_camellia_rooted33_239_native_adapter_dec29.py",
+      "sha256": "f9c4b128acc052c58c32010b52fa8333dc1416d5a359d95cff04198383ef49ae"
+    },
+    {
+      "bytes": 865,
+      "path": "floral-ap3-camellia-rooted33-239-native-adapter-dec29-proof.json",
+      "sha256": "e20608cdd7c1edebdfdb4780fc1233ab44357ab6cc6a37dea4156f44f44757ed"
+    },
+    {
+      "bytes": 941,
+      "path": "floral-ap3-camellia-rooted33-native-fields-source-closure-dec29.json",
+      "sha256": "9ef4b368ce2d7003adbc08b88432bd71b3ba1dbdeb0fdb68c7d1cf5183121fdd"
+    },
+    {
+      "bytes": 1561,
+      "path": "floral-ap3-camellia-rooted33-239-compact-ordinary-closure-dec29.json",
+      "sha256": "5cfe56b2605976f991c1b5f98d76f6994cbc6dae99f30df76ef97a132bc7a02f"
+    }
+  ],
+  "scope": "Actual exact root-only33/239 native adapter source preflight from independent old typed source packs and ordinary composite geometry/field/material recipe; all actual raw hashes and material rows exact, no native/whole canopy/visual claim."
+}

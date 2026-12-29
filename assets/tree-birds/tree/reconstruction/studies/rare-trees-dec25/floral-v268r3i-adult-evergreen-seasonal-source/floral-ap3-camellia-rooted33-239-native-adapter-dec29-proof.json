@@ -1,0 +1,13 @@
+{
+  "actual_actors": 239,
+  "actual_all_actor_raw_fields_and_material_hashes_exact": true,
+  "actual_generated_material_sha256": "c466845edb6e8c03d89ef5c2383987a92cb855321f4257a1aef684c3e40d5abc",
+  "actual_new_anatomical_fields_sha256": "4192a562fbe084050e0fe26860677cc682f95472ff023214c3fb8bb1ab4d265a",
+  "actual_old_parent72_collar_strengthened_vertices": 19,
+  "actual_original_blades": 337,
+  "actual_raw_vertices": 41892,
+  "actual_wood_faces_sha256": "3d481e1a0d07ae9e6f76dd0c42feb4d3be17630dc8061f3da41675be53654db9",
+  "actual_wood_world_sha256": "5a267d8445d28a86908fc3aaa7c41625e12f7ed7158e110e5515fb71f7579ee5",
+  "native_acceptance": false,
+  "scope": "Exact actual root33/239 static native adapter source preflight from independently reconstructed old typed packs, actual living field and compact material recipes. No Blender/native/visual claim."
+}
