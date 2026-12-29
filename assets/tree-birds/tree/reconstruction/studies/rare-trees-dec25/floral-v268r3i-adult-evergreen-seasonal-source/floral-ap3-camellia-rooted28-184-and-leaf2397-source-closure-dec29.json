@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "bytes": 2013,
+      "path": "floral_ap3_camellia_core46_exact_source_dec29.py",
+      "sha256": "6f4c486b00f02f063e8d24e5bf7c0017543cea866a55ec3351c14e82a841f665"
+    },
+    {
+      "bytes": 3354,
+      "path": "audit_floral_ap3_camellia_rooted28_184_composition_dec29.py",
+      "sha256": "481af4ad5e62637e9885c73c056df97e97355d854bde5f8537ba1e71df84360b"
+    },
+    {
+      "bytes": 60401,
+      "path": "floral-ap3-camellia-rooted28-184-composition-dec29-proof.json",
+      "sha256": "a7b5c1f2df60d1bdf5dcfe5dbff2d67ef7974a000697b0c6a984b2fda49d6d4a"
+    },
+    {
+      "bytes": 5422,
+      "path": "audit_floral_ap3_camellia_core46_leaf2397_living_hinge_dec29.py",
+      "sha256": "06f3644094e3b68d20b7b2ff48e515f4737eb52348f7663d24224a1d1174a32f"
+    },
+    {
+      "bytes": 9408,
+      "path": "floral-ap3-camellia-core46-leaf2397-living-hinge-dec29-proof.json",
+      "sha256": "25ae2099d8cd4c3eb54e339aa0c71a317cfc148edf35df88bd8044c70063423d"
+    },
+    {
+      "bytes": 1873,
+      "path": "floral_ap3_camellia_core46_leaf2397_exact_dec29.py",
+      "sha256": "5b8b637b856bbcb0abc8da0cb8cedd2e110536630fd1ac7226308e35b7cb13e0"
+    },
+    {
+      "bytes": 1643,
+      "path": "floral-ap3-camellia-core23-ray-and-next23-source-closure-dec29.json",
+      "sha256": "8a34867f1ee5b70c8a88adc64c06bee8ec68f964d62b3e146f24dd3cb79d2e55"
+    }
+  ],
+  "scope": "Exact composable root28/184 source diagnostic and both held originals separately preserved, plus new leaf2397 intact fixed-root actual hinge qualified full wood and all185 peers. Source replay ready toward185, root-only native not launched. Original source and 184 preserved."
+}

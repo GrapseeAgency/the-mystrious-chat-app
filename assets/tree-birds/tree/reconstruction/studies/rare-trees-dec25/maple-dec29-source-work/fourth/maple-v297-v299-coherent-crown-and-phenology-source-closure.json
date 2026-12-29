@@ -1,0 +1,64 @@
+{
+  "native_root_only": true,
+  "original_calendar_sha256": "a3f8851d0b6bda9fba5cf8393454b5ae635f8e5339ea78bcffc851f9553fbbf7",
+  "original_ray_source_sha256": "4146ac5bae101393fd77572eb111bed5021243f5dcf99b84b85cd6d7567579f9",
+  "scope": "V295 exact alternative asymmetric architecture with 29 physical new shoots and 354 leaves, V296 actual 4800 x7 ray exposure, V297 material-only exposure update, V298 full exact measured-source reconstruction, V299 actual 90 age/date source scalar field exact reconstruction. Whole crown previous intersection/visual/lifecycle holds remain; no native launch by source worker.",
+  "source_files": {
+    "maple-v298-actual-ray-compact-proof.json": {
+      "bytes": 721,
+      "sha256": "011565daf326e651258641a8a876ffb84ea792295054d055b3543cd5ba5333d7"
+    },
+    "maple-v298-actual-ray-compact-source.json": {
+      "bytes": 265126,
+      "sha256": "65d490f3bf35d396334ad53bd0cf55441ea09939f855d24f8161f0cb8f2dae6d"
+    },
+    "maple-v298-independent-reconstruction-proof.json": {
+      "bytes": 216,
+      "sha256": "462da5a0f05b1c25c9229f00129a1130b904c0681330bbee413807abbbc6e2c4"
+    },
+    "maple-v299-calendar-exact-reconstruction-proof.json": {
+      "bytes": 291,
+      "sha256": "fef632d145f9dc067bd05a04e49907454d97d2f899350eaa750f65128c9178eb"
+    },
+    "maple_actual_fine_crown_exposure_v296.py": {
+      "bytes": 9546,
+      "sha256": "932bc02dc85659e53f5ca21e9ee4a3fcac2f153c2f45b4cd097ee21c52f8c68f"
+    },
+    "maple_actual_fine_crown_material_payload_v297.py": {
+      "bytes": 3008,
+      "sha256": "ae307f9eb36563e0e6d2618c241e383d820429cac84572455f1d052a2b5b9100"
+    },
+    "maple_actual_integrated_asymmetric_crown_payload_v295.py": {
+      "bytes": 7929,
+      "sha256": "490c4fee799383a2a64e270a7e9e4d75a35225717943abbe5b3ba35e69c58476"
+    },
+    "maple_actual_v296_calendar_reconstruct_v299.py": {
+      "bytes": 2343,
+      "sha256": "74823f72648e5d188f87001789965696e1d7f0b42a773cc3d8d6ceb1ece1d436"
+    },
+    "maple_actual_v296_compact_ray_source_v298.py": {
+      "bytes": 6957,
+      "sha256": "e9b73bde78678abd698f4ff71b48df1c18c3667932e0087e410debd88533ca43"
+    },
+    "native_maple_v297_coherent_woodland_canopy.py": {
+      "bytes": 26149,
+      "sha256": "24b1d4d29041ac8cedd3836bb2d561ba9b42c20d8e2b9d3f56570bb7cb050c50"
+    },
+    "run_maple_v297_root_only_same_caps.py": {
+      "bytes": 12242,
+      "sha256": "38b641875c1beacb6603afddf2c179f89b6e1a2999230379e1897e0ed450d815"
+    },
+    "v295-proof/maple-coherent-mature-payload-v295-proof.json": {
+      "bytes": 10320,
+      "sha256": "f66278b70b990482f51a8af8d36b5372a1cfb709c0b5a157816f1120f86e64dc"
+    },
+    "v296-proof/maple-actual-deeper-crown-exposure-v296-proof.json": {
+      "bytes": 12818,
+      "sha256": "c89ee8b330b0621db04ffbff8c2e395568516d626b1db12770a02348bdadf229"
+    },
+    "v297-proof/maple-coherent-mature-payload-v297-proof.json": {
+      "bytes": 10545,
+      "sha256": "1dd787726e1cf014824581d082cf84cc2c8abd93f1fca91c8062aa81fa0fdb21"
+    }
+  }
+}

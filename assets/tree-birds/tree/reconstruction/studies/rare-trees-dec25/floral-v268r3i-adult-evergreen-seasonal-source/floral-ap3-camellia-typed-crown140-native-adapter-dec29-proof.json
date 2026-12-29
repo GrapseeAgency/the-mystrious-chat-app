@@ -1,0 +1,10 @@
+{
+  "actual_actors": 140,
+  "actual_original_blades": 172,
+  "actual_source_faces": "bae1ca8907e0deb9f6c2cc3632f2972389afea61f643996e3d595ad4ce8ef1e3",
+  "actual_source_world": "abb127fb301db40301f90fa030d262d756bde51444ceb820c5cc59a0d35a3877",
+  "all_original_wood_fields_exact": true,
+  "all_prior134_material_and_world_rows_exact": true,
+  "native_acceptance": false,
+  "scope": "Root-only exact source adapter prep verification; no native or visual claim"
+}

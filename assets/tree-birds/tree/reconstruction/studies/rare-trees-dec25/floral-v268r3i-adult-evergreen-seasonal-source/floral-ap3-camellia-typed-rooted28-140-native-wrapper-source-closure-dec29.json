@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "bytes": 7222,
+      "path": "ap3_dec29_camellia_typed_rooted28_140_artist_author.py",
+      "sha256": "8b9e50bed76505766e536ddd7f0dbfbc5bc46a1e3c832f4d3d4ce25ec8765b91"
+    },
+    {
+      "bytes": 26859,
+      "path": "ap3-dec29-camellia-typed-rooted28-140-native-source-contract.json",
+      "sha256": "5a447e1d1fda00eca78e32c4ed8997c96a7e22ce79149e40aa2923c6bc3a721d"
+    },
+    {
+      "bytes": 9204,
+      "path": "guard_floral_dec29_cam_typed_rooted28_140_native.py",
+      "sha256": "41591e0068aa472977c9bcf96700244b9a5d1393fa250f8f5cce8126ea9e299f"
+    },
+    {
+      "bytes": 3172,
+      "path": "ap3_dec29_camellia_typed_rooted28_140_artist_stock.py",
+      "sha256": "baac9d083cb79ae4d4e8c4691dcfd9ee26526c022a377b41c28c3da206d51e86"
+    },
+    {
+      "bytes": 844,
+      "path": "floral-ap3-camellia-typed-crown140-native-adapter-source-closure-dec29.json",
+      "sha256": "1664cd75964e7d796799396962a8ab68900aba6e6f1adc052f6ed196e11ab550"
+    }
+  ],
+  "scope": "Root-only 28/140 static diagnostic, immutable AP original habitat/material, exact larger source from qualified donor world/face/material receipts, old V2 baseline unchanged; author and independent stock separate permit, no native launch, same supervisor."
+}
