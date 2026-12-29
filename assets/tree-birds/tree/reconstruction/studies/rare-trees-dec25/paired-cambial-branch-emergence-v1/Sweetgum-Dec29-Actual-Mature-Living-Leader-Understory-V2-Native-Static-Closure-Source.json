@@ -1,0 +1,445 @@
+{
+  "actual_author_sha256": "c3c26415b54b7ebb209ec9acf44fc3fa97a53b58f8bb4a4a4a71b82e767f006a",
+  "actual_exact_payload_members": [
+    {
+      "bytes": 69216,
+      "member": "MatureFruitDonor.f64le",
+      "sha256": "cedc5bdc6e6681ad500df01ef4474b4bfa20a9b4a9854fae371c5eddde371bb4",
+      "source": "Sweetgum-Dec29-Actual-Mature-Whole-Source.json"
+    },
+    {
+      "bytes": 1176840,
+      "member": "MatureLeafBounds.f32le",
+      "sha256": "963a207a0f01d4294e47594f1eb5b684ee115fa61d6358252ac3828e87acb50b",
+      "source": "Sweetgum-Dec29-Actual-Mature-Whole-Source.json"
+    },
+    {
+      "bytes": 3530520,
+      "member": "MatureLeafRest.f64le",
+      "sha256": "65444d11b721d8a13320201b50810594b02380196f28611b5a37b18e8f82e91c",
+      "source": "Sweetgum-Dec29-Actual-Mature-Whole-Source.json"
+    },
+    {
+      "bytes": 5142096,
+      "member": "MatureWoodFaceIndices.i32le",
+      "sha256": "911ff5e12d36e8375233700fd3c6fa25c55351837b6355343ce744cffeda7c7c",
+      "source": "Sweetgum-Dec29-Actual-Mature-Whole-Source.json"
+    },
+    {
+      "bytes": 1351256,
+      "member": "MatureWoodOffsets.i32le",
+      "sha256": "3680379e767405c05f5570bc09c8f203665e620c8389bed178ab7637352a9d69",
+      "source": "Sweetgum-Dec29-Actual-Mature-Whole-Source.json"
+    },
+    {
+      "bytes": 1351252,
+      "member": "MatureWoodRoles.i32le",
+      "sha256": "73e3634c71ef4e489057962efad55ab24759bbf217d3b736f1e8d7d6e121208e",
+      "source": "Sweetgum-Dec29-Actual-Mature-Whole-Source.json"
+    },
+    {
+      "bytes": 3659412,
+      "member": "MatureWoodVertices.f32le",
+      "sha256": "3ae3dec0287cab06b77374a7473eb7062ab6280abc82519a62d506ed91541fd9",
+      "source": "Sweetgum-Dec29-Actual-Mature-Whole-Source.json"
+    },
+    {
+      "bytes": 196140,
+      "member": "BranchId.i32le",
+      "sha256": "b604480127c9fb9115ed96acc1f6c31e2207c39bade3a563caf1c86617631ff9",
+      "source": "Sweetgum-Dec29-Actual-Mature-Anatomical-Canopy-Instances-Source.json"
+    },
+    {
+      "bytes": 196140,
+      "member": "DonorVariant.i32le",
+      "sha256": "486a1e2bb843e4857b6b9f5ebf2bf2b9feef3d48f691361d5b01c1172fce364f",
+      "source": "Sweetgum-Dec29-Actual-Mature-Anatomical-Canopy-Instances-Source.json"
+    },
+    {
+      "bytes": 588420,
+      "member": "HostPosition.f32le",
+      "sha256": "32913fc5e4e0831a79db4762eb07ced8be764ef868aa238e7dac2661b400d074",
+      "source": "Sweetgum-Dec29-Actual-Mature-Anatomical-Canopy-Instances-Source.json"
+    },
+    {
+      "bytes": 3530520,
+      "member": "RestMatrix.f64le",
+      "sha256": "fce08337670d9671417faacb63885b5ba94a3e4600e93c42a09e88f600ddc313",
+      "source": "Sweetgum-Dec29-Actual-Mature-Anatomical-Canopy-Instances-Source.json"
+    },
+    {
+      "bytes": 196140,
+      "member": "SourceActorId.i32le",
+      "sha256": "53023ad6389b487f408bd59453efa127379261090778d96ff873268517e70595",
+      "source": "Sweetgum-Dec29-Actual-Mature-Anatomical-Canopy-Instances-Source.json"
+    },
+    {
+      "bytes": 392280,
+      "member": "SourceAnnualPhase.f64le",
+      "sha256": "05407ecb9eb6663c24bcf568da0416acdbb3ae8e911b25f745d6f62039ba445d",
+      "source": "Sweetgum-Dec29-Actual-Mature-Anatomical-Canopy-Instances-Source.json"
+    },
+    {
+      "bytes": 392280,
+      "member": "SourceBirth.f64le",
+      "sha256": "6b22eb910e93d5355ae50c7da74244b5c96ccdb39e5a2cfea599ac845b3f6593",
+      "source": "Sweetgum-Dec29-Actual-Mature-Anatomical-Canopy-Instances-Source.json"
+    },
+    {
+      "bytes": 196140,
+      "member": "SourceHostId.i32le",
+      "sha256": "1b78c7535c8ca2965d413a950cc97c4116045fd0124693cd97cc0ded6e7a4f3d",
+      "source": "Sweetgum-Dec29-Actual-Mature-Anatomical-Canopy-Instances-Source.json"
+    },
+    {
+      "bytes": 196140,
+      "member": "SourceHostRadialDot.f32le",
+      "sha256": "3db35e89db09338dd4ede0f7ac05ea3ff170f85918717335dd4c79da986beeb1",
+      "source": "Sweetgum-Dec29-Actual-Mature-Anatomical-Canopy-Instances-Source.json"
+    },
+    {
+      "bytes": 49035,
+      "member": "SourceHostRadialMapped.u8",
+      "sha256": "1fd17f964c2912506066e207f3732138d87b21e0c9de5f58b0184aebdc34a2db",
+      "source": "Sweetgum-Dec29-Actual-Mature-Anatomical-Canopy-Instances-Source.json"
+    },
+    {
+      "bytes": 392280,
+      "member": "SourceMatureSummerWeight.f64le",
+      "sha256": "0494136838e96c54c8d6f22c711a029a73ffd73ab9ca2c5c1d83e6b8d4f643a7",
+      "source": "Sweetgum-Dec29-Actual-Mature-Anatomical-Canopy-Instances-Source.json"
+    },
+    {
+      "bytes": 1176840,
+      "member": "WorldBounds.f32le",
+      "sha256": "25469186afda0762934d5279834ac4dbcc63696886f77207408ea5cdaaf74c02",
+      "source": "Sweetgum-Dec29-Actual-Mature-Anatomical-Canopy-Instances-Source.json"
+    },
+    {
+      "bytes": 1231960,
+      "member": "Birth.f32le",
+      "sha256": "be220d76cbd0b289bc60d6b88ca139d8eceb3b0aa5841b504f1fe39e7dd5a7fa",
+      "source": "Sweetgum-Dec29-Actual-Mature-Terminal-Yard-Native-Source.json"
+    },
+    {
+      "bytes": 1231960,
+      "member": "FineMicrograinDistance.f32le",
+      "sha256": "c1e3215d0838791c668070656dfef55a646c8f5160e284ca3ecb8d0b64fbd2a8",
+      "source": "Sweetgum-Dec29-Actual-Mature-Terminal-Yard-Native-Source.json"
+    },
+    {
+      "bytes": 3695880,
+      "member": "GrainProjectorDiagonal.f32le",
+      "sha256": "571269d76afb2ca0a360614237835fbc532e780056d56f4e4e6847a63988e68c",
+      "source": "Sweetgum-Dec29-Actual-Mature-Terminal-Yard-Native-Source.json"
+    },
+    {
+      "bytes": 3695880,
+      "member": "GrainProjectorOffDiagonal.f32le",
+      "sha256": "466a568112b35400039a3ecb7ad8508bf4103500575838b1109d3cb8fd58380b",
+      "source": "Sweetgum-Dec29-Actual-Mature-Terminal-Yard-Native-Source.json"
+    },
+    {
+      "bytes": 1231960,
+      "member": "GroundContact.f32le",
+      "sha256": "9641659655630b6bfaee9b2e4c7e0e608cd51e3778fadf215e9d935f7e4ab367",
+      "source": "Sweetgum-Dec29-Actual-Mature-Terminal-Yard-Native-Source.json"
+    },
+    {
+      "bytes": 1231960,
+      "member": "MatureFactor.f32le",
+      "sha256": "284f95790814e20c025a1925b43c68c7eca50198b24d8a5156d0ae07df63b3be",
+      "source": "Sweetgum-Dec29-Actual-Mature-Terminal-Yard-Native-Source.json"
+    },
+    {
+      "bytes": 1231960,
+      "member": "Order.f32le",
+      "sha256": "b12f0cb4891c15bc6500188b8725fdeab4322972537b292e2464dffc485518b5",
+      "source": "Sweetgum-Dec29-Actual-Mature-Terminal-Yard-Native-Source.json"
+    },
+    {
+      "bytes": 1231960,
+      "member": "PhysicalRootSite.f32le",
+      "sha256": "4a765c267baee361ddb88aeba3504fc087090eb915249db477e62f80d16abb94",
+      "source": "Sweetgum-Dec29-Actual-Mature-Terminal-Yard-Native-Source.json"
+    },
+    {
+      "bytes": 3695880,
+      "member": "PigmentLinear.f32le",
+      "sha256": "5f4ef35f6bf84695881c0b8414f198e87b419ec418e7582e3ad33e9cf19b8e9d",
+      "source": "Sweetgum-Dec29-Actual-Mature-Terminal-Yard-Native-Source.json"
+    },
+    {
+      "bytes": 1231960,
+      "member": "Radius.f32le",
+      "sha256": "6b5a0464fce3ab027d234312f11da880901da2934de705be8ae921b167a689ac",
+      "source": "Sweetgum-Dec29-Actual-Mature-Terminal-Yard-Native-Source.json"
+    },
+    {
+      "bytes": 1231960,
+      "member": "Roughness.f32le",
+      "sha256": "97a9bba16e08e835beab1cb36a6b659810b65bf3fbfe9b11cdae15fe579e1a36",
+      "source": "Sweetgum-Dec29-Actual-Mature-Terminal-Yard-Native-Source.json"
+    },
+    {
+      "bytes": 5195072,
+      "member": "WoodFaceIndices.i32le",
+      "sha256": "7d47d12bb89a0fa6dc2ea6a7652843c7cc9b8ffaf2df261318dcca9c10584dbb",
+      "source": "Sweetgum-Dec29-Actual-Mature-Terminal-Yard-Native-Source.json"
+    },
+    {
+      "bytes": 1365588,
+      "member": "WoodOffsets.i32le",
+      "sha256": "6d664dbdcb3e99615643e45c6bca2e50f644afedc88fc98f6640a84815959d2f",
+      "source": "Sweetgum-Dec29-Actual-Mature-Terminal-Yard-Native-Source.json"
+    },
+    {
+      "bytes": 1365584,
+      "member": "WoodOriginalFaceLineage.i32le",
+      "sha256": "b0478dbc90013f6bbdf6e304e2042267205434bbd82f4e7856f139ec433ee1da",
+      "source": "Sweetgum-Dec29-Actual-Mature-Terminal-Yard-Native-Source.json"
+    },
+    {
+      "bytes": 1365584,
+      "member": "WoodRoles.i32le",
+      "sha256": "67fc221a9d68f0e9f21ffcba9408defca81f6bee8a50471c3ab63d66ac5d4d05",
+      "source": "Sweetgum-Dec29-Actual-Mature-Terminal-Yard-Native-Source.json"
+    },
+    {
+      "bytes": 3695880,
+      "member": "WoodVertices.f32le",
+      "sha256": "eeefc8df032d6235d12994adbccc867ab5f90bc6e1a31cdb8a4d68f4d365630c",
+      "source": "Sweetgum-Dec29-Actual-Mature-Terminal-Yard-Native-Source.json"
+    },
+    {
+      "bytes": 1915456,
+      "member": "FullOriginalTerrainFaces.i32le",
+      "sha256": "0840a34bba03a7755bfe67fcde8638385d4e8380a3af8682b5d449a4475fa4a0",
+      "source": "Sweetgum-Dec29-Actual-Mature-Full-Rooted-Yard-V2-Source.json"
+    },
+    {
+      "bytes": 1444908,
+      "member": "FullOriginalTerrainVertices.f32le",
+      "sha256": "e64f47aff999efae02a9ece9e24d66746a686fd30bde575aee3d2483ee9e472b",
+      "source": "Sweetgum-Dec29-Actual-Mature-Full-Rooted-Yard-V2-Source.json"
+    },
+    {
+      "bytes": 90168,
+      "member": "FullOriginalYardGrassIds.i32le",
+      "sha256": "b8070cf5bb387c4e2acf87df031fe51c36e427de100d2b24afe8e07626325ec1",
+      "source": "Sweetgum-Dec29-Actual-Mature-Full-Rooted-Yard-V2-Source.json"
+    },
+    {
+      "bytes": 45084,
+      "member": "FullOriginalYardGrassMaterial.i32le",
+      "sha256": "17cb78083093fe94f1ec175df233eadbcbfa1a561edc4e07203dca4a7b47f1df",
+      "source": "Sweetgum-Dec29-Actual-Mature-Full-Rooted-Yard-V2-Source.json"
+    },
+    {
+      "bytes": 676260,
+      "member": "FullOriginalYardGrassVertices.f32le",
+      "sha256": "8e2ddb6d5e51937025090da4d08d8310777e69f8ca142ba7440aabd0cbf47b3f",
+      "source": "Sweetgum-Dec29-Actual-Mature-Full-Rooted-Yard-V2-Source.json"
+    },
+    {
+      "bytes": 3695880,
+      "member": "GrainProjectorDiagonal.f32le",
+      "sha256": "94048a365959d20add9fddc49e9ac3d23f1f0914972802c14103f1a374f4d6bd",
+      "source": "Sweetgum-Dec29-Actual-Mature-Living-Leader-Actors-Hull-Source.json"
+    },
+    {
+      "bytes": 3695880,
+      "member": "GrainProjectorOffDiagonal.f32le",
+      "sha256": "2da139db6775b38c47b0905281b35b855c8d8895e79fb4002c320c9fed3f0b87",
+      "source": "Sweetgum-Dec29-Actual-Mature-Living-Leader-Actors-Hull-Source.json"
+    },
+    {
+      "bytes": 1176840,
+      "member": "MatureLeafBounds.f32le",
+      "sha256": "4590c016028a05b230cd1448ef3f2e2872a4d41adb4ced03a380d4b046f4d375",
+      "source": "Sweetgum-Dec29-Actual-Mature-Living-Leader-Actors-Hull-Source.json"
+    },
+    {
+      "bytes": 588420,
+      "member": "MatureLeafHostPosition.f32le",
+      "sha256": "91efef81075b0a72702d22d9d8f51031385a7c9cc50d0d2b9d259869667295f1",
+      "source": "Sweetgum-Dec29-Actual-Mature-Living-Leader-Actors-Hull-Source.json"
+    },
+    {
+      "bytes": 3530520,
+      "member": "MatureLeafRest.f64le",
+      "sha256": "43b84f085fbc13553dc6091f97d462c4848d41eb70c6e2f8702688b1e7338bda",
+      "source": "Sweetgum-Dec29-Actual-Mature-Living-Leader-Actors-Hull-Source.json"
+    },
+    {
+      "bytes": 196140,
+      "member": "SourceActorId.i32le",
+      "sha256": "53023ad6389b487f408bd59453efa127379261090778d96ff873268517e70595",
+      "source": "Sweetgum-Dec29-Actual-Mature-Living-Leader-Crown-Light-Variation-Source.json"
+    },
+    {
+      "bytes": 196140,
+      "member": "SourceExposureBand.i32le",
+      "sha256": "3f1851fe45d493c54f1aab99515187b4bc982c9056f7a51cd3d115d687dd719a",
+      "source": "Sweetgum-Dec29-Actual-Mature-Living-Leader-Crown-Light-Variation-Source.json"
+    },
+    {
+      "bytes": 1961400,
+      "member": "SourceExposureProjectedArea.f64le",
+      "sha256": "92fc82dd243935c5591f417bef6eb28f2870b70756869b1b37f3a12909359b26",
+      "source": "Sweetgum-Dec29-Actual-Mature-Living-Leader-Crown-Light-Variation-Source.json"
+    },
+    {
+      "bytes": 1961400,
+      "member": "SourceExposureProjectedAreaErrorBound.f64le",
+      "sha256": "7bb442cf936ccb9a0ce39fa7555728b65957b1d27eacda730a9e478520671def",
+      "source": "Sweetgum-Dec29-Actual-Mature-Living-Leader-Crown-Light-Variation-Source.json"
+    },
+    {
+      "bytes": 1961400,
+      "member": "SourceExposureSkyDirections.f64le",
+      "sha256": "b0b2e4ad30e95a957f612e2ccadedabb489bc3f70c1186463101de0fa46f3b2d",
+      "source": "Sweetgum-Dec29-Actual-Mature-Living-Leader-Crown-Light-Variation-Source.json"
+    },
+    {
+      "bytes": 392280,
+      "member": "SourceSkyExposure.f64le",
+      "sha256": "2f9364667c90e004730ed0c9fa91560f6d4199611321a59982ab212ad95d1063",
+      "source": "Sweetgum-Dec29-Actual-Mature-Living-Leader-Crown-Light-Variation-Source.json"
+    },
+    {
+      "bytes": 784560,
+      "member": "SourceSkyExposureInterval.f64le",
+      "sha256": "a3307c6001a4d8491057ed9f7a11c3cc337f14b4a3004259fed63983da122412",
+      "source": "Sweetgum-Dec29-Actual-Mature-Living-Leader-Crown-Light-Variation-Source.json"
+    },
+    {
+      "bytes": 4650240,
+      "member": "UnderstoryFaceIndices.i32le",
+      "sha256": "8bbc55c6673871f1b4ad62689ee558a8a831afbc5b0aecf06d1077fb617e667f",
+      "source": "Sweetgum-Dec29-Actual-Mature-Rooted-Understory-Native-Source.json"
+    },
+    {
+      "bytes": 1190240,
+      "member": "UnderstoryMaterialRoles.i32le",
+      "sha256": "19d43bd197ca0154eb6b9764968176aad023f221a079876ad1d4bd07d594d44a",
+      "source": "Sweetgum-Dec29-Actual-Mature-Rooted-Understory-Native-Source.json"
+    },
+    {
+      "bytes": 1190244,
+      "member": "UnderstoryOffsets.i32le",
+      "sha256": "3359e7d3ade789ab0ffae989be040df3f6b32d6a44ecd9c000e656a31b92f19b",
+      "source": "Sweetgum-Dec29-Actual-Mature-Rooted-Understory-Native-Source.json"
+    },
+    {
+      "bytes": 1190240,
+      "member": "UnderstoryTuftFaceIds.i32le",
+      "sha256": "5bbaa11025a93d12eba0d53f502a0f123667d26bfb40f1acb34595163dfc8d2f",
+      "source": "Sweetgum-Dec29-Actual-Mature-Rooted-Understory-Native-Source.json"
+    },
+    {
+      "bytes": 3570720,
+      "member": "UnderstoryVertices.f32le",
+      "sha256": "3a832575d553c8bd1d686fc3476f8bb12236bca9c6ec1379ffffea9680cd0429",
+      "source": "Sweetgum-Dec29-Actual-Mature-Rooted-Understory-Native-Source.json"
+    },
+    {
+      "bytes": 3695880,
+      "member": "Sweetgum-Dec29-Actual-Mature-Living-Leader-Curve-Float-Material-Repair-Two.f32le",
+      "sha256": "3c0620d3ead4da502f2d4cbf60284cbc303bba505ae9d473d4f890ef308c7596",
+      "source": "actual final leader geometry"
+    },
+    {
+      "bytes": 516473,
+      "member": "FiveLobe-0.json",
+      "sha256": "2ccee52bc8cccb4a09e1555316d88af2615f4722203ae3d1a73b44fbe9c41721",
+      "source": "actual original donor"
+    },
+    {
+      "bytes": 498442,
+      "member": "FiveLobe-1.json",
+      "sha256": "0ffac51caf310f2c7bdf66621c6e8af0284eebb0b0d5507a3a6e1ccbce903311",
+      "source": "actual original donor"
+    },
+    {
+      "bytes": 491302,
+      "member": "FiveLobe-2.json",
+      "sha256": "ab982399a4123134f2d6424c220acdb4b3b71185b214f65a1296378de00994cb",
+      "source": "actual original donor"
+    },
+    {
+      "bytes": 513216,
+      "member": "FiveLobe-3.json",
+      "sha256": "fdd84744c4353ada7e4165142dc4a1426d76be7fefb1b977d57618999dc8706e",
+      "source": "actual original donor"
+    }
+  ],
+  "actual_exact_wrapper_pinned_sources": [
+    {
+      "file": "Sweetgum-Dec29-Actual-Mature-Whole-Source.json",
+      "sha256": "79e7357c65b561a42aea93bc873ebe58c2685aa1b76fd0ab390bb9a86ed8cea9"
+    },
+    {
+      "file": "Sweetgum-Dec29-Actual-Mature-Anatomical-Canopy-Instances-Source.json",
+      "sha256": "3edd02f7ddc8c13e40464ca84728c57beb3d58f3962df7ddab092835d441520f"
+    },
+    {
+      "file": "Sweetgum-Dec28-Actual-Mature-Original-Yard-Meadow-Source.json",
+      "sha256": "9ba11777e9e6c3a5e294a5f053b62560bcc78d4c71d26c3af038b931878c185c"
+    },
+    {
+      "file": "Sweetgum-Dec28-Actual-Mature-Wood-Bark-Native-Source-Composition.json",
+      "sha256": "9e222a94e90e7093b1f346306cf25a9430dcfc4d02286d90f6c3683fd87189ec"
+    },
+    {
+      "file": "Sweetgum-Dec28-Actual-Original-Donor-Nonconvex-Blade-And-Veins-v3-Manifest.json",
+      "sha256": "ec43099490c3860fb5d824414643d621626311dde797dee96232783fb3d1b9a9"
+    },
+    {
+      "file": "sweetgum_dec29_actual_mature_full_canopy_native_instancer.py",
+      "sha256": "e4a7c44bd19ee11372b586d258cc332c52ecce86aa99a3ccc4d28789f25c678f"
+    },
+    {
+      "file": "author_actual_mature_wood_bark_macro_native_explicit_source_import.py",
+      "sha256": "ac001239390b19a2cad83e93eda10cb1cd6f02967b8d52774cf0d140dd0bb11d"
+    },
+    {
+      "file": "compose_actual_mature_wood_bark_patch_native_source_sweetgum_pin_v2.py",
+      "sha256": "14ae381ace421427999eb25aa8dbb1f87f9e3efd0bf174aadb609ee06b74eef2"
+    },
+    {
+      "file": "Sweetgum-Dec29-Actual-Mature-Terminal-Yard-Native-Source.json",
+      "sha256": "53f13c086ba7474be47ab7d9d89497be83390912edc7bfb4b8a6b1bfa4b24c5f"
+    },
+    {
+      "file": "Sweetgum-Dec29-Actual-Mature-Full-Rooted-Yard-V2-Source.json",
+      "sha256": "d6ee4c83489bfa0b515077a54faf506170c24b53e2f7a3b1b56ab52284769f9f"
+    },
+    {
+      "file": "Sweetgum-Dec29-Actual-Mature-Living-Leader-Crown-Light-Variation-Source.json",
+      "sha256": "58e8b99dd0518b957fc68509ed3fab8ed05516c6d5130b7bb3fb28cd7ac23520"
+    },
+    {
+      "file": "sweetgum_dec29_actual_mature_living_leader_light_native_instancer.py",
+      "sha256": "d6ffddd6be34b02a0d29b08b5906cc7857ce03cfb37b5fcc8cff4e4c348cff65"
+    },
+    {
+      "file": "Sweetgum-Dec29-Actual-Mature-Living-Leader-Actors-Hull-Source.json",
+      "sha256": "764c24e90f2e5395c038db5b56ac5d9d88070110cd0970c33f9caee39fccb0ee"
+    },
+    {
+      "file": "Sweetgum-Dec29-Actual-Mature-Rooted-Understory-Native-Source.json",
+      "sha256": "7de666888de4ce7960e933090cc54c4327f7b0cf2c3bad0e9ed1e14d6ccdf649"
+    },
+    {
+      "file": "Sweetgum-Dec29-Actual-Mature-Living-Leader-Curve-Float-Material-Repair-Two-Source.json",
+      "sha256": "94ba65853e5a8e612a6cd21682f7afc1cae05ba19cef9001fc9e62fcfee76990"
+    }
+  ],
+  "actual_guard_sha256": "f007a76e47b0db17590c898b723623397a07ddf866cf2c843463b3fb858fb3c2",
+  "actual_no_network_wrapper_sha256": "2343aad5a161e07cb34fddd20d22687a796cbcf181315236266574f109efab50",
+  "actual_payload_member_count": 62,
+  "actual_pinned_file_count": 15,
+  "schema": "anuxeve.sweetgum.actual.mature.living.leader.understory.v2.native.static.source.closure",
+  "scope": "Independent static AST source closure and exact ordinary files/source numerical arrays/donor bytes. No native launch, no runtime or optical success claim; previous source retained."
+}

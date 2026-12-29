@@ -1,0 +1,50 @@
+{
+  "actual_cap_source_sha256": "776583e4dca5417033d999ce3c0bd4ab36969784a462ddcb2fbdc89fbd7abd57",
+  "actual_held_ids": [],
+  "actual_leaf_contact_rows": [
+    {
+      "actual_held": [],
+      "actual_narrow_pairs": 0,
+      "actual_source_world_sha256": "cdd1904c085209e81cc138f0c718d9a558b670061b91a9b6b1dc0373cb931b48",
+      "diag": 0,
+      "source_id": 77
+    },
+    {
+      "actual_held": [],
+      "actual_narrow_pairs": 0,
+      "actual_source_world_sha256": "cdd1904c085209e81cc138f0c718d9a558b670061b91a9b6b1dc0373cb931b48",
+      "diag": 1,
+      "source_id": 77
+    },
+    {
+      "actual_held": [],
+      "actual_narrow_pairs": 0,
+      "actual_source_world_sha256": "1da9b7d86ce18cc52db0c1bbae83606a1fcb69af0213902488d2b1a4cc8b7e57",
+      "diag": 0,
+      "source_id": 2459
+    },
+    {
+      "actual_held": [],
+      "actual_narrow_pairs": 0,
+      "actual_source_world_sha256": "1da9b7d86ce18cc52db0c1bbae83606a1fcb69af0213902488d2b1a4cc8b7e57",
+      "diag": 1,
+      "source_id": 2459
+    },
+    {
+      "actual_held": [],
+      "actual_narrow_pairs": 0,
+      "actual_source_world_sha256": "974d3cf1e83efe61415664b2e6fa5b7bbb0642a98f902fee63fb6514259b3c96",
+      "diag": 0,
+      "source_id": 78509
+    },
+    {
+      "actual_held": [],
+      "actual_narrow_pairs": 0,
+      "actual_source_world_sha256": "974d3cf1e83efe61415664b2e6fa5b7bbb0642a98f902fee63fb6514259b3c96",
+      "diag": 1,
+      "source_id": 78509
+    }
+  ],
+  "schema": "anuxeve.ginkgo.actual.0576.primary8.cap.leaf.source",
+  "scope": "Actual exact three current .576 physical leaf donor bounds overlap tested on both canonical diagonals; old wood/self source cap checks clear, no global or native/lifecycle acceptance."
+}

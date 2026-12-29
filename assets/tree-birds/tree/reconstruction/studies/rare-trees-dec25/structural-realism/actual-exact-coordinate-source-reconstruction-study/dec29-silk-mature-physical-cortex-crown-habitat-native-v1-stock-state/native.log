@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/native_dec29_silk_mature_physical_cortex_crown_habitat_author_stock_v1.py", line 40, in <module>
+    mode,out,ms,ars,permit=sys.argv[sys.argv.index('--')+1:];main(mode,Path(out).resolve(),ms,ars,permit)
+                                                             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/native_dec29_silk_mature_physical_cortex_crown_habitat_author_stock_v1.py", line 38, in main
+    need(master,ms);need(ar,ars);A=json.loads(ar.read_bytes());assert Path(bpy.data.filepath).resolve()==master and not sr.exists()and A['actual_fresh_native_author_pass']and A['actual_master_sha256']==ms;proof=verify(a,b,j,z,g,w,old,gap);assert proof==A['actual_stock_observations'];need(master,ms);need(BM,BMS);sr.write_text(json.dumps(dict(scope='Independent exact child stock; no save/render/art acceptance.',actual_fresh_native_stock_pass=True,actual_master_sha256=ms,actual_author_receipt_sha256=ars,actual_source_new_crown_sha256=H.PINS['silk'][3],actual_source_new_grass_sha256=H.G[3],actual_prior_stocked_physical_cortex_sha256=BMS,actual_stock_observations=proof),indent=2)+'\n')
+                                                                                                                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: '/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/native_dec29_silk_mature_physical_cortex_crown_habitat_author_stock_v1.py', exiting.
+Blender 4.3.2
+Read blend: "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-physical-cortex-crown-habitat-native-v1/Persian-Silk-Mature-Physical-Cortex-Crown-Habitat-v1.blend"
+
+Blender quit

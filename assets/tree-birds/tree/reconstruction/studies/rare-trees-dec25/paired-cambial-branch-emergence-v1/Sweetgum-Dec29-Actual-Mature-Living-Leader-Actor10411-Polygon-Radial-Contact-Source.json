@@ -1,0 +1,473 @@
+{
+  "actual_accepted_source_rows": [],
+  "actual_candidate_attempts": [
+    {
+      "actual_candidate_host": 136170,
+      "actual_checks": [
+        {
+          "actual_intentional_true_seat_contact_count": 0,
+          "actual_peer_held": {
+            "10412": [
+              [
+                596,
+                598
+              ],
+              [
+                597,
+                598
+              ],
+              [
+                598,
+                597
+              ],
+              [
+                598,
+                598
+              ]
+            ],
+            "10413": [
+              [
+                596,
+                596
+              ],
+              [
+                597,
+                596
+              ],
+              [
+                598,
+                596
+              ],
+              [
+                599,
+                596
+              ],
+              [
+                600,
+                596
+              ]
+            ]
+          },
+          "actual_unverified_possible_peer_ids": [],
+          "actual_wood_held": [],
+          "actual_wood_narrow_pairs": 40,
+          "diag": 0
+        },
+        {
+          "actual_intentional_true_seat_contact_count": 0,
+          "actual_peer_held": {
+            "10412": [
+              [
+                596,
+                598
+              ],
+              [
+                597,
+                598
+              ],
+              [
+                598,
+                597
+              ],
+              [
+                598,
+                598
+              ]
+            ],
+            "10413": [
+              [
+                596,
+                596
+              ],
+              [
+                597,
+                596
+              ],
+              [
+                598,
+                596
+              ],
+              [
+                599,
+                596
+              ],
+              [
+                600,
+                596
+              ]
+            ]
+          },
+          "actual_unverified_possible_peer_ids": [],
+          "actual_wood_held": [],
+          "actual_wood_narrow_pairs": 35,
+          "diag": 1
+        }
+      ],
+      "actual_rank": [
+        0,
+        2,
+        6,
+        0.14635643532556822
+      ],
+      "actual_source_slope": 0.0,
+      "actual_source_twist": 0.0
+    },
+    {
+      "actual_candidate_host": 136170,
+      "actual_checks": [
+        {
+          "actual_intentional_true_seat_contact_count": 0,
+          "actual_peer_held": {
+            "10412": [
+              [
+                596,
+                598
+              ],
+              [
+                597,
+                597
+              ],
+              [
+                597,
+                598
+              ],
+              [
+                600,
+                598
+              ]
+            ],
+            "10413": [
+              [
+                596,
+                596
+              ],
+              [
+                596,
+                600
+              ],
+              [
+                597,
+                596
+              ],
+              [
+                598,
+                596
+              ],
+              [
+                599,
+                596
+              ],
+              [
+                600,
+                596
+              ],
+              [
+                600,
+                600
+              ]
+            ]
+          },
+          "actual_unverified_possible_peer_ids": [],
+          "actual_wood_held": [],
+          "actual_wood_narrow_pairs": 45,
+          "diag": 0
+        },
+        {
+          "actual_intentional_true_seat_contact_count": 0,
+          "actual_peer_held": {
+            "10412": [
+              [
+                596,
+                598
+              ],
+              [
+                597,
+                597
+              ],
+              [
+                597,
+                598
+              ],
+              [
+                600,
+                598
+              ]
+            ],
+            "10413": [
+              [
+                596,
+                596
+              ],
+              [
+                596,
+                600
+              ],
+              [
+                597,
+                596
+              ],
+              [
+                598,
+                596
+              ],
+              [
+                599,
+                596
+              ],
+              [
+                600,
+                596
+              ],
+              [
+                600,
+                600
+              ]
+            ]
+          },
+          "actual_unverified_possible_peer_ids": [],
+          "actual_wood_held": [],
+          "actual_wood_narrow_pairs": 33,
+          "diag": 1
+        }
+      ],
+      "actual_rank": [
+        0,
+        2,
+        6,
+        0.14719723951991023
+      ],
+      "actual_source_slope": 0.0,
+      "actual_source_twist": -35.0
+    },
+    {
+      "actual_candidate_host": 136170,
+      "actual_checks": [
+        {
+          "actual_intentional_true_seat_contact_count": 5,
+          "actual_peer_held": {
+            "10412": [
+              [
+                597,
+                598
+              ],
+              [
+                598,
+                597
+              ],
+              [
+                598,
+                598
+              ],
+              [
+                599,
+                597
+              ]
+            ],
+            "10413": [
+              [
+                596,
+                596
+              ],
+              [
+                597,
+                596
+              ],
+              [
+                599,
+                596
+              ],
+              [
+                599,
+                597
+              ],
+              [
+                600,
+                596
+              ],
+              [
+                600,
+                597
+              ]
+            ]
+          },
+          "actual_unverified_possible_peer_ids": [],
+          "actual_wood_held": [],
+          "actual_wood_narrow_pairs": 18816,
+          "diag": 0
+        },
+        {
+          "actual_intentional_true_seat_contact_count": 5,
+          "actual_peer_held": {
+            "10412": [
+              [
+                597,
+                598
+              ],
+              [
+                598,
+                597
+              ],
+              [
+                598,
+                598
+              ],
+              [
+                599,
+                597
+              ]
+            ],
+            "10413": [
+              [
+                596,
+                596
+              ],
+              [
+                597,
+                596
+              ],
+              [
+                599,
+                596
+              ],
+              [
+                599,
+                597
+              ],
+              [
+                600,
+                596
+              ],
+              [
+                600,
+                597
+              ]
+            ]
+          },
+          "actual_unverified_possible_peer_ids": [],
+          "actual_wood_held": [],
+          "actual_wood_narrow_pairs": 18839,
+          "diag": 1
+        }
+      ],
+      "actual_rank": [
+        0,
+        2,
+        8,
+        0.13720647097259242
+      ],
+      "actual_source_slope": 0.7,
+      "actual_source_twist": 0.0
+    },
+    {
+      "actual_candidate_host": 136170,
+      "actual_checks": [
+        {
+          "actual_intentional_true_seat_contact_count": 5,
+          "actual_peer_held": {
+            "10412": [
+              [
+                596,
+                598
+              ],
+              [
+                597,
+                598
+              ],
+              [
+                598,
+                597
+              ],
+              [
+                598,
+                598
+              ]
+            ],
+            "10413": [
+              [
+                596,
+                596
+              ],
+              [
+                597,
+                596
+              ],
+              [
+                599,
+                596
+              ],
+              [
+                600,
+                596
+              ]
+            ]
+          },
+          "actual_unverified_possible_peer_ids": [],
+          "actual_wood_held": [],
+          "actual_wood_narrow_pairs": 18762,
+          "diag": 0
+        },
+        {
+          "actual_intentional_true_seat_contact_count": 5,
+          "actual_peer_held": {
+            "10412": [
+              [
+                596,
+                598
+              ],
+              [
+                597,
+                598
+              ],
+              [
+                598,
+                597
+              ],
+              [
+                598,
+                598
+              ]
+            ],
+            "10413": [
+              [
+                596,
+                596
+              ],
+              [
+                597,
+                596
+              ],
+              [
+                599,
+                596
+              ],
+              [
+                600,
+                596
+              ]
+            ]
+          },
+          "actual_unverified_possible_peer_ids": [],
+          "actual_wood_held": [],
+          "actual_wood_narrow_pairs": 18797,
+          "diag": 1
+        }
+      ],
+      "actual_rank": [
+        0,
+        2,
+        8,
+        0.13909349123917839
+      ],
+      "actual_source_slope": 0.7,
+      "actual_source_twist": -35.0
+    }
+  ],
+  "actual_current_actor_source_sha256": "764c24e90f2e5395c038db5b56ac5d9d88070110cd0970c33f9caee39fccb0ee",
+  "actual_held": true,
+  "actual_original_source_branch": 1736,
+  "actual_original_target_id": 10411,
+  "actual_prior_source_contact_receipt_sha256": "08e5efe2cae8af63b70c8540c672259d6fda183d0850a1664155b3c1186caa1b",
+  "actual_ranked_candidate_count": 45,
+  "schema": "anuxeve.sweetgum.actual.mature.living.leader.current.radial.physical.contact.correction",
+  "scope": "Exact original physical donor/weight and clock unchanged. Only same actual biological source ring free seat and full donor outward rest, all current peer convex separation or strict exact narrow (both diagonals); true petiole root contact required. Possible peer count over cap remains held, no native/whole-tree acceptance."
+}

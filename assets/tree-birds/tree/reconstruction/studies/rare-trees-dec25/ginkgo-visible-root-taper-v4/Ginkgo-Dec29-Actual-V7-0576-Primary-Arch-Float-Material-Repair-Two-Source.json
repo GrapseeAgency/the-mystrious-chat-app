@@ -1,0 +1,58 @@
+{
+  "actual_full_changed_source_face_count": 436062,
+  "actual_full_changed_source_relative_checks": [
+    {
+      "actual_new_relative_reversed_count": 0,
+      "actual_relative_holds": [],
+      "actual_reverse_face_ids": [],
+      "diag": 0
+    },
+    {
+      "actual_new_relative_reversed_count": 0,
+      "actual_relative_holds": [],
+      "actual_reverse_face_ids": [],
+      "diag": 1
+    }
+  ],
+  "actual_held": false,
+  "actual_local_nearest_representation_candidates": [
+    {
+      "actual_local_relative_checks": [
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "actual_reverse_face_ids": [],
+          "diag": 0
+        },
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "actual_reverse_face_ids": [],
+          "diag": 1
+        }
+      ],
+      "actual_two_nearest_representation_source_coordinates": [
+        [
+          512372,
+          1,
+          1.958609938621521,
+          1.9586098194122314,
+          1.1920928955078125e-07
+        ],
+        [
+          512372,
+          2,
+          4.455808162689209,
+          4.455807685852051,
+          4.76837158203125e-07
+        ]
+      ],
+      "source_held_face": 77782
+    }
+  ],
+  "actual_prior_arch_source_sha256": "d1669031d09e3e0a36139d36a286d76062a4b3a52b1c763c29377aaa4b6f516c",
+  "actual_prior_geometry_sha256": "9946d3f5443159c04fc37d27b0f0da06388512bb38a6eebaac4a1509d388a558",
+  "actual_representable_source_geometry_sha256": "24453d61e3c4bc0922c0e31e49e52552fcd0de34b5ee0b1cfb0473a78a6ad5d4",
+  "schema": "anuxeve.ginkgo.dec29.actual_v7_0576_primary_arch_float_material_repair_two_coordinate",
+  "scope": "Actual two simultaneous nearest representable coordinate changes for two residual threshold-only physical source holds. Original 1e\u221211 area/orientation predicate unchanged and full affected source normal rows rechecked both diagonals. No artificial material dimensional adjustment or full contact/leaf/native/artistic claim."
+}

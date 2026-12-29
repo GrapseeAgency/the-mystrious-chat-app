@@ -1,0 +1,555 @@
+{
+  "actual_current_reconstructed_packed_face_count": 341407,
+  "actual_current_reconstructed_wood_sha256": "10fdb0b9e140ad4b27e3b7d2fe52888f70a5b333a7b0711285c324ca8b04d61e",
+  "actual_held": false,
+  "actual_local_relative_contact_checks": [
+    {
+      "actual_local_wood_held": [],
+      "actual_local_wood_pairs": 2735,
+      "actual_patch_self_held": [],
+      "actual_patch_self_pairs": 83,
+      "diag": 0
+    },
+    {
+      "actual_local_wood_held": [],
+      "actual_local_wood_pairs": 2728,
+      "actual_patch_self_held": [],
+      "actual_patch_self_pairs": 83,
+      "diag": 1
+    }
+  ],
+  "actual_max_anchor_rounding_off_original_plane_m": 3.113425597334185e-07,
+  "actual_min_new_triangle_double_area_m2": 7.358810088985456e-06,
+  "actual_new_actor_material_source_rows": [
+    {
+      "actual_axial_station_m": 0.06594559929353677,
+      "actual_designed_spiral_azimuth_degrees": 0.0,
+      "actual_new_material_seat_m": [
+        2.742968797683716,
+        -5.8573408126831055,
+        12.572792053222656
+      ],
+      "actual_new_material_vertex_id": 307998,
+      "actual_original_host": 136169,
+      "actual_original_packed_skin_face": 200949,
+      "actual_original_source_skin_face_lineage": 171578,
+      "actual_outward_petiole_dot": 0.9467727448197129,
+      "actual_realized_radial_alignment": 0.9999213221282788,
+      "actual_skin_barycentric": [
+        0.836687995428037,
+        0.029396160822953345,
+        0.1339158437490097
+      ],
+      "actual_source_base_triangle": [
+        136169,
+        136170,
+        136174
+      ],
+      "actual_source_new_rest_matrix": [
+        [
+          -0.6778240960564903,
+          0.7165891829698416,
+          0.16448233235158377
+        ],
+        [
+          -0.6576644733385548,
+          -0.4909390630077166,
+          -0.5713635243182984
+        ],
+        [
+          -0.3286821189440081,
+          -0.4954581508702025,
+          0.804045574219992
+        ]
+      ],
+      "actual_unchanged_annual_phase": 0.037785260561592704,
+      "actual_unchanged_birth": 0.7971174822605204,
+      "actual_unchanged_donor_variant": 0,
+      "actual_unchanged_weight": 0.7231379105314497,
+      "source_id": 10410,
+      "source_original_branch": 1736
+    },
+    {
+      "actual_axial_station_m": 0.19371519792476424,
+      "actual_designed_spiral_azimuth_degrees": 137.5,
+      "actual_new_material_seat_m": [
+        2.796919822692871,
+        -5.940222263336182,
+        12.653705596923828
+      ],
+      "actual_new_material_vertex_id": 307999,
+      "actual_original_host": 136171,
+      "actual_original_packed_skin_face": 200946,
+      "actual_original_source_skin_face_lineage": 171575,
+      "actual_outward_petiole_dot": 0.9874406319167053,
+      "actual_realized_radial_alignment": 0.9873745367532791,
+      "actual_skin_barycentric": [
+        0.5202709865698586,
+        0.08635122241742545,
+        0.39337779101271597
+      ],
+      "actual_source_base_triangle": [
+        136166,
+        136172,
+        136171
+      ],
+      "actual_source_new_rest_matrix": [
+        [
+          0.42457245876763894,
+          -0.19900290483533092,
+          0.8832531183772303
+        ],
+        [
+          0.6658234736959845,
+          0.729692982473307,
+          -0.1556510623305308
+        ],
+        [
+          -0.6135285886830495,
+          0.6541758136742064,
+          0.44230834908723515
+        ]
+      ],
+      "actual_unchanged_annual_phase": 0.22521115504778744,
+      "actual_unchanged_birth": 0.8062481404314137,
+      "actual_unchanged_donor_variant": 0,
+      "actual_unchanged_weight": 0.7920840877120654,
+      "source_id": 10411,
+      "source_original_branch": 1736
+    },
+    {
+      "actual_axial_station_m": 0.32148479655599177,
+      "actual_designed_spiral_azimuth_degrees": 275.0,
+      "actual_new_material_seat_m": [
+        2.85146427154541,
+        -6.025103569030762,
+        12.732097625732422
+      ],
+      "actual_new_material_vertex_id": 308000,
+      "actual_original_host": 136173,
+      "actual_original_packed_skin_face": 200947,
+      "actual_original_source_skin_face_lineage": 171576,
+      "actual_outward_petiole_dot": 0.9467727448197132,
+      "actual_realized_radial_alignment": 0.9998423613199938,
+      "actual_skin_barycentric": [
+        0.10192698885584006,
+        0.10192698885584006,
+        0.7961460222883199
+      ],
+      "actual_source_base_triangle": [
+        136167,
+        136168,
+        136173
+      ],
+      "actual_source_new_rest_matrix": [
+        [
+          -0.8722322197264422,
+          -0.43569638416218176,
+          -0.22221524632455963
+        ],
+        [
+          0.451950216093668,
+          -0.8916734277699584,
+          -0.02568073951155102
+        ],
+        [
+          -0.18695442504517207,
+          -0.12282979702406924,
+          0.9746593681482036
+        ]
+      ],
+      "actual_unchanged_annual_phase": 0.20556746139675186,
+      "actual_unchanged_birth": 0.8136183659981789,
+      "actual_unchanged_donor_variant": 2,
+      "actual_unchanged_weight": 1.0302750417581426,
+      "source_id": 10412,
+      "source_original_branch": 1736
+    },
+    {
+      "actual_axial_station_m": 0.4533759951430653,
+      "actual_designed_spiral_azimuth_degrees": 412.5,
+      "actual_new_material_seat_m": [
+        2.903101682662964,
+        -6.1123480796813965,
+        12.816094398498535
+      ],
+      "actual_new_material_vertex_id": 308001,
+      "actual_original_host": 136174,
+      "actual_original_packed_skin_face": 200953,
+      "actual_original_source_skin_face_lineage": 171582,
+      "actual_outward_petiole_dot": 0.9874406319167055,
+      "actual_realized_radial_alignment": 0.9989683740932769,
+      "actual_skin_barycentric": [
+        0.29991760284590635,
+        0.5821929937597005,
+        0.11788940339439313
+      ],
+      "actual_source_base_triangle": [
+        136174,
+        136170,
+        136175
+      ],
+      "actual_source_new_rest_matrix": [
+        [
+          0.4608371069406914,
+          0.8873858024717144,
+          0.013251356087791221
+        ],
+        [
+          -0.6951139112608297,
+          0.3516228962163448,
+          0.6270390651531222
+        ],
+        [
+          0.5517660838056335,
+          -0.29817407068365515,
+          0.7788750941798906
+        ]
+      ],
+      "actual_unchanged_annual_phase": 0.9589230182146146,
+      "actual_unchanged_birth": 0.8206390066163006,
+      "actual_unchanged_donor_variant": 2,
+      "actual_unchanged_weight": 1.2016216671566686,
+      "source_id": 10413,
+      "source_original_branch": 1736
+    },
+    {
+      "actual_axial_station_m": 0.5852671937301388,
+      "actual_designed_spiral_azimuth_degrees": 550.0,
+      "actual_new_material_seat_m": [
+        2.943971633911133,
+        -6.20232629776001,
+        12.903494834899902
+      ],
+      "actual_new_material_vertex_id": 308002,
+      "actual_original_host": 136176,
+      "actual_original_packed_skin_face": 200951,
+      "actual_original_source_skin_face_lineage": 171580,
+      "actual_outward_petiole_dot": 0.9467727448197127,
+      "actual_realized_radial_alignment": 0.9982706358922313,
+      "actual_skin_barycentric": [
+        0.1932802329451397,
+        0.3751910404229182,
+        0.43152872663194214
+      ],
+      "actual_source_base_triangle": [
+        136171,
+        136172,
+        136177
+      ],
+      "actual_source_new_rest_matrix": [
+        [
+          -0.6431092399001089,
+          -0.6374307528899589,
+          0.42437311510655834
+        ],
+        [
+          0.5639223362610678,
+          -0.01929656457655836,
+          0.8256023505667857
+        ],
+        [
+          -0.5180753846892971,
+          0.7702659786500264,
+          0.37187123835187075
+        ]
+      ],
+      "actual_unchanged_annual_phase": 0.807804157646401,
+      "actual_unchanged_birth": 0.8288506878031454,
+      "actual_unchanged_donor_variant": 0,
+      "actual_unchanged_weight": 0.7280981481001928,
+      "source_id": 10414,
+      "source_original_branch": 1736
+    },
+    {
+      "actual_axial_station_m": 0.7171583923172123,
+      "actual_designed_spiral_azimuth_degrees": 687.5,
+      "actual_new_material_seat_m": [
+        2.9856104850769043,
+        -6.2923583984375,
+        12.990397453308105
+      ],
+      "actual_new_material_vertex_id": 308003,
+      "actual_original_host": 136178,
+      "actual_original_packed_skin_face": 200952,
+      "actual_original_source_skin_face_lineage": 171581,
+      "actual_outward_petiole_dot": 0.9874406319167055,
+      "actual_realized_radial_alignment": 0.9998827955519596,
+      "actual_skin_barycentric": [
+        0.12741597506525437,
+        0.12741597506525437,
+        0.7451680498694913
+      ],
+      "actual_source_base_triangle": [
+        136173,
+        136174,
+        136179
+      ],
+      "actual_source_new_rest_matrix": [
+        [
+          0.10800303402155581,
+          0.0889882654418616,
+          0.9901598018783574
+        ],
+        [
+          -0.8307010741643087,
+          -0.5390720612741753,
+          0.13905767916902767
+        ],
+        [
+          0.5461419870550177,
+          -0.8375454622689211,
+          0.015701229516708232
+        ]
+      ],
+      "actual_unchanged_annual_phase": 0.77405721108494,
+      "actual_unchanged_birth": 0.8365033750592504,
+      "actual_unchanged_donor_variant": 2,
+      "actual_unchanged_weight": 0.8767981011968378,
+      "source_id": 10415,
+      "source_original_branch": 1736
+    }
+  ],
+  "actual_new_material_vertex_count": 6,
+  "actual_new_material_vertex_rows": [
+    [
+      2.742968797683716,
+      -5.8573408126831055,
+      12.572792053222656
+    ],
+    [
+      2.796919822692871,
+      -5.940222263336182,
+      12.653705596923828
+    ],
+    [
+      2.85146427154541,
+      -6.025103569030762,
+      12.732097625732422
+    ],
+    [
+      2.903101682662964,
+      -6.1123480796813965,
+      12.816094398498535
+    ],
+    [
+      2.943971633911133,
+      -6.20232629776001,
+      12.903494834899902
+    ],
+    [
+      2.9856104850769043,
+      -6.2923583984375,
+      12.990397453308105
+    ]
+  ],
+  "actual_new_material_vertex_start": 307998,
+  "actual_original_actor_count_preserved": 6,
+  "actual_original_actor_source_sha256": "764c24e90f2e5395c038db5b56ac5d9d88070110cd0970c33f9caee39fccb0ee",
+  "actual_original_twig_arc_m": 0.8243199911692096,
+  "actual_original_wood_key_sha256": "3c0620d3ead4da502f2d4cbf60284cbc303bba505ae9d473d4f890ef308c7596",
+  "actual_parent_reconstructed_wood_coordinates_preserved": true,
+  "actual_reconstructed_parent_aperture_source_sha256": "b9474d347b69245327d7b82b973d9499ae00014d65b195b47a04801216e0168c",
+  "actual_skin_replacement_rows": [
+    {
+      "actual_new_triangles": [
+        [
+          136166,
+          136167,
+          136172
+        ],
+        [
+          136166,
+          136172,
+          307999
+        ],
+        [
+          136172,
+          136171,
+          307999
+        ],
+        [
+          136171,
+          136166,
+          307999
+        ]
+      ],
+      "actual_original_boundary": [
+        136166,
+        136167,
+        136172,
+        136171
+      ],
+      "source_material_role": 2,
+      "source_original_lineage": 171575,
+      "source_packed_face_id": 200946
+    },
+    {
+      "actual_new_triangles": [
+        [
+          136167,
+          136168,
+          308000
+        ],
+        [
+          136168,
+          136173,
+          308000
+        ],
+        [
+          136173,
+          136167,
+          308000
+        ],
+        [
+          136167,
+          136173,
+          136172
+        ]
+      ],
+      "actual_original_boundary": [
+        136167,
+        136168,
+        136173,
+        136172
+      ],
+      "source_material_role": 2,
+      "source_original_lineage": 171576,
+      "source_packed_face_id": 200947
+    },
+    {
+      "actual_new_triangles": [
+        [
+          136169,
+          136165,
+          136170
+        ],
+        [
+          136169,
+          136170,
+          307998
+        ],
+        [
+          136170,
+          136174,
+          307998
+        ],
+        [
+          136174,
+          136169,
+          307998
+        ]
+      ],
+      "actual_original_boundary": [
+        136169,
+        136165,
+        136170,
+        136174
+      ],
+      "source_material_role": 2,
+      "source_original_lineage": 171578,
+      "source_packed_face_id": 200949
+    },
+    {
+      "actual_new_triangles": [
+        [
+          136171,
+          136172,
+          308002
+        ],
+        [
+          136172,
+          136177,
+          308002
+        ],
+        [
+          136177,
+          136171,
+          308002
+        ],
+        [
+          136171,
+          136177,
+          136176
+        ]
+      ],
+      "actual_original_boundary": [
+        136171,
+        136172,
+        136177,
+        136176
+      ],
+      "source_material_role": 2,
+      "source_original_lineage": 171580,
+      "source_packed_face_id": 200951
+    },
+    {
+      "actual_new_triangles": [
+        [
+          136173,
+          136174,
+          308003
+        ],
+        [
+          136174,
+          136179,
+          308003
+        ],
+        [
+          136179,
+          136173,
+          308003
+        ],
+        [
+          136173,
+          136179,
+          136178
+        ]
+      ],
+      "actual_original_boundary": [
+        136173,
+        136174,
+        136179,
+        136178
+      ],
+      "source_material_role": 2,
+      "source_original_lineage": 171581,
+      "source_packed_face_id": 200952
+    },
+    {
+      "actual_new_triangles": [
+        [
+          136174,
+          136170,
+          308001
+        ],
+        [
+          136170,
+          136175,
+          308001
+        ],
+        [
+          136175,
+          136174,
+          308001
+        ],
+        [
+          136174,
+          136175,
+          136179
+        ]
+      ],
+      "actual_original_boundary": [
+        136174,
+        136170,
+        136175,
+        136179
+      ],
+      "source_material_role": 2,
+      "source_original_lineage": 171582,
+      "source_packed_face_id": 200953
+    }
+  ],
+  "schema": "anuxeve.sweetgum.actual.mature.living.leader.twig1736.alternate.material.nodes.after_true_parent_aperture_v4",
+  "scope": "Actual six original source actors redistributed longitudinally on same existing tertiary living twig. Four or more actual skin faces explicit split, original all vertices and existing branch/collar boundaries retained, 137.5 degree alternate spiral is design with actual available skin angular variation, not measured individual tree. Local skin contact checked both canonical diagonals; actor donor/peer/wood contacts not yet screened. No native/source promotion."
+}

@@ -1,0 +1,232 @@
+{
+  "actual_current_bark_source_sha256": "d176c279852b5c64cb23bee75507f938cb776bc7f1cf6754e87fe6c934f90c6d",
+  "actual_current_cap8_leaf81_source_sha256": "9460c94b3cc646249459fd523a02cc44a396e0e974e2473d658237c5b9265d8e",
+  "actual_current_cap_rows": [
+    {
+      "actual_extra_vertex_count": 211,
+      "actual_new_patch_face_count": 252,
+      "actual_removed_flat_face": 3336,
+      "actual_source_cap_material_role": 0,
+      "source_axis": 0
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 5349,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 8
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 5912,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 9
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 6485,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 10
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 7052,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 11
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 7617,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 12
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 8184,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 13
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 8757,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 14
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 9324,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 15
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 9907,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 16
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 10496,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 17
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 11066,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 18
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 11643,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 19
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 12205,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 20
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 12784,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 21
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 13344,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 22
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 13911,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 23
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 14485,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 24
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 15046,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 25
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 15623,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 26
+    },
+    {
+      "actual_extra_vertex_count": 101,
+      "actual_new_patch_face_count": 120,
+      "actual_removed_flat_face": 16196,
+      "actual_source_cap_material_role": 1,
+      "source_axis": 27
+    }
+  ],
+  "actual_current_cap_source_sha256": "776583e4dca5417033d999ce3c0bd4ab36969784a462ddcb2fbdc89fbd7abd57",
+  "actual_current_crown_source_sha256": "84dd228a7b4811d28d636557e11778ff0d9135cadd9302cd20fd2bcf3923148d",
+  "actual_current_rooted_yard_blades": 11374,
+  "actual_current_source_camera": {
+    "actual_bound_unit": 1e-09,
+    "actual_camera_lens_mm": 52.0,
+    "actual_camera_location_m": [
+      7.240052563040727,
+      -9.750394483237534,
+      7.02849908773565
+    ],
+    "actual_camera_sensor_fit": "VERTICAL",
+    "actual_camera_sensor_height_mm": 36.0,
+    "actual_camera_target_m": [
+      -0.3215389847755432,
+      -0.028348207473754883,
+      3.2477033138275146
+    ],
+    "actual_conservative_normalized_screen_bounds_ppb": [
+      [
+        -863790175,
+        -793885241
+      ],
+      [
+        880000001,
+        786457718
+      ]
+    ]
+  },
+  "actual_current_source_leaf_actor_count": 3512,
+  "actual_current_wood_faces": 575475,
+  "actual_current_wood_vertices": 532221,
+  "actual_current_yard_source_sha256": "9b61508996d92b9d455717c3f5e73dc461167d540b68b9a797600c7d41e00057",
+  "actual_source_original_wood_faces": 572844,
+  "actual_source_original_wood_vertices": 529990,
+  "members": {
+    "WoodFaceIndices.i32le": {
+      "bytes": 8861552,
+      "sha256": "698bc451d80f6fd9dac761b4129496b5b2f3ce1bab980d1b2c3c132b0011b4bf"
+    },
+    "WoodMaterialRoles.i32le": {
+      "bytes": 2301900,
+      "sha256": "43d3bbd74a469f943a6f96a3bca0eec233fb74415e9a852f37ea4ae77343154d"
+    },
+    "WoodOffsets.i32le": {
+      "bytes": 2301904,
+      "sha256": "26eeb5e3176f32ed537b1dd01cd7d085cb08b6a3fa78c50c91331bdac627e88b"
+    },
+    "WoodVertices.f32le": {
+      "bytes": 6386652,
+      "sha256": "b341812a5f42485c509b95210c04d722f734a64c1b6815a0ed8f390b5ada457e"
+    },
+    "physical_root_site.f32le": {
+      "bytes": 2128884,
+      "sha256": "e6c555dc0af25b457f800f0972bd00e9b3a36f9761034ca0630b0d2729916da0"
+    },
+    "source_axial_direction.f32le": {
+      "bytes": 6386652,
+      "sha256": "9cdefa521d130c301fc298f9c6ec87b7ef866ce9670a2b5bebe3eb956fcc9113"
+    },
+    "source_axis_birth.f32le": {
+      "bytes": 2128884,
+      "sha256": "281aba6484cf679188a75baef73f04c698cc26cbc8cd239d496e62cfadb8d78c"
+    },
+    "source_axis_order.f32le": {
+      "bytes": 2128884,
+      "sha256": "876cb465b44ddabc10a10b85c14407a5a759540587df3674c9c15ddcb806d189"
+    },
+    "source_grain_projector_diag.f32le": {
+      "bytes": 6386652,
+      "sha256": "ba880e6c28aeb7b14c3f8b7442963fb944483753d7bba5c49658cdcda5b1eea6"
+    },
+    "source_grain_projector_offdiag.f32le": {
+      "bytes": 6386652,
+      "sha256": "652b2c2ea73277b4afd098be176d8643030b978d404b0f88e17a2e3bff419850"
+    }
+  },
+  "schema": "anuxeve.ginkgo.dec29.actual_v7_0576_living_native_source",
+  "scope": "Diagnostic native-source only: actual original wood topology except twenty-one locally qualified true terminal grafts; later real branch curvature and root/habitat source, 3512 actual original material fan actor source. Global arch wood contacts and all later fan/peer contacts not qualified, visual/lifecycle/native held. No original actor loss."
+}

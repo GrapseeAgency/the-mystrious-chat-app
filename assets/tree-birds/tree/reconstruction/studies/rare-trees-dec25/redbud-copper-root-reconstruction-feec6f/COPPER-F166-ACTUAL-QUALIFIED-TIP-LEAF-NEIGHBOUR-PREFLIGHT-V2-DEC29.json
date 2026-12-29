@@ -1,0 +1,132 @@
+{
+  "actualAllActorCount": 714,
+  "actualInputPins": [
+    "acdb7894f02c07a2dc58b87cc4f910e89da74ba7680103ecc215747343a89f12",
+    "1453316c1eb25cd562de4f9520510536d619074d6588c4b3a92eaf4a1c1d2585"
+  ],
+  "actualRootPhysicalChangesAndTipExtentDisjoint": true,
+  "actualRows": [
+    {
+      "actualOriginalOldAndNewWoodEnvelopeM": [
+        [
+          -0.7433829307556152,
+          3.256490468978882,
+          5.659296035766602
+        ],
+        [
+          -0.7267928719520569,
+          3.2715914249420166,
+          5.669896602630615
+        ]
+      ],
+      "actualOwner": "arm/00/00/00",
+      "actualPotentialFullOriginalAndNewLeafActors": [],
+      "actualTipOriginalVertexIDs": [
+        42054,
+        42055,
+        42056,
+        42057,
+        42058,
+        42059
+      ]
+    },
+    {
+      "actualOriginalOldAndNewWoodEnvelopeM": [
+        [
+          -1.941257119178772,
+          3.755594491958618,
+          6.356585502624512
+        ],
+        [
+          -1.9277104139328003,
+          3.7603957653045654,
+          6.367087364196777
+        ]
+      ],
+      "actualOwner": "arm/00/00/01",
+      "actualPotentialFullOriginalAndNewLeafActors": [],
+      "actualTipOriginalVertexIDs": [
+        42096,
+        42097,
+        42098,
+        42099,
+        42100,
+        42101
+      ]
+    },
+    {
+      "actualOriginalOldAndNewWoodEnvelopeM": [
+        [
+          -3.4108006954193115,
+          0.7785813212394714,
+          6.182984828948975
+        ],
+        [
+          -3.37941312789917,
+          0.7888705134391785,
+          6.205452919006348
+        ]
+      ],
+      "actualOwner": "arm/00/01/00",
+      "actualPotentialFullOriginalAndNewLeafActors": [],
+      "actualTipOriginalVertexIDs": [
+        42264,
+        42265,
+        42266,
+        42267,
+        42268,
+        42269
+      ]
+    },
+    {
+      "actualOriginalOldAndNewWoodEnvelopeM": [
+        [
+          -3.7141151428222656,
+          3.416983127593994,
+          6.8106255531311035
+        ],
+        [
+          -3.687669277191162,
+          3.4394149780273438,
+          6.825242519378662
+        ]
+      ],
+      "actualOwner": "arm/00/02/00",
+      "actualPotentialFullOriginalAndNewLeafActors": [],
+      "actualTipOriginalVertexIDs": [
+        42474,
+        42475,
+        42476,
+        42477,
+        42478,
+        42479
+      ]
+    },
+    {
+      "actualOriginalOldAndNewWoodEnvelopeM": [
+        [
+          -6.356693744659424,
+          1.1135140657424927,
+          7.7087507247924805
+        ],
+        [
+          -6.326584815979004,
+          1.1293712854385376,
+          7.720895290374756
+        ]
+      ],
+      "actualOwner": "arm/00/03/00",
+      "actualPotentialFullOriginalAndNewLeafActors": [],
+      "actualTipOriginalVertexIDs": [
+        42684,
+        42685,
+        42686,
+        42687,
+        42688,
+        42689
+      ]
+    }
+  ],
+  "kind": "Actual five qualified original woody tip overlay distinct complete 714 original/new leaf spatial preflight, no full geometry writer rerun or native. Actual narrowed contact candidates require original strict both fans.",
+  "nativeStarted": false
+}
