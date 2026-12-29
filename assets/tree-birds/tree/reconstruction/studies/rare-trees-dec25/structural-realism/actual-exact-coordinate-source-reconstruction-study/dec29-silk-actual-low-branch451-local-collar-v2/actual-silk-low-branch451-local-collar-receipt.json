@@ -1,0 +1,22 @@
+{
+  "scope": "Fresh connected actual original lowest mature Albizia lateral junction451. Exact surviving parent/child old 4280 vertices immutable. V2 orientation-aware line search of 12mm seam neighborhood refinement with cumulative movement max1.5mm, true closed union fillet candidate; global/changed strict contact audit pending, no optic/lifecycle/branch other junction claim.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-actual-low-branch451-living-union-v1/actual-silk-low-branch451-living-union.npz": "4a1b37398a74a80df5ac64f0d93f356b43127a89445634fe99812817d1008c66",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-actual-low-branch451-living-union-v1/actual-silk-low-branch451-living-union-receipt.json": "7283ae51fbc610426fbd1958c95f76f33b801bf36a3994edb476bbaea9f265bf",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-measured-root-shoulder-v2/silk-mature-measured-root-shoulder.npz": "e4f16f34a4d187c4840fd609bb0154cd6e6213ab10a75f03fbfb93202de615a8",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-adult-canopy-original-terminal-recovery-v1/fresh-silk-adult-canopy-original-terminal-recovery.npz": "ace1c6a06327d3a08828ec56fd2bdae58639cfb405370f1bd6e9aaf5ff7d45b9"
+  },
+  "actual_source_closed_collar_candidate": true,
+  "actual_old_exterior_vertices_exact_retained": 4280,
+  "actual_new_union_intersection_vertices": 22,
+  "actual_new_editable_vertices": 124,
+  "actual_accepted_local_line_search_steps": 361,
+  "actual_vertices": 4440,
+  "actual_triangles": 8876,
+  "actual_changed_triangle_count": 334,
+  "actual_max_displacement_m": 0.0015000000000000475,
+  "actual_min_triangle_area_m2": 6.635093585160917e-08,
+  "actual_min_original_local_triangle_normal_dot": 0.7276683178274173,
+  "actual_archive_sha256": "052f70cf2f4800313035ff300776e47acfbfd3d49363120157e4f0cfb30de7ef",
+  "actual_archive_bytes": 81658
+}

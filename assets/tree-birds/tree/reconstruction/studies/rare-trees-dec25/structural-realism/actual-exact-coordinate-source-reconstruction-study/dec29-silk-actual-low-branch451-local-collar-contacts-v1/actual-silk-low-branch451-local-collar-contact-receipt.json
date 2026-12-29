@@ -1,0 +1,42 @@
+{
+  "scope": "Strict actual changed triangles of VTK original local lowest lateral union and bounded cambial collar. No old original point changes; other existing axes tested both source fans. Source local scope only, actual parent/child leaf material sockets outside sculpt region; unrelated global leaf/branch and continuous contacts held.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-actual-low-branch451-local-collar-v2/actual-silk-low-branch451-local-collar.npz": "052f70cf2f4800313035ff300776e47acfbfd3d49363120157e4f0cfb30de7ef",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-actual-low-branch451-local-collar-v2/actual-silk-low-branch451-local-collar-receipt.json": "fe231293ac06f895d771e7e2665136f9c27a20ae373cf5a9991927ebde2e81c3",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-adult-canopy-original-terminal-recovery-v1/fresh-silk-adult-canopy-original-terminal-recovery.npz": "ace1c6a06327d3a08828ec56fd2bdae58639cfb405370f1bd6e9aaf5ff7d45b9",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-actual-low-branch451-living-union-v1/actual-silk-low-branch451-living-union.npz": "4a1b37398a74a80df5ac64f0d93f356b43127a89445634fe99812817d1008c66",
+    "structural-realism/native-upper-cambium-source-study/native_changed_triangle_collision_kernel.py": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8"
+  },
+  "actual_changed_triangle_count": 334,
+  "actual_self_broad_pairs": 13596,
+  "actual_nonincident_strict_self_contacts": 0,
+  "actual_first_self_pairs": [],
+  "actual_old_parent_and_child_leaf_sockets_inside_sculpt_region": 0,
+  "actual_other_axes_rows": [
+    {
+      "fan": 0,
+      "actual_other_original_axes_culled": 567,
+      "actual_other_source_rows": [
+        {
+          "axis": 455,
+          "actual_broad_pairs": 0,
+          "actual_strict_contacts": 0,
+          "actual_first_pairs": []
+        }
+      ]
+    },
+    {
+      "fan": 1,
+      "actual_other_original_axes_culled": 567,
+      "actual_other_source_rows": [
+        {
+          "axis": 455,
+          "actual_broad_pairs": 0,
+          "actual_strict_contacts": 0,
+          "actual_first_pairs": []
+        }
+      ]
+    }
+  ],
+  "actual_local_collar_contacts_pass": true
+}

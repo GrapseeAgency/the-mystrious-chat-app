@@ -1,0 +1,214 @@
+{
+  "actual_predicate_counts": {
+    "conservatively_separated": 63159,
+    "scalar_pairs": 10462,
+    "vector_pairs": 73621
+  },
+  "actual_topology": {
+    "connected": true,
+    "edges": 76888,
+    "euler": 2,
+    "faces": 38693,
+    "vertices": 38197
+  },
+  "checks": [
+    {
+      "actual_min_area": 1.128504279597206e-10,
+      "actual_outside_pairs": 0,
+      "actual_pair_tests": 36832,
+      "actual_self_pairs": 0,
+      "diagonal": 0,
+      "existing_nine_actor_checks": {
+        "leaf-2": {
+          "new_patch_hits": 0,
+          "removed_parent_hits": 0,
+          "tests": 0
+        },
+        "leaf-2316": {
+          "new_patch_hits": 0,
+          "removed_parent_hits": 0,
+          "tests": 0
+        },
+        "leaf-2317": {
+          "new_patch_hits": 0,
+          "removed_parent_hits": 0,
+          "tests": 0
+        },
+        "leaf-2318": {
+          "new_patch_hits": 0,
+          "removed_parent_hits": 0,
+          "tests": 0
+        },
+        "leaf-2319": {
+          "new_patch_hits": 0,
+          "removed_parent_hits": 0,
+          "tests": 0
+        },
+        "leaf-2320": {
+          "new_patch_hits": 0,
+          "removed_parent_hits": 0,
+          "tests": 0
+        },
+        "leaf-2321": {
+          "new_patch_hits": 0,
+          "removed_parent_hits": 0,
+          "tests": 0
+        },
+        "leaf-2322": {
+          "new_patch_hits": 0,
+          "removed_parent_hits": 0,
+          "tests": 0
+        },
+        "leaf-2323": {
+          "new_patch_hits": 0,
+          "removed_parent_hits": 0,
+          "tests": 0
+        }
+      },
+      "new_terminal_forbidden_contacts": 0,
+      "new_terminal_intended_contacts": 32,
+      "new_terminal_peer_contacts": {},
+      "pass_local": true
+    },
+    {
+      "actual_min_area": 1.128504279597206e-10,
+      "actual_outside_pairs": 0,
+      "actual_pair_tests": 36789,
+      "actual_self_pairs": 0,
+      "diagonal": 1,
+      "existing_nine_actor_checks": {
+        "leaf-2": {
+          "new_patch_hits": 0,
+          "removed_parent_hits": 0,
+          "tests": 0
+        },
+        "leaf-2316": {
+          "new_patch_hits": 0,
+          "removed_parent_hits": 0,
+          "tests": 0
+        },
+        "leaf-2317": {
+          "new_patch_hits": 0,
+          "removed_parent_hits": 0,
+          "tests": 0
+        },
+        "leaf-2318": {
+          "new_patch_hits": 0,
+          "removed_parent_hits": 0,
+          "tests": 0
+        },
+        "leaf-2319": {
+          "new_patch_hits": 0,
+          "removed_parent_hits": 0,
+          "tests": 0
+        },
+        "leaf-2320": {
+          "new_patch_hits": 0,
+          "removed_parent_hits": 0,
+          "tests": 0
+        },
+        "leaf-2321": {
+          "new_patch_hits": 0,
+          "removed_parent_hits": 0,
+          "tests": 0
+        },
+        "leaf-2322": {
+          "new_patch_hits": 0,
+          "removed_parent_hits": 0,
+          "tests": 0
+        },
+        "leaf-2323": {
+          "new_patch_hits": 0,
+          "removed_parent_hits": 0,
+          "tests": 0
+        }
+      },
+      "new_terminal_forbidden_contacts": 0,
+      "new_terminal_intended_contacts": 32,
+      "new_terminal_peer_contacts": {},
+      "pass_local": true
+    }
+  ],
+  "meta": {
+    "actual_annulus_area": 2.9057776072110055,
+    "actual_depth": 0.6606469135802469,
+    "actual_first_ring_radius_m": 0.0010327765780440844,
+    "actual_footprint_area": 0.0942223927889943,
+    "actual_material_keys": [
+      [
+        2,
+        8
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        2,
+        10
+      ]
+    ],
+    "actual_min_chart_area": 0.0009128195846183165,
+    "actual_parent": 13,
+    "actual_parent_removed_face_ids": [
+      38344,
+      38345,
+      38346
+    ],
+    "actual_ray_exits_m": [
+      [
+        0.0023845072618921804,
+        [
+          2,
+          9
+        ]
+      ],
+      [
+        0.002384345862410525,
+        [
+          2,
+          9
+        ]
+      ]
+    ],
+    "actual_terminal_actor": {
+      "birth": 188,
+      "faces": "848dc3dd7e7f11eb5b39a1774d53c6ca6af8baf7a815453e32a2cf06927f1bd5",
+      "neck": {
+        "actual_new_neck_radius_m": 1.5455187717812747e-05,
+        "actual_new_ratio": 0.9000000000000001,
+        "actual_old_neck_radius_m": 7.200000000010078e-05,
+        "actual_original_donor_translation_m": [
+          6.090196877917009e-07,
+          3.077784343330503e-06,
+          -5.12646613559653e-06
+        ],
+        "actual_original_four_center_offsets_exact": true,
+        "actual_parent_cap_radius_m": 1.7172430797569717e-05
+      },
+      "new": "83072cd2d55cc951875ed412a57e7260a8cea0159e70f63121e194b9ffed41c7",
+      "original": "09a26ea27de163268a3c6b7cb8bba1c9e766f7f026b65ac9d9b2f711d4f25787",
+      "scale": 0.015,
+      "site": 3940
+    },
+    "chosen": 3,
+    "original_axis": 2768,
+    "original_child_tip_m": [
+      0.6389025118280249,
+      -0.34860326054384366,
+      2.2414701087493207
+    ],
+    "original_clock": [
+      173,
+      185
+    ],
+    "original_station": 0.2
+  },
+  "native_acceptance": false,
+  "new_faces_sha256": "7583900d33813a8267a2f7bef5de94c557248faa437daebb3087e8b5bec6e6ec",
+  "new_wood_sha256": "b2bbe739b3b5e245e077deb524bf95e81632cd41dd890d1effad87e8cf469095",
+  "pass_local": true,
+  "previous_faces_sha256": "3f78b1337b21544e9e38312299e095b2a445afe2416360f7973e168ae8f78b2b",
+  "previous_wood_sha256": "33dbac23b24a574234fed87f38bf77ca90432a3207c158af65b425f7bce4fbbb",
+  "scope": "Original real axis2768 on qualified original parent13 and actual terminal actor3940, original other nine donor actors exact, new local patch and terminal source only; other whole crown/legacy/native/life remain held"
+}

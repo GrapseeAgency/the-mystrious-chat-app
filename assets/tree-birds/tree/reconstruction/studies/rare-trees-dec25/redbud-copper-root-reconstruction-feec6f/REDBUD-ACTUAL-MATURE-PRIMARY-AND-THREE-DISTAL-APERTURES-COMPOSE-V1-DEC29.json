@@ -1,0 +1,624 @@
+{
+  "actualRows": [
+    {
+      "frame": 193,
+      "held": true,
+      "reason": "prior early root hold unchanged"
+    },
+    {
+      "actualCompositionHolds": [
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37674,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37675,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37675,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37676,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37676,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37674,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37675,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37675,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37676,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37676,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37674,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37675,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37675,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37676,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37676,
+            1
+          ]
+        ]
+      ],
+      "actualPriorSourceUnchanged": true,
+      "fan": 0,
+      "frame": 282,
+      "held": true
+    },
+    {
+      "actualCompositionHolds": [
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37673,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37673,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37674,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37674,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37675,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37675,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37676,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37673,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37673,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37674,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37674,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37675,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37675,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37676,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37673,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37673,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37674,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37674,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37675,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37675,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37676,
+            1
+          ]
+        ]
+      ],
+      "actualPriorSourceUnchanged": true,
+      "fan": 1,
+      "frame": 282,
+      "held": true
+    },
+    {
+      "actualCompositionHolds": [
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37674,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37675,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37675,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37676,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37676,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37674,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37675,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37675,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37676,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37676,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37674,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37675,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37675,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37676,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37676,
+            1
+          ]
+        ]
+      ],
+      "actualPriorSourceUnchanged": true,
+      "fan": 0,
+      "frame": 506,
+      "held": true
+    },
+    {
+      "actualCompositionHolds": [
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37673,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37673,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37674,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37674,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37675,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37675,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "00",
+          [
+            37676,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37673,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37673,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37674,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37674,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37675,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37675,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "01",
+          [
+            37676,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37673,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37673,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37674,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37674,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37675,
+            0
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37675,
+            1
+          ]
+        ],
+        [
+          "primary root material triangle intersects proposed distal edit",
+          "02",
+          [
+            37676,
+            1
+          ]
+        ]
+      ],
+      "actualPriorSourceUnchanged": true,
+      "fan": 1,
+      "frame": 506,
+      "held": true
+    }
+  ],
+  "kind": "Actual mature primary and three disjoint distal source seam exterior compositions, exact source float32 geometry; local contact only, all old external and earlier source holds retained.",
+  "nativeStarted": false,
+  "pins": [
+    "84f6a09b45789ef4ac493919f15be403a92745e556ed1aa8f0efc1d2d244b4eb",
+    "faa8ceadec15a8696931dfdad574899b7b1bb8ddf95d4fa62d94cf7de78edfa5",
+    "a3a5a7e7fd55f956afc1c91dcf4b74c2620ad40b3e2c705a2af8b4868a00f426"
+  ]
+}

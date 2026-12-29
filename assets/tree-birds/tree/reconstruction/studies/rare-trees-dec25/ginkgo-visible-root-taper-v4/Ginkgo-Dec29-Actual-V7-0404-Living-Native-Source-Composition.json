@@ -1,0 +1,1894 @@
+{
+  "actual_current_bark_material_rows": 35905,
+  "actual_current_camera": {
+    "actual_camera_location_m": [
+      4.6881079787939255,
+      -6.0902544151369336,
+      2.116564429878167
+    ],
+    "actual_camera_target_m": [
+      -0.03541356325149536,
+      -0.01715528964996338,
+      1.1887298412621021
+    ],
+    "actual_lens_mm": 52.0,
+    "actual_normalized_screen_bounds": [
+      [
+        -0.88,
+        -0.5111620346256853
+      ],
+      [
+        0.7219767333444848,
+        0.48111844714632823
+      ]
+    ],
+    "actual_sensor_fit": "VERTICAL",
+    "actual_sensor_height_mm": 36.0
+  },
+  "actual_current_cap_new_face_count": 252,
+  "actual_current_cap_new_material_vertex_count": 211,
+  "actual_current_grass_blade_count": 2428,
+  "actual_current_source_actor_rows": [
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "c946dc2ea0e64cd340c749d01c6432686f48dcf92673df7772d087cbfc897d41",
+      "source_host": 320,
+      "source_id": 0
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "1554c7215297da9e88fc141a14d16dc452f515757ec18dbe4b2a8f98e61eb2c0",
+      "source_host": 377,
+      "source_id": 1
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "a53b6f7ca4cb3f4429be88fb30d77ee3e8d70c9f11ee5b6720f9450d61149bc8",
+      "source_host": 434,
+      "source_id": 2
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "3d93455dc562770822cee743237f93fe602817c05af958aea94a3d87fd5a7b8b",
+      "source_host": 452,
+      "source_id": 3
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "6e3cad03b473116c969f905b822f9c8f9deedefbea6e830b5aa16634a2fd6db4",
+      "source_host": 509,
+      "source_id": 4
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "b271a4b4fec10769d997ddf2b75e02cab3a06137c341966b4c66da4a2aa508a2",
+      "source_host": 566,
+      "source_id": 5
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "5bb57eda778e0c77b08e1083c183ce99452682089e0b2fcae085254569bdcaf7",
+      "source_host": 584,
+      "source_id": 6
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "c7ec46c4bcd6fd796380cace2c01721772ff0a5b0674d7374e44a63e2d898429",
+      "source_host": 641,
+      "source_id": 7
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "a42f0e27d101b34441ff431a3f7daa5c070c412609370f9fa509d2fb81d427ae",
+      "source_host": 656,
+      "source_id": 8
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "f4bd3b0f94f1ced5ef2146021c8ccd602cac9f8c3e56f33ed76a54055aeb44f1",
+      "source_host": 714,
+      "source_id": 9
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "1f696382db80fcb7889b77a3d0c1f4691fffc8807de0a299eed7f33f5a07b3f0",
+      "source_host": 18816,
+      "source_id": 10
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "8d58a8fe90e0d49fc0ae40d0f2482a40982cfdf354aaffff148464313b07abcc",
+      "source_host": 18816,
+      "source_id": 11
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "19a12f24b23d26aed3bf39f828bde04469ebaf314b4aceb0bff5a632df9fd6b7",
+      "source_host": 18816,
+      "source_id": 12
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "63b270b3cfa733849919aa0f898dd49cf7b01a482b96a8207151c6ee841ec4d2",
+      "source_host": 18816,
+      "source_id": 13
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "ca2225fe75f46ff2cf9cf059508a2b6136db4f014d3bdefcd0a4e2d3a3693b80",
+      "source_host": 18900,
+      "source_id": 15
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "5b1e7373ac032502273789cc21ac530d40741a4f8d1c6e8ea32a3370bb158eaa",
+      "source_host": 18900,
+      "source_id": 16
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "0112a835d74fbebc00e98cbe5d0a39c8918bd4983a236fa8c30f1d8f4c2222b6",
+      "source_host": 18900,
+      "source_id": 17
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "20e0336f91f12b3f51b93a2ce7ab4b41436fa2f8e6c3401a1ad1822e845a11f5",
+      "source_host": 18900,
+      "source_id": 18
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "d885ff7de163a7648b853d62b52f21fb59a61d304da18a193afa3a5d198f8e54",
+      "source_host": 19036,
+      "source_id": 20
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "f4dce77ba6de986f5485726284a7669c633a485cf311d33669a37fadc71d4e0c",
+      "source_host": 19036,
+      "source_id": 21
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "95a23a7941d2e42a45706d2b381286d8fe90e95d2fabc1c87a0e62015a3cc5dc",
+      "source_host": 19036,
+      "source_id": 22
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "6a20d96fd104d49dd75cb470390bfdf79f558a6d108f15e2053035895b954ee6",
+      "source_host": 19036,
+      "source_id": 23
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "eab8dc7fd27d7c741f22c2a1a04ef86115e9187bab99771944154ed8cceb634a",
+      "source_host": 19064,
+      "source_id": 24
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "6897e3d522557b6728c32002389b560bf8ff24de25ebf09bf8f25871264071bd",
+      "source_host": 19064,
+      "source_id": 25
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "2f601f7ffbd72af8c38abee2fc61daf166faabf1aa765e6cea2f52fd932d3082",
+      "source_host": 19064,
+      "source_id": 26
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "cc8443650dbc6f06d39dfd6204beea01dc64defed6a8ca76a9c0f048d6e974e1",
+      "source_host": 19064,
+      "source_id": 27
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "ff598bb01024fa586a8de10ccb7f2f3d6d9d307ee844ad582654ff5850c26e2a",
+      "source_host": 19120,
+      "source_id": 29
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "05f26e4baef40d4dfaa10044f04711168f3ab31fb95af1915e72680a0f381bb0",
+      "source_host": 19120,
+      "source_id": 30
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "aa5b5119632f05a0beff517be8d4b90c90a1115eccb84ad7fca87e7e786dc43f",
+      "source_host": 19120,
+      "source_id": 31
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "bf3d70fcde88d01fcf12d1da31b77575a80bfbfd6f44e74680fbca7d297d9203",
+      "source_host": 19120,
+      "source_id": 32
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "67705ec7cb6ff18a919c196c9f23278a51e8cc535c2e1354348e449f7ec925e3",
+      "source_host": 19120,
+      "source_id": 33
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "16532bce036cdbd1cba0b5d6103a8375d571175863d9518165ec5d4880bc9fc7",
+      "source_host": 19234,
+      "source_id": 34
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "8ca7a45aec58310cf8ee0e2e9ac5e6751d80e00c587df918b5290b40d6698872",
+      "source_host": 19234,
+      "source_id": 35
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "e7f5e98124dab0085e78b2a5c73ce996696e892f86739fbbf5f3e64123a8e165",
+      "source_host": 19234,
+      "source_id": 36
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "f2157f9352c325e9db48824537950aadab6350f6d07d9ae96cc19c90ca6af6e1",
+      "source_host": 19330,
+      "source_id": 37
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "9be93b6506ce9dce3a2a3327d485f05614847b8999244d55b192f2a3f07b8994",
+      "source_host": 19330,
+      "source_id": 38
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "f59d0975b8240ec250aaa354d13aa6fa67e5f1334a0f642397ef6dfda0aa19f7",
+      "source_host": 19330,
+      "source_id": 39
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "c70bfba93d6719f99b19555eacf162a68259f7c478c9f1bd88afcd4aa17e0a92",
+      "source_host": 19456,
+      "source_id": 40
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "0f3c210198882d789b053c7662b43816ddd381694d318c58c1cf8165ae228d9f",
+      "source_host": 19456,
+      "source_id": 41
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "32f7db9d904e819248085dda78544610bd30924255dab4161552630cc571b3ef",
+      "source_host": 19456,
+      "source_id": 42
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "a3cf4f08754ca003f2dc7c9ae5674cb2e4eddae859a2bf4d13c6fc3a224a2c48",
+      "source_host": 19482,
+      "source_id": 43
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "5354b3cfbebc8d33c51eb29b025293fd716325607998a9aa05286dd2b24efa09",
+      "source_host": 19482,
+      "source_id": 44
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "50bfb6fca9e21db9a7e52957789d6fd5193f4f878e29bf1f1e13c3a49c21061f",
+      "source_host": 19482,
+      "source_id": 45
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "101dbd2e46bb768c042daf5334b8537d950ec7d22b7a59cb7cf5039cd7cce96e",
+      "source_host": 19656,
+      "source_id": 49
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "f3faf384c8828eee02dcf3bde7136c60aeb4bdfb1e364f14d5ca44ef39a14332",
+      "source_host": 19656,
+      "source_id": 50
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "195632e1de9b2c6a21b85bd75e3f8193903b3291ec2cae49bf90c9dd94a28c82",
+      "source_host": 19656,
+      "source_id": 51
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "74f449b8f25f81d3fd46fa085711f54666ec3f59e6462210c0a51242c62bd0c6",
+      "source_host": 19656,
+      "source_id": 52
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "d451995d470f85d6052350c43b46cb3736dbb2f72f94c81a4ef830e5b78d5ac5",
+      "source_host": 19656,
+      "source_id": 53
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "a598f43778e3aeb069e368f6acad9b80b5a41e5c0bdee5c4f7c4e514a4ee4f3b",
+      "source_host": 19740,
+      "source_id": 54
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "1d3d8eadf7b7dc692cb9b80e0db2ef26d2b50dc282c3f39c868b2f9ee3730912",
+      "source_host": 19740,
+      "source_id": 55
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "fd229e18a4575afda42f6875922edde2c2f5d0b247e40ab4dcdb338815fac136",
+      "source_host": 19740,
+      "source_id": 56
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "b9aae109749f56ba9def4cdd5b77aff1b79a26a51207c2e52cf643bedc0cc290",
+      "source_host": 19740,
+      "source_id": 57
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "955b9576e435d41a032bd467fd65f81957ce2f1f9d1045ccfe4845fc3756e51a",
+      "source_host": 19874,
+      "source_id": 58
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "58c8f7cf0ea7a1da19bd3937cb9267900bae4fc4b399e44632139b18fd3a62de",
+      "source_host": 19874,
+      "source_id": 59
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "6bebbc5ca720e0a4c3f7010c77b5f33525ba45b67356cea74fd11f4bb744632e",
+      "source_host": 19874,
+      "source_id": 60
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "85e5d11a83a34e5899a6cea72440323ad392ddd562dcd6889e44d2ba43cf883f",
+      "source_host": 19874,
+      "source_id": 61
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "665b30b3dff0e935d15c0e8b0f978da927ff76f8b22c3d8efdc61fd77e832939",
+      "source_host": 19902,
+      "source_id": 62
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "4a6d47c04b9de01e0f889492c36c75859fd4736f2ace72b812cabca8e80634f2",
+      "source_host": 19902,
+      "source_id": 63
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "cd5f9cfbbab819469b4efd305769965ceefdd85adb3187c6d687b96b97b8c154",
+      "source_host": 19902,
+      "source_id": 64
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "bd03a90a9e54104544233c10db52ff7ed041438619d04f6df70b7df311959757",
+      "source_host": 19902,
+      "source_id": 65
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "5f055df146fada75a6894629911929262a78eb11cad5ce3eea470bff3343273b",
+      "source_host": 19958,
+      "source_id": 66
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "8dfb8f4d8997a5baa952850eaf00afc1f65a364be4609c8310770a321148ae09",
+      "source_host": 19958,
+      "source_id": 67
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "8e23379a9cdc9fa93d174101521db80719e3012bafa3dae1f0e9c9163280e506",
+      "source_host": 19958,
+      "source_id": 68
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "9d5b8230a45dbc12242618357e3061a55ffcd5b803710702e88e649344dc6a31",
+      "source_host": 19958,
+      "source_id": 69
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "e4d75295d998e7b36edfdc85967573de91280e13382b869d57a1c378bcf11e4d",
+      "source_host": 20074,
+      "source_id": 70
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "d9511266b7a911135690ec893145ce022fb83e281efab7832fb4bedbe5ba761a",
+      "source_host": 20074,
+      "source_id": 71
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "5d327d7dec4f2456fe078c18f802905e9bb5b85b9022dacdc160eb65546899b4",
+      "source_host": 20074,
+      "source_id": 72
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "22aafd69debb5619c363beee87a70c8c71e74922348484dc23de03e9ea863c06",
+      "source_host": 20074,
+      "source_id": 73
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "68f0535a528f707914c12669e328e4b28fdb9f01da314da63fcabef52c5f5dcf",
+      "source_host": 20074,
+      "source_id": 74
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "257bdeb4d0869915cc940deeda6619074133fe7853e9932b97164b3ba644fa6c",
+      "source_host": 20130,
+      "source_id": 75
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "b908f7cf458daca5803423f229218e9d57c33e07b38d55809fa98a69a24844e2",
+      "source_host": 20130,
+      "source_id": 76
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "88ac155fddf0294b50e571301a3be28133acfac0f4b2d8758166787414812dfc",
+      "source_host": 20130,
+      "source_id": 77
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "8e55fddda51a8b8e16c116996c75ae3bc4d664f82e311129b8c8216c436654f4",
+      "source_host": 20130,
+      "source_id": 78
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "9a4b8fc40a0db2591eb1dd0533be64bc6c36ded02f03a6b4b159250709102a34",
+      "source_host": 20296,
+      "source_id": 83
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "c6db7b8a87794c9a6680915d1c70cb0688e8087884864ed990ebb244b865d4e9",
+      "source_host": 20296,
+      "source_id": 84
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "36cd8e88b2e973ad5da1858b4be4c965e51981d4974b18a4e00b6b5808c14406",
+      "source_host": 20296,
+      "source_id": 85
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "8b85b4a1f95c832b2a50290abc31c77de5d5c1e529096bd4b8efdad7304d9d26",
+      "source_host": 20296,
+      "source_id": 86
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "3307a1b26d4a4c0b86e9a9eab9223f36940df1e07f9efd2d54216786de1aa0b8",
+      "source_host": 20296,
+      "source_id": 87
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "c9422510f800005affed75627a717f30dacb3a9e2efc4c2aa722ac4da9477fcf",
+      "source_host": 20352,
+      "source_id": 88
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "bef4d40959081f2bae4559db9305c90c778302de93ea54fc49bb296e1343a4b2",
+      "source_host": 20352,
+      "source_id": 89
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "d11f9942b2094774474c5514bac09085e067095d4f6e88ca3ffa96baf9a3479f",
+      "source_host": 20352,
+      "source_id": 90
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "c913015b350aa3919307e5db00aac852c17119a7c874da97d29ddd5e7e49afe2",
+      "source_host": 20708,
+      "source_id": 100
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "8ad82b5c48e0edd400d56655cf48aba3122d8bd92554b09e43dad69925b62eb0",
+      "source_host": 20708,
+      "source_id": 101
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "c7d09395d70b54d8af9cd04fb4258bd71c911db4c819d6d0810865428ec1d1e0",
+      "source_host": 20708,
+      "source_id": 102
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "70d6944c25d8dbd276ed328c55769e9494b57cef4175f8573724cfe999c57dc3",
+      "source_host": 20708,
+      "source_id": 103
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "d1387a8ea6b0d22f874cf7ea1115a1c23a7237b496bd5fbdb0b06836a910ff1c",
+      "source_host": 20736,
+      "source_id": 104
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "9bd0a2812a4f51110acfe56870157ae4a3599426eeab868a5ac972ec983950f3",
+      "source_host": 20736,
+      "source_id": 105
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "29c8e15dc7e2f8b5190f39eb3559f67227c24573f7697d32c61983923c7d6efa",
+      "source_host": 20736,
+      "source_id": 106
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "e7002f47035e76e5de6aa951875e630659fa3704370048f62f1bf03a58c6cd49",
+      "source_host": 20736,
+      "source_id": 107
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "d2a67bdf4fe71eee5696b602629a8447758bedeb305d80a8d25f1fcbb7e99f8a",
+      "source_host": 20736,
+      "source_id": 108
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "841b063e548734524ed03bec3a35b9bafb05b4b5c3fe9e77a58e4b3f6a910505",
+      "source_host": 20794,
+      "source_id": 109
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "d81f30a6c27f5fcacfefbf9f811951fd57c54bf7060434a55722c439a2cf8181",
+      "source_host": 20794,
+      "source_id": 110
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "be58f1fdceee53738fdd98016dd39be21cfe466d28b2bdcf0f14cc46ca390db4",
+      "source_host": 20794,
+      "source_id": 111
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "bfff6e5a7ef553cefe13911c69cd74d1353ed023488aa82fc30dd25e571c9f9f",
+      "source_host": 20794,
+      "source_id": 112
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "153eea31569f9b960d98286d87eb86ba179ef2a3946cfba994437fc0c8b48176",
+      "source_host": 20916,
+      "source_id": 113
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "768ea88760382e5a062e605d7e33b22a9d482cd803878b178ff32db7dd361525",
+      "source_host": 20916,
+      "source_id": 114
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "e87a473fc8dfbf811fda16163cc3b210f4aefc3fc511223b9ad2bc6d3550c2e6",
+      "source_host": 20916,
+      "source_id": 115
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "9ede93dc043ee7a05b99093d27e45c6f4d6cce1f6255baea2bddeda97228a689",
+      "source_host": 20916,
+      "source_id": 116
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "0b78f525c1d31a824555fb8c3924a9351b826dd79e95e9cdfce759605ff51ad7",
+      "source_host": 21000,
+      "source_id": 118
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "2f861432b05fd80b61290db5ac2c7b8ed8e27de8ce9c8a9007b0d766340dd840",
+      "source_host": 21000,
+      "source_id": 119
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "93ffe4baacb74d7312266d98432891937600a37d95ef90378a02f82874b35ea7",
+      "source_host": 21000,
+      "source_id": 120
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "adcee27aeb684fb10d724ee9a7a734cca03d586605eaf8674cd93e370a47b210",
+      "source_host": 21000,
+      "source_id": 121
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "ee728a97c1269d33df20f29ab826281115bc1ded21b877aac130c38ff07bd385",
+      "source_host": 21000,
+      "source_id": 122
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "061b26e7fcccb23d78352580f617fabb111383f5efbb795f4c78f7984aa8ee24",
+      "source_host": 21130,
+      "source_id": 123
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "a425992fd35cc9b4edaa73c64f34ff4cbac0154de25004cffcc17a74d2dab08d",
+      "source_host": 21130,
+      "source_id": 124
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "d445c5e9895bb162ebf958cfd094d66f0e8e377bd121564229793fd9ee0a3bc9",
+      "source_host": 21130,
+      "source_id": 125
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "690334aadc3d55140abfd93d443e98954d89242dccd0ec6b2cdec028229c0c51",
+      "source_host": 21130,
+      "source_id": 126
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "7ef6edff09423f19770739089df646b4980be659f76a5ed488fa75a8ccc91cb3",
+      "source_host": 21186,
+      "source_id": 128
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "1204e1d3ee5c8ea1c0c223fc5037fa46adea621af6ece0113c211aef8ca22690",
+      "source_host": 21186,
+      "source_id": 129
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "4ed56ec023f25d9a31ae6d6e1120d452ed463073ecbdea816868254a129a35cb",
+      "source_host": 21186,
+      "source_id": 130
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "7fe0039c35c2519d82499e2ad63896f6a10fa1c6adb681bba542abd47090a569",
+      "source_host": 21186,
+      "source_id": 131
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "95a8a59f6061b826c272bd23bf953cc2847ec1099f2c7e52c4bd951b2ab2feb7",
+      "source_host": 21186,
+      "source_id": 132
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "6866fb01254604d47bc70d79118c2b00a6fead03a1af2e91d40f674f49501aea",
+      "source_host": 21214,
+      "source_id": 133
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "4a683e423203ffa9950ca56fd0409c4ed20fcd8476b0402b975f48e288cea5ec",
+      "source_host": 21214,
+      "source_id": 134
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "7915892b310434318c757ac284a3164e72277c7e4dabf6536d82fce1b2c44bdf",
+      "source_host": 21214,
+      "source_id": 135
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "08c58203abd6527f7cabcdc993f9e46aff57a5c279eb2623941a9fa628e78f4f",
+      "source_host": 21214,
+      "source_id": 136
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "fd743c56e65565677418f0fa69476644885f7de17d4925a585c5500a7e6006c3",
+      "source_host": 21214,
+      "source_id": 137
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "8a50e89a05fabdcd28ff12cfc58d3dea82a62368a967e90f702cc4592216a339",
+      "source_host": 21338,
+      "source_id": 138
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "e390db3d6dcb00bf580b80bb54791ba31c5b22f8fde3ddd3320b59d068c4ff33",
+      "source_host": 21338,
+      "source_id": 139
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "2af7b5c1d3bc356d7c05c58d8ccaff6d09464723edd6d21d81a012de00581e4d",
+      "source_host": 21338,
+      "source_id": 140
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "d0d7c7a9d09ac0a59b6875db572ee1e42873087eff61a4b7758bacf6fad44a1b",
+      "source_host": 21338,
+      "source_id": 141
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "fa9b2de1c53809652d28e839774dde72fc26a6103a1805541fe3d72e112752c7",
+      "source_host": 21338,
+      "source_id": 142
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "0332af73e456f02ffb2b3f0f7b7c0ee9ac41f52f175e8fb269a29498aa8ac50b",
+      "source_host": 21362,
+      "source_id": 143
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "a8d3a79d1fe2a3d50c27b45873ea44fba21e3839b7714d1234c4223ad53b03f1",
+      "source_host": 21362,
+      "source_id": 144
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "26128aa03e3609a2298349c2e20f4a32e35f53f7d42a30a5c618dde1d3df689c",
+      "source_host": 21362,
+      "source_id": 145
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "1e789bbe37d8aeded0af336b2975f01df31e2b89654fa5c21f984702e46d01a2",
+      "source_host": 21392,
+      "source_id": 146
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "6d3defd1fca18a78b150f77e26ae65e03c6c9126efee2f100474c947e34b37c4",
+      "source_host": 21392,
+      "source_id": 147
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "6ba775c6bffa2d5893d9b2a8db4d26754428cac1edc00e3c04c6fa958ca114e8",
+      "source_host": 21392,
+      "source_id": 148
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "c10b3f6f5004bb780db759b2873fa7340514f188f248abcd92fa88ba6fc4f9e0",
+      "source_host": 21392,
+      "source_id": 149
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "51845f4dcd60fdafaf40e2ec170366b27d058be5353c0a4407de61a99c2efdeb",
+      "source_host": 21422,
+      "source_id": 150
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "0e87c4ea978325a77ba6c07d3f50365e72f11a0ff57458a521818eeb7a0f8a5e",
+      "source_host": 21422,
+      "source_id": 151
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "b13c1e5261e13f7fce7d2959fca47adb9aa870c11b8c17d867f5dcf8f8a54a9e",
+      "source_host": 21422,
+      "source_id": 152
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "ee537032506058c8c8e8ad1a3bf559f8c9d19660a092b6aa0259a3b2f54e0236",
+      "source_host": 21422,
+      "source_id": 153
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "7dc2f6ed1c3254b54489918c9581130e40cd9a230405180b8a6a9811d9ad6932",
+      "source_host": 21550,
+      "source_id": 154
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "397e582108dd4b7ea2671cd2092d7f00fcde19683437ec108c76bb5f605dd000",
+      "source_host": 21550,
+      "source_id": 155
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "830435ff3cfab55669d239fe333511e13efe6c77c71a26f62993729d6532d37d",
+      "source_host": 21550,
+      "source_id": 156
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "3e79222c91ac8e690bd4c149dbd7730b3bc5ac665a16e9db8af60cf687211934",
+      "source_host": 21550,
+      "source_id": 157
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "180118b70e5e60ff561b66d2626b730c95334874811de7a6da30aa2e461d77a8",
+      "source_host": 21758,
+      "source_id": 167
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "2f6afae67ced76611c6ed5a7c3d9f45e2248c1a6679d853828652c8be6d68635",
+      "source_host": 21758,
+      "source_id": 168
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "2bc7aca03463a0c720877927046aa1a9e376197578448301175dd6c194e64c0c",
+      "source_host": 21758,
+      "source_id": 169
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "77556449f2de18bfc8133c7a6814669fbf529af86477aa1b4e26075eaba2a25e",
+      "source_host": 21784,
+      "source_id": 171
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "e0ac8f6b2ecd5970a2979318b0330eeb01d33a33bbf5f691afa68df7615acade",
+      "source_host": 21784,
+      "source_id": 172
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "0e02d910e9a653b2ab991a9f2d97439d15cd00c5c467d592ebd5ced0a3942ec6",
+      "source_host": 21784,
+      "source_id": 173
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "e1a658ddab9aaf639391540e38d23ef021ae293a92b66beef45793bf271f7a7c",
+      "source_host": 21784,
+      "source_id": 174
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "0d706b688cfd759a49f344a5b3e95a7c68396b83de6579fe56adaa9993389bc3",
+      "source_host": 22394,
+      "source_id": 206
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "6ba928f3b2d2fcda4cc2d5c23284e70a79b7d9ff4840a6849c2aa3964319f32d",
+      "source_host": 22394,
+      "source_id": 207
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "183697d2e1827ce2bdbb53d3809b3b24bd9cd96b2c9e2eb115e5eee222b777b0",
+      "source_host": 22394,
+      "source_id": 208
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "6227f42505e174a9b2e853fb3d5670537c04f8aba35332b544baadc2f27fcf01",
+      "source_host": 22394,
+      "source_id": 209
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "f87da391d6ff9e86a2bd1877a420cc1ee41a75ed712cc945213c71731d1466b7",
+      "source_host": 22394,
+      "source_id": 210
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "de2c5adfe833a32133ebc043f870bcbaae7cf486fd3589b694c786b834dd0a25",
+      "source_host": 22422,
+      "source_id": 211
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "66f3d7d0dfcd28daf5ce1abb44a9601bc1ad74328e02c68c82bca36805a2562f",
+      "source_host": 22422,
+      "source_id": 212
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "236b3433913d9969a555a082b0387c7d841afd783578950fb72a811423b03611",
+      "source_host": 22422,
+      "source_id": 213
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "9089853c9bfa5484956388f0311a6a184920fbd8e590a85fd4050efee586bf10",
+      "source_host": 22422,
+      "source_id": 214
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "f23fcf7395bda46d5574ab6704d291edc370db23da1b04844335df4699791e3b",
+      "source_host": 22422,
+      "source_id": 215
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "2b050ed61dc2b0c76b7ad1b4e62e3352f43641a9b7b84e6028ed2392c1c3f7e8",
+      "source_host": 22450,
+      "source_id": 216
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "4750d7827fbdfb23bd10406a3dea73875d2e9dbe8ce0b68e0033508996bc0077",
+      "source_host": 22450,
+      "source_id": 217
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "414ec0bd20c5e3902754623bee57f0f3027c6ee00d029a56860246c1ab12769e",
+      "source_host": 22450,
+      "source_id": 218
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "e87f2ed00945fd24042c1baef22f9c3f3baa17a9927e86efa81d488ee9395f14",
+      "source_host": 22450,
+      "source_id": 219
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "9fa887c84d5c245a0b40737d1cd10892a879d736cbb6b684b8cf4d9a77f7ab83",
+      "source_host": 22478,
+      "source_id": 220
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "6dc41f2c261e8f4be0678ef1b7e2a7c2654e86fd0f93fb8e7951f888ec081ee3",
+      "source_host": 22478,
+      "source_id": 222
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "8a5b91e4ab38e1db4c81d43d4416ac089358f6ac67d159498bceff8f10583018",
+      "source_host": 22600,
+      "source_id": 224
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "a5facbb7b60dd56346f92e3fdcfa75aa26a0e8b2834bf119d95d0e80201cd5b1",
+      "source_host": 22600,
+      "source_id": 225
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "cee44a398fa7512bfd5c8dcf51bdf00ed3992aa1abf2a9b18e7d4f287267305d",
+      "source_host": 22600,
+      "source_id": 226
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "62ef48512215df0a6db5d137c1515f5425230b66d5062d2ef0e823be69b07f34",
+      "source_host": 22600,
+      "source_id": 227
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "88ff8c552f5530a3fbe05d9571ef9b0ce485434d35052f5345bedda738ace2ec",
+      "source_host": 22658,
+      "source_id": 228
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "80f75507fc1b822c1b85a7b5423e8396baefae48f37be3603ea988eaca71de2b",
+      "source_host": 22658,
+      "source_id": 229
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "6291f48ccbd04d7efa3f3178d521083169de68704d7bc122241446a44fb2bb85",
+      "source_host": 22658,
+      "source_id": 230
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "771e53b6bf6ddd7d135501455287399959b0b67cdf3b40b040bab87a25a82f63",
+      "source_host": 22658,
+      "source_id": 231
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "f198b1b58234726eaac99da85a547e2a1b77b329c29e3e489f9a4e2f3b8bfa02",
+      "source_host": 22816,
+      "source_id": 236
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "002ca6f8f0c11110f9c95ea48b711d8d82a2c41d63d35181a644049cf198726e",
+      "source_host": 22816,
+      "source_id": 237
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "f0d4d425950e590c113ee1590d52aad8c351c8ade2350117c082604b3f4ce8ef",
+      "source_host": 22816,
+      "source_id": 238
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "6fda7ec92c7f40ce6dc29bd966d4faf203eff3cd604e340d96082604bb041b9f",
+      "source_host": 22816,
+      "source_id": 239
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "534cf139f0c5456bf41f1fec614e37ec06b127e8269c84e73d8bf9a467947190",
+      "source_host": 22900,
+      "source_id": 240
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "b87a1852d4d5facf3dedc988106f7b022d1f0cd9cc396fef95f7b7f377e01304",
+      "source_host": 22900,
+      "source_id": 241
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "ec4e9056237ebc4be93d8742eaa6b799f328f8de0770be1434245fa40f0bc607",
+      "source_host": 22900,
+      "source_id": 242
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "749093e061a96425ae35d30658ee8cfa0e4f6368b8bb4d22ce3550e32ecffc63",
+      "source_host": 22900,
+      "source_id": 243
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "a5197ed8d3507b22f9adbe1f744721706e1f463c56a9e6f470cb95f8fb124ab3",
+      "source_host": 23022,
+      "source_id": 244
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "7e29a73d4c76f1479c7e95950ee9fe2676d4a6663b748eb6809538b3f17b174d",
+      "source_host": 23022,
+      "source_id": 245
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "e67bc40db6c162cde542bc3726124018b309205509192fba1b00db76c67b4ae4",
+      "source_host": 23022,
+      "source_id": 246
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "6bac3a2bb667d548770ba2c67442376e2897c5e82a5c717fc5b4a911d59faaef",
+      "source_host": 23048,
+      "source_id": 247
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "87bc9265dc282a512a9643a4a0bad3d38dcea552689e976d811c2f04aa8e2416",
+      "source_host": 23048,
+      "source_id": 248
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "0df937eeb211dd3f044741525d83f0260f1451b93690c6df70239dfa3365ca78",
+      "source_host": 23048,
+      "source_id": 249
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "33a71cb122795f69c2e97c87244dfd41489fdf2e6f734671aeb1effa1ed38f4a",
+      "source_host": 23048,
+      "source_id": 250
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "45d32c78e969aaaa2371edfa97aba3533650e66eec4b8893bf10810d1eff296c",
+      "source_host": 23048,
+      "source_id": 251
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "43be9a20fbd54cb91a980e64b9e69d60268a28984698b29f3649928e83e47bc7",
+      "source_host": 23076,
+      "source_id": 252
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "ea604b4dcdb8f4c96c46d82272c8cc5fc07280a0f912084bac5071bb060f539a",
+      "source_host": 23076,
+      "source_id": 253
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "212c1668be6f4a47430bc49497bafa625859a8b619784b384824f88eabc0bad1",
+      "source_host": 23076,
+      "source_id": 254
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "00b19cf7994d1ffe2bf2aec889ad18b5a38201a7a138c41940483992700620bf",
+      "source_host": 23076,
+      "source_id": 255
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "f677e62a0e422db86456bedc8582ae5b2cfc5f06c0277848c02c7ed7310866f3",
+      "source_host": 24066,
+      "source_id": 306
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "b15baebaa3dae51edfe8d0cfea4ff96a57b951ebe4d8da6c622e6f7a12e4b84e",
+      "source_host": 24066,
+      "source_id": 307
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "a3abb5eabfc4d157403c187a1745d778c9fb6f032908f637c07cca1cdb6a4974",
+      "source_host": 24066,
+      "source_id": 308
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "7d6028b0f79573b4e7589c0d7f655b94c5fd6c7f06833f436a922433a21a4475",
+      "source_host": 24066,
+      "source_id": 309
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "3a1a0db6633b3076282274bc678c41bc808b4d40b7f1835b4cd35556bbd3fba4",
+      "source_host": 24096,
+      "source_id": 310
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "31174358ee739a8116bb8ec7f146683753ffc1fc0cacadded3a7987df5808862",
+      "source_host": 24096,
+      "source_id": 311
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "25d71b928f92a77f0a8ae64ed80182272a88882116129eaf01eca44b0f0d4dfa",
+      "source_host": 24096,
+      "source_id": 312
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "da37b8156644b809a7ba6c38f8b9468da57859b5fc7e316b5799736bd3606df7",
+      "source_host": 24096,
+      "source_id": 313
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "b977a0eee678b59e443ae16aeddb267e537fa53faac874d72b390954bea22824",
+      "source_host": 24096,
+      "source_id": 314
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "52e5dc066005c6ee4e1fe229b2b8bf64c2c37c51c7955c1c698e92447b609e49",
+      "source_host": 24122,
+      "source_id": 315
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "6367d074d455e4f7afbbe4b114c51bd3303cef124126c6ac5028eaf9f6d1c989",
+      "source_host": 24122,
+      "source_id": 316
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "a7098c1d09dc9fa15ee81b782d2c62cd72fb43c2777351edc3c38dcf3cce6f2c",
+      "source_host": 24122,
+      "source_id": 317
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "25dc198cec3db7f681e5d536e0096142613f59658871f68217b5ae0ff340050b",
+      "source_host": 24122,
+      "source_id": 318
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "e564103196d2ab97b2c7131eeb326dc92749723e0b89d0f38af575b7e12e1ae2",
+      "source_host": 24122,
+      "source_id": 319
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "464b51e2d005889d1ef08a2c75d37cb42bc6d628a52b4c2bf6601b0c0aa59246",
+      "source_host": 24180,
+      "source_id": 320
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "8fae80086f4ae79ae50a16a56e3424eff5fe95345ea99deb3852e1b442baf839",
+      "source_host": 24180,
+      "source_id": 321
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "d5f7bfa25f3c3cd5bd504bcd85b120215bdd27072b21776cf72bf86c19508afc",
+      "source_host": 24180,
+      "source_id": 322
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "27056e76a20dfab23dfafb7ef82a3de11e68e61174ef284c88567eb5c9afcaa8",
+      "source_host": 24180,
+      "source_id": 323
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "604f3dbcd17d2c3a8b952de267a181df39a5673186d4f1b1822eb64e14b5b6ac",
+      "source_host": 24180,
+      "source_id": 324
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "047eb084e5b588a8ec702e6c727760e184c5bcd000dbf17125dc849d1ee5bdff",
+      "source_host": 24286,
+      "source_id": 325
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "be02bd4f14de232c963662381263fa8140089e87271fd70ad56dce515e86f4b0",
+      "source_host": 24286,
+      "source_id": 326
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "edac018e1908fd43753cb477cd984a3a344b347768fa9b455f7e77b849784cfa",
+      "source_host": 24286,
+      "source_id": 327
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "5d8530b1acadec7236f4c61ac238c94dc3edde74a97df1c04db5f5889132c9a7",
+      "source_host": 24286,
+      "source_id": 328
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "771479b758314a10ed885e60cd2f6d4a62c8628eeec8e9cdea2b9d7264416038",
+      "source_host": 24286,
+      "source_id": 329
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "d4581d25fd722fd889f86804a422de232afabfd4e330fb3bb57a686c735a8599",
+      "source_host": 24314,
+      "source_id": 330
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "84392647762884d4d575dfcc3d9884eb53aec021cbf2e7238e11eb64471ab231",
+      "source_host": 24314,
+      "source_id": 331
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "5e68632efdc28ef88ce2a764051c0431d62ca9b07578125681e60d9938af270e",
+      "source_host": 24314,
+      "source_id": 332
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "d534466699fae89728775e26f8d3de807c8e370bbbd940c389fa849762df8318",
+      "source_host": 24314,
+      "source_id": 333
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "dc6f2b529951dd6c671dbe227d355f31b75fc68b9e6c1d9a96751dfb8576af7d",
+      "source_host": 24314,
+      "source_id": 334
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "413ff0c5836487b0e35601cd310fccb03efd1eb783ca32392e96a4d3de140689",
+      "source_host": 24358,
+      "source_id": 335
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "ebecac9ca86852fab9479f133cf9292746e6816d302db6b35eefbf09ffc3bb2d",
+      "source_host": 24358,
+      "source_id": 336
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "bf516f106cc0bb1c1124d5d96c6c6033e84785aee80cbb99b4b96d0714917bb9",
+      "source_host": 24358,
+      "source_id": 337
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "f44c17848e53c257c2f1974c7654e88934ae2e006658825de5445f8a00429ca7",
+      "source_host": 24358,
+      "source_id": 338
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "728e108744885fbfb3561cd621d63d1c7e33c14f7e88106e1b29e0dad1eea2ef",
+      "source_host": 55522,
+      "source_id": 2144
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "ea8c9f38cae9237e3373c7434908188871ac129d9f59b50fdfabaca27089401e",
+      "source_host": 55522,
+      "source_id": 2145
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "ffc100b9feaa7bf2a38acf3b4f9c7ee73b891ecda7adf46d41de8d5f55004c1b",
+      "source_host": 55522,
+      "source_id": 2146
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "7ffba431cdf82446fda1746acd624671c195bbf73e8e5c4070699d637ecc6d43",
+      "source_host": 55522,
+      "source_id": 2147
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "f923329d9eec180c9868925eb0ab0c236c5c859aa200782cf49222e308c21a29",
+      "source_host": 55590,
+      "source_id": 2156
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "3f6f1d95afe059fd98ad81f2fa7374937292a2dea7a23142bfe30d4e241884f1",
+      "source_host": 55590,
+      "source_id": 2157
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "1d8bf8d44b05032b99e92dce3185da81df0d5a44b78cca76df55a931f1e3f8cd",
+      "source_host": 55590,
+      "source_id": 2158
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "9c4636da66c9c48796b5630475a1868a7651163620d7ac517d13f8b3c636f52c",
+      "source_host": 55592,
+      "source_id": 2159
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "578c5da83f25fa7fa3a1cba56eb9948c6094ff8136acaac33e49e26d004f4f4f",
+      "source_host": 55592,
+      "source_id": 2160
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "e6531c14b14fe7649423b6115e3c019ccef3ff4b41e049bfdd4513a7caef6a8f",
+      "source_host": 55592,
+      "source_id": 2161
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "84d5eba7b8f78897a438145b078d4bfce40b0cbaaa65d88cb16f3a8be12924d3",
+      "source_host": 55592,
+      "source_id": 2162
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "4431f4c92dcf75ab11fdbc4a6911845aff6ad049bdf12e593c4b3805ee00927f",
+      "source_host": 55592,
+      "source_id": 2163
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "7e5eed06b516b0a96fe322e6f022da2a68e21962f87e81240053ec07ac06d110",
+      "source_host": 55602,
+      "source_id": 2164
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "9ce43be1e9587261378f91d5c95d3393581b512711592a4d756a504cd04eca05",
+      "source_host": 55602,
+      "source_id": 2165
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "e26b57f869bf55016a4843ef1d924b56d40d91136b0c732c55ea62b341ad4a9a",
+      "source_host": 55602,
+      "source_id": 2166
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "075b44418ca3f3e033cfebd76b8f94b6e675e1a9b84d3310b6c13472d4190ded",
+      "source_host": 55602,
+      "source_id": 2167
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "957202d61ef558156e910d48e628dbd130e7f7a88f1dc03edf6a5c94994a50d0",
+      "source_host": 55602,
+      "source_id": 2168
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "417436be67f701664cc4cd70a1599177e727449d07389a481e6dcf254f96bb91",
+      "source_host": 98927,
+      "source_id": 11445
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "00aa6ef8628aa3efee790e8183fe625a108e8f765a733d48c902ba6ee3386241",
+      "source_host": 98927,
+      "source_id": 11446
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "81da858d3c7c1e005a5f11c8b933769a189109fd41d6c9edeaa1e49200d5bf7c",
+      "source_host": 98927,
+      "source_id": 11447
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "c426dcc9dbfb889223985c8cd1c08a152d93be5116238ce089005b56c1dcd9d0",
+      "source_host": 98927,
+      "source_id": 11448
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "044707ebdf618ad3d01f9e4335c09507b9072a1610f7eb966721651a0f9f2b5b",
+      "source_host": 99013,
+      "source_id": 11449
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "6a901bce3010e2d153011e8201560d0cb068fea9f5a70ca0b2e6f3d0dfb32a41",
+      "source_host": 99013,
+      "source_id": 11450
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "937fd0a63cd77a08963ecfdc8c88df152a948a53f445a18dff575332b8684e54",
+      "source_host": 99013,
+      "source_id": 11451
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "2a4401d4a0576c494fdc53f8a9284aecff0e16a3066c0473b199f328730d5de8",
+      "source_host": 99097,
+      "source_id": 11452
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "825c48ff4520a42e91a0ebed891201b7faf6e47e0a73d0aca79e08be2f50facd",
+      "source_host": 99097,
+      "source_id": 11453
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "bd99176d256a820cdf99f9975c625f805030510cb5fb8068f74d6985ddc5e6b8",
+      "source_host": 99097,
+      "source_id": 11454
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "6cdfb0d0be1b441745410401e7c841530ee76817ebc53cb3e1e73d297481af4f",
+      "source_host": 99097,
+      "source_id": 11455
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "9a3f32290a1e5550b18d21eeb276c35f4738aabf20b4de93acb30c70b25eb03c",
+      "source_host": 101186,
+      "source_id": 11551
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "e7f5a5bb9f25c073e689f4cd08017aa7b0e0b2eb00a5841e235e82df8b8f1b9b",
+      "source_host": 101186,
+      "source_id": 11552
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "bd07cdce6d46a95f6e6939b0a9d139a739ece7ab7d39c06628de934b5e1f741b",
+      "source_host": 101186,
+      "source_id": 11553
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "6c34f83f6cfa0d9bb3b4c5c32b1f14b8e56ddd29b8ba93a0b8990dba12231d7a",
+      "source_host": 143155,
+      "source_id": 51356
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "799d504ea640fbc3461f8e346bd3585f278ae96d48b9ec559a53b28cf3c763f5",
+      "source_host": 143162,
+      "source_id": 51357
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "849678dbd578da294e2e28623c85f13be4887e9173e0ed2a5722a8b897b8f965",
+      "source_host": 143247,
+      "source_id": 51359
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "35238a056c0a06412456d541800309bc8220682338e602685e38ae56777953c4",
+      "source_host": 144617,
+      "source_id": 51420
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "5fb0f47615e4bd9d498d375b26caf52fb614eaec2c072401e56de02d97658677",
+      "source_host": 5107,
+      "source_id": 59648
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "1e8022e76c2a99117297adda5b748ad587892863688e3c6e7b174456bc5ed691",
+      "source_host": 5132,
+      "source_id": 59649
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "ba10bc0496440cf886f3e661cafac11e2d62aa3475bbe029752bdf8600bf5693",
+      "source_host": 5212,
+      "source_id": 59650
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "5e0991f100ef22bd5235ec05a7e45b000113326d14712b05a17b88f12506571d",
+      "source_host": 5240,
+      "source_id": 59651
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "6a6ffddeccc4cff83ca90e5d1b620ee0e4ee613997f0acd95976335ab36d0c5d",
+      "source_host": 5326,
+      "source_id": 59652
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "11501a1b700e7f6aaa57cab5c086583333cfce33bbf2aa29eacac0a9961ed293",
+      "source_host": 5664,
+      "source_id": 59653
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "0514cd08bff7fecd692da3e5be455108b1524271adf53a4b8feb9d5694b324dc",
+      "source_host": 5712,
+      "source_id": 59654
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "2c1c05e8fa4d088bde6886f43bbbf9c0b446adf35bcd1b89ac8a5d6bca27a777",
+      "source_host": 5780,
+      "source_id": 59655
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "6af2b9302e383ec542fb14f2a3d0045f2c7d232f6cb05c5295c2592df4491a8a",
+      "source_host": 5828,
+      "source_id": 59656
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "6c3e01c4c3499fe74d1db98b1fb40d47af47d7a2b40864c70327d5fc90d111ba",
+      "source_host": 5916,
+      "source_id": 59657
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "f0b21002e014692af3c431021b49224d1ef6d6b6817019995d32fba77461991b",
+      "source_host": 6250,
+      "source_id": 59658
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "ce2a380bddf89cb1b1d27cb935c7f091d13d27baf560e343ab4d0a3ffff3ec0f",
+      "source_host": 6278,
+      "source_id": 59659
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "35858c4d3d73a5a3ce7d812b227ba0a329798c6b2219507d079dc8dbbd0f91fd",
+      "source_host": 6366,
+      "source_id": 59660
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "970b081f587b5e5a90d07938f8e3b68c55aac5dab0c0506663f86b18e3ccd51e",
+      "source_host": 6412,
+      "source_id": 59661
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "c69fffcaf7f3fddf525d53226272a37252f991d2ae2cb5420b97a6746a95289b",
+      "source_host": 6480,
+      "source_id": 59662
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "1af59d823c783a34a5dee1a63c992ddec7d1c0ed07763388b86146370f474588",
+      "source_host": 6820,
+      "source_id": 59663
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "1065a3b66225d5af4d07598f2f91d71d947a93f49a1312d3a9b8dd5902260c09",
+      "source_host": 6866,
+      "source_id": 59664
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "c605542080b85f2191d3ae24b10c335d348d520feeb48424b91da9a96702223d",
+      "source_host": 6954,
+      "source_id": 59665
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "a08fd486c9220b469e967850e98cc658680307c0f12e11b928462e6bd24c0166",
+      "source_host": 6982,
+      "source_id": 59666
+    },
+    {
+      "actual_scope": false,
+      "actual_world_sha256": "0680924adb266659493dadd91abcf8fdc78199b65afc6724ebc3e9604925df10",
+      "source_host": 7070,
+      "source_id": 59667
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "d73a5e6a0e7be99c7506b63ec4e6af9583cb180e97077c4bf02b51e0f6b5d11b",
+      "source_host": 1152,
+      "source_id": 83128
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "642f9772036e3916562f01eb74bff9794d3117914e06284e4d85cc2dd93b6f24",
+      "source_host": 1292,
+      "source_id": 83129
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "93f06da2875b12faadbc61e72afbede30b387f0d0470f8ad5cb99d4196f7a981",
+      "source_host": 7388,
+      "source_id": 83132
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "ef1bbdace6d93cabaf7c90ccba054d0849e9d669a0ea8a310cd78feb07babc20",
+      "source_host": 7456,
+      "source_id": 83133
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "75a4e8e105e3709edbd5ddd935e54fb712449afe6c88771a3e89d25f437a11d9",
+      "source_host": 7523,
+      "source_id": 83134
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "a96cf2dfdbf77a2f44ebbaeb96a5af86d0412217a8d70c82ac3e07eea4c0f306",
+      "source_host": 7591,
+      "source_id": 83135
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "6173ad8a920a0e6e29412708a724f11f51ce685e5e579fc6ee73815371d7e718",
+      "source_host": 7639,
+      "source_id": 83136
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "96fa9cb1b2f90fdc40ddf9ff8b1b6350cb443babdfdd94385931506341c3fbe9",
+      "source_host": 7958,
+      "source_id": 83137
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "2196d5b56768dfa97be5743a2ad59c6a51ebb471fe20f2bc4e22e7a27e2abebf",
+      "source_host": 8025,
+      "source_id": 83138
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "a369686fac3a53cdac6d420690cb51302d50b5f88fe0ec19f6e701ef6a632eb5",
+      "source_host": 8113,
+      "source_id": 83139
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "d394de8b369b45bdf02815339d8d065c331199e2708e45dcda9248043aac4e94",
+      "source_host": 8161,
+      "source_id": 83140
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "f08172a938a0e7fd2275dcf45000f9ba178bf73bdd69582e0b01f372cc44df5a",
+      "source_host": 8228,
+      "source_id": 83141
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "4eb73ad2fa2aefb3603844d0dcb9f593a73a9366aa971eebc0e157de11f756b9",
+      "source_host": 8542,
+      "source_id": 83142
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "3f1bdf196c983f6de240c54a137279112dfe2dcb240c2f0bd77e9ad4ddb0ed37",
+      "source_host": 8610,
+      "source_id": 83143
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "0818da8978f73dad825aa2a9def5560c2c2f4651897fc0450a4d1cbaeb4c6583",
+      "source_host": 8678,
+      "source_id": 83144
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "2a401091bb76e6113940d2d36f75005a3aba0e81504aae2bebf76da482766847",
+      "source_host": 8745,
+      "source_id": 83145
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "bd653470e0fea36eb3602bf3e150ff006ba6b9e9b0c13d20040aba13e127e86d",
+      "source_host": 8813,
+      "source_id": 83146
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "b425074bcedb2911b628fd67f17f704b087061748af2348f402d3be7174051db",
+      "source_host": 9132,
+      "source_id": 83147
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "cf0d11ae8e405fd95ac361005a09337bcde47c177f82a934704c7f055674ab1b",
+      "source_host": 9180,
+      "source_id": 83148
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "3c6bcbad1f53f03fffab31c6d6712d09e940c8be7add01a23a0269c651b52fdd",
+      "source_host": 9268,
+      "source_id": 83149
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "d6214360476adf99b6306aa02c46384f8908dfcf4fda531a39b2db8679e60b9c",
+      "source_host": 9335,
+      "source_id": 83150
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "3b0b8ef2910bbf7ef9d47df33e3883d81d4b8ab408fa8c9d8c0d1fd32d82be19",
+      "source_host": 9698,
+      "source_id": 83152
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "4264d479aba20c062ad58fc1979b6e838985b9de0acb36144d056be5c183f8b5",
+      "source_host": 9766,
+      "source_id": 83153
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "72428511b10fa07a2517b0652a7afbede8d8f6c3212ca0cdf069bb745c72bc3f",
+      "source_host": 9853,
+      "source_id": 83154
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "2d48cb106316fcacf1b8e6ca3879122124e70f5ef8fff6f5eb5c0551c31b22fa",
+      "source_host": 9901,
+      "source_id": 83155
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "4bdae69091877a83cb20f71400cc052fa040bf3d40f5524a5af4e80706bab2fd",
+      "source_host": 9969,
+      "source_id": 83156
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "38b69e1a08f6ebbd41dd9e601f2cfc3b938f6b1b3c03875d5fd631d20bcac339",
+      "source_host": 10873,
+      "source_id": 83162
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "30a13269616cde687599bf3ca3a0da4a895aabb0007836c6f5b7db035fdd31a4",
+      "source_host": 10920,
+      "source_id": 83163
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "bd7e96db0e9f9951eac7bb6e073bdcbecd8e907c6c5cba27cb5c8efd2e7b1563",
+      "source_host": 11008,
+      "source_id": 83164
+    },
+    {
+      "actual_scope": true,
+      "actual_world_sha256": "9bcd2f6bda400ebb6b8cd092b38b285914ee697d921c3b6c068c290c6418a0d7",
+      "source_host": 11076,
+      "source_id": 83165
+    }
+  ],
+  "actual_current_source_material_field_hashes": {
+    "physical_root_site": "955dc3c3cfae5d064921d9d066f6bb3cbe81e5e89b76ce1afb9a3e2d7b9f7e65",
+    "source_axial_direction": "d466283fc3c7dc0030b781aa04cde59bcfe6788a6d1cb2d8a00b1ea3cfdd8a20",
+    "source_axis_birth": "b1c0f698a666416ed6b9a9b2e3589f5335fde34f8a50242f0ec1ac5897510fe2",
+    "source_axis_order": "3d4ddf153a6535aa249c9c985a8f1a0044b215a805ffbeceae13c7440cd37b1f",
+    "source_grain_projector_diag": "9131cbeb9ebdcca9f9813331d81021c2b9015bb01c30b6fdf5903105ed5bc354",
+    "source_grain_projector_offdiag": "ecb3fd161a333747d4bcd25d1b08f075f86950d92564d2763f9af10dfc1d06be"
+  },
+  "actual_current_source_topology_hashes": {
+    "flat": "a0b56a8fc504a248363936faebbb5f6745e4cec7fc7f287d3c97233c0147ae83",
+    "off": "a02315a41ca2243d4ea9466a29bbbfd65f5e52e4bb85298409c08b8b240b847c",
+    "roles": "34a6b88b88bcb932d5ec0877acf7ce003a3fc3675b3c73c2701aa9d3d1fc1dc0"
+  },
+  "actual_current_wood_sha256": "e82473bf3e96f2ffed2752b9e863c2aaba4758403df19515b10183e7d4fd0d08",
+  "actual_original_cap_face_id_replaced": 3336,
+  "actual_original_source_visible_actor_count": 306,
+  "actual_other_source_peers_not_global_count": 265,
+  "actual_previous_combined_wood_sha256": "dc29963dd040a7ecc4b43fdeea7f70ba4082c6ad552a16f784a401571b961636",
+  "actual_scoped_physical_target_count": 41,
+  "actual_source_original_hold_ids": [
+    83130,
+    83131
+  ],
+  "schema": "anuxeve.ginkgo.dec29.actual_v7_0404_living_native_source",
+  "scope": "Actual V7 .404 root/taper source and qualified living terminal cap with complete actual original visible crown, original donor/rest/clocks, full tree camera, exact 41 scoped physical source targets. No V7 branch-length candidate integrated, physical thick shell remains separate, broader/continuous/whole crown and native artistic acceptance held."
+}

@@ -1,0 +1,49 @@
+{
+  "scope": "Actual lowest mature axis451 computational source closed junction candidate; current provisional measured basal host + exact source branch. VTK 9.3.1 boolean union only; no pretend fillet/continuous/native acceptance. Original branch and root source untouched.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-measured-root-shoulder-v2/silk-mature-measured-root-shoulder.npz": "e4f16f34a4d187c4840fd609bb0154cd6e6213ab10a75f03fbfb93202de615a8",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-measured-root-shoulder-v2/silk-mature-measured-root-shoulder-receipt.json": "3b08eed94b5e178cb5a1399e8b60ccd0f6efbaede7e5e4840ea29def541a03a8",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-measured-root-shoulder-contacts-v1/silk-mature-measured-root-shoulder-contact-receipt.json": "4b37f47a682a72f874c88726f99fc5dcf206328d68aed40a5df2027444fa0f57",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-adult-canopy-original-terminal-recovery-v1/fresh-silk-adult-canopy-original-terminal-recovery.npz": "ace1c6a06327d3a08828ec56fd2bdae58639cfb405370f1bd6e9aaf5ff7d45b9",
+    "persian-silk-tree/v4-structural-clean-native-source/persian-silk-tree-native-v4-living-junctions.author.json": "0a3e26294e3e515e4f386295730d66b7a4dd160e7cdacc31755472db6c856dbe"
+  },
+  "actual_source_parent_axis": 0,
+  "actual_source_child_axis": 451,
+  "actual_parent_topology": {
+    "vertices": 4225,
+    "triangles": 8446,
+    "undirected_open_edges": 0,
+    "nonmanifold_edges": 0,
+    "directed_unbalanced_edges": 0,
+    "euler": 2,
+    "min_triangle_area_m2": 6.112289278918228e-06,
+    "signed_volume_m3": 0.4402203233822212
+  },
+  "actual_child_topology": {
+    "vertices": 143,
+    "triangles": 282,
+    "undirected_open_edges": 0,
+    "nonmanifold_edges": 0,
+    "directed_unbalanced_edges": 0,
+    "euler": 2,
+    "min_triangle_area_m2": 6.635093585160917e-08,
+    "signed_volume_m3": 0.0007353696553652018
+  },
+  "actual_vtk_version": "9.3.1",
+  "actual_vtk_raw_points": 4324,
+  "actual_vtk_raw_triangles": 8600,
+  "actual_closed_source_union_pass": true,
+  "actual_union_topology": {
+    "vertices": 4302,
+    "triangles": 8600,
+    "undirected_open_edges": 0,
+    "nonmanifold_edges": 0,
+    "directed_unbalanced_edges": 0,
+    "euler": 2,
+    "min_triangle_area_m2": 6.635093585160917e-08,
+    "signed_volume_m3": 0.4402530541329028
+  },
+  "actual_hold": null,
+  "actual_archive_sha256": "4a1b37398a74a80df5ac64f0d93f356b43127a89445634fe99812817d1008c66",
+  "actual_archive_bytes": 71707
+}

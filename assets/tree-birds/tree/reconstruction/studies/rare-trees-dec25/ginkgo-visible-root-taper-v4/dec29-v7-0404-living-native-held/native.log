@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/ginkgo-visible-root-taper-v4/author_ginkgo_dec29_actual_v7_0404_living_native.py", line 190, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/workspace/shared/rare-trees-dec25/ginkgo-visible-root-taper-v4/author_ginkgo_dec29_actual_v7_0404_living_native.py", line 149, in main
+    V,off,flat,roles,bfields,bm,grass,leaves,colors=source(a.cache,a.key,a.bark,a.projector);sys.path.insert(0,str(S));from botanical_geometry import lamina;from botanical_presets import SPEC;c=SPEC['ginkgo']
+                                                    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/ginkgo-visible-root-taper-v4/author_ginkgo_dec29_actual_v7_0404_living_native.py", line 81, in source
+    x,j,color=current_module.source(cache,key,bark);need(j==json.loads(pin(D/'Ginkgo-Dec29-Actual-V7-0404-Living-Native-Source-Composition.json',COMP).read_bytes()),'actual exact V6 97-visible subset source');return (*x,color)
+                                                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/ginkgo-visible-root-taper-v4/author_ginkgo_dec29_actual_v7_0404_living_native.py", line 38, in need
+    if not q:raise RuntimeError(m)
+             ^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: actual exact V6 97-visible subset source
+
+Error: script failed, file: '/workspace/shared/rare-trees-dec25/ginkgo-visible-root-taper-v4/author_ginkgo_dec29_actual_v7_0404_living_native.py', exiting.
+Blender 4.3.2
+
+Blender quit

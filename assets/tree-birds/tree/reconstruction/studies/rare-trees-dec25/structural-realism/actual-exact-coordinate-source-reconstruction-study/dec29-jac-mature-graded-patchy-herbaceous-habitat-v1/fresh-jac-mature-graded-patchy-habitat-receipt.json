@@ -1,0 +1,66 @@
+{
+  "scope": "Actual f451 ground-rooted new generic patchy Cerrado herbaceous habitat for provisional Jac study; real stable source geometry six selected stages, original grade and root unchanged. Actual physically anchored 1400 irregular tufts, moderate true 16\u201338cm nominal blade lengths, root and low wood conservative exclusion. Not measured local exact plant species, blade/peer contact or native/optical acceptance.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-static-canopy-seasonal-v3/fresh-jac-mature-static-canopy-seasonal-source.npz": "5a66fdd6077f9d450cd1822ebb696dd606e4640fb386d7162f9f9ef002d96c5c",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-actual-grade-root-v1/fresh-jac-mature-actual-grade-root.npz": "c4ee70e1485351318b3f80aa67d1a03117c287b663091495d3b70837cd703f7f",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-measured-root-shoulder-v2/jac-mature-measured-root-shoulder.npz": "8ddbc5109a3bc0d9a2437acc95f4d88688ee1056547bdd2feb4fa27b6609eabf",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-measured-root-shoulder-contacts-v1/jac-mature-measured-root-shoulder-contact-receipt.json": "0186254d2f2a4f1ae0fdeaeb591b8a3a76fe856b8071768f83598e6d38b33efb"
+  },
+  "actual_source_pass": true,
+  "actual_tuft_count": 1400,
+  "actual_blade_count": 8432,
+  "actual_root_low_wood_exclusion": [
+    [
+      -0.8762380480766296,
+      -0.9543062448501587
+    ],
+    [
+      0.9925696849822998,
+      0.8585463166236877
+    ]
+  ],
+  "actual_min_triangle_area_m2": 4.79772221950725e-09,
+  "actual_selected_source_rows": [
+    {
+      "frame": 451,
+      "actual_min_nonbase_corner_clearance_m": 0.011028008928920991,
+      "actual_average_green": 0.7304381132125854
+    },
+    {
+      "frame": 493,
+      "actual_min_nonbase_corner_clearance_m": 0.008923330576389867,
+      "actual_average_green": 0.5194226503372192
+    },
+    {
+      "frame": 601,
+      "actual_min_nonbase_corner_clearance_m": 0.011647031973783084,
+      "actual_average_green": 0.7791340351104736
+    },
+    {
+      "frame": 738,
+      "actual_min_nonbase_corner_clearance_m": 0.009418549012279535,
+      "actual_average_green": 0.3571030795574188
+    },
+    {
+      "frame": 798,
+      "actual_min_nonbase_corner_clearance_m": 0.005828215352079395,
+      "actual_average_green": 0.0973917543888092
+    },
+    {
+      "frame": 840,
+      "actual_min_nonbase_corner_clearance_m": 0.009913767448169221,
+      "actual_average_green": 0.6736262440681458
+    }
+  ],
+  "actual_archive_sha256": "fd96930383de1987bca2768d699f359559914d6de6e6144757fd9bc1a7ee37db",
+  "actual_archive_bytes": 10091119,
+  "actual_array_hashes": {
+    "source_frames": "59f9f5cb2cfa19471e9515803e9c1cbd193a7f08960a77580423eede78f2b2d5",
+    "actual_grass_vertices": "fd7a15c6520b8aab5ad11f1cb0c4a2c792871cdda6e4ef697f741b01453bd0b2",
+    "actual_grass_triangles": "de3337ef482ec8d82936d4eef9bed3b00319620c720c6f841e1c77bb36c948c2",
+    "actual_grass_green_factor": "bd0370877682e4f6b93ec7a6159d135ea03f0367f4680732da9bdb0a2634ec5f",
+    "actual_tuft_centres": "beae14dcf209bc38d2ce0d4a9f4a6101920cb64eb295dd76c323d53020adb3f0",
+    "actual_blade_root_points": "902c23ca99e258422e07991fe51803ddbf96b4cf511bf993846fdad2608aacd4",
+    "actual_blade_tuft_ids": "53298e5457dbda3f63220c731bddbe8fc14da27aa6dfd4a9c797150dfc2ea881"
+  }
+}

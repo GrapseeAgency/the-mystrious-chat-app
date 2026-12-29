@@ -1,0 +1,122 @@
+{
+  "scope": "Actual new generic herbaceous habitat source and true original Cerrado grade; warm natural mineral/organic pigment patches and roughness, exact outer edge continuation. Illustrative color not measured local site, no geometry changes/native or optic acceptance.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-graded-patchy-herbaceous-habitat-v1/fresh-jac-mature-graded-patchy-habitat.npz": "fd96930383de1987bca2768d699f359559914d6de6e6144757fd9bc1a7ee37db",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-graded-patchy-herbaceous-habitat-v1/fresh-jac-mature-graded-patchy-habitat-receipt.json": "d0a30eeaa7ac81dd46a8b681902535daf58aabdb45d3f08a32656b1423ce154a",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-actual-grade-root-v1/fresh-jac-mature-actual-grade-root.npz": "c4ee70e1485351318b3f80aa67d1a03117c287b663091495d3b70837cd703f7f",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-static-canopy-seasonal-v3/fresh-jac-mature-static-canopy-seasonal-source.npz": "5a66fdd6077f9d450cd1822ebb696dd606e4640fb386d7162f9f9ef002d96c5c",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-fresh-mature-whole-specimen-source-v1/fresh-jac-mature-whole-specimen-source.npz": "3da08d91419e8973bf87980a9b08714864cf90145d748c8f07fa2ceec39b33f9"
+  },
+  "actual_source_pass": true,
+  "actual_source_ground_vertex_count": 3937,
+  "actual_source_apron_vertex_count": 384,
+  "actual_rows": [
+    {
+      "frame": 451,
+      "color_min": [
+        0.13590465881587283,
+        0.08199415435966513,
+        0.04575864539185419
+      ],
+      "color_max": [
+        0.2444058929113545,
+        0.15423333382682833,
+        0.08703336270388834
+      ],
+      "roughness_min": 0.7217443107919217,
+      "roughness_max": 0.8310393181308076,
+      "actual_apron_source_seam_material_exact": true
+    },
+    {
+      "frame": 493,
+      "color_min": [
+        0.14039942917816084,
+        0.08468635560156224,
+        0.04724278327496056
+      ],
+      "color_max": [
+        0.24963098929378033,
+        0.15753065217307757,
+        0.08889402859535842
+      ],
+      "roughness_min": 0.7402901771371456,
+      "roughness_max": 0.8482893181308075,
+      "actual_apron_source_seam_material_exact": true
+    },
+    {
+      "frame": 601,
+      "color_min": [
+        0.13433564254276972,
+        0.08104823843660644,
+        0.04523075615838655
+      ],
+      "color_max": [
+        0.24189784664779013,
+        0.1526506210206287,
+        0.08614024307598273
+      ],
+      "roughness_min": 0.7134643107919217,
+      "roughness_max": 0.8227593181308075,
+      "actual_apron_source_seam_material_exact": true
+    },
+    {
+      "frame": 738,
+      "color_min": [
+        0.1376044491854932,
+        0.08301891058549757,
+        0.046330532840703334
+      ],
+      "color_max": [
+        0.24712294303021592,
+        0.15594793936687792,
+        0.08800090896745277
+      ],
+      "roughness_min": 0.7307143226905937,
+      "roughness_max": 0.8400093181308076,
+      "actual_apron_source_seam_material_exact": true
+    },
+    {
+      "frame": 798,
+      "color_min": [
+        0.18115681276723053,
+        0.10708738911657097,
+        0.05852170625367577
+      ],
+      "color_max": [
+        0.2519300317020477,
+        0.15898147224542725,
+        0.08971272158760524
+      ],
+      "roughness_min": 0.787984310773875,
+      "roughness_max": 0.8695697996002776,
+      "actual_apron_source_seam_material_exact": true
+    },
+    {
+      "frame": 840,
+      "color_min": [
+        0.13577390745978088,
+        0.08191532803274357,
+        0.04571465462239856
+      ],
+      "color_max": [
+        0.24419688905605746,
+        0.15410144109297835,
+        0.08695893606822955
+      ],
+      "roughness_min": 0.7210543107919217,
+      "roughness_max": 0.8303493181308076,
+      "actual_apron_source_seam_material_exact": true
+    }
+  ],
+  "actual_archive_sha256": "2cdc74bc8330a6e894500764613cc6300d6f24e69d305b9b531ff6b426718c86",
+  "actual_archive_bytes": 411902,
+  "actual_array_hashes": {
+    "source_frames": "59f9f5cb2cfa19471e9515803e9c1cbd193a7f08960a77580423eede78f2b2d5",
+    "actual_ground_base_color_linear": "f666d3b5c1b74a28c223925fca5e3c634be32834abd0cb4f9b355821c5851ecc",
+    "actual_ground_roughness": "3e96d3635b67704238b9f76c23b7b95e661f04a06529b248adc259f5d40b3f5f",
+    "actual_apron_base_color_linear": "34f4c4b6a85d1746d71df76b6cf310a1f419ede8260ba7832ad52ac7d569cb56",
+    "actual_apron_roughness": "107cce6bf3070e56328a907027134cea75d1b1e20400e2c4b3b3ef3cb0c92ae8",
+    "actual_ground_canopy_shade_proxy": "4a7236e0d0438c3c3b604c8e49c1bc6dc5e36f72290736903dc883615c0aea5c",
+    "actual_herbaceous_tuft_neighborhood": "a60136a94637b30f52de5d108f815acd4e84bbee69e80c93938e4ea278050e5d"
+  }
+}

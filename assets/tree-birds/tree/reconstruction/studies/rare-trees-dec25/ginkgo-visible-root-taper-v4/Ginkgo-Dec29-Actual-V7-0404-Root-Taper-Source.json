@@ -1,0 +1,14 @@
+{
+  "actual_all_original_source_faces_preserved": true,
+  "actual_combined_geometry_bytes": 6359880,
+  "actual_combined_geometry_sha256": "dc29963dd040a7ecc4b43fdeea7f70ba4082c6ad552a16f784a401571b961636",
+  "actual_exact_v7_base_sha256": "8121950b41c52ad71acd1ee6c36fec148c66c0b967424ecc45c524c2caeb209f",
+  "actual_original_source_host_rows_exact": 29486,
+  "actual_root_candidate_sha256": "fa052798b0aaa26f039c74af193279f0cfc2692aa3615a9f2a24eb7e18836538",
+  "actual_root_changed_vertices": 378,
+  "actual_separate_living_terminal_cap_candidate_sha256": "fc37f42193815487bc0d3dc2bc187af3c6c33c518bf8e42828dbf9e64995c7c8",
+  "actual_taper_candidate_sha256": "a1a30be47aa1cad97bd7c6394696e8c9dafe861261c5552ba56bf439efd2ec8b",
+  "actual_taper_changed_vertices": 220,
+  "schema": "anuxeve.ginkgo.dec29.actual_v7_0404_root_taper_source",
+  "scope": "Combined two disjoint individually scoped V7 corrections; exact original geometry elsewhere and all actual original organ hosts unchanged; terminal cap patch and V7 branch-length held candidates remain separate. Whole leaf/wood/continuous/native acceptance not yet qualified."
+}

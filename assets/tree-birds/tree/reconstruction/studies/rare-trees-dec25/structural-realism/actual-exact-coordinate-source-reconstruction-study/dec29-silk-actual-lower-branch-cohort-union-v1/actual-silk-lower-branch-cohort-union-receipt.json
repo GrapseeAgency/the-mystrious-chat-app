@@ -1,0 +1,91 @@
+{
+  "scope": "Actual source union candidates for exact four original trunk laterals453/455/457/459 following proven collar451. Each accepted candidate closed, prior collar exact, retain actual source axes separately. New union seams not yet sculpted/strictly cleared; no native or whole lifecycle/optic claim.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-actual-low-branch451-local-collar-v2/actual-silk-low-branch451-local-collar.npz": "052f70cf2f4800313035ff300776e47acfbfd3d49363120157e4f0cfb30de7ef",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-actual-low-branch451-local-collar-v2/actual-silk-low-branch451-local-collar-receipt.json": "fe231293ac06f895d771e7e2665136f9c27a20ae373cf5a9991927ebde2e81c3",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-actual-low-branch451-local-collar-contacts-v1/actual-silk-low-branch451-local-collar-contact-receipt.json": "c54c8a5bb1631faf3f7cd1ce7f0199bbf075a28c81163684bba1ae874a2f0a7c",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-adult-canopy-original-terminal-recovery-v1/fresh-silk-adult-canopy-original-terminal-recovery.npz": "ace1c6a06327d3a08828ec56fd2bdae58639cfb405370f1bd6e9aaf5ff7d45b9",
+    "persian-silk-tree/v4-structural-clean-native-source/persian-silk-tree-native-v4-living-junctions.author.json": "0a3e26294e3e515e4f386295730d66b7a4dd160e7cdacc31755472db6c856dbe"
+  },
+  "actual_accepted_integrated_axes": [
+    451,
+    459
+  ],
+  "actual_prior_proven_451_source_unchanged": true,
+  "actual_rows": [
+    {
+      "axis": 453,
+      "actual_union_pass": false,
+      "actual_union_topology": {
+        "vertices": 4556,
+        "triangles": 9100,
+        "undirected_open_edges": 12,
+        "nonmanifold_edges": 0,
+        "directed_unbalanced_edges": 18,
+        "euler": 0,
+        "min_triangle_area_m2": 8.503826063535072e-09,
+        "signed_volume_m3": 0.440471442952427
+      },
+      "actual_prior_451_collar_geometry_preserved": true,
+      "actual_new_seam_vertices": 26,
+      "actual_retained_exact_input_points": 4530,
+      "actual_hold": "Closed/volume/existing earlier collar hold"
+    },
+    {
+      "axis": 455,
+      "actual_union_pass": false,
+      "actual_union_topology": {
+        "vertices": 4563,
+        "triangles": 9114,
+        "undirected_open_edges": 12,
+        "nonmanifold_edges": 2,
+        "directed_unbalanced_edges": 18,
+        "euler": 1,
+        "min_triangle_area_m2": 4.753103236390599e-08,
+        "signed_volume_m3": 0.44047339377525335
+      },
+      "actual_prior_451_collar_geometry_preserved": true,
+      "actual_new_seam_vertices": 24,
+      "actual_retained_exact_input_points": 4539,
+      "actual_hold": "Closed/volume/existing earlier collar hold"
+    },
+    {
+      "axis": 457,
+      "actual_union_pass": false,
+      "actual_union_topology": {
+        "vertices": 4572,
+        "triangles": 9140,
+        "undirected_open_edges": 0,
+        "nonmanifold_edges": 0,
+        "directed_unbalanced_edges": 8,
+        "euler": 2,
+        "min_triangle_area_m2": 3.9208680007619076e-08,
+        "signed_volume_m3": 0.4406424110457427
+      },
+      "actual_prior_451_collar_geometry_preserved": true,
+      "actual_new_seam_vertices": 22,
+      "actual_retained_exact_input_points": 4550,
+      "actual_hold": "Closed/volume/existing earlier collar hold"
+    },
+    {
+      "axis": 459,
+      "actual_union_pass": true,
+      "actual_union_topology": {
+        "vertices": 4549,
+        "triangles": 9094,
+        "undirected_open_edges": 0,
+        "nonmanifold_edges": 0,
+        "directed_unbalanced_edges": 0,
+        "euler": 2,
+        "min_triangle_area_m2": 3.1799469604133226e-08,
+        "signed_volume_m3": 0.4403235876626342
+      },
+      "actual_prior_451_collar_geometry_preserved": true,
+      "actual_new_seam_vertices": 24,
+      "actual_retained_exact_input_points": 4525,
+      "actual_hold": null
+    }
+  ],
+  "actual_archive_sha256": "751ff4002acc556b6a51278b869099d665b00e1ac4a004e24fdb4ecedb7f1cef",
+  "actual_archive_bytes": 152458
+}

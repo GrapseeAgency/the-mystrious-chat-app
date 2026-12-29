@@ -1,0 +1,22 @@
+{
+  "scope": "Fresh connected actual original mature Albizia lateral junction459 preserving prior 451 collar. Exact surviving parent/child old 4525 vertices immutable. V2 orientation-aware line search of 12mm seam neighborhood refinement with cumulative movement max1.5mm, true closed union fillet candidate; global/changed strict contact audit pending, no optic/lifecycle/branch other junction claim.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-actual-lower-branch-cohort-union-v1/actual-silk-lower-branch-cohort-union.npz": "751ff4002acc556b6a51278b869099d665b00e1ac4a004e24fdb4ecedb7f1cef",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-actual-lower-branch-cohort-union-v1/actual-silk-lower-branch-cohort-union-receipt.json": "f776a6b34ed171f2d891c8de471e8095b73e7782b5cb880032377f63c7d797fb",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-actual-low-branch451-local-collar-v2/actual-silk-low-branch451-local-collar.npz": "052f70cf2f4800313035ff300776e47acfbfd3d49363120157e4f0cfb30de7ef",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-adult-canopy-original-terminal-recovery-v1/fresh-silk-adult-canopy-original-terminal-recovery.npz": "ace1c6a06327d3a08828ec56fd2bdae58639cfb405370f1bd6e9aaf5ff7d45b9"
+  },
+  "actual_source_closed_collar_candidate": true,
+  "actual_old_exterior_vertices_exact_retained": 4525,
+  "actual_new_union_intersection_vertices": 24,
+  "actual_new_editable_vertices": 141,
+  "actual_accepted_local_line_search_steps": 410,
+  "actual_vertices": 4699,
+  "actual_triangles": 9394,
+  "actual_changed_triangle_count": 363,
+  "actual_max_displacement_m": 0.0015000000000001,
+  "actual_min_triangle_area_m2": 3.1799469604133226e-08,
+  "actual_min_original_local_triangle_normal_dot": 0.7242518257293054,
+  "actual_archive_sha256": "40d9a102a803f57d29252afcf41db418a3b5a1a27db7d65f36f97f6ce9c8b2bc",
+  "actual_archive_bytes": 86607
+}

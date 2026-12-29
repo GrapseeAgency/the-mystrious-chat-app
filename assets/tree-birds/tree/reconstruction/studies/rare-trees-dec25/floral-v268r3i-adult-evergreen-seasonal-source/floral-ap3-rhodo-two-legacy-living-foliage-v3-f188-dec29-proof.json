@@ -1,0 +1,563 @@
+{
+  "actual_actor_rows": [
+    {
+      "candidate": "e5b04bcc700317f6a68d8d9978b0fbf51501fb16e355dd1fcb41364f1fda3f00",
+      "faces": "ab74a648a1fb992da67285b5fd2f2a6625fc9727c3d627dd53aeb6ead2b5dd14",
+      "name": "leaf-2",
+      "original": "dc78f2eb54b6b2c5621ebc4b73165280b643355fd60038b120c9896357eb6228"
+    },
+    {
+      "candidate": "7997debcd9412c91d045843d85c3a26a64b18ed54f9e91e3541bd451d82eff49",
+      "faces": "4340c88bd82440917aebe506163f724ac0f495a00ec333098ec5f1704d834ffc",
+      "name": "leaf-2316",
+      "original": "7997debcd9412c91d045843d85c3a26a64b18ed54f9e91e3541bd451d82eff49"
+    },
+    {
+      "candidate": "3ada3013a556812a6ae29867bb122ee2af8967489d2ccc97f254ca807d98be26",
+      "faces": "7bc641c06cbef8f8315c29a77796fd6aa5ce6110d560c488f04e878298990960",
+      "name": "leaf-2317",
+      "original": "3ada3013a556812a6ae29867bb122ee2af8967489d2ccc97f254ca807d98be26"
+    },
+    {
+      "candidate": "eff600cc0668a60c4ddca632d9adfacd6c3cab63990ef6129330726118e23ab2",
+      "faces": "d7ef677d82c17c2199fb49d4715a5caebd8bf374d9af7e2f3695326814b03991",
+      "name": "leaf-2318",
+      "original": "eff600cc0668a60c4ddca632d9adfacd6c3cab63990ef6129330726118e23ab2"
+    },
+    {
+      "candidate": "a1acb9a6dd39fc97f371ce2666d9142429e10bef6c523edac066c51b6d0fa9a4",
+      "faces": "c52d0bc324fe166851d9da3587902da556cffbbdc806e31e2d72c8e098ecda28",
+      "name": "leaf-2319",
+      "original": "a1acb9a6dd39fc97f371ce2666d9142429e10bef6c523edac066c51b6d0fa9a4"
+    },
+    {
+      "candidate": "a0bfc212ee8357c7356fed2d8d0444988c7d2b510d36081e5ead1fec11463e57",
+      "faces": "f7dfcbed76f1b7b7cc8e6933323a9167dc2c8d21750963ac5a62d278c7211838",
+      "name": "leaf-2320",
+      "original": "3681cd6097a642c6abc76c5ab9c75edf3a5983135eed71e375b9b3ad8c18d1f2"
+    },
+    {
+      "candidate": "278d64c9ded29251a9f264795486fe67323c57695998b5d0acf87baa42a5c07e",
+      "faces": "4340c88bd82440917aebe506163f724ac0f495a00ec333098ec5f1704d834ffc",
+      "name": "leaf-2321",
+      "original": "00c528c1d55f4f9ca632899bceb6f8fb5f103184134e197a465928d70d47e1ab"
+    },
+    {
+      "candidate": "35210d2b57e1dcfe14fa810baf1ab7834d13525c5c242a392a8762668c2256ac",
+      "faces": "f7dfcbed76f1b7b7cc8e6933323a9167dc2c8d21750963ac5a62d278c7211838",
+      "name": "leaf-2322",
+      "original": "60aa5f7b1e8a01e7e0153d5b7eb8fad87415a1e7163bdbdcf1cafee656601111"
+    },
+    {
+      "candidate": "9eb8055613b8981b08b696037c7c59d2ee32e3e4ba6d26ffb41d2d9f178fde98",
+      "faces": "7bc641c06cbef8f8315c29a77796fd6aa5ce6110d560c488f04e878298990960",
+      "name": "leaf-2323",
+      "original": "e76b42605d5aa2a96cd60b0f52e7e67aef86a9919c456492b2ca6d94b92e9c16"
+    }
+  ],
+  "actual_predicate_counts": {
+    "conservatively_separated": 432044,
+    "scalar_pairs": 648,
+    "vector_pairs": 432692
+  },
+  "actual_wood_faces_sha256": "3f78b1337b21544e9e38312299e095b2a445afe2416360f7973e168ae8f78b2b",
+  "actual_wood_sha256": "33dbac23b24a574234fed87f38bf77ca90432a3207c158af65b425f7bce4fbbb",
+  "checks": [
+    {
+      "actual_source_changed": true,
+      "actual_wood_tests": 404,
+      "diagonal": 0,
+      "forbidden_wood_contact_count": 0,
+      "forbidden_wood_contact_sample": [],
+      "intended_contacts": {
+        "0": 32
+      },
+      "name": "leaf-2",
+      "pass_local": true,
+      "peer_contacts": {}
+    },
+    {
+      "actual_source_changed": false,
+      "actual_wood_tests": 0,
+      "diagonal": 0,
+      "forbidden_wood_contact_count": 0,
+      "forbidden_wood_contact_sample": [],
+      "intended_contacts": {},
+      "name": "leaf-2316",
+      "pass_local": true,
+      "peer_contacts": {}
+    },
+    {
+      "actual_source_changed": false,
+      "actual_wood_tests": 0,
+      "diagonal": 0,
+      "forbidden_wood_contact_count": 0,
+      "forbidden_wood_contact_sample": [],
+      "intended_contacts": {},
+      "name": "leaf-2317",
+      "pass_local": true,
+      "peer_contacts": {}
+    },
+    {
+      "actual_source_changed": false,
+      "actual_wood_tests": 18624,
+      "diagonal": 0,
+      "forbidden_wood_contact_count": 0,
+      "forbidden_wood_contact_sample": [],
+      "intended_contacts": {},
+      "name": "leaf-2318",
+      "pass_local": true,
+      "peer_contacts": {}
+    },
+    {
+      "actual_source_changed": false,
+      "actual_wood_tests": 0,
+      "diagonal": 0,
+      "forbidden_wood_contact_count": 0,
+      "forbidden_wood_contact_sample": [],
+      "intended_contacts": {},
+      "name": "leaf-2319",
+      "pass_local": true,
+      "peer_contacts": {}
+    },
+    {
+      "actual_source_changed": true,
+      "actual_wood_tests": 12797,
+      "diagonal": 0,
+      "forbidden_wood_contact_count": 0,
+      "forbidden_wood_contact_sample": [],
+      "intended_contacts": {
+        "0": 20,
+        "1": 20,
+        "2": 20
+      },
+      "name": "leaf-2320",
+      "pass_local": true,
+      "peer_contacts": {}
+    },
+    {
+      "actual_source_changed": true,
+      "actual_wood_tests": 33741,
+      "diagonal": 0,
+      "forbidden_wood_contact_count": 0,
+      "forbidden_wood_contact_sample": [],
+      "intended_contacts": {
+        "0": 22,
+        "1": 22,
+        "2": 25
+      },
+      "name": "leaf-2321",
+      "pass_local": true,
+      "peer_contacts": {}
+    },
+    {
+      "actual_source_changed": true,
+      "actual_wood_tests": 45435,
+      "diagonal": 0,
+      "forbidden_wood_contact_count": 0,
+      "forbidden_wood_contact_sample": [],
+      "intended_contacts": {
+        "0": 24,
+        "1": 25,
+        "2": 25
+      },
+      "name": "leaf-2322",
+      "pass_local": true,
+      "peer_contacts": {}
+    },
+    {
+      "actual_source_changed": true,
+      "actual_wood_tests": 105348,
+      "diagonal": 0,
+      "forbidden_wood_contact_count": 0,
+      "forbidden_wood_contact_sample": [],
+      "intended_contacts": {
+        "0": 28,
+        "1": 30,
+        "2": 32
+      },
+      "name": "leaf-2323",
+      "pass_local": true,
+      "peer_contacts": {}
+    },
+    {
+      "actual_source_changed": true,
+      "actual_wood_tests": 407,
+      "diagonal": 1,
+      "forbidden_wood_contact_count": 0,
+      "forbidden_wood_contact_sample": [],
+      "intended_contacts": {
+        "0": 32
+      },
+      "name": "leaf-2",
+      "pass_local": true,
+      "peer_contacts": {}
+    },
+    {
+      "actual_source_changed": false,
+      "actual_wood_tests": 0,
+      "diagonal": 1,
+      "forbidden_wood_contact_count": 0,
+      "forbidden_wood_contact_sample": [],
+      "intended_contacts": {},
+      "name": "leaf-2316",
+      "pass_local": true,
+      "peer_contacts": {}
+    },
+    {
+      "actual_source_changed": false,
+      "actual_wood_tests": 0,
+      "diagonal": 1,
+      "forbidden_wood_contact_count": 0,
+      "forbidden_wood_contact_sample": [],
+      "intended_contacts": {},
+      "name": "leaf-2317",
+      "pass_local": true,
+      "peer_contacts": {}
+    },
+    {
+      "actual_source_changed": false,
+      "actual_wood_tests": 18622,
+      "diagonal": 1,
+      "forbidden_wood_contact_count": 0,
+      "forbidden_wood_contact_sample": [],
+      "intended_contacts": {},
+      "name": "leaf-2318",
+      "pass_local": true,
+      "peer_contacts": {}
+    },
+    {
+      "actual_source_changed": false,
+      "actual_wood_tests": 0,
+      "diagonal": 1,
+      "forbidden_wood_contact_count": 0,
+      "forbidden_wood_contact_sample": [],
+      "intended_contacts": {},
+      "name": "leaf-2319",
+      "pass_local": true,
+      "peer_contacts": {}
+    },
+    {
+      "actual_source_changed": true,
+      "actual_wood_tests": 12796,
+      "diagonal": 1,
+      "forbidden_wood_contact_count": 0,
+      "forbidden_wood_contact_sample": [],
+      "intended_contacts": {
+        "0": 20,
+        "1": 20,
+        "2": 18
+      },
+      "name": "leaf-2320",
+      "pass_local": true,
+      "peer_contacts": {}
+    },
+    {
+      "actual_source_changed": true,
+      "actual_wood_tests": 33739,
+      "diagonal": 1,
+      "forbidden_wood_contact_count": 0,
+      "forbidden_wood_contact_sample": [],
+      "intended_contacts": {
+        "0": 22,
+        "1": 20,
+        "2": 23
+      },
+      "name": "leaf-2321",
+      "pass_local": true,
+      "peer_contacts": {}
+    },
+    {
+      "actual_source_changed": true,
+      "actual_wood_tests": 45448,
+      "diagonal": 1,
+      "forbidden_wood_contact_count": 0,
+      "forbidden_wood_contact_sample": [],
+      "intended_contacts": {
+        "0": 24,
+        "1": 25,
+        "2": 25
+      },
+      "name": "leaf-2322",
+      "pass_local": true,
+      "peer_contacts": {}
+    },
+    {
+      "actual_source_changed": true,
+      "actual_wood_tests": 105331,
+      "diagonal": 1,
+      "forbidden_wood_contact_count": 0,
+      "forbidden_wood_contact_sample": [],
+      "intended_contacts": {
+        "0": 30,
+        "1": 32,
+        "2": 32
+      },
+      "name": "leaf-2323",
+      "pass_local": true,
+      "peer_contacts": {}
+    }
+  ],
+  "method": "Distinct conservative batched SAT separation prefilter, same exact AABB pairs and original scalar SAT for every geometrically possible hit or uncertain near-boundary pair; 96-row/256-pair slabs, 1024ulp conservative reject-only margin; no tolerance/cap/runtime change",
+  "mounts": {
+    "leaf-2": {
+      "actual_original_site": 2,
+      "actual_terminal_neck": {
+        "actual_new_neck_radius_m": 2.3540635021184526e-05,
+        "actual_new_ratio": 0.9,
+        "actual_old_neck_radius_m": 0.0003961528888889753,
+        "actual_original_donor_translation_m": [
+          5.297104227475202e-07,
+          5.196340996105331e-06,
+          -7.5183656265132015e-06
+        ],
+        "actual_original_four_center_offsets_exact": true,
+        "actual_parent_cap_radius_m": 2.6156261134649472e-05
+      },
+      "host_axis": 12,
+      "kind": "foliage",
+      "original_birth": 184,
+      "original_scale": 0.08253185185185186,
+      "original_station": 1.0
+    },
+    "leaf-2316": {
+      "actual_original_site": 2316,
+      "host_axis": 11,
+      "kind": "pioneer",
+      "original_birth": 164,
+      "original_scale": 0.8254933333333334,
+      "original_station": 0.25
+    },
+    "leaf-2317": {
+      "actual_original_site": 2317,
+      "host_axis": 11,
+      "kind": "pioneer",
+      "original_birth": 167,
+      "original_scale": 0.69408,
+      "original_station": 0.45
+    },
+    "leaf-2318": {
+      "actual_original_site": 2318,
+      "host_axis": 11,
+      "kind": "pioneer",
+      "original_birth": 170,
+      "original_scale": 0.5831466666666667,
+      "original_station": 0.65
+    },
+    "leaf-2319": {
+      "actual_original_site": 2319,
+      "host_axis": 11,
+      "kind": "pioneer",
+      "original_birth": 173,
+      "original_scale": 0.52,
+      "original_station": 0.85
+    },
+    "leaf-2320": {
+      "actual_bracket": [
+        4,
+        5,
+        0.1817814667738983
+      ],
+      "actual_individual_perimeter_seats": [
+        {
+          "actual_host_radius_m": 0.0017372961395659002,
+          "actual_inset_m": 0.0003474592279131801,
+          "actual_petiole_radius_m": 0.0005824000000000576,
+          "actual_seat_m": [
+            0.559504454438293,
+            -0.271936789955273,
+            2.1084190738089963
+          ],
+          "first_vertex": 0,
+          "shape_error_m": 0.0
+        },
+        {
+          "actual_host_radius_m": 0.0017388139773635613,
+          "actual_inset_m": 0.00034776279547271227,
+          "actual_petiole_radius_m": 0.0005824000000001213,
+          "actual_seat_m": [
+            0.5581720445116212,
+            -0.27239496313290473,
+            2.1062369437190847
+          ],
+          "first_vertex": 1245,
+          "shape_error_m": 0.0
+        },
+        {
+          "actual_host_radius_m": 0.0017451507547990575,
+          "actual_inset_m": 0.0003490301509598115,
+          "actual_petiole_radius_m": 0.0005824000000003117,
+          "actual_seat_m": [
+            0.5601969593785896,
+            -0.27341392631186645,
+            2.107506923392032
+          ],
+          "first_vertex": 2426,
+          "shape_error_m": 0.0
+        }
+      ],
+      "actual_original_site": 2320,
+      "host_axis": 13,
+      "kind": "pioneer",
+      "original_birth": 175,
+      "original_scale": 0.4853333333333334,
+      "original_station": 0.38
+    },
+    "leaf-2321": {
+      "actual_bracket": [
+        6,
+        7,
+        0.2907518552672651
+      ],
+      "actual_individual_perimeter_seats": [
+        {
+          "actual_host_radius_m": 0.00119141970273964,
+          "actual_inset_m": 0.000238283940547928,
+          "actual_petiole_radius_m": 0.0005096888888893571,
+          "actual_seat_m": [
+            0.500244814015455,
+            -0.3357839404626046,
+            2.163587287459727
+          ],
+          "first_vertex": 0,
+          "shape_error_m": 4.85722573273506e-17
+        },
+        {
+          "actual_host_radius_m": 0.0011818735260441622,
+          "actual_inset_m": 0.00023637470520883243,
+          "actual_petiole_radius_m": 0.0005096888888890319,
+          "actual_seat_m": [
+            0.4993392635051038,
+            -0.3343678653997352,
+            2.1642425171235327
+          ],
+          "first_vertex": 1149,
+          "shape_error_m": 6.938893903907228e-18
+        },
+        {
+          "actual_host_radius_m": 0.0011899783160371155,
+          "actual_inset_m": 0.0002379956632074231,
+          "actual_petiole_radius_m": 0.0005096888888889817,
+          "actual_seat_m": [
+            0.49916606258372787,
+            -0.3355038752911824,
+            2.1629488794306004
+          ],
+          "first_vertex": 2298,
+          "shape_error_m": 0.0
+        }
+      ],
+      "actual_original_site": 2321,
+      "host_axis": 13,
+      "kind": "pioneer",
+      "original_birth": 177,
+      "original_scale": 0.4247407407407408,
+      "original_station": 0.59
+    },
+    "leaf-2322": {
+      "actual_bracket": [
+        8,
+        9,
+        0.23533862406134184
+      ],
+      "actual_individual_perimeter_seats": [
+        {
+          "actual_host_radius_m": 0.0007192762211170222,
+          "actual_inset_m": 0.00014385524422340444,
+          "actual_petiole_radius_m": 0.00040586666666671625,
+          "actual_seat_m": [
+            0.45018155364183166,
+            -0.39763170165843753,
+            2.229369060452825
+          ],
+          "first_vertex": 0,
+          "shape_error_m": 0.0
+        },
+        {
+          "actual_host_radius_m": 0.0007171468638888534,
+          "actual_inset_m": 0.0001434293727777707,
+          "actual_petiole_radius_m": 0.00040586666666670866,
+          "actual_seat_m": [
+            0.4494523266227123,
+            -0.397899989941297,
+            2.2286293582796404
+          ],
+          "first_vertex": 1245,
+          "shape_error_m": 0.0
+        },
+        {
+          "actual_host_radius_m": 0.0007172496606101308,
+          "actual_inset_m": 0.00014344993212202616,
+          "actual_petiole_radius_m": 0.000405866666666749,
+          "actual_seat_m": [
+            0.4504133831810443,
+            -0.3982389733846085,
+            2.228966517164669
+          ],
+          "first_vertex": 2426,
+          "shape_error_m": 0.0
+        }
+      ],
+      "actual_original_site": 2322,
+      "host_axis": 13,
+      "kind": "pioneer",
+      "original_birth": 179,
+      "original_scale": 0.33822222222222226,
+      "original_station": 0.8
+    },
+    "leaf-2323": {
+      "actual_bracket": [
+        9,
+        10,
+        0.5612771225313476
+      ],
+      "actual_individual_perimeter_seats": [
+        {
+          "actual_host_radius_m": 0.0002367542042142838,
+          "actual_inset_m": 4.735084084285676e-05,
+          "actual_petiole_radius_m": 0.000297777777777843,
+          "actual_seat_m": [
+            0.4178325355321027,
+            -0.4425985873810903,
+            2.278122727166431
+          ],
+          "first_vertex": 0,
+          "shape_error_m": 0.0
+        },
+        {
+          "actual_host_radius_m": 0.00023535457375616702,
+          "actual_inset_m": 4.707091475123341e-05,
+          "actual_petiole_radius_m": 0.00029777777777789704,
+          "actual_seat_m": [
+            0.41814565973519985,
+            -0.44274186310800984,
+            2.2781951862912835
+          ],
+          "first_vertex": 1181,
+          "shape_error_m": 0.0
+        },
+        {
+          "actual_host_radius_m": 0.00023377444056257927,
+          "actual_inset_m": 4.6754888112515854e-05,
+          "actual_petiole_radius_m": 0.0002977777777779775,
+          "actual_seat_m": [
+            0.4179437716321579,
+            -0.4424748503174735,
+            2.278306725661486
+          ],
+          "first_vertex": 2394,
+          "shape_error_m": 0.0
+        }
+      ],
+      "actual_original_site": 2323,
+      "host_axis": 13,
+      "kind": "pioneer",
+      "original_birth": 181,
+      "original_scale": 0.24814814814814817,
+      "original_station": 0.95
+    }
+  },
+  "native_acceptance": false,
+  "pass_local": true,
+  "scope": "Actual f188 original two qualified legacy branch surfaces and 9 original specified nearby foliage donors; 4 unchanged parent11, 4 axis13 original pioneer triples and 1 terminal12 donor corrected; all other actors/legacy surfaces/native/continuous held"
+}

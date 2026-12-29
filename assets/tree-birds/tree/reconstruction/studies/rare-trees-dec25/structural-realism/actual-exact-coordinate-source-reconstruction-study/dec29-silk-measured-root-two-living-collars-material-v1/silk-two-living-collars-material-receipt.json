@@ -1,0 +1,25 @@
+{
+  "scope": "Actual two locally cleared mature Silk living collar candidate material. Existing parent and children451/459 positions and numeric bark fields exact wherever original point retained; interpolated only real inserted seam/sculpt vertices. No geometry change; prior root and separate branches preserved; no native art claim.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-actual-low-branch459-local-collar-v1/actual-silk-low-branch459-local-collar.npz": "40d9a102a803f57d29252afcf41db418a3b5a1a27db7d65f36f97f6ce9c8b2bc",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-actual-low-branch459-local-collar-v1/actual-silk-low-branch459-local-collar-receipt.json": "7ab1cacec471f8b17ff5e5ee0cfcde783a12b7f3be15f7efe837ad4c2baf21c5",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-actual-low-branch459-local-collar-contacts-v1/actual-silk-low-branch459-local-collar-contact-receipt.json": "274b4a48f600db2d4b5063691b5603f3e521a72829e116eae998c6d563aed51d",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-measured-root-shoulder-v2/silk-mature-measured-root-shoulder.npz": "e4f16f34a4d187c4840fd609bb0154cd6e6213ab10a75f03fbfb93202de615a8",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-measured-root-bark-v2/silk-mature-measured-root-bark.npz": "60491c740b004196f92a12cbbdf9e0659f7d1ca39891026b9783a155d7c39a16",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-adult-canopy-original-terminal-recovery-v1/fresh-silk-adult-canopy-original-terminal-recovery.npz": "ace1c6a06327d3a08828ec56fd2bdae58639cfb405370f1bd6e9aaf5ff7d45b9",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-actual-bole-bark-field-v1/silk-mature-actual-bole-bark-field.npz": "d3f2752e3172dedd9bb4c964df27bdb1c1f5733bca8209442f5dc22d6b0938e1"
+  },
+  "actual_source_material_pass": true,
+  "actual_total_vertices": 4699,
+  "actual_exact_old_material_points": 4365,
+  "actual_new_interpolated_material_points": 334,
+  "actual_archive_sha256": "1da0058a9dfe2847213a6a11f87e1a6259c142655271cefa1eabd7e6fd1d3f14",
+  "actual_archive_bytes": 82817,
+  "actual_array_hashes": {
+    "color_linear": "6537d807e6340c41c9dfefbc8dbd19494cb0f69ec5ba9fd54768857d90a40bcc",
+    "roughness": "fccf5879371304dca7837e74980f5d2f0f034c3013e8a03e1a931512d6c765ed",
+    "relief_m": "b7b6c83937ac904bea2dd66ae4e5013c06243162ceaf3c55d79e89f1e8ed99d3",
+    "old_cortex_weight": "41632c93a72e70da46cdaf1923c64b72cd717762ff73ed23f19f634d39d4271c",
+    "above_grade_m": "d61de20f8b52f7f3f99e1c7fd341a4614fc318619d7ad4d3c2b255d1f8a8a0dc"
+  }
+}

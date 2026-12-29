@@ -1,0 +1,10 @@
+{
+  "exit": 17,
+  "held_reason": null,
+  "mode": "author",
+  "native_log_sha256": "0d5eae45c079b5300b81197fcceb9e1ddce332861956ae929912cfc1ed0e5f1a",
+  "result": "held",
+  "sampled_peak_rss_kib": 370956,
+  "schema": "anuxeve.ginkgo.dec29.actual-v7-0404-living-native-static-specimen-guard",
+  "wall_s": 19.043
+}
