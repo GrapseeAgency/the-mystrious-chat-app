@@ -1,0 +1,5 @@
+{
+  "held": "Exact G0 D0 source receipt literal pin omitted two hex characters; rejected before candidate work. Actual receipt remains unchanged.",
+  "schema": "anuxeve.ginkgo.actual.0516.v7.high_curve.preparation.hold",
+  "source_sha256": "8fc8157502bc0750f81261aa63c3716687da67fcf8fbbf0cc18212c97feee87c"
+}

@@ -1,0 +1,410 @@
+{
+  "actual_accepted_source_rows": [
+    {
+      "actual_donor_source_sha256": "ed43f5a3c619fcf59181633adea2055664b7584fecd3f5b32d0e6f700f54f7de",
+      "actual_material_slope": -0.65,
+      "actual_material_twist": -25.0,
+      "actual_new_host": 20737,
+      "actual_new_rest": [
+        [
+          0.3919368021845012,
+          0.856127648890899,
+          -0.3367951779612182
+        ],
+        [
+          -0.8652548381855522,
+          0.4674194935956301,
+          0.1812541916847677
+        ],
+        [
+          0.3126013565067836,
+          0.22037346893704363,
+          0.923967491905842
+        ]
+      ],
+      "actual_new_source_world_bounds_m": [
+        [
+          -0.46869558780478227,
+          0.2445181984483974,
+          1.8934577415210545
+        ],
+        [
+          -0.39040652640865864,
+          0.3080703363692903,
+          1.9199990106443376
+        ]
+      ],
+      "actual_new_source_world_sha256": "f7a2873bc8fe181c573a3a31ad849825d37f9c75fbbd43bc440b10508b22c59a",
+      "actual_old_host": 20736,
+      "actual_original_birth": 0.3263089641685596,
+      "actual_original_phase": 0.9810292573370488,
+      "actual_same_original_ring": 6,
+      "actual_unchanged_weight": 0.8268572784396252,
+      "source_id": 106
+    }
+  ],
+  "actual_actual_known_peer_faces": 233,
+  "actual_candidate_attempts": [
+    {
+      "actual_results": [
+        {
+          "actual_intentional_host_contact": 11,
+          "actual_peer_held": {
+            "105": [
+              [
+                152,
+                848
+              ],
+              [
+                152,
+                850
+              ],
+              [
+                152,
+                851
+              ],
+              [
+                155,
+                404
+              ],
+              [
+                155,
+                405
+              ],
+              [
+                155,
+                406
+              ],
+              [
+                155,
+                407
+              ],
+              [
+                155,
+                409
+              ],
+              [
+                155,
+                846
+              ],
+              [
+                155,
+                848
+              ],
+              [
+                155,
+                849
+              ],
+              [
+                155,
+                850
+              ],
+              [
+                155,
+                1024
+              ],
+              [
+                155,
+                1025
+              ],
+              [
+                155,
+                1028
+              ],
+              [
+                155,
+                1029
+              ],
+              [
+                594,
+                406
+              ],
+              [
+                594,
+                407
+              ],
+              [
+                594,
+                409
+              ],
+              [
+                594,
+                846
+              ],
+              [
+                594,
+                848
+              ],
+              [
+                594,
+                849
+              ],
+              [
+                594,
+                850
+              ],
+              [
+                594,
+                851
+              ],
+              [
+                594,
+                1028
+              ],
+              [
+                594,
+                1029
+              ],
+              [
+                597,
+                404
+              ],
+              [
+                597,
+                405
+              ],
+              [
+                597,
+                407
+              ],
+              [
+                597,
+                409
+              ],
+              [
+                597,
+                846
+              ],
+              [
+                597,
+                1024
+              ],
+              [
+                597,
+                1025
+              ],
+              [
+                597,
+                1028
+              ]
+            ]
+          },
+          "actual_peer_pairs": 4396,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 105,
+          "diag": 0
+        },
+        {
+          "actual_intentional_host_contact": 9,
+          "actual_peer_held": {
+            "105": [
+              [
+                152,
+                848
+              ],
+              [
+                152,
+                850
+              ],
+              [
+                152,
+                851
+              ],
+              [
+                155,
+                404
+              ],
+              [
+                155,
+                405
+              ],
+              [
+                155,
+                406
+              ],
+              [
+                155,
+                407
+              ],
+              [
+                155,
+                409
+              ],
+              [
+                155,
+                846
+              ],
+              [
+                155,
+                848
+              ],
+              [
+                155,
+                849
+              ],
+              [
+                155,
+                850
+              ],
+              [
+                155,
+                1024
+              ],
+              [
+                155,
+                1025
+              ],
+              [
+                155,
+                1028
+              ],
+              [
+                155,
+                1029
+              ],
+              [
+                594,
+                406
+              ],
+              [
+                594,
+                407
+              ],
+              [
+                594,
+                409
+              ],
+              [
+                594,
+                846
+              ],
+              [
+                594,
+                848
+              ],
+              [
+                594,
+                849
+              ],
+              [
+                594,
+                850
+              ],
+              [
+                594,
+                851
+              ],
+              [
+                594,
+                1028
+              ],
+              [
+                594,
+                1029
+              ],
+              [
+                597,
+                404
+              ],
+              [
+                597,
+                405
+              ],
+              [
+                597,
+                407
+              ],
+              [
+                597,
+                409
+              ],
+              [
+                597,
+                846
+              ],
+              [
+                597,
+                1024
+              ],
+              [
+                597,
+                1025
+              ],
+              [
+                597,
+                1028
+              ]
+            ]
+          },
+          "actual_peer_pairs": 4396,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 85,
+          "diag": 1
+        }
+      ],
+      "actual_slope": 0.32,
+      "actual_twist": 25.0,
+      "actual_witness_rank": [
+        0,
+        0,
+        1.423360830257237e-05,
+        0.07189098818734434
+      ],
+      "source_host": 20739
+    },
+    {
+      "actual_results": [
+        {
+          "actual_intentional_host_contact": 9,
+          "actual_peer_held": {},
+          "actual_peer_pairs": 0,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 65,
+          "diag": 0
+        },
+        {
+          "actual_intentional_host_contact": 9,
+          "actual_peer_held": {},
+          "actual_peer_pairs": 0,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 57,
+          "diag": 1
+        }
+      ],
+      "actual_slope": -0.65,
+      "actual_twist": -25.0,
+      "actual_witness_rank": [
+        0,
+        0,
+        1.76529752414737e-05,
+        0.033349438949970084
+      ],
+      "source_host": 20737
+    }
+  ],
+  "actual_held": false,
+  "actual_original_current_host": 20736,
+  "actual_original_known_wood_face_pairs": 0,
+  "actual_prior_correction_sha256s": [
+    "0eea4ac742a0060636bec6992599c3e86ccc76988f8b9f0adc7be604887ab386",
+    "622069ea1b68cd28b74f38553479a82a6ec9aa0f93c9024204ce931da34915c9",
+    "c04d628a1c6ee6c03009030ac1450062fdb6f831d1f703d0e0cc4ef7a6933273",
+    "58854fac197df521d42b066fdf994a19ecebbdcc9da06fbceaeb3b1726ef2d0a",
+    "fc220e4d313889a33da1d570a5d7f89f1ec968d1f78ed2b7ae5069a45e431881",
+    "2639b95aed898e4d975a18913c825d4b53ddae8d077146bcee6d2015cf6c576e",
+    "5297aee3b6067dc1d94b9b64fa4971da3cc3f6d3163cdc2657fe53cf17c0c76f",
+    "8e83a1ea18eb00dd102ba34c49f481d7ed85725cf41edcd2b4eb2608164bcc84",
+    "b175eb58f42a95d45504c00f54ce4b49d548095ab72dd38997110fbc8810bd6a",
+    "bd607696df67f4e1fca3427598bbd10055e6d18af808044d45c24aaaaee1ca7d",
+    "c62ebfb001f210229222e2901a6611e4cb62aa77a794475fb7fbb2e4c6b444de",
+    "92a08bd52d86fae35cefcc4332806f0ce302f4069914deb52458d4f796dea0b9",
+    "bfbae5bddbd402219f51861b4ffe60f71eaaf20393221606a673013d7ec81b46"
+  ],
+  "actual_prior_failed_source_sha256": null,
+  "actual_ranked_candidate_count": 250,
+  "actual_source_bank_sha256": "2bebda8f8877f6576fba177928f8b7d8900454afb79327bdc4826fc6aa3f54c9",
+  "actual_source_branch": 41,
+  "actual_target_id": 106,
+  "schema": "anuxeve.ginkgo.actual.0460.curved_current_partition1_contact_radial_source_correction",
+  "scope": "Actual full later 747 material source prior world replay. Only same actual source ring material seat and rigid outward rest may change; full donor dimensions/clock/original IDs unchanged. Rank actual intersecting face witnesses, then only four full wood+all current peer narrow checks both diagonals. Original unresolved evidence retained, no native/lifecycle acceptance."
+}

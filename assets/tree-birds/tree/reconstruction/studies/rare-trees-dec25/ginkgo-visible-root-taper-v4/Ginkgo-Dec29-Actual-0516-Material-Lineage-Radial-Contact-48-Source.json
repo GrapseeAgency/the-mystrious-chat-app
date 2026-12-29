@@ -1,0 +1,81 @@
+{
+  "actual_accepted_source_rows": [
+    {
+      "actual_donor_source_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+      "actual_new_0516_host": 19530,
+      "actual_new_0516_rest": [
+        [
+          0.25362355009112086,
+          0.1559646180812687,
+          -0.9546466009712387
+        ],
+        [
+          -0.639657844522564,
+          0.7673664050508661,
+          -0.04457176617609351
+        ],
+        [
+          0.7256121117924663,
+          0.6219516366294675,
+          0.2943861832933116
+        ]
+      ],
+      "actual_new_world_bounds_m": [
+        [
+          0.9378358638857479,
+          -0.28227613204772356,
+          1.5864619006394536
+        ],
+        [
+          0.9638336697815967,
+          -0.18965570881607233,
+          1.6679344800397635
+        ]
+      ],
+      "actual_new_world_sha256": "b67337e129f3774da28b035bc2d8b8dc5fa81a7b198b7d21b0b3584540bf2007",
+      "actual_prior_0516_host": 19530,
+      "actual_true_source_ring": 10,
+      "actual_unchanged_current_weight": 0.8962032710428458,
+      "source_id": 48
+    }
+  ],
+  "actual_all_current_later_source_actors": 1628,
+  "actual_attempt_rows": [
+    {
+      "actual_candidate_host": 19530,
+      "actual_current_checks": [
+        {
+          "actual_peer_held": {},
+          "actual_peer_pairs": 863,
+          "actual_true_host_contacts": 16,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 125,
+          "diag": 0
+        },
+        {
+          "actual_peer_held": {},
+          "actual_peer_pairs": 863,
+          "actual_true_host_contacts": 16,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 135,
+          "diag": 1
+        }
+      ],
+      "actual_rank": [
+        0,
+        0,
+        0.0002284103388104073,
+        0.033705644208111896
+      ],
+      "actual_slope": 0.0,
+      "actual_twist": 55.0
+    }
+  ],
+  "actual_held": false,
+  "actual_material_transport_sha256": "a5974ffd0178c1956ac3eefdff1c0c0081ad98ff451256d8b1c5ea04d1baee25",
+  "actual_prior_strict_wood_pair_count": 209,
+  "actual_ranked_candidates": 300,
+  "actual_target_id": 48,
+  "schema": "anuxeve.ginkgo.actual.0516.material.lineage.radial_contact_correction",
+  "scope": "Actual later .516 source actor actual material ring and rigid own-root pose corrected without new growth, donor distortion or timing change. Both strict diagonals all1628 current peers and local original .516 wood. Prior .460 source unchanged; no full age-stage or optical acceptance."
+}

@@ -1,0 +1,243 @@
+{
+  "actual_full_changed_source_face_count": 367049,
+  "actual_full_changed_source_relative_checks": [
+    {
+      "actual_new_relative_reversed_count": 0,
+      "actual_relative_holds": [],
+      "diag": 0
+    },
+    {
+      "actual_new_relative_reversed_count": 0,
+      "actual_relative_holds": [],
+      "diag": 1
+    }
+  ],
+  "actual_held": false,
+  "actual_local_nearest_representation_candidates": [
+    {
+      "actual_local_relative_checks": [
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "diag": 0
+        },
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "diag": 1
+        }
+      ],
+      "actual_nearest_representable_coordinate": 2.7481820583343506,
+      "actual_one_ulp_delta_m": 2.384185791015625e-07,
+      "actual_original_transport_coordinate": 2.7481818199157715,
+      "actual_source_coordinate_axis": 2,
+      "actual_source_vertex": 27949,
+      "source_held_face": 28325
+    },
+    {
+      "actual_local_relative_checks": [
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "diag": 0
+        },
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "diag": 1
+        }
+      ],
+      "actual_nearest_representable_coordinate": 0.7902481555938721,
+      "actual_one_ulp_delta_m": 5.960464477539063e-08,
+      "actual_original_transport_coordinate": 0.7902482151985168,
+      "actual_source_coordinate_axis": 0,
+      "actual_source_vertex": 27944,
+      "source_held_face": 28332
+    },
+    {
+      "actual_local_relative_checks": [
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "diag": 0
+        },
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "diag": 1
+        }
+      ],
+      "actual_nearest_representable_coordinate": 1.264257550239563,
+      "actual_one_ulp_delta_m": 1.1920928955078125e-07,
+      "actual_original_transport_coordinate": 1.2642576694488525,
+      "actual_source_coordinate_axis": 0,
+      "actual_source_vertex": 57426,
+      "source_held_face": 60496
+    },
+    {
+      "actual_local_relative_checks": [
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "diag": 0
+        },
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "diag": 1
+        }
+      ],
+      "actual_nearest_representable_coordinate": -1.2666295766830444,
+      "actual_one_ulp_delta_m": 1.1920928955078125e-07,
+      "actual_original_transport_coordinate": -1.2666294574737549,
+      "actual_source_coordinate_axis": 0,
+      "actual_source_vertex": 510466,
+      "source_held_face": 70700
+    },
+    {
+      "actual_local_relative_checks": [
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "diag": 0
+        },
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "diag": 1
+        }
+      ],
+      "actual_nearest_representable_coordinate": 2.806891441345215,
+      "actual_one_ulp_delta_m": 2.384185791015625e-07,
+      "actual_original_transport_coordinate": 2.806891679763794,
+      "actual_source_coordinate_axis": 2,
+      "actual_source_vertex": 511301,
+      "source_held_face": 73830
+    },
+    {
+      "actual_local_relative_checks": [
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "diag": 0
+        },
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "diag": 1
+        }
+      ],
+      "actual_nearest_representable_coordinate": 3.135190963745117,
+      "actual_one_ulp_delta_m": 2.384185791015625e-07,
+      "actual_original_transport_coordinate": 3.1351912021636963,
+      "actual_source_coordinate_axis": 2,
+      "actual_source_vertex": 512446,
+      "source_held_face": 78119
+    },
+    {
+      "actual_local_relative_checks": [
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "diag": 0
+        },
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "diag": 1
+        }
+      ],
+      "actual_nearest_representable_coordinate": -0.33683452010154724,
+      "actual_one_ulp_delta_m": 2.9802322387695312e-08,
+      "actual_original_transport_coordinate": -0.33683454990386963,
+      "actual_source_coordinate_axis": 1,
+      "actual_source_vertex": 512497,
+      "source_held_face": 78286
+    },
+    {
+      "actual_local_relative_checks": [
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "diag": 0
+        },
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "diag": 1
+        }
+      ],
+      "actual_nearest_representable_coordinate": 3.1352720260620117,
+      "actual_one_ulp_delta_m": 2.384185791015625e-07,
+      "actual_original_transport_coordinate": 3.135272264480591,
+      "actual_source_coordinate_axis": 2,
+      "actual_source_vertex": 512517,
+      "source_held_face": 78311
+    },
+    {
+      "actual_local_relative_checks": [
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "diag": 0
+        },
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "diag": 1
+        }
+      ],
+      "actual_nearest_representable_coordinate": -0.03726517781615257,
+      "actual_one_ulp_delta_m": 3.725290298461914e-09,
+      "actual_original_transport_coordinate": -0.037265174090862274,
+      "actual_source_coordinate_axis": 0,
+      "actual_source_vertex": 108846,
+      "source_held_face": 134006
+    },
+    {
+      "actual_local_relative_checks": [
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "diag": 0
+        },
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "diag": 1
+        }
+      ],
+      "actual_nearest_representable_coordinate": -0.2164800763130188,
+      "actual_one_ulp_delta_m": 1.4901161193847656e-08,
+      "actual_original_transport_coordinate": -0.2164800614118576,
+      "actual_source_coordinate_axis": 0,
+      "actual_source_vertex": 292235,
+      "source_held_face": 340163
+    },
+    {
+      "actual_local_relative_checks": [
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "diag": 0
+        },
+        {
+          "actual_new_relative_reversed_count": 0,
+          "actual_relative_holds": [],
+          "diag": 1
+        }
+      ],
+      "actual_nearest_representable_coordinate": 3.4042723178863525,
+      "actual_one_ulp_delta_m": 2.384185791015625e-07,
+      "actual_original_transport_coordinate": 3.4042725563049316,
+      "actual_source_coordinate_axis": 2,
+      "actual_source_vertex": 357660,
+      "source_held_face": 413140
+    }
+  ],
+  "actual_prior_arch_source_sha256": "9dc45034439db6078d14c8bdce8b46f69cbc99ed43ba0c64c855de5268ffc5f7",
+  "actual_prior_geometry_sha256": "d382318c6d3a886d384c2faf388302e9cf83fa6622e394038da96a880c889d4a",
+  "actual_representable_source_geometry_sha256": "f80afaa8ff0c0b9da2f230b2292a92985e49c1d9c46e45ceecc499255da00e06",
+  "schema": "anuxeve.ginkgo.dec29.actual_v7_0516_primary_arch_float_material_repair",
+  "scope": "Actual nearest representable float32 transport choice for twelve exact tiny original source face holds. Original 1e\u221211 area/orientation predicate unchanged and full affected source normal rows rechecked both diagonals. No artificial material dimensional adjustment or full contact/leaf/native/artistic claim."
+}
