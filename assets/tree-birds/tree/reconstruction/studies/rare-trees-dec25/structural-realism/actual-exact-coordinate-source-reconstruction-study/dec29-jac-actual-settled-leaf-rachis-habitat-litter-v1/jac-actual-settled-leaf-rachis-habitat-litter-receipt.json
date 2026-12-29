@@ -1,0 +1,71 @@
+{
+  "scope": "Actual provisional J. cuspidifolia mature original donor closed paired leaflet lamina and rachis fragments; exact geometry rigid placement and both actual terrain fans 0.15mm corner clearance. Three separate prospective older prior-season settled habitat and two current original donor dry-cycle release+2 source-phase candidates; full detached flight and precise settlement response explicitly held. Real grass and actual low tree broad separation, stable peer separation, no source geometry altered. Native/art held.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-static-canopy-seasonal-v3/fresh-jac-mature-static-canopy-seasonal-source.npz": "5a66fdd6077f9d450cd1822ebb696dd606e4640fb386d7162f9f9ef002d96c5c",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-actual-grade-root-v1/fresh-jac-mature-actual-grade-root.npz": "c4ee70e1485351318b3f80aa67d1a03117c287b663091495d3b70837cd703f7f",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-moving-ray-root-four-qualified-collars-v1/jac-moving-ray-root-four-qualified-collars.npz": "f1df90752c4971c4eb636d39dd53c3f814d14dfb16c24a38cf60a83b32ecbc55",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-moving-ray-root-four-qualified-collars-contacts-v1/jac-moving-ray-root-four-qualified-collars-contact-receipt.json": "4047751d02276896472cd641fcde8ed7d87b2176cb7aa3b3915956b0cefa087c",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-graded-patchy-herbaceous-habitat-v1/fresh-jac-mature-graded-patchy-habitat.npz": "fd96930383de1987bca2768d699f359559914d6de6e6144757fd9bc1a7ee37db",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-graded-patchy-herbaceous-habitat-v1/fresh-jac-mature-graded-patchy-habitat-receipt.json": "d0a30eeaa7ac81dd46a8b681902535daf58aabdb45d3f08a32656b1423ce154a",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-sessile-winged-bipinnate-donors-v3/fresh-jac-mature-sessile-winged-bipinnate-donors.npz": "cb5ddb030302984ad5bae06034839703f42d4ab8ecb433dd040e694cdd969cbc"
+  },
+  "actual_source_pass": true,
+  "actual_old_previous_season_prospective_fragment_count": 700,
+  "actual_new_original_abscission_candidate_count": 2100,
+  "actual_litter_fragment_count": 2800,
+  "actual_rachis_count": 192,
+  "actual_rejected_location_candidates": {
+    "actual stable grass broad separation": 366,
+    "old low wood/root broad enclosure": 142,
+    "actual settled peer broad separation": 702
+  },
+  "actual_selected_rows": [
+    {
+      "actual_source_frame": 451.0,
+      "actual_older_settled_fragments": 700,
+      "actual_new_abscission_settled_candidates": 0,
+      "actual_min_all_fragment_corner_clearance_m": 0.00014999999999999736
+    },
+    {
+      "actual_source_frame": 493.0,
+      "actual_older_settled_fragments": 700,
+      "actual_new_abscission_settled_candidates": 1050,
+      "actual_min_all_fragment_corner_clearance_m": 0.00014999999999999736
+    },
+    {
+      "actual_source_frame": 601.0,
+      "actual_older_settled_fragments": 700,
+      "actual_new_abscission_settled_candidates": 1050,
+      "actual_min_all_fragment_corner_clearance_m": 0.00014999999999999736
+    },
+    {
+      "actual_source_frame": 738.0,
+      "actual_older_settled_fragments": 700,
+      "actual_new_abscission_settled_candidates": 1367,
+      "actual_min_all_fragment_corner_clearance_m": 0.00014999999999999736
+    },
+    {
+      "actual_source_frame": 798.0,
+      "actual_older_settled_fragments": 700,
+      "actual_new_abscission_settled_candidates": 2100,
+      "actual_min_all_fragment_corner_clearance_m": 0.00014999999999999736
+    },
+    {
+      "actual_source_frame": 840.0,
+      "actual_older_settled_fragments": 700,
+      "actual_new_abscission_settled_candidates": 2100,
+      "actual_min_all_fragment_corner_clearance_m": 0.00014999999999999736
+    }
+  ],
+  "actual_archive_sha256": "ae8c62c4043830f9f34e2b19a83f408c4b837b81900b9a4c4887c8b8d144ec36",
+  "actual_archive_bytes": 16243868,
+  "actual_array_hashes": {
+    "source_frames": "59f9f5cb2cfa19471e9515803e9c1cbd193a7f08960a77580423eede78f2b2d5",
+    "actual_litter_vertices": "00a4262a45a783df50a4fe1207bc5ae690191188f8129c7ae2bf176044610194",
+    "actual_litter_triangles": "3fb7d4568edda136d4bab1ca58b1f20329fea187ebe911239391b9f1a30ee9df",
+    "actual_litter_fragment_vertex_offsets": "1977288a9bbf8a2047f05aa3e0dff66624cd6a35d680822e8ebdec2c466b954e",
+    "actual_litter_actor_rows": "84f0ba2ece961ab113c4d1b3828fc5c9726897f26534a22de9932acdb569dd72",
+    "actual_litter_fragment_linear_color": "16970c84535621f7ea117237a021cca3f1a36f817e81a277dcd9d8c895f3ff04",
+    "actual_litter_settled_gate": "7617e0446801396fe597a8f658bf6ff23a72da83475b896eda549aec20758568"
+  }
+}

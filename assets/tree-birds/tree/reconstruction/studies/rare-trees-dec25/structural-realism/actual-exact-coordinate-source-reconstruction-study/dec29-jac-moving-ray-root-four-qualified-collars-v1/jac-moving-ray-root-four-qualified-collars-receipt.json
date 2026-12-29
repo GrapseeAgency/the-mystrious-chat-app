@@ -1,0 +1,33 @@
+{
+  "scope": "Actual provisional Jac corrected V4 moving-ray root into exact prior four physically qualified original lower collars. Only changed new basal source points replaced; all prior other exterior geometry/material and joints exact. Full changed local contact check pending, no native/optic/full lifecycle acceptance.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-three-lower-living-collars-v1/actual-jac-three-lower-living-collars.npz": "5727f0bf01cde0393203afe713a2f6833fcbc7fb280e048f339914d1da9f66d1",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-three-lower-living-collars-contacts-v1/actual-jac-three-lower-living-collars-contact-receipt.json": "35c35354464f1a184b82a3135b385ade9bad4acdffd96c49ed1aedff498f8ea4",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-measured-root-shoulder-v3/jac-mature-measured-root-shoulder.npz": "9d3b486c20e0afc636d70142afad98c44370dce17296eaba38f232ccc0bd0533",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-measured-root-shoulder-v4/jac-mature-measured-root-shoulder.npz": "16aea593624f8c658657057d8206d23233d9484bc9d065d9ff2941e157e4b19b",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-measured-root-shoulder-contacts-v4/jac-mature-measured-root-shoulder-contact-receipt.json": "89bc445a52a9f28749ec86f5c6132509489448c1c5368e2a098a16052e266482",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-measured-root-bark-v4/jac-mature-measured-root-bark.npz": "2813820331ff3ec50718f6150758c6a16bf6df4b03d52664daba3d53d015220d",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-four-lower-living-collars-material-v1/actual-jac-four-lower-living-collars-material.npz": "1504f3a06f8d9c8bcf9e80919ab316be9b1e8b9f959f6fe745b715ea91dcabee"
+  },
+  "actual_source_closed_composition": true,
+  "actual_replaced_basal_points": 2632,
+  "actual_unchanged_existing_joined_points": 2693,
+  "actual_changed_root_faces": 5850,
+  "actual_min_triangle_area_m2": 2.4350130874781758e-08,
+  "actual_signed_volume_m3": 0.3600507581251462,
+  "actual_archive_sha256": "f1df90752c4971c4eb636d39dd53c3f814d14dfb16c24a38cf60a83b32ecbc55",
+  "actual_archive_bytes": 248089,
+  "actual_array_sha256": {
+    "actual_wood_bark_color_linear": "71defbdac184e59a6dc5c12f0f49078369d414288c7b571ac045526deb4dd91a",
+    "actual_wood_roughness": "8bcdce5de98ff58e69132161fd19527ccdf0939b2c8a49c71cba1417ebfd1fb0",
+    "actual_wood_relief_cap_m": "ef0ce3f132e60246e8de2c799ec19ee8ca9e09709b324f6a51546efffff5035a",
+    "actual_wood_old_cortex_weight": "8afe84a6bcc5de64fae7603c519c854e6fae8eefe763666d777086ec76239eae",
+    "actual_continuous_vertex_normals": "9af36d10c01f92d0f6383314463d5a4951a2c23d14f247252a09291c58912009",
+    "vertices": "4fcbcd0a241fde9ec8cb2df7801d801760cacd7979415ccf3ea0340fb604b52d",
+    "triangles": "4226428dbe17b53a34eb94f56ec3ed79fc3572fe454557a68839603315bf1b99",
+    "actual_changed_root_triangle_indices": "7c98748fb0752542931568cc15b5fa028e5492ad7a5f2b8ce5fd6b68d7e6bf08",
+    "actual_changed_source_root_indices": "c3993df71ec1e28fd95b74c29b65778ba1b79be4ed37c8c3bfd42dea11051782",
+    "actual_changed_root_point_mapping": "c3993df71ec1e28fd95b74c29b65778ba1b79be4ed37c8c3bfd42dea11051782",
+    "actual_unchanged_collar_point_indices": "f2a9e51b6446d6978725323f54760be20471f7ea2d15fbcdb1dc76a17ea45a5f"
+  }
+}

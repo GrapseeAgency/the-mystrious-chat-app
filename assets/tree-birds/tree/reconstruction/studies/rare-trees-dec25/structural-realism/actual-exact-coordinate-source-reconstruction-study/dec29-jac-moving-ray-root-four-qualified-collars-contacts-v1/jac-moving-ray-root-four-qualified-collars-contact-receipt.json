@@ -1,0 +1,26 @@
+{
+  "scope": "Actual exact source composition changed asymmetric basal geometry vs entire fixed joined triangulated structure and all untouched original axes both fans. Previous independently qualified collar geometry exact, original source preserved. Global other branch/leaf, continuous/optic held.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-moving-ray-root-four-qualified-collars-v1/jac-moving-ray-root-four-qualified-collars.npz": "f1df90752c4971c4eb636d39dd53c3f814d14dfb16c24a38cf60a83b32ecbc55",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-moving-ray-root-four-qualified-collars-v1/jac-moving-ray-root-four-qualified-collars-receipt.json": "7627763e583b1ae5b54c0775321d402c56b6431def8d8ad2b74c2cf084dca68c",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-static-canopy-seasonal-v3/fresh-jac-mature-static-canopy-seasonal-source.npz": "5a66fdd6077f9d450cd1822ebb696dd606e4640fb386d7162f9f9ef002d96c5c",
+    "structural-realism/native-upper-cambium-source-study/native_changed_triangle_collision_kernel.py": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8"
+  },
+  "actual_changed_basal_triangles": 5850,
+  "actual_nonincident_unique_self_pairs": 14833,
+  "actual_nonincident_strict_self_contacts": 0,
+  "actual_first_self_pairs": [],
+  "actual_external_axis_rows": [
+    {
+      "fan": 0,
+      "actual_other_original_axes_culled": 791,
+      "actual_other_source_rows": []
+    },
+    {
+      "fan": 1,
+      "actual_other_original_axes_culled": 791,
+      "actual_other_source_rows": []
+    }
+  ],
+  "actual_combined_local_contacts_pass": true
+}
