@@ -1,0 +1,25 @@
+{
+  "actual_parent_author_sha256": "980f3fe86bd2e2463f4ffb8374c800f610ef1bbdebeeb2b0e1be061b5c4d143e",
+  "actual_parent_master_sha256": "5446cd8caff6fa56157216a68ea50082fbec9581878de8b8bea8831564a50f95",
+  "actual_parent_stock_sha256": "f1650e963a85f067333dbecc8a6f965eca45738e0c78560f057201e59e01bb22",
+  "canonical_read_only_guard_pass": true,
+  "scope": "Root-only exact V7703 74-physical-paper same-date material-descendant. V772 authored real irregular age phase edge with narrower natural boundary, previous locked cells and all 74 native geometry/clock/material body custody retained, V773 current living cortical relief .18mm older age and roughness, new native author/stock/render not launched by source worker. Original 240/120/180 caps and same optics. Exact old72 and two broad latest sheets verified against independent V7703 stock; no artist acceptance.",
+  "source_files": {
+    "native_eucalyptus_v773_actual_edge_material.py": {
+      "bytes": 7299,
+      "sha256": "04bdf9cc76e7fa36f87f7b85ff358d37ceb57cb7eb3dc1ffcb341b15bd04d9e0"
+    },
+    "native_eucalyptus_v775_edge_material_74_child.py": {
+      "bytes": 7620,
+      "sha256": "71fc0790b923c1090f74002bb6283b6f756ec76849739ae1bb886ef264948da5"
+    },
+    "run_euc_v775_edge_material_74_root_same_caps.py": {
+      "bytes": 11035,
+      "sha256": "0815ab9dd31294efa4f542fce03f8602a262be0b3d0284f9425b26c101cc138d"
+    },
+    "v772-proof/eucalyptus-v772-actual-exfoliation-edge-proof.json": {
+      "bytes": 1405,
+      "sha256": "b9ac394fe8568d6cab19b7a99fbb25668dbaa561aed5285b6c1760dbb8362ea6"
+    }
+  }
+}

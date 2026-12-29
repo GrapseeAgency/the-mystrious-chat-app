@@ -1,0 +1,800 @@
+{
+  "actual_actor_geometry": [
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 9950,
+      "faces_sha256": "bb78127fa9734e95f9a9f10b79b0d972b12a7b6c3f2a1b53056d639f57f1cea7",
+      "name": "leaf-2159",
+      "original_site": 2159,
+      "raw_f32_hash": "2101be54a146f49ffdec8c23db22bd73c6509e72bc160cd147b399d84489cbce",
+      "vertex_count": 10378
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 8882,
+      "faces_sha256": "36dfe75d27eff748dac7af009f730b5777849cc0c4dd5518e99b87635c3adad0",
+      "name": "leaf-2160",
+      "original_site": 2160,
+      "raw_f32_hash": "2d7714f3a7c862f9684b6554799ed59c7eb880cfb58212a6d5e512197e7293af",
+      "vertex_count": 9257
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 9950,
+      "faces_sha256": "b3aa57ee94b3812f778feefaf1036f0c9a6696281e2a5f9e53bb8c0b03d572cb",
+      "name": "leaf-2161",
+      "original_site": 2161,
+      "raw_f32_hash": "b7f49643af62797ed379daf18b8dcaad8244967849ad333250a5cb20fe1243f3",
+      "vertex_count": 10378
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 8882,
+      "faces_sha256": "36dfe75d27eff748dac7af009f730b5777849cc0c4dd5518e99b87635c3adad0",
+      "name": "leaf-2162",
+      "original_site": 2162,
+      "raw_f32_hash": "258161b6ea49e0a9cfe062e14554f3fcb65a2cea0b304b512c063dbe09e87215",
+      "vertex_count": 9257
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 9838,
+      "faces_sha256": "23febe39364e8efe128619ff8878c5e8ff3f848ba17bcbdcb2611d8b3ace5709",
+      "name": "leaf-2163",
+      "original_site": 2163,
+      "raw_f32_hash": "e285165c3b4bae1c134c680311ad36f9b5e2213c46951af6b26fa732e2b0236c",
+      "vertex_count": 10250
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3739",
+      "original_site": 3739,
+      "raw_f32_hash": "41b1ba7caee42b01b8448c41930295a69c664ec18fada9fde94000311c3fc501",
+      "vertex_count": 1057
+    },
+    {
+      "actual_owner_delta_m": [
+        -0.0148293578473869,
+        -0.01624361065476198,
+        -0.002266889395925677
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3740",
+      "original_site": 3740,
+      "raw_f32_hash": "05ab67becbb0e3a901fc331bfebc26cf238086b0f6438a727e26d7c9ab23664c",
+      "vertex_count": 993
+    },
+    {
+      "actual_owner_delta_m": [
+        -0.03358165945214847,
+        -0.034432529916966464,
+        -0.011067202786553272
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3741",
+      "original_site": 3741,
+      "raw_f32_hash": "3bf59ecfb45016997ac56ca07783a10232cc95ab9ee9ec494c7c5dcdf287d892",
+      "vertex_count": 993
+    },
+    {
+      "actual_owner_delta_m": [
+        -0.04700637459083344,
+        -0.04595153133206928,
+        -0.020659863907077365
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 7814,
+      "faces_sha256": "e18c8baf5fe6bde5937732529824598df4e4cda2719e54c23603c1698cefebd5",
+      "name": "leaf-3742",
+      "original_site": 3742,
+      "raw_f32_hash": "8c86855706a860381a97dc6381005de5827651f14d9228fcb6c9427c70bd653e",
+      "vertex_count": 8136
+    },
+    {
+      "actual_owner_delta_m": [
+        0.00026197438232244063,
+        0.00011255857579150444,
+        -9.452282460784348e-05
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3743",
+      "original_site": 3743,
+      "raw_f32_hash": "8e862746a511abe7eb48afbe13a8a4751a3b63d38e0101c29bf64c2d2134e0c2",
+      "vertex_count": 993
+    },
+    {
+      "actual_owner_delta_m": [
+        0.03495617960467471,
+        0.012497488733654367,
+        -0.013794281108975638
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3744",
+      "original_site": 3744,
+      "raw_f32_hash": "e5237abaac65ee90fa396ca240ab2c41b05400fd451a9309019166130d6004ac",
+      "vertex_count": 993
+    },
+    {
+      "actual_owner_delta_m": [
+        0.07379725712126779,
+        0.018660596979304212,
+        -0.03257325656805033
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3745",
+      "original_site": 3745,
+      "raw_f32_hash": "964400a6d1f14b911cd1427e7b697c24f147f47fed9f92cbbed3f120eb247a1a",
+      "vertex_count": 993
+    },
+    {
+      "actual_owner_delta_m": [
+        0.10188108024739503,
+        0.019523304310677413,
+        -0.04713451196581269
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 9754,
+      "faces_sha256": "a6f86b2b27ca52766dca28276ffcbb9d2123e297a8d919421492dc934236ae1f",
+      "name": "leaf-3746",
+      "original_site": 3746,
+      "raw_f32_hash": "4f63fc2017c935f66450f372103340c6c58d52fbf65f2246317a6e6a67f92a4c",
+      "vertex_count": 10154
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3747",
+      "original_site": 3747,
+      "raw_f32_hash": "9179922a419b12dcfb45ab4a44a2168dbc24599cde025b4c22c96f7909fd933e",
+      "vertex_count": 1057
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3751",
+      "original_site": 3751,
+      "raw_f32_hash": "958f7e78a00f00df0579a7747ef31c1737947cdd98cb55075fbf621ba98ccecf",
+      "vertex_count": 993
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3752",
+      "original_site": 3752,
+      "raw_f32_hash": "7585e2d6fddd1a282464456dc22d9a4fca87e28c57c24e24294efdac62cf302b",
+      "vertex_count": 1057
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3753",
+      "original_site": 3753,
+      "raw_f32_hash": "6b0ba05ca1dadd07afaa6c0f8ac407678973b70b7b8a5f7514f650ce579052fe",
+      "vertex_count": 993
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3754",
+      "original_site": 3754,
+      "raw_f32_hash": "7f65ba93c73d0eba8fc29eb3ef4b1bc8e5085baa0f3c642f1f239e9106ef23c6",
+      "vertex_count": 1057
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3755",
+      "original_site": 3755,
+      "raw_f32_hash": "349aac083375db8e54207fefc9da0465fb035a5e211c7f2b4ff1c31cebcc9ffc",
+      "vertex_count": 993
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3756",
+      "original_site": 3756,
+      "raw_f32_hash": "552766e6a674b189646cf325b163326e2cf1685d1b59bafbde126f456f78b118",
+      "vertex_count": 1057
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3757",
+      "original_site": 3757,
+      "raw_f32_hash": "a7d16e934b0295f33693b3a3067cd18b8cc6ab80b206ad480714de69962731e3",
+      "vertex_count": 993
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3758",
+      "original_site": 3758,
+      "raw_f32_hash": "58e589d0a2f476b2b64a78cd316c063508cf562c6b884585813ce206469f44b2",
+      "vertex_count": 1057
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3759",
+      "original_site": 3759,
+      "raw_f32_hash": "d1da5a6fbc554bfaee71919b53ea1168d3eb264d0d454e5eabf038a6e4ba8ea4",
+      "vertex_count": 993
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3760",
+      "original_site": 3760,
+      "raw_f32_hash": "f597e3c9d25c144cd32f03acdf1a669bc586769febd7b7b6019e5f6543659421",
+      "vertex_count": 1057
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3761",
+      "original_site": 3761,
+      "raw_f32_hash": "1ec5465ad499e0d1e2a206758434bbc156c183c4d2f6f51a70e6732f605d53e8",
+      "vertex_count": 993
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 984,
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "name": "leaf-3768",
+      "original_site": 3768,
+      "raw_f32_hash": "debbcdeb76aaef4effd70cc0918ea3da794b6fb55b99c5c22d477a25130df5a0",
+      "vertex_count": 1025
+    },
+    {
+      "actual_owner_delta_m": [
+        -0.01674457896312155,
+        -0.020929770016711605,
+        -0.009591190340335485
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3769",
+      "original_site": 3769,
+      "raw_f32_hash": "391afa1a9d327faaee6b750e3aca9a917ba637e9f15b60c753aa4f011d27a018",
+      "vertex_count": 1057
+    },
+    {
+      "actual_owner_delta_m": [
+        -0.03784973838101861,
+        -0.03855924922374892,
+        -0.02240523993097436
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 984,
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "name": "leaf-3770",
+      "original_site": 3770,
+      "raw_f32_hash": "c28693c8f892b5bd54c9df384b9bc5a3ebc95f612f4516f3251c288c15e3c29b",
+      "vertex_count": 1025
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0028999615668969395,
+        0.001245982683216192,
+        -0.0010463334472906817
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3771",
+      "original_site": 3771,
+      "raw_f32_hash": "8b1ff13abcdd221010611efad8c7ddbecdb445f92650f47bbcd88db4887d83c2",
+      "vertex_count": 1057
+    },
+    {
+      "actual_owner_delta_m": [
+        0.04697498518029417,
+        0.015204714149055172,
+        -0.019222461581920185
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3772",
+      "original_site": 3772,
+      "raw_f32_hash": "fd3acd243b0e460f40abb7174a9961095c695bdee1af034125ebff53fe06e4a0",
+      "vertex_count": 993
+    },
+    {
+      "actual_owner_delta_m": [
+        0.08727530933366087,
+        0.019394566227294817,
+        -0.04004005766319113
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3773",
+      "original_site": 3773,
+      "raw_f32_hash": "5bd79145311335eaf847446d4a39ca53e5c51ae723a9e4c9d94981cf2b3e9307",
+      "vertex_count": 1057
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3774",
+      "original_site": 3774,
+      "raw_f32_hash": "ce296d0843f64cd1582abe1608a5c4772682c9dfcac95ea9f96f41e81232456b",
+      "vertex_count": 1057
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3777",
+      "original_site": 3777,
+      "raw_f32_hash": "1d7e288d57b86d0ef2e780eda2173f8aa67b04e0718b46e458f029bf2793b3d6",
+      "vertex_count": 993
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3778",
+      "original_site": 3778,
+      "raw_f32_hash": "3b3835d3544a9d5c819ca405abdf1fa445d4784b7e8ec88c1f65b74f77f9c707",
+      "vertex_count": 1057
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3787",
+      "original_site": 3787,
+      "raw_f32_hash": "75ec182d81049e83b3d5afe3f4ceb32bb6ba8031d0584dbc2419637d19749b45",
+      "vertex_count": 993
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 984,
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "name": "leaf-3788",
+      "original_site": 3788,
+      "raw_f32_hash": "48573cbf0fc332ab0b7917617c54c54deed7f3d22c75785b64a08725791336fd",
+      "vertex_count": 1025
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3789",
+      "original_site": 3789,
+      "raw_f32_hash": "e94124a362a4378fd10174301ab61bd3771db1329fcc757a37687bafcc44d4f5",
+      "vertex_count": 993
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3790",
+      "original_site": 3790,
+      "raw_f32_hash": "f7a3272ec91a66dc5cb667b636f6fe7b87d61b7e5fabcab1e1bf63d95c888ab7",
+      "vertex_count": 993
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3791",
+      "original_site": 3791,
+      "raw_f32_hash": "eb7f386e5794b1870b40892f8277792344087dd9c5688139e7ed3e73d67fcf60",
+      "vertex_count": 1057
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3792",
+      "original_site": 3792,
+      "raw_f32_hash": "914cac5713129d0c82d0444084f4b325c917df3edda4b2d7db7547912afde1e0",
+      "vertex_count": 1057
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 984,
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "name": "leaf-3793",
+      "original_site": 3793,
+      "raw_f32_hash": "c4d30aa83e3247ebe73ea718956cba18e9033beeb1fc9ef2aaf9b5dee33c509b",
+      "vertex_count": 1025
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3794",
+      "original_site": 3794,
+      "raw_f32_hash": "ef4e324a74ce9298e284c6a1880a4212464e81884efc1809965a8f1dd5b90cc4",
+      "vertex_count": 993
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3795",
+      "original_site": 3795,
+      "raw_f32_hash": "7277c37ea79ccb3fc9c0e8fd41326a8a45e54edf7547b688e0210a3dffd700b1",
+      "vertex_count": 993
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3796",
+      "original_site": 3796,
+      "raw_f32_hash": "376d6eeb28747f9a2ce4640c99fbd0494b6731b3f4ae3db8d801b378007b3f21",
+      "vertex_count": 1057
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3797",
+      "original_site": 3797,
+      "raw_f32_hash": "42100dd247426130cab8ccfe8d7fd9090839fa5f7d369fffdcf78cafb4f55d5a",
+      "vertex_count": 1057
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3798",
+      "original_site": 3798,
+      "raw_f32_hash": "26299c71793e7411ef7eb67052f9b961cd5a9b7170244673d29027b67ffb078d",
+      "vertex_count": 1057
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3799",
+      "original_site": 3799,
+      "raw_f32_hash": "21fe35c3b6e3f8ca2e56899e15f26db4b6416f2d3c436f8b8ec91930fa27ec73",
+      "vertex_count": 993
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3800",
+      "original_site": 3800,
+      "raw_f32_hash": "687a9e2a2dcb31b0ac7fbc1a10b879504ebb8776bcca005a67b51e8d8c39efbb",
+      "vertex_count": 1057
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3802",
+      "original_site": 3802,
+      "raw_f32_hash": "42ed2cf03ab3b0f0bf65472c153a1cc1fe7c77f00520dc3ba64b9f7ec4bb7907",
+      "vertex_count": 993
+    },
+    {
+      "actual_owner_delta_m": [
+        -0.010600408419603911,
+        -0.014280020761656803,
+        -0.0060168740367444904
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3803",
+      "original_site": 3803,
+      "raw_f32_hash": "afff801800e81a79991efa743f50484241c6d4ce30a9fc834c73652d3945268a",
+      "vertex_count": 1057
+    },
+    {
+      "actual_owner_delta_m": [
+        -0.04047761098297386,
+        -0.04042122210533274,
+        -0.024105613040606755
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3804",
+      "original_site": 3804,
+      "raw_f32_hash": "b76f2870de500bcb8906d5fa10cdbafbf960e57541b4b43e6b5fef8fde377fdf",
+      "vertex_count": 993
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3805",
+      "original_site": 3805,
+      "raw_f32_hash": "dc19b49c6f99df8fa6110b62e32689379e289b5a40297241a4ed539d9f5f1ee3",
+      "vertex_count": 1057
+    },
+    {
+      "actual_owner_delta_m": [
+        0.033956696489281055,
+        0.012222861608433326,
+        -0.013362867925812056
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3806",
+      "original_site": 3806,
+      "raw_f32_hash": "9a06655169ab8d79eaef558304b91fbe90fcc66d0a72a58f5497b8ed884c597e",
+      "vertex_count": 993
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0920189220595242,
+        0.019563689551314687,
+        -0.04276211755930583
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3807",
+      "original_site": 3807,
+      "raw_f32_hash": "4163893672585f367cef57335716acf851441f95fd54d142523a9f386873bca4",
+      "vertex_count": 1057
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": true,
+      "face_count": 984,
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "name": "leaf-3808",
+      "original_site": 3808,
+      "raw_f32_hash": "b10de19df3c4a0c66d0bb38b014908b3907869aa06649b92214a2257e6ab044d",
+      "vertex_count": 1025
+    },
+    {
+      "actual_owner_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_from_prior_current_native": false,
+      "face_count": 3050,
+      "faces_sha256": "c157ddda4b76151389b36fa0283b7792535403b87bbff8c903d4f28cabc4f56e",
+      "name": "main-meristem",
+      "raw_f32_hash": "9fa6b7852347bfbc201f9c703555c79838358962e494a0fcbfa6243dbce9f363",
+      "vertex_count": 3169
+    }
+  ],
+  "actual_changed_leaf_to_apex_minimum_bound_gap_m": 0.0021941812895646118,
+  "actual_changed_wood_to_apex_gap_m": 0.2793840129177563,
+  "actual_faces_sha256": "b7153c70f11090ff98615be2abd964c14aa4178c94bca142274b5b376773c08e",
+  "actual_original_actors": 55,
+  "actual_raw_sha256": "e3ed0939b69489d52054a924c3bf00b139b3838e36e77a0ae4b15acff2805227",
+  "actual_world_changed_from_prior_native": 24,
+  "audit_sha256": "2cd2ce55d734c45bbca46d249d92cb8c936157c807b89a181835ff6308096f45",
+  "native_acceptance": false,
+  "pass_compose": true,
+  "prior_moved_held_sha256": "086a538dca1c3fa0462547ef3130a014595629c5a56d53d0c0ebcf5c51ba82fb",
+  "prior_seat_pass_sha256": "a871fbad28ed19e41ae9ec6e81c93546649a05ce36fea7587fa637b59cfc08b3",
+  "scope": "actual Cam current dual-root compact shafts + true supported four pioneer leaf seats + eight original preformed juvenile blades and prior left/apex; all 55 donor/owner worlds plus apex independent exact composition; not native/full-life",
+  "source_sha256": "f1fe7d6214492cec04e7c4c2a0cf541a9c0cb2df4173257d05f9f1d3441f7fee"
+}

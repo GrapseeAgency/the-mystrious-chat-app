@@ -1,0 +1,410 @@
+{
+  "actual_actor_geometry": [
+    {
+      "face_count": 9950,
+      "faces_sha256": "bb78127fa9734e95f9a9f10b79b0d972b12a7b6c3f2a1b53056d639f57f1cea7",
+      "name": "leaf-2159",
+      "raw_f32_hash": "2101be54a146f49ffdec8c23db22bd73c6509e72bc160cd147b399d84489cbce",
+      "vertex_count": 10378
+    },
+    {
+      "face_count": 8882,
+      "faces_sha256": "36dfe75d27eff748dac7af009f730b5777849cc0c4dd5518e99b87635c3adad0",
+      "name": "leaf-2160",
+      "raw_f32_hash": "2d7714f3a7c862f9684b6554799ed59c7eb880cfb58212a6d5e512197e7293af",
+      "vertex_count": 9257
+    },
+    {
+      "face_count": 9950,
+      "faces_sha256": "b3aa57ee94b3812f778feefaf1036f0c9a6696281e2a5f9e53bb8c0b03d572cb",
+      "name": "leaf-2161",
+      "raw_f32_hash": "1b215ee95cbd2e2eadac1abb02965ee0562b827dab1c8a65c968b90057022dec",
+      "vertex_count": 10378
+    },
+    {
+      "face_count": 8882,
+      "faces_sha256": "36dfe75d27eff748dac7af009f730b5777849cc0c4dd5518e99b87635c3adad0",
+      "name": "leaf-2162",
+      "raw_f32_hash": "3e151b194490c05dc7672bc9d96be9d145baa8125285bce950d85732037f8264",
+      "vertex_count": 9257
+    },
+    {
+      "face_count": 9838,
+      "faces_sha256": "23febe39364e8efe128619ff8878c5e8ff3f848ba17bcbdcb2611d8b3ace5709",
+      "name": "leaf-2163",
+      "raw_f32_hash": "601c42859445d17939ed9b5f2a77c6cb3976f8aa7fc509a4b469efeaf0d05842",
+      "vertex_count": 10250
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3739",
+      "raw_f32_hash": "41b1ba7caee42b01b8448c41930295a69c664ec18fada9fde94000311c3fc501",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3740",
+      "raw_f32_hash": "05ab67becbb0e3a901fc331bfebc26cf238086b0f6438a727e26d7c9ab23664c",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3741",
+      "raw_f32_hash": "3bf59ecfb45016997ac56ca07783a10232cc95ab9ee9ec494c7c5dcdf287d892",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 7814,
+      "faces_sha256": "e18c8baf5fe6bde5937732529824598df4e4cda2719e54c23603c1698cefebd5",
+      "name": "leaf-3742",
+      "raw_f32_hash": "8c86855706a860381a97dc6381005de5827651f14d9228fcb6c9427c70bd653e",
+      "vertex_count": 8136
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3743",
+      "raw_f32_hash": "746395761cfd3fce5b45e3c40ed3e9c83affe0a5009d9964c41fa28522f5cc79",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3744",
+      "raw_f32_hash": "7a830de03dcb1103d384a2f39d2722bab0564fbd6481c9b843ce49b1f94ec814",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3745",
+      "raw_f32_hash": "66e520c5b6eb24c7b86d4d5ed001a79e583ce1e5ebce5fdd93f20b3cb0203e66",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 9754,
+      "faces_sha256": "a6f86b2b27ca52766dca28276ffcbb9d2123e297a8d919421492dc934236ae1f",
+      "name": "leaf-3746",
+      "raw_f32_hash": "e291d7cf555522ea3faf51cb886b14889b39d9f5ba7fabcca35bfd999c43bedd",
+      "vertex_count": 10154
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3747",
+      "raw_f32_hash": "84edae11009255052b76756b27715f65a202a5dfdf33e077b46ba3bfc9d6d65c",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3751",
+      "raw_f32_hash": "958f7e78a00f00df0579a7747ef31c1737947cdd98cb55075fbf621ba98ccecf",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3752",
+      "raw_f32_hash": "7585e2d6fddd1a282464456dc22d9a4fca87e28c57c24e24294efdac62cf302b",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3753",
+      "raw_f32_hash": "6b0ba05ca1dadd07afaa6c0f8ac407678973b70b7b8a5f7514f650ce579052fe",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3754",
+      "raw_f32_hash": "4bab162e2d4dbb16476b6dae69c51b6fde83824e88c98764aa5b741724fa3747",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3755",
+      "raw_f32_hash": "b4f624c23ace928cdf5357bfe556d5587f125a8042c0753de7d938a68bf5f932",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3756",
+      "raw_f32_hash": "2c427a729130e57ab5743afb94256bf8ab92f35409bc56215800c19dcb5cb114",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3757",
+      "raw_f32_hash": "6dfa42a01ee35e97f70b096c1fb1ac4c3e7f2fd211865614786fa3e7c33f2bfe",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3758",
+      "raw_f32_hash": "7cac4adb5332abc1a2cedf17ab1f5a29fa071112371e7f471ede7ac93de274d8",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3759",
+      "raw_f32_hash": "2133f39fe8dab12d7682bf36b8dad996cba8c855fe07f68ead9fd9dc4c3518ab",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3760",
+      "raw_f32_hash": "001fe9e5d56b06c84934116851331b4c3c86d1dc6d72430f1793addd31eccef9",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3761",
+      "raw_f32_hash": "484c7629dc79b31db765784a9ff653782e2a9c48df13684527927b878c372a02",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 984,
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "name": "leaf-3768",
+      "raw_f32_hash": "debbcdeb76aaef4effd70cc0918ea3da794b6fb55b99c5c22d477a25130df5a0",
+      "vertex_count": 1025
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3769",
+      "raw_f32_hash": "391afa1a9d327faaee6b750e3aca9a917ba637e9f15b60c753aa4f011d27a018",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 984,
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "name": "leaf-3770",
+      "raw_f32_hash": "c28693c8f892b5bd54c9df384b9bc5a3ebc95f612f4516f3251c288c15e3c29b",
+      "vertex_count": 1025
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3771",
+      "raw_f32_hash": "cc1ccd63b6925a1e9e3533c9364187dcdee788c92ff406544b3a77a18dffc81b",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3772",
+      "raw_f32_hash": "cea493c58d92b534a21f407c5254e94013b8ffa656a868010ff40db200023e39",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3773",
+      "raw_f32_hash": "8521aa654b4ce1eb872ebf79f184063f235ffb2456331616fe86df975f929aab",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3774",
+      "raw_f32_hash": "109c27b02d97c688570c5c86b3dda3669d27aa5a14749c8f7ff14d107c65eee5",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3777",
+      "raw_f32_hash": "d21e608f9da59ac09dbecbbbcc4e1c9f7fb358bdd9cccdc08da2f4cc375a5898",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3778",
+      "raw_f32_hash": "a2c10e0cba89525d5ee6b8244128e5da063866a34f8ca27f5c593731299fdb39",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3787",
+      "raw_f32_hash": "75ec182d81049e83b3d5afe3f4ceb32bb6ba8031d0584dbc2419637d19749b45",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 984,
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "name": "leaf-3788",
+      "raw_f32_hash": "48573cbf0fc332ab0b7917617c54c54deed7f3d22c75785b64a08725791336fd",
+      "vertex_count": 1025
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3789",
+      "raw_f32_hash": "e94124a362a4378fd10174301ab61bd3771db1329fcc757a37687bafcc44d4f5",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3790",
+      "raw_f32_hash": "f7a3272ec91a66dc5cb667b636f6fe7b87d61b7e5fabcab1e1bf63d95c888ab7",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3791",
+      "raw_f32_hash": "eb7f386e5794b1870b40892f8277792344087dd9c5688139e7ed3e73d67fcf60",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3792",
+      "raw_f32_hash": "914cac5713129d0c82d0444084f4b325c917df3edda4b2d7db7547912afde1e0",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 984,
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "name": "leaf-3793",
+      "raw_f32_hash": "4ef21355653f0a33dd9f9c93401ef3e563d3b99545fdd64ece268a22a1bdea90",
+      "vertex_count": 1025
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3794",
+      "raw_f32_hash": "7420cead376919dba960c1799bd7f15ef0d3e00334b24b89233ded2a72eea765",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3795",
+      "raw_f32_hash": "536bb8508f6690936adb1333259e96f809f4f89f80b36cca1ff879f7fd5ebf99",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3796",
+      "raw_f32_hash": "d033ce619653bcec160d651b379a043e09f0b8ef396f0fb0612db2909a006025",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3797",
+      "raw_f32_hash": "dfbaa3479348064ce359366754375241950ff8b0f329a5a86b81902647339479",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3798",
+      "raw_f32_hash": "65e1e665830f6cb93f1ee0c080aeb1f8cd43942cdde3c1385d44e11419a4f406",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3799",
+      "raw_f32_hash": "0452ffc35e0d86ed0a66ffe97d227383d4375e0c0159468dd6d31ca9c3427e2b",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3800",
+      "raw_f32_hash": "b3d8c8e4a5c042d687b6d331621b9b0497e474a484c0c99c2d730c8a4ad7d2a2",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3802",
+      "raw_f32_hash": "42ed2cf03ab3b0f0bf65472c153a1cc1fe7c77f00520dc3ba64b9f7ec4bb7907",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3803",
+      "raw_f32_hash": "afff801800e81a79991efa743f50484241c6d4ce30a9fc834c73652d3945268a",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3804",
+      "raw_f32_hash": "b76f2870de500bcb8906d5fa10cdbafbf960e57541b4b43e6b5fef8fde377fdf",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3805",
+      "raw_f32_hash": "6192da9d6919c7550c31e524158414eeb189d2aa0d6185465d30ffd873d68455",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 956,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "name": "leaf-3806",
+      "raw_f32_hash": "bd00d2620b7af9319cb24fb4a4b69e22f41072b60ce05c271a96f2aac2710b43",
+      "vertex_count": 993
+    },
+    {
+      "face_count": 1012,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "name": "leaf-3807",
+      "raw_f32_hash": "e201b8930237f77edeb80148c5957af133a185b63a84db8f99d5bf4d9dd6ef9a",
+      "vertex_count": 1057
+    },
+    {
+      "face_count": 984,
+      "faces_sha256": "bbb2605ed26d1f3142c4540eeea3f8543c1bcaf7b1d65446df6e28bbe4bd5088",
+      "name": "leaf-3808",
+      "raw_f32_hash": "f3a9ffc8b7472cc2dbd48457706cc318c978f117e4472ea23223590222ebba76",
+      "vertex_count": 1025
+    },
+    {
+      "face_count": 3050,
+      "faces_sha256": "c157ddda4b76151389b36fa0283b7792535403b87bbff8c903d4f28cabc4f56e",
+      "name": "main-meristem",
+      "raw_f32_hash": "ac8a0327aa69942da7e1db8ecbe612711855f0075c98270cd9bdd5996b22adf4",
+      "vertex_count": 3169
+    }
+  ],
+  "actual_cap_shift": [
+    -0.003244997873361646,
+    -0.0025142129006721684,
+    -0.03057985410477672
+  ],
+  "actual_faces_sha256": "b7153c70f11090ff98615be2abd964c14aa4178c94bca142274b5b376773c08e",
+  "actual_original_actors": 55,
+  "actual_raw_sha256": "4b0769210e478e1d959bc0924f046a0c1587f78f6241c728a4aed9a85e3c9638",
+  "audit_sha256": "302e60d03292380f5d0fdb87fba3beb349b104b5e889a002b970c7171057491f",
+  "native_acceptance": false,
+  "pass_compose": true,
+  "prior_local_sha256": "256cd5b6425fb00dcfa14f11c793347e8cd887b55b1a3a4c779ea471e179a59c",
+  "scope": "Actual Cam peer-limited main leader new physical source, qualified five alternate leaves, true new tiny pioneer seat and rigid original apex. Independent full 56 original actor and exact wood source hash proof. Native/visual not accepted.",
+  "source_sha256": "51f8cb26eac410450f2f17111114961b5a39f1897e69b5ec27f884be9f7a25bf"
+}

@@ -1,0 +1,113 @@
+{
+  "actual_changed_faces": 84,
+  "actual_changed_vertices": 32,
+  "actual_faces_sha256": "ced79c5a8519e623c4fc750ea5fab275e59c64fa0929b6187070749f388f9988",
+  "actual_raw_sha256": "ad9203946492e38b0696957ab179bcc8064dc7c3d92390130dc356f92d5acd63",
+  "actual_sections": [
+    {
+      "actual_dose_m": 0.002254405047218067,
+      "actual_new_grade_max_m": 0.0020075124705184032,
+      "actual_new_grade_min_m": -0.0008663339280297702,
+      "actual_new_positive": 11,
+      "actual_original_grade_max_m": 0.0042619175177364705,
+      "actual_original_grade_min_m": 0.0013880711191882967,
+      "actual_original_local_radius_m": 0.0034683154572585644,
+      "actual_original_positive": 16,
+      "axis": 2,
+      "ids": [
+        4619,
+        4620,
+        4621,
+        4622,
+        4623,
+        4624,
+        4625,
+        4626,
+        4627,
+        4628,
+        4629,
+        4630,
+        4631,
+        4632,
+        4633,
+        4634
+      ],
+      "same_section_exact": true
+    },
+    {
+      "actual_dose_m": 0.003710396577003668,
+      "actual_new_grade_max_m": 0.004146723131620971,
+      "actual_new_grade_min_m": -0.001564389756961462,
+      "actual_new_positive": 11,
+      "actual_original_grade_max_m": 0.007857119708624639,
+      "actual_original_grade_min_m": 0.002146006820042206,
+      "actual_original_local_radius_m": 0.006569247113351294,
+      "actual_original_positive": 16,
+      "axis": 3,
+      "ids": [
+        4907,
+        4908,
+        4909,
+        4910,
+        4911,
+        4912,
+        4913,
+        4914,
+        4915,
+        4916,
+        4917,
+        4918,
+        4919,
+        4920,
+        4921,
+        4922
+      ],
+      "same_section_exact": true
+    }
+  ],
+  "actual_unchanged_faces": 35805,
+  "audit_sha256": "451ab305059a5c7193b24239b466a12c94c75c40cb13a197a318a7aa0afa2b4b",
+  "checks": [
+    {
+      "changed_normal_flips": 0,
+      "diagonal": 0,
+      "new": {
+        "outside_face_contact_ids": [],
+        "outside_pair_tests": 299,
+        "self_contacts": 0,
+        "self_pair_tests": 1075
+      },
+      "new_outside_count": 0,
+      "old": {
+        "outside_face_contact_ids": [],
+        "outside_pair_tests": 317,
+        "self_contacts": 0,
+        "self_pair_tests": 1092
+      },
+      "pass_local": true
+    },
+    {
+      "changed_normal_flips": 0,
+      "diagonal": 1,
+      "new": {
+        "outside_face_contact_ids": [],
+        "outside_pair_tests": 331,
+        "self_contacts": 0,
+        "self_pair_tests": 1093
+      },
+      "new_outside_count": 0,
+      "old": {
+        "outside_face_contact_ids": [],
+        "outside_pair_tests": 339,
+        "self_contacts": 0,
+        "self_pair_tests": 1105
+      },
+      "pass_local": true
+    }
+  ],
+  "native_acceptance": false,
+  "pass_local": true,
+  "prior_sha256": "cd82f024e0820a08da671f402ed1a291316934267450761796cdba114d8180f4",
+  "scope": "actual whole root2/3 ring sections translated into grade, exact cross-section preserved; compact original bole aperture and all other source fixed; local only",
+  "source_sha256": "8dc081b4e9ecff01f0ba5f36408f4aca551feb6b7c3d6c395cddbb9bf150e0d6"
+}
