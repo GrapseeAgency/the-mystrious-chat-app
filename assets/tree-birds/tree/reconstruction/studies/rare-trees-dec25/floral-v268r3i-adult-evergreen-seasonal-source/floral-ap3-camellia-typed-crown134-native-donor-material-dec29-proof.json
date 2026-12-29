@@ -1,0 +1,4843 @@
+{
+  "actual_actors": [
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 10346,
+          "float64_sha256": "6b2d1c0250fda186d1f02a6218eb94bda6bf14c36b583e8d80c3e8aac46d5ca6",
+          "native_float32_sha256": "b44cbdf1427c54d31e7a5dde4f2d691571366ae8c4fa42e75d9093015cd6336b"
+        },
+        "cam_leaf_uv": {
+          "count": 10346,
+          "float64_sha256": "9810754d9bc9674da85db22aa00d541a70cc08aacca8fc069365c8f711bd46d4",
+          "native_float32_sha256": "1c1bb5137f089450def3ae36d71f74aaae7af9efd4103269dc4da12935461b37"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.23055555555555557,
+        0.2722222222222222,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_dark",
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein",
+        "twig_cam"
+      ],
+      "actual_original_blade_count": 10,
+      "actual_source_material_names_sha256": "b2f179e79cad342ac0b76674de6fa40d580201044c415facb7574d347536d699",
+      "actual_source_scale": 0.6737777777777778,
+      "faces_sha256": "b3aa57ee94b3812f778feefaf1036f0c9a6696281e2a5f9e53bb8c0b03d572cb",
+      "kind": "foliage",
+      "name": "leaf-2",
+      "original_axis": 11,
+      "original_birth": 166,
+      "original_site": 2,
+      "original_station": 1.0,
+      "world_sha256": "0cf6d7ac03a55fccba457f5fffe254f192b2c959b6df8d9a2ce509aece419954"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "c4f0ef344f1c73c4beea5819517907aaae2aae070478e269394412da7d319275",
+          "native_float32_sha256": "0ce150f4edd8648e01146c28b73e06914e90179acbb8174deb0cc7bc8e52f601"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "22ed29a82e0c684b53d0bc22d43210868c71647e6e8421bc4186143de9105698",
+          "native_float32_sha256": "7255d17c354b318798c36806621fd820863d33cce8a3a09f48ab9deb03253e3f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.20277777777777778,
+        0.24444444444444444,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2189",
+      "original_axis": 10,
+      "original_birth": 146,
+      "original_site": 2189,
+      "original_station": 0.25,
+      "world_sha256": "c454a50b1ca2c0e2c58c11eb22320764da9fd75c8300c057ce397877cbaaa078"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "48cea5d2cde6dfccb8029263382a16466a23c674e8873975a833683c86fafce5",
+          "native_float32_sha256": "bc501c95c9f2c0d114937dc7f383c9b68f946bc1748cc7210f02155d41fb033e"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "d977f278bab26a9925b2323b5a78c6d8fa0cba51bd65ddc23b82bc065ece2441",
+          "native_float32_sha256": "58c2d7928c31719d1b95edebf8a1fa76a70dcf18492985f56a6bc8eb52f77b9a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.20694444444444443,
+        0.24861111111111112,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2190",
+      "original_axis": 10,
+      "original_birth": 149,
+      "original_site": 2190,
+      "original_station": 0.45,
+      "world_sha256": "649f79641253eec0ba31b012610659cb4f8e4cbe941d74bacc0a3e8cf4d606ea"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "0c17b46f65994ee9addf01fdcff3d47146163698322970c000101323f087a4a2",
+          "native_float32_sha256": "25b9f9777a59ab1bf39e90f0f659c8e674093d0bb5fcfb0f8532238ca07d22ee"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "34e723faf5751b1d6ecf02d277dc98abef67ab9a4fa9b4cc8ddb0cc742edfe7e",
+          "native_float32_sha256": "7a79d0808546340a1712fbc4731b21cf0bde3415dc43aa848a6df112be94c77a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2111111111111111,
+        0.25277777777777777,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2191",
+      "original_axis": 10,
+      "original_birth": 152,
+      "original_site": 2191,
+      "original_station": 0.65,
+      "world_sha256": "b59eba80802aba5bea378bb2ca22ef4eb7f6a28c7ae68c31852b2842990520f7"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "2e953d868cb411c3341705b5e1150f866985739588e8c6d231ecc2d9a3906ccc",
+          "native_float32_sha256": "33280c90f44fd94ae08712164488a0351c1fd73f74af60055aaa66043be36600"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "68cab7b6144957262de5ccce00577293a9d9423125a42d13db3303371c8e905d",
+          "native_float32_sha256": "d3827294923d179e2d6e451597060545de82284f4404e726353e25f1f867094f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2152777777777778,
+        0.2569444444444444,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "a79bc003487848e84cf3a84c91d1bdde6015436f79672461497157c143b4af4b",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2192",
+      "original_axis": 10,
+      "original_birth": 155,
+      "original_site": 2192,
+      "original_station": 0.85,
+      "world_sha256": "b6ba8c13b37f7d4e6a9bd0e9e319b712596f8da7aa0cf519060c5efd4113378d"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e25686da6fd819f3fecaef5d9b9aa72175ce375ae7b19456314413cae809a128",
+          "native_float32_sha256": "d8d7392f175ca466c59fda5d76fa0ef02a9facf06d743d8f91a19ac5431f42b4"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "dcb0d27182ef20e4698b776b95873abcb2e5628f57bb02f45ad2235e0db1914f",
+          "native_float32_sha256": "09088e9f868fc36fd098c4ef361e4ad60b8bbd62441e89ba7cdce53522d7ed6b"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.21805555555555556,
+        0.25972222222222224,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2193",
+      "original_axis": 12,
+      "original_birth": 157,
+      "original_site": 2193,
+      "original_station": 0.38,
+      "world_sha256": "b4253a1409801febc989a829c5153c6cd992235e96cec155915569c8915e08e1"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "78fcb8dcc0019376772791e6ad0e781dd12a32612d98748f796ce0753344d0f7",
+          "native_float32_sha256": "65d6a066e552c5130940a582d84a6030ca704fe5593c7d557b3dce09a2d702f5"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "14262f8dcd897f1dfdc190a6bf4cac3e55398c555f936a0cabd6e0e4c2c90ee4",
+          "native_float32_sha256": "4d74cadba27d8ca8153d726c3a505e508a9e3ec5aedb4728f5d74b603787e61c"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.22083333333333333,
+        0.2625,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "e78b211749f7d6b886b549aeee073d352d1e4923883b45fb2b051f8488cf3457",
+      "actual_source_scale": 0.98336,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2194",
+      "original_axis": 12,
+      "original_birth": 159,
+      "original_site": 2194,
+      "original_station": 0.59,
+      "world_sha256": "9aee591fa61711f77e33e58426467acef3a2a846adaa690c1742e30f43252e45"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "88136d636d085b1f72484e70f42c78b2341de2c1689db59ee91cb0f078dce282",
+          "native_float32_sha256": "8755e9772c7841b1b5d2ab0d57ac03eb68c3faa4778ef15e296668d1f43be7b9"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "bbff04f7e30e01d8a048613cda4922b0d41482d3b55c56d2493e33acac26bf71",
+          "native_float32_sha256": "9599cd6d2201688a2dc88a258691e56c057dbc5e7604e379e2e22a5040e8148a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.22361111111111112,
+        0.2652777777777778,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_dark",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "7afba41bfa4dde4abc853043179488592327dcbd35fb1253de944c365ff07cf3",
+      "actual_source_scale": 0.95008,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2195",
+      "original_axis": 12,
+      "original_birth": 161,
+      "original_site": 2195,
+      "original_station": 0.8,
+      "world_sha256": "48b6754242bfd4dcd7aa6cb96d553b1020552126ccd89c31c302a62fa0882ac7"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "0c17b46f65994ee9addf01fdcff3d47146163698322970c000101323f087a4a2",
+          "native_float32_sha256": "25b9f9777a59ab1bf39e90f0f659c8e674093d0bb5fcfb0f8532238ca07d22ee"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "34e723faf5751b1d6ecf02d277dc98abef67ab9a4fa9b4cc8ddb0cc742edfe7e",
+          "native_float32_sha256": "7a79d0808546340a1712fbc4731b21cf0bde3415dc43aa848a6df112be94c77a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2263888888888889,
+        0.26805555555555555,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 0.8670222222222222,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2196",
+      "original_axis": 12,
+      "original_birth": 163,
+      "original_site": 2196,
+      "original_station": 0.95,
+      "world_sha256": "2af01c01001bdc8eb3be641aef014aa7edf7ebabe99cfedf22688efa3b19ef77"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "88136d636d085b1f72484e70f42c78b2341de2c1689db59ee91cb0f078dce282",
+          "native_float32_sha256": "8755e9772c7841b1b5d2ab0d57ac03eb68c3faa4778ef15e296668d1f43be7b9"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "bbff04f7e30e01d8a048613cda4922b0d41482d3b55c56d2493e33acac26bf71",
+          "native_float32_sha256": "9599cd6d2201688a2dc88a258691e56c057dbc5e7604e379e2e22a5040e8148a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2222222222222222,
+        0.2638888888888889,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_dark",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "7afba41bfa4dde4abc853043179488592327dcbd35fb1253de944c365ff07cf3",
+      "actual_source_scale": 0.96672,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2197",
+      "original_axis": 19,
+      "original_birth": 160,
+      "original_site": 2197,
+      "original_station": 0.38,
+      "world_sha256": "4aef3354876c6a1ec53091423e1890ce4b1cb5d2856881557690985d46b38943"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e25686da6fd819f3fecaef5d9b9aa72175ce375ae7b19456314413cae809a128",
+          "native_float32_sha256": "d8d7392f175ca466c59fda5d76fa0ef02a9facf06d743d8f91a19ac5431f42b4"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "dcb0d27182ef20e4698b776b95873abcb2e5628f57bb02f45ad2235e0db1914f",
+          "native_float32_sha256": "09088e9f868fc36fd098c4ef361e4ad60b8bbd62441e89ba7cdce53522d7ed6b"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.225,
+        0.26666666666666666,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.9085511111111111,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2198",
+      "original_axis": 19,
+      "original_birth": 162,
+      "original_site": 2198,
+      "original_station": 0.59,
+      "world_sha256": "7849e9d963da1adf78e255a8b4e5a9027c92b44d3ea2efe67337982abc62cbbb"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "c4f0ef344f1c73c4beea5819517907aaae2aae070478e269394412da7d319275",
+          "native_float32_sha256": "0ce150f4edd8648e01146c28b73e06914e90179acbb8174deb0cc7bc8e52f601"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "22ed29a82e0c684b53d0bc22d43210868c71647e6e8421bc4186143de9105698",
+          "native_float32_sha256": "7255d17c354b318798c36806621fd820863d33cce8a3a09f48ab9deb03253e3f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.22777777777777777,
+        0.26944444444444443,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 0.8254933333333334,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2199",
+      "original_axis": 19,
+      "original_birth": 164,
+      "original_site": 2199,
+      "original_station": 0.8,
+      "world_sha256": "166e40dbbdd01d4dcebc9f3a8e79919470398e9cbc62f15244dad4642e6ba572"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "c4f0ef344f1c73c4beea5819517907aaae2aae070478e269394412da7d319275",
+          "native_float32_sha256": "0ce150f4edd8648e01146c28b73e06914e90179acbb8174deb0cc7bc8e52f601"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "22ed29a82e0c684b53d0bc22d43210868c71647e6e8421bc4186143de9105698",
+          "native_float32_sha256": "7255d17c354b318798c36806621fd820863d33cce8a3a09f48ab9deb03253e3f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.23055555555555557,
+        0.2722222222222222,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 0.7390222222222222,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2200",
+      "original_axis": 19,
+      "original_birth": 166,
+      "original_site": 2200,
+      "original_station": 0.95,
+      "world_sha256": "7f2865e56f51266784eab8a9b21459edaa4cc47e089e4da9ffdefdb734744e74"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "c4f0ef344f1c73c4beea5819517907aaae2aae070478e269394412da7d319275",
+          "native_float32_sha256": "0ce150f4edd8648e01146c28b73e06914e90179acbb8174deb0cc7bc8e52f601"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "22ed29a82e0c684b53d0bc22d43210868c71647e6e8421bc4186143de9105698",
+          "native_float32_sha256": "7255d17c354b318798c36806621fd820863d33cce8a3a09f48ab9deb03253e3f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.22777777777777777,
+        0.26944444444444443,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 0.8254933333333334,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2201",
+      "original_axis": 26,
+      "original_birth": 164,
+      "original_site": 2201,
+      "original_station": 0.38,
+      "world_sha256": "0a4de92a1e5229979eb3b83cefdbc9b9a9d7eddd5aa9627d59e803fb43c0bd92"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "2e953d868cb411c3341705b5e1150f866985739588e8c6d231ecc2d9a3906ccc",
+          "native_float32_sha256": "33280c90f44fd94ae08712164488a0351c1fd73f74af60055aaa66043be36600"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "68cab7b6144957262de5ccce00577293a9d9423125a42d13db3303371c8e905d",
+          "native_float32_sha256": "d3827294923d179e2d6e451597060545de82284f4404e726353e25f1f867094f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.23055555555555557,
+        0.2722222222222222,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "a79bc003487848e84cf3a84c91d1bdde6015436f79672461497157c143b4af4b",
+      "actual_source_scale": 0.7390222222222222,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2202",
+      "original_axis": 26,
+      "original_birth": 166,
+      "original_site": 2202,
+      "original_station": 0.59,
+      "world_sha256": "4166ea1095b7ea003fbdd8507eefb260e94acb51fded4282cd7f982dcae122f7"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "48cea5d2cde6dfccb8029263382a16466a23c674e8873975a833683c86fafce5",
+          "native_float32_sha256": "bc501c95c9f2c0d114937dc7f383c9b68f946bc1748cc7210f02155d41fb033e"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "d977f278bab26a9925b2323b5a78c6d8fa0cba51bd65ddc23b82bc065ece2441",
+          "native_float32_sha256": "58c2d7928c31719d1b95edebf8a1fa76a70dcf18492985f56a6bc8eb52f77b9a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.23333333333333334,
+        0.275,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 0.6491377777777778,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2203",
+      "original_axis": 26,
+      "original_birth": 168,
+      "original_site": 2203,
+      "original_station": 0.8,
+      "world_sha256": "882349b806c9943c6f51a5189cf25eecb9f18066a16b9dc2855593647500ee13"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "2e953d868cb411c3341705b5e1150f866985739588e8c6d231ecc2d9a3906ccc",
+          "native_float32_sha256": "33280c90f44fd94ae08712164488a0351c1fd73f74af60055aaa66043be36600"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "68cab7b6144957262de5ccce00577293a9d9423125a42d13db3303371c8e905d",
+          "native_float32_sha256": "d3827294923d179e2d6e451597060545de82284f4404e726353e25f1f867094f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2361111111111111,
+        0.2777777777777778,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "a79bc003487848e84cf3a84c91d1bdde6015436f79672461497157c143b4af4b",
+      "actual_source_scale": 0.5831466666666667,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2204",
+      "original_axis": 26,
+      "original_birth": 170,
+      "original_site": 2204,
+      "original_station": 0.95,
+      "world_sha256": "1470d2b0aee7b433bcc2781393d4363960f87d9009d32192a005ad95eaf08a71"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "c4f0ef344f1c73c4beea5819517907aaae2aae070478e269394412da7d319275",
+          "native_float32_sha256": "0ce150f4edd8648e01146c28b73e06914e90179acbb8174deb0cc7bc8e52f601"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "22ed29a82e0c684b53d0bc22d43210868c71647e6e8421bc4186143de9105698",
+          "native_float32_sha256": "7255d17c354b318798c36806621fd820863d33cce8a3a09f48ab9deb03253e3f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.23194444444444445,
+        0.27361111111111114,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 0.69408,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2205",
+      "original_axis": 33,
+      "original_birth": 167,
+      "original_site": 2205,
+      "original_station": 0.38,
+      "world_sha256": "b6bbe32c6ee5aa31bbc164c844d14d2f40e987a01446cbcb4c314f05eb217ed7"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "78fcb8dcc0019376772791e6ad0e781dd12a32612d98748f796ce0753344d0f7",
+          "native_float32_sha256": "65d6a066e552c5130940a582d84a6030ca704fe5593c7d557b3dce09a2d702f5"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "14262f8dcd897f1dfdc190a6bf4cac3e55398c555f936a0cabd6e0e4c2c90ee4",
+          "native_float32_sha256": "4d74cadba27d8ca8153d726c3a505e508a9e3ec5aedb4728f5d74b603787e61c"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.23472222222222222,
+        0.2763888888888889,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "e78b211749f7d6b886b549aeee073d352d1e4923883b45fb2b051f8488cf3457",
+      "actual_source_scale": 0.6041955555555556,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2206",
+      "original_axis": 33,
+      "original_birth": 169,
+      "original_site": 2206,
+      "original_station": 0.59,
+      "world_sha256": "14b615ce9ab0faaf95ea0b670e8a485eafa25bd5905a7213d46d5a3962f4e48e"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "78fcb8dcc0019376772791e6ad0e781dd12a32612d98748f796ce0753344d0f7",
+          "native_float32_sha256": "65d6a066e552c5130940a582d84a6030ca704fe5593c7d557b3dce09a2d702f5"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "14262f8dcd897f1dfdc190a6bf4cac3e55398c555f936a0cabd6e0e4c2c90ee4",
+          "native_float32_sha256": "4d74cadba27d8ca8153d726c3a505e508a9e3ec5aedb4728f5d74b603787e61c"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2375,
+        0.2791666666666667,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "e78b211749f7d6b886b549aeee073d352d1e4923883b45fb2b051f8488cf3457",
+      "actual_source_scale": 0.5620977777777778,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2207",
+      "original_axis": 33,
+      "original_birth": 171,
+      "original_site": 2207,
+      "original_station": 0.8,
+      "world_sha256": "fbb868346234b92921f8b632fcdf7a025ae2a181338278160e2838c373380234"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e6d6fb568ac39a0d13424d5f3cfd7feb8a37402c1df738688881ae25111d4b02",
+          "native_float32_sha256": "809581f021dad560d92ecf89daf8975ec7e39be3ba576be114679528357d0c9c"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "6dc126d18f95623409d1d416a9ae76fdfd1c61f8b412812869caf07a615a472b",
+          "native_float32_sha256": "1ecc64f7651e69c8222b44482535f44eca140d40fc6b2f07ee49a0ddbad399dd"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24027777777777778,
+        0.28194444444444444,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.52,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2208",
+      "original_axis": 33,
+      "original_birth": 173,
+      "original_site": 2208,
+      "original_station": 0.95,
+      "world_sha256": "9805287b0b0d72590b739d025706d1fa6adf9e4e547a3b10722a396ce71fadfd"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 8104,
+          "float64_sha256": "9689a8d34d90ca9bc388902aeed63770d603eb601534521f430644e196c089bf",
+          "native_float32_sha256": "60f988a03ba01e89765cfb1a8ecb66db9923ea71b0a0dc0693e5d2424cbb3f4b"
+        },
+        "cam_leaf_uv": {
+          "count": 8104,
+          "float64_sha256": "fc99c75c7ab81d7907e0f83f29a1aa855a6fbfc43e0d0e0593a21c09776f407c",
+          "native_float32_sha256": "178dbcea2c193ec76b3ff3ae30ad6e85953ca652ef21aebb2378588b7d76e440"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24027777777777778,
+        0.28194444444444444,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_dark",
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein",
+        "twig_cam"
+      ],
+      "actual_original_blade_count": 8,
+      "actual_source_material_names_sha256": "a99356346fc52277c67750f365a93fb340129398501c71407ca97a556307024c",
+      "actual_source_scale": 0.4,
+      "faces_sha256": "e18c8baf5fe6bde5937732529824598df4e4cda2719e54c23603c1698cefebd5",
+      "kind": "foliage",
+      "name": "leaf-27",
+      "original_axis": 41,
+      "original_birth": 173,
+      "original_site": 27,
+      "original_station": 1.0,
+      "world_sha256": "fc6c6fbbc8a05f74c704d19a769e34190a4b74fc10691d0fa466d217d00cd2c9"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e25686da6fd819f3fecaef5d9b9aa72175ce375ae7b19456314413cae809a128",
+          "native_float32_sha256": "d8d7392f175ca466c59fda5d76fa0ef02a9facf06d743d8f91a19ac5431f42b4"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "dcb0d27182ef20e4698b776b95873abcb2e5628f57bb02f45ad2235e0db1914f",
+          "native_float32_sha256": "09088e9f868fc36fd098c4ef361e4ad60b8bbd62441e89ba7cdce53522d7ed6b"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2125,
+        0.25416666666666665,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2209",
+      "original_axis": 40,
+      "original_birth": 153,
+      "original_site": 2209,
+      "original_station": 0.25,
+      "world_sha256": "386ad826a54a026137a294340cde5c538271e90b876a7150310ceaf94eaea521"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e6d6fb568ac39a0d13424d5f3cfd7feb8a37402c1df738688881ae25111d4b02",
+          "native_float32_sha256": "809581f021dad560d92ecf89daf8975ec7e39be3ba576be114679528357d0c9c"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "6dc126d18f95623409d1d416a9ae76fdfd1c61f8b412812869caf07a615a472b",
+          "native_float32_sha256": "1ecc64f7651e69c8222b44482535f44eca140d40fc6b2f07ee49a0ddbad399dd"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.21666666666666667,
+        0.25833333333333336,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2210",
+      "original_axis": 40,
+      "original_birth": 156,
+      "original_site": 2210,
+      "original_station": 0.45,
+      "world_sha256": "5106d553667fc456d69ab0224a91e9af60ead809791059f1bf88970ea0e14675"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e6d6fb568ac39a0d13424d5f3cfd7feb8a37402c1df738688881ae25111d4b02",
+          "native_float32_sha256": "809581f021dad560d92ecf89daf8975ec7e39be3ba576be114679528357d0c9c"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "6dc126d18f95623409d1d416a9ae76fdfd1c61f8b412812869caf07a615a472b",
+          "native_float32_sha256": "1ecc64f7651e69c8222b44482535f44eca140d40fc6b2f07ee49a0ddbad399dd"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.22083333333333333,
+        0.2625,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.98336,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2211",
+      "original_axis": 40,
+      "original_birth": 159,
+      "original_site": 2211,
+      "original_station": 0.65,
+      "world_sha256": "80e932f7ca503e57602b06c52f9c5a1a0c7e3ceabbff8b13cc426fc3374097ea"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "c4f0ef344f1c73c4beea5819517907aaae2aae070478e269394412da7d319275",
+          "native_float32_sha256": "0ce150f4edd8648e01146c28b73e06914e90179acbb8174deb0cc7bc8e52f601"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "22ed29a82e0c684b53d0bc22d43210868c71647e6e8421bc4186143de9105698",
+          "native_float32_sha256": "7255d17c354b318798c36806621fd820863d33cce8a3a09f48ab9deb03253e3f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.225,
+        0.26666666666666666,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 0.9085511111111111,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2212",
+      "original_axis": 40,
+      "original_birth": 162,
+      "original_site": 2212,
+      "original_station": 0.85,
+      "world_sha256": "eabc3112446b9ee7949c54436991c9c1c498ab39ab2ac31c4ea62804d3dbe589"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "0c17b46f65994ee9addf01fdcff3d47146163698322970c000101323f087a4a2",
+          "native_float32_sha256": "25b9f9777a59ab1bf39e90f0f659c8e674093d0bb5fcfb0f8532238ca07d22ee"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "34e723faf5751b1d6ecf02d277dc98abef67ab9a4fa9b4cc8ddb0cc742edfe7e",
+          "native_float32_sha256": "7a79d0808546340a1712fbc4731b21cf0bde3415dc43aa848a6df112be94c77a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.22777777777777777,
+        0.26944444444444443,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 0.8254933333333334,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2213",
+      "original_axis": 42,
+      "original_birth": 164,
+      "original_site": 2213,
+      "original_station": 0.38,
+      "world_sha256": "68626f4926d3a648dc14cf032511c70b51bc6faa888d872220b8e1701750e310"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "0c17b46f65994ee9addf01fdcff3d47146163698322970c000101323f087a4a2",
+          "native_float32_sha256": "25b9f9777a59ab1bf39e90f0f659c8e674093d0bb5fcfb0f8532238ca07d22ee"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "34e723faf5751b1d6ecf02d277dc98abef67ab9a4fa9b4cc8ddb0cc742edfe7e",
+          "native_float32_sha256": "7a79d0808546340a1712fbc4731b21cf0bde3415dc43aa848a6df112be94c77a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.23055555555555557,
+        0.2722222222222222,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 0.7390222222222222,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2214",
+      "original_axis": 42,
+      "original_birth": 166,
+      "original_site": 2214,
+      "original_station": 0.59,
+      "world_sha256": "980345aa8664055d3442cb2cc9917bc2ae6840fd822d312a6d9c95d6ca1f10fb"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e25686da6fd819f3fecaef5d9b9aa72175ce375ae7b19456314413cae809a128",
+          "native_float32_sha256": "d8d7392f175ca466c59fda5d76fa0ef02a9facf06d743d8f91a19ac5431f42b4"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "dcb0d27182ef20e4698b776b95873abcb2e5628f57bb02f45ad2235e0db1914f",
+          "native_float32_sha256": "09088e9f868fc36fd098c4ef361e4ad60b8bbd62441e89ba7cdce53522d7ed6b"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.23333333333333334,
+        0.275,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.6491377777777778,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2215",
+      "original_axis": 42,
+      "original_birth": 168,
+      "original_site": 2215,
+      "original_station": 0.8,
+      "world_sha256": "836157d203bf136a3b08dadbdf5d0478df96eaeffae59d92d8b6e5000a35a57e"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "78fcb8dcc0019376772791e6ad0e781dd12a32612d98748f796ce0753344d0f7",
+          "native_float32_sha256": "65d6a066e552c5130940a582d84a6030ca704fe5593c7d557b3dce09a2d702f5"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "14262f8dcd897f1dfdc190a6bf4cac3e55398c555f936a0cabd6e0e4c2c90ee4",
+          "native_float32_sha256": "4d74cadba27d8ca8153d726c3a505e508a9e3ec5aedb4728f5d74b603787e61c"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2361111111111111,
+        0.2777777777777778,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "e78b211749f7d6b886b549aeee073d352d1e4923883b45fb2b051f8488cf3457",
+      "actual_source_scale": 0.5831466666666667,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2216",
+      "original_axis": 42,
+      "original_birth": 170,
+      "original_site": 2216,
+      "original_station": 0.95,
+      "world_sha256": "c375e4cb488e8f0abbde6bd94886ab4c70f9b2739f6ce0b915aab5b5599e849c"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "78fcb8dcc0019376772791e6ad0e781dd12a32612d98748f796ce0753344d0f7",
+          "native_float32_sha256": "65d6a066e552c5130940a582d84a6030ca704fe5593c7d557b3dce09a2d702f5"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "14262f8dcd897f1dfdc190a6bf4cac3e55398c555f936a0cabd6e0e4c2c90ee4",
+          "native_float32_sha256": "4d74cadba27d8ca8153d726c3a505e508a9e3ec5aedb4728f5d74b603787e61c"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.23333333333333334,
+        0.275,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "e78b211749f7d6b886b549aeee073d352d1e4923883b45fb2b051f8488cf3457",
+      "actual_source_scale": 0.6491377777777778,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2217",
+      "original_axis": 49,
+      "original_birth": 168,
+      "original_site": 2217,
+      "original_station": 0.38,
+      "world_sha256": "352ed3f754fbd359b95308ded6ab04d23212e7d425e44a58f8e431457a954a25"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "2e953d868cb411c3341705b5e1150f866985739588e8c6d231ecc2d9a3906ccc",
+          "native_float32_sha256": "33280c90f44fd94ae08712164488a0351c1fd73f74af60055aaa66043be36600"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "68cab7b6144957262de5ccce00577293a9d9423125a42d13db3303371c8e905d",
+          "native_float32_sha256": "d3827294923d179e2d6e451597060545de82284f4404e726353e25f1f867094f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2361111111111111,
+        0.2777777777777778,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "a79bc003487848e84cf3a84c91d1bdde6015436f79672461497157c143b4af4b",
+      "actual_source_scale": 0.5831466666666667,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2218",
+      "original_axis": 49,
+      "original_birth": 170,
+      "original_site": 2218,
+      "original_station": 0.59,
+      "world_sha256": "57da0b55a1661b1eaae88ce0811a2305972a8ed766f3c99360fd54cb0a22cac7"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "2e953d868cb411c3341705b5e1150f866985739588e8c6d231ecc2d9a3906ccc",
+          "native_float32_sha256": "33280c90f44fd94ae08712164488a0351c1fd73f74af60055aaa66043be36600"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "68cab7b6144957262de5ccce00577293a9d9423125a42d13db3303371c8e905d",
+          "native_float32_sha256": "d3827294923d179e2d6e451597060545de82284f4404e726353e25f1f867094f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2388888888888889,
+        0.28055555555555556,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "a79bc003487848e84cf3a84c91d1bdde6015436f79672461497157c143b4af4b",
+      "actual_source_scale": 0.5410488888888889,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2219",
+      "original_axis": 49,
+      "original_birth": 172,
+      "original_site": 2219,
+      "original_station": 0.8,
+      "world_sha256": "efc7c58dd5a1a9666bbf09e657e1247f09c94e912b6e19efe07fb1e1277ce048"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "c4f0ef344f1c73c4beea5819517907aaae2aae070478e269394412da7d319275",
+          "native_float32_sha256": "0ce150f4edd8648e01146c28b73e06914e90179acbb8174deb0cc7bc8e52f601"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "22ed29a82e0c684b53d0bc22d43210868c71647e6e8421bc4186143de9105698",
+          "native_float32_sha256": "7255d17c354b318798c36806621fd820863d33cce8a3a09f48ab9deb03253e3f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24166666666666667,
+        0.2833333333333333,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 0.5026666666666667,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2220",
+      "original_axis": 49,
+      "original_birth": 174,
+      "original_site": 2220,
+      "original_station": 0.95,
+      "world_sha256": "58bafa33df853fc35c29d9cacb2935f6f7d4a75d999ff7f52cbfe57d89ac671b"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "78fcb8dcc0019376772791e6ad0e781dd12a32612d98748f796ce0753344d0f7",
+          "native_float32_sha256": "65d6a066e552c5130940a582d84a6030ca704fe5593c7d557b3dce09a2d702f5"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "14262f8dcd897f1dfdc190a6bf4cac3e55398c555f936a0cabd6e0e4c2c90ee4",
+          "native_float32_sha256": "4d74cadba27d8ca8153d726c3a505e508a9e3ec5aedb4728f5d74b603787e61c"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2375,
+        0.2791666666666667,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "e78b211749f7d6b886b549aeee073d352d1e4923883b45fb2b051f8488cf3457",
+      "actual_source_scale": 0.5620977777777778,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2221",
+      "original_axis": 56,
+      "original_birth": 171,
+      "original_site": 2221,
+      "original_station": 0.38,
+      "world_sha256": "97d7e707f0e5a509efd00c12b8b58fc6b9731a670d893792b8af13889b7cc052"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e25686da6fd819f3fecaef5d9b9aa72175ce375ae7b19456314413cae809a128",
+          "native_float32_sha256": "d8d7392f175ca466c59fda5d76fa0ef02a9facf06d743d8f91a19ac5431f42b4"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "dcb0d27182ef20e4698b776b95873abcb2e5628f57bb02f45ad2235e0db1914f",
+          "native_float32_sha256": "09088e9f868fc36fd098c4ef361e4ad60b8bbd62441e89ba7cdce53522d7ed6b"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24027777777777778,
+        0.28194444444444444,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.52,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2222",
+      "original_axis": 56,
+      "original_birth": 173,
+      "original_site": 2222,
+      "original_station": 0.59,
+      "world_sha256": "7a398dbf21a9ed5030e023a3c54cc73e6100ab5f3d4931d6acd814aa9ce4962c"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "88136d636d085b1f72484e70f42c78b2341de2c1689db59ee91cb0f078dce282",
+          "native_float32_sha256": "8755e9772c7841b1b5d2ab0d57ac03eb68c3faa4778ef15e296668d1f43be7b9"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "bbff04f7e30e01d8a048613cda4922b0d41482d3b55c56d2493e33acac26bf71",
+          "native_float32_sha256": "9599cd6d2201688a2dc88a258691e56c057dbc5e7604e379e2e22a5040e8148a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24305555555555555,
+        0.2847222222222222,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_dark",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "7afba41bfa4dde4abc853043179488592327dcbd35fb1253de944c365ff07cf3",
+      "actual_source_scale": 0.4853333333333334,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2223",
+      "original_axis": 56,
+      "original_birth": 175,
+      "original_site": 2223,
+      "original_station": 0.8,
+      "world_sha256": "84411b3ab1efc3534b17907fd9db6c2266e81fe0aad4c543440a021a807026f2"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "2e953d868cb411c3341705b5e1150f866985739588e8c6d231ecc2d9a3906ccc",
+          "native_float32_sha256": "33280c90f44fd94ae08712164488a0351c1fd73f74af60055aaa66043be36600"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "68cab7b6144957262de5ccce00577293a9d9423125a42d13db3303371c8e905d",
+          "native_float32_sha256": "d3827294923d179e2d6e451597060545de82284f4404e726353e25f1f867094f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24583333333333332,
+        0.2875,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "a79bc003487848e84cf3a84c91d1bdde6015436f79672461497157c143b4af4b",
+      "actual_source_scale": 0.4247407407407408,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2224",
+      "original_axis": 56,
+      "original_birth": 177,
+      "original_site": 2224,
+      "original_station": 0.95,
+      "world_sha256": "7c6cd7493eeef2e0ea3eca0bc18fc839749f3defd80e4f03abfb8ff9064e8984"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "0c17b46f65994ee9addf01fdcff3d47146163698322970c000101323f087a4a2",
+          "native_float32_sha256": "25b9f9777a59ab1bf39e90f0f659c8e674093d0bb5fcfb0f8532238ca07d22ee"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "34e723faf5751b1d6ecf02d277dc98abef67ab9a4fa9b4cc8ddb0cc742edfe7e",
+          "native_float32_sha256": "7a79d0808546340a1712fbc4731b21cf0bde3415dc43aa848a6df112be94c77a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24444444444444444,
+        0.2861111111111111,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 0.4680000000000001,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2225",
+      "original_axis": 63,
+      "original_birth": 176,
+      "original_site": 2225,
+      "original_station": 0.38,
+      "world_sha256": "d3351c78d075c2bca92293f0a26b71aa072f40fa396560bd92499350123db928"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e6d6fb568ac39a0d13424d5f3cfd7feb8a37402c1df738688881ae25111d4b02",
+          "native_float32_sha256": "809581f021dad560d92ecf89daf8975ec7e39be3ba576be114679528357d0c9c"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "6dc126d18f95623409d1d416a9ae76fdfd1c61f8b412812869caf07a615a472b",
+          "native_float32_sha256": "1ecc64f7651e69c8222b44482535f44eca140d40fc6b2f07ee49a0ddbad399dd"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24722222222222223,
+        0.28888888888888886,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.38148148148148153,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2226",
+      "original_axis": 63,
+      "original_birth": 178,
+      "original_site": 2226,
+      "original_station": 0.59,
+      "world_sha256": "e9ed35fcd70f0ef9d58b760c85b68e397e848ba710c44846673b0879a805d5dd"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "48cea5d2cde6dfccb8029263382a16466a23c674e8873975a833683c86fafce5",
+          "native_float32_sha256": "bc501c95c9f2c0d114937dc7f383c9b68f946bc1748cc7210f02155d41fb033e"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "d977f278bab26a9925b2323b5a78c6d8fa0cba51bd65ddc23b82bc065ece2441",
+          "native_float32_sha256": "58c2d7928c31719d1b95edebf8a1fa76a70dcf18492985f56a6bc8eb52f77b9a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25,
+        0.2916666666666667,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 0.294962962962963,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2227",
+      "original_axis": 63,
+      "original_birth": 180,
+      "original_site": 2227,
+      "original_station": 0.8,
+      "world_sha256": "7873ebdf8e691aeca9e526becd5503f2943653d8defc863e0d53eb82377dd474"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "2e953d868cb411c3341705b5e1150f866985739588e8c6d231ecc2d9a3906ccc",
+          "native_float32_sha256": "33280c90f44fd94ae08712164488a0351c1fd73f74af60055aaa66043be36600"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "68cab7b6144957262de5ccce00577293a9d9423125a42d13db3303371c8e905d",
+          "native_float32_sha256": "d3827294923d179e2d6e451597060545de82284f4404e726353e25f1f867094f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25277777777777777,
+        0.29444444444444445,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "a79bc003487848e84cf3a84c91d1bdde6015436f79672461497157c143b4af4b",
+      "actual_source_scale": 0.20133333333333336,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2228",
+      "original_axis": 63,
+      "original_birth": 182,
+      "original_site": 2228,
+      "original_station": 0.95,
+      "world_sha256": "24a4efd10a2f6ae767164bfb7c6b3bd687edd29087e1f2a15148e3124aa4545e"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "c4f0ef344f1c73c4beea5819517907aaae2aae070478e269394412da7d319275",
+          "native_float32_sha256": "0ce150f4edd8648e01146c28b73e06914e90179acbb8174deb0cc7bc8e52f601"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "22ed29a82e0c684b53d0bc22d43210868c71647e6e8421bc4186143de9105698",
+          "native_float32_sha256": "7255d17c354b318798c36806621fd820863d33cce8a3a09f48ab9deb03253e3f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.21944444444444444,
+        0.2611111111111111,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2229",
+      "original_axis": 70,
+      "original_birth": 158,
+      "original_site": 2229,
+      "original_station": 0.25,
+      "world_sha256": "0a7852fa6896bda79ba1622b893efa1472dfaeb0b4a08e8699e7d0728a2c9e16"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e6d6fb568ac39a0d13424d5f3cfd7feb8a37402c1df738688881ae25111d4b02",
+          "native_float32_sha256": "809581f021dad560d92ecf89daf8975ec7e39be3ba576be114679528357d0c9c"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "6dc126d18f95623409d1d416a9ae76fdfd1c61f8b412812869caf07a615a472b",
+          "native_float32_sha256": "1ecc64f7651e69c8222b44482535f44eca140d40fc6b2f07ee49a0ddbad399dd"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.22361111111111112,
+        0.2652777777777778,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.95008,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2230",
+      "original_axis": 70,
+      "original_birth": 161,
+      "original_site": 2230,
+      "original_station": 0.45,
+      "world_sha256": "e751f00ff336bd2004dc7bec84d95ec19c69d494be73e6fdca50f5aea9e9ff24"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "c4f0ef344f1c73c4beea5819517907aaae2aae070478e269394412da7d319275",
+          "native_float32_sha256": "0ce150f4edd8648e01146c28b73e06914e90179acbb8174deb0cc7bc8e52f601"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "22ed29a82e0c684b53d0bc22d43210868c71647e6e8421bc4186143de9105698",
+          "native_float32_sha256": "7255d17c354b318798c36806621fd820863d33cce8a3a09f48ab9deb03253e3f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.22777777777777777,
+        0.26944444444444443,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 0.8254933333333334,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2231",
+      "original_axis": 70,
+      "original_birth": 164,
+      "original_site": 2231,
+      "original_station": 0.65,
+      "world_sha256": "c1430cc0127b389e18ee391c303a2eb6ae26c805b10cefac04c9e7131c7cb907"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e25686da6fd819f3fecaef5d9b9aa72175ce375ae7b19456314413cae809a128",
+          "native_float32_sha256": "d8d7392f175ca466c59fda5d76fa0ef02a9facf06d743d8f91a19ac5431f42b4"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "dcb0d27182ef20e4698b776b95873abcb2e5628f57bb02f45ad2235e0db1914f",
+          "native_float32_sha256": "09088e9f868fc36fd098c4ef361e4ad60b8bbd62441e89ba7cdce53522d7ed6b"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.23194444444444445,
+        0.27361111111111114,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.69408,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2232",
+      "original_axis": 70,
+      "original_birth": 167,
+      "original_site": 2232,
+      "original_station": 0.85,
+      "world_sha256": "28a076a21a9e3c74abf4b402dfb6a527e523bb0528624c9066b19cda17c15854"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e25686da6fd819f3fecaef5d9b9aa72175ce375ae7b19456314413cae809a128",
+          "native_float32_sha256": "d8d7392f175ca466c59fda5d76fa0ef02a9facf06d743d8f91a19ac5431f42b4"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "dcb0d27182ef20e4698b776b95873abcb2e5628f57bb02f45ad2235e0db1914f",
+          "native_float32_sha256": "09088e9f868fc36fd098c4ef361e4ad60b8bbd62441e89ba7cdce53522d7ed6b"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.23472222222222222,
+        0.2763888888888889,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.6041955555555556,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2233",
+      "original_axis": 72,
+      "original_birth": 169,
+      "original_site": 2233,
+      "original_station": 0.38,
+      "world_sha256": "8aa09263eaa83b3227716c0c5323d763d44866b1f5cb5b1888834c5075f581ef"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "2e953d868cb411c3341705b5e1150f866985739588e8c6d231ecc2d9a3906ccc",
+          "native_float32_sha256": "33280c90f44fd94ae08712164488a0351c1fd73f74af60055aaa66043be36600"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "68cab7b6144957262de5ccce00577293a9d9423125a42d13db3303371c8e905d",
+          "native_float32_sha256": "d3827294923d179e2d6e451597060545de82284f4404e726353e25f1f867094f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2375,
+        0.2791666666666667,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "a79bc003487848e84cf3a84c91d1bdde6015436f79672461497157c143b4af4b",
+      "actual_source_scale": 0.5620977777777778,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2234",
+      "original_axis": 72,
+      "original_birth": 171,
+      "original_site": 2234,
+      "original_station": 0.59,
+      "world_sha256": "b7ad4b2a10fe1d686179fce24b9bb2698d0ba46f0458c316d89d9d245965e94b"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "88136d636d085b1f72484e70f42c78b2341de2c1689db59ee91cb0f078dce282",
+          "native_float32_sha256": "8755e9772c7841b1b5d2ab0d57ac03eb68c3faa4778ef15e296668d1f43be7b9"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "bbff04f7e30e01d8a048613cda4922b0d41482d3b55c56d2493e33acac26bf71",
+          "native_float32_sha256": "9599cd6d2201688a2dc88a258691e56c057dbc5e7604e379e2e22a5040e8148a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24027777777777778,
+        0.28194444444444444,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_dark",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "7afba41bfa4dde4abc853043179488592327dcbd35fb1253de944c365ff07cf3",
+      "actual_source_scale": 0.52,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2235",
+      "original_axis": 72,
+      "original_birth": 173,
+      "original_site": 2235,
+      "original_station": 0.8,
+      "world_sha256": "f684e07ab4e2080045ffb061620168b8ad5f889e65d3b0c643d0b545ae918b65"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "48cea5d2cde6dfccb8029263382a16466a23c674e8873975a833683c86fafce5",
+          "native_float32_sha256": "bc501c95c9f2c0d114937dc7f383c9b68f946bc1748cc7210f02155d41fb033e"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "d977f278bab26a9925b2323b5a78c6d8fa0cba51bd65ddc23b82bc065ece2441",
+          "native_float32_sha256": "58c2d7928c31719d1b95edebf8a1fa76a70dcf18492985f56a6bc8eb52f77b9a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24305555555555555,
+        0.2847222222222222,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 0.4853333333333334,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2236",
+      "original_axis": 72,
+      "original_birth": 175,
+      "original_site": 2236,
+      "original_station": 0.95,
+      "world_sha256": "9c6c12a54e503742f6c0a26239fd19d0f37d173950c44a3154ee8d365b0cbeba"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "78fcb8dcc0019376772791e6ad0e781dd12a32612d98748f796ce0753344d0f7",
+          "native_float32_sha256": "65d6a066e552c5130940a582d84a6030ca704fe5593c7d557b3dce09a2d702f5"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "14262f8dcd897f1dfdc190a6bf4cac3e55398c555f936a0cabd6e0e4c2c90ee4",
+          "native_float32_sha256": "4d74cadba27d8ca8153d726c3a505e508a9e3ec5aedb4728f5d74b603787e61c"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2388888888888889,
+        0.28055555555555556,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "e78b211749f7d6b886b549aeee073d352d1e4923883b45fb2b051f8488cf3457",
+      "actual_source_scale": 0.5410488888888889,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2237",
+      "original_axis": 79,
+      "original_birth": 172,
+      "original_site": 2237,
+      "original_station": 0.38,
+      "world_sha256": "ac87127aa9dd3486f7848f9866e075c4016f87416cf644d4fa5258bbf4dfad2c"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e25686da6fd819f3fecaef5d9b9aa72175ce375ae7b19456314413cae809a128",
+          "native_float32_sha256": "d8d7392f175ca466c59fda5d76fa0ef02a9facf06d743d8f91a19ac5431f42b4"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "dcb0d27182ef20e4698b776b95873abcb2e5628f57bb02f45ad2235e0db1914f",
+          "native_float32_sha256": "09088e9f868fc36fd098c4ef361e4ad60b8bbd62441e89ba7cdce53522d7ed6b"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24166666666666667,
+        0.2833333333333333,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.5026666666666667,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2238",
+      "original_axis": 79,
+      "original_birth": 174,
+      "original_site": 2238,
+      "original_station": 0.59,
+      "world_sha256": "bef98105779bd8330cee0bcb015a93469df1784209947435cc345daf0de0b972"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "88136d636d085b1f72484e70f42c78b2341de2c1689db59ee91cb0f078dce282",
+          "native_float32_sha256": "8755e9772c7841b1b5d2ab0d57ac03eb68c3faa4778ef15e296668d1f43be7b9"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "bbff04f7e30e01d8a048613cda4922b0d41482d3b55c56d2493e33acac26bf71",
+          "native_float32_sha256": "9599cd6d2201688a2dc88a258691e56c057dbc5e7604e379e2e22a5040e8148a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24444444444444444,
+        0.2861111111111111,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_dark",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "7afba41bfa4dde4abc853043179488592327dcbd35fb1253de944c365ff07cf3",
+      "actual_source_scale": 0.4680000000000001,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2239",
+      "original_axis": 79,
+      "original_birth": 176,
+      "original_site": 2239,
+      "original_station": 0.8,
+      "world_sha256": "d2dbe0c1d2d62db52cc383912302197220d8e8428ee6e58151d0ee88d9b596bc"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e6d6fb568ac39a0d13424d5f3cfd7feb8a37402c1df738688881ae25111d4b02",
+          "native_float32_sha256": "809581f021dad560d92ecf89daf8975ec7e39be3ba576be114679528357d0c9c"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "6dc126d18f95623409d1d416a9ae76fdfd1c61f8b412812869caf07a615a472b",
+          "native_float32_sha256": "1ecc64f7651e69c8222b44482535f44eca140d40fc6b2f07ee49a0ddbad399dd"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24722222222222223,
+        0.28888888888888886,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.38148148148148153,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2240",
+      "original_axis": 79,
+      "original_birth": 178,
+      "original_site": 2240,
+      "original_station": 0.95,
+      "world_sha256": "d4820507af2144696c8659cd079d41c5b38d23248760564fc9933abb3b02dcfa"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e6d6fb568ac39a0d13424d5f3cfd7feb8a37402c1df738688881ae25111d4b02",
+          "native_float32_sha256": "809581f021dad560d92ecf89daf8975ec7e39be3ba576be114679528357d0c9c"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "6dc126d18f95623409d1d416a9ae76fdfd1c61f8b412812869caf07a615a472b",
+          "native_float32_sha256": "1ecc64f7651e69c8222b44482535f44eca140d40fc6b2f07ee49a0ddbad399dd"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24444444444444444,
+        0.2861111111111111,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.4680000000000001,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2241",
+      "original_axis": 86,
+      "original_birth": 176,
+      "original_site": 2241,
+      "original_station": 0.38,
+      "world_sha256": "8bc3a56b824b9325a32500f7fa2104a6dd5aa77f730e0f8eef82afefba56bfa2"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "78fcb8dcc0019376772791e6ad0e781dd12a32612d98748f796ce0753344d0f7",
+          "native_float32_sha256": "65d6a066e552c5130940a582d84a6030ca704fe5593c7d557b3dce09a2d702f5"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "14262f8dcd897f1dfdc190a6bf4cac3e55398c555f936a0cabd6e0e4c2c90ee4",
+          "native_float32_sha256": "4d74cadba27d8ca8153d726c3a505e508a9e3ec5aedb4728f5d74b603787e61c"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24722222222222223,
+        0.28888888888888886,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "e78b211749f7d6b886b549aeee073d352d1e4923883b45fb2b051f8488cf3457",
+      "actual_source_scale": 0.38148148148148153,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2242",
+      "original_axis": 86,
+      "original_birth": 178,
+      "original_site": 2242,
+      "original_station": 0.59,
+      "world_sha256": "5856a6aa0004c49036887b6bdc255b430c50d9fc0dfe2d0fdb45369e6c76b503"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "0c17b46f65994ee9addf01fdcff3d47146163698322970c000101323f087a4a2",
+          "native_float32_sha256": "25b9f9777a59ab1bf39e90f0f659c8e674093d0bb5fcfb0f8532238ca07d22ee"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "34e723faf5751b1d6ecf02d277dc98abef67ab9a4fa9b4cc8ddb0cc742edfe7e",
+          "native_float32_sha256": "7a79d0808546340a1712fbc4731b21cf0bde3415dc43aa848a6df112be94c77a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25,
+        0.2916666666666667,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 0.294962962962963,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2243",
+      "original_axis": 86,
+      "original_birth": 180,
+      "original_site": 2243,
+      "original_station": 0.8,
+      "world_sha256": "3f9b3900c98cc1c67198a3e70504d4e92a72017680e9bf7adf21998546132a11"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "88136d636d085b1f72484e70f42c78b2341de2c1689db59ee91cb0f078dce282",
+          "native_float32_sha256": "8755e9772c7841b1b5d2ab0d57ac03eb68c3faa4778ef15e296668d1f43be7b9"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "bbff04f7e30e01d8a048613cda4922b0d41482d3b55c56d2493e33acac26bf71",
+          "native_float32_sha256": "9599cd6d2201688a2dc88a258691e56c057dbc5e7604e379e2e22a5040e8148a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25277777777777777,
+        0.29444444444444445,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_dark",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "7afba41bfa4dde4abc853043179488592327dcbd35fb1253de944c365ff07cf3",
+      "actual_source_scale": 0.20133333333333336,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2244",
+      "original_axis": 86,
+      "original_birth": 182,
+      "original_site": 2244,
+      "original_station": 0.95,
+      "world_sha256": "cf368599b005bee4825ac517612b69c9454b80ad6ffae333221d8b4845db2dbb"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e6d6fb568ac39a0d13424d5f3cfd7feb8a37402c1df738688881ae25111d4b02",
+          "native_float32_sha256": "809581f021dad560d92ecf89daf8975ec7e39be3ba576be114679528357d0c9c"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "6dc126d18f95623409d1d416a9ae76fdfd1c61f8b412812869caf07a615a472b",
+          "native_float32_sha256": "1ecc64f7651e69c8222b44482535f44eca140d40fc6b2f07ee49a0ddbad399dd"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25,
+        0.2916666666666667,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.294962962962963,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2245",
+      "original_axis": 93,
+      "original_birth": 180,
+      "original_site": 2245,
+      "original_station": 0.38,
+      "world_sha256": "0b21bfda411a81f7697ee8a7ebcad4b9dcd976ba56fa7c228383b2d79487db86"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "78fcb8dcc0019376772791e6ad0e781dd12a32612d98748f796ce0753344d0f7",
+          "native_float32_sha256": "65d6a066e552c5130940a582d84a6030ca704fe5593c7d557b3dce09a2d702f5"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "14262f8dcd897f1dfdc190a6bf4cac3e55398c555f936a0cabd6e0e4c2c90ee4",
+          "native_float32_sha256": "4d74cadba27d8ca8153d726c3a505e508a9e3ec5aedb4728f5d74b603787e61c"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25277777777777777,
+        0.29444444444444445,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "e78b211749f7d6b886b549aeee073d352d1e4923883b45fb2b051f8488cf3457",
+      "actual_source_scale": 0.20133333333333336,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2246",
+      "original_axis": 93,
+      "original_birth": 182,
+      "original_site": 2246,
+      "original_station": 0.59,
+      "world_sha256": "b2b735cc16b07f826816c591a241c50897209ee1aee07001e465e2c45b5a83c9"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "2e953d868cb411c3341705b5e1150f866985739588e8c6d231ecc2d9a3906ccc",
+          "native_float32_sha256": "33280c90f44fd94ae08712164488a0351c1fd73f74af60055aaa66043be36600"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "68cab7b6144957262de5ccce00577293a9d9423125a42d13db3303371c8e905d",
+          "native_float32_sha256": "d3827294923d179e2d6e451597060545de82284f4404e726353e25f1f867094f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25555555555555554,
+        0.2972222222222222,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "a79bc003487848e84cf3a84c91d1bdde6015436f79672461497157c143b4af4b",
+      "actual_source_scale": 0.10770370370370372,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2247",
+      "original_axis": 93,
+      "original_birth": 184,
+      "original_site": 2247,
+      "original_station": 0.8,
+      "world_sha256": "1bcd56dd22a4fc4d28ca156b16f3812141aa31a5f60a85808df3087ae2d86bfa"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "78fcb8dcc0019376772791e6ad0e781dd12a32612d98748f796ce0753344d0f7",
+          "native_float32_sha256": "65d6a066e552c5130940a582d84a6030ca704fe5593c7d557b3dce09a2d702f5"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "14262f8dcd897f1dfdc190a6bf4cac3e55398c555f936a0cabd6e0e4c2c90ee4",
+          "native_float32_sha256": "4d74cadba27d8ca8153d726c3a505e508a9e3ec5aedb4728f5d74b603787e61c"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25833333333333336,
+        0.3,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "e78b211749f7d6b886b549aeee073d352d1e4923883b45fb2b051f8488cf3457",
+      "actual_source_scale": 0.06385185185185185,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2248",
+      "original_axis": 93,
+      "original_birth": 186,
+      "original_site": 2248,
+      "original_station": 0.95,
+      "world_sha256": "a2fdcafc485e65c8c6cb5888526d5882d1d45b62ba827d01063d0544b63e480d"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "78fcb8dcc0019376772791e6ad0e781dd12a32612d98748f796ce0753344d0f7",
+          "native_float32_sha256": "65d6a066e552c5130940a582d84a6030ca704fe5593c7d557b3dce09a2d702f5"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "14262f8dcd897f1dfdc190a6bf4cac3e55398c555f936a0cabd6e0e4c2c90ee4",
+          "native_float32_sha256": "4d74cadba27d8ca8153d726c3a505e508a9e3ec5aedb4728f5d74b603787e61c"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.22777777777777777,
+        0.26944444444444443,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "e78b211749f7d6b886b549aeee073d352d1e4923883b45fb2b051f8488cf3457",
+      "actual_source_scale": 0.8254933333333334,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2249",
+      "original_axis": 100,
+      "original_birth": 164,
+      "original_site": 2249,
+      "original_station": 0.25,
+      "world_sha256": "48fadf298465f126c443e5a290c886b52accd65bc5268d7f2953fa4276075428"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "2e953d868cb411c3341705b5e1150f866985739588e8c6d231ecc2d9a3906ccc",
+          "native_float32_sha256": "33280c90f44fd94ae08712164488a0351c1fd73f74af60055aaa66043be36600"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "68cab7b6144957262de5ccce00577293a9d9423125a42d13db3303371c8e905d",
+          "native_float32_sha256": "d3827294923d179e2d6e451597060545de82284f4404e726353e25f1f867094f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.23194444444444445,
+        0.27361111111111114,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "a79bc003487848e84cf3a84c91d1bdde6015436f79672461497157c143b4af4b",
+      "actual_source_scale": 0.69408,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2250",
+      "original_axis": 100,
+      "original_birth": 167,
+      "original_site": 2250,
+      "original_station": 0.45,
+      "world_sha256": "4fcb061a5dabe6fd7386f1a3f962e80a88875833789032a76308c6b5f64b8976"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e25686da6fd819f3fecaef5d9b9aa72175ce375ae7b19456314413cae809a128",
+          "native_float32_sha256": "d8d7392f175ca466c59fda5d76fa0ef02a9facf06d743d8f91a19ac5431f42b4"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "dcb0d27182ef20e4698b776b95873abcb2e5628f57bb02f45ad2235e0db1914f",
+          "native_float32_sha256": "09088e9f868fc36fd098c4ef361e4ad60b8bbd62441e89ba7cdce53522d7ed6b"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2361111111111111,
+        0.2777777777777778,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.5831466666666667,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2251",
+      "original_axis": 100,
+      "original_birth": 170,
+      "original_site": 2251,
+      "original_station": 0.65,
+      "world_sha256": "e2169bdde7e16ccd04769e9dd894688d5fe989840a9a1916a96fce8215653083"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "48cea5d2cde6dfccb8029263382a16466a23c674e8873975a833683c86fafce5",
+          "native_float32_sha256": "bc501c95c9f2c0d114937dc7f383c9b68f946bc1748cc7210f02155d41fb033e"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "d977f278bab26a9925b2323b5a78c6d8fa0cba51bd65ddc23b82bc065ece2441",
+          "native_float32_sha256": "58c2d7928c31719d1b95edebf8a1fa76a70dcf18492985f56a6bc8eb52f77b9a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24027777777777778,
+        0.28194444444444444,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 0.52,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2252",
+      "original_axis": 100,
+      "original_birth": 173,
+      "original_site": 2252,
+      "original_station": 0.85,
+      "world_sha256": "e91b9d21875c4f4752d42a83d9dd9bdce8b0bc854db90881100bcfdf4892ebe1"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "88136d636d085b1f72484e70f42c78b2341de2c1689db59ee91cb0f078dce282",
+          "native_float32_sha256": "8755e9772c7841b1b5d2ab0d57ac03eb68c3faa4778ef15e296668d1f43be7b9"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "bbff04f7e30e01d8a048613cda4922b0d41482d3b55c56d2493e33acac26bf71",
+          "native_float32_sha256": "9599cd6d2201688a2dc88a258691e56c057dbc5e7604e379e2e22a5040e8148a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24305555555555555,
+        0.2847222222222222,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_dark",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "7afba41bfa4dde4abc853043179488592327dcbd35fb1253de944c365ff07cf3",
+      "actual_source_scale": 0.4853333333333334,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2253",
+      "original_axis": 102,
+      "original_birth": 175,
+      "original_site": 2253,
+      "original_station": 0.38,
+      "world_sha256": "8c9b64f578f436cac503ea72f7ea53606ad591ed06f54de66edf4ba52f6d782d"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "0c17b46f65994ee9addf01fdcff3d47146163698322970c000101323f087a4a2",
+          "native_float32_sha256": "25b9f9777a59ab1bf39e90f0f659c8e674093d0bb5fcfb0f8532238ca07d22ee"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "34e723faf5751b1d6ecf02d277dc98abef67ab9a4fa9b4cc8ddb0cc742edfe7e",
+          "native_float32_sha256": "7a79d0808546340a1712fbc4731b21cf0bde3415dc43aa848a6df112be94c77a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24583333333333332,
+        0.2875,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 0.4247407407407408,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2254",
+      "original_axis": 102,
+      "original_birth": 177,
+      "original_site": 2254,
+      "original_station": 0.59,
+      "world_sha256": "b9dd61dd6c0a51e6764a3b63f9f19a9caf454479752a4e4b4adea3d39355dca8"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "78fcb8dcc0019376772791e6ad0e781dd12a32612d98748f796ce0753344d0f7",
+          "native_float32_sha256": "65d6a066e552c5130940a582d84a6030ca704fe5593c7d557b3dce09a2d702f5"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "14262f8dcd897f1dfdc190a6bf4cac3e55398c555f936a0cabd6e0e4c2c90ee4",
+          "native_float32_sha256": "4d74cadba27d8ca8153d726c3a505e508a9e3ec5aedb4728f5d74b603787e61c"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24861111111111112,
+        0.2902777777777778,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "e78b211749f7d6b886b549aeee073d352d1e4923883b45fb2b051f8488cf3457",
+      "actual_source_scale": 0.33822222222222226,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2255",
+      "original_axis": 102,
+      "original_birth": 179,
+      "original_site": 2255,
+      "original_station": 0.8,
+      "world_sha256": "3b436e30cfc5ec7f05b493256a8a723de3613b8f52cd36abbc7c985e94ee3f20"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e25686da6fd819f3fecaef5d9b9aa72175ce375ae7b19456314413cae809a128",
+          "native_float32_sha256": "d8d7392f175ca466c59fda5d76fa0ef02a9facf06d743d8f91a19ac5431f42b4"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "dcb0d27182ef20e4698b776b95873abcb2e5628f57bb02f45ad2235e0db1914f",
+          "native_float32_sha256": "09088e9f868fc36fd098c4ef361e4ad60b8bbd62441e89ba7cdce53522d7ed6b"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2513888888888889,
+        0.29305555555555557,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.24814814814814817,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2256",
+      "original_axis": 102,
+      "original_birth": 181,
+      "original_site": 2256,
+      "original_station": 0.95,
+      "world_sha256": "ed434c1227265597fb9dc5614682ab02bcc183091324122c29011f759799dd73"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "0c17b46f65994ee9addf01fdcff3d47146163698322970c000101323f087a4a2",
+          "native_float32_sha256": "25b9f9777a59ab1bf39e90f0f659c8e674093d0bb5fcfb0f8532238ca07d22ee"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "34e723faf5751b1d6ecf02d277dc98abef67ab9a4fa9b4cc8ddb0cc742edfe7e",
+          "native_float32_sha256": "7a79d0808546340a1712fbc4731b21cf0bde3415dc43aa848a6df112be94c77a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24722222222222223,
+        0.28888888888888886,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 0.38148148148148153,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2257",
+      "original_axis": 109,
+      "original_birth": 178,
+      "original_site": 2257,
+      "original_station": 0.38,
+      "world_sha256": "952f9fadbd5564e4e139c734f568d5fba9c146d45071074006c510876b3af34c"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "78fcb8dcc0019376772791e6ad0e781dd12a32612d98748f796ce0753344d0f7",
+          "native_float32_sha256": "65d6a066e552c5130940a582d84a6030ca704fe5593c7d557b3dce09a2d702f5"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "14262f8dcd897f1dfdc190a6bf4cac3e55398c555f936a0cabd6e0e4c2c90ee4",
+          "native_float32_sha256": "4d74cadba27d8ca8153d726c3a505e508a9e3ec5aedb4728f5d74b603787e61c"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25,
+        0.2916666666666667,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "e78b211749f7d6b886b549aeee073d352d1e4923883b45fb2b051f8488cf3457",
+      "actual_source_scale": 0.294962962962963,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2258",
+      "original_axis": 109,
+      "original_birth": 180,
+      "original_site": 2258,
+      "original_station": 0.59,
+      "world_sha256": "f95ed65743fa8dc033b74a82aab4b268543c4c27d3d9754a9a308d6f392d76bc"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "2e953d868cb411c3341705b5e1150f866985739588e8c6d231ecc2d9a3906ccc",
+          "native_float32_sha256": "33280c90f44fd94ae08712164488a0351c1fd73f74af60055aaa66043be36600"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "68cab7b6144957262de5ccce00577293a9d9423125a42d13db3303371c8e905d",
+          "native_float32_sha256": "d3827294923d179e2d6e451597060545de82284f4404e726353e25f1f867094f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25277777777777777,
+        0.29444444444444445,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "a79bc003487848e84cf3a84c91d1bdde6015436f79672461497157c143b4af4b",
+      "actual_source_scale": 0.20133333333333336,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2259",
+      "original_axis": 109,
+      "original_birth": 182,
+      "original_site": 2259,
+      "original_station": 0.8,
+      "world_sha256": "c4cbe124a0f62d2e59656a4ca3cd7a046f138d155f9b5dea7ab95f657bd717e9"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "0c17b46f65994ee9addf01fdcff3d47146163698322970c000101323f087a4a2",
+          "native_float32_sha256": "25b9f9777a59ab1bf39e90f0f659c8e674093d0bb5fcfb0f8532238ca07d22ee"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "34e723faf5751b1d6ecf02d277dc98abef67ab9a4fa9b4cc8ddb0cc742edfe7e",
+          "native_float32_sha256": "7a79d0808546340a1712fbc4731b21cf0bde3415dc43aa848a6df112be94c77a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25555555555555554,
+        0.2972222222222222,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 0.10770370370370372,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2260",
+      "original_axis": 109,
+      "original_birth": 184,
+      "original_site": 2260,
+      "original_station": 0.95,
+      "world_sha256": "1cb66673689a59fefae51bb821dc0f0e4548374599d6f5f90768b9c15ee720bc"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e6d6fb568ac39a0d13424d5f3cfd7feb8a37402c1df738688881ae25111d4b02",
+          "native_float32_sha256": "809581f021dad560d92ecf89daf8975ec7e39be3ba576be114679528357d0c9c"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "6dc126d18f95623409d1d416a9ae76fdfd1c61f8b412812869caf07a615a472b",
+          "native_float32_sha256": "1ecc64f7651e69c8222b44482535f44eca140d40fc6b2f07ee49a0ddbad399dd"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25277777777777777,
+        0.29444444444444445,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.20133333333333336,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2261",
+      "original_axis": 116,
+      "original_birth": 182,
+      "original_site": 2261,
+      "original_station": 0.38,
+      "world_sha256": "258a05463232878c74a117a704991ef384fb06f48747dea81812fad2b126fb6b"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "c4f0ef344f1c73c4beea5819517907aaae2aae070478e269394412da7d319275",
+          "native_float32_sha256": "0ce150f4edd8648e01146c28b73e06914e90179acbb8174deb0cc7bc8e52f601"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "22ed29a82e0c684b53d0bc22d43210868c71647e6e8421bc4186143de9105698",
+          "native_float32_sha256": "7255d17c354b318798c36806621fd820863d33cce8a3a09f48ab9deb03253e3f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25555555555555554,
+        0.2972222222222222,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 0.10770370370370372,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2262",
+      "original_axis": 116,
+      "original_birth": 184,
+      "original_site": 2262,
+      "original_station": 0.59,
+      "world_sha256": "7bc170bf248ce976737903e8afc218874e64d84ae8eb8805ffbfe93be4198f5f"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "78fcb8dcc0019376772791e6ad0e781dd12a32612d98748f796ce0753344d0f7",
+          "native_float32_sha256": "65d6a066e552c5130940a582d84a6030ca704fe5593c7d557b3dce09a2d702f5"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "14262f8dcd897f1dfdc190a6bf4cac3e55398c555f936a0cabd6e0e4c2c90ee4",
+          "native_float32_sha256": "4d74cadba27d8ca8153d726c3a505e508a9e3ec5aedb4728f5d74b603787e61c"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25833333333333336,
+        0.3,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "e78b211749f7d6b886b549aeee073d352d1e4923883b45fb2b051f8488cf3457",
+      "actual_source_scale": 0.06385185185185185,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2263",
+      "original_axis": 116,
+      "original_birth": 186,
+      "original_site": 2263,
+      "original_station": 0.8,
+      "world_sha256": "e363f7aa73db609bf419cd27fe55478c35467ae30d7da6a57b71daed9557751b"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e25686da6fd819f3fecaef5d9b9aa72175ce375ae7b19456314413cae809a128",
+          "native_float32_sha256": "d8d7392f175ca466c59fda5d76fa0ef02a9facf06d743d8f91a19ac5431f42b4"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "dcb0d27182ef20e4698b776b95873abcb2e5628f57bb02f45ad2235e0db1914f",
+          "native_float32_sha256": "09088e9f868fc36fd098c4ef361e4ad60b8bbd62441e89ba7cdce53522d7ed6b"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2611111111111111,
+        0.30277777777777776,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.02,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2264",
+      "original_axis": 116,
+      "original_birth": 188,
+      "original_site": 2264,
+      "original_station": 0.95,
+      "world_sha256": "e7371cee14328a2a01339f40bb37f28815aa9fc9a86b9fd7b420c09b8ed7c3c2"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e25686da6fd819f3fecaef5d9b9aa72175ce375ae7b19456314413cae809a128",
+          "native_float32_sha256": "d8d7392f175ca466c59fda5d76fa0ef02a9facf06d743d8f91a19ac5431f42b4"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "dcb0d27182ef20e4698b776b95873abcb2e5628f57bb02f45ad2235e0db1914f",
+          "native_float32_sha256": "09088e9f868fc36fd098c4ef361e4ad60b8bbd62441e89ba7cdce53522d7ed6b"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25833333333333336,
+        0.3,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.06385185185185185,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2265",
+      "original_axis": 123,
+      "original_birth": 186,
+      "original_site": 2265,
+      "original_station": 0.38,
+      "world_sha256": "f36a8812f6c2b93a8bbf350ec0d02620f672bc51b7b632cf4ea8242f030f1f21"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e25686da6fd819f3fecaef5d9b9aa72175ce375ae7b19456314413cae809a128",
+          "native_float32_sha256": "d8d7392f175ca466c59fda5d76fa0ef02a9facf06d743d8f91a19ac5431f42b4"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "dcb0d27182ef20e4698b776b95873abcb2e5628f57bb02f45ad2235e0db1914f",
+          "native_float32_sha256": "09088e9f868fc36fd098c4ef361e4ad60b8bbd62441e89ba7cdce53522d7ed6b"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2611111111111111,
+        0.30277777777777776,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.02,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2266",
+      "original_axis": 123,
+      "original_birth": 188,
+      "original_site": 2266,
+      "original_station": 0.59,
+      "world_sha256": "38d55a077bd5513d26b4c6e57565a5b7e9ab744125f66025271f34c018972591"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 10122,
+          "float64_sha256": "ac9327160cdcc669d9a1a8c67422adfd21a0302bfcc2e92536ddf2f3882e0b51",
+          "native_float32_sha256": "b3fedbfbbf5b82c40f52eff9792b4caa5494a3a83e45cc61762bf03648c611a0"
+        },
+        "cam_leaf_uv": {
+          "count": 10122,
+          "float64_sha256": "bba99607ca9ac60af4d7b4205871f306d559bbc129412d59c8c510655933ea27",
+          "native_float32_sha256": "5ef3e5c5d1efbb9a8cf9b15a3826f6c3adeecaefb31f76a7e4559f607bde70ea"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25277777777777777,
+        0.29444444444444445,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_dark",
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein",
+        "twig_cam"
+      ],
+      "actual_original_blade_count": 10,
+      "actual_source_material_names_sha256": "efac44ca93c3473a70b3d85c7c6f9c267dea1c4e04b74d833e2124696dcbd746",
+      "actual_source_scale": 0.15462666666666666,
+      "faces_sha256": "a6f86b2b27ca52766dca28276ffcbb9d2123e297a8d919421492dc934236ae1f",
+      "kind": "foliage",
+      "name": "leaf-129",
+      "original_axis": 164,
+      "original_birth": 182,
+      "original_site": 129,
+      "original_station": 1.0,
+      "world_sha256": "2a7d08dc477369ddc7ee066e1610f4885ddf7da205ea112c084c1691153ee10f"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "88136d636d085b1f72484e70f42c78b2341de2c1689db59ee91cb0f078dce282",
+          "native_float32_sha256": "8755e9772c7841b1b5d2ab0d57ac03eb68c3faa4778ef15e296668d1f43be7b9"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "bbff04f7e30e01d8a048613cda4922b0d41482d3b55c56d2493e33acac26bf71",
+          "native_float32_sha256": "9599cd6d2201688a2dc88a258691e56c057dbc5e7604e379e2e22a5040e8148a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.225,
+        0.26666666666666666,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_dark",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "7afba41bfa4dde4abc853043179488592327dcbd35fb1253de944c365ff07cf3",
+      "actual_source_scale": 0.9085511111111111,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2295",
+      "original_axis": 163,
+      "original_birth": 162,
+      "original_site": 2295,
+      "original_station": 0.25,
+      "world_sha256": "ef19294bf8ce69c15c407e9991f4599d60d416bb1f6f9e574240540261095ae3"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e6d6fb568ac39a0d13424d5f3cfd7feb8a37402c1df738688881ae25111d4b02",
+          "native_float32_sha256": "809581f021dad560d92ecf89daf8975ec7e39be3ba576be114679528357d0c9c"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "6dc126d18f95623409d1d416a9ae76fdfd1c61f8b412812869caf07a615a472b",
+          "native_float32_sha256": "1ecc64f7651e69c8222b44482535f44eca140d40fc6b2f07ee49a0ddbad399dd"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.22916666666666666,
+        0.2708333333333333,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.7839644444444445,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2296",
+      "original_axis": 163,
+      "original_birth": 165,
+      "original_site": 2296,
+      "original_station": 0.45,
+      "world_sha256": "eb2838d6afa38ef7928383fabdc5d851d86ec326c0a6b1d90f7a93c93e34c1ce"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "48cea5d2cde6dfccb8029263382a16466a23c674e8873975a833683c86fafce5",
+          "native_float32_sha256": "bc501c95c9f2c0d114937dc7f383c9b68f946bc1748cc7210f02155d41fb033e"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "d977f278bab26a9925b2323b5a78c6d8fa0cba51bd65ddc23b82bc065ece2441",
+          "native_float32_sha256": "58c2d7928c31719d1b95edebf8a1fa76a70dcf18492985f56a6bc8eb52f77b9a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.23333333333333334,
+        0.275,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 0.6491377777777778,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2297",
+      "original_axis": 163,
+      "original_birth": 168,
+      "original_site": 2297,
+      "original_station": 0.65,
+      "world_sha256": "b13e2ce12e8baedf6305bf0e7f1a4726172c7df83c87874e83deb831dd26262c"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "2e953d868cb411c3341705b5e1150f866985739588e8c6d231ecc2d9a3906ccc",
+          "native_float32_sha256": "33280c90f44fd94ae08712164488a0351c1fd73f74af60055aaa66043be36600"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "68cab7b6144957262de5ccce00577293a9d9423125a42d13db3303371c8e905d",
+          "native_float32_sha256": "d3827294923d179e2d6e451597060545de82284f4404e726353e25f1f867094f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2375,
+        0.2791666666666667,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "a79bc003487848e84cf3a84c91d1bdde6015436f79672461497157c143b4af4b",
+      "actual_source_scale": 0.5620977777777778,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2298",
+      "original_axis": 163,
+      "original_birth": 171,
+      "original_site": 2298,
+      "original_station": 0.85,
+      "world_sha256": "cd95d192b01117c7f2e76724f2a6725941c6bd53c15edd9b63fa508d7bdc990b"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "2e953d868cb411c3341705b5e1150f866985739588e8c6d231ecc2d9a3906ccc",
+          "native_float32_sha256": "33280c90f44fd94ae08712164488a0351c1fd73f74af60055aaa66043be36600"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "68cab7b6144957262de5ccce00577293a9d9423125a42d13db3303371c8e905d",
+          "native_float32_sha256": "d3827294923d179e2d6e451597060545de82284f4404e726353e25f1f867094f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24027777777777778,
+        0.28194444444444444,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "a79bc003487848e84cf3a84c91d1bdde6015436f79672461497157c143b4af4b",
+      "actual_source_scale": 0.52,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2299",
+      "original_axis": 165,
+      "original_birth": 173,
+      "original_site": 2299,
+      "original_station": 0.38,
+      "world_sha256": "188576c199f977d3e640a91cf8b8fc7985659922424ec55be4c02bfd1dd2bbd9"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "48cea5d2cde6dfccb8029263382a16466a23c674e8873975a833683c86fafce5",
+          "native_float32_sha256": "bc501c95c9f2c0d114937dc7f383c9b68f946bc1748cc7210f02155d41fb033e"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "d977f278bab26a9925b2323b5a78c6d8fa0cba51bd65ddc23b82bc065ece2441",
+          "native_float32_sha256": "58c2d7928c31719d1b95edebf8a1fa76a70dcf18492985f56a6bc8eb52f77b9a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24305555555555555,
+        0.2847222222222222,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 0.4853333333333334,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2300",
+      "original_axis": 165,
+      "original_birth": 175,
+      "original_site": 2300,
+      "original_station": 0.59,
+      "world_sha256": "e37d7c702e67ba99777a933d0bdf29e44d2ec7a2dae6bae259f8f0e77f5e9364"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "48cea5d2cde6dfccb8029263382a16466a23c674e8873975a833683c86fafce5",
+          "native_float32_sha256": "bc501c95c9f2c0d114937dc7f383c9b68f946bc1748cc7210f02155d41fb033e"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "d977f278bab26a9925b2323b5a78c6d8fa0cba51bd65ddc23b82bc065ece2441",
+          "native_float32_sha256": "58c2d7928c31719d1b95edebf8a1fa76a70dcf18492985f56a6bc8eb52f77b9a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24583333333333332,
+        0.2875,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 0.4247407407407408,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2301",
+      "original_axis": 165,
+      "original_birth": 177,
+      "original_site": 2301,
+      "original_station": 0.8,
+      "world_sha256": "c127fb254ed81aa333d1752aa393a3b63bc046c705ad7a0e4ad39e3e4a8eb2e3"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "48cea5d2cde6dfccb8029263382a16466a23c674e8873975a833683c86fafce5",
+          "native_float32_sha256": "bc501c95c9f2c0d114937dc7f383c9b68f946bc1748cc7210f02155d41fb033e"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "d977f278bab26a9925b2323b5a78c6d8fa0cba51bd65ddc23b82bc065ece2441",
+          "native_float32_sha256": "58c2d7928c31719d1b95edebf8a1fa76a70dcf18492985f56a6bc8eb52f77b9a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24861111111111112,
+        0.2902777777777778,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 0.33822222222222226,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2302",
+      "original_axis": 165,
+      "original_birth": 179,
+      "original_site": 2302,
+      "original_station": 0.95,
+      "world_sha256": "74689c1db9434639665c31a6f3c43013dae53f7a4b7974ba2fb78ba6cb43ffca"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e25686da6fd819f3fecaef5d9b9aa72175ce375ae7b19456314413cae809a128",
+          "native_float32_sha256": "d8d7392f175ca466c59fda5d76fa0ef02a9facf06d743d8f91a19ac5431f42b4"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "dcb0d27182ef20e4698b776b95873abcb2e5628f57bb02f45ad2235e0db1914f",
+          "native_float32_sha256": "09088e9f868fc36fd098c4ef361e4ad60b8bbd62441e89ba7cdce53522d7ed6b"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24583333333333332,
+        0.2875,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.4247407407407408,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2303",
+      "original_axis": 172,
+      "original_birth": 177,
+      "original_site": 2303,
+      "original_station": 0.38,
+      "world_sha256": "6a9d69dc9a50e0eafbb194708185420253ae9a777a57dcce7aa14c671cb50707"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "88136d636d085b1f72484e70f42c78b2341de2c1689db59ee91cb0f078dce282",
+          "native_float32_sha256": "8755e9772c7841b1b5d2ab0d57ac03eb68c3faa4778ef15e296668d1f43be7b9"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "bbff04f7e30e01d8a048613cda4922b0d41482d3b55c56d2493e33acac26bf71",
+          "native_float32_sha256": "9599cd6d2201688a2dc88a258691e56c057dbc5e7604e379e2e22a5040e8148a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24861111111111112,
+        0.2902777777777778,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_dark",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "7afba41bfa4dde4abc853043179488592327dcbd35fb1253de944c365ff07cf3",
+      "actual_source_scale": 0.33822222222222226,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2304",
+      "original_axis": 172,
+      "original_birth": 179,
+      "original_site": 2304,
+      "original_station": 0.59,
+      "world_sha256": "7dbadfd81c58009cc87daae7890bde4e6888605bbac339b29e8d55b0b1ddf3b8"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "c4f0ef344f1c73c4beea5819517907aaae2aae070478e269394412da7d319275",
+          "native_float32_sha256": "0ce150f4edd8648e01146c28b73e06914e90179acbb8174deb0cc7bc8e52f601"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "22ed29a82e0c684b53d0bc22d43210868c71647e6e8421bc4186143de9105698",
+          "native_float32_sha256": "7255d17c354b318798c36806621fd820863d33cce8a3a09f48ab9deb03253e3f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2513888888888889,
+        0.29305555555555557,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 0.24814814814814817,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2305",
+      "original_axis": 172,
+      "original_birth": 181,
+      "original_site": 2305,
+      "original_station": 0.8,
+      "world_sha256": "13b9f99dab26d6ac328cff4d1d8cc2b46e3edf07482ab35df70fa8e59596a141"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "48cea5d2cde6dfccb8029263382a16466a23c674e8873975a833683c86fafce5",
+          "native_float32_sha256": "bc501c95c9f2c0d114937dc7f383c9b68f946bc1748cc7210f02155d41fb033e"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "d977f278bab26a9925b2323b5a78c6d8fa0cba51bd65ddc23b82bc065ece2441",
+          "native_float32_sha256": "58c2d7928c31719d1b95edebf8a1fa76a70dcf18492985f56a6bc8eb52f77b9a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25416666666666665,
+        0.29583333333333334,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 0.15451851851851853,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2306",
+      "original_axis": 172,
+      "original_birth": 183,
+      "original_site": 2306,
+      "original_station": 0.95,
+      "world_sha256": "ce19e02e5aa0d04d1692ea98c3b5ff6cf37134bd2ffc7d35ce7bf5c9551a5bb9"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "2e953d868cb411c3341705b5e1150f866985739588e8c6d231ecc2d9a3906ccc",
+          "native_float32_sha256": "33280c90f44fd94ae08712164488a0351c1fd73f74af60055aaa66043be36600"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "68cab7b6144957262de5ccce00577293a9d9423125a42d13db3303371c8e905d",
+          "native_float32_sha256": "d3827294923d179e2d6e451597060545de82284f4404e726353e25f1f867094f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24861111111111112,
+        0.2902777777777778,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "a79bc003487848e84cf3a84c91d1bdde6015436f79672461497157c143b4af4b",
+      "actual_source_scale": 0.33822222222222226,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2307",
+      "original_axis": 179,
+      "original_birth": 179,
+      "original_site": 2307,
+      "original_station": 0.38,
+      "world_sha256": "548ed96b6b55d4563c8920b0f2686861d7eba35667c38d5a2252e914c3e47f6f"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e25686da6fd819f3fecaef5d9b9aa72175ce375ae7b19456314413cae809a128",
+          "native_float32_sha256": "d8d7392f175ca466c59fda5d76fa0ef02a9facf06d743d8f91a19ac5431f42b4"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "dcb0d27182ef20e4698b776b95873abcb2e5628f57bb02f45ad2235e0db1914f",
+          "native_float32_sha256": "09088e9f868fc36fd098c4ef361e4ad60b8bbd62441e89ba7cdce53522d7ed6b"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2513888888888889,
+        0.29305555555555557,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.24814814814814817,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2308",
+      "original_axis": 179,
+      "original_birth": 181,
+      "original_site": 2308,
+      "original_station": 0.59,
+      "world_sha256": "3cac3061d05ce3e6b2d35e1b9aebcc1e0bbd8e5e24c93fe1f50635abbbd0108f"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "78fcb8dcc0019376772791e6ad0e781dd12a32612d98748f796ce0753344d0f7",
+          "native_float32_sha256": "65d6a066e552c5130940a582d84a6030ca704fe5593c7d557b3dce09a2d702f5"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "14262f8dcd897f1dfdc190a6bf4cac3e55398c555f936a0cabd6e0e4c2c90ee4",
+          "native_float32_sha256": "4d74cadba27d8ca8153d726c3a505e508a9e3ec5aedb4728f5d74b603787e61c"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25416666666666665,
+        0.29583333333333334,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "e78b211749f7d6b886b549aeee073d352d1e4923883b45fb2b051f8488cf3457",
+      "actual_source_scale": 0.15451851851851853,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2309",
+      "original_axis": 179,
+      "original_birth": 183,
+      "original_site": 2309,
+      "original_station": 0.8,
+      "world_sha256": "4c48f33fffec37300c3c30f13fc4c319df9d997d1d6f2b56a3633ef7cf66f331"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e25686da6fd819f3fecaef5d9b9aa72175ce375ae7b19456314413cae809a128",
+          "native_float32_sha256": "d8d7392f175ca466c59fda5d76fa0ef02a9facf06d743d8f91a19ac5431f42b4"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "dcb0d27182ef20e4698b776b95873abcb2e5628f57bb02f45ad2235e0db1914f",
+          "native_float32_sha256": "09088e9f868fc36fd098c4ef361e4ad60b8bbd62441e89ba7cdce53522d7ed6b"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2569444444444444,
+        0.2986111111111111,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.08577777777777779,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2310",
+      "original_axis": 179,
+      "original_birth": 185,
+      "original_site": 2310,
+      "original_station": 0.95,
+      "world_sha256": "692aada3faa239b7c0885aa15677fc31040c338f56744d77f712c8d1599a1e2c"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e6d6fb568ac39a0d13424d5f3cfd7feb8a37402c1df738688881ae25111d4b02",
+          "native_float32_sha256": "809581f021dad560d92ecf89daf8975ec7e39be3ba576be114679528357d0c9c"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "6dc126d18f95623409d1d416a9ae76fdfd1c61f8b412812869caf07a615a472b",
+          "native_float32_sha256": "1ecc64f7651e69c8222b44482535f44eca140d40fc6b2f07ee49a0ddbad399dd"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2569444444444444,
+        0.2986111111111111,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.08577777777777779,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2311",
+      "original_axis": 186,
+      "original_birth": 185,
+      "original_site": 2311,
+      "original_station": 0.38,
+      "world_sha256": "59450304c6d33227db4f7e38b252d42ba5d0f1ce2a01826f9bcf54622eae1bf7"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "c4f0ef344f1c73c4beea5819517907aaae2aae070478e269394412da7d319275",
+          "native_float32_sha256": "0ce150f4edd8648e01146c28b73e06914e90179acbb8174deb0cc7bc8e52f601"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "22ed29a82e0c684b53d0bc22d43210868c71647e6e8421bc4186143de9105698",
+          "native_float32_sha256": "7255d17c354b318798c36806621fd820863d33cce8a3a09f48ab9deb03253e3f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25972222222222224,
+        0.3013888888888889,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 0.04192592592592593,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2312",
+      "original_axis": 186,
+      "original_birth": 187,
+      "original_site": 2312,
+      "original_station": 0.59,
+      "world_sha256": "b894126d560820af8940b7ab6e5152cb3fd29bb4ee0c4c92bb6113b1ac71303c"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 8232,
+          "float64_sha256": "8f478c7cd6ca2f9dc9473f77753ebbc343e08c97ac110bc163001f0d08aa2130",
+          "native_float32_sha256": "eb09024c09a9fff47bd9473feb608c6682f59e05f549a91e45aae92a69795bd8"
+        },
+        "cam_leaf_uv": {
+          "count": 8232,
+          "float64_sha256": "a4dff906f6bd887051d84d03cf53b9cde1791b209f3ffa9273b337b65595d547",
+          "native_float32_sha256": "86f55ce7225c9ef7299792166a83c6b05701f4a17aaa123e4f67170420acdd3d"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2611111111111111,
+        0.30277777777777776,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_dark",
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein",
+        "twig_cam"
+      ],
+      "actual_original_blade_count": 8,
+      "actual_source_material_names_sha256": "86b05d0f086fa147fa5268b6d55e3eb087b5521f9483fa587ca19542051cb260",
+      "actual_source_scale": 0.015,
+      "faces_sha256": "827e68d84cd5b8f7f1080997797240f96e631959f5491895ce8f223272765c7d",
+      "kind": "foliage",
+      "name": "leaf-154",
+      "original_axis": 194,
+      "original_birth": 188,
+      "original_site": 154,
+      "original_station": 1.0,
+      "world_sha256": "1ad256eb0a14f634f896f23394281909895c36c98a3a6ea1f181622da7a65635"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e6d6fb568ac39a0d13424d5f3cfd7feb8a37402c1df738688881ae25111d4b02",
+          "native_float32_sha256": "809581f021dad560d92ecf89daf8975ec7e39be3ba576be114679528357d0c9c"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "6dc126d18f95623409d1d416a9ae76fdfd1c61f8b412812869caf07a615a472b",
+          "native_float32_sha256": "1ecc64f7651e69c8222b44482535f44eca140d40fc6b2f07ee49a0ddbad399dd"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.23333333333333334,
+        0.275,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.6491377777777778,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2315",
+      "original_axis": 193,
+      "original_birth": 168,
+      "original_site": 2315,
+      "original_station": 0.25,
+      "world_sha256": "54068f3bae8dee0600474b4d081a67c181dff50d5f3aec41561eb6034ebadfe8"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "48cea5d2cde6dfccb8029263382a16466a23c674e8873975a833683c86fafce5",
+          "native_float32_sha256": "bc501c95c9f2c0d114937dc7f383c9b68f946bc1748cc7210f02155d41fb033e"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "d977f278bab26a9925b2323b5a78c6d8fa0cba51bd65ddc23b82bc065ece2441",
+          "native_float32_sha256": "58c2d7928c31719d1b95edebf8a1fa76a70dcf18492985f56a6bc8eb52f77b9a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2375,
+        0.2791666666666667,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 0.5620977777777778,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2316",
+      "original_axis": 193,
+      "original_birth": 171,
+      "original_site": 2316,
+      "original_station": 0.45,
+      "world_sha256": "24e8d265bd74b68b96805a9c32bfc42a78bd307f7db770ae2d05ece5cf674d9e"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e6d6fb568ac39a0d13424d5f3cfd7feb8a37402c1df738688881ae25111d4b02",
+          "native_float32_sha256": "809581f021dad560d92ecf89daf8975ec7e39be3ba576be114679528357d0c9c"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "6dc126d18f95623409d1d416a9ae76fdfd1c61f8b412812869caf07a615a472b",
+          "native_float32_sha256": "1ecc64f7651e69c8222b44482535f44eca140d40fc6b2f07ee49a0ddbad399dd"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24166666666666667,
+        0.2833333333333333,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.5026666666666667,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2317",
+      "original_axis": 193,
+      "original_birth": 174,
+      "original_site": 2317,
+      "original_station": 0.65,
+      "world_sha256": "364c1893c3d6f51b056f8db21165b08e09fc85dd12abd7347ba7672ef27b89ea"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e6d6fb568ac39a0d13424d5f3cfd7feb8a37402c1df738688881ae25111d4b02",
+          "native_float32_sha256": "809581f021dad560d92ecf89daf8975ec7e39be3ba576be114679528357d0c9c"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "6dc126d18f95623409d1d416a9ae76fdfd1c61f8b412812869caf07a615a472b",
+          "native_float32_sha256": "1ecc64f7651e69c8222b44482535f44eca140d40fc6b2f07ee49a0ddbad399dd"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24583333333333332,
+        0.2875,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.4247407407407408,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2318",
+      "original_axis": 193,
+      "original_birth": 177,
+      "original_site": 2318,
+      "original_station": 0.85,
+      "world_sha256": "6fca3175195ed496b92cebf46c0c28b935491be4fcf1366f5d5d29df084dffbe"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "78fcb8dcc0019376772791e6ad0e781dd12a32612d98748f796ce0753344d0f7",
+          "native_float32_sha256": "65d6a066e552c5130940a582d84a6030ca704fe5593c7d557b3dce09a2d702f5"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "14262f8dcd897f1dfdc190a6bf4cac3e55398c555f936a0cabd6e0e4c2c90ee4",
+          "native_float32_sha256": "4d74cadba27d8ca8153d726c3a505e508a9e3ec5aedb4728f5d74b603787e61c"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.24861111111111112,
+        0.2902777777777778,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "e78b211749f7d6b886b549aeee073d352d1e4923883b45fb2b051f8488cf3457",
+      "actual_source_scale": 0.33822222222222226,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2319",
+      "original_axis": 195,
+      "original_birth": 179,
+      "original_site": 2319,
+      "original_station": 0.38,
+      "world_sha256": "63f1df42af8e066aa361426b50412e784a83c26a58d5e69bfedad2ee28b771d2"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e6d6fb568ac39a0d13424d5f3cfd7feb8a37402c1df738688881ae25111d4b02",
+          "native_float32_sha256": "809581f021dad560d92ecf89daf8975ec7e39be3ba576be114679528357d0c9c"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "6dc126d18f95623409d1d416a9ae76fdfd1c61f8b412812869caf07a615a472b",
+          "native_float32_sha256": "1ecc64f7651e69c8222b44482535f44eca140d40fc6b2f07ee49a0ddbad399dd"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2513888888888889,
+        0.29305555555555557,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.24814814814814817,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2320",
+      "original_axis": 195,
+      "original_birth": 181,
+      "original_site": 2320,
+      "original_station": 0.59,
+      "world_sha256": "db463d556f163b455336b8a5814483fbe86312e3c138f4742378ca39ddba3a60"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "48cea5d2cde6dfccb8029263382a16466a23c674e8873975a833683c86fafce5",
+          "native_float32_sha256": "bc501c95c9f2c0d114937dc7f383c9b68f946bc1748cc7210f02155d41fb033e"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "d977f278bab26a9925b2323b5a78c6d8fa0cba51bd65ddc23b82bc065ece2441",
+          "native_float32_sha256": "58c2d7928c31719d1b95edebf8a1fa76a70dcf18492985f56a6bc8eb52f77b9a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25416666666666665,
+        0.29583333333333334,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 0.15451851851851853,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2321",
+      "original_axis": 195,
+      "original_birth": 183,
+      "original_site": 2321,
+      "original_station": 0.8,
+      "world_sha256": "a56678139807047a6610a91ed03b39812fe23bcfa7e187704d7b3e0e6acfd6f9"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e25686da6fd819f3fecaef5d9b9aa72175ce375ae7b19456314413cae809a128",
+          "native_float32_sha256": "d8d7392f175ca466c59fda5d76fa0ef02a9facf06d743d8f91a19ac5431f42b4"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "dcb0d27182ef20e4698b776b95873abcb2e5628f57bb02f45ad2235e0db1914f",
+          "native_float32_sha256": "09088e9f868fc36fd098c4ef361e4ad60b8bbd62441e89ba7cdce53522d7ed6b"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2569444444444444,
+        0.2986111111111111,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.08577777777777779,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2322",
+      "original_axis": 195,
+      "original_birth": 185,
+      "original_site": 2322,
+      "original_station": 0.95,
+      "world_sha256": "c3826f528c678acf31904c0c430c1e7cd862e71116f9b53b8ae370ca17120d3a"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e6d6fb568ac39a0d13424d5f3cfd7feb8a37402c1df738688881ae25111d4b02",
+          "native_float32_sha256": "809581f021dad560d92ecf89daf8975ec7e39be3ba576be114679528357d0c9c"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "6dc126d18f95623409d1d416a9ae76fdfd1c61f8b412812869caf07a615a472b",
+          "native_float32_sha256": "1ecc64f7651e69c8222b44482535f44eca140d40fc6b2f07ee49a0ddbad399dd"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25277777777777777,
+        0.29444444444444445,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.20133333333333336,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2323",
+      "original_axis": 202,
+      "original_birth": 182,
+      "original_site": 2323,
+      "original_station": 0.38,
+      "world_sha256": "57dcdf23a0188cc34b7dabca6ba8ee429c8e3c8f86428d6e56ff8de085da87d6"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "2e953d868cb411c3341705b5e1150f866985739588e8c6d231ecc2d9a3906ccc",
+          "native_float32_sha256": "33280c90f44fd94ae08712164488a0351c1fd73f74af60055aaa66043be36600"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "68cab7b6144957262de5ccce00577293a9d9423125a42d13db3303371c8e905d",
+          "native_float32_sha256": "d3827294923d179e2d6e451597060545de82284f4404e726353e25f1f867094f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25555555555555554,
+        0.2972222222222222,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_deep",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "a79bc003487848e84cf3a84c91d1bdde6015436f79672461497157c143b4af4b",
+      "actual_source_scale": 0.10770370370370372,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2324",
+      "original_axis": 202,
+      "original_birth": 184,
+      "original_site": 2324,
+      "original_station": 0.59,
+      "world_sha256": "e0af10cc2b309decebbeace546e4b34b3ccfdfcd7c987c9086b2a8bf5b5240e6"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "0c17b46f65994ee9addf01fdcff3d47146163698322970c000101323f087a4a2",
+          "native_float32_sha256": "25b9f9777a59ab1bf39e90f0f659c8e674093d0bb5fcfb0f8532238ca07d22ee"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "34e723faf5751b1d6ecf02d277dc98abef67ab9a4fa9b4cc8ddb0cc742edfe7e",
+          "native_float32_sha256": "7a79d0808546340a1712fbc4731b21cf0bde3415dc43aa848a6df112be94c77a"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25833333333333336,
+        0.3,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 0.06385185185185185,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2325",
+      "original_axis": 202,
+      "original_birth": 186,
+      "original_site": 2325,
+      "original_station": 0.8,
+      "world_sha256": "ccbe40516e766919a4a95836224bac4aff3375df8eb1568aa11e031a718749de"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e25686da6fd819f3fecaef5d9b9aa72175ce375ae7b19456314413cae809a128",
+          "native_float32_sha256": "d8d7392f175ca466c59fda5d76fa0ef02a9facf06d743d8f91a19ac5431f42b4"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "dcb0d27182ef20e4698b776b95873abcb2e5628f57bb02f45ad2235e0db1914f",
+          "native_float32_sha256": "09088e9f868fc36fd098c4ef361e4ad60b8bbd62441e89ba7cdce53522d7ed6b"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2611111111111111,
+        0.30277777777777776,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.02,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2326",
+      "original_axis": 202,
+      "original_birth": 188,
+      "original_site": 2326,
+      "original_station": 0.95,
+      "world_sha256": "e7c500b698627ba0c00ea5851fa44b2f25854d90430a6e732d2df9970c51dbbb"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "c4f0ef344f1c73c4beea5819517907aaae2aae070478e269394412da7d319275",
+          "native_float32_sha256": "0ce150f4edd8648e01146c28b73e06914e90179acbb8174deb0cc7bc8e52f601"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "22ed29a82e0c684b53d0bc22d43210868c71647e6e8421bc4186143de9105698",
+          "native_float32_sha256": "7255d17c354b318798c36806621fd820863d33cce8a3a09f48ab9deb03253e3f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.2569444444444444,
+        0.2986111111111111,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_mature_green",
+        "cam_leaf_mature_under",
+        "cam_leaf_mature_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "64aeafe265c9a2968df3425e6d2357df915098d06d9e110b9b309b2687d34a9c",
+      "actual_source_scale": 0.08577777777777779,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "pioneer",
+      "name": "leaf-2327",
+      "original_axis": 209,
+      "original_birth": 185,
+      "original_site": 2327,
+      "original_station": 0.38,
+      "world_sha256": "bb9ab8bc172dd0eea3415e69c07357eb5991b8b12c695cbd6f60e96fad51b1fb"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "e25686da6fd819f3fecaef5d9b9aa72175ce375ae7b19456314413cae809a128",
+          "native_float32_sha256": "d8d7392f175ca466c59fda5d76fa0ef02a9facf06d743d8f91a19ac5431f42b4"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "dcb0d27182ef20e4698b776b95873abcb2e5628f57bb02f45ad2235e0db1914f",
+          "native_float32_sha256": "09088e9f868fc36fd098c4ef361e4ad60b8bbd62441e89ba7cdce53522d7ed6b"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.25972222222222224,
+        0.3013888888888889,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 0.04192592592592593,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "pioneer",
+      "name": "leaf-2328",
+      "original_axis": 209,
+      "original_birth": 187,
+      "original_site": 2328,
+      "original_station": 0.59,
+      "world_sha256": "6e61261094ed5cca8498f153d67df5f094261a998be7dad2a4d7b64093862066"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "6a569379b31515d4f1404d86fe8a9b2ea2bf9b1cd8440fb18d6855815069789b",
+          "native_float32_sha256": "abc00c60196ea2c1659bc71ce443cf906a18ed6bb120157e0a3b8b0f56f435c6"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "ffcf4f69eb52fc7d04c86acdf14bf1b8bcc742cec20940cff11c48ae5f8fe585",
+          "native_float32_sha256": "7549dde67a99b58396b1d47db8bcd29166b52768af39f021e0e697d9498a6242"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.03611111111111111,
+        0.059722222222222225,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "name": "leaf-3751",
+      "original_axis": 0,
+      "original_birth": 26,
+      "original_site": 3751,
+      "original_station": 0.036,
+      "world_sha256": "7ae19e9d6b495ee52307fbb6e89d2a1c9d03827e45e5b83dbf1e5aae8578df5d"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "9c412efa6f965e10a85d58d2b4300fe21681e79620c089c15b05b9dbf49a4345",
+          "native_float32_sha256": "3837ccb87fd9a5491d74caa49e7807bb7a1341669b7adb19496643549bbbef46"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "c12fcfd0ada4dce884bf20d4aea73f1acd4c85996fa00fce65856f2d0949848c",
+          "native_float32_sha256": "84f3075131ea269b4dae073f97d6573d8bc95c42a2d3e112936ea5bc2066d60f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.06527777777777778,
+        0.08888888888888889,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "name": "leaf-3752",
+      "original_axis": 0,
+      "original_birth": 47,
+      "original_site": 3752,
+      "original_station": 0.052,
+      "world_sha256": "6d1ccd02b1098f646bf4c500dba1a87dd582dc69c896590e85a3edcfcaae9d34"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "6a569379b31515d4f1404d86fe8a9b2ea2bf9b1cd8440fb18d6855815069789b",
+          "native_float32_sha256": "abc00c60196ea2c1659bc71ce443cf906a18ed6bb120157e0a3b8b0f56f435c6"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "ffcf4f69eb52fc7d04c86acdf14bf1b8bcc742cec20940cff11c48ae5f8fe585",
+          "native_float32_sha256": "7549dde67a99b58396b1d47db8bcd29166b52768af39f021e0e697d9498a6242"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.075,
+        0.09861111111111111,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "name": "leaf-3753",
+      "original_axis": 0,
+      "original_birth": 54,
+      "original_site": 3753,
+      "original_station": 0.064,
+      "world_sha256": "242b3d051819445317dad6937c534584964e600dd5260bb76287172b6aa0069b"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "9c412efa6f965e10a85d58d2b4300fe21681e79620c089c15b05b9dbf49a4345",
+          "native_float32_sha256": "3837ccb87fd9a5491d74caa49e7807bb7a1341669b7adb19496643549bbbef46"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "c12fcfd0ada4dce884bf20d4aea73f1acd4c85996fa00fce65856f2d0949848c",
+          "native_float32_sha256": "84f3075131ea269b4dae073f97d6573d8bc95c42a2d3e112936ea5bc2066d60f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.1,
+        0.12361111111111112,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "name": "leaf-3754",
+      "original_axis": 0,
+      "original_birth": 72,
+      "original_site": 3754,
+      "original_station": 0.086,
+      "world_sha256": "b8a8edc8c09873342c0928a9e15ac8c60e032b9d8d57875285cb45fcfd7570ad"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "6a569379b31515d4f1404d86fe8a9b2ea2bf9b1cd8440fb18d6855815069789b",
+          "native_float32_sha256": "abc00c60196ea2c1659bc71ce443cf906a18ed6bb120157e0a3b8b0f56f435c6"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "ffcf4f69eb52fc7d04c86acdf14bf1b8bcc742cec20940cff11c48ae5f8fe585",
+          "native_float32_sha256": "7549dde67a99b58396b1d47db8bcd29166b52768af39f021e0e697d9498a6242"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.10694444444444444,
+        0.13055555555555556,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "name": "leaf-3755",
+      "original_axis": 0,
+      "original_birth": 77,
+      "original_site": 3755,
+      "original_station": 0.097,
+      "world_sha256": "f6c146966e98cc857e354acc3e33c41833313a3a6227c639a249926585f64f62"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "9c412efa6f965e10a85d58d2b4300fe21681e79620c089c15b05b9dbf49a4345",
+          "native_float32_sha256": "3837ccb87fd9a5491d74caa49e7807bb7a1341669b7adb19496643549bbbef46"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "c12fcfd0ada4dce884bf20d4aea73f1acd4c85996fa00fce65856f2d0949848c",
+          "native_float32_sha256": "84f3075131ea269b4dae073f97d6573d8bc95c42a2d3e112936ea5bc2066d60f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.12916666666666668,
+        0.1527777777777778,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "name": "leaf-3756",
+      "original_axis": 0,
+      "original_birth": 93,
+      "original_site": 3756,
+      "original_station": 0.118,
+      "world_sha256": "182c42b5f876381fc413c6dd43ac1ac042ba664c5aa3cdfd2733ea4616663954"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "6a569379b31515d4f1404d86fe8a9b2ea2bf9b1cd8440fb18d6855815069789b",
+          "native_float32_sha256": "abc00c60196ea2c1659bc71ce443cf906a18ed6bb120157e0a3b8b0f56f435c6"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "ffcf4f69eb52fc7d04c86acdf14bf1b8bcc742cec20940cff11c48ae5f8fe585",
+          "native_float32_sha256": "7549dde67a99b58396b1d47db8bcd29166b52768af39f021e0e697d9498a6242"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.13333333333333333,
+        0.15694444444444444,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "name": "leaf-3757",
+      "original_axis": 0,
+      "original_birth": 96,
+      "original_site": 3757,
+      "original_station": 0.129,
+      "world_sha256": "f9eb94a3e91a8c37eb2e5bbab836ea1d42d5d56639def579e76ee8e22caf4efe"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "9c412efa6f965e10a85d58d2b4300fe21681e79620c089c15b05b9dbf49a4345",
+          "native_float32_sha256": "3837ccb87fd9a5491d74caa49e7807bb7a1341669b7adb19496643549bbbef46"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "c12fcfd0ada4dce884bf20d4aea73f1acd4c85996fa00fce65856f2d0949848c",
+          "native_float32_sha256": "84f3075131ea269b4dae073f97d6573d8bc95c42a2d3e112936ea5bc2066d60f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.14166666666666666,
+        0.16527777777777777,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "name": "leaf-3758",
+      "original_axis": 0,
+      "original_birth": 102,
+      "original_site": 3758,
+      "original_station": 0.154,
+      "world_sha256": "d4384a38e9a8cf8fc6bf09481252cc518c36ca848389b4cb408342bf18a9e592"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "6a569379b31515d4f1404d86fe8a9b2ea2bf9b1cd8440fb18d6855815069789b",
+          "native_float32_sha256": "abc00c60196ea2c1659bc71ce443cf906a18ed6bb120157e0a3b8b0f56f435c6"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "ffcf4f69eb52fc7d04c86acdf14bf1b8bcc742cec20940cff11c48ae5f8fe585",
+          "native_float32_sha256": "7549dde67a99b58396b1d47db8bcd29166b52768af39f021e0e697d9498a6242"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.14444444444444443,
+        0.16805555555555557,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "name": "leaf-3759",
+      "original_axis": 0,
+      "original_birth": 104,
+      "original_site": 3759,
+      "original_station": 0.163,
+      "world_sha256": "06d1f9753622e02da3755a95c845df06c2551ce9024dbc64aadb25acdee0dfec"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "9c412efa6f965e10a85d58d2b4300fe21681e79620c089c15b05b9dbf49a4345",
+          "native_float32_sha256": "3837ccb87fd9a5491d74caa49e7807bb7a1341669b7adb19496643549bbbef46"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "c12fcfd0ada4dce884bf20d4aea73f1acd4c85996fa00fce65856f2d0949848c",
+          "native_float32_sha256": "84f3075131ea269b4dae073f97d6573d8bc95c42a2d3e112936ea5bc2066d60f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.14722222222222223,
+        0.17083333333333334,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "name": "leaf-3760",
+      "original_axis": 0,
+      "original_birth": 106,
+      "original_site": 3760,
+      "original_station": 0.172,
+      "world_sha256": "211172dfec9dd4adfe069dacc42a284c5bb0b4d7ccffe8bca4d37cfd2a77bf63"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "6a569379b31515d4f1404d86fe8a9b2ea2bf9b1cd8440fb18d6855815069789b",
+          "native_float32_sha256": "abc00c60196ea2c1659bc71ce443cf906a18ed6bb120157e0a3b8b0f56f435c6"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "ffcf4f69eb52fc7d04c86acdf14bf1b8bcc742cec20940cff11c48ae5f8fe585",
+          "native_float32_sha256": "7549dde67a99b58396b1d47db8bcd29166b52768af39f021e0e697d9498a6242"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.1527777777777778,
+        0.1763888888888889,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "name": "leaf-3761",
+      "original_axis": 0,
+      "original_birth": 110,
+      "original_site": 3761,
+      "original_station": 0.184,
+      "world_sha256": "3c33def8be65dac977d878b6b8a768a082b8beadebfaef639f558098f9b126d2"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "9c412efa6f965e10a85d58d2b4300fe21681e79620c089c15b05b9dbf49a4345",
+          "native_float32_sha256": "3837ccb87fd9a5491d74caa49e7807bb7a1341669b7adb19496643549bbbef46"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "c12fcfd0ada4dce884bf20d4aea73f1acd4c85996fa00fce65856f2d0949848c",
+          "native_float32_sha256": "84f3075131ea269b4dae073f97d6573d8bc95c42a2d3e112936ea5bc2066d60f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.16666666666666666,
+        0.19027777777777777,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "name": "leaf-3762",
+      "original_axis": 0,
+      "original_birth": 120,
+      "original_site": 3762,
+      "original_station": 0.2,
+      "world_sha256": "3b272de2ba8241d775a78c36042c03d88e02467e0924aeda661056deaf3e284e"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "6a569379b31515d4f1404d86fe8a9b2ea2bf9b1cd8440fb18d6855815069789b",
+          "native_float32_sha256": "abc00c60196ea2c1659bc71ce443cf906a18ed6bb120157e0a3b8b0f56f435c6"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "ffcf4f69eb52fc7d04c86acdf14bf1b8bcc742cec20940cff11c48ae5f8fe585",
+          "native_float32_sha256": "7549dde67a99b58396b1d47db8bcd29166b52768af39f021e0e697d9498a6242"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.17222222222222222,
+        0.19583333333333333,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "name": "leaf-3763",
+      "original_axis": 0,
+      "original_birth": 124,
+      "original_site": 3763,
+      "original_station": 0.216,
+      "world_sha256": "f919cef603830f52352d213df79952c86193f23277f74af2401493cc9a79fc0e"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "9c412efa6f965e10a85d58d2b4300fe21681e79620c089c15b05b9dbf49a4345",
+          "native_float32_sha256": "3837ccb87fd9a5491d74caa49e7807bb7a1341669b7adb19496643549bbbef46"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "c12fcfd0ada4dce884bf20d4aea73f1acd4c85996fa00fce65856f2d0949848c",
+          "native_float32_sha256": "84f3075131ea269b4dae073f97d6573d8bc95c42a2d3e112936ea5bc2066d60f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.175,
+        0.1986111111111111,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "name": "leaf-3764",
+      "original_axis": 0,
+      "original_birth": 126,
+      "original_site": 3764,
+      "original_station": 0.229,
+      "world_sha256": "4c929bc05d0250b66d1cad18fe985eb89e7cc94202a86a14e62e4cd62c9eb6a8"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "6a569379b31515d4f1404d86fe8a9b2ea2bf9b1cd8440fb18d6855815069789b",
+          "native_float32_sha256": "abc00c60196ea2c1659bc71ce443cf906a18ed6bb120157e0a3b8b0f56f435c6"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "ffcf4f69eb52fc7d04c86acdf14bf1b8bcc742cec20940cff11c48ae5f8fe585",
+          "native_float32_sha256": "7549dde67a99b58396b1d47db8bcd29166b52768af39f021e0e697d9498a6242"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.18055555555555555,
+        0.20416666666666666,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "name": "leaf-3765",
+      "original_axis": 0,
+      "original_birth": 130,
+      "original_site": 3765,
+      "original_station": 0.251,
+      "world_sha256": "2d45de3da5607b96fa3117c2e1df198c463e4db4ed9eb42c1dc62c4dfef81e23"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "9c412efa6f965e10a85d58d2b4300fe21681e79620c089c15b05b9dbf49a4345",
+          "native_float32_sha256": "3837ccb87fd9a5491d74caa49e7807bb7a1341669b7adb19496643549bbbef46"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "c12fcfd0ada4dce884bf20d4aea73f1acd4c85996fa00fce65856f2d0949848c",
+          "native_float32_sha256": "84f3075131ea269b4dae073f97d6573d8bc95c42a2d3e112936ea5bc2066d60f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.18472222222222223,
+        0.20833333333333334,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "name": "leaf-3766",
+      "original_axis": 0,
+      "original_birth": 133,
+      "original_site": 3766,
+      "original_station": 0.265,
+      "world_sha256": "f79d93f72892f0994d8f07e4fa87a489c7adc9049add2ebf8a4e5c0dc98f9190"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "6a569379b31515d4f1404d86fe8a9b2ea2bf9b1cd8440fb18d6855815069789b",
+          "native_float32_sha256": "abc00c60196ea2c1659bc71ce443cf906a18ed6bb120157e0a3b8b0f56f435c6"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "ffcf4f69eb52fc7d04c86acdf14bf1b8bcc742cec20940cff11c48ae5f8fe585",
+          "native_float32_sha256": "7549dde67a99b58396b1d47db8bcd29166b52768af39f021e0e697d9498a6242"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.19166666666666668,
+        0.2152777777777778,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "name": "leaf-3767",
+      "original_axis": 0,
+      "original_birth": 138,
+      "original_site": 3767,
+      "original_station": 0.288,
+      "world_sha256": "fd07aaf9b0f24714d2130b0bc0e7f4a85d4f8cc246fb5c160be77a7d02ebddfa"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "6a569379b31515d4f1404d86fe8a9b2ea2bf9b1cd8440fb18d6855815069789b",
+          "native_float32_sha256": "abc00c60196ea2c1659bc71ce443cf906a18ed6bb120157e0a3b8b0f56f435c6"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "ffcf4f69eb52fc7d04c86acdf14bf1b8bcc742cec20940cff11c48ae5f8fe585",
+          "native_float32_sha256": "7549dde67a99b58396b1d47db8bcd29166b52768af39f021e0e697d9498a6242"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.1486111111111111,
+        0.17222222222222222,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "name": "leaf-3799",
+      "original_axis": 0,
+      "original_birth": 107,
+      "original_site": 3799,
+      "original_station": 0.175,
+      "world_sha256": "16bd531fac3039437c213dd70a6d946136bd692fa0b1e13706c63f1108d7ffdd"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 1057,
+          "float64_sha256": "9c412efa6f965e10a85d58d2b4300fe21681e79620c089c15b05b9dbf49a4345",
+          "native_float32_sha256": "3837ccb87fd9a5491d74caa49e7807bb7a1341669b7adb19496643549bbbef46"
+        },
+        "cam_leaf_uv": {
+          "count": 1057,
+          "float64_sha256": "c12fcfd0ada4dce884bf20d4aea73f1acd4c85996fa00fce65856f2d0949848c",
+          "native_float32_sha256": "84f3075131ea269b4dae073f97d6573d8bc95c42a2d3e112936ea5bc2066d60f"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.15416666666666667,
+        0.17777777777777778,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "d32076d0afd3296c24a2c3d34ba4b854538d06df88ddb1e52a8ad4931e5d87f4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "36692b7d690dcac548df891727eecfb33b2ee0d4b8042161a11d4b4b3b428a52",
+      "kind": "upper",
+      "name": "leaf-3800",
+      "original_axis": 0,
+      "original_birth": 111,
+      "original_site": 3800,
+      "original_station": 0.188,
+      "world_sha256": "1585f129dd70513e8e0c96f51d1163573d5a953722a093e2eb840bb6a26ab1e3"
+    },
+    {
+      "actual_leaf_local_fields": {
+        "cam_leaf_metres": {
+          "count": 993,
+          "float64_sha256": "6a569379b31515d4f1404d86fe8a9b2ea2bf9b1cd8440fb18d6855815069789b",
+          "native_float32_sha256": "abc00c60196ea2c1659bc71ce443cf906a18ed6bb120157e0a3b8b0f56f435c6"
+        },
+        "cam_leaf_uv": {
+          "count": 993,
+          "float64_sha256": "ffcf4f69eb52fc7d04c86acdf14bf1b8bcc742cec20940cff11c48ae5f8fe585",
+          "native_float32_sha256": "7549dde67a99b58396b1d47db8bcd29166b52768af39f021e0e697d9498a6242"
+        }
+      },
+      "actual_leaf_source_state": [
+        0.16527777777777777,
+        0.18888888888888888,
+        0.0,
+        1.0
+      ],
+      "actual_material_names": [
+        "cam_leaf_young_top",
+        "cam_leaf_young_under",
+        "cam_leaf_young_vein"
+      ],
+      "actual_original_blade_count": 1,
+      "actual_source_material_names_sha256": "703869c8d73cb88aac021a1bbfc76b6fc87827b6294e19f431b015c9e3aac8e4",
+      "actual_source_scale": 1.0,
+      "faces_sha256": "73241539dc9c1aca2040ea97632259031d1eabaac4e304479784c6859b1285b4",
+      "kind": "upper",
+      "name": "leaf-3801",
+      "original_axis": 0,
+      "original_birth": 119,
+      "original_site": 3801,
+      "original_station": 0.198,
+      "world_sha256": "7a13967facd4c757c17da9cc724c46d9ac95d4b40b1605298ceab1abd4e354a9"
+    }
+  ],
+  "faces_sha256": "bae1ca8907e0deb9f6c2cc3632f2972389afea61f643996e3d595ad4ce8ef1e3",
+  "native_acceptance": false,
+  "scope": "Original 134 actual source actor face materials, leaf-local metric geometry fields and current original growth state; native source-only, not optical or lifecycle acceptance",
+  "world_sha256": "abb127fb301db40301f90fa030d262d756bde51444ceb820c5cc59a0d35a3877"
+}

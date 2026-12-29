@@ -1,0 +1,28 @@
+{
+  "artist_source_contract_sha256": "56803702453c0d3f3f83b37daf1d9a5477597a8b11836ea24d9fda05a20d1ba2",
+  "candidate_source_proof_sha256": "859aa85663f4f82e1820dfdf81686f318c1839a6f214236fa4c715764336f27d",
+  "guard_proof": {
+    "guard": {
+      "as_bytes": 6442450944,
+      "blocked_syscalls": 21,
+      "cpus": [
+        0,
+        1
+      ],
+      "file_bytes": 100663296,
+      "socket_eperm_proofs": 3
+    },
+    "min_host_kib": 5754676,
+    "peak_rss_kib": 426912,
+    "rc": 0,
+    "seconds": 108.688
+  },
+  "native_receipt_sha256": "3fc1972cbc7a5619b04c63d77fbb7d5723b0f570fe47ba2f79bd7f2f1d7d2e1a",
+  "native_runtime_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "native_sha256": "3126d598a08c52d8b152532e13d6a059dab9dd6128a82deb353513bef124613e",
+  "not_animated_lifecycle": true,
+  "not_whole_tree_master": true,
+  "scope": "Camellia typed rooted28/114 native diagnostic author only",
+  "source_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "species": "camellia-japonica"
+}

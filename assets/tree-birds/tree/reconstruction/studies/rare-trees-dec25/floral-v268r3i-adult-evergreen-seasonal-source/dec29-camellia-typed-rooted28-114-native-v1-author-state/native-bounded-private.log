@@ -1,0 +1,19 @@
+GUARD_NATIVE_AUTHOR {"cpus": [0, 1], "as_bytes": 6442450944, "file_bytes": 100663296, "blocked_syscalls": 21, "socket_eperm_proofs": 3}
+ARTIST_STAGE {"stage": "materials_ready", "elapsed_seconds": 1.67, "materials": 63}
+ARTIST_STAGE {"stage": "qualified_rooted_28_114_ready", "elapsed_seconds": 88.942}
+ARTIST_STAGE {"stage": "metric_soil_ready", "elapsed_seconds": 89.304, "root_contact_grid_nodes": 16641}
+ARTIST_STAGE {"stage": "root_surround_shade_sedge_ready", "elapsed_seconds": 98.892, "actual_new_blades": 6645, "actual_new_tufts": 950}
+ARTIST_STAGE {"stage": "ground_grass_stones_ready", "elapsed_seconds": 98.903, "root_surround_local_tufts": 87, "curved_local_blades": 255}
+ARTIST_STAGE {"stage": "cam_forest_floor_pockets_ready", "elapsed_seconds": 100.906, "actual_static_moss_cushions": 82, "actual_static_weathered_leaf_shells": 70}
+ARTIST_STAGE {"stage": "ground_litter_ready", "elapsed_seconds": 101.133, "grounded_litter_shells": 311}
+ARTIST_STAGE {"stage": "native_cameras_light_ready", "elapsed_seconds": 102.468}
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/floral-v268r3i-adult-evergreen-seasonal-source/ap3_dec29_camellia_typed_rooted28_114_artist_author.py", line 52, in <module>
+    scene['actual_rooted_typed_source_contract_sha256']=a.source_contract_sha256;scene['actual_exact_source_manifest_sha256']=a.manifest_sha256
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'float' object has no attribute 'source_contract_sha256'
+
+Error: script failed, file: '/workspace/shared/rare-trees-dec25/floral-v268r3i-adult-evergreen-seasonal-source/ap3_dec29_camellia_typed_rooted28_114_artist_author.py', exiting.
+Blender 4.3.2
+
+Blender quit

@@ -1,0 +1,98 @@
+{
+  "actualAdultAdaxialIslandOpticsHeld": true,
+  "actualChangedRootVertices": 552,
+  "actualCultivarEvidenceSHA256": "feacf55ad98cbd9ba41b653524a1ac7c142f1c4a17551d146bbd113127cfada7",
+  "actualExistingOldPigmentPreserved": true,
+  "actualFruitAbundanceObservationClaim": false,
+  "actualIndependentReopen": false,
+  "actualNativeAuthor": true,
+  "actualNativeWorldSourceGeometryExact": true,
+  "actualNewCrown": {
+    "actualNewActorCount": 5,
+    "actualOriginalSourceWorldGeometryMaxErrorM": 7.005549758744523e-08,
+    "actualRows": [
+      {
+        "actualNativeEditableDonorMesh": "Actual f166 juvenile node leaf 440 Exact editable original fold",
+        "actualOriginalWorldPoseSHA256": "8fd34d4838eb02db4e9fac4c0bdaa62b53fbbefffe5092ec9e7a49b4ebd86da7",
+        "actualWorldVertexErrorM": 6.621510926406701e-08,
+        "index": 440
+      },
+      {
+        "actualNativeEditableDonorMesh": "Actual f166 juvenile node leaf 458 Exact editable original fold",
+        "actualOriginalWorldPoseSHA256": "80649e803aafb83c2a88562c4b07fc458cf02d86447fe2d6c883d9b4819f6239",
+        "actualWorldVertexErrorM": 5.507951049145507e-08,
+        "index": 458
+      },
+      {
+        "actualNativeEditableDonorMesh": "Actual f166 juvenile node leaf 459 Exact editable original fold",
+        "actualOriginalWorldPoseSHA256": "1cf0f2543161eb0bb3fefc3a7da8a594136ad6dfa949a550ae5657311e692f8a",
+        "actualWorldVertexErrorM": 3.0661549292374914e-08,
+        "index": 459
+      },
+      {
+        "actualNativeEditableDonorMesh": "Actual f166 juvenile node leaf 461 Exact editable original fold",
+        "actualOriginalWorldPoseSHA256": "2bea2200b73024036db1c03dcd58ac3ef16f5e95c36d2e1edd0ec02fc3307d93",
+        "actualWorldVertexErrorM": 7.005549758744523e-08,
+        "index": 461
+      },
+      {
+        "actualNativeEditableDonorMesh": "Actual f166 juvenile node leaf 465 Exact editable original fold",
+        "actualOriginalWorldPoseSHA256": "2d74df44f0f735d6e182320d4d57fd3c604f0b80dbbb9ffd49112fdd5ba7547c",
+        "actualWorldVertexErrorM": 6.79595208578171e-08,
+        "index": 465
+      }
+    ],
+    "actualYoungApricotMaterialOnlyOnNewRedbudActors": true
+  },
+  "actualNewCrownAllocationSHA256": "632d90e8ad0c72afe4531247740f960f396a72601ce7a078185d24649a58ea32",
+  "actualNewRootGeometrySHA256": "1cfccb091d81701a460e5b21e24ccda8bc78aba155186cdab3f6a02e82010b17",
+  "actualNewSoil": {
+    "actualGeometryAndTintExact": true,
+    "actualMatteSourceVerified": true,
+    "faces": 3600,
+    "vertices": 2700
+  },
+  "actualOriginalGrassPreserved": {
+    "actualGeometryAndMaterialExact": true,
+    "faces": 15600,
+    "vertices": 36400
+  },
+  "actualOriginalSceneInventorySHA256": "9872544f0c3856448c6e07874f8fc14fdc2c03fd5492ef196c532733eb8fef38",
+  "actualOriginalSceneObjectCount": 718,
+  "actualOriginalSourcePreserved": {
+    "actualOriginalActorCount": 711,
+    "actualOriginalMaterialAttributesExact": true,
+    "actualOriginalMaxWorldVertexErrorM": 1.7147388365907744e-07,
+    "actualOriginalMeshCount": 233,
+    "actualOriginalShader": {
+      "actualNativePhaseBridgeReadback": true,
+      "actualOpeningObjectNode": "Object Info",
+      "actualOriginalBodyTintPreserved": true,
+      "actualOriginalSeasonalNode": "RGB"
+    },
+    "terrain": {
+      "actualSourceGeometryExact": true,
+      "polygons": 14742,
+      "vertices": 14743,
+      "xyzSHA256": "543f0799fe2ef141b49f39a1a0871ebe2848c7b387d5f40b8c224189a7d9849b"
+    },
+    "wood": {
+      "actualSourceGeometryExact": true,
+      "polygons": 38447,
+      "vertices": 40325,
+      "xyzSHA256": "1cfccb091d81701a460e5b21e24ccda8bc78aba155186cdab3f6a02e82010b17"
+    }
+  },
+  "actualRootSoilAllocationSHA256": "1f220594119a93e651b5eed71510965f83b1ff3ab659d9c937749ef15ca40393",
+  "actualSourceFrame": 166,
+  "actualStockedParentReportSHA256": "62fd430b03bdf3fc91c81c6d55c1bfb1acf7182d0cac8abed45de3ed2a4a4603",
+  "actualStockedParentSHA256": "15034abfc1f66fe442c32d713e090f62c7d7489bdb5e8e68bc77b30a1cdb2ffe",
+  "actualStockedParentSealSHA256": "8763a8d565db79a5ad2ba2119099d05d5e3514953f1f9ebd6a60db5428aef28c",
+  "artAccepted": false,
+  "blenderVersion": "4.3.2",
+  "executedBeautyFrames": 0,
+  "kind": "Actual combined native Redbud f166 physically rooted crown soil and cultivar source author",
+  "nativeSceneBytes": 5355913,
+  "nativeSceneSHA256": "ca256be26369711f88763fce50fa92142be591390c06ef8641787c2b69f9b4aa",
+  "wholeMaster": false
+}

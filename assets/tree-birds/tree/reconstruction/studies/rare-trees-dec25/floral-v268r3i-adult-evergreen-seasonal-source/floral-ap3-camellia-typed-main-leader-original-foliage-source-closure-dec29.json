@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "bytes": 2358,
+      "path": "diagnose_floral_ap3_camellia_typed_remaining_actors_dec29.py",
+      "sha256": "29095bcd5543cfddcf2fd3216d5471a169f22de6deb7fbb1dc20133f2ce4439a"
+    },
+    {
+      "bytes": 1483,
+      "path": "floral-ap3-camellia-typed-remaining-actors-dec29.log",
+      "sha256": "27553173af5a3b9f5ed93d03a61926266f3bde40942cdee45b0e878171e5d469"
+    },
+    {
+      "bytes": 116873,
+      "path": "floral-ap3-camellia-typed-remaining-actors-dec29-proof.json",
+      "sha256": "072ed4f6d7f879b2800f59ea84f1ae48960df1c8e12318bd44fe0e29e345e1fe"
+    },
+    {
+      "bytes": 2718,
+      "path": "floral_ap3_camellia_typed_main_leader_original_foliage_dec29.py",
+      "sha256": "12338211743491f1f517e3954b0f06730be0bda23aa1914edee381ac04cb85fc"
+    },
+    {
+      "bytes": 3792,
+      "path": "audit_floral_ap3_camellia_typed_main_leader_original_foliage_dec29.py",
+      "sha256": "19f2affd0689221bf875ed68309c2ef538e0360440675b6a84b4c17349a6f779"
+    },
+    {
+      "bytes": 143,
+      "path": "floral-ap3-camellia-typed-main-leader-original-foliage-dec29.log",
+      "sha256": "9dde0251517c9286f8baa285ac8f5069c45c29726d68b0ef5b332446911a3b52"
+    },
+    {
+      "bytes": 30194,
+      "path": "floral-ap3-camellia-typed-main-leader-original-foliage-dec29-proof.json",
+      "sha256": "0dc17598c62635956a0139e085e85999bbdb5640089c940f3ce0678a3095d83c"
+    }
+  ],
+  "scope": "Actual 20 remaining original upper foliage donors on current main axis0, physically seated all individually and fully against prior rooted114 and all new peers both fans, original clocks/scale geometry exact; previous 28/114 native diagnostic source remains immutable."
+}

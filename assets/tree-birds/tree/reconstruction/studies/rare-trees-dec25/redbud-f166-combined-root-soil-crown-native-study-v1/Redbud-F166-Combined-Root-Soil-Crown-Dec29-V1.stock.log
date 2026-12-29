@@ -1,0 +1,8 @@
+{"kind": "Redbud actual f166 physical root soil habitat stock", "factoryRuntimePath": "/usr/bin/blender", "installedRuntimeSHA256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4", "historicalRuntimeNotRecovered": true, "pinManifestSHA256": "d2cd2588ee2051f1aad4955328548737e9a0d3068391bc5fc6ccf34992e7f7f0", "asAndProcessRssUpperBoundBytes": 2684354560, "CPUs": [0, 1], "fileCapBytes": 134217728, "wallBudgetSec": 165, "hostFreeMemoryBefore": 7796137984, "diskBefore": 55481176064, "envKeyCount": 21, "network": "exact original child seccomp and socket proofs mandatory; no fallback"}
+MAGNOLIA_OFFLINE_CAPABILITY {"outerFilters":1,"childFilters":2,"seccompMode":2,"noNewPrivileges":1,"twoCPUIds":[0,1],"rawAddressLimitBytes":[2684354560,2684354560],"environmentKeyCount":21,"deniedNativeSyscalls":["socket","socketpair","connect","bind","listen","accept","accept4","sendto","sendmsg","sendmmsg","recvfrom","recvmsg","recvmmsg","shutdown","getsockname","getpeername","setsockopt","getsockopt","io_uring_setup","io_uring_enter","io_uring_register","pidfd_getfd","ptrace","bpf","setns","unshare"],"ordinarySocketProbesErrno":{"IPv4":1,"IPv6":1,"AF_UNIX":1,"socketpair":1},"capabilityRSSKiB":9600,"nativeStarted":false}
+REDBUD_F166_PHYSICAL_ROOT_SOIL_NATIVE stock f6224b98a1beeaf8a610bf8cc5b88e9b44da670491fa8a42b25df354996202e2
+Blender 4.3.2
+Read blend: "/workspace/scratch/95c7f6fd97aa/redbud-f166-combined-root-soil-crown-native-study-v1/Redbud-F166-Combined-Root-Soil-Crown-Dec29-V1.blend"
+
+Blender quit
+{"exit": 0, "wallSeconds": 7.422}
