@@ -1,0 +1,126 @@
+{
+  "actual_stage_camera_rows": [
+    {
+      "actual_age": 0.345,
+      "actual_camera_forward": [
+        -0.6095243736634325,
+        0.7836741947101276,
+        -0.11972800196960283
+      ],
+      "actual_camera_location_m": [
+        3.446344301283417,
+        -4.4297599773492875,
+        1.5766917089617793
+      ],
+      "actual_camera_right": [
+        0.7893522173763263,
+        0.6139406135149204,
+        -0.0
+      ],
+      "actual_camera_target_m": [
+        0.0014950931072235107,
+        -0.0006681382656097412,
+        0.900024900212884
+      ],
+      "actual_camera_up": [
+        -0.07350588298413355,
+        0.09450756383674316,
+        0.9928067312142713
+      ],
+      "actual_distance_m": 5.6517005012803185,
+      "actual_lens_mm": 52.0,
+      "actual_min_camera_depth_m": 5.171602658443952,
+      "actual_min_margin_per_full_screen_fraction": 0.06,
+      "actual_normalized_screen_bounds": [
+        [
+          -0.88,
+          -0.5287537352834774
+        ],
+        [
+          0.6640100328499199,
+          0.4856157305737044
+        ]
+      ],
+      "actual_render_aspect": 0.6666666666666666,
+      "actual_sensor_fit": "VERTICAL",
+      "actual_sensor_height_mm": 36.0,
+      "actual_source_all_bounds_m": [
+        [
+          -0.7127249240875244,
+          -0.8456664681434631,
+          -0.04979846999049187
+        ],
+        [
+          0.7157151103019714,
+          0.8443301916122437,
+          1.8498482704162598
+        ]
+      ],
+      "actual_source_geometry_sha256": "e9e17fcf5d7b1b179034934d180c3754c8a06fab956bb8e7d2d41b494d026874",
+      "actual_source_leaf_bound_count": 97,
+      "actual_source_wood_vertex_count": 529990
+    },
+    {
+      "actual_age": 0.404,
+      "actual_camera_forward": [
+        -0.6095243736634325,
+        0.7836741947101276,
+        -0.11972800196960283
+      ],
+      "actual_camera_location_m": [
+        4.6881079787939255,
+        -6.0902544151369336,
+        2.116564429878167
+      ],
+      "actual_camera_right": [
+        0.7893522173763263,
+        0.6139406135149204,
+        -0.0
+      ],
+      "actual_camera_target_m": [
+        -0.03541356325149536,
+        -0.01715528964996338,
+        1.1887298412621021
+      ],
+      "actual_camera_up": [
+        -0.07350588298413355,
+        0.09450756383674316,
+        0.9928067312142713
+      ],
+      "actual_distance_m": 7.749520357415038,
+      "actual_lens_mm": 52.0,
+      "actual_min_camera_depth_m": 7.051999806402063,
+      "actual_min_margin_per_full_screen_fraction": 0.06,
+      "actual_normalized_screen_bounds": [
+        [
+          -0.88,
+          -0.5111620346256853
+        ],
+        [
+          0.7219767333444848,
+          0.4811184493873921
+        ]
+      ],
+      "actual_render_aspect": 0.6666666666666666,
+      "actual_sensor_fit": "VERTICAL",
+      "actual_sensor_height_mm": 36.0,
+      "actual_source_all_bounds_m": [
+        [
+          -1.0017380714416504,
+          -1.1900873184204102,
+          -0.07212027162313461
+        ],
+        [
+          0.9309109449386597,
+          1.1557767391204834,
+          2.449579954147339
+        ]
+      ],
+      "actual_source_geometry_sha256": "1c11f9a945fbc89ebc31aee4b1b170fb7045cdce0fef0cfba3982a814ff92d4a",
+      "actual_source_leaf_bound_count": 306,
+      "actual_source_wood_vertex_count": 529990
+    }
+  ],
+  "schema": "anuxeve.ginkgo.dec29.actual_v6_later_full_portrait_fit",
+  "scope": "Actual source wood points and conservative all-visible fan bounds fit without clipping, 6% nominal edge margin. Explicit camera projection; no native render, artistic acceptance, or source scene mutation."
+}

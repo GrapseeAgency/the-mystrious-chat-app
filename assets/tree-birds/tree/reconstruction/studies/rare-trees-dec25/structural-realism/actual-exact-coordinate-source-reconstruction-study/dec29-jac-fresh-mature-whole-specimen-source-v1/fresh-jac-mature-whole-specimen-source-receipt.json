@@ -1,0 +1,102 @@
+{
+  "scope": "First whole mature static pre-affine diagnostic source for PROVISIONAL J. cuspidifolia reference. Actual 802 corrected raw wood axes, 5304 selected source compound leaves, exact original grade, not recovered merged root/host or native. New physical bark scale and perimeter ground completion, no old geometry changed; camera projections retain whole actual source bounds. Global old coverage/root/continuous/optical holds retained.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-static-canopy-seasonal-v3/fresh-jac-mature-static-canopy-seasonal-source.npz": "5a66fdd6077f9d450cd1822ebb696dd606e4640fb386d7162f9f9ef002d96c5c",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-static-canopy-seasonal-v3/fresh-jac-mature-static-canopy-seasonal-source-receipt.json": "1700de9cb638cacff6055ad0ef5f744f0387be3869bbb63046ffcc2df927cd6d",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-actual-grade-root-v1/fresh-jac-mature-actual-grade-root.npz": "c4ee70e1485351318b3f80aa67d1a03117c287b663091495d3b70837cd703f7f",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-actual-grade-root-v1/fresh-jac-mature-actual-grade-root-receipt.json": "f5b49967c3be2424686ba4a9f9a91b5f6caf96069615e475a2d702ef24a38c39",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-leaf-instancing-partition-v1/fresh-jac-mature-leaf-instancing-partition.npz": "a874f34cd3042a554a32a8ab43e2ff41285936fc6a774284be62001717cead92",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-leaf-instancing-partition-v1/fresh-jac-mature-leaf-instancing-partition-receipt.json": "1be6948ffea391a5f07fa96cbd09cd7e6e6c020e412787f4efc0807e6f3a8df9"
+  },
+  "actual_source_pass": true,
+  "actual_source_canopy_actor_count": 5304,
+  "actual_exact_raw_wood_axes": 802,
+  "actual_exact_original_grade_preserved": true,
+  "actual_original_merged_root_missing": true,
+  "actual_donor_envelope_conservative_world_bounds": [
+    [
+      -4.325076788790227,
+      -3.9337965089645164,
+      -0.13617241382598877
+    ],
+    [
+      3.1541399202245763,
+      4.663868032507467,
+      8.477416720337514
+    ]
+  ],
+  "actual_camera_ground_safe_rays": [
+    [
+      -1,
+      -1,
+      4.275559382724969,
+      22.82905228691936
+    ],
+    [
+      -1,
+      0,
+      14.614035557066504,
+      13.194013724139781
+    ],
+    [
+      -1,
+      1,
+      24.952511731408038,
+      45.638738597165215
+    ],
+    [
+      0,
+      -1,
+      4.275559382724969,
+      21.959878633222228
+    ],
+    [
+      0,
+      0,
+      14.614035557066504,
+      11.625516737751532
+    ],
+    [
+      0,
+      1,
+      24.952511731408038,
+      45.21023227110574
+    ],
+    [
+      1,
+      -1,
+      4.275559382724969,
+      22.784022844491744
+    ],
+    [
+      1,
+      0,
+      14.614035557066504,
+      13.115947042139679
+    ],
+    [
+      1,
+      1,
+      24.952511731408038,
+      45.61623098634742
+    ]
+  ],
+  "actual_bark_relief_cap_min_max_m": [
+    1.0217939105938713e-09,
+    0.001165
+  ],
+  "actual_apron_exact_edge_count": 96,
+  "actual_archive_sha256": "3da08d91419e8973bf87980a9b08714864cf90145d748c8f07fa2ceec39b33f9",
+  "actual_archive_bytes": 711924,
+  "actual_array_hashes": {
+    "actual_camera_world": "e523148155d648a052c218a5a3f784eb5b92309661cbd0c3be233274dfafe3ed",
+    "actual_camera_ortho": "0c7cac968f47a7e94efe27308f1cc3aa8365c3cf0e37c6a5654e994b91c1c40f",
+    "actual_perimeter_indices": "cca906bceb75a502eb466eb8484a767794dc95b28ed09661b3942fb9d45ef5cc",
+    "actual_apron_vertices": "6d4d873241b5e4534a530c860a580443eae09655be7b3cb727bbcd3ec8a19a71",
+    "actual_apron_triangles": "cbe1909ee7cd7e0d59e9a74b030aea248c22e1054c9316f9c1b2b3094db4d2ba",
+    "actual_wood_bark_color_linear": "959f842a906a03bfab347128914b2fdd4eaa41364ba36f27243582d56e3ecd22",
+    "actual_wood_roughness": "3801d5786a053c6268cc5d0b9d8500e4e5a3ff18ec6e8e945c5c7ddf92dacc74",
+    "actual_wood_relief_cap_m": "26ea51f0ebcecd67e8e320a41876e5ab24e9ea0ae1727ae72259bfdb9fa8f1fb",
+    "actual_wood_old_cortex_weight": "cce29009ecf144bf35f224d5414cba377f7793687dd62b6a0955c5b7d123559a"
+  }
+}

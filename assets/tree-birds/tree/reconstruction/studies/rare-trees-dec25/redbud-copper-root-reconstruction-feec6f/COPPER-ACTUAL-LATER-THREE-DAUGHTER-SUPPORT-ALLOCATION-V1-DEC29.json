@@ -1,0 +1,1891 @@
+{
+  "actualDoubleSourceOnly": true,
+  "actualFullLaterLeafContactAndContinuousAgePending": true,
+  "actualHeldExcludedInterior00": [
+    "COPPER-ACTUAL-LATER-INTERIOR-DAUGHTER00-MEASURED-PROXIMAL-SUPPORT-V1-DEC29.json",
+    "cc9d60c1693be06ac27cef6b0a47f090aa144354704371c5d55f16313b567f8e"
+  ],
+  "actualNativeFloat32ClearancePending": true,
+  "actualOriginalBundleSHA256": "02726d94e98e140bc16da3f2796095cb0bfcc0c22bd6fbf92d3b0505ee0f50f5",
+  "actualPairwiseSourceExternalContactsQualifiedBySequentialPriorReceipts": true,
+  "actualRows": [
+    {
+      "actualFrame": 193,
+      "actualKeptOriginalFaceIDsSHA256": "0929b20f57bfbfc9c6689ad697d0adff875653c05bd3016649eb777467e52b15",
+      "actualKeptOriginalFaces": 6542,
+      "actualNewRootWorldXYZDouble": [
+        [
+          -7.868467855016356,
+          2.1927670118972276,
+          7.339702211454552
+        ],
+        [
+          -7.871478299995474,
+          2.1884896924752955,
+          7.339244476847254
+        ],
+        [
+          -7.870925530986604,
+          2.1863126813359934,
+          7.335295987691987
+        ],
+        [
+          -7.8670072551902654,
+          2.1864686192084286,
+          7.332974292341205
+        ],
+        [
+          -7.863503192017199,
+          2.188777646590807,
+          7.334743867386429
+        ],
+        [
+          -7.863552419149887,
+          2.190967155490965,
+          7.338724045321452
+        ],
+        [
+          -7.85189458937813,
+          2.191932968741162,
+          7.336601994904696
+        ],
+        [
+          -7.852805249275442,
+          2.191844807517692,
+          7.337049554960803
+        ],
+        [
+          -7.851785660950094,
+          2.1931493651338467,
+          7.338715654336656
+        ],
+        [
+          -7.849934091296277,
+          2.1944997497794723,
+          7.33993052429765
+        ],
+        [
+          -7.84903907006345,
+          2.194564235196214,
+          7.339431294774591
+        ],
+        [
+          -7.850031343372485,
+          2.193256322946101,
+          7.337712329398572
+        ]
+      ],
+      "actualNewRootWorldXYZSHA256": "c9407113226bef62ed85d5be63f5c36235948c0e0f56533910d9dd4256069c47",
+      "actualNewSupportMaterialIndexedFaces": [
+        [
+          "arm/00/02/03/01:measured-root-5",
+          "arm/00/02/03/01:measured-root-4",
+          "arm/00/02/03/01:measured-root-3",
+          "arm/00/02/03/01:measured-root-2",
+          "arm/00/02/03/01:measured-root-1",
+          "arm/00/02/03/01:measured-root-0"
+        ],
+        [
+          "arm/00/02/03/01:measured-root-0",
+          "arm/00/02/03/01:measured-root-1",
+          67747,
+          67746
+        ],
+        [
+          "arm/00/02/03/01:measured-root-1",
+          "arm/00/02/03/01:measured-root-2",
+          67748,
+          67747
+        ],
+        [
+          "arm/00/02/03/01:measured-root-2",
+          "arm/00/02/03/01:measured-root-3",
+          67749,
+          67748
+        ],
+        [
+          "arm/00/02/03/01:measured-root-3",
+          "arm/00/02/03/01:measured-root-4",
+          67750,
+          67749
+        ],
+        [
+          "arm/00/02/03/01:measured-root-4",
+          "arm/00/02/03/01:measured-root-5",
+          67751,
+          67750
+        ],
+        [
+          "arm/00/02/03/01:measured-root-5",
+          "arm/00/02/03/01:measured-root-0",
+          67746,
+          67751
+        ],
+        [
+          "interior-b2/0155/01:measured-root-5",
+          "interior-b2/0155/01:measured-root-4",
+          "interior-b2/0155/01:measured-root-3",
+          "interior-b2/0155/01:measured-root-2",
+          "interior-b2/0155/01:measured-root-1",
+          "interior-b2/0155/01:measured-root-0"
+        ],
+        [
+          "interior-b2/0155/01:measured-root-0",
+          "interior-b2/0155/01:measured-root-1",
+          178675,
+          178674
+        ],
+        [
+          "interior-b2/0155/01:measured-root-1",
+          "interior-b2/0155/01:measured-root-2",
+          178676,
+          178675
+        ],
+        [
+          "interior-b2/0155/01:measured-root-2",
+          "interior-b2/0155/01:measured-root-3",
+          178677,
+          178676
+        ],
+        [
+          "interior-b2/0155/01:measured-root-3",
+          "interior-b2/0155/01:measured-root-4",
+          178678,
+          178677
+        ],
+        [
+          "interior-b2/0155/01:measured-root-4",
+          "interior-b2/0155/01:measured-root-5",
+          178679,
+          178678
+        ],
+        [
+          "interior-b2/0155/01:measured-root-5",
+          "interior-b2/0155/01:measured-root-0",
+          178674,
+          178679
+        ]
+      ],
+      "actualNewSupportSourceVertexTokens": [
+        "arm/00/02/03/01:measured-root-0",
+        "arm/00/02/03/01:measured-root-1",
+        "arm/00/02/03/01:measured-root-2",
+        "arm/00/02/03/01:measured-root-3",
+        "arm/00/02/03/01:measured-root-4",
+        "arm/00/02/03/01:measured-root-5",
+        "interior-b2/0155/01:measured-root-0",
+        "interior-b2/0155/01:measured-root-1",
+        "interior-b2/0155/01:measured-root-2",
+        "interior-b2/0155/01:measured-root-3",
+        "interior-b2/0155/01:measured-root-4",
+        "interior-b2/0155/01:measured-root-5"
+      ],
+      "actualOriginalActiveFaceIDsSHA256": "e8b431e0dc6ff37b229086d7a854a59eb0b5ac96ef07c8e72ce00e1336765006",
+      "actualOriginalAtlasXYZSHA256": "3e6d5c8c553dd3f1116813c3387627bfc88109de2810a1dda411792c6b5fb660",
+      "actualRemovedOriginalCapFaceIDs": [
+        75511,
+        172638
+      ],
+      "actualSupportRecords": [
+        {
+          "actualDaughter": "arm/00/02/03/01",
+          "actualLocalBothFansQualifiedPriorSource": true,
+          "actualNewRootAndRingGeometrySHA256": "79151ffd0d4fc0de760f88be35b1356389e6482246ca36dd238e20a6226c4327",
+          "actualRootFloat32MaxRoundoffM": 2.463973845765566e-07,
+          "actualUnchangedOriginalAttachedActorRecords": [],
+          "originalBaseCapRetiredFaceID": 75511,
+          "originalBirth": 184,
+          "originalRingIDs": [
+            67746,
+            67747,
+            67748,
+            67749,
+            67750,
+            67751
+          ],
+          "supportVertexTokens": [
+            "arm/00/02/03/01:measured-root-0",
+            "arm/00/02/03/01:measured-root-1",
+            "arm/00/02/03/01:measured-root-2",
+            "arm/00/02/03/01:measured-root-3",
+            "arm/00/02/03/01:measured-root-4",
+            "arm/00/02/03/01:measured-root-5"
+          ]
+        },
+        {
+          "actualDaughter": "interior-b2/0155/01",
+          "actualLocalBothFansQualifiedPriorSource": true,
+          "actualNewRootAndRingGeometrySHA256": "0d898107bc8435fd2111bb683c86d7a696c8b84aa3a06adfa9ab80b614346795",
+          "actualRootFloat32MaxRoundoffM": 3.062877582919448e-07,
+          "actualUnchangedOriginalAttachedActorRecords": [
+            {
+              "actualExitSpan": 18.43106659580843,
+              "actualOpeningFraction": 0.0,
+              "actualOpeningSpan": 20.43106659580843,
+              "actualOriginalScale": 0.0,
+              "group": "young spray",
+              "index": 7430,
+              "originalRow": {
+                "axis": [
+                  0.22018416067444813,
+                  0.8877992341286549,
+                  0.40414286492360907
+                ],
+                "birth": 193.0,
+                "drift": [
+                  -0.023118012179928635,
+                  -0.05924434694724864,
+                  0.009485735018379841
+                ],
+                "drop": 999.0,
+                "end": 258.6311150807817,
+                "fall": 21.0,
+                "flutter": 2.7841212529917803,
+                "normal": [
+                  0.5377285099210667,
+                  0.8390071880417491,
+                  -0.08315640704327205
+                ],
+                "owner": "interior-b2/0155/01",
+                "scale": 0.9051275046310004,
+                "seat": 0.3716666666666667
+              },
+              "physicalSeat": [
+                -8.103082245578408,
+                2.315602025990239,
+                7.5563243148608885
+              ]
+            }
+          ],
+          "originalBaseCapRetiredFaceID": 172638,
+          "originalBirth": 185,
+          "originalRingIDs": [
+            178674,
+            178675,
+            178676,
+            178677,
+            178678,
+            178679
+          ],
+          "supportVertexTokens": [
+            "interior-b2/0155/01:measured-root-0",
+            "interior-b2/0155/01:measured-root-1",
+            "interior-b2/0155/01:measured-root-2",
+            "interior-b2/0155/01:measured-root-3",
+            "interior-b2/0155/01:measured-root-4",
+            "interior-b2/0155/01:measured-root-5"
+          ]
+        }
+      ],
+      "originalAllOtherGeometryAndClocksUnchanged": true
+    },
+    {
+      "actualFrame": 282,
+      "actualKeptOriginalFaceIDsSHA256": "16103ec79db5c533ce535bf6214484eb623b848ab175310fb8667d90bd6f4da0",
+      "actualKeptOriginalFaces": 6511,
+      "actualNewRootWorldXYZDouble": [
+        [
+          -7.868771383243965,
+          2.193697693910407,
+          7.339685937172963
+        ],
+        [
+          -7.872077328170481,
+          2.1890016746887335,
+          7.339181540278576
+        ],
+        [
+          -7.871380035279715,
+          2.1863701349973206,
+          7.334980852355864
+        ],
+        [
+          -7.867078133632349,
+          2.186541919577826,
+          7.3324310279511895
+        ],
+        [
+          -7.8632300651974925,
+          2.1890763364236303,
+          7.3343743025079045
+        ],
+        [
+          -7.863283357398698,
+          2.191479331727762,
+          7.338746690114068
+        ],
+        [
+          -8.483139063365396,
+          2.012732296208531,
+          7.127311444721286
+        ],
+        [
+          -8.484414610628303,
+          2.0117760660390207,
+          7.124801956776619
+        ],
+        [
+          -8.485743022014733,
+          2.011476864366525,
+          7.123896464733488
+        ],
+        [
+          -8.48579670569609,
+          2.012117051266635,
+          7.125440790903755
+        ],
+        [
+          -8.484507353004888,
+          2.013008105815718,
+          7.127952594926762
+        ],
+        [
+          -8.483129675033393,
+          2.0133415303564526,
+          7.128994245580281
+        ],
+        [
+          -7.852946262496376,
+          2.1924685932246657,
+          7.3349419924895685
+        ],
+        [
+          -7.854398543245405,
+          2.1923287114816774,
+          7.3356574956827885
+        ],
+        [
+          -7.852773470846289,
+          2.194410798671116,
+          7.338314756491807
+        ],
+        [
+          -7.849926351147724,
+          2.1968480370632006,
+          7.3400985787455895
+        ],
+        [
+          -7.848392567606569,
+          2.1966655482002984,
+          7.339454504138788
+        ],
+        [
+          -7.849974359597354,
+          2.1945780888980364,
+          7.336712739938102
+        ]
+      ],
+      "actualNewRootWorldXYZSHA256": "a050a2ee68f6e2a8e4a53bed078908df20b2dd2a2aa44c45e8e8972e2ba797f1",
+      "actualNewSupportMaterialIndexedFaces": [
+        [
+          "arm/00/02/03/01:measured-root-5",
+          "arm/00/02/03/01:measured-root-4",
+          "arm/00/02/03/01:measured-root-3",
+          "arm/00/02/03/01:measured-root-2",
+          "arm/00/02/03/01:measured-root-1",
+          "arm/00/02/03/01:measured-root-0"
+        ],
+        [
+          "arm/00/02/03/01:measured-root-0",
+          "arm/00/02/03/01:measured-root-1",
+          67747,
+          67746
+        ],
+        [
+          "arm/00/02/03/01:measured-root-1",
+          "arm/00/02/03/01:measured-root-2",
+          67748,
+          67747
+        ],
+        [
+          "arm/00/02/03/01:measured-root-2",
+          "arm/00/02/03/01:measured-root-3",
+          67749,
+          67748
+        ],
+        [
+          "arm/00/02/03/01:measured-root-3",
+          "arm/00/02/03/01:measured-root-4",
+          67750,
+          67749
+        ],
+        [
+          "arm/00/02/03/01:measured-root-4",
+          "arm/00/02/03/01:measured-root-5",
+          67751,
+          67750
+        ],
+        [
+          "arm/00/02/03/01:measured-root-5",
+          "arm/00/02/03/01:measured-root-0",
+          67746,
+          67751
+        ],
+        [
+          "arm/00/02/03/02:measured-root-5",
+          "arm/00/02/03/02:measured-root-4",
+          "arm/00/02/03/02:measured-root-3",
+          "arm/00/02/03/02:measured-root-2",
+          "arm/00/02/03/02:measured-root-1",
+          "arm/00/02/03/02:measured-root-0"
+        ],
+        [
+          "arm/00/02/03/02:measured-root-0",
+          "arm/00/02/03/02:measured-root-1",
+          67777,
+          67776
+        ],
+        [
+          "arm/00/02/03/02:measured-root-1",
+          "arm/00/02/03/02:measured-root-2",
+          67778,
+          67777
+        ],
+        [
+          "arm/00/02/03/02:measured-root-2",
+          "arm/00/02/03/02:measured-root-3",
+          67779,
+          67778
+        ],
+        [
+          "arm/00/02/03/02:measured-root-3",
+          "arm/00/02/03/02:measured-root-4",
+          67780,
+          67779
+        ],
+        [
+          "arm/00/02/03/02:measured-root-4",
+          "arm/00/02/03/02:measured-root-5",
+          67781,
+          67780
+        ],
+        [
+          "arm/00/02/03/02:measured-root-5",
+          "arm/00/02/03/02:measured-root-0",
+          67776,
+          67781
+        ],
+        [
+          "interior-b2/0155/01:measured-root-5",
+          "interior-b2/0155/01:measured-root-4",
+          "interior-b2/0155/01:measured-root-3",
+          "interior-b2/0155/01:measured-root-2",
+          "interior-b2/0155/01:measured-root-1",
+          "interior-b2/0155/01:measured-root-0"
+        ],
+        [
+          "interior-b2/0155/01:measured-root-0",
+          "interior-b2/0155/01:measured-root-1",
+          178675,
+          178674
+        ],
+        [
+          "interior-b2/0155/01:measured-root-1",
+          "interior-b2/0155/01:measured-root-2",
+          178676,
+          178675
+        ],
+        [
+          "interior-b2/0155/01:measured-root-2",
+          "interior-b2/0155/01:measured-root-3",
+          178677,
+          178676
+        ],
+        [
+          "interior-b2/0155/01:measured-root-3",
+          "interior-b2/0155/01:measured-root-4",
+          178678,
+          178677
+        ],
+        [
+          "interior-b2/0155/01:measured-root-4",
+          "interior-b2/0155/01:measured-root-5",
+          178679,
+          178678
+        ],
+        [
+          "interior-b2/0155/01:measured-root-5",
+          "interior-b2/0155/01:measured-root-0",
+          178674,
+          178679
+        ]
+      ],
+      "actualNewSupportSourceVertexTokens": [
+        "arm/00/02/03/01:measured-root-0",
+        "arm/00/02/03/01:measured-root-1",
+        "arm/00/02/03/01:measured-root-2",
+        "arm/00/02/03/01:measured-root-3",
+        "arm/00/02/03/01:measured-root-4",
+        "arm/00/02/03/01:measured-root-5",
+        "arm/00/02/03/02:measured-root-0",
+        "arm/00/02/03/02:measured-root-1",
+        "arm/00/02/03/02:measured-root-2",
+        "arm/00/02/03/02:measured-root-3",
+        "arm/00/02/03/02:measured-root-4",
+        "arm/00/02/03/02:measured-root-5",
+        "interior-b2/0155/01:measured-root-0",
+        "interior-b2/0155/01:measured-root-1",
+        "interior-b2/0155/01:measured-root-2",
+        "interior-b2/0155/01:measured-root-3",
+        "interior-b2/0155/01:measured-root-4",
+        "interior-b2/0155/01:measured-root-5"
+      ],
+      "actualOriginalActiveFaceIDsSHA256": "d16f843ea0bdbbce2ffbe9f23b73a54f0b119ce185fa4e846df1dbf656759c81",
+      "actualOriginalAtlasXYZSHA256": "75b7740003b605d1c7e6b2be9d5ef2dca395fa6f62d7be093ec6b2ef9e01bc1d",
+      "actualRemovedOriginalCapFaceIDs": [
+        75511,
+        75537,
+        172638
+      ],
+      "actualSupportRecords": [
+        {
+          "actualDaughter": "arm/00/02/03/01",
+          "actualLocalBothFansQualifiedPriorSource": true,
+          "actualNewRootAndRingGeometrySHA256": "6c34139e97930b5eeb6851d2d8b423d4e29ecea9357cef7488f448862e2f0017",
+          "actualRootFloat32MaxRoundoffM": 2.7883723501314696e-07,
+          "actualUnchangedOriginalAttachedActorRecords": [],
+          "originalBaseCapRetiredFaceID": 75511,
+          "originalBirth": 184,
+          "originalRingIDs": [
+            67746,
+            67747,
+            67748,
+            67749,
+            67750,
+            67751
+          ],
+          "supportVertexTokens": [
+            "arm/00/02/03/01:measured-root-0",
+            "arm/00/02/03/01:measured-root-1",
+            "arm/00/02/03/01:measured-root-2",
+            "arm/00/02/03/01:measured-root-3",
+            "arm/00/02/03/01:measured-root-4",
+            "arm/00/02/03/01:measured-root-5"
+          ]
+        },
+        {
+          "actualDaughter": "arm/00/02/03/02",
+          "actualLocalBothFansQualifiedPriorSource": true,
+          "actualNewRootAndRingGeometrySHA256": "0a400255eb47716bf897dc254fbe2da43322622e2e66aea54bf8b959267dcdb5",
+          "actualRootFloat32MaxRoundoffM": 4.849307434386604e-07,
+          "actualUnchangedOriginalAttachedActorRecords": [],
+          "originalBaseCapRetiredFaceID": 75537,
+          "originalBirth": 194,
+          "originalRingIDs": [
+            67776,
+            67777,
+            67778,
+            67779,
+            67780,
+            67781
+          ],
+          "supportVertexTokens": [
+            "arm/00/02/03/02:measured-root-0",
+            "arm/00/02/03/02:measured-root-1",
+            "arm/00/02/03/02:measured-root-2",
+            "arm/00/02/03/02:measured-root-3",
+            "arm/00/02/03/02:measured-root-4",
+            "arm/00/02/03/02:measured-root-5"
+          ]
+        },
+        {
+          "actualDaughter": "interior-b2/0155/01",
+          "actualLocalBothFansQualifiedPriorSource": true,
+          "actualNewRootAndRingGeometrySHA256": "cedecd98756eb41688accefe69210f448af0badf31ffeeff5b06e5ac8c0fd98b",
+          "actualRootFloat32MaxRoundoffM": 2.9678860855566434e-07,
+          "actualUnchangedOriginalAttachedActorRecords": [
+            {
+              "actualExitSpan": 18.582347599507308,
+              "actualOpeningFraction": 0.8326703785551413,
+              "actualOpeningSpan": 12.009554149568896,
+              "actualOriginalScale": 0.9731817492028944,
+              "group": "dormant bud",
+              "index": 1689,
+              "originalRow": {
+                "axis": [
+                  0.2656406160964025,
+                  -0.5870656770007975,
+                  0.7647149494860938
+                ],
+                "birth": 272.0,
+                "drift": [
+                  0.39214507566877665,
+                  -0.19753499469608835,
+                  0.021771010864835384
+                ],
+                "drop": 999.0,
+                "end": 400.0,
+                "fall": 21.0,
+                "flutter": 3.5989673887017464,
+                "normal": [
+                  0.334242824640716,
+                  -0.7556159966679955,
+                  0.563317139589794
+                ],
+                "owner": "interior-b2/0155/01",
+                "scale": 1.0516647724315185,
+                "seat": 0.995
+              },
+              "physicalSeat": [
+                -8.617029451511979,
+                2.368302175524137,
+                7.903283385742624
+              ]
+            }
+          ],
+          "originalBaseCapRetiredFaceID": 172638,
+          "originalBirth": 185,
+          "originalRingIDs": [
+            178674,
+            178675,
+            178676,
+            178677,
+            178678,
+            178679
+          ],
+          "supportVertexTokens": [
+            "interior-b2/0155/01:measured-root-0",
+            "interior-b2/0155/01:measured-root-1",
+            "interior-b2/0155/01:measured-root-2",
+            "interior-b2/0155/01:measured-root-3",
+            "interior-b2/0155/01:measured-root-4",
+            "interior-b2/0155/01:measured-root-5"
+          ]
+        }
+      ],
+      "originalAllOtherGeometryAndClocksUnchanged": true
+    },
+    {
+      "actualFrame": 506,
+      "actualKeptOriginalFaceIDsSHA256": "16103ec79db5c533ce535bf6214484eb623b848ab175310fb8667d90bd6f4da0",
+      "actualKeptOriginalFaces": 6511,
+      "actualNewRootWorldXYZDouble": [
+        [
+          -7.868771383243965,
+          2.193697693910407,
+          7.339685937172963
+        ],
+        [
+          -7.872077328170481,
+          2.1890016746887335,
+          7.339181540278576
+        ],
+        [
+          -7.871380035279715,
+          2.1863701349973206,
+          7.334980852355864
+        ],
+        [
+          -7.867078133632349,
+          2.186541919577826,
+          7.3324310279511895
+        ],
+        [
+          -7.8632300651974925,
+          2.1890763364236303,
+          7.3343743025079045
+        ],
+        [
+          -7.863283357398698,
+          2.191479331727762,
+          7.338746690114068
+        ],
+        [
+          -8.483139063365396,
+          2.012732296208531,
+          7.127311444721286
+        ],
+        [
+          -8.484414610628303,
+          2.0117760660390207,
+          7.124801956776619
+        ],
+        [
+          -8.485743022014733,
+          2.011476864366525,
+          7.123896464733488
+        ],
+        [
+          -8.48579670569609,
+          2.012117051266635,
+          7.125440790903755
+        ],
+        [
+          -8.484507353004888,
+          2.013008105815718,
+          7.127952594926762
+        ],
+        [
+          -8.483129675033393,
+          2.0133415303564526,
+          7.128994245580281
+        ],
+        [
+          -7.852946262496376,
+          2.1924685932246657,
+          7.3349419924895685
+        ],
+        [
+          -7.854398543245405,
+          2.1923287114816774,
+          7.3356574956827885
+        ],
+        [
+          -7.852773470846289,
+          2.194410798671116,
+          7.338314756491807
+        ],
+        [
+          -7.849926351147724,
+          2.1968480370632006,
+          7.3400985787455895
+        ],
+        [
+          -7.848392567606569,
+          2.1966655482002984,
+          7.339454504138788
+        ],
+        [
+          -7.849974359597354,
+          2.1945780888980364,
+          7.336712739938102
+        ]
+      ],
+      "actualNewRootWorldXYZSHA256": "a050a2ee68f6e2a8e4a53bed078908df20b2dd2a2aa44c45e8e8972e2ba797f1",
+      "actualNewSupportMaterialIndexedFaces": [
+        [
+          "arm/00/02/03/01:measured-root-5",
+          "arm/00/02/03/01:measured-root-4",
+          "arm/00/02/03/01:measured-root-3",
+          "arm/00/02/03/01:measured-root-2",
+          "arm/00/02/03/01:measured-root-1",
+          "arm/00/02/03/01:measured-root-0"
+        ],
+        [
+          "arm/00/02/03/01:measured-root-0",
+          "arm/00/02/03/01:measured-root-1",
+          67747,
+          67746
+        ],
+        [
+          "arm/00/02/03/01:measured-root-1",
+          "arm/00/02/03/01:measured-root-2",
+          67748,
+          67747
+        ],
+        [
+          "arm/00/02/03/01:measured-root-2",
+          "arm/00/02/03/01:measured-root-3",
+          67749,
+          67748
+        ],
+        [
+          "arm/00/02/03/01:measured-root-3",
+          "arm/00/02/03/01:measured-root-4",
+          67750,
+          67749
+        ],
+        [
+          "arm/00/02/03/01:measured-root-4",
+          "arm/00/02/03/01:measured-root-5",
+          67751,
+          67750
+        ],
+        [
+          "arm/00/02/03/01:measured-root-5",
+          "arm/00/02/03/01:measured-root-0",
+          67746,
+          67751
+        ],
+        [
+          "arm/00/02/03/02:measured-root-5",
+          "arm/00/02/03/02:measured-root-4",
+          "arm/00/02/03/02:measured-root-3",
+          "arm/00/02/03/02:measured-root-2",
+          "arm/00/02/03/02:measured-root-1",
+          "arm/00/02/03/02:measured-root-0"
+        ],
+        [
+          "arm/00/02/03/02:measured-root-0",
+          "arm/00/02/03/02:measured-root-1",
+          67777,
+          67776
+        ],
+        [
+          "arm/00/02/03/02:measured-root-1",
+          "arm/00/02/03/02:measured-root-2",
+          67778,
+          67777
+        ],
+        [
+          "arm/00/02/03/02:measured-root-2",
+          "arm/00/02/03/02:measured-root-3",
+          67779,
+          67778
+        ],
+        [
+          "arm/00/02/03/02:measured-root-3",
+          "arm/00/02/03/02:measured-root-4",
+          67780,
+          67779
+        ],
+        [
+          "arm/00/02/03/02:measured-root-4",
+          "arm/00/02/03/02:measured-root-5",
+          67781,
+          67780
+        ],
+        [
+          "arm/00/02/03/02:measured-root-5",
+          "arm/00/02/03/02:measured-root-0",
+          67776,
+          67781
+        ],
+        [
+          "interior-b2/0155/01:measured-root-5",
+          "interior-b2/0155/01:measured-root-4",
+          "interior-b2/0155/01:measured-root-3",
+          "interior-b2/0155/01:measured-root-2",
+          "interior-b2/0155/01:measured-root-1",
+          "interior-b2/0155/01:measured-root-0"
+        ],
+        [
+          "interior-b2/0155/01:measured-root-0",
+          "interior-b2/0155/01:measured-root-1",
+          178675,
+          178674
+        ],
+        [
+          "interior-b2/0155/01:measured-root-1",
+          "interior-b2/0155/01:measured-root-2",
+          178676,
+          178675
+        ],
+        [
+          "interior-b2/0155/01:measured-root-2",
+          "interior-b2/0155/01:measured-root-3",
+          178677,
+          178676
+        ],
+        [
+          "interior-b2/0155/01:measured-root-3",
+          "interior-b2/0155/01:measured-root-4",
+          178678,
+          178677
+        ],
+        [
+          "interior-b2/0155/01:measured-root-4",
+          "interior-b2/0155/01:measured-root-5",
+          178679,
+          178678
+        ],
+        [
+          "interior-b2/0155/01:measured-root-5",
+          "interior-b2/0155/01:measured-root-0",
+          178674,
+          178679
+        ]
+      ],
+      "actualNewSupportSourceVertexTokens": [
+        "arm/00/02/03/01:measured-root-0",
+        "arm/00/02/03/01:measured-root-1",
+        "arm/00/02/03/01:measured-root-2",
+        "arm/00/02/03/01:measured-root-3",
+        "arm/00/02/03/01:measured-root-4",
+        "arm/00/02/03/01:measured-root-5",
+        "arm/00/02/03/02:measured-root-0",
+        "arm/00/02/03/02:measured-root-1",
+        "arm/00/02/03/02:measured-root-2",
+        "arm/00/02/03/02:measured-root-3",
+        "arm/00/02/03/02:measured-root-4",
+        "arm/00/02/03/02:measured-root-5",
+        "interior-b2/0155/01:measured-root-0",
+        "interior-b2/0155/01:measured-root-1",
+        "interior-b2/0155/01:measured-root-2",
+        "interior-b2/0155/01:measured-root-3",
+        "interior-b2/0155/01:measured-root-4",
+        "interior-b2/0155/01:measured-root-5"
+      ],
+      "actualOriginalActiveFaceIDsSHA256": "d16f843ea0bdbbce2ffbe9f23b73a54f0b119ce185fa4e846df1dbf656759c81",
+      "actualOriginalAtlasXYZSHA256": "75b7740003b605d1c7e6b2be9d5ef2dca395fa6f62d7be093ec6b2ef9e01bc1d",
+      "actualRemovedOriginalCapFaceIDs": [
+        75511,
+        75537,
+        172638
+      ],
+      "actualSupportRecords": [
+        {
+          "actualDaughter": "arm/00/02/03/01",
+          "actualLocalBothFansQualifiedPriorSource": true,
+          "actualNewRootAndRingGeometrySHA256": "6c34139e97930b5eeb6851d2d8b423d4e29ecea9357cef7488f448862e2f0017",
+          "actualRootFloat32MaxRoundoffM": 2.7883723501314696e-07,
+          "actualUnchangedOriginalAttachedActorRecords": [
+            {
+              "actualExitSpan": 17.96310744848431,
+              "actualOpeningFraction": 1.0,
+              "actualOpeningSpan": 19.96310744848431,
+              "actualOriginalScale": 0.9579884617140904,
+              "group": "adult spray 2",
+              "index": 1468,
+              "originalRow": {
+                "axis": [
+                  -0.6374164887837719,
+                  -0.7288896536271715,
+                  -0.24984013420951748
+                ],
+                "birth": 353.6895879490166,
+                "drift": [
+                  -0.08714302597596968,
+                  -0.278921573223037,
+                  0.009221907161191385
+                ],
+                "drop": 999.0,
+                "end": 594.3584619225605,
+                "fall": 21.0,
+                "flutter": 2.490093849109058,
+                "normal": [
+                  -0.7208154624072336,
+                  -0.2804489910991821,
+                  -0.6338560030054907
+                ],
+                "owner": "arm/00/02/03/01",
+                "scale": 0.9579884617140904,
+                "seat": 0.19775
+              },
+              "physicalSeat": [
+                -7.824237492581169,
+                2.0041254995392386,
+                7.397407054495219
+              ]
+            },
+            {
+              "actualExitSpan": 23.328261952247253,
+              "actualOpeningFraction": 1.0,
+              "actualOpeningSpan": 25.328261952247253,
+              "actualOriginalScale": 1.1414082068039033,
+              "group": "adult spray 2",
+              "index": 1469,
+              "originalRow": {
+                "axis": [
+                  0.49892020551833655,
+                  -0.17513781125938585,
+                  0.8487669736699305
+                ],
+                "birth": 349.38325438994576,
+                "drift": [
+                  0.005926415504291294,
+                  0.3101996028162771,
+                  0.024185646054453138
+                ],
+                "drop": 999.0,
+                "end": 561.398826704755,
+                "fall": 21.0,
+                "flutter": 5.861119843988231,
+                "normal": [
+                  0.6210399096284088,
+                  0.23641813735297018,
+                  0.7472723030992718
+                ],
+                "owner": "arm/00/02/03/01",
+                "scale": 1.1414082068039033,
+                "seat": 0.61775
+              },
+              "physicalSeat": [
+                -7.762700405358671,
+                1.6117572293950886,
+                7.570509941204642
+              ]
+            },
+            {
+              "actualExitSpan": 14.5517945216927,
+              "actualOpeningFraction": 1.0,
+              "actualOpeningSpan": 16.5517945216927,
+              "actualOriginalScale": 1.10114395832553,
+              "group": "adult spray 3",
+              "index": 1469,
+              "originalRow": {
+                "axis": [
+                  0.928722823126663,
+                  -0.16028312690082613,
+                  0.3343400021453232
+                ],
+                "birth": 342.622928727426,
+                "drift": [
+                  0.35870956450231,
+                  -0.02521409836334051,
+                  0.012926727916414473
+                ],
+                "drop": 999.0,
+                "end": 579.1442461476908,
+                "fall": 21.0,
+                "flutter": 0.346702723128176,
+                "normal": [
+                  0.971407976029898,
+                  0.23212251941228812,
+                  -0.04985659522258663
+                ],
+                "owner": "arm/00/02/03/01",
+                "scale": 1.10114395832553,
+                "seat": 0.30275
+              },
+              "physicalSeat": [
+                -7.7994050667524935,
+                1.9110271341519938,
+                7.4392161020777765
+              ]
+            },
+            {
+              "actualExitSpan": 18.956072687986925,
+              "actualOpeningFraction": 1.0,
+              "actualOpeningSpan": 20.956072687986925,
+              "actualOriginalScale": 1.1409323524336328,
+              "group": "adult spray 3",
+              "index": 1470,
+              "originalRow": {
+                "axis": [
+                  -0.7439589532841868,
+                  -0.5926232943672036,
+                  0.30874375589096503
+                ],
+                "birth": 356.37480384239984,
+                "drift": [
+                  0.18835095971989546,
+                  -0.19084811241240943,
+                  0.02117107765573046
+                ],
+                "drop": 999.0,
+                "end": 617.5782387977265,
+                "fall": 21.0,
+                "flutter": 3.1139923094473496,
+                "normal": [
+                  -0.9706550025471721,
+                  -0.23023480260857104,
+                  0.06943199333118372
+                ],
+                "owner": "arm/00/02/03/01",
+                "scale": 1.1409323524336328,
+                "seat": 0.72275
+              },
+              "physicalSeat": [
+                -7.760509952149847,
+                1.5064186199164062,
+                7.602470883624476
+              ]
+            },
+            {
+              "actualExitSpan": 23.23769549332346,
+              "actualOpeningFraction": 1.0,
+              "actualOpeningSpan": 25.23769549332346,
+              "actualOriginalScale": 1.0533498441374656,
+              "group": "adult spray 0",
+              "index": 1462,
+              "originalRow": {
+                "axis": [
+                  -0.3569277659478712,
+                  -0.09996077131437218,
+                  0.928768224097755
+                ],
+                "birth": 345.8508605948888,
+                "drift": [
+                  0.0949716032040746,
+                  0.20634715573057086,
+                  0.014796547883160115
+                ],
+                "drop": 999.0,
+                "end": 581.0934576674623,
+                "fall": 21.0,
+                "flutter": 5.804215259584905,
+                "normal": [
+                  -0.5140979472022168,
+                  0.30515114863487375,
+                  0.801614668758802
+                ],
+                "owner": "arm/00/02/03/01",
+                "scale": 1.0533498441374656,
+                "seat": 0.40775
+              },
+              "physicalSeat": [
+                -7.7856373126196114,
+                1.8145511331715514,
+                7.490468003592002
+              ]
+            },
+            {
+              "actualExitSpan": 15.379597917073317,
+              "actualOpeningFraction": 1.0,
+              "actualOpeningSpan": 17.37959791707332,
+              "actualOriginalScale": 1.0033335822809446,
+              "group": "adult spray 0",
+              "index": 1463,
+              "originalRow": {
+                "axis": [
+                  0.9039467723092878,
+                  -0.14623408929481763,
+                  -0.40186543016255555
+                ],
+                "birth": 367.2257218197303,
+                "drift": [
+                  -0.05105181104226751,
+                  -0.18518528522087288,
+                  0.02532058526493028
+                ],
+                "drop": 999.0,
+                "end": 597.1245423671826,
+                "fall": 21.0,
+                "flutter": 0.866826936237063,
+                "normal": [
+                  0.7335486307070239,
+                  0.31801929011578656,
+                  -0.6006414383824192
+                ],
+                "owner": "arm/00/02/03/01",
+                "scale": 1.0033335822809446,
+                "seat": 0.82775
+              },
+              "physicalSeat": [
+                -7.730173178060783,
+                1.4039899320988816,
+                7.60544496876622
+              ]
+            },
+            {
+              "actualExitSpan": 21.99473721018897,
+              "actualOpeningFraction": 1.0,
+              "actualOpeningSpan": 23.99473721018897,
+              "actualOriginalScale": 1.0034057368376987,
+              "group": "adult spray 1",
+              "index": 1463,
+              "originalRow": {
+                "axis": [
+                  -0.14705035822285953,
+                  -0.8657535487040616,
+                  -0.47837954079669065
+                ],
+                "birth": 353.0724716147556,
+                "drift": [
+                  -0.062480443198504515,
+                  -0.2907501399511817,
+                  0.016352541909955096
+                ],
+                "drop": 999.0,
+                "end": 565.7808291285562,
+                "fall": 21.0,
+                "flutter": 5.023241537382125,
+                "normal": [
+                  -0.16123222158336,
+                  -0.41494053151020965,
+                  -0.8954487847070423
+                ],
+                "owner": "arm/00/02/03/01",
+                "scale": 1.0034057368376987,
+                "seat": 0.51275
+              },
+              "physicalSeat": [
+                -7.7686934546508555,
+                1.7147873246552248,
+                7.5342416930085365
+              ]
+            },
+            {
+              "actualExitSpan": 19.39935201532746,
+              "actualOpeningFraction": 1.0,
+              "actualOpeningSpan": 21.39935201532746,
+              "actualOriginalScale": 1.1069541729907122,
+              "group": "adult spray 1",
+              "index": 1464,
+              "originalRow": {
+                "axis": [
+                  -0.03436497923483921,
+                  -0.49597848454472904,
+                  0.8676545344034704
+                ],
+                "birth": 355.19865404750533,
+                "drift": [
+                  0.24898452211183505,
+                  0.20781441707662665,
+                  0.01998285226187088
+                ],
+                "drop": 999.0,
+                "end": 619.7752220759075,
+                "fall": 21.0,
+                "flutter": 3.392512925099599,
+                "normal": [
+                  -0.2061554255337101,
+                  -0.19855584995194575,
+                  0.9581625723085175
+                ],
+                "owner": "arm/00/02/03/01",
+                "scale": 1.1069541729907122,
+                "seat": 0.93275
+              },
+              "physicalSeat": [
+                -7.695254622860047,
+                1.300892829634105,
+                7.60088811049386
+              ]
+            }
+          ],
+          "originalBaseCapRetiredFaceID": 75511,
+          "originalBirth": 184,
+          "originalRingIDs": [
+            67746,
+            67747,
+            67748,
+            67749,
+            67750,
+            67751
+          ],
+          "supportVertexTokens": [
+            "arm/00/02/03/01:measured-root-0",
+            "arm/00/02/03/01:measured-root-1",
+            "arm/00/02/03/01:measured-root-2",
+            "arm/00/02/03/01:measured-root-3",
+            "arm/00/02/03/01:measured-root-4",
+            "arm/00/02/03/01:measured-root-5"
+          ]
+        },
+        {
+          "actualDaughter": "arm/00/02/03/02",
+          "actualLocalBothFansQualifiedPriorSource": true,
+          "actualNewRootAndRingGeometrySHA256": "0a400255eb47716bf897dc254fbe2da43322622e2e66aea54bf8b959267dcdb5",
+          "actualRootFloat32MaxRoundoffM": 4.849307434386604e-07,
+          "actualUnchangedOriginalAttachedActorRecords": [
+            {
+              "actualExitSpan": 19.912579410339703,
+              "actualOpeningFraction": 1.0,
+              "actualOpeningSpan": 21.912579410339703,
+              "actualOriginalScale": 0.8791329132010371,
+              "group": "adult spray 2",
+              "index": 1470,
+              "originalRow": {
+                "axis": [
+                  -0.8030072333866851,
+                  0.15304780950208494,
+                  -0.575982422592283
+                ],
+                "birth": 350.7770211996092,
+                "drift": [
+                  -0.09658169782898832,
+                  0.27909838094009704,
+                  0.024592957207654115
+                ],
+                "drop": 999.0,
+                "end": 565.2659852703944,
+                "fall": 21.0,
+                "flutter": 3.7149832078578964,
+                "normal": [
+                  -0.3794412179009053,
+                  -0.08355458282197685,
+                  -0.9214352901030669
+                ],
+                "owner": "arm/00/02/03/02",
+                "scale": 0.8791329132010371,
+                "seat": 0.637
+              },
+              "physicalSeat": [
+                -8.901290671006802,
+                2.2288262333657305,
+                7.315885030588517
+              ]
+            },
+            {
+              "actualExitSpan": 19.193507959664505,
+              "actualOpeningFraction": 1.0,
+              "actualOpeningSpan": 21.193507959664505,
+              "actualOriginalScale": 1.0959478057521643,
+              "group": "adult spray 3",
+              "index": 1471,
+              "originalRow": {
+                "axis": [
+                  -0.3022978301605574,
+                  0.8974120071323726,
+                  -0.32135293889252864
+                ],
+                "birth": 341.21520086138094,
+                "drift": [
+                  0.24475885811492298,
+                  0.0003581981484146013,
+                  0.016643833853135
+                ],
+                "drop": 999.0,
+                "end": 615.9869380953373,
+                "fall": 21.0,
+                "flutter": 3.263177290488424,
+                "normal": [
+                  0.0888750705025858,
+                  0.6865577710268779,
+                  -0.7216229270787933
+                ],
+                "owner": "arm/00/02/03/02",
+                "scale": 1.0959478057521643,
+                "seat": 0.21700000000000003
+              },
+              "physicalSeat": [
+                -8.617357034398449,
+                2.086455916410863,
+                7.177710340055126
+              ]
+            },
+            {
+              "actualExitSpan": 15.575535244147506,
+              "actualOpeningFraction": 1.0,
+              "actualOpeningSpan": 17.575535244147506,
+              "actualOriginalScale": 1.217878255475274,
+              "group": "adult spray 3",
+              "index": 1472,
+              "originalRow": {
+                "axis": [
+                  -0.5128020599571937,
+                  -0.24332776648812712,
+                  0.8233016733613252
+                ],
+                "birth": 360.8974283367544,
+                "drift": [
+                  -0.0999779771571064,
+                  -0.1673357014330221,
+                  0.01782812684985461
+                ],
+                "drop": 999.0,
+                "end": 620.5736824399835,
+                "fall": 21.0,
+                "flutter": 0.989937989697121,
+                "normal": [
+                  -0.26402250674725153,
+                  -0.5672535818733035,
+                  0.7800740283991031
+                ],
+                "owner": "arm/00/02/03/02",
+                "scale": 1.217878255475274,
+                "seat": 0.7769999999999999
+              },
+              "physicalSeat": [
+                -8.993994521049938,
+                2.2878648441790586,
+                7.345319126469325
+              ]
+            },
+            {
+              "actualExitSpan": 23.626486008120168,
+              "actualOpeningFraction": 1.0,
+              "actualOpeningSpan": 25.626486008120168,
+              "actualOriginalScale": 0.9951134601478316,
+              "group": "adult spray 0",
+              "index": 1464,
+              "originalRow": {
+                "axis": [
+                  -0.488451145094514,
+                  -0.7516450200780831,
+                  0.4432214374865865
+                ],
+                "birth": 353.00284370561656,
+                "drift": [
+                  0.33226825777481384,
+                  -0.1415829414149963,
+                  0.01972940031941199
+                ],
+                "drop": 999.0,
+                "end": 555.3076042670393,
+                "fall": 21.0,
+                "flutter": 6.04849954459905,
+                "normal": [
+                  -0.184575164605744,
+                  -0.9815331794988494,
+                  0.050245658057607785
+                ],
+                "owner": "arm/00/02/03/02",
+                "scale": 0.9951134601478316,
+                "seat": 0.357
+              },
+              "physicalSeat": [
+                -8.712071243127735,
+                2.128180440330264,
+                7.227630172523418
+              ]
+            },
+            {
+              "actualExitSpan": 20.10707741537062,
+              "actualOpeningFraction": 1.0,
+              "actualOpeningSpan": 22.10707741537062,
+              "actualOriginalScale": 0.9227811889139671,
+              "group": "adult spray 0",
+              "index": 1465,
+              "originalRow": {
+                "axis": [
+                  0.2604155429657506,
+                  0.9602280194741546,
+                  0.10072683653622762
+                ],
+                "birth": 352.7543216114749,
+                "drift": [
+                  0.38129025957093216,
+                  0.1370298742243429,
+                  0.01271138175868421
+                ],
+                "drop": 999.0,
+                "end": 587.2656664764545,
+                "fall": 21.0,
+                "flutter": 3.8371899086064967,
+                "normal": [
+                  0.6533092853013901,
+                  0.7549911787500112,
+                  -0.05634978037805874
+                ],
+                "owner": "arm/00/02/03/02",
+                "scale": 0.9227811889139671,
+                "seat": 0.917
+              },
+              "physicalSeat": [
+                -9.085840856440857,
+                2.3567023031720455,
+                7.3388526609323765
+              ]
+            },
+            {
+              "actualExitSpan": 14.586794261366327,
+              "actualOpeningFraction": 1.0,
+              "actualOpeningSpan": 16.586794261366325,
+              "actualOriginalScale": 0.8400546184955007,
+              "group": "adult spray 1",
+              "index": 1465,
+              "originalRow": {
+                "axis": [
+                  0.3588704290644219,
+                  0.6206335077270628,
+                  0.6971556958309381
+                ],
+                "birth": 348.31511874838077,
+                "drift": [
+                  0.08329301976884872,
+                  0.2461100448556681,
+                  0.02193018530886156
+                ],
+                "drop": 999.0,
+                "end": 585.9004857816458,
+                "fall": 21.0,
+                "flutter": 0.3686937081354203,
+                "normal": [
+                  0.7496243355342689,
+                  0.5421698138606694,
+                  0.379625142098219
+                ],
+                "owner": "arm/00/02/03/02",
+                "scale": 0.8400546184955007,
+                "seat": 0.497
+              },
+              "physicalSeat": [
+                -8.806889874476164,
+                2.1724245657050156,
+                7.280961437436382
+              ]
+            },
+            {
+              "actualExitSpan": 16.928591584930537,
+              "actualOpeningFraction": 0.7278523948119591,
+              "actualOpeningSpan": 142.78796219038907,
+              "actualOriginalScale": 0.7875958804535883,
+              "group": "four-valved nut cupule",
+              "index": 43,
+              "originalRow": {
+                "axis": [
+                  -0.2973730518253067,
+                  -0.6883507061042005,
+                  0.6616211706512665
+                ],
+                "birth": 402.07143976940586,
+                "drift": [
+                  -0.06628535298785238,
+                  -0.14212580470428912,
+                  0.01341633692197748
+                ],
+                "drop": 999.0,
+                "end": 647.0,
+                "fall": 21.0,
+                "flutter": 1.3464109233317487,
+                "measuredGrowthOpenSpan": 142.78796219038907,
+                "normal": [
+                  -0.3768457136412778,
+                  -0.8386142983614419,
+                  0.3933362005891938
+                ],
+                "owner": "arm/00/02/03/02",
+                "scale": 0.9626900449142802,
+                "seat": 0.71
+              },
+              "physicalSeat": [
+                -8.94973982391534,
+                2.2581611073296246,
+                7.335870688987485
+              ]
+            }
+          ],
+          "originalBaseCapRetiredFaceID": 75537,
+          "originalBirth": 194,
+          "originalRingIDs": [
+            67776,
+            67777,
+            67778,
+            67779,
+            67780,
+            67781
+          ],
+          "supportVertexTokens": [
+            "arm/00/02/03/02:measured-root-0",
+            "arm/00/02/03/02:measured-root-1",
+            "arm/00/02/03/02:measured-root-2",
+            "arm/00/02/03/02:measured-root-3",
+            "arm/00/02/03/02:measured-root-4",
+            "arm/00/02/03/02:measured-root-5"
+          ]
+        },
+        {
+          "actualDaughter": "interior-b2/0155/01",
+          "actualLocalBothFansQualifiedPriorSource": true,
+          "actualNewRootAndRingGeometrySHA256": "cedecd98756eb41688accefe69210f448af0badf31ffeeff5b06e5ac8c0fd98b",
+          "actualRootFloat32MaxRoundoffM": 2.9678860855566434e-07,
+          "actualUnchangedOriginalAttachedActorRecords": [
+            {
+              "actualExitSpan": 21.01956551123787,
+              "actualOpeningFraction": 1.0,
+              "actualOpeningSpan": 23.01956551123787,
+              "actualOriginalScale": 1.1026061003261067,
+              "group": "adult spray 2",
+              "index": 5525,
+              "originalRow": {
+                "axis": [
+                  -0.08482697741786367,
+                  -0.7676946127784472,
+                  0.6351766411110371
+                ],
+                "birth": 360.9927104077106,
+                "drift": [
+                  -0.11484986218093587,
+                  -0.030973115425569235,
+                  0.024370625354511604
+                ],
+                "drop": 999.0,
+                "end": 617.3628727126722,
+                "fall": 21.0,
+                "flutter": 4.410523088299435,
+                "normal": [
+                  0.19117560275452067,
+                  -0.9615936926744825,
+                  0.19695039761345673
+                ],
+                "owner": "interior-b2/0155/01",
+                "scale": 1.1026061003261067,
+                "seat": 0.513875
+              },
+              "physicalSeat": [
+                -8.207051454330507,
+                2.3573276695707994,
+                7.659368466861358
+              ]
+            },
+            {
+              "actualExitSpan": 22.4213450285194,
+              "actualOpeningFraction": 1.0,
+              "actualOpeningSpan": 24.4213450285194,
+              "actualOriginalScale": 0.8325906941015093,
+              "group": "adult spray 2",
+              "index": 5526,
+              "originalRow": {
+                "axis": [
+                  -0.7756234876596932,
+                  0.5566896237556692,
+                  -0.29749767762687723
+                ],
+                "birth": 372.2492787904272,
+                "drift": [
+                  0.22617179371042562,
+                  0.27496701913325433,
+                  0.02175369622048716
+                ],
+                "drop": 999.0,
+                "end": 614.7660318837052,
+                "fall": 21.0,
+                "flutter": 5.291287134988295,
+                "normal": [
+                  -0.3533215053935055,
+                  0.63988880252187,
+                  -0.682426724442701
+                ],
+                "owner": "interior-b2/0155/01",
+                "scale": 0.8325906941015093,
+                "seat": 0.923875
+              },
+              "physicalSeat": [
+                -8.553569410559597,
+                2.3771218496857793,
+                7.875705103487016
+              ]
+            },
+            {
+              "actualExitSpan": 16.38892917435133,
+              "actualOpeningFraction": 1.0,
+              "actualOpeningSpan": 18.38892917435133,
+              "actualOriginalScale": 0.9848009210637977,
+              "group": "adult spray 3",
+              "index": 5563,
+              "originalRow": {
+                "axis": [
+                  -0.8720816710868441,
+                  -0.46084669366614706,
+                  0.16460219892625316
+                ],
+                "birth": 359.258617250339,
+                "drift": [
+                  -0.19323794373739905,
+                  -0.22875657442363057,
+                  0.016384794985963923
+                ],
+                "drop": 999.0,
+                "end": 599.9192957723084,
+                "fall": 21.0,
+                "flutter": 1.5010084688176928,
+                "normal": [
+                  -0.6418067227701612,
+                  -0.6942952546273043,
+                  -0.3256351178989024
+                ],
+                "owner": "interior-b2/0155/01",
+                "scale": 0.9848009210637977,
+                "seat": 0.206375
+              },
+              "physicalSeat": [
+                -7.989330525204917,
+                2.2515343363292413,
+                7.445541163565002
+              ]
+            },
+            {
+              "actualExitSpan": 20.15673194613247,
+              "actualOpeningFraction": 1.0,
+              "actualOpeningSpan": 22.15673194613247,
+              "actualOriginalScale": 1.0201288872421252,
+              "group": "adult spray 3",
+              "index": 5564,
+              "originalRow": {
+                "axis": [
+                  -0.10447502583897592,
+                  0.9295089269363551,
+                  0.35369213126894833
+                ],
+                "birth": 367.51912667539,
+                "drift": [
+                  0.1790177880808355,
+                  0.2321199948027313,
+                  0.01803350549747434
+                ],
+                "drop": 999.0,
+                "end": 581.781629225057,
+                "fall": 21.0,
+                "flutter": 3.8683887704182722,
+                "normal": [
+                  0.2320959021812551,
+                  0.965537647776748,
+                  -0.11776477791094374
+                ],
+                "owner": "interior-b2/0155/01",
+                "scale": 1.0201288872421252,
+                "seat": 0.6163749999999999
+              },
+              "physicalSeat": [
+                -8.289484106247905,
+                2.376218279232752,
+                7.725281996304433
+              ]
+            },
+            {
+              "actualExitSpan": 22.074096693368027,
+              "actualOpeningFraction": 1.0,
+              "actualOpeningSpan": 24.074096693368027,
+              "actualOriginalScale": 1.1067441539325091,
+              "group": "adult spray 0",
+              "index": 5561,
+              "originalRow": {
+                "axis": [
+                  0.37066993426900346,
+                  0.3006580151388999,
+                  0.8787539802252674
+                ],
+                "birth": 360.23861289405806,
+                "drift": [
+                  0.3018208779401229,
+                  0.10871088680467964,
+                  0.02257813848819023
+                ],
+                "drop": 999.0,
+                "end": 721.0,
+                "fall": 21.0,
+                "flutter": 5.0731045712517275,
+                "normal": [
+                  0.7775391351241131,
+                  0.22630139897113197,
+                  0.5867031363254799
+                ],
+                "owner": "interior-b2/0155/01",
+                "scale": 1.1067441539325091,
+                "seat": 0.308875
+              },
+              "physicalSeat": [
+                -8.057609046170375,
+                2.2900314017671897,
+                7.512547219964811
+              ]
+            },
+            {
+              "actualExitSpan": 19.76490253446467,
+              "actualOpeningFraction": 1.0,
+              "actualOpeningSpan": 21.76490253446467,
+              "actualOriginalScale": 1.021261071717646,
+              "group": "adult spray 0",
+              "index": 5562,
+              "originalRow": {
+                "axis": [
+                  -0.7912863425718057,
+                  -0.605031585682934,
+                  -0.08833291790340143
+                ],
+                "birth": 360.5292354876789,
+                "drift": [
+                  -0.19323683227157895,
+                  -0.08504933642166407,
+                  0.010249941844988385
+                ],
+                "drop": 999.0,
+                "end": 721.0,
+                "fall": 21.0,
+                "flutter": 3.622195090187078,
+                "normal": [
+                  -0.4576959297163617,
+                  -0.6786359534827647,
+                  -0.5744281317637691
+                ],
+                "owner": "interior-b2/0155/01",
+                "scale": 1.021261071717646,
+                "seat": 0.7188749999999999
+              },
+              "physicalSeat": [
+                -8.372218759494608,
+                2.389509537028746,
+                7.790674462593568
+              ]
+            },
+            {
+              "actualExitSpan": 14.959349141409966,
+              "actualOpeningFraction": 1.0,
+              "actualOpeningSpan": 16.959349141409966,
+              "actualOriginalScale": 0.8379388242361944,
+              "group": "adult spray 1",
+              "index": 5545,
+              "originalRow": {
+                "axis": [
+                  -0.8257604139416937,
+                  0.5368060657012922,
+                  -0.1730866447567296
+                ],
+                "birth": 349.94391589227286,
+                "drift": [
+                  -0.05694532556304169,
+                  -0.0737477003462432,
+                  0.0147483158336938
+                ],
+                "drop": 999.0,
+                "end": 611.0120934698223,
+                "fall": 21.0,
+                "flutter": 0.6027768429762446,
+                "normal": [
+                  -0.5423435130148279,
+                  0.4209652414391744,
+                  -0.7270844375935939
+                ],
+                "owner": "interior-b2/0155/01",
+                "scale": 0.8379388242361944,
+                "seat": 0.41137499999999994
+              },
+              "physicalSeat": [
+                -8.13392785868771,
+                2.3264938209850596,
+                7.584108305763478
+              ]
+            },
+            {
+              "actualExitSpan": 23.57197935589768,
+              "actualOpeningFraction": 1.0,
+              "actualOpeningSpan": 25.57197935589768,
+              "actualOriginalScale": 1.0205846949241204,
+              "group": "adult spray 1",
+              "index": 5546,
+              "originalRow": {
+                "axis": [
+                  -0.004475661923488035,
+                  -0.041261653177647094,
+                  0.9991383509941925
+                ],
+                "birth": 358.66306097585095,
+                "drift": [
+                  -0.09570678310365927,
+                  0.2984388713692597,
+                  0.02264754324703041
+                ],
+                "drop": 999.0,
+                "end": 582.3142175879725,
+                "fall": 21.0,
+                "flutter": 6.0142520049602615,
+                "normal": [
+                  0.42504949698132316,
+                  -0.0249498331078773,
+                  0.9048261882504359
+                ],
+                "owner": "interior-b2/0155/01",
+                "scale": 1.0205846949241204,
+                "seat": 0.821375
+              },
+              "physicalSeat": [
+                -8.460375054684794,
+                2.387476375572593,
+                7.839196479393329
+              ]
+            }
+          ],
+          "originalBaseCapRetiredFaceID": 172638,
+          "originalBirth": 185,
+          "originalRingIDs": [
+            178674,
+            178675,
+            178676,
+            178677,
+            178678,
+            178679
+          ],
+          "supportVertexTokens": [
+            "interior-b2/0155/01:measured-root-0",
+            "interior-b2/0155/01:measured-root-1",
+            "interior-b2/0155/01:measured-root-2",
+            "interior-b2/0155/01:measured-root-3",
+            "interior-b2/0155/01:measured-root-4",
+            "interior-b2/0155/01:measured-root-5"
+          ]
+        }
+      ],
+      "originalAllOtherGeometryAndClocksUnchanged": true
+    }
+  ],
+  "artAccepted": false,
+  "exactReceipts": {
+    "arm/00/02/03/01": [
+      "COPPER-ACTUAL-LATER-DAUGHTER01-MEASURED-PROXIMAL-SUPPORT-V1-DEC29.json",
+      "6e37e3d620a9d8603691cc272ca781fb901b4c840f3ff6cf15c063a853b0bc57"
+    ],
+    "arm/00/02/03/02": [
+      "COPPER-ACTUAL-LATER-DAUGHTER02-MEASURED-PROXIMAL-SUPPORT-V1-DEC29.json",
+      "6f74f9fc2290b1571d80fe2932ef8c93f609009f8cf5ffcf7276f404774bdeaa"
+    ],
+    "interior-b2/0155/01": [
+      "COPPER-ACTUAL-LATER-INTERIOR-DAUGHTER01-MEASURED-PROXIMAL-SUPPORT-V1-DEC29.json",
+      "56a5732de0a9d06916a91b68dc98eebb1db58757951ce41304b9edcce14cd765"
+    ]
+  },
+  "kind": "Three actual mature Copper later distal support staged allocation, original cap IDs replaced only, explicit paired source geometry. Not welded or new native material/clearance.",
+  "nativeStarted": false
+}

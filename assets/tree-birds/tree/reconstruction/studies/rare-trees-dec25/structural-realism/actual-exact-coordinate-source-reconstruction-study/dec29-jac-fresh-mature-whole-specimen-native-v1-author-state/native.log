@@ -1,0 +1,17 @@
+<unknown>:128: SyntaxWarning: invalid decimal literal
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/native_dec29_jac_fresh_mature_whole_specimen_author_stock_v1.py", line 114, in <module>
+    mode,out,ms,ars,permit=sys.argv[sys.argv.index('--')+1:];main(mode,Path(out).resolve(),ms,ars,permit)
+                                                             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/native_dec29_jac_fresh_mature_whole_specimen_author_stock_v1.py", line 110, in main
+    assert ms==ars=='0'*64 and not any(out.iterdir());build(J,A,Z,G,P);proof=verify(J,A,Z,G,P);bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(master),compress=True,relative_remap=False);ar.write_text(json.dumps(dict(scope='Actual fresh static mature raw-root diagnostic; original pre-affine, merged root/continuous/art held.',actual_fresh_native_author_pass=True,actual_master_sha256=sha(master),actual_master_bytes=master.stat().st_size,actual_whole_source_sha256=APS,actual_stock_observations=proof),indent=2)+'\n')
+                                                                             ~~~~~~^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/native_dec29_jac_fresh_mature_whole_specimen_author_stock_v1.py", line 87, in verify
+    S=bpy.context.scene;assert S.frame_start==S.frame_end==451 and S.camera.name==CAM;S.frame_set(451);bpy.context.view_layer.update()
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: '/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/native_dec29_jac_fresh_mature_whole_specimen_author_stock_v1.py', exiting.
+Blender 4.3.2
+
+Blender quit
