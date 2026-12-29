@@ -1,0 +1,49 @@
+{
+  "scope": "Actual corrected living root+two collar geometry directional metric bark chart from actual centerline tangent and old parent radius. Unoriented physical tissue axis hemisphere-aligned before smooth blend (direction sign is equivalent under axial projection); previous V1 canceled opposed root directions and held. Smooth chart blend over true material junction, exact existing geometry/pigment/source untouched; new irregular axial shader texture intended at 10\u201340mm and finer 2\u20136mm, actual source relief maximum unchanged \u22641.3mm. Physical illustrative material not measured optical species acceptance. Native/render held.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-moving-ray-root-two-qualified-collars-v1/silk-moving-ray-root-two-qualified-collars.npz": "50c3a6b946d6f8949c7c7cbf1fb81e6608b8f58f1fe1bfb3948b975ac3fac36e",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-moving-ray-root-two-qualified-collars-contacts-v1/silk-moving-ray-root-two-qualified-collars-contact-receipt.json": "81bae691f5cfaf80d534411bf73b9dbb05af86b5d962bc0053dc52fb9350bd21",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-adult-canopy-original-terminal-recovery-v1/fresh-silk-adult-canopy-original-terminal-recovery.npz": "ace1c6a06327d3a08828ec56fd2bdae58639cfb405370f1bd6e9aaf5ff7d45b9"
+  },
+  "actual_source_pass": true,
+  "actual_geometry_sha256": "5b9b97d314a6f2c8a10d02aaff9ca4b622c8cf7f65162ae291adbf8cd8432049",
+  "actual_source_point_count": 4699,
+  "actual_reference_axes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    451,
+    459
+  ],
+  "actual_tangent_unit_norm_min_max": [
+    0.9999999999999998,
+    1.0000000000000002
+  ],
+  "actual_min_pre_normalized_tangent_magnitude": 0.6987750124962739,
+  "actual_actual_root_reference_counts": {
+    "0": 3715,
+    "1": 114,
+    "2": 114,
+    "3": 145,
+    "4": 128,
+    "5": 16,
+    "6": 82,
+    "451": 164,
+    "459": 221
+  },
+  "actual_relief_max_m": 0.0013,
+  "actual_archive_sha256": "34ed4f3b548bd7d0b93e032d2cba7f8259150abcf78fd7e02503e4aac8201879",
+  "actual_archive_bytes": 57473,
+  "actual_array_hashes": {
+    "actual_bark_longitudinal_tangent": "10abcf4f42eddde10dff7167b621447782a43dabb702e4e23f31b89259b0cfeb",
+    "actual_bark_source_nearest_axis": "16ebab661485d4804b9890fb299f287b5be15c611625ecd72d2014b89dd75e73",
+    "actual_bark_source_local_radius_m": "896b174493f6494d804667ecc57a1119654b082fca53d8fe458fe8388aee3dbf",
+    "actual_bark_axial_texture_scale": "ad53a9e8c11dd14aa4a0ac758260604d258162cd0c0456865fd823505bbd7502",
+    "actual_bark_detail_strength": "1fcc453985da2ed1bbacf117c100a52a153d1c68eeca236f71d1263dbc29dba2",
+    "actual_bark_relief_max_m": "447118e94d9b7a5faed86e2d48b7614ff633ba35ae0497c154eb0ea595a3f3e8"
+  }
+}

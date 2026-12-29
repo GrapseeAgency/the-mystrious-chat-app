@@ -1,0 +1,45 @@
+{
+  "files": [
+    {
+      "bytes": 8368,
+      "path": "maple_actual_new_terminal_leaf_pairs_v201.py",
+      "sha256": "e834e975971bbd35fc30722ac9a5aa301e580c29a7a44effe7d80e03f14c5e35"
+    },
+    {
+      "bytes": 9251,
+      "path": "v201-proof/maple-actual-new-terminal-leaf-pairs-v201-proof.json",
+      "sha256": "3a6b64c09e3d21251693637136e377eec66180ef0f656d3fcc888656439088ce"
+    },
+    {
+      "bytes": 8357,
+      "path": "maple_actual_mature_habitat_v202.py",
+      "sha256": "74a1a879d5a9871b9b1f35841cfa5b74be090338ab8d8b60904a4815c915e801"
+    },
+    {
+      "bytes": 5585,
+      "path": "v202-proof/maple-actual-mature-habitat-v202-proof.json",
+      "sha256": "0c186c97c34dd8013aa09014a225cfad83f2eb52f6f8c30bd05a00f11658f283"
+    },
+    {
+      "bytes": 8685,
+      "path": "maple_actual_mature_more_complete_payload_v204.py",
+      "sha256": "af3e71372a971025bc70af10d87dd44a238ebf6fc6ebfaf50d0d2608e92db109"
+    },
+    {
+      "bytes": 4511,
+      "path": "v204-proof/maple-coherent-mature-payload-v204-proof.json",
+      "sha256": "fa21c4fffba9a7a5ffdde429e07bdf374784f56e49e3148d065bb11b6b0c01c6"
+    },
+    {
+      "bytes": 19239,
+      "path": "native_maple_v204_mature_habitat_scene.py",
+      "sha256": "0f747872b27f819162225369e51618920e5a036ab95a70dce6ca73f8eb1b59d7"
+    },
+    {
+      "bytes": 9708,
+      "path": "run_maple_v204_root_only_same_caps.py",
+      "sha256": "394ade8c5fd87b4a5d182287278df58ac2efd0378ef8ab4d6675293848ff5f10"
+    }
+  ],
+  "scope": "Actual Maple V201/V202/V204 coherent source closure. Fresh root-only native author/stock/undenoised matching whole recipe, not executed by worker. Old historical native, full crown and realism holds unchanged."
+}

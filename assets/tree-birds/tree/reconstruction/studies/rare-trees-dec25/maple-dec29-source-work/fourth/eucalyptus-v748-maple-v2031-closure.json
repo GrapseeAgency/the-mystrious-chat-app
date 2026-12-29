@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "bytes": 12268,
+      "path": "maple_actual_opposed_secondary_branchlets_v203.py",
+      "sha256": "b5ac83f2f58ea36be56f7056c3c102aa988a7c57861f7aa350be51858e65ca62"
+    },
+    {
+      "bytes": 6527,
+      "path": "maple_v2031_actual_written_branch_readback.py",
+      "sha256": "ef9a8257d554fd7e0f036e65e0fb807604c68f3ab453f89b59da2361b52b85c7"
+    },
+    {
+      "bytes": 1697,
+      "path": "v2031-proof/maple-v2031-actual-written-branch-readback-proof.json",
+      "sha256": "894db15576c67a6d60519d08e313db84864df6688453fc3ae1fc76313e6f2945"
+    },
+    {
+      "bytes": 14844,
+      "path": "eucalyptus_actual_older_cohort_longitudinal_runs_v748.py",
+      "sha256": "6deab406ea6d417ba1e14cc4f333cb6d5bfc947fc3eae5f70e59eb76dc2a52f2"
+    },
+    {
+      "bytes": 14438,
+      "path": "v748-proof/eucalyptus-actual-older-cohort-longitudinal-runs-v748-proof.json",
+      "sha256": "495e5d262f69af863df229a38a2d6c4bc8f2a8f16706ce66cc8ecbfaa0cc8964"
+    }
+  ],
+  "scope": "Actual source-level six additional broad peel bodies plus prior one preserved; real Maple four opposing branchlet source independent readback, prior serializer hold. No native/full crown/visual claim."
+}

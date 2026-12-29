@@ -1,0 +1,33 @@
+{
+  "scope": "Actual corrected V4 moving-ray root physical basal profile combined into exact prior stock backed two real lower collars. Exact existing source mapped, old 4225 root points retained by custody and 2 original collars unchanged, only genuinely changed near-grade source replaced and continuous normals recomputed. New changed local strict proof pending; native/optic/lifecycle held.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-asymmetric-root-two-qualified-collars-v1/silk-asymmetric-root-two-qualified-collars.npz": "c330250d7b414dfe1fc6d16d5deab538112c42a7e65fd2a26cc6e92a4e5c9a87",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-asymmetric-root-two-qualified-collars-contacts-v1/silk-asymmetric-root-two-qualified-collars-contact-receipt.json": "a6b00f6ec460a6ac72f801f714c89f46c9d708e9e8cae292cfd3be614c6de320",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-measured-root-shoulder-v3/silk-mature-measured-root-shoulder.npz": "9b93a6db25ec4c7f6fa1b40cc4e8f490c0f337f16fd7ffee1d548db878b3a95a",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-measured-root-shoulder-v4/silk-mature-measured-root-shoulder.npz": "3784337bc8d99d34e2c37c27a91e4b8b3f263097a16cccc34007a3a7c8747bc5",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-measured-root-shoulder-contacts-v4/silk-mature-measured-root-shoulder-contact-receipt.json": "13ffd60c2d50b3c86892be13114eaa3e295e6ec3d50f16496efd27be9e467840",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-measured-root-bark-v4/silk-mature-measured-root-bark.npz": "7540ab4ef347f16599a909df7075c997aaf274f971f1cdab668eb8e0de5b4d45"
+  },
+  "actual_source_closed_composition": true,
+  "actual_prior_basal_source_vertices_exact_mapped": 4225,
+  "actual_replaced_basal_points": 2413,
+  "actual_unchanged_existing_joined_points": 2286,
+  "actual_changed_root_faces": 5381,
+  "actual_min_triangle_area_m2": 3.1799469604133226e-08,
+  "actual_signed_volume_m3": 0.4005690654754532,
+  "actual_archive_sha256": "50c3a6b946d6f8949c7c7cbf1fb81e6608b8f58f1fe1bfb3948b975ac3fac36e",
+  "actual_archive_bytes": 230900,
+  "actual_array_sha256": {
+    "color_linear": "43e595432304a020a3be276b089f263c20db2ef929e2c44b6db8ce38e5bba459",
+    "roughness": "488b9c37ec58adbdebf5dd5c3eec0c0356b0d24aedab899fbc6fcd3514645d20",
+    "relief_m": "447118e94d9b7a5faed86e2d48b7614ff633ba35ae0497c154eb0ea595a3f3e8",
+    "old_cortex_weight": "e22011aa87fcf4716e9bd0367411991fc399440a81780b569865e806173f7415",
+    "above_grade_m": "7978ad95687132961b6d603a534744b39e6d629ecb5325ee25d83f85c5c35a07",
+    "actual_continuous_vertex_normals": "c27dcaa8736518c522a967fc9894f0309d746f6d843ac83e1f59f28625d49f4e",
+    "vertices": "5b9b97d314a6f2c8a10d02aaff9ca4b622c8cf7f65162ae291adbf8cd8432049",
+    "triangles": "7bb4d8fe3ae47f3bec10da103a6ea85356b37085d36a401d02c4d229353451dc",
+    "actual_changed_root_triangle_indices": "2b3bdd6729192a159cfada626f77b1991f9b8c49ecac1deb58d0a3a5012a9b65",
+    "actual_prior_basal_root_point_mapping": "5c274455acf56d7e0bca97cc696884734ae3c774eb5766277655006ff78645e0",
+    "actual_unchanged_collar_point_indices": "4fb2eed41fe55bd0dc055978d8a065f8adf37ca85ab11b1906592f12b00eb89e"
+  }
+}

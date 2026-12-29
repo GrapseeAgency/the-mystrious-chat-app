@@ -1,0 +1,82 @@
+{
+  "scope": "Distinct physically measured Albizia f451 (actual Silk f451 measured asymmetric inter-root shoulder and continuous measured taper, earlier source retained; actual moving-center ray parameter used) connected basal source candidate only. Actual original upper rings1\u201312 exact and original raw root axes preserved separately, new envelope uses actual root centre elevations/radii and old basal taper, not forced six ornamental buttresses. Closed local topology/roof orientation both fans. Previous integrated roof remains separate; full root-to-wood/global contact/continuous/native/optics remain held.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-complete-adult-seasonal-source-assembly-v3/fresh-silk-complete-adult-seasonal-source-assembly.npz": "2e07498581d99240b83be56bc81f0987ebae4f6ad33a14f9aeee4972164aff32",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-complete-adult-seasonal-source-assembly-v3/fresh-silk-complete-adult-seasonal-source-assembly-receipt.json": "22c016ec120306390117e76bb739c3ce5348d08abe303ca8d5d92561cb238992",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-adult-canopy-original-terminal-recovery-v1/fresh-silk-adult-canopy-original-terminal-recovery.npz": "ace1c6a06327d3a08828ec56fd2bdae58639cfb405370f1bd6e9aaf5ff7d45b9"
+  },
+  "actual_source_local_topology_pass": true,
+  "actual_upper_rings_1_through_12_exact": true,
+  "actual_original_uniform_bell_lower_radius_range": [
+    0.3807132081819542,
+    0.46360633744622304
+  ],
+  "actual_new_interroot_radius_range": [
+    0.32699644912049264,
+    0.44582875553578133
+  ],
+  "actual_real_root_support_range": [
+    0.001148845778516318,
+    0.8782644036234548
+  ],
+  "actual_measured_tangent_monotonic": true,
+  "actual_moving_ray_coordinate_used": true,
+  "actual_old_fixed_origin_profile_mismatch_removed": true,
+  "actual_old_raw_root_axes_retained": true,
+  "actual_root_crest_regions": [
+    {
+      "axis": 1,
+      "visible_exact_measured_crest_region_points": 0,
+      "actual_visible_height_max_m": 0.0
+    },
+    {
+      "axis": 2,
+      "visible_exact_measured_crest_region_points": 0,
+      "actual_visible_height_max_m": 0.0
+    },
+    {
+      "axis": 3,
+      "visible_exact_measured_crest_region_points": 1,
+      "actual_visible_height_max_m": 0.0020401495472973574
+    },
+    {
+      "axis": 4,
+      "visible_exact_measured_crest_region_points": 0,
+      "actual_visible_height_max_m": 0.0
+    },
+    {
+      "axis": 5,
+      "visible_exact_measured_crest_region_points": 0,
+      "actual_visible_height_max_m": 0.0
+    },
+    {
+      "axis": 6,
+      "visible_exact_measured_crest_region_points": 0,
+      "actual_visible_height_max_m": 0.0
+    }
+  ],
+  "actual_root_outer_boundary_max_above_grade": -0.041999999999999996,
+  "actual_topology": {
+    "actual_vertices": 4225,
+    "actual_polygon_faces": 4357,
+    "actual_edges": 8580,
+    "actual_topology_closed_oriented_manifold_euler": 2,
+    "actual_connected_components": 1,
+    "actual_minimum_native_face_fan_area_m2": 6.112289278918228e-06,
+    "actual_signed_closed_source_volume_m3": 0.40046547763946966
+  },
+  "actual_both_fans": [
+    {
+      "fan": 0,
+      "min_triangle_area_m2": 6.112289278918228e-06,
+      "min_roof_xy_double_area_m2": 3.438690624002483e-05
+    },
+    {
+      "fan": 1,
+      "min_triangle_area_m2": 1.159902583563741e-05,
+      "min_roof_xy_double_area_m2": 3.476172122507393e-05
+    }
+  ],
+  "actual_archive_sha256": "3784337bc8d99d34e2c37c27a91e4b8b3f263097a16cccc34007a3a7c8747bc5",
+  "actual_archive_bytes": 74530
+}
