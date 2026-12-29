@@ -1,0 +1,34 @@
+{
+  "actual_held_stages": [],
+  "actual_source_direct_child_count_in_local_scope": 16,
+  "actual_source_local_primary_and_main_face_count": 5073,
+  "actual_stage_rows": [
+    {
+      "actual_age": 0.404,
+      "actual_branch_balance_candidate_sha256": "a0bb2b0c76c17ef291d3c142d98596c57806a49c510f897694a1e7405911ebc6",
+      "actual_local_changed_source_face_count": 1655,
+      "actual_local_contact_checks": [
+        {
+          "actual_added_strict_face_pairs": [],
+          "actual_local_triangle_count": 10026,
+          "actual_new_pairs": 2,
+          "actual_prior_pairs": 2,
+          "actual_removed_strict_face_pairs": [],
+          "diag": 0
+        },
+        {
+          "actual_added_strict_face_pairs": [],
+          "actual_local_triangle_count": 10026,
+          "actual_new_pairs": 2,
+          "actual_prior_pairs": 2,
+          "actual_removed_strict_face_pairs": [],
+          "diag": 1
+        }
+      ],
+      "actual_local_source_face_count": 5073,
+      "actual_v7_source_sha256": "8121950b41c52ad71acd1ee6c36fec148c66c0b967424ecc45c524c2caeb209f"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.dec29.actual_v7_primary_branch_balance_v3_axis8_collar_contacts",
+  "scope": "Actual V7 V3 .404 source axis8 and main shafts plus axis8 direct child collar and first three rings, compare only local changed source faces with actual source local domain. No whole descendant/leaf/continuous contact or native acceptance."
+}

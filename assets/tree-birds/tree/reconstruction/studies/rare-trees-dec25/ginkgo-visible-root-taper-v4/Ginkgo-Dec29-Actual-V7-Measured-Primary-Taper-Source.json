@@ -1,0 +1,273 @@
+{
+  "actual_held_source_stages": [],
+  "actual_stage_rows": [
+    {
+      "actual_age": 0.345,
+      "actual_candidate_geometry_sha256": "2b4c8bc42c5067b4602c28593a905f6f8a176c41a861eeca82bc80894bc7d46e",
+      "actual_changed_material_vertex_count": 220,
+      "actual_local_contact_checks": [
+        {
+          "actual_added_pair_ids": [],
+          "actual_local_triangles": 1080,
+          "actual_new_strict_pairs": 0,
+          "actual_prior_strict_pairs": 0,
+          "diag": 0
+        },
+        {
+          "actual_added_pair_ids": [],
+          "actual_local_triangles": 1080,
+          "actual_new_strict_pairs": 0,
+          "actual_prior_strict_pairs": 0,
+          "diag": 1
+        }
+      ],
+      "actual_primary_source_rows": [
+        {
+          "actual_arc_stations_m": [
+            0.0,
+            0.020367328073130873,
+            0.04097061203424701,
+            0.061801148925403365,
+            0.08284497230402799
+          ],
+          "actual_first_derivative_radius_per_m": -0.07926214405262222,
+          "actual_free_internal_material_ring_count": 3,
+          "actual_last_derivative_radius_per_m": -0.06933694651378458,
+          "actual_new_measured_radius_m": [
+            0.031171875574572634,
+            0.029802322430821686,
+            0.028738531567150415,
+            0.027719697569692843,
+            0.026467327166708104
+          ],
+          "actual_original_centerline_max_residual_m": 3.075127796942389e-09,
+          "actual_original_radius_m": [
+            0.031171875574572634,
+            0.02955751748287312,
+            0.028584628573115556,
+            0.027699588021733987,
+            0.026467327166708104
+          ],
+          "source_axis": 8
+        },
+        {
+          "actual_arc_stations_m": [
+            0.0,
+            0.03452414810725237,
+            0.06926256591292168,
+            0.10417195108073372,
+            0.13921071966780119
+          ],
+          "actual_first_derivative_radius_per_m": -0.04073828686516867,
+          "actual_free_internal_material_ring_count": 3,
+          "actual_last_derivative_radius_per_m": -0.03535049549147445,
+          "actual_new_measured_radius_m": [
+            0.028668465017301317,
+            0.027493787809611425,
+            0.026612287702810593,
+            0.025775579892132125,
+            0.024727539682344812
+          ],
+          "actual_original_centerline_max_residual_m": 1.1939831414007272e-08,
+          "actual_original_radius_m": [
+            0.028668465017301317,
+            0.0272620103679325,
+            0.02645459154008923,
+            0.025743995665069748,
+            0.024727539682344812
+          ],
+          "source_axis": 9
+        },
+        {
+          "actual_arc_stations_m": [
+            0.0,
+            0.039860923721981904,
+            0.07980080474336612,
+            0.11980741140257756,
+            0.1598691362301124
+          ],
+          "actual_first_derivative_radius_per_m": -0.037378929960234696,
+          "actual_free_internal_material_ring_count": 3,
+          "actual_last_derivative_radius_per_m": -0.035588477908506104,
+          "actual_new_measured_radius_m": [
+            0.02733728652286391,
+            0.026045052066610806,
+            0.024995707123961725,
+            0.023963141293776635,
+            0.022718981279244488
+          ],
+          "actual_original_centerline_max_residual_m": 1.19267482565636e-08,
+          "actual_original_radius_m": [
+            0.02733728652286391,
+            0.02584732784690969,
+            0.024871295704921907,
+            0.023945713081417738,
+            0.022718981279244488
+          ],
+          "source_axis": 10
+        },
+        {
+          "actual_arc_stations_m": [
+            0.0,
+            0.03397637293178576,
+            0.06810411736386486,
+            0.10234346807177305
+          ],
+          "actual_first_derivative_radius_per_m": -0.04427842078734956,
+          "actual_free_internal_material_ring_count": 2,
+          "actual_last_derivative_radius_per_m": -0.04003328234258295,
+          "actual_new_measured_radius_m": [
+            0.028043837719455046,
+            0.026666914428758598,
+            0.025421801235072178,
+            0.024131726765239392
+          ],
+          "actual_original_centerline_max_residual_m": 6.052880158748528e-09,
+          "actual_original_radius_m": [
+            0.028043837719455046,
+            0.026539417581953523,
+            0.025387821011949037,
+            0.024131726765239392
+          ],
+          "source_axis": 11
+        }
+      ],
+      "actual_v7_geometry_sha256": "7367aa3428cd01422537e8fd9e58cc87fd9013570ff25836c38709a1f3d8cda5"
+    },
+    {
+      "actual_age": 0.404,
+      "actual_candidate_geometry_sha256": "a1a30be47aa1cad97bd7c6394696e8c9dafe861261c5552ba56bf439efd2ec8b",
+      "actual_changed_material_vertex_count": 220,
+      "actual_local_contact_checks": [
+        {
+          "actual_added_pair_ids": [],
+          "actual_local_triangles": 1080,
+          "actual_new_strict_pairs": 0,
+          "actual_prior_strict_pairs": 0,
+          "diag": 0
+        },
+        {
+          "actual_added_pair_ids": [],
+          "actual_local_triangles": 1080,
+          "actual_new_strict_pairs": 0,
+          "actual_prior_strict_pairs": 0,
+          "diag": 1
+        }
+      ],
+      "actual_primary_source_rows": [
+        {
+          "actual_arc_stations_m": [
+            0.0,
+            0.02771888889695308,
+            0.0557592995201927,
+            0.08410920291523324,
+            0.11274963558643628
+          ],
+          "actual_first_derivative_radius_per_m": -0.08739312188257987,
+          "actual_free_internal_material_ring_count": 3,
+          "actual_last_derivative_radius_per_m": -0.07018271356620023,
+          "actual_new_measured_radius_m": [
+            0.04377482201668488,
+            0.04163001788967123,
+            0.03984960759099327,
+            0.0381764424067359,
+            0.03633608045400448
+          ],
+          "actual_original_centerline_max_residual_m": 1.789899963796658e-08,
+          "actual_original_radius_m": [
+            0.04377482201668488,
+            0.04135238178086377,
+            0.03967401572209567,
+            0.038154812774886304,
+            0.03633608045400448
+          ],
+          "source_axis": 8
+        },
+        {
+          "actual_arc_stations_m": [
+            0.0,
+            0.04852643847973225,
+            0.09735384465298139,
+            0.14642131583083196,
+            0.19567055499916308
+          ],
+          "actual_first_derivative_radius_per_m": -0.04371098818261135,
+          "actual_free_internal_material_ring_count": 3,
+          "actual_last_derivative_radius_per_m": -0.03462383974237972,
+          "actual_new_measured_radius_m": [
+            0.040312150981036604,
+            0.03845269107749025,
+            0.03694387701101694,
+            0.035541259325861815,
+            0.03399232277844655
+          ],
+          "actual_original_centerline_max_residual_m": 1.8035945992509422e-08,
+          "actual_original_radius_m": [
+            0.040312150981036604,
+            0.03819101240210481,
+            0.036766001456522895,
+            0.03550786851179266,
+            0.03399232277844655
+          ],
+          "source_axis": 9
+        },
+        {
+          "actual_arc_stations_m": [
+            0.0,
+            0.05814408721906153,
+            0.11640267208384729,
+            0.17475799359976626,
+            0.23319331673921917
+          ],
+          "actual_first_derivative_radius_per_m": -0.03844754126579823,
+          "actual_free_internal_material_ring_count": 3,
+          "actual_last_derivative_radius_per_m": -0.03373701301278423,
+          "actual_new_measured_radius_m": [
+            0.03857402552092187,
+            0.03655904931614247,
+            0.03483324321574559,
+            0.033173898742381164,
+            0.03135604435126112
+          ],
+          "actual_original_centerline_max_residual_m": 1.2071320181628706e-08,
+          "actual_original_radius_m": [
+            0.03857402552092187,
+            0.03633852832820483,
+            0.034695521438002724,
+            0.03315719028578734,
+            0.03135604435126112
+          ],
+          "source_axis": 10
+        },
+        {
+          "actual_arc_stations_m": [
+            0.0,
+            0.05174823084054278,
+            0.10372797855847973,
+            0.15587838058616252
+          ],
+          "actual_first_derivative_radius_per_m": -0.04246244454554076,
+          "actual_free_internal_material_ring_count": 2,
+          "actual_last_derivative_radius_per_m": -0.03636452816697693,
+          "actual_new_measured_radius_m": [
+            0.03911635078174572,
+            0.037061319445508556,
+            0.03518046574620788,
+            0.03332198417731163
+          ],
+          "actual_original_centerline_max_residual_m": 6.143906239478504e-09,
+          "actual_original_radius_m": [
+            0.03911635078174572,
+            0.03691899439934933,
+            0.03514611184639703,
+            0.03332198417731163
+          ],
+          "source_axis": 11
+        }
+      ],
+      "actual_v7_geometry_sha256": "8121950b41c52ad71acd1ee6c36fec148c66c0b967424ecc45c524c2caeb209f"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.dec29.actual_v7_measured_primary_taper",
+  "scope": "Distinct measured local proximal monotone taper on exact V7 .345/.404 base source, preserving original true collar/first/protected ring, all living leaf/reproductive seats, centerline and irregular cross-section profile. No branch-length candidate integration, whole branch, native or artistry claim."
+}

@@ -1,0 +1,138 @@
+{
+  "actual_held_stage_ages": [],
+  "actual_stage_rows": [
+    {
+      "actual_age": 0.345,
+      "actual_changed_vertex_count": 98876,
+      "actual_material_development_factor": 0.6754877196660112,
+      "actual_new_candidate_geometry_sha256": "67a83e01b9a98a3412c42d96c4cfd0f315726b8a9ed166529dad78e3ab0d6d48",
+      "actual_primary_branch_rows": [
+        {
+          "actual_free_developing_segment_count": 9,
+          "actual_new_length_m": 0.6528495874685508,
+          "actual_original_children": 16,
+          "actual_original_length_m": 0.7093679088024334,
+          "actual_protected_material_aperture_segment_count": 19,
+          "actual_source_branch_birth": 0.12,
+          "actual_source_branch_full_clock": 0.68,
+          "actual_source_local_radius_preserved_m": 0.031171875574572634,
+          "source_primary_axis": 8
+        },
+        {
+          "actual_free_developing_segment_count": 14,
+          "actual_new_length_m": 0.8948224495287681,
+          "actual_original_children": 14,
+          "actual_original_length_m": 1.0534629949301695,
+          "actual_protected_material_aperture_segment_count": 14,
+          "actual_source_branch_birth": 0.13799999999999998,
+          "actual_source_branch_full_clock": 0.6980000000000001,
+          "actual_source_local_radius_preserved_m": 0.028668465017301317,
+          "source_primary_axis": 9
+        },
+        {
+          "actual_free_developing_segment_count": 14,
+          "actual_new_length_m": 1.0074317548410645,
+          "actual_original_children": 15,
+          "actual_original_length_m": 1.1858718017531007,
+          "actual_protected_material_aperture_segment_count": 14,
+          "actual_source_branch_birth": 0.156,
+          "actual_source_branch_full_clock": 0.7160000000000001,
+          "actual_source_local_radius_preserved_m": 0.02733728652286391,
+          "source_primary_axis": 10
+        },
+        {
+          "actual_free_developing_segment_count": 14,
+          "actual_new_length_m": 0.8957885013515214,
+          "actual_original_children": 13,
+          "actual_original_length_m": 1.0543478440338274,
+          "actual_protected_material_aperture_segment_count": 14,
+          "actual_source_branch_birth": 0.174,
+          "actual_source_branch_full_clock": 0.734,
+          "actual_source_local_radius_preserved_m": 0.028043837719455046,
+          "source_primary_axis": 11
+        }
+      ],
+      "actual_relative_geometry_checks": [
+        {
+          "actual_changed_source_triangle_count": 197824,
+          "actual_new_relative_degenerate_or_reversed_faces": [],
+          "diag": 0
+        },
+        {
+          "actual_changed_source_triangle_count": 197824,
+          "actual_new_relative_degenerate_or_reversed_faces": [],
+          "diag": 1
+        }
+      ],
+      "actual_v7_source_geometry_sha256": "7367aa3428cd01422537e8fd9e58cc87fd9013570ff25836c38709a1f3d8cda5"
+    },
+    {
+      "actual_age": 0.404,
+      "actual_changed_vertex_count": 98876,
+      "actual_material_development_factor": 0.6546383283695437,
+      "actual_new_candidate_geometry_sha256": "a0bb2b0c76c17ef291d3c142d98596c57806a49c510f897694a1e7405911ebc6",
+      "actual_primary_branch_rows": [
+        {
+          "actual_free_developing_segment_count": 9,
+          "actual_new_length_m": 0.8347963190124444,
+          "actual_original_children": 16,
+          "actual_original_length_m": 0.9125994775255103,
+          "actual_protected_material_aperture_segment_count": 19,
+          "actual_source_branch_birth": 0.12,
+          "actual_source_branch_full_clock": 0.68,
+          "actual_source_local_radius_preserved_m": 0.04377482201668488,
+          "source_primary_axis": 8
+        },
+        {
+          "actual_free_developing_segment_count": 14,
+          "actual_new_length_m": 1.2103788687228767,
+          "actual_original_children": 14,
+          "actual_original_length_m": 1.441753512968614,
+          "actual_protected_material_aperture_segment_count": 14,
+          "actual_source_branch_birth": 0.13799999999999998,
+          "actual_source_branch_full_clock": 0.6980000000000001,
+          "actual_source_local_radius_preserved_m": 0.040312150981036604,
+          "source_primary_axis": 9
+        },
+        {
+          "actual_free_developing_segment_count": 14,
+          "actual_new_length_m": 1.4032793192068909,
+          "actual_original_children": 15,
+          "actual_original_length_m": 1.6719669877211591,
+          "actual_protected_material_aperture_segment_count": 14,
+          "actual_source_branch_birth": 0.156,
+          "actual_source_branch_full_clock": 0.7160000000000001,
+          "actual_source_local_radius_preserved_m": 0.03857402552092187,
+          "source_primary_axis": 10
+        },
+        {
+          "actual_free_developing_segment_count": 14,
+          "actual_new_length_m": 1.2875764507373155,
+          "actual_original_children": 13,
+          "actual_original_length_m": 1.534182296288006,
+          "actual_protected_material_aperture_segment_count": 14,
+          "actual_source_branch_birth": 0.174,
+          "actual_source_branch_full_clock": 0.734,
+          "actual_source_local_radius_preserved_m": 0.03911635078174572,
+          "source_primary_axis": 11
+        }
+      ],
+      "actual_relative_geometry_checks": [
+        {
+          "actual_changed_source_triangle_count": 197824,
+          "actual_new_relative_degenerate_or_reversed_faces": [],
+          "diag": 0
+        },
+        {
+          "actual_changed_source_triangle_count": 197824,
+          "actual_new_relative_degenerate_or_reversed_faces": [],
+          "diag": 1
+        }
+      ],
+      "actual_v7_source_geometry_sha256": "8121950b41c52ad71acd1ee6c36fec148c66c0b967424ecc45c524c2caeb209f"
+    }
+  ],
+  "actual_v7_source_sha256": "a2a569b72e2b844ed5869caed3269023bbdb9d665bb7f4783531ff224a0b0f6d",
+  "schema": "anuxeve.ginkgo.dec29.actual_v7_primary_branch_growth_balance_v3",
+  "scope": "Source-specific juvenile growth correction, actual original primary centers/radii and true collars, source clocks and existing descendants preserved by rigid local attachment translation. Leader factor is geometry-development design, not universal biological ratio. Relative normal/area check only, no whole branch contact, leaf/host/peer, continuous, native or visual acceptance."
+}

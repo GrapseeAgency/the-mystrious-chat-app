@@ -1,0 +1,209 @@
+{
+  "actual_all_mature_first_primary_actors": [
+    {
+      "actual_current_rest_matrix": [
+        [
+          -0.9747506972538131,
+          -0.20432474531077277,
+          -0.09006928808918713
+        ],
+        [
+          -0.1074274211512994,
+          0.0754947379554012,
+          0.9913424704539932
+        ],
+        [
+          -0.19575604048914172,
+          0.9759876756367024,
+          -0.09553862892715367
+        ]
+      ],
+      "actual_exact_original_donor_world_sha256": "1aff7ea1cfe16d90ebd371fc1557363da89c556267adf0165935777846af7bbd",
+      "actual_radial_dot_after": 0.65,
+      "actual_radial_dot_before": -0.30114725063434505,
+      "actual_ring": 12,
+      "actual_ring_side": 8,
+      "source_actor_id": 50118,
+      "source_branch": 12,
+      "source_host": 7443
+    },
+    {
+      "actual_radial_dot_before": 0.17475678577449583,
+      "actual_ring": 14,
+      "actual_ring_side": 16,
+      "source_actor_id": 50119,
+      "source_branch": 12,
+      "source_host": 7491
+    },
+    {
+      "actual_current_rest_matrix": [
+        [
+          -0.6816342235894961,
+          -0.13233430159378426,
+          0.719626582230833
+        ],
+        [
+          0.6381317948079331,
+          -0.5887215718961832,
+          0.4961801318465834
+        ],
+        [
+          0.3579980414565846,
+          0.7974299614422399,
+          0.4857394969605385
+        ]
+      ],
+      "actual_exact_original_donor_world_sha256": "445a2410204e99ce7aab0c43c5ebeebb0a7f8e21b42d984a2b5bbb3ed16a2b42",
+      "actual_radial_dot_after": 0.6500000000000002,
+      "actual_radial_dot_before": -0.9500124047779027,
+      "actual_ring": 18,
+      "actual_ring_side": 4,
+      "source_actor_id": 50120,
+      "source_branch": 12,
+      "source_host": 7559
+    },
+    {
+      "actual_current_rest_matrix": [
+        [
+          -0.43592608497508006,
+          -0.24114296022589216,
+          -0.8670746918067633
+        ],
+        [
+          -0.47953652514631945,
+          0.8775169360352567,
+          -0.0029577055108871873
+        ],
+        [
+          0.7615859567303569,
+          0.41450464376746077,
+          -0.49816937963539865
+        ]
+      ],
+      "actual_exact_original_donor_world_sha256": "5a825c1e9b4464696777ae4ccb9840294f9feadcbe9a7dc7bf0e599041576824",
+      "actual_radial_dot_after": 0.6500000000000002,
+      "actual_radial_dot_before": -0.828448859826348,
+      "actual_ring": 20,
+      "actual_ring_side": 12,
+      "source_actor_id": 50121,
+      "source_branch": 12,
+      "source_host": 7607
+    },
+    {
+      "actual_current_rest_matrix": [
+        [
+          0.2308891009023454,
+          0.9206800912053215,
+          0.31470365861023597
+        ],
+        [
+          -0.6926726358435411,
+          -0.07160863366740508,
+          0.7176885279408114
+        ],
+        [
+          0.6832970383647715,
+          -0.38369307166333977,
+          0.6211962524995491
+        ]
+      ],
+      "actual_exact_original_donor_world_sha256": "8defb39456ab1742d211448ff1861209aff99dbc980a4d4ae69ae4f94e94feaf",
+      "actual_radial_dot_after": 0.6499999999999995,
+      "actual_radial_dot_before": -0.9648959956842229,
+      "actual_ring": 24,
+      "actual_ring_side": 0,
+      "source_actor_id": 50122,
+      "source_branch": 12,
+      "source_host": 7675
+    }
+  ],
+  "actual_current_source_scoped_checks": [
+    {
+      "actual_all_crown_actor_bounds_peer_overlap_count": 0,
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_seat_contacts": 11,
+      "actual_local_source_face_count": 21,
+      "actual_local_source_triangle_count": 40,
+      "diag": 0,
+      "source_id": 50118
+    },
+    {
+      "actual_all_crown_actor_bounds_peer_overlap_count": 0,
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_seat_contacts": 7,
+      "actual_local_source_face_count": 20,
+      "actual_local_source_triangle_count": 40,
+      "diag": 0,
+      "source_id": 50120
+    },
+    {
+      "actual_all_crown_actor_bounds_peer_overlap_count": 0,
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_seat_contacts": 11,
+      "actual_local_source_face_count": 30,
+      "actual_local_source_triangle_count": 50,
+      "diag": 0,
+      "source_id": 50121
+    },
+    {
+      "actual_all_crown_actor_bounds_peer_overlap_count": 1,
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_seat_contacts": 8,
+      "actual_local_source_face_count": 22,
+      "actual_local_source_triangle_count": 44,
+      "diag": 0,
+      "source_id": 50122
+    },
+    {
+      "actual_all_crown_actor_bounds_peer_overlap_count": 0,
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_seat_contacts": 13,
+      "actual_local_source_face_count": 21,
+      "actual_local_source_triangle_count": 40,
+      "diag": 1,
+      "source_id": 50118
+    },
+    {
+      "actual_all_crown_actor_bounds_peer_overlap_count": 0,
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_seat_contacts": 7,
+      "actual_local_source_face_count": 20,
+      "actual_local_source_triangle_count": 40,
+      "diag": 1,
+      "source_id": 50120
+    },
+    {
+      "actual_all_crown_actor_bounds_peer_overlap_count": 0,
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_seat_contacts": 11,
+      "actual_local_source_face_count": 30,
+      "actual_local_source_triangle_count": 50,
+      "diag": 1,
+      "source_id": 50121
+    },
+    {
+      "actual_all_crown_actor_bounds_peer_overlap_count": 1,
+      "actual_held_peer_pairs": {},
+      "actual_held_wood_pairs": [],
+      "actual_intentional_true_seat_contacts": 8,
+      "actual_local_source_face_count": 22,
+      "actual_local_source_triangle_count": 44,
+      "diag": 1,
+      "source_id": 50122
+    }
+  ],
+  "actual_held_rows": [],
+  "actual_instance_table_sha256": "3edd02f7ddc8c13e40464ca84728c57beb3d58f3962df7ddab092835d441520f",
+  "actual_mature_stage_geometry_sha256": "aeb9a6297cea2efb74dd9f022c685566c86ebed2f43dcb0149327a67b3d3d9a4",
+  "actual_other_original_source_actors_unchanged": 49031,
+  "actual_source_corrected_inward_or_tangent_actor_count": 4,
+  "schema": "anuxeve.sweetgum.dec29.actual_mature_axis12_radial_material_rest",
+  "scope": "All original primary-axis12 actors assessed using exact opposed material ring radial basis; only inward/tangent actor rest rotation candidate, exact original donor/size/seat/clocks. Against actual local wood and all 49,035 actual mature actor bounds, checked targets only. No global physical or native/art claim."
+}

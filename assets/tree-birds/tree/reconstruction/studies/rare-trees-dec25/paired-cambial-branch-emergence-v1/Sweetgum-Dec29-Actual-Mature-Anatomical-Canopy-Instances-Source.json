@@ -1,0 +1,170 @@
+{
+  "actual_existing_direct_actor_count": 50,
+  "actual_original_source_unmapped_material_slot_count": 0,
+  "actual_previous_annual_source_sha256": "c9ed1fda16aace70015aecfa6fdf23f6a81df85c5d96132d6cb547b45c613b1c",
+  "actual_previous_canopy_source_sha256": "d72fa9f4fea7a8e47a127ff5d731119afea9bc5bd09ea8766c20ac26c65e8437",
+  "actual_source_anatomical_donor_rows": [
+    {
+      "actual_mature_direct_actor_count": 12910,
+      "actual_original_refined_faces": 7465,
+      "actual_original_refined_vertices": 5404,
+      "actual_refined_vein_faces": 6854,
+      "actual_source_blade_outside_typical_range_not_deleted_count": 224,
+      "actual_source_blade_size_within_flora_typical_count": 12686,
+      "actual_unscaled_blade_length_width_m": [
+        0.11625120000000003,
+        0.12206376000000002
+      ],
+      "actual_unscaled_petiole_axial_extent_m": 0.06072,
+      "actual_world_size_weight_quantile": [
+        0.018188492967254128,
+        0.7850817088446261,
+        0.9783734549809537,
+        1.1660720766412418,
+        1.2199455565493595
+      ],
+      "source_variant": 0
+    },
+    {
+      "actual_mature_direct_actor_count": 12855,
+      "actual_original_refined_faces": 7270,
+      "actual_original_refined_vertices": 5229,
+      "actual_refined_vein_faces": 6659,
+      "actual_source_blade_outside_typical_range_not_deleted_count": 1210,
+      "actual_source_blade_size_within_flora_typical_count": 11645,
+      "actual_unscaled_blade_length_width_m": [
+        0.1276398773678928,
+        0.138383154
+      ],
+      "actual_unscaled_petiole_axial_extent_m": 0.066,
+      "actual_world_size_weight_quantile": [
+        0.018008131448923194,
+        0.7763610794774868,
+        0.981341818045607,
+        1.1670338970685927,
+        1.219952146864127
+      ],
+      "source_variant": 1
+    },
+    {
+      "actual_mature_direct_actor_count": 12859,
+      "actual_original_refined_faces": 7174,
+      "actual_original_refined_vertices": 5153,
+      "actual_refined_vein_faces": 6563,
+      "actual_source_blade_outside_typical_range_not_deleted_count": 6020,
+      "actual_source_blade_size_within_flora_typical_count": 6839,
+      "actual_unscaled_blade_length_width_m": [
+        0.14179477593868411,
+        0.15993802188000003
+      ],
+      "actual_unscaled_petiole_axial_extent_m": 0.07326,
+      "actual_world_size_weight_quantile": [
+        0.01904182169645055,
+        0.7848445641701505,
+        0.9808131966547642,
+        1.1675563974062972,
+        1.2197942021212667
+      ],
+      "source_variant": 2
+    },
+    {
+      "actual_mature_direct_actor_count": 10411,
+      "actual_original_refined_faces": 7395,
+      "actual_original_refined_vertices": 5371,
+      "actual_refined_vein_faces": 6780,
+      "actual_source_blade_outside_typical_range_not_deleted_count": 60,
+      "actual_source_blade_size_within_flora_typical_count": 10351,
+      "actual_unscaled_blade_length_width_m": [
+        0.111385686308388,
+        0.13181824656000002
+      ],
+      "actual_unscaled_petiole_axial_extent_m": 0.05808,
+      "actual_world_size_weight_quantile": [
+        0.02536511773294827,
+        0.8134907447115699,
+        0.990758934746535,
+        1.1645051687519206,
+        1.2193960056921702
+      ],
+      "source_variant": 3
+    }
+  ],
+  "actual_source_branch_order_counts": {
+    "1": 85,
+    "2": 1061,
+    "3": 6185,
+    "4": 3392,
+    "5": 38312
+  },
+  "actual_source_flora_reference": "https://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=220007687",
+  "actual_source_full_canopy_world_bounds_m": [
+    [
+      -4.480188369750977,
+      -6.425614833831787,
+      3.397369146347046
+    ],
+    [
+      7.912539958953857,
+      5.844119071960449,
+      16.540477752685547
+    ]
+  ],
+  "actual_source_geometry_sha256": "aeb9a6297cea2efb74dd9f022c685566c86ebed2f43dcb0149327a67b3d3d9a4",
+  "actual_source_mapped_inward_or_tangent_petiole_count": 24922,
+  "actual_source_mapped_material_ring_count": 49035,
+  "actual_source_mapped_outward_petiole_count": 24113,
+  "actual_source_original_actor_count": 48985,
+  "actual_source_total_visible_actor_count": 49035,
+  "members": {
+    "BranchId.i32le": {
+      "bytes": 196140,
+      "sha256": "b604480127c9fb9115ed96acc1f6c31e2207c39bade3a563caf1c86617631ff9"
+    },
+    "DonorVariant.i32le": {
+      "bytes": 196140,
+      "sha256": "486a1e2bb843e4857b6b9f5ebf2bf2b9feef3d48f691361d5b01c1172fce364f"
+    },
+    "HostPosition.f32le": {
+      "bytes": 588420,
+      "sha256": "32913fc5e4e0831a79db4762eb07ced8be764ef868aa238e7dac2661b400d074"
+    },
+    "RestMatrix.f64le": {
+      "bytes": 3530520,
+      "sha256": "fce08337670d9671417faacb63885b5ba94a3e4600e93c42a09e88f600ddc313"
+    },
+    "SourceActorId.i32le": {
+      "bytes": 196140,
+      "sha256": "53023ad6389b487f408bd59453efa127379261090778d96ff873268517e70595"
+    },
+    "SourceAnnualPhase.f64le": {
+      "bytes": 392280,
+      "sha256": "05407ecb9eb6663c24bcf568da0416acdbb3ae8e911b25f745d6f62039ba445d"
+    },
+    "SourceBirth.f64le": {
+      "bytes": 392280,
+      "sha256": "6b22eb910e93d5355ae50c7da74244b5c96ccdb39e5a2cfea599ac845b3f6593"
+    },
+    "SourceHostId.i32le": {
+      "bytes": 196140,
+      "sha256": "1b78c7535c8ca2965d413a950cc97c4116045fd0124693cd97cc0ded6e7a4f3d"
+    },
+    "SourceHostRadialDot.f32le": {
+      "bytes": 196140,
+      "sha256": "3db35e89db09338dd4ede0f7ac05ea3ff170f85918717335dd4c79da986beeb1"
+    },
+    "SourceHostRadialMapped.u8": {
+      "bytes": 49035,
+      "sha256": "1fd17f964c2912506066e207f3732138d87b21e0c9de5f58b0184aebdc34a2db"
+    },
+    "SourceMatureSummerWeight.f64le": {
+      "bytes": 392280,
+      "sha256": "0494136838e96c54c8d6f22c711a029a73ffd73ab9ca2c5c1d83e6b8d4f643a7"
+    },
+    "WorldBounds.f32le": {
+      "bytes": 1176840,
+      "sha256": "25469186afda0762934d5279834ac4dbcc63696886f77207408ea5cdaaf74c02"
+    }
+  },
+  "schema": "anuxeve.sweetgum.dec29.actual_mature_anatomical_canopy_instances",
+  "scope": "Exact current real mature original source visible identities and entire refined actual nonconvex blade/petiole/vein donor transform/bounds instance table, original source clocks and direct50 exact world replay. Radial seat direction and size are diagnostic measurements, no changed actor, no whole host/peer/flight/contact or native optical qualification."
+}

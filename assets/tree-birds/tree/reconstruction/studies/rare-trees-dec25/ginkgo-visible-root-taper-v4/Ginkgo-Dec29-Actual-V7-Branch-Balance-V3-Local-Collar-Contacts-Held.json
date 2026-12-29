@@ -1,0 +1,8 @@
+{
+  "actual_complete_receipt_exists": false,
+  "actual_no_local_contact_qualification": true,
+  "actual_observed_exit": 124,
+  "actual_original_wall_cap_s": 95,
+  "actual_source_script_sha256": "6cef49aea479ef0707773434683662bc65f2cb5d2ad5273157ad1f1313228715",
+  "schema": "anuxeve.ginkgo.dec29.actual_v7_primary_branch_balance_v3_local_collar_contacts_held"
+}
