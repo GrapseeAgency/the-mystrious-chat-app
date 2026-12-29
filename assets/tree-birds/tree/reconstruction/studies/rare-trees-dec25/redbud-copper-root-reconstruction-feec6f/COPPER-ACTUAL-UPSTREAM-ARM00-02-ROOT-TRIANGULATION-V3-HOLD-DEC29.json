@@ -1,0 +1,7 @@
+{
+  "kind": "bounded original 15s constrained local triangulation timed out; no output, preserve prior actual material closure, no native",
+  "exit": 124,
+  "sourceSHA256": "40b8064c0d724b0c68db51f331ed3f12cf1cf40a299123b47dc8d59c9683e411",
+  "inputSHA256": "513db9bea5ba631706771709065a29fe70e5fc12add688d585b08852ac0073ac",
+  "held": true
+}

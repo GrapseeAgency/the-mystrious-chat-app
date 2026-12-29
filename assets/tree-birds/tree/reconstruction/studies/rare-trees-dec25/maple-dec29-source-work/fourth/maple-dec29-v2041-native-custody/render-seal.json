@@ -1,0 +1,10 @@
+{
+  "actual_native_whole_draft_pass": true,
+  "art_accepted": false,
+  "continuous_lifecycle_qualified": false,
+  "draft_log_sha256": "05b73dbb600727fdac0624f735386ce8899c47865d3394fd21d53080e371279a",
+  "draft_png_sha256": "cdcf66b6a0c7abdd94126500174b1cf347a6359bd3b6929ba716eb870a8a3e8b",
+  "draft_receipt_sha256": "4d1d24940836dfcfdd3e1681ae0301de9109e4c10c6cffe55a7c4296be6838d0",
+  "master_sha256": "ee66a8c9dded8fabcebf5548a3f446aa7cee1d0ad190dbc5c6661f05885dd4d0",
+  "stock_seal_sha256": "2e72eb69713de14ac97553e2b3c326baea0325ae594b4c9f3615236ed48539fe"
+}

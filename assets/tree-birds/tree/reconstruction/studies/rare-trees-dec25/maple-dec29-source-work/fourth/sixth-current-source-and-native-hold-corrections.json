@@ -1,0 +1,10 @@
+{
+  "euc_V7441_actual_written_correction_source_sha256": "23b12749fe98096b085219901c6bfa8d216e90b7f328cb23ea9b504002d891dc",
+  "euc_V7441_final_receipt_shadow_held": true,
+  "euc_V7511_explicit_absolute_source_sha256": "2ea641f5fd3d5216404361e2a3faa2894fec8c763bb9501fc260137f0ee6ebe8",
+  "euc_V751_import_held_before_host_map": true,
+  "euc_V751_import_held_log": "c3300959e7998679773646a55671d02bcb0212baeecfad5ff87aca6e29df6e4f",
+  "maple_V2041_actual_prior_receipt_sha256": "4534cecb8801e829d342c6846da2b226964d58605058bd64e39eedda23b28420",
+  "maple_V204_author_path_held_log": "d4a9917cf26ae27e7b93bc99249540b90ed269e3f41bbeb01a66db5c57e41f30",
+  "scope": "Actual new native/source original holds retained. Root-only exact pinned corrections prepared; no independently launched native result."
+}

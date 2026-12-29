@@ -1,0 +1,60 @@
+{
+  "files": [
+    {
+      "bytes": 9445,
+      "path": "maple_actual_deeper_crown_exposure_v207.py",
+      "sha256": "818c416e80fa0a037a222e118474e0673eca42161b18fcde7a40209288d3ae40"
+    },
+    {
+      "bytes": 12801,
+      "path": "v207-proof/maple-actual-deeper-crown-exposure-v207-proof.json",
+      "sha256": "63031314b307cba2da958e18970e9942b334eba4b1e110260681faf79b1a6cd0"
+    },
+    {
+      "bytes": 2894,
+      "path": "maple_actual_full_crown_material_payload_v208.py",
+      "sha256": "e8e897577d132266776008685835f3e4ca9514e9ad42d78cc65186a24735210f"
+    },
+    {
+      "bytes": 5065,
+      "path": "v208-proof/maple-coherent-mature-payload-v208-proof.json",
+      "sha256": "899615ec14003e2ec8d36af33650b662e8e5b39e3a9d8925acf1f3386db29f40"
+    },
+    {
+      "bytes": 19805,
+      "path": "native_maple_v208_layered_crown_full_exposure.py",
+      "sha256": "166904513dafa1df7a33bcb278fe8bf03f57df1c674722dbbc9c6c3a9c52f506"
+    },
+    {
+      "bytes": 10682,
+      "path": "run_maple_v208_root_only_same_caps.py",
+      "sha256": "5c1f95f2c973058697873105cc9d027655bd2a89fd7dfaaea66cd0a74378f61d"
+    },
+    {
+      "bytes": 18318,
+      "path": "native_eucalyptus_v7511_actual_host_mapped_seven_papers.py",
+      "sha256": "52586d4189eb37a8f9070e1e1d912a123c530ba07bd279ce8780f812e6e683da"
+    },
+    {
+      "bytes": 11785,
+      "path": "run_euc_v7511_root_only_same_caps.py",
+      "sha256": "3fe7530d33f511c05951a18f66bdab9084c790aa1c202337aa0197a2e1d6ad3d"
+    },
+    {
+      "bytes": 7214,
+      "path": "eucalyptus_actual_unfolding_opposed_pair_correction_v7441.py",
+      "sha256": "9bd121c80fad8dded411ed624f988a944d0ee15d8bddf941196d6d3fa7645c17"
+    },
+    {
+      "bytes": 2848,
+      "path": "v7441-proof/eucalyptus-actual-unfolding-opposed-pair-v7441-source.json",
+      "sha256": "23b12749fe98096b085219901c6bfa8d216e90b7f328cb23ea9b504002d891dc"
+    },
+    {
+      "bytes": 802,
+      "path": "sixth-current-source-and-native-hold-corrections.json",
+      "sha256": "c67d573f05af93b9e2d79004e09214d6c74acb88422183dbf41768fb9893c51c"
+    }
+  ],
+  "scope": "Sixth initial exact ordinary source closure. V207/V208 full physical crown exposure source and latest native recipe, V7511 exact import correction, V7441 exact written correction source with final JSON hold. V7442, R588 and V209 source stages still running excluded."
+}
