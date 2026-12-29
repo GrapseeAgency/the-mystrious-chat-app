@@ -1,0 +1,336 @@
+{
+  "actualAllRowsReconstructibleByPinnedSource": true,
+  "actualAtlasBundleSHA256": "02726d94e98e140bc16da3f2796095cb0bfcc0c22bd6fbf92d3b0505ee0f50f5",
+  "actualAtlasReceiptSHA256": "3224d32795d06ef82a45500621425238fc723fa496f5bf01d09ff23fcfef22c4",
+  "actualClosedSingleMeasuredInterfaceCount": 6,
+  "actualFullReceiptBytes": 350171,
+  "actualFullReceiptSHA256": "f39f95ccf456376ed8e4bf5250d2875eb9141931ac3625d6ec3be910ff3b09df",
+  "actualOriginalAllGeometryActorClockAndHeldCorrectionsUnchanged": true,
+  "actualOriginalF166BranchReceiptSHA256": "7696402d17c21102c7935773d510ec01b0aafd604646c07583b97891c855a943",
+  "actualPhysicalWeldAndStrictClearancePending": true,
+  "actualRows": [
+    {
+      "actualClosedSingleMeasuredInterface": true,
+      "actualDaughter": "arm/00/02/03/00",
+      "actualDegreeCounts": {
+        "2": 34
+      },
+      "actualEndpointGroupErrorM": 4.440892098500626e-16,
+      "actualMaterialIntersectionSegmentCount": 34,
+      "actualOriginalAxisBirth": 181,
+      "actualOriginalDaughterBaseCapFaceID": 75485,
+      "actualSourceFrame": 193,
+      "fan": 0
+    },
+    {
+      "actualClosedSingleMeasuredInterface": true,
+      "actualDaughter": "arm/00/02/03/00",
+      "actualDegreeCounts": {
+        "2": 34
+      },
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 34,
+      "actualOriginalAxisBirth": 181,
+      "actualOriginalDaughterBaseCapFaceID": 75485,
+      "actualSourceFrame": 193,
+      "fan": 1
+    },
+    {
+      "actualClosedSingleMeasuredInterface": false,
+      "actualDaughter": "arm/00/02/03/01",
+      "actualDegreeCounts": {},
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 0,
+      "actualOriginalAxisBirth": 184,
+      "actualOriginalDaughterBaseCapFaceID": 75511,
+      "actualSourceFrame": 193,
+      "fan": 0
+    },
+    {
+      "actualClosedSingleMeasuredInterface": false,
+      "actualDaughter": "arm/00/02/03/01",
+      "actualDegreeCounts": {},
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 0,
+      "actualOriginalAxisBirth": 184,
+      "actualOriginalDaughterBaseCapFaceID": 75511,
+      "actualSourceFrame": 193,
+      "fan": 1
+    },
+    {
+      "actualClosedSingleMeasuredInterface": false,
+      "actualDaughter": "interior-b2/0155/00",
+      "actualDegreeCounts": {},
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 0,
+      "actualOriginalAxisBirth": 182,
+      "actualOriginalDaughterBaseCapFaceID": 166993,
+      "actualSourceFrame": 193,
+      "fan": 0
+    },
+    {
+      "actualClosedSingleMeasuredInterface": false,
+      "actualDaughter": "interior-b2/0155/00",
+      "actualDegreeCounts": {},
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 0,
+      "actualOriginalAxisBirth": 182,
+      "actualOriginalDaughterBaseCapFaceID": 166993,
+      "actualSourceFrame": 193,
+      "fan": 1
+    },
+    {
+      "actualClosedSingleMeasuredInterface": false,
+      "actualDaughter": "interior-b2/0155/01",
+      "actualDegreeCounts": {},
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 0,
+      "actualOriginalAxisBirth": 185,
+      "actualOriginalDaughterBaseCapFaceID": 172638,
+      "actualSourceFrame": 193,
+      "fan": 0
+    },
+    {
+      "actualClosedSingleMeasuredInterface": false,
+      "actualDaughter": "interior-b2/0155/01",
+      "actualDegreeCounts": {},
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 0,
+      "actualOriginalAxisBirth": 185,
+      "actualOriginalDaughterBaseCapFaceID": 172638,
+      "actualSourceFrame": 193,
+      "fan": 1
+    },
+    {
+      "actualClosedSingleMeasuredInterface": true,
+      "actualDaughter": "arm/00/02/03/00",
+      "actualDegreeCounts": {
+        "2": 34
+      },
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 34,
+      "actualOriginalAxisBirth": 181,
+      "actualOriginalDaughterBaseCapFaceID": 75485,
+      "actualSourceFrame": 282,
+      "fan": 0
+    },
+    {
+      "actualClosedSingleMeasuredInterface": true,
+      "actualDaughter": "arm/00/02/03/00",
+      "actualDegreeCounts": {
+        "2": 34
+      },
+      "actualEndpointGroupErrorM": 9.930136612989092e-16,
+      "actualMaterialIntersectionSegmentCount": 34,
+      "actualOriginalAxisBirth": 181,
+      "actualOriginalDaughterBaseCapFaceID": 75485,
+      "actualSourceFrame": 282,
+      "fan": 1
+    },
+    {
+      "actualClosedSingleMeasuredInterface": false,
+      "actualDaughter": "arm/00/02/03/01",
+      "actualDegreeCounts": {},
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 0,
+      "actualOriginalAxisBirth": 184,
+      "actualOriginalDaughterBaseCapFaceID": 75511,
+      "actualSourceFrame": 282,
+      "fan": 0
+    },
+    {
+      "actualClosedSingleMeasuredInterface": false,
+      "actualDaughter": "arm/00/02/03/01",
+      "actualDegreeCounts": {},
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 0,
+      "actualOriginalAxisBirth": 184,
+      "actualOriginalDaughterBaseCapFaceID": 75511,
+      "actualSourceFrame": 282,
+      "fan": 1
+    },
+    {
+      "actualClosedSingleMeasuredInterface": false,
+      "actualDaughter": "arm/00/02/03/02",
+      "actualDegreeCounts": {},
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 0,
+      "actualOriginalAxisBirth": 194,
+      "actualOriginalDaughterBaseCapFaceID": 75537,
+      "actualSourceFrame": 282,
+      "fan": 0
+    },
+    {
+      "actualClosedSingleMeasuredInterface": false,
+      "actualDaughter": "arm/00/02/03/02",
+      "actualDegreeCounts": {},
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 0,
+      "actualOriginalAxisBirth": 194,
+      "actualOriginalDaughterBaseCapFaceID": 75537,
+      "actualSourceFrame": 282,
+      "fan": 1
+    },
+    {
+      "actualClosedSingleMeasuredInterface": false,
+      "actualDaughter": "interior-b2/0155/00",
+      "actualDegreeCounts": {},
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 0,
+      "actualOriginalAxisBirth": 182,
+      "actualOriginalDaughterBaseCapFaceID": 166993,
+      "actualSourceFrame": 282,
+      "fan": 0
+    },
+    {
+      "actualClosedSingleMeasuredInterface": false,
+      "actualDaughter": "interior-b2/0155/00",
+      "actualDegreeCounts": {},
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 0,
+      "actualOriginalAxisBirth": 182,
+      "actualOriginalDaughterBaseCapFaceID": 166993,
+      "actualSourceFrame": 282,
+      "fan": 1
+    },
+    {
+      "actualClosedSingleMeasuredInterface": false,
+      "actualDaughter": "interior-b2/0155/01",
+      "actualDegreeCounts": {},
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 0,
+      "actualOriginalAxisBirth": 185,
+      "actualOriginalDaughterBaseCapFaceID": 172638,
+      "actualSourceFrame": 282,
+      "fan": 0
+    },
+    {
+      "actualClosedSingleMeasuredInterface": false,
+      "actualDaughter": "interior-b2/0155/01",
+      "actualDegreeCounts": {},
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 0,
+      "actualOriginalAxisBirth": 185,
+      "actualOriginalDaughterBaseCapFaceID": 172638,
+      "actualSourceFrame": 282,
+      "fan": 1
+    },
+    {
+      "actualClosedSingleMeasuredInterface": true,
+      "actualDaughter": "arm/00/02/03/00",
+      "actualDegreeCounts": {
+        "2": 34
+      },
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 34,
+      "actualOriginalAxisBirth": 181,
+      "actualOriginalDaughterBaseCapFaceID": 75485,
+      "actualSourceFrame": 506,
+      "fan": 0
+    },
+    {
+      "actualClosedSingleMeasuredInterface": true,
+      "actualDaughter": "arm/00/02/03/00",
+      "actualDegreeCounts": {
+        "2": 34
+      },
+      "actualEndpointGroupErrorM": 9.930136612989092e-16,
+      "actualMaterialIntersectionSegmentCount": 34,
+      "actualOriginalAxisBirth": 181,
+      "actualOriginalDaughterBaseCapFaceID": 75485,
+      "actualSourceFrame": 506,
+      "fan": 1
+    },
+    {
+      "actualClosedSingleMeasuredInterface": false,
+      "actualDaughter": "arm/00/02/03/01",
+      "actualDegreeCounts": {},
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 0,
+      "actualOriginalAxisBirth": 184,
+      "actualOriginalDaughterBaseCapFaceID": 75511,
+      "actualSourceFrame": 506,
+      "fan": 0
+    },
+    {
+      "actualClosedSingleMeasuredInterface": false,
+      "actualDaughter": "arm/00/02/03/01",
+      "actualDegreeCounts": {},
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 0,
+      "actualOriginalAxisBirth": 184,
+      "actualOriginalDaughterBaseCapFaceID": 75511,
+      "actualSourceFrame": 506,
+      "fan": 1
+    },
+    {
+      "actualClosedSingleMeasuredInterface": false,
+      "actualDaughter": "arm/00/02/03/02",
+      "actualDegreeCounts": {},
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 0,
+      "actualOriginalAxisBirth": 194,
+      "actualOriginalDaughterBaseCapFaceID": 75537,
+      "actualSourceFrame": 506,
+      "fan": 0
+    },
+    {
+      "actualClosedSingleMeasuredInterface": false,
+      "actualDaughter": "arm/00/02/03/02",
+      "actualDegreeCounts": {},
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 0,
+      "actualOriginalAxisBirth": 194,
+      "actualOriginalDaughterBaseCapFaceID": 75537,
+      "actualSourceFrame": 506,
+      "fan": 1
+    },
+    {
+      "actualClosedSingleMeasuredInterface": false,
+      "actualDaughter": "interior-b2/0155/00",
+      "actualDegreeCounts": {},
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 0,
+      "actualOriginalAxisBirth": 182,
+      "actualOriginalDaughterBaseCapFaceID": 166993,
+      "actualSourceFrame": 506,
+      "fan": 0
+    },
+    {
+      "actualClosedSingleMeasuredInterface": false,
+      "actualDaughter": "interior-b2/0155/00",
+      "actualDegreeCounts": {},
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 0,
+      "actualOriginalAxisBirth": 182,
+      "actualOriginalDaughterBaseCapFaceID": 166993,
+      "actualSourceFrame": 506,
+      "fan": 1
+    },
+    {
+      "actualClosedSingleMeasuredInterface": false,
+      "actualDaughter": "interior-b2/0155/01",
+      "actualDegreeCounts": {},
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 0,
+      "actualOriginalAxisBirth": 185,
+      "actualOriginalDaughterBaseCapFaceID": 172638,
+      "actualSourceFrame": 506,
+      "fan": 0
+    },
+    {
+      "actualClosedSingleMeasuredInterface": false,
+      "actualDaughter": "interior-b2/0155/01",
+      "actualDegreeCounts": {},
+      "actualEndpointGroupErrorM": 0.0,
+      "actualMaterialIntersectionSegmentCount": 0,
+      "actualOriginalAxisBirth": 185,
+      "actualOriginalDaughterBaseCapFaceID": 172638,
+      "actualSourceFrame": 506,
+      "fan": 1
+    }
+  ],
+  "kind": "Actual original later capped distal daughter-parent material intersection boundaries; true physical support prerequisite for future welded aperture, no current source replacement or contact acceptance",
+  "nativeStarted": false,
+  "species": "copper-beech"
+}

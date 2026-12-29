@@ -1,0 +1,33 @@
+{
+  "actualAllBladeStaticWoodFoliageFootprintsClear": true,
+  "actualArraySHA256": {
+    "blade_material": "03cce835de6d0894e7cccff36034108d764c8f7c8aeab1f63290166f7fbe78f9",
+    "blade_tuft": "193bfed3b355f5c451d744f8761dcf5c1b8c43426c1b92b81f2e235231a3dd52",
+    "blade_xyz": "d6ad4725bbb444571042c298cb3ad536b4436e8e21cc96a9a4cb707aa34c7234"
+  },
+  "actualGroundcoverBladeCount": 7400,
+  "actualMaxGroundRootSeatErrorM": 3.7238039367554557e-09,
+  "actualMinUpperGroundClearanceM": 0.0045404285954046,
+  "actualNearGradeFoliageEnvelopeActorIDs": [],
+  "actualNearGradeWoodFaceEnvelopes": 9203,
+  "actualOriginalFoliageCount": 623,
+  "actualOriginalTerrainWoodAndFoliageGeometryUnchanged": true,
+  "actualOriginalWoodFaceCount": 30797,
+  "actualPreviousSourceWindXYZBoundM": [
+    0.65,
+    0.24,
+    0.03
+  ],
+  "actualSourceBundleSHA256": "8dc65aa12382370f460bcf25cf281c55c7339a14a3dd6b919fc41c19c6f8fb65",
+  "actualSourceGeometryBundleBytes": 527797,
+  "actualSourceGeometryBundleSHA256": "06982532de899a8d4dc52727c5dce1b214aa7b0ee076dab917879c2adee7773a",
+  "actualTerrainBundleSHA256": "00d328a75d66aa3e1008952eeda6425cbb75fb23164d23f5b39b5ed367505664",
+  "actualTerrainFacetNormalsDotMin": 0.9878444992289798,
+  "actualTerrainXYZSHA256": "3845335b016dd01e0aeef48670ff278ca9a95146629a506d7fc66cee6abadfc2",
+  "actualTuftCount": 1245,
+  "actualVisibleBareRootCollarRadiusM": 0.4725385787761649,
+  "allAcrossAgeAndArtAcceptancePending": true,
+  "kind": "Actual fixed f166 original root/crown habitat with rooted near-field blades, conservative exact static wood/leaf exclusion using previous source wind bound, no old geometry changed",
+  "nativeStarted": false,
+  "species": "copper-beech"
+}

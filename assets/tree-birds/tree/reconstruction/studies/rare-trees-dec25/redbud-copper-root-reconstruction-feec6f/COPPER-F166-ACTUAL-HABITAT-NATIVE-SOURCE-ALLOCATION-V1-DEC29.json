@@ -1,0 +1,19 @@
+{
+  "actualHabitatSourceBundleSHA256": "06982532de899a8d4dc52727c5dce1b214aa7b0ee076dab917879c2adee7773a",
+  "actualHabitatSourceReceiptSHA256": "70cee7744f55b991d6f20b538084923264034c7fe206dfca01c990c98e5d9c97",
+  "actualMinTriangleAreaBothFansM2": [
+    2.3545149394847156e-06,
+    2.3545149394847156e-06
+  ],
+  "actualNativeReadyMaterialIndexSHA256": "e06bb108658bfe3fa2d71004199e91edc16bcc8fcd49abf30df3f1892a83b779",
+  "actualNativeReadyPolygons": 22200,
+  "actualNativeReadyTintSHA256": "2a8510056012c7a5919aeb48f07176e12b01482ac43e143fdfb0f1798a9336a4",
+  "actualNativeReadyVertices": 51800,
+  "actualNativeReadyVerticesSHA256": "d6ad4725bbb444571042c298cb3ad536b4436e8e21cc96a9a4cb707aa34c7234",
+  "actualOriginalGrassShaderSourceSHA256": "5cd10de6f4a7028f0d0068aba9465d69ed3b14199291c0caaf8c2e7c1b13ae85",
+  "actualOriginalWoodTerrainFoliageNotModified": true,
+  "actualPreviousRootedGrassAdapterSHA256": "281052ab6fc915a42ade49a7bb26dd8238d5894e6e5e533ad4d855b15dc26515",
+  "kind": "Actual f166 fixed habitat mesh allocation source, exact previous rooted blade geometry and native-ready original material indices/artist palette; no native execution or art acceptance",
+  "nativeStarted": false,
+  "species": "copper-beech"
+}

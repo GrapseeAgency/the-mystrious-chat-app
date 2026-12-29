@@ -1,0 +1,168 @@
+{
+  "scope": "Material only, exact five old mature date source wood/rings/root-candidate poses and grade preserved. Old original broad 18mm material bump replaced by per-vertex physically scale-limited bark relief independent of tree geometry. Illustrative bark reflectance/roughness, exact grade-relative soil contact, root candidate prior global contact hold unchanged. No native or optical acceptance.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-complete-adult-seasonal-source-assembly-v3/fresh-silk-complete-adult-seasonal-source-assembly.npz": "2e07498581d99240b83be56bc81f0987ebae4f6ad33a14f9aeee4972164aff32",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-adult-canopy-original-terminal-recovery-v1/fresh-silk-adult-canopy-original-terminal-recovery.npz": "ace1c6a06327d3a08828ec56fd2bdae58639cfb405370f1bd6e9aaf5ff7d45b9"
+  },
+  "actual_exact_geometry_retained": true,
+  "actual_original_root_candidate_hold_retained": true,
+  "actual_source_pass": true,
+  "actual_rows": [
+    {
+      "frame": 451,
+      "scope": "wood",
+      "actual_vertex_count": 38788,
+      "radius_min": 2.3430191193835825e-06,
+      "radius_max": 0.42077104902512646,
+      "relief_min_m": 9.372076448244115e-08,
+      "relief_max_m": 0.0013000000035390258,
+      "roughness_range": [
+        0.5068926811218262,
+        0.8559455871582031
+      ],
+      "actual_grade_finite": true
+    },
+    {
+      "frame": 451,
+      "scope": "retained_root_candidate",
+      "actual_vertex_count": 4225,
+      "radius_min": 0.001757898565964564,
+      "radius_max": 0.42077104902512646,
+      "relief_min_m": 7.031594577711076e-05,
+      "relief_max_m": 0.0013000000035390258,
+      "roughness_range": [
+        0.5005546808242798,
+        0.8559455871582031
+      ],
+      "actual_grade_finite": true
+    },
+    {
+      "frame": 553,
+      "scope": "wood",
+      "actual_vertex_count": 38788,
+      "radius_min": 1.577152400876268e-05,
+      "radius_max": 0.4207705810487388,
+      "relief_min_m": 6.308609385996533e-07,
+      "relief_max_m": 0.0013000000035390258,
+      "roughness_range": [
+        0.506892740726471,
+        0.8559470176696777
+      ],
+      "actual_grade_finite": true
+    },
+    {
+      "frame": 553,
+      "scope": "retained_root_candidate",
+      "actual_vertex_count": 4225,
+      "radius_min": 0.001757897624830109,
+      "radius_max": 0.4207705810487388,
+      "relief_min_m": 7.031590212136507e-05,
+      "relief_max_m": 0.0013000000035390258,
+      "roughness_range": [
+        0.5005550384521484,
+        0.8559470176696777
+      ],
+      "actual_grade_finite": true
+    },
+    {
+      "frame": 650,
+      "scope": "wood",
+      "actual_vertex_count": 38788,
+      "radius_min": 1.580334369416159e-05,
+      "radius_max": 0.42077019544618294,
+      "relief_min_m": 6.321337195913657e-07,
+      "relief_max_m": 0.0013000000035390258,
+      "roughness_range": [
+        0.506892740726471,
+        0.8559479117393494
+      ],
+      "actual_grade_finite": true
+    },
+    {
+      "frame": 650,
+      "scope": "retained_root_candidate",
+      "actual_vertex_count": 4225,
+      "radius_min": 0.001757899793988645,
+      "radius_max": 0.42077019544618294,
+      "relief_min_m": 7.031598943285644e-05,
+      "relief_max_m": 0.0013000000035390258,
+      "roughness_range": [
+        0.5005550980567932,
+        0.8559479117393494
+      ],
+      "actual_grade_finite": true
+    },
+    {
+      "frame": 738,
+      "scope": "wood",
+      "actual_vertex_count": 38788,
+      "radius_min": 1.5775185520819854e-05,
+      "radius_max": 0.42077317883844856,
+      "relief_min_m": 6.310074240900576e-07,
+      "relief_max_m": 0.0013000000035390258,
+      "roughness_range": [
+        0.5068924427032471,
+        0.8559386730194092
+      ],
+      "actual_grade_finite": true
+    },
+    {
+      "frame": 738,
+      "scope": "retained_root_candidate",
+      "actual_vertex_count": 4225,
+      "radius_min": 0.0017579007003059787,
+      "radius_max": 0.42077317883844856,
+      "relief_min_m": 7.031602581264451e-05,
+      "relief_max_m": 0.0013000000035390258,
+      "roughness_range": [
+        0.5005545020103455,
+        0.8559386730194092
+      ],
+      "actual_grade_finite": true
+    },
+    {
+      "frame": 840,
+      "scope": "wood",
+      "actual_vertex_count": 38788,
+      "radius_min": 1.582360401837646e-05,
+      "radius_max": 0.42077269288394903,
+      "relief_min_m": 6.329441362140642e-07,
+      "relief_max_m": 0.0013000000035390258,
+      "roughness_range": [
+        0.5068924427032471,
+        0.8559402227401733
+      ],
+      "actual_grade_finite": true
+    },
+    {
+      "frame": 840,
+      "scope": "retained_root_candidate",
+      "actual_vertex_count": 4225,
+      "radius_min": 0.0017578980026969884,
+      "radius_max": 0.42077269288394903,
+      "relief_min_m": 7.03159166732803e-05,
+      "relief_max_m": 0.0013000000035390258,
+      "roughness_range": [
+        0.5005548000335693,
+        0.8559402227401733
+      ],
+      "actual_grade_finite": true
+    }
+  ],
+  "actual_archive_sha256": "d3f2752e3172dedd9bb4c964df27bdb1c1f5733bca8209442f5dc22d6b0938e1",
+  "actual_archive_bytes": 3671334,
+  "actual_array_hashes": {
+    "wood_color_linear": "7960a8d2e9dd03a62e1ac9b76b21c2a9cf1dda1ff36810a8075d6a493ad8425f",
+    "wood_roughness": "8535e9b1d71f3ec8bff0950fb7afd0aba55612e778a14d30a3504a3749c26f8f",
+    "wood_relief_m": "0cb88d93ef55ed376f31f596a711c95638eb48ac83605a5cff13460d3fa665f6",
+    "wood_old_cortex_weight": "3bc55e98f046fdc0cb601931dfd3f90a842c7d71c0b335a7d34305f5b2d27d87",
+    "wood_above_grade_m": "e3a8c88622552a95c68c35ee0a4a6143bf54b1f89300c30055249fb49a225532",
+    "retained_root_candidate_color_linear": "14553d6f5c2430f10f52e0a75b7953b19c922bd7f4c7478f516327f4763f477f",
+    "retained_root_candidate_roughness": "8fb198fb1bb562d0dec6b1db3beaf04aae33eeea5581fb8bf4c53013f8964957",
+    "retained_root_candidate_relief_m": "d8c2b60a0ad1a8876a985f1997d7b6094c02167e809a82fd79915b7572d6076d",
+    "retained_root_candidate_old_cortex_weight": "d9ecc1796fe7039b51057bf87cc91a21851d4b7b90bcbf283808ec9866c3df98",
+    "retained_root_candidate_above_grade_m": "f06a6c9c191d563e9b5cb6f39d0563064bbfba5a1b8a4b3c32be79c7283103d1",
+    "source_frames": "3b844822047a0c5fc07c4e9347c9b5e3e4e2d75b07b1a214e8bf4d9a820ecb80",
+    "actual_wood_ring_offsets": "c22a82f840330dfe55c323bd51f71cc183ece9c55d3e375fe9ca1eac069ca481"
+  }
+}

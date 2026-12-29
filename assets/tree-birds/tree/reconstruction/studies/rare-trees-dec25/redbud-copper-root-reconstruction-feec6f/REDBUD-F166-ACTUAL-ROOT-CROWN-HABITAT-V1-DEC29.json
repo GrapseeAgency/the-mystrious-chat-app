@@ -1,0 +1,33 @@
+{
+  "actualAllBladeStaticWoodFoliageFootprintsClear": true,
+  "actualArraySHA256": {
+    "blade_material": "14c88e7534a4066fa71134db1caa8156845ec2eebd35e977b0ab37ca4a6dd7be",
+    "blade_tuft": "7d5a043e08a2021f7b65fbd8f893ca760bdec1928252d8a7c0451b2c260f6607",
+    "blade_xyz": "caec18f40e4796d65ae2e0dd666f406850568851a014e91dbe02bde289f6b515"
+  },
+  "actualGroundcoverBladeCount": 5200,
+  "actualMaxGroundRootSeatErrorM": 9.308337066632824e-10,
+  "actualMinUpperGroundClearanceM": 0.004381680206911452,
+  "actualNearGradeFoliageEnvelopeActorIDs": [],
+  "actualNearGradeWoodFaceEnvelopes": 7037,
+  "actualOriginalFoliageCount": 711,
+  "actualOriginalTerrainWoodAndFoliageGeometryUnchanged": true,
+  "actualOriginalWoodFaceCount": 38447,
+  "actualPreviousSourceWindXYZBoundM": [
+    0.105,
+    0.05,
+    0.009
+  ],
+  "actualSourceBundleSHA256": "eb559887cf083f82b5b9131b0ef7202791711df398cfc73e6e2138fb5913fe32",
+  "actualSourceGeometryBundleBytes": 374134,
+  "actualSourceGeometryBundleSHA256": "e0734f6880129ebef306482d12cacff5386a0d1ae28dad6518e3a65f78079ce3",
+  "actualTerrainBundleSHA256": "e0f0ffce71c96669a085a2f525b7653e190844c5ced34d35c1a0e1b289a5026e",
+  "actualTerrainFacetNormalsDotMin": 0.9902687636212305,
+  "actualTerrainXYZSHA256": "543f0799fe2ef141b49f39a1a0871ebe2848c7b387d5f40b8c224189a7d9849b",
+  "actualTuftCount": 873,
+  "actualVisibleBareRootCollarRadiusM": 0.1952005143841877,
+  "allAcrossAgeAndArtAcceptancePending": true,
+  "kind": "Actual fixed f166 original root/crown habitat with rooted near-field blades, conservative exact static wood/leaf exclusion using previous source wind bound, no old geometry changed",
+  "nativeStarted": false,
+  "species": "rising-sun-redbud"
+}

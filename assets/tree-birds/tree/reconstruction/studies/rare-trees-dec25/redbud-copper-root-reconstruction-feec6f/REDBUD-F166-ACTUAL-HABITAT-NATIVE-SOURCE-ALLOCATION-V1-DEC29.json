@@ -1,0 +1,19 @@
+{
+  "actualHabitatSourceBundleSHA256": "e0734f6880129ebef306482d12cacff5386a0d1ae28dad6518e3a65f78079ce3",
+  "actualHabitatSourceReceiptSHA256": "aef5525e7ff41aaafd1c2bf4b642c8ef5dd2f43dbeb5c63068292db0a4530efc",
+  "actualMinTriangleAreaBothFansM2": [
+    2.0434854098217493e-06,
+    2.0434854098217493e-06
+  ],
+  "actualNativeReadyMaterialIndexSHA256": "be8c0d0432bb1fb570a3e98880267769c943a7a319dc88ab21639e8f92926c45",
+  "actualNativeReadyPolygons": 15600,
+  "actualNativeReadyTintSHA256": "145865975aa63f0de4715d13a161a40ce1f367e9ae2256f3a2532bfe3745fe56",
+  "actualNativeReadyVertices": 36400,
+  "actualNativeReadyVerticesSHA256": "caec18f40e4796d65ae2e0dd666f406850568851a014e91dbe02bde289f6b515",
+  "actualOriginalGrassShaderSourceSHA256": "5684c83e5eecf3a60a11aca3bad18e31cc58cdade40827b829024f0326c35c25",
+  "actualOriginalWoodTerrainFoliageNotModified": true,
+  "actualPreviousRootedGrassAdapterSHA256": "281052ab6fc915a42ade49a7bb26dd8238d5894e6e5e533ad4d855b15dc26515",
+  "kind": "Actual f166 fixed habitat mesh allocation source, exact previous rooted blade geometry and native-ready original material indices/artist palette; no native execution or art acceptance",
+  "nativeStarted": false,
+  "species": "rising-sun-redbud"
+}

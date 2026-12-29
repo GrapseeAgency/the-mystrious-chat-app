@@ -1,0 +1,77 @@
+{
+  "actualIndependentReopen": true,
+  "actualNativeAuthor": false,
+  "artAccepted": false,
+  "guardLogSHA256": "0fd952b4df9c154661bd064931b8abe91c36042966036c794e2769dcdcfa225e",
+  "installedRuntimeSHA256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "kind": "Distinct additive fixed Redbud f166 actual native stock",
+  "nativeReportSHA256": "62fd430b03bdf3fc91c81c6d55c1bfb1acf7182d0cac8abed45de3ed2a4a4603",
+  "nativeSceneSHA256": "15034abfc1f66fe442c32d713e090f62c7d7489bdb5e8e68bc77b30a1cdb2ffe",
+  "nativeSourceScriptSHA256": "d41739305a0b67620c67e490acf9af816cdb81880196500576fbb3169549be4d",
+  "offlineChildProof": {
+    "capabilityRSSKiB": 9600,
+    "childFilters": 2,
+    "deniedNativeSyscalls": [
+      "socket",
+      "socketpair",
+      "connect",
+      "bind",
+      "listen",
+      "accept",
+      "accept4",
+      "sendto",
+      "sendmsg",
+      "sendmmsg",
+      "recvfrom",
+      "recvmsg",
+      "recvmmsg",
+      "shutdown",
+      "getsockname",
+      "getpeername",
+      "setsockopt",
+      "getsockopt",
+      "io_uring_setup",
+      "io_uring_enter",
+      "io_uring_register",
+      "pidfd_getfd",
+      "ptrace",
+      "bpf",
+      "setns",
+      "unshare"
+    ],
+    "environmentKeyCount": 21,
+    "nativeStarted": false,
+    "noNewPrivileges": 1,
+    "ordinarySocketProbesErrno": {
+      "AF_UNIX": 1,
+      "IPv4": 1,
+      "IPv6": 1,
+      "socketpair": 1
+    },
+    "outerFilters": 1,
+    "rawAddressLimitBytes": [
+      2684354560,
+      2684354560
+    ],
+    "seccompMode": 2,
+    "twoCPUIds": [
+      0,
+      1
+    ]
+  },
+  "pins": {
+    "allocation": "850fc645a11d0ea3e9b1c76d6400619479ce54081774953809a53039734b1f7a",
+    "bundle": "eb559887cf083f82b5b9131b0ef7202791711df398cfc73e6e2138fb5913fe32",
+    "composition": "c4cb23a5eaf025ae7b8b87665857f012285935472b2bf52a431323a6970aa65d",
+    "habitat": "e0734f6880129ebef306482d12cacff5386a0d1ae28dad6518e3a65f78079ce3",
+    "habitat_receipt": "aef5525e7ff41aaafd1c2bf4b642c8ef5dd2f43dbeb5c63068292db0a4530efc",
+    "override": "8cbae86ae52dccf0eb53308ab1bad877eb6bfbfb25eae1d83c678e4d0d5ded05",
+    "override_receipt": "d96e5adeaab5bdb6c699e1316d387ed112579d3909befc2618473064d6f71fad",
+    "parent": "8915b8b151d6f552f403ab859f591f249b9a97bb92c0ef8ef6daab64d2ed60e8",
+    "parent_seal": "86cb0a6b7f4b0b77ba1ddc07e6e5375e84cc48db140e2b646cb892ab14aa8e02",
+    "source_receipt": "a9ae078ec7fd0d31c71f2a0d114b4cf44210ff5335f4c71f3c7f32747c4867a8"
+  },
+  "rendered": false,
+  "sourceManifestSHA256": "e607615839af12b73abb0bb06e59d1acff6a5299c62068557279d2bd4932b558",
+  "wholeMaster": false
+}
