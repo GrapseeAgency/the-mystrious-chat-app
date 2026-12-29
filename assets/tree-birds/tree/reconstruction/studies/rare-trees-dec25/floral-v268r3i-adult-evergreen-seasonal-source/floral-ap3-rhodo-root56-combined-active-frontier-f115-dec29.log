@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/floral-v268r3i-adult-evergreen-seasonal-source/audit_floral_ap3_rhodo_root56_combined_active_frontier_dec29.py", line 12, in <module>
+    cache,mods=install();W,F,V,H,m=source(f);print('actual temporal roots',f,m,flush=True)
+                                   ^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/floral-v268r3i-adult-evergreen-seasonal-source/floral_ap3_rhodo_root56_combined_active_frontier_dec29.py", line 13, in source
+    W,F,V,H,m6=root6(f);p=json.load(open(D/'floral-ap3-rhodo-root6-active-frontier-f115-dec29-proof.json'));assert phash(V)==p['actual_world']and fhash(H)==p['actual_faces'];W5,F5,V5,H5,m5=root5(f);assert np.array_equal(W,W5)and F==F5
+                                                                                                                                                                                             ^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/floral-v268r3i-adult-evergreen-seasonal-source/floral_ap3_rhodo_root5_active_frontier_dec29.py", line 9, in source
+    W,F,Z,H,m=material(f);cfg,axes,_=graph('rhododendron-arboreum');s=Skin(cfg,axes,'rhododendron-arboreum');a=axes[5];path=s.paths[5];us=s.plans[5]['us'];n=s.plans[5]['n'];assert n==16;ids={(k,c):j for j,(axis,k,c)in enumerate(s.descriptors)if axis==5};ring0=np.asarray([ids[0,c]for c in range(n)]);assert list(ring0)==m['actual_original_root_first_ring_ids'];center=Z[ring0].mean(0);front=length_fraction(a,f);depth=depth_fraction(a,f);u0=m['actual_live_first_ring_effective_station'];assert u0<front and front==m['actual_root_front'];offset=center-np.asarray(path.at(u0)[0]);V=Z.copy();rows=[]
+              ^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/floral-v268r3i-adult-evergreen-seasonal-source/floral_ap3_rhodo_root5_developmental_material_dec29.py", line 29, in source
+    P=np.asarray(s.positions(f));R=[ids[5,0,c]for c in range(16)];ring=P[R];center=ring.mean(0);changed=np.flatnonzero(np.any(P[:len(W)]!=W,axis=1));assert set(changed)==set(R),'only original root5 first living ring may change';root=axes[5];front=length_fraction(root,f);depth=depth_fraction(axes[0],f);frac=max(.15,min(1.,1.65*depth));ue=min(front,s.start[5])*frac+max(0,s.start[5]-front)*.000018;T=unit(s.paths[5].at(ue)[1]);X=unit(ring[0]-center-T*((ring[0]-center)@T));Y=unit(np.cross(T,X))
+                                                                                                                                                            ^^^^^^^^^^^^^^^^^^^^
+AssertionError: only original root5 first living ring may change

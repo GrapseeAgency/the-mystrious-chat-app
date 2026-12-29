@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/floral-v268r3i-adult-evergreen-seasonal-source/audit_floral_ap3_rhodo_root56_temporal_material_v2_f188_dec29.py", line 12, in <module>
+    cache,mods=install();ctx=context();f=188;W,F,V,H,m=source(f,ctx);print('actual temporal roots',f,m,flush=True)
+                                                       ^^^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/floral-v268r3i-adult-evergreen-seasonal-source/floral_ap3_rhodo_root56_temporal_material_v2_dec29.py", line 86, in source
+    assert options,('later real grade-preserving rigid meridian not available',f,limit,available)
+           ^^^^^^^
+AssertionError: ('later real grade-preserving rigid meridian not available', 188, np.float64(0.03220494739627375), 0.029311707369778697)
