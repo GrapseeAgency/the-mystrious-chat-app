@@ -1,0 +1,22 @@
+{
+  "heldAttempts": [
+    {
+      "actualExit": 124,
+      "actualOutputExists": false,
+      "actualSource": "redbud_actual_mature_trunk_primary_root_ray_aligned_dec29_v1.py",
+      "actualWallLimitSeconds": 15,
+      "distinctSuccessor": "V2 exact AABB lower-bound nearest facet evaluator, source V2 still cap contact held",
+      "sha256": "7b2ea7aa87c1c37d63bae883f7bca942d2d948532e69616570c1aa512fffe7e6"
+    },
+    {
+      "actualExit": 124,
+      "actualOutputExists": false,
+      "actualSource": "redbud_actual_mature_trunk_upstream_primary_distal_compound_dec29_v1.py",
+      "actualWallLimitSeconds": 15,
+      "distinctSuccessor": "V2 topology-only source, complete strict external/local not executed or claimed",
+      "sha256": "2986c328c331fd40a15cad79447a498473f9f51c92399c88c0bce5cb153ed26e"
+    }
+  ],
+  "kind": "Two actual source attempts expired at unchanged 15 second wall limit, no receipt output, no physical pass inferred",
+  "noNative": true
+}

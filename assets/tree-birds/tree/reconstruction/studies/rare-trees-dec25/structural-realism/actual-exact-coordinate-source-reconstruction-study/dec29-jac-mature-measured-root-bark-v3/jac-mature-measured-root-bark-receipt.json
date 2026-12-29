@@ -1,0 +1,29 @@
+{
+  "scope": "Exact proven mature local new basal geometry material only. Original upper trunk rings1\u201312 exact prior numeric field, new root/collar physically radius-calibrated material and grade contact, no geometry changes.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-measured-root-shoulder-v3/jac-mature-measured-root-shoulder.npz": "9d3b486c20e0afc636d70142afad98c44370dce17296eaba38f232ccc0bd0533",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-measured-root-shoulder-v3/jac-mature-measured-root-shoulder-receipt.json": "294561799249c7fb2a28b612ee2993558c93fbe2f3e79213c434bd17261b2d9e",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-measured-root-shoulder-contacts-v3-unique-v1/jac-mature-measured-root-shoulder-contact-receipt.json": "3756f02360117d9a317a2af34d5e0b453577012d1b80b0f6a40542c1fd18adee",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-fresh-mature-whole-specimen-source-v1/fresh-jac-mature-whole-specimen-source.npz": "3da08d91419e8973bf87980a9b08714864cf90145d748c8f07fa2ceec39b33f9",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-actual-grade-root-v1/fresh-jac-mature-actual-grade-root.npz": "c4ee70e1485351318b3f80aa67d1a03117c287b663091495d3b70837cd703f7f",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-mature-graded-patchy-herbaceous-habitat-v1/fresh-jac-mature-graded-patchy-habitat.npz": "fd96930383de1987bca2768d699f359559914d6de6e6144757fd9bc1a7ee37db"
+  },
+  "actual_source_pass": true,
+  "actual_f451_grass_root_broad_overlap_count": 0,
+  "actual_f451_grass_count": 8432,
+  "actual_old_upper_132_material_points_exact": true,
+  "actual_new_root_material_vertices": 4093,
+  "actual_relief_range_m": [
+    6.500000017695129e-05,
+    0.0011650000233203173
+  ],
+  "actual_archive_sha256": "e5135c02e4091f1a696f4cce8458da9b0bec015c2740cba734461b0783a198cc",
+  "actual_archive_bytes": 108427,
+  "actual_array_hashes": {
+    "actual_wood_bark_color_linear": "f3a4c692c7834be965fb5a6a10fd82c8af982cd937bab0b13f6cf827b3a0b360",
+    "actual_wood_roughness": "b67da796191ef2fd51aeaa78e37c066e767a2767272e5d3f7cd8a35d48e66092",
+    "actual_wood_relief_cap_m": "6835a7cf8aa0ba6e53d89c517217c6b144ea436ea0e0a71845b561577ae9126d",
+    "actual_wood_old_cortex_weight": "e72ea12dc12aaadf34b67abb93ac734d8865ba9dfbcf2a624c6df43f06bcad29",
+    "actual_continuous_vertex_normals": "f0e0e830ae91932b96777e350dbe3e8bee04770374d10a769cd72c1bc33a6b43"
+  }
+}
