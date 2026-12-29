@@ -1,0 +1,3154 @@
+{
+  "actual_axes": {
+    "73": {
+      "actual_centres_m": [
+        [
+          0.4127100992704254,
+          -0.40187273986436334,
+          1.3632542726285732
+        ],
+        [
+          0.40587409540861347,
+          -0.39350736478215237,
+          1.3721987588799
+        ],
+        [
+          0.3981095907426862,
+          -0.3845861445261564,
+          1.382486249236691
+        ],
+        [
+          0.3898686361020136,
+          -0.3766114377341182,
+          1.3937347917950609
+        ],
+        [
+          0.38115437599137253,
+          -0.36957699754641615,
+          1.4059380437417062
+        ],
+        [
+          0.37166920362765443,
+          -0.3640740483142072,
+          1.4196963108154708
+        ],
+        [
+          0.36159899352893304,
+          -0.35973333252193046,
+          1.4346346635919005
+        ],
+        [
+          0.3507578711771346,
+          -0.35692410768514676,
+          1.4511280314954484
+        ],
+        [
+          0.3394434433553678,
+          -0.3550551494526991,
+          1.4685761087872717
+        ],
+        [
+          0.3276525655588555,
+          -0.3541327046842094,
+          1.486985238280675
+        ],
+        [
+          0.3156809011598766,
+          -0.3535694098000895,
+          1.5057590343110203
+        ]
+      ],
+      "actual_radius_m": [
+        0.0003946640382854138,
+        0.00034062554272046785,
+        0.00030096104895883035,
+        0.0002704298008071103,
+        0.0002458512448395384,
+        0.0002200435606613233,
+        0.00018789408457700865,
+        0.00015044352305371207,
+        0.00011686077651602245,
+        7.613352300775439e-05,
+        6.4416745508381525e-06
+      ],
+      "actual_stations": [
+        0.008294360155211055,
+        0.08412584486857377,
+        0.1688761758057447,
+        0.255727067076602,
+        0.3452794195435429,
+        0.4404035286992658,
+        0.5405960087113055,
+        0.648385004636718,
+        0.761272881262704,
+        0.8795759121090525,
+        1.0
+      ],
+      "axis": 73,
+      "cap_vertex": 41135,
+      "front": 1.0,
+      "original_clock": [
+        169,
+        181
+      ],
+      "original_path_sha256": "871b43f86fdd379253ff0c1a49d6263f3b128cb1eb6718ee76363207ad590355",
+      "patch_face_range": [
+        0,
+        217
+      ],
+      "start_free_ring": 40959
+    },
+    "74": {
+      "actual_centres_m": [
+        [
+          0.36748687777501454,
+          -0.4333087725220758,
+          1.4134958708845287
+        ],
+        [
+          0.35530183414078187,
+          -0.4249621772842494,
+          1.420233969057971
+        ],
+        [
+          0.34271152958669737,
+          -0.41591945949841647,
+          1.4277350923654757
+        ],
+        [
+          0.3308542848654533,
+          -0.40627588811856896,
+          1.4362511413357346
+        ],
+        [
+          0.3197252618822476,
+          -0.3960354286963849,
+          1.445775417597954
+        ],
+        [
+          0.309782354624365,
+          -0.38482276773682267,
+          1.4569418780785632
+        ],
+        [
+          0.30073957893739073,
+          -0.37287231258197556,
+          1.469354576028807
+        ],
+        [
+          0.2928829189757398,
+          -0.3599496558897503,
+          1.4834094581974402
+        ],
+        [
+          0.28575448075212706,
+          -0.3464301111551885,
+          1.498472567658035
+        ],
+        [
+          0.27935910236135475,
+          -0.332309712826612,
+          1.5145506027813829
+        ],
+        [
+          0.2732418799231667,
+          -0.31796132355334145,
+          1.5310137464618747
+        ]
+      ],
+      "actual_radius_m": [
+        0.00023415761952943375,
+        0.00019921922697496895,
+        0.0001757372722812039,
+        0.00015845993703385614,
+        0.0001439547838760828,
+        0.00012741360635305497,
+        0.00010744734415897259,
+        8.605208884512732e-05,
+        6.78193308957317e-05,
+        4.415856442332362e-05,
+        3.7970198514730907e-06
+      ],
+      "actual_stations": [
+        0.004669281051674268,
+        0.08792065462744136,
+        0.1762321358657661,
+        0.2659561349854533,
+        0.35761116653999286,
+        0.45345176089383527,
+        0.5532425816861809,
+        0.6591201568814479,
+        0.7691665562609643,
+        0.883697935705489,
+        1.0
+      ],
+      "axis": 74,
+      "cap_vertex": 41328,
+      "front": 1.0,
+      "original_clock": [
+        172,
+        184
+      ],
+      "original_path_sha256": "329ac9094c3d018002c80560cf051928480e905cef4e30e36a9a20317e0244fa",
+      "patch_face_range": [
+        218,
+        435
+      ],
+      "start_free_ring": 41152
+    },
+    "75": {
+      "actual_centres_m": [
+        [
+          0.43328883082054254,
+          -0.38966174375131063,
+          1.3455267987772326
+        ],
+        [
+          0.42881563220761526,
+          -0.3914851295686893,
+          1.3491719288966952
+        ],
+        [
+          0.4229339170534807,
+          -0.39337976592169965,
+          1.3544265648473266
+        ],
+        [
+          0.4170271062468144,
+          -0.3947850554585288,
+          1.360160334152577
+        ],
+        [
+          0.4110794200493841,
+          -0.3953933048584175,
+          1.3666745080746554
+        ],
+        [
+          0.4051007139194849,
+          -0.39539668832893327,
+          1.3737809233933298
+        ],
+        [
+          0.39908113239882154,
+          -0.39460303166250826,
+          1.3816677433288327
+        ],
+        [
+          0.3930364552256266,
+          -0.3933200281799024,
+          1.3900336966189533
+        ],
+        [
+          0.38696651567163587,
+          -0.39154442680226925,
+          1.3988819664872514
+        ],
+        [
+          0.38088699043134794,
+          -0.3895819115731414,
+          1.4079132490118706
+        ]
+      ],
+      "actual_radius_m": [
+        0.00039552405447620677,
+        0.0003647391170277879,
+        0.0003316896496267689,
+        0.00029459775103564395,
+        0.00025211265992161635,
+        0.0002127088523596356,
+        0.00017770408189943923,
+        0.00014273624823867384,
+        9.114393636294639e-05,
+        7.667495847359797e-06
+      ],
+      "actual_stations": [
+        0.10507232446310684,
+        0.17037263178462153,
+        0.2579005658281751,
+        0.3480149386975925,
+        0.44342518491129607,
+        0.5436369067775607,
+        0.6510392489547907,
+        0.7632692787651812,
+        0.880629433487023,
+        1.0
+      ],
+      "axis": 75,
+      "cap_vertex": 41505,
+      "front": 1.0,
+      "original_clock": [
+        168,
+        180
+      ],
+      "original_path_sha256": "c81b1aa32ae458d566999313d01353eb7dc403b3481b0deaa52f50861dbee64c",
+      "patch_face_range": [
+        436,
+        635
+      ],
+      "start_free_ring": 41345
+    },
+    "76": {
+      "actual_centres_m": [
+        [
+          0.3955533538977798,
+          -0.41554509363542025,
+          1.3816028325321879
+        ],
+        [
+          0.4001765164072403,
+          -0.4206546857273432,
+          1.3872164532306321
+        ],
+        [
+          0.4052855046516899,
+          -0.426556584171185,
+          1.3938569565828745
+        ],
+        [
+          0.40997288188830333,
+          -0.43266550501565854,
+          1.4011371382397766
+        ],
+        [
+          0.41424143069216407,
+          -0.43898008194118765,
+          1.4090527764118714
+        ],
+        [
+          0.41782779855531466,
+          -0.4456296281473716,
+          1.4180034358227718
+        ],
+        [
+          0.4208964660046736,
+          -0.45253337924972636,
+          1.4277395626831955
+        ],
+        [
+          0.4232829525133225,
+          -0.45977209963273613,
+          1.4385107107824242
+        ],
+        [
+          0.42525061058921876,
+          -0.4672164760968014,
+          1.4499173153968463
+        ],
+        [
+          0.4267966576572787,
+          -0.47486787496149835,
+          1.4619635983159278
+        ],
+        [
+          0.4281827264994822,
+          -0.48259782745916546,
+          1.4742526040254407
+        ]
+      ],
+      "actual_radius_m": [
+        0.00033244179516624367,
+        0.00029095384499219415,
+        0.00025935892651831536,
+        0.00022936058390285224,
+        0.00020184600530613644,
+        0.00017896819527670314,
+        0.0001579771525698268,
+        0.00013093040060716378,
+        0.00010036995395783188,
+        6.356860682592772e-05,
+        5.439219966055571e-06
+      ],
+      "actual_stations": [
+        0.010185240220878923,
+        0.08309904006403292,
+        0.16717454193360382,
+        0.25410765377768074,
+        0.3442561555265043,
+        0.44034600615045677,
+        0.5414454581153673,
+        0.6496950413634237,
+        0.7625974071665088,
+        0.8803566771964488,
+        1.0
+      ],
+      "axis": 76,
+      "cap_vertex": 41698,
+      "front": 1.0,
+      "original_clock": [
+        170,
+        182
+      ],
+      "original_path_sha256": "1bfd9a9b5b1515cadccc7e9d1d3b223411d39dd35275b89e6ca878a8de2dd722",
+      "patch_face_range": [
+        636,
+        851
+      ],
+      "start_free_ring": 41522
+    },
+    "77": {
+      "actual_centres_m": [
+        [
+          0.36029637825985394,
+          -0.43873819193350505,
+          1.4225164165885493
+        ],
+        [
+          0.3496936561687802,
+          -0.4342178045064361,
+          1.4238719828924555
+        ],
+        [
+          0.33835931696224464,
+          -0.4297240422193439,
+          1.425570030234814
+        ],
+        [
+          0.3269625645428903,
+          -0.4260958796491009,
+          1.4279321289469573
+        ],
+        [
+          0.3155038108293999,
+          -0.42332760395576835,
+          1.4309538963805177
+        ],
+        [
+          0.30394407041622173,
+          -0.42195989802495065,
+          1.4350501215006686
+        ],
+        [
+          0.2923076921887984,
+          -0.42165507072695396,
+          1.43996174200312
+        ],
+        [
+          0.2805703272616873,
+          -0.42275081319147206,
+          1.4459478201921614
+        ],
+        [
+          0.26877096104043996,
+          -0.4247064425329005,
+          1.4525935671026196
+        ],
+        [
+          0.256909181606374,
+          -0.42752767159117844,
+          1.4599033653828641
+        ],
+        [
+          0.24502371978529447,
+          -0.4306773482099562,
+          1.4674651346933736
+        ]
+      ],
+      "actual_radius_m": [
+        0.00020948926530718067,
+        0.00017696588828461252,
+        0.000154551987779571,
+        0.00013802357311854915,
+        0.00012488953591983432,
+        0.00011089798844231884,
+        9.411872503456064e-05,
+        7.536003823705912e-05,
+        5.9366471553426895e-05,
+        3.851700636012183e-05,
+        3.4037349794613395e-06
+      ],
+      "actual_stations": [
+        0.005980013587868544,
+        0.0955425390935755,
+        0.19054395608149163,
+        0.2846270987318592,
+        0.3785418457067224,
+        0.473772667610895,
+        0.5712731292605666,
+        0.6733036484315986,
+        0.7788956103523712,
+        0.8886032843724008,
+        1.0
+      ],
+      "axis": 77,
+      "cap_vertex": 41891,
+      "front": 1.0,
+      "original_clock": [
+        173,
+        185
+      ],
+      "original_path_sha256": "79d58a7c46d079447429bfa9d037c37a72edfd9eb58e157b0eac4e7a0f4b9b4b",
+      "patch_face_range": [
+        852,
+        1069
+      ],
+      "start_free_ring": 41715
+    }
+  },
+  "actual_centerline_pairs": [
+    {
+      "axes": [
+        73,
+        75
+      ],
+      "fractions": [
+        0.7784265741109234,
+        0.5477221442699257
+      ],
+      "minimum_conservative_centerline_gap_m": -3.844942780981566e-05,
+      "points_m": [
+        [
+          0.4073887722036661,
+          -0.395360909597965,
+          1.3702168984183758
+        ],
+        [
+          0.40780475030795593,
+          -0.39539515806014347,
+          1.3705668491110723
+        ]
+      ],
+      "segments": [
+        0,
+        4
+      ]
+    },
+    {
+      "axes": [
+        74,
+        77
+      ],
+      "fractions": [
+        0.5843674688674902,
+        0.2892516967896682
+      ],
+      "minimum_conservative_centerline_gap_m": 0.01057731752426666,
+      "points_m": [
+        [
+          0.3603663346684381,
+          -0.42843129378928574,
+          1.417433396259124
+        ],
+        [
+          0.35722952290442156,
+          -0.4374306622000787,
+          1.4229085164420652
+        ]
+      ],
+      "segments": [
+        0,
+        0
+      ]
+    },
+    {
+      "axes": [
+        73,
+        74
+      ],
+      "fractions": [
+        1.0,
+        0.5654805381429272
+      ],
+      "minimum_conservative_centerline_gap_m": 0.03012889082945224,
+      "points_m": [
+        [
+          0.3156809011598766,
+          -0.3535694098000895,
+          1.5057590343110203
+        ],
+        [
+          0.2888519258929327,
+          -0.3523046164578029,
+          1.491927353441323
+        ]
+      ],
+      "segments": [
+        9,
+        7
+      ]
+    },
+    {
+      "axes": [
+        75,
+        76
+      ],
+      "fractions": [
+        1.0,
+        0.0
+      ],
+      "minimum_conservative_centerline_gap_m": 0.020727071319196627,
+      "points_m": [
+        [
+          0.39908113239882154,
+          -0.39460303166250826,
+          1.3816677433288327
+        ],
+        [
+          0.3955533538977798,
+          -0.41554509363542025,
+          1.3816028325321879
+        ]
+      ],
+      "segments": [
+        5,
+        0
+      ]
+    },
+    {
+      "axes": [
+        76,
+        77
+      ],
+      "fractions": [
+        0.6428052762388455,
+        0.0
+      ],
+      "minimum_conservative_centerline_gap_m": 0.05384020401638467,
+      "points_m": [
+        [
+          0.4082985754711069,
+          -0.43048343072213807,
+          1.3985366957639085
+        ],
+        [
+          0.36029637825985394,
+          -0.43873819193350505,
+          1.4225164165885493
+        ]
+      ],
+      "segments": [
+        2,
+        0
+      ]
+    }
+  ],
+  "actual_contacts": [
+    {
+      "diagonal": 0,
+      "internal_contacts": [
+        {
+          "source_face": 54,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 82,
+          "source_vertices": [
+            40971,
+            40972,
+            40988
+          ],
+          "target_face": 542,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 54,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 82,
+          "source_vertices": [
+            40971,
+            40972,
+            40988
+          ],
+          "target_face": 541,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 54,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 82,
+          "source_vertices": [
+            40971,
+            40972,
+            40988
+          ],
+          "target_face": 544,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 54,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 83,
+          "source_vertices": [
+            40971,
+            40988,
+            40987
+          ],
+          "target_face": 542,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 54,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 83,
+          "source_vertices": [
+            40971,
+            40988,
+            40987
+          ],
+          "target_face": 543,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 54,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 83,
+          "source_vertices": [
+            40971,
+            40988,
+            40987
+          ],
+          "target_face": 543,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 54,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 83,
+          "source_vertices": [
+            40971,
+            40988,
+            40987
+          ],
+          "target_face": 542,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 54,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 83,
+          "source_vertices": [
+            40971,
+            40988,
+            40987
+          ],
+          "target_face": 544,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 55,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 84,
+          "source_vertices": [
+            40972,
+            40973,
+            40989
+          ],
+          "target_face": 541,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 55,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 84,
+          "source_vertices": [
+            40972,
+            40973,
+            40989
+          ],
+          "target_face": 544,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 55,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 85,
+          "source_vertices": [
+            40972,
+            40989,
+            40988
+          ],
+          "target_face": 541,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 55,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 85,
+          "source_vertices": [
+            40972,
+            40989,
+            40988
+          ],
+          "target_face": 544,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 56,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 87,
+          "source_vertices": [
+            40973,
+            40990,
+            40989
+          ],
+          "target_face": 542,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 56,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 87,
+          "source_vertices": [
+            40973,
+            40990,
+            40989
+          ],
+          "target_face": 543,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 56,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 87,
+          "source_vertices": [
+            40973,
+            40990,
+            40989
+          ],
+          "target_face": 543,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 56,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 87,
+          "source_vertices": [
+            40973,
+            40990,
+            40989
+          ],
+          "target_face": 542,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 56,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 87,
+          "source_vertices": [
+            40973,
+            40990,
+            40989
+          ],
+          "target_face": 541,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 56,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 87,
+          "source_vertices": [
+            40973,
+            40990,
+            40989
+          ],
+          "target_face": 544,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 541,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 974,
+          "source_vertices": [
+            41410,
+            41411,
+            41427
+          ],
+          "target_face": 54,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 541,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 974,
+          "source_vertices": [
+            41410,
+            41411,
+            41427
+          ],
+          "target_face": 55,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 541,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 974,
+          "source_vertices": [
+            41410,
+            41411,
+            41427
+          ],
+          "target_face": 55,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 541,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 974,
+          "source_vertices": [
+            41410,
+            41411,
+            41427
+          ],
+          "target_face": 56,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 542,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 976,
+          "source_vertices": [
+            41411,
+            41412,
+            41428
+          ],
+          "target_face": 54,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 542,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 976,
+          "source_vertices": [
+            41411,
+            41412,
+            41428
+          ],
+          "target_face": 56,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 542,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 977,
+          "source_vertices": [
+            41411,
+            41428,
+            41427
+          ],
+          "target_face": 54,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 542,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 977,
+          "source_vertices": [
+            41411,
+            41428,
+            41427
+          ],
+          "target_face": 54,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 542,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 977,
+          "source_vertices": [
+            41411,
+            41428,
+            41427
+          ],
+          "target_face": 56,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 543,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 978,
+          "source_vertices": [
+            41412,
+            41413,
+            41429
+          ],
+          "target_face": 54,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 543,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 978,
+          "source_vertices": [
+            41412,
+            41413,
+            41429
+          ],
+          "target_face": 56,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 543,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 979,
+          "source_vertices": [
+            41412,
+            41429,
+            41428
+          ],
+          "target_face": 54,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 543,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 979,
+          "source_vertices": [
+            41412,
+            41429,
+            41428
+          ],
+          "target_face": 56,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 544,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 981,
+          "source_vertices": [
+            41413,
+            41430,
+            41429
+          ],
+          "target_face": 54,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 544,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 981,
+          "source_vertices": [
+            41413,
+            41430,
+            41429
+          ],
+          "target_face": 54,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 544,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 981,
+          "source_vertices": [
+            41413,
+            41430,
+            41429
+          ],
+          "target_face": 55,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 544,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 981,
+          "source_vertices": [
+            41413,
+            41430,
+            41429
+          ],
+          "target_face": 55,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 544,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 981,
+          "source_vertices": [
+            41413,
+            41430,
+            41429
+          ],
+          "target_face": 56,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 458,
+          "source_role": [
+            75,
+            "material_annulus",
+            null
+          ],
+          "source_triangle": 810,
+          "source_vertices": [
+            41339,
+            37627,
+            41340
+          ],
+          "target_face": 485,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 470,
+          "source_role": [
+            75,
+            "first_material_sleeve",
+            0
+          ],
+          "source_triangle": 832,
+          "source_vertices": [
+            41339,
+            41340,
+            41356
+          ],
+          "target_face": 485,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 451,
+          "source_role": [
+            75,
+            "material_annulus",
+            null
+          ],
+          "source_triangle": 803,
+          "source_vertices": [
+            41333,
+            41332,
+            37613
+          ],
+          "target_face": 480,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 469,
+          "source_role": [
+            75,
+            "first_material_sleeve",
+            0
+          ],
+          "source_triangle": 831,
+          "source_vertices": [
+            41338,
+            41355,
+            41354
+          ],
+          "target_face": 458,
+          "target_role": [
+            75,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_face": 480,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 852,
+          "source_vertices": [
+            41349,
+            41350,
+            41366
+          ],
+          "target_face": 451,
+          "target_role": [
+            75,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_face": 485,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 862,
+          "source_vertices": [
+            41354,
+            41355,
+            41371
+          ],
+          "target_face": 458,
+          "target_role": [
+            75,
+            "material_annulus",
+            null
+          ]
+        }
+      ],
+      "internal_role_counts": [
+        {
+          "count": 18,
+          "role": [
+            [
+              73,
+              "free_ring_segment",
+              0
+            ],
+            [
+              75,
+              "free_ring_segment",
+              4
+            ]
+          ]
+        },
+        {
+          "count": 18,
+          "role": [
+            [
+              75,
+              "free_ring_segment",
+              4
+            ],
+            [
+              73,
+              "free_ring_segment",
+              0
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "role": [
+            [
+              75,
+              "material_annulus",
+              null
+            ],
+            [
+              75,
+              "free_ring_segment",
+              0
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "role": [
+            [
+              75,
+              "first_material_sleeve",
+              0
+            ],
+            [
+              75,
+              "free_ring_segment",
+              0
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "role": [
+            [
+              75,
+              "first_material_sleeve",
+              0
+            ],
+            [
+              75,
+              "material_annulus",
+              null
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "role": [
+            [
+              75,
+              "free_ring_segment",
+              0
+            ],
+            [
+              75,
+              "material_annulus",
+              null
+            ]
+          ]
+        }
+      ],
+      "old_leaf2235_contacts": [
+        {
+          "source_vertices": [
+            1,
+            2,
+            8
+          ],
+          "target_face": 863,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            1,
+            2,
+            8
+          ],
+          "target_face": 877,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            1,
+            2,
+            8
+          ],
+          "target_face": 861,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            1,
+            2,
+            8
+          ],
+          "target_face": 860,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            1,
+            2,
+            8
+          ],
+          "target_face": 874,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            1,
+            2,
+            8
+          ],
+          "target_face": 864,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            1,
+            2,
+            8
+          ],
+          "target_face": 865,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            1,
+            2,
+            8
+          ],
+          "target_face": 852,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            2,
+            3,
+            9
+          ],
+          "target_face": 859,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            2,
+            3,
+            9
+          ],
+          "target_face": 860,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            2,
+            3,
+            9
+          ],
+          "target_face": 867,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            2,
+            9,
+            8
+          ],
+          "target_face": 860,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            4,
+            5,
+            11
+          ],
+          "target_face": 863,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            4,
+            5,
+            11
+          ],
+          "target_face": 877,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            4,
+            5,
+            11
+          ],
+          "target_face": 861,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            4,
+            5,
+            11
+          ],
+          "target_face": 860,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            4,
+            5,
+            11
+          ],
+          "target_face": 874,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            4,
+            5,
+            11
+          ],
+          "target_face": 864,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            4,
+            5,
+            11
+          ],
+          "target_face": 865,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            4,
+            5,
+            11
+          ],
+          "target_face": 852,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            5,
+            4,
+            3
+          ],
+          "target_face": 860,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            5,
+            3,
+            2
+          ],
+          "target_face": 859,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            5,
+            3,
+            2
+          ],
+          "target_face": 860,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            5,
+            3,
+            2
+          ],
+          "target_face": 867,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "diagonal": 1,
+      "internal_contacts": [
+        {
+          "source_face": 54,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 83,
+          "source_vertices": [
+            40972,
+            40988,
+            40987
+          ],
+          "target_face": 543,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 54,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 83,
+          "source_vertices": [
+            40972,
+            40988,
+            40987
+          ],
+          "target_face": 544,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 54,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 83,
+          "source_vertices": [
+            40972,
+            40988,
+            40987
+          ],
+          "target_face": 543,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 54,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 83,
+          "source_vertices": [
+            40972,
+            40988,
+            40987
+          ],
+          "target_face": 542,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 54,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 83,
+          "source_vertices": [
+            40972,
+            40988,
+            40987
+          ],
+          "target_face": 542,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 54,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 83,
+          "source_vertices": [
+            40972,
+            40988,
+            40987
+          ],
+          "target_face": 541,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 55,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 84,
+          "source_vertices": [
+            40972,
+            40973,
+            40988
+          ],
+          "target_face": 544,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 55,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 84,
+          "source_vertices": [
+            40972,
+            40973,
+            40988
+          ],
+          "target_face": 541,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 55,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 85,
+          "source_vertices": [
+            40973,
+            40989,
+            40988
+          ],
+          "target_face": 544,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 55,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 85,
+          "source_vertices": [
+            40973,
+            40989,
+            40988
+          ],
+          "target_face": 541,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 56,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 86,
+          "source_vertices": [
+            40973,
+            40974,
+            40989
+          ],
+          "target_face": 544,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 56,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 86,
+          "source_vertices": [
+            40973,
+            40974,
+            40989
+          ],
+          "target_face": 542,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 56,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 86,
+          "source_vertices": [
+            40973,
+            40974,
+            40989
+          ],
+          "target_face": 541,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 56,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 87,
+          "source_vertices": [
+            40974,
+            40990,
+            40989
+          ],
+          "target_face": 543,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 56,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 87,
+          "source_vertices": [
+            40974,
+            40990,
+            40989
+          ],
+          "target_face": 544,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 56,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 87,
+          "source_vertices": [
+            40974,
+            40990,
+            40989
+          ],
+          "target_face": 543,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 56,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 87,
+          "source_vertices": [
+            40974,
+            40990,
+            40989
+          ],
+          "target_face": 542,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 56,
+          "source_role": [
+            73,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 87,
+          "source_vertices": [
+            40974,
+            40990,
+            40989
+          ],
+          "target_face": 542,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            4
+          ]
+        },
+        {
+          "source_face": 541,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 975,
+          "source_vertices": [
+            41411,
+            41427,
+            41426
+          ],
+          "target_face": 55,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 541,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 975,
+          "source_vertices": [
+            41411,
+            41427,
+            41426
+          ],
+          "target_face": 54,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 541,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 975,
+          "source_vertices": [
+            41411,
+            41427,
+            41426
+          ],
+          "target_face": 56,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 541,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 975,
+          "source_vertices": [
+            41411,
+            41427,
+            41426
+          ],
+          "target_face": 55,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 542,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 976,
+          "source_vertices": [
+            41411,
+            41412,
+            41427
+          ],
+          "target_face": 54,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 542,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 976,
+          "source_vertices": [
+            41411,
+            41412,
+            41427
+          ],
+          "target_face": 56,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 542,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 976,
+          "source_vertices": [
+            41411,
+            41412,
+            41427
+          ],
+          "target_face": 56,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 542,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 977,
+          "source_vertices": [
+            41412,
+            41428,
+            41427
+          ],
+          "target_face": 54,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 542,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 977,
+          "source_vertices": [
+            41412,
+            41428,
+            41427
+          ],
+          "target_face": 56,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 543,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 978,
+          "source_vertices": [
+            41412,
+            41413,
+            41428
+          ],
+          "target_face": 54,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 543,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 978,
+          "source_vertices": [
+            41412,
+            41413,
+            41428
+          ],
+          "target_face": 56,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 543,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 979,
+          "source_vertices": [
+            41413,
+            41429,
+            41428
+          ],
+          "target_face": 54,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 543,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 979,
+          "source_vertices": [
+            41413,
+            41429,
+            41428
+          ],
+          "target_face": 56,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 544,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 980,
+          "source_vertices": [
+            41413,
+            41414,
+            41429
+          ],
+          "target_face": 55,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 544,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 980,
+          "source_vertices": [
+            41413,
+            41414,
+            41429
+          ],
+          "target_face": 54,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 544,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 980,
+          "source_vertices": [
+            41413,
+            41414,
+            41429
+          ],
+          "target_face": 56,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 544,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 980,
+          "source_vertices": [
+            41413,
+            41414,
+            41429
+          ],
+          "target_face": 55,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 544,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            4
+          ],
+          "source_triangle": 980,
+          "source_vertices": [
+            41413,
+            41414,
+            41429
+          ],
+          "target_face": 56,
+          "target_role": [
+            73,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 458,
+          "source_role": [
+            75,
+            "material_annulus",
+            null
+          ],
+          "source_triangle": 810,
+          "source_vertices": [
+            41339,
+            37627,
+            41340
+          ],
+          "target_face": 485,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 451,
+          "source_role": [
+            75,
+            "material_annulus",
+            null
+          ],
+          "source_triangle": 803,
+          "source_vertices": [
+            41333,
+            41332,
+            37613
+          ],
+          "target_face": 480,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 463,
+          "source_role": [
+            75,
+            "first_material_sleeve",
+            0
+          ],
+          "source_triangle": 818,
+          "source_vertices": [
+            41332,
+            41333,
+            41348
+          ],
+          "target_face": 480,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 464,
+          "source_role": [
+            75,
+            "first_material_sleeve",
+            0
+          ],
+          "source_triangle": 820,
+          "source_vertices": [
+            41333,
+            41334,
+            41349
+          ],
+          "target_face": 481,
+          "target_role": [
+            75,
+            "free_ring_segment",
+            0
+          ]
+        },
+        {
+          "source_face": 464,
+          "source_role": [
+            75,
+            "first_material_sleeve",
+            0
+          ],
+          "source_triangle": 821,
+          "source_vertices": [
+            41334,
+            41350,
+            41349
+          ],
+          "target_face": 451,
+          "target_role": [
+            75,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_face": 480,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 852,
+          "source_vertices": [
+            41349,
+            41350,
+            41365
+          ],
+          "target_face": 451,
+          "target_role": [
+            75,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_face": 485,
+          "source_role": [
+            75,
+            "free_ring_segment",
+            0
+          ],
+          "source_triangle": 862,
+          "source_vertices": [
+            41354,
+            41355,
+            41370
+          ],
+          "target_face": 458,
+          "target_role": [
+            75,
+            "material_annulus",
+            null
+          ]
+        }
+      ],
+      "internal_role_counts": [
+        {
+          "count": 18,
+          "role": [
+            [
+              73,
+              "free_ring_segment",
+              0
+            ],
+            [
+              75,
+              "free_ring_segment",
+              4
+            ]
+          ]
+        },
+        {
+          "count": 18,
+          "role": [
+            [
+              75,
+              "free_ring_segment",
+              4
+            ],
+            [
+              73,
+              "free_ring_segment",
+              0
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "role": [
+            [
+              75,
+              "material_annulus",
+              null
+            ],
+            [
+              75,
+              "free_ring_segment",
+              0
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "role": [
+            [
+              75,
+              "first_material_sleeve",
+              0
+            ],
+            [
+              75,
+              "free_ring_segment",
+              0
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "role": [
+            [
+              75,
+              "first_material_sleeve",
+              0
+            ],
+            [
+              75,
+              "material_annulus",
+              null
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "role": [
+            [
+              75,
+              "free_ring_segment",
+              0
+            ],
+            [
+              75,
+              "material_annulus",
+              null
+            ]
+          ]
+        }
+      ],
+      "old_leaf2235_contacts": [
+        {
+          "source_vertices": [
+            1,
+            2,
+            7
+          ],
+          "target_face": 863,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            1,
+            2,
+            7
+          ],
+          "target_face": 877,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            1,
+            2,
+            7
+          ],
+          "target_face": 861,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            1,
+            2,
+            7
+          ],
+          "target_face": 860,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            1,
+            2,
+            7
+          ],
+          "target_face": 874,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            1,
+            2,
+            7
+          ],
+          "target_face": 864,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            1,
+            2,
+            7
+          ],
+          "target_face": 865,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            1,
+            2,
+            7
+          ],
+          "target_face": 852,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            2,
+            8,
+            7
+          ],
+          "target_face": 860,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            2,
+            3,
+            8
+          ],
+          "target_face": 859,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            2,
+            3,
+            8
+          ],
+          "target_face": 860,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            2,
+            3,
+            8
+          ],
+          "target_face": 867,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            4,
+            5,
+            10
+          ],
+          "target_face": 863,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            4,
+            5,
+            10
+          ],
+          "target_face": 877,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            4,
+            5,
+            10
+          ],
+          "target_face": 861,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            4,
+            5,
+            10
+          ],
+          "target_face": 860,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            4,
+            5,
+            10
+          ],
+          "target_face": 874,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            4,
+            5,
+            10
+          ],
+          "target_face": 864,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            4,
+            5,
+            10
+          ],
+          "target_face": 865,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            4,
+            5,
+            10
+          ],
+          "target_face": 852,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            5,
+            4,
+            3
+          ],
+          "target_face": 860,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            5,
+            3,
+            2
+          ],
+          "target_face": 859,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            5,
+            3,
+            2
+          ],
+          "target_face": 860,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        },
+        {
+          "source_vertices": [
+            5,
+            3,
+            2
+          ],
+          "target_face": 867,
+          "target_role": [
+            77,
+            "material_annulus",
+            null
+          ]
+        }
+      ]
+    }
+  ],
+  "actual_faces_sha256": "3d481e1a0d07ae9e6f76dd0c42feb4d3be17630dc8061f3da41675be53654db9",
+  "actual_leaf2235_original_station": 0.8,
+  "actual_leaf2235_source_axis": 72,
+  "actual_leaf2235_source_world_sha256": "f684e07ab4e2080045ffb061620168b8ad5f889e65d3b0c643d0b545ae918b65",
+  "actual_world_sha256": "230423450f4d51a641cadafcddc6b0c3dc44f2c5c4fdff34e82f41b60f38929a",
+  "scope": "Exact actual parent72 tertiary current source role attribution, original source unchanged; no acceptance or native claim."
+}

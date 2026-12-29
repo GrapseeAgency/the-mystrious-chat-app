@@ -1,0 +1,27 @@
+{
+  "actual_full_source_sha256": "ce309170553b51d81d9e245c2e766460941e8c5461584a142e9f5983ae73ecaf",
+  "actual_independent_reconstruction_sha256": "ce309170553b51d81d9e245c2e766460941e8c5461584a142e9f5983ae73ecaf",
+  "scope": "Remaining 183 unexamined original vacant opposite actual renewal nodes, 27 complete pairs/54 anatomically unchanged laminae admitted both fans against all existing 4800 leaf bodies, actual V275 whole wood and all new pair peers;156 held nodes retained. Exact 1,883,678 B original source reconstructed from compact recipient host/donor parameters and source root. No source deletion or native/complete lifecycle claim.",
+  "source_files": {
+    "maple-v304-actual-complete-opposed-source.json": {
+      "bytes": 36492,
+      "sha256": "ca2aeb70ba9c3638a852b195673b1ea707c82296668efd291a0ed160e2a7b58a"
+    },
+    "maple_actual_remaining_opposite_leaf_light_gaps_v300.py": {
+      "bytes": 9727,
+      "sha256": "77ba62d8bf2e730ceec1abf96f7df044dd311249b19fb54788b10a0f1eb6fd33"
+    },
+    "maple_actual_v300_compact_source_reconstruction_v304.py": {
+      "bytes": 4516,
+      "sha256": "0b3e940332f10524e7168e432875b40a1428a66ea2ed7525453d4ddf76ff1f03"
+    },
+    "v300-proof/actual-held-opposite-source.jsonl": {
+      "bytes": 62847,
+      "sha256": "3429bea205025b6ac34a350236570cca4d80b2140896c2a8e0f603ca9733c0d8"
+    },
+    "v300-proof/maple-v300-opposite-gap-proof.json": {
+      "bytes": 768,
+      "sha256": "1f66e4d93fb634d3714b737c0f57783b584a6f29a55e11d27b49b373c9776a80"
+    }
+  }
+}

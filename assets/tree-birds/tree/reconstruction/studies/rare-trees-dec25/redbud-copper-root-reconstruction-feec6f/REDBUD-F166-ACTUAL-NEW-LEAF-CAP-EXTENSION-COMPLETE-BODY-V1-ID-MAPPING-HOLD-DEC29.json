@@ -1,0 +1,7 @@
+{
+  "actualFailure": "both first fan batches exited before physical checks: original wood polygon IDs were mistakenly treated as compact vertex offsets; IndexError original ID94319 vs40325 compact rows",
+  "actualSourceSHA256": "70d9fdbe5711ac28029adc2804afed9b52094a85f587ff9e404a4469382b3a71",
+  "distinctCorrection": "map exact original source IDs via sorted actual compact IDs, additionally enforce exact prior measured root triangle label subset rather than count alone",
+  "nativeStarted": false,
+  "physicalResult": null
+}

@@ -1,0 +1,11 @@
+{
+  "actualCompleteFanReceiptSHA256": [
+    "a7bef04d44e1b6e8ff16b040cf1fa93e5d0fa953532567300e667eef081bd202",
+    "b4442c16728852d9582887257684987b99d8b88c458eeae0f8ccfdf18a5d5a65"
+  ],
+  "actualFailure": "Both fan batch0\u20138 physical checks and complete JSON receipt written; process exited1 only in subsequent print of obsolete renamed summary key. No source rerun; read complete actual receipts and independent row count and exact labels verified; hold relates to postwrite printer only.",
+  "actualPhysicalRowsEach": 8,
+  "actualSourceSHA256": "e3846fe769b558cf498eddce92057ac02374ce64d5c71a805f8be74277d6fce0",
+  "actualStrictAll8BothFansPass": true,
+  "thirdSourceCorrection": "summary printer uses new exact label field; disjoint later actor batches only"
+}

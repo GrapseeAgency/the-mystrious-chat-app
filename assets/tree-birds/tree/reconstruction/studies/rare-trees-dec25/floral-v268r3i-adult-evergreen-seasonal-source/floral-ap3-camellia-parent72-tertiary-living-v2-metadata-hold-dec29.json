@@ -1,0 +1,7 @@
+{
+  "audit_sha256": "898b0b8aecdd32f8c3c8d379247123f4a5e82a8be689c7a69f2c3f7c62362b16",
+  "exit": 1,
+  "log_sha256": "4964c04ea2865d5f3dd89ab99567d948e33e108854e902f47ef7ccf128f46e49",
+  "scope": "V2 source preflight reached measured living axis75 and finite axis73 corrections, but old parent72 source metadata predates actual_current_growth_front field. Exact earlier proof and current graph retained; no geometry acceptance. V3 derives original current branch72 front from actual original source growth clock; no threshold, geometry route, or runtime change.",
+  "source_sha256": "175076bcf8f32ad7944b8b3f24377428657230e5f8e550977719db49d7bb1406"
+}
