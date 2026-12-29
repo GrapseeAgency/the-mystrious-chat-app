@@ -1,0 +1,6375 @@
+{
+  "scope": "Fresh prospective actual adult crown emerging across original wood stage samples. Original age first and actor IDs retained, two fan real old support at each earlier sampled age; late end f482 is not original historical age but fresh completion hold on exact old f451 scaffold and source adult leaves. Adult seasonal phase distinct, no late forced full size. Original juvenile source retained separately. Fresh donor opening geometry, complete peer/wood, between-sample seat continuity, native and artist held. Jacaranda provisional J. cuspidifolia pre-affine source only.",
+  "source_hashes": {
+    "persian-silk-tree/v4-structural-clean-native-source/persian-silk-tree-native-v4-living-junctions.author.json": "0a3e26294e3e515e4f386295730d66b7a4dd160e7cdacc31755472db6c856dbe",
+    "structural-realism/persian-jacaranda-reviewed-v4-v3/persian-v4-offline-precompute-attempt1/corrected-native-ring-arrays.npz": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-system-owner-curve-source-silk-v1/owner-curve-archive-reconstruction-candidate.npz": "8cfdbb5879cce2fa9d2d55a3e165937af240affd9842c1b57f25b83494267486",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-fresh-adult-nonterminal-canopy-recovery-v1/fresh-silk-adult-nonterminal-canopy-recovery.npz": "ad700a65fc7444913b0e5d035188068df70ca4a44bd9be68d4bbc6639e122e7d"
+  },
+  "actual_source_rows": [
+    {
+      "actual_source_age_frame": 338.0,
+      "source_actor_old_birth_eligible": 8,
+      "actual_finite_material_seats": 4,
+      "actual_open_leaf_count": 4,
+      "actual_relative_area_proxy": 4.0,
+      "actual_fully_open_count": 4
+    },
+    {
+      "actual_source_age_frame": 362.0,
+      "source_actor_old_birth_eligible": 169,
+      "actual_finite_material_seats": 73,
+      "actual_open_leaf_count": 73,
+      "actual_relative_area_proxy": 15.549172401428223,
+      "actual_fully_open_count": 5
+    },
+    {
+      "actual_source_age_frame": 380.0,
+      "source_actor_old_birth_eligible": 877,
+      "actual_finite_material_seats": 437,
+      "actual_open_leaf_count": 430,
+      "actual_relative_area_proxy": 151.27182006835938,
+      "actual_fully_open_count": 31
+    },
+    {
+      "actual_source_age_frame": 401.0,
+      "source_actor_old_birth_eligible": 1561,
+      "actual_finite_material_seats": 1166,
+      "actual_open_leaf_count": 1163,
+      "actual_relative_area_proxy": 834.77490234375,
+      "actual_fully_open_count": 407
+    },
+    {
+      "actual_source_age_frame": 425.0,
+      "source_actor_old_birth_eligible": 2332,
+      "actual_finite_material_seats": 2013,
+      "actual_open_leaf_count": 2012,
+      "actual_relative_area_proxy": 1636.388427734375,
+      "actual_fully_open_count": 1292
+    },
+    {
+      "actual_source_age_frame": 451.0,
+      "source_actor_old_birth_eligible": 2850,
+      "actual_finite_material_seats": 2850,
+      "actual_open_leaf_count": 2843,
+      "actual_relative_area_proxy": 2475.359130859375,
+      "actual_fully_open_count": 2181
+    },
+    {
+      "actual_source_age_frame": 462.0,
+      "source_actor_old_birth_eligible": 2850,
+      "actual_finite_material_seats": 2850,
+      "actual_open_leaf_count": 2850,
+      "actual_relative_area_proxy": 2707.7431640625,
+      "actual_fully_open_count": 2491
+    },
+    {
+      "actual_source_age_frame": 472.0,
+      "source_actor_old_birth_eligible": 2850,
+      "actual_finite_material_seats": 2850,
+      "actual_open_leaf_count": 2850,
+      "actual_relative_area_proxy": 2827.38134765625,
+      "actual_fully_open_count": 2703
+    },
+    {
+      "actual_source_age_frame": 482.0,
+      "source_actor_old_birth_eligible": 2850,
+      "actual_finite_material_seats": 2850,
+      "actual_open_leaf_count": 2850,
+      "actual_relative_area_proxy": 2850.0,
+      "actual_fully_open_count": 2850
+    }
+  ],
+  "actual_old_early_material_holds": [
+    [
+      338.0,
+      1649,
+      "actual old host ray/radius"
+    ],
+    [
+      338.0,
+      2493,
+      "actual old host ray/radius"
+    ],
+    [
+      338.0,
+      2507,
+      "actual old host ray/radius"
+    ],
+    [
+      338.0,
+      1298,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1309,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1336,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1338,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1352,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1356,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1357,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1374,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1395,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1636,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      334,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      335,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1652,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1655,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1656,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1659,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1660,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1678,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1680,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1688,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      390,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1714,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      394,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1717,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1718,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1719,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1735,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1759,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1771,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1809,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1819,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      499,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1842,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      526,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1861,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1864,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1935,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1936,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1944,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1946,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1956,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1957,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1963,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2003,
+      "nonfinite old host section"
+    ],
+    [
+      362.0,
+      2032,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2034,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2228,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2248,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2268,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      930,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2299,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2303,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2310,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2320,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2321,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2322,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2323,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2326,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2327,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      977,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2346,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2347,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      980,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2350,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2351,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2395,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2421,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2432,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2434,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2435,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2458,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2469,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2479,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1112,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2499,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2500,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1125,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2510,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2511,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      1134,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2530,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2540,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2620,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2655,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2719,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2763,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2764,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2771,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2772,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2847,
+      "nonfinite old host section"
+    ],
+    [
+      362.0,
+      2848,
+      "nonfinite old host section"
+    ],
+    [
+      362.0,
+      2966,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2998,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      2999,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      3012,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      3068,
+      "actual old host ray/radius"
+    ],
+    [
+      362.0,
+      3069,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1312,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1316,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1317,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      38,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      39,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1340,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      43,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1343,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1344,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      46,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1346,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1347,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1354,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      54,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1358,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1359,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1361,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      59,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1363,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1376,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1380,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1381,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      88,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      89,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1398,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1401,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1402,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1415,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1417,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1431,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1487,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1509,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      210,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1520,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      214,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1523,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1524,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1529,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1533,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1534,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      244,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1556,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1557,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1569,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      258,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1570,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1571,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1574,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1575,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      314,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1629,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1630,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      318,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1632,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      324,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1639,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1642,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1645,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1646,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      337,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1654,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      340,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      344,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1661,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      349,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      352,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      353,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1670,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1671,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      358,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      359,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1683,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1684,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      369,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1690,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1691,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      373,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1694,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1697,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1698,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      392,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1716,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      396,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      397,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      399,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1723,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      404,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1727,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1728,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      417,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1741,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1742,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1743,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      425,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1751,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      429,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1754,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1755,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      434,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      435,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      439,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1766,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1773,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      448,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1775,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1778,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1779,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1780,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      455,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      456,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1786,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1785,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      460,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      461,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1789,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1790,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1792,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      470,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1798,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1799,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1802,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1803,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1805,
+      "nonfinite old host section"
+    ],
+    [
+      380.0,
+      1806,
+      "nonfinite old host section"
+    ],
+    [
+      380.0,
+      481,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1816,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1822,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1826,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1833,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      505,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1836,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      511,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      514,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1845,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1846,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      529,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1863,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      532,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      533,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1866,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      538,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1870,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1871,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1874,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1875,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      545,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1881,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1884,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1900,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1901,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1902,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1904,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1910,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1911,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1914,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1919,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1938,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1939,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1940,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      602,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1948,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1950,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      612,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1958,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      615,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      616,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      617,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1960,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1961,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1962,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1965,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      621,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1966,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1967,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      629,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1976,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1977,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1980,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1981,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1982,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1993,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      657,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      658,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2005,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      661,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2007,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2008,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2009,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      664,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      684,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2036,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      688,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      689,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2038,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2039,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2054,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      714,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2068,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2069,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      719,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2072,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2073,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2076,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2082,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2086,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      758,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2112,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      760,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2115,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2116,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2124,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2125,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2128,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2129,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2135,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      782,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2139,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2140,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2142,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2146,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2163,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2162,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      807,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2165,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2166,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2167,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2176,
+      "nonfinite old host section"
+    ],
+    [
+      380.0,
+      2196,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      841,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2199,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2200,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2205,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2209,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2230,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2231,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      875,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2235,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      881,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2242,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      884,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2244,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2245,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2246,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2251,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      892,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2254,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2255,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2256,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2261,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2262,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2271,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2272,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2275,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      933,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2301,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2305,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      941,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2309,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      946,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2312,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2313,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      949,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2317,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2318,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2325,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      958,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2329,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      961,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      962,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      963,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2330,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2331,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2332,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2333,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2336,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      981,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      982,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      983,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2353,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2354,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2355,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2356,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2358,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2373,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2385,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1023,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2397,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2398,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2401,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1031,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2404,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2405,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2424,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2425,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2428,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2429,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1058,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2437,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1061,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1062,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2440,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1067,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2444,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2445,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1070,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1071,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2448,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2449,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2450,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1073,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2452,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2453,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2454,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2460,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1081,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2462,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2463,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1091,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2472,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2475,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1099,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1101,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2482,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2483,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2485,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2486,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1114,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2502,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1120,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1121,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1122,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2503,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2504,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2505,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2506,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1127,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2513,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2515,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1136,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1139,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2525,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1144,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2534,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2535,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2542,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1157,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2544,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2545,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2551,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2552,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2555,
+      "nonfinite old host section"
+    ],
+    [
+      380.0,
+      2565,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2568,
+      "nonfinite old host section"
+    ],
+    [
+      380.0,
+      2569,
+      "nonfinite old host section"
+    ],
+    [
+      380.0,
+      2577,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2609,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1228,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2622,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1231,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2625,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2626,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2628,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2629,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2630,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2637,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2638,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1253,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2648,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1257,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2652,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2653,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1263,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2658,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2659,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      1266,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2662,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2720,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2721,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2754,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2755,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2756,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2757,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2765,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2766,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2767,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2773,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2774,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2776,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2777,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2778,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2790,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2791,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2792,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2793,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2800,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2801,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2824,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2825,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2826,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2834,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2835,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2836,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2848,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2849,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2850,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2852,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2853,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2880,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2881,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2882,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2883,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2895,
+      "nonfinite old host section"
+    ],
+    [
+      380.0,
+      2904,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2905,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2932,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2933,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2934,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2935,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2968,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2969,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2971,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2972,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2979,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      2980,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      3000,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      3001,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      3002,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      3003,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      3012,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      3013,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      3014,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      3026,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      3027,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      3028,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      3036,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      3037,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      3038,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      3070,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      3071,
+      "actual old host ray/radius"
+    ],
+    [
+      380.0,
+      3072,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      13,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1313,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1318,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      19,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1319,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1320,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1321,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1325,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1328,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1341,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1345,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      47,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1349,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      51,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      56,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      60,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1367,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      73,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1377,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1387,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1403,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1421,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1422,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      123,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1432,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1435,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1449,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      152,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1473,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1479,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1483,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1489,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1490,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1498,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1502,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      204,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1514,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1522,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1525,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      220,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1535,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1537,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1543,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1544,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      234,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1547,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1548,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      245,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      248,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1561,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1576,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1580,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      269,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1584,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1585,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1586,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      279,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1597,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1602,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1605,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1606,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1631,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      325,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1641,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      327,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      330,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      337,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      338,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      342,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      345,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      354,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      355,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1673,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1674,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1675,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1676,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1682,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1685,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      370,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      374,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1696,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1704,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1707,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1708,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      393,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      397,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      400,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1724,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1730,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1732,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1738,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1744,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1745,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1746,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1753,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      430,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1756,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1763,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1775,
+      "old host finite root probe"
+    ],
+    [
+      401.0,
+      452,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1785,
+      "old host finite root probe"
+    ],
+    [
+      401.0,
+      462,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      464,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1793,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      471,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      478,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1807,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1813,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1817,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      495,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1834,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      506,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1844,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1852,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      530,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      531,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      534,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      539,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1873,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      546,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1883,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      549,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1891,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      559,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1894,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1895,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1903,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      568,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      572,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      575,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1922,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1925,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1941,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      604,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1951,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      613,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      618,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      622,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      630,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1978,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      635,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      637,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      638,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1984,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1985,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1986,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      647,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1994,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1997,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1998,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      659,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2010,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2014,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2018,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2022,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2024,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2028,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2029,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2037,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      690,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2048,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      701,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      705,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2057,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2058,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2059,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2070,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2074,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2078,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2083,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2089,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      737,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2092,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2093,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      759,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2117,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      764,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2126,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2130,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2136,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      786,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2144,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2162,
+      "old host finite root probe"
+    ],
+    [
+      401.0,
+      808,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2168,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2172,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      817,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2179,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2180,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2204,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      847,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      851,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2210,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      854,
+      "nonfinite old host section"
+    ],
+    [
+      401.0,
+      2213,
+      "nonfinite old host section"
+    ],
+    [
+      401.0,
+      2214,
+      "nonfinite old host section"
+    ],
+    [
+      401.0,
+      2215,
+      "nonfinite old host section"
+    ],
+    [
+      401.0,
+      2232,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2236,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      885,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2252,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2263,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2264,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2265,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      908,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2273,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      911,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      914,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2278,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2279,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2286,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2289,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2290,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      934,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      943,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2314,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2319,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      956,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      959,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      960,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      964,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      967,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2337,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      979,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      982,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      984,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      985,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2360,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2366,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1002,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2377,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2388,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2391,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1024,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2400,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1027,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1032,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2407,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2411,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2414,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2415,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2427,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1052,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2428,
+      "old host finite root probe"
+    ],
+    [
+      401.0,
+      1060,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1064,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1068,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1079,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1082,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2465,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1086,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2466,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2468,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2474,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1095,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1100,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1102,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2487,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2491,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1115,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1119,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1123,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1129,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2523,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2526,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1142,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1145,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2536,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1158,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2546,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2553,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1167,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1173,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1177,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2570,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1181,
+      "nonfinite old host section"
+    ],
+    [
+      401.0,
+      2572,
+      "nonfinite old host section"
+    ],
+    [
+      401.0,
+      2573,
+      "nonfinite old host section"
+    ],
+    [
+      401.0,
+      2581,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2588,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2589,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2597,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2612,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2623,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2627,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1239,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2639,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1247,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2642,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2643,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1254,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2654,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      1264,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2669,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2670,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2671,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2680,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2681,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2682,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2687,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2697,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2698,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2706,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2707,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2710,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2711,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2712,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2722,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2733,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2734,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2735,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2736,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2758,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2766,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2767,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2774,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2779,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2780,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2785,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2786,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2794,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2802,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2803,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2806,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2807,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2808,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2809,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2810,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2811,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2820,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2827,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2837,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2838,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2844,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2845,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2846,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2850,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2851,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2854,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2855,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2856,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2857,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2861,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2862,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2867,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2868,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2869,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2883,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2884,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2895,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2896,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2906,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2907,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2911,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2912,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2924,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2928,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2934,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2935,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2945,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2946,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2970,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2973,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2974,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2975,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2981,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2984,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2990,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2991,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      2992,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3001,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3002,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3005,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3007,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3008,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3014,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3016,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3017,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3018,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3023,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3024,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3028,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3029,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3030,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3038,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3039,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3054,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3055,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3064,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3072,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3073,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3074,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3075,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3076,
+      "actual old host ray/radius"
+    ],
+    [
+      401.0,
+      3077,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1315,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      25,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1330,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      42,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      48,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      52,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      56,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      62,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      68,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      74,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1392,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      95,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1405,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1410,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      120,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1437,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1453,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1454,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1465,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1470,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      171,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1475,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1481,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      178,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      185,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1494,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1504,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      213,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      217,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1532,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      226,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1545,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      238,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1550,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1551,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1552,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      247,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1563,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      253,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      260,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      271,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      273,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1588,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1589,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      280,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      283,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1619,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      308,
+      "nonfinite old host section"
+    ],
+    [
+      425.0,
+      1621,
+      "nonfinite old host section"
+    ],
+    [
+      425.0,
+      1622,
+      "nonfinite old host section"
+    ],
+    [
+      425.0,
+      1623,
+      "nonfinite old host section"
+    ],
+    [
+      425.0,
+      317,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      321,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      326,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1644,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      332,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      338,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      342,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      346,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      354,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      357,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      362,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      371,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      376,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1709,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      393,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      397,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      401,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1726,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      407,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      419,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      428,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      432,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      438,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      442,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      447,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      450,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      453,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      459,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1785,
+      "old host finite root probe"
+    ],
+    [
+      425.0,
+      463,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      466,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      473,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      480,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      487,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      492,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      504,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      508,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      513,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      515,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      518,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      531,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      535,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      540,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      548,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      560,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1907,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      574,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      582,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1927,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1931,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      604,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      607,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      614,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      618,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      624,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1973,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      633,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      636,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1996,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      652,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      660,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2016,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2026,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      687,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2053,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2060,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      709,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2061,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2062,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2063,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      717,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      722,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      734,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2106,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      759,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      762,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      765,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      774,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      785,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      788,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2150,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2152,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      805,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2162,
+      "old host finite root probe"
+    ],
+    [
+      425.0,
+      810,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      818,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      821,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      844,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      852,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2223,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      873,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      878,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      883,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      886,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      890,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      895,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      900,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2266,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2274,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2277,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2281,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      926,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      927,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2293,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2294,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2295,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      935,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      939,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      943,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      951,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      956,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      960,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      964,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      968,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2339,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      979,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      982,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      985,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2368,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2376,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1010,
+      "nonfinite old host section"
+    ],
+    [
+      425.0,
+      1011,
+      "nonfinite old host section"
+    ],
+    [
+      425.0,
+      2380,
+      "nonfinite old host section"
+    ],
+    [
+      425.0,
+      2381,
+      "nonfinite old host section"
+    ],
+    [
+      425.0,
+      2382,
+      "nonfinite old host section"
+    ],
+    [
+      425.0,
+      2383,
+      "nonfinite old host section"
+    ],
+    [
+      425.0,
+      1018,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1026,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2403,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1034,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1037,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2419,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1050,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1054,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1060,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1064,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1072,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1075,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1080,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1084,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1088,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1094,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1115,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1119,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1123,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1129,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1133,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1138,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1141,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1146,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1156,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1159,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1165,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1168,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1169,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2558,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2559,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2560,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2561,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1182,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2599,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1212,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2605,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2606,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1219,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1222,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1230,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1233,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1236,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1240,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1245,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1249,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1256,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      1260,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2185,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2220,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2666,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2667,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2672,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2676,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2683,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2688,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2694,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2695,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2700,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2708,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2709,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2714,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2722,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2726,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2727,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2736,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2737,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2740,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2743,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2747,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2748,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2758,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2759,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2760,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2761,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2767,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2768,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2774,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2780,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2787,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2794,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2796,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2803,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2810,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2813,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2815,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2817,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2818,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2822,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2828,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2829,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2830,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2833,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2838,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2840,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2851,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2855,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2859,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2864,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2871,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2878,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2879,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2884,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2888,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2890,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2898,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2901,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2907,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2913,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2922,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2935,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2942,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2948,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2954,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2956,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2957,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2958,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2970,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2974,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2977,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2982,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2986,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2991,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2992,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2993,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      2995,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      3002,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      3006,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      3014,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      3020,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      3025,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      3029,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      3031,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      3038,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      3041,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      3044,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      3048,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      3051,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      3057,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      3059,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      3072,
+      "actual old host ray/radius"
+    ],
+    [
+      425.0,
+      3077,
+      "actual old host ray/radius"
+    ]
+  ],
+  "actual_source_mature_full_seam_exact": true,
+  "actual_archive_sha256": "9a644149ce0bba0ce02d9750440e7a761de3dedf8fa41d221c3af886c9078738",
+  "actual_archive_bytes": 3579596,
+  "actual_array_hashes": {
+    "source_age_frames": "3bd4b95303d0c064e2b6179c4c5889693545dd83c6dc2d43d91f76f55ac84eea",
+    "source_actor_ids": "e6d4976b22328dc8d3cf19c8e283806a9e8c024d5ca2dc8f3bc0fd8a0a45193c",
+    "source_actor_first_original": "71592bc23084857ba4aa35ee922bee5304cec555287ac1c38a6a685239a1b8b5",
+    "source_actor_parent_birth_original": "030fc8649879be22662baf2a3117f6bce1a50056ec6d7c005e5104e1221429b1",
+    "source_actor_axis": "b9f1f4e33a5d313e072bfaef1f10d9e267517c82296539faa0a0801876d87df0",
+    "source_actor_station": "b51dbceaba66e91f9af9d7e6d65593cce8750a776464a98298fee30b23266938",
+    "source_actor_donor_variants": "b1be143b54d4cd2b31e05dc09d6f11049e2df0e47339fbc930b4980ace711de2",
+    "visible_finite_material_seat": "4e9e3d69f069203b42a19d4a52666ac9eb42738c523706820f51f053008e58d7",
+    "prospective_development_fraction": "277d97facdc0a0d1887731a0e773846a083d97a142ffb958dd75dcf37509f813",
+    "actual_source_world_locations": "b5b17b3ab1a7b765f5bb999ba9324de15ebd611b59f7270e2f3728fa9ef2277f",
+    "actual_source_world_basis": "107bd1b5d1321e59225b8eab123cb8198c509727351f1bc2798da0115875e200",
+    "actual_source_radius_and_adaptive_petiole": "85caa3728b93b2024a9b78837c3827f9754d6d6f780381e34399f1042d825d00",
+    "actual_wood_ring_world": "fffd28dbcbae4609a6e4bd6013481b30a86e762a9d61063796bf6965b2258e29",
+    "actual_wood_ring_offsets": "c22a82f840330dfe55c323bd51f71cc183ece9c55d3e375fe9ca1eac069ca481",
+    "actual_wood_ring_shapes": "e6304ea9a247b5e2721fdf1fd3c269f29f07c95af5a30d52d3c96d2cdee56b58"
+  }
+}

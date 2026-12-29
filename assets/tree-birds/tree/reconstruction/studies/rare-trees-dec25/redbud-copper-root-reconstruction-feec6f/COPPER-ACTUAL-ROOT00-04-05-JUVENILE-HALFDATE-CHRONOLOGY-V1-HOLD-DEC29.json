@@ -1,0 +1,10 @@
+{
+  "actualExit": 124,
+  "actualResultFileExists": false,
+  "actualWallLimitSeconds": 15,
+  "kind": "Actual corrected Copper root00/04/05 original halfdate source strict contact envelope computation timeout, no final receipt",
+  "nativeStarted": false,
+  "priorEndpointQualificationPreserved": true,
+  "priorRoot01AndOtherChronologyHeld": true,
+  "sourceSHA256": "034cd95b783e7400b16b717dc93f19712a5d8a33c7a7e87ea6c9001d3c591682"
+}

@@ -1,0 +1,856 @@
+{
+  "actualContinuousSweptCollisionNotClaimed": true,
+  "actualPins": [
+    "2dd3f6d074163e2e1cf62afdfee2b18cd063b256e37f1573779051275c957bc4",
+    "e58e441c500774108a58c5b54a2e4bf8401228641a5f0c504a9f4e4d7e173e4e",
+    "1050d236f77d320b64bc0a0dd14c6bc737d11e3979ff746dff31c37b6834799d",
+    "8161de7c645f0f9003d50fbc0f4ca14159a95e81013a7a8285a278ec354c804c"
+  ],
+  "actualPriorStrictTimeoutSHA256": "5ced71d430e2f95faade416e4420020afaf34b526f5655cd5cc9b2b67ff0988a",
+  "actualRows": [
+    {
+      "actualFans": [
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9502664735207884,
+          "actualMinimumOrientationDot": 0.7618947950662102,
+          "actualOrientationHolds": 0,
+          "fan": 0
+        },
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9502582100436274,
+          "actualMinimumOrientationDot": 0.7618979633807097,
+          "actualOrientationHolds": 0,
+          "fan": 1
+        }
+      ],
+      "actualRootGrade": [
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 8.591711847180661e-11,
+          "newCapMaximumAboveGradeM": -0.0008000000195195522,
+          "oldCapMaximumAboveGradeM": 0.00378297352682896,
+          "root": "root/04"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 1.8602588696889355e-10,
+          "newCapMaximumAboveGradeM": -0.0008000000009687775,
+          "oldCapMaximumAboveGradeM": 0.00624604870310033,
+          "root": "root/05"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 1.10492309637715e-10,
+          "newCapMaximumAboveGradeM": -0.0007999999843217585,
+          "oldCapMaximumAboveGradeM": 0.001235186758110657,
+          "root": "root/00"
+        }
+      ],
+      "frame": 18.0,
+      "held": false
+    },
+    {
+      "actualFans": [
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9530790837849036,
+          "actualMinimumOrientationDot": 0.7835345070915206,
+          "actualOrientationHolds": 0,
+          "fan": 0
+        },
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9530625907592691,
+          "actualMinimumOrientationDot": 0.7835376230255423,
+          "actualOrientationHolds": 0,
+          "fan": 1
+        }
+      ],
+      "actualRootGrade": [
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 4.13857716326238e-10,
+          "newCapMaximumAboveGradeM": -0.0008060996924425288,
+          "oldCapMaximumAboveGradeM": 0.0037905457857166603,
+          "root": "root/04"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 8.104343951573917e-10,
+          "newCapMaximumAboveGradeM": -0.0008025924514169493,
+          "oldCapMaximumAboveGradeM": 0.006287726147367557,
+          "root": "root/05"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 3.739346948403166e-10,
+          "newCapMaximumAboveGradeM": -0.0008058507771296025,
+          "oldCapMaximumAboveGradeM": 0.0011654683078574418,
+          "root": "root/00"
+        }
+      ],
+      "frame": 18.5,
+      "held": false
+    },
+    {
+      "actualFans": [
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9556614566099753,
+          "actualMinimumOrientationDot": 0.8039067092021931,
+          "actualOrientationHolds": 0,
+          "fan": 0
+        },
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9556433222795188,
+          "actualMinimumOrientationDot": 0.8039096794026164,
+          "actualOrientationHolds": 0,
+          "fan": 1
+        }
+      ],
+      "actualRootGrade": [
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 4.805382827766103e-10,
+          "newCapMaximumAboveGradeM": -0.0008121992727668276,
+          "oldCapMaximumAboveGradeM": 0.003798118020787717,
+          "root": "root/04"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 6.227806232956407e-10,
+          "newCapMaximumAboveGradeM": -0.0008051848937546651,
+          "oldCapMaximumAboveGradeM": 0.0063294035997452395,
+          "root": "root/05"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 2.805857325996475e-10,
+          "newCapMaximumAboveGradeM": -0.0008117014534136178,
+          "oldCapMaximumAboveGradeM": 0.0010957499159203945,
+          "root": "root/00"
+        }
+      ],
+      "frame": 19.0,
+      "held": false
+    },
+    {
+      "actualFans": [
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9580253547172605,
+          "actualMinimumOrientationDot": 0.8229739162583436,
+          "actualOrientationHolds": 0,
+          "fan": 0
+        },
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9580055340487581,
+          "actualMinimumOrientationDot": 0.8229769794501581,
+          "actualOrientationHolds": 0,
+          "fan": 1
+        }
+      ],
+      "actualRootGrade": [
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 4.568932727815056e-10,
+          "newCapMaximumAboveGradeM": -0.0008182989437034187,
+          "oldCapMaximumAboveGradeM": 0.0038056905144924465,
+          "root": "root/04"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 6.679302191631847e-10,
+          "newCapMaximumAboveGradeM": -0.0008077774441924486,
+          "oldCapMaximumAboveGradeM": 0.006371081526099464,
+          "root": "root/05"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 3.236545460891943e-10,
+          "newCapMaximumAboveGradeM": -0.0008175521997803438,
+          "oldCapMaximumAboveGradeM": 0.0010260315703159583,
+          "root": "root/00"
+        }
+      ],
+      "frame": 19.5,
+      "held": false
+    },
+    {
+      "actualFans": [
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9601962941447153,
+          "actualMinimumOrientationDot": 0.8405777801478199,
+          "actualOrientationHolds": 0,
+          "fan": 0
+        },
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9601741078910374,
+          "actualMinimumOrientationDot": 0.8405806148124417,
+          "actualOrientationHolds": 0,
+          "fan": 1
+        }
+      ],
+      "actualRootGrade": [
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 4.4543920418513294e-10,
+          "newCapMaximumAboveGradeM": -0.0008240074380228584,
+          "oldCapMaximumAboveGradeM": 0.0038136537191530403,
+          "root": "root/04"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 5.542311939249478e-10,
+          "newCapMaximumAboveGradeM": -0.0008103698865301646,
+          "oldCapMaximumAboveGradeM": 0.006412758978477147,
+          "root": "root/05"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 2.7041035339722685e-10,
+          "newCapMaximumAboveGradeM": -0.0008229120152741438,
+          "oldCapMaximumAboveGradeM": 0.0009568040973767871,
+          "root": "root/00"
+        }
+      ],
+      "frame": 20.0,
+      "held": false
+    },
+    {
+      "actualFans": [
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9622080507643996,
+          "actualMinimumOrientationDot": 0.8569050841190723,
+          "actualOrientationHolds": 0,
+          "fan": 0
+        },
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9621862429370515,
+          "actualMinimumOrientationDot": 0.8569078134341453,
+          "actualOrientationHolds": 0,
+          "fan": 1
+        }
+      ],
+      "actualRootGrade": [
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 3.9001592688943376e-10,
+          "newCapMaximumAboveGradeM": -0.0008245661046633019,
+          "oldCapMaximumAboveGradeM": 0.0038267668679079518,
+          "root": "root/04"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 7.259366289515123e-10,
+          "newCapMaximumAboveGradeM": -0.0008129623369783363,
+          "oldCapMaximumAboveGradeM": 0.006454436422744373,
+          "root": "root/05"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 2.827115251971546e-10,
+          "newCapMaximumAboveGradeM": -0.0008270310179595993,
+          "oldCapMaximumAboveGradeM": 0.0008888173790382995,
+          "root": "root/00"
+        }
+      ],
+      "frame": 20.5,
+      "held": false
+    },
+    {
+      "actualFans": [
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9640749013762154,
+          "actualMinimumOrientationDot": 0.8719788478199325,
+          "actualOrientationHolds": 0,
+          "fan": 0
+        },
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9640481658416676,
+          "actualMinimumOrientationDot": 0.871981293682244,
+          "actualOrientationHolds": 0,
+          "fan": 1
+        }
+      ],
+      "actualRootGrade": [
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 4.121172361704062e-10,
+          "newCapMaximumAboveGradeM": -0.0008229284880523772,
+          "oldCapMaximumAboveGradeM": 0.003842076765575519,
+          "root": "root/04"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 6.493157734578647e-10,
+          "newCapMaximumAboveGradeM": -0.0008155547874265079,
+          "oldCapMaximumAboveGradeM": 0.006496114332672887,
+          "root": "root/05"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 3.5394268418920127e-10,
+          "newCapMaximumAboveGradeM": -0.0008252289048974584,
+          "oldCapMaximumAboveGradeM": 0.0008267518928627302,
+          "root": "root/00"
+        }
+      ],
+      "frame": 21.0,
+      "held": false
+    },
+    {
+      "actualFans": [
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.965816377262381,
+          "actualMinimumOrientationDot": 0.8856507675047953,
+          "actualOrientationHolds": 0,
+          "fan": 0
+        },
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9657885779603419,
+          "actualMinimumOrientationDot": 0.8856468892921735,
+          "actualOrientationHolds": 0,
+          "fan": 1
+        }
+      ],
+      "actualRootGrade": [
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 4.829106528721205e-10,
+          "newCapMaximumAboveGradeM": -0.0008212906787926513,
+          "oldCapMaximumAboveGradeM": 0.0038573861573999568,
+          "root": "root/04"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 5.641628384074615e-10,
+          "newCapMaximumAboveGradeM": -0.0008181472380794782,
+          "oldCapMaximumAboveGradeM": 0.006537792242396603,
+          "root": "root/05"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 2.928031584553681e-10,
+          "newCapMaximumAboveGradeM": -0.0008234268771173889,
+          "oldCapMaximumAboveGradeM": 0.0007646862631974286,
+          "root": "root/00"
+        }
+      ],
+      "frame": 21.5,
+      "held": false
+    },
+    {
+      "actualFans": [
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9674487661675322,
+          "actualMinimumOrientationDot": 0.8980097819910113,
+          "actualOrientationHolds": 0,
+          "fan": 0
+        },
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9674216184244441,
+          "actualMinimumOrientationDot": 0.898006318473412,
+          "actualOrientationHolds": 0,
+          "fan": 1
+        }
+      ],
+      "actualRootGrade": [
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 5.082063051636831e-10,
+          "newCapMaximumAboveGradeM": -0.0008196529128970388,
+          "oldCapMaximumAboveGradeM": 0.0038726963207675333,
+          "root": "root/04"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 6.164182712441874e-10,
+          "newCapMaximumAboveGradeM": -0.0008197603869304878,
+          "oldCapMaximumAboveGradeM": 0.006580449162883975,
+          "root": "root/05"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 2.798413545161693e-10,
+          "newCapMaximumAboveGradeM": -0.0008216247640552479,
+          "oldCapMaximumAboveGradeM": 0.0007026207188141984,
+          "root": "root/00"
+        }
+      ],
+      "frame": 22.0,
+      "held": false
+    },
+    {
+      "actualFans": [
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.968988846010093,
+          "actualMinimumOrientationDot": 0.9093307653944158,
+          "actualOrientationHolds": 0,
+          "fan": 0
+        },
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9689624236810702,
+          "actualMinimumOrientationDot": 0.9093277392022738,
+          "actualOrientationHolds": 0,
+          "fan": 1
+        }
+      ],
+      "actualRootGrade": [
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 4.138384760744851e-10,
+          "newCapMaximumAboveGradeM": -0.0008180152263932013,
+          "oldCapMaximumAboveGradeM": 0.0038880057062514045,
+          "root": "root/04"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 7.336059910587056e-10,
+          "newCapMaximumAboveGradeM": -0.0008212553744628454,
+          "oldCapMaximumAboveGradeM": 0.006623224128274677,
+          "root": "root/05"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 2.0485306745192389e-10,
+          "newCapMaximumAboveGradeM": -0.0008198227360754549,
+          "oldCapMaximumAboveGradeM": 0.0006405550893486202,
+          "root": "root/00"
+        }
+      ],
+      "frame": 22.5,
+      "held": false
+    },
+    {
+      "actualFans": [
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9704603138091209,
+          "actualMinimumOrientationDot": 0.9196656735803529,
+          "actualOrientationHolds": 0,
+          "fan": 0
+        },
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.970430563957228,
+          "actualMinimumOrientationDot": 0.9196630645480675,
+          "actualOrientationHolds": 0,
+          "fan": 1
+        }
+      ],
+      "actualRootGrade": [
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 3.4714283444342575e-10,
+          "newCapMaximumAboveGradeM": -0.0008163774151974262,
+          "oldCapMaximumAboveGradeM": 0.003903315332842535,
+          "root": "root/04"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 5.43127660034004e-10,
+          "newCapMaximumAboveGradeM": -0.0008227503619952029,
+          "oldCapMaximumAboveGradeM": 0.006665999093665379,
+          "root": "root/05"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 2.776759100431292e-10,
+          "newCapMaximumAboveGradeM": -0.0008180206626759559,
+          "oldCapMaximumAboveGradeM": 0.0005784894761989176,
+          "root": "root/00"
+        }
+      ],
+      "frame": 23.0,
+      "held": false
+    },
+    {
+      "actualFans": [
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9718566396233457,
+          "actualMinimumOrientationDot": 0.9290716259557142,
+          "actualOrientationHolds": 0,
+          "fan": 0
+        },
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9718317134126028,
+          "actualMinimumOrientationDot": 0.9290693399467277,
+          "actualOrientationHolds": 0,
+          "fan": 1
+        }
+      ],
+      "actualRootGrade": [
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 4.051295416761941e-10,
+          "newCapMaximumAboveGradeM": -0.0008147396802351411,
+          "oldCapMaximumAboveGradeM": 0.003918624999615497,
+          "root": "root/04"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 7.510066787203007e-10,
+          "newCapMaximumAboveGradeM": -0.0008242453576380162,
+          "oldCapMaximumAboveGradeM": 0.006708774050945625,
+          "root": "root/05"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 2.657365573248416e-10,
+          "newCapMaximumAboveGradeM": -0.0008162185890787629,
+          "oldCapMaximumAboveGradeM": 0.000516423863246909,
+          "root": "root/00"
+        }
+      ],
+      "frame": 23.5,
+      "held": false
+    },
+    {
+      "actualFans": [
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9732081632477968,
+          "actualMinimumOrientationDot": 0.9376058522264241,
+          "actualOrientationHolds": 0,
+          "fan": 0
+        },
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9731796625683065,
+          "actualMinimumOrientationDot": 0.9376039078256869,
+          "actualOrientationHolds": 0,
+          "fan": 1
+        }
+      ],
+      "actualRootGrade": [
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 4.196037319686985e-10,
+          "newCapMaximumAboveGradeM": -0.0008131019525853544,
+          "oldCapMaximumAboveGradeM": 0.003933934891906604,
+          "root": "root/04"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 5.959578444885566e-10,
+          "newCapMaximumAboveGradeM": -0.0008257404534752399,
+          "oldCapMaximumAboveGradeM": 0.006751549955769357,
+          "root": "root/05"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 2.597602773071056e-10,
+          "newCapMaximumAboveGradeM": -0.0008144164726408027,
+          "oldCapMaximumAboveGradeM": 0.0004543583222394981,
+          "root": "root/00"
+        }
+      ],
+      "frame": 24.0,
+      "held": false
+    },
+    {
+      "actualFans": [
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9745104767271244,
+          "actualMinimumOrientationDot": 0.9453289564448095,
+          "actualOrientationHolds": 0,
+          "fan": 0
+        },
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9744806057624567,
+          "actualMinimumOrientationDot": 0.9453272604155942,
+          "actualOrientationHolds": 0,
+          "fan": 1
+        }
+      ],
+      "actualRootGrade": [
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 4.9932397105934e-10,
+          "newCapMaximumAboveGradeM": -0.0008114641487020776,
+          "oldCapMaximumAboveGradeM": 0.003949244278354593,
+          "root": "root/04"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 5.857044274495266e-10,
+          "newCapMaximumAboveGradeM": -0.0008272354819694733,
+          "oldCapMaximumAboveGradeM": 0.006794323948875609,
+          "root": "root/05"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 3.116407197405191e-10,
+          "newCapMaximumAboveGradeM": -0.0008126144843257067,
+          "oldCapMaximumAboveGradeM": 0.00039229268221305333,
+          "root": "root/00"
+        }
+      ],
+      "frame": 24.5,
+      "held": false
+    },
+    {
+      "actualFans": [
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9757782776566106,
+          "actualMinimumOrientationDot": 0.9522954037891476,
+          "actualOrientationHolds": 0,
+          "fan": 0
+        },
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9757503619507506,
+          "actualMinimumOrientationDot": 0.9522939546308752,
+          "actualOrientationHolds": 0,
+          "fan": 1
+        }
+      ],
+      "actualRootGrade": [
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 4.2156815321589547e-10,
+          "newCapMaximumAboveGradeM": -0.0008098265301551145,
+          "oldCapMaximumAboveGradeM": 0.003964554177958198,
+          "root": "root/04"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 7.841590439049834e-10,
+          "newCapMaximumAboveGradeM": -0.0008235706044666679,
+          "oldCapMaximumAboveGradeM": 0.0068422587793014735,
+          "root": "root/05"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 2.5146275296414333e-10,
+          "newCapMaximumAboveGradeM": -0.0008108123680874653,
+          "oldCapMaximumAboveGradeM": 0.0003302271410059236,
+          "root": "root/00"
+        }
+      ],
+      "frame": 25.0,
+      "held": false
+    },
+    {
+      "actualFans": [
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9770159782623716,
+          "actualMinimumOrientationDot": 0.9585639720581345,
+          "actualOrientationHolds": 0,
+          "fan": 0
+        },
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9769921642130476,
+          "actualMinimumOrientationDot": 0.9585627327615381,
+          "actualOrientationHolds": 0,
+          "fan": 1
+        }
+      ],
+      "actualRootGrade": [
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 5.558885806094399e-10,
+          "newCapMaximumAboveGradeM": -0.0008081886787775076,
+          "oldCapMaximumAboveGradeM": 0.00397986384473116,
+          "root": "root/04"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 6.841370850906026e-10,
+          "newCapMaximumAboveGradeM": -0.0008196421401853631,
+          "oldCapMaximumAboveGradeM": 0.006890457662167125,
+          "root": "root/05"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 3.127642229407146e-10,
+          "newCapMaximumAboveGradeM": -0.0008090102942905534,
+          "oldCapMaximumAboveGradeM": 0.0002681615573574644,
+          "root": "root/00"
+        }
+      ],
+      "frame": 25.5,
+      "held": false
+    },
+    {
+      "actualFans": [
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9782294812479472,
+          "actualMinimumOrientationDot": 0.9641845309353448,
+          "actualOrientationHolds": 0,
+          "fan": 0
+        },
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9782061617910885,
+          "actualMinimumOrientationDot": 0.9641834914143935,
+          "actualOrientationHolds": 0,
+          "fan": 1
+        }
+      ],
+      "actualRootGrade": [
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 4.2730241220367837e-10,
+          "newCapMaximumAboveGradeM": -0.0008065509913095525,
+          "oldCapMaximumAboveGradeM": 0.003995173464009793,
+          "root": "root/04"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 6.656874743278529e-10,
+          "newCapMaximumAboveGradeM": -0.0008157137612209056,
+          "oldCapMaximumAboveGradeM": 0.006938656576131251,
+          "root": "root/05"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 2.714208237504512e-10,
+          "newCapMaximumAboveGradeM": -0.000807208263334409,
+          "oldCapMaximumAboveGradeM": 0.0002060959163163224,
+          "root": "root/00"
+        }
+      ],
+      "frame": 26.0,
+      "held": false
+    },
+    {
+      "actualFans": [
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9794238992047403,
+          "actualMinimumOrientationDot": 0.9692120300071925,
+          "actualOrientationHolds": 0,
+          "fan": 0
+        },
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9794031643448599,
+          "actualMinimumOrientationDot": 0.969211148374434,
+          "actualOrientationHolds": 0,
+          "fan": 1
+        }
+      ],
+      "actualRootGrade": [
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 4.813510627414697e-10,
+          "newCapMaximumAboveGradeM": -0.000804913216165436,
+          "oldCapMaximumAboveGradeM": 0.004010483170964586,
+          "root": "root/04"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 6.77758155587932e-10,
+          "newCapMaximumAboveGradeM": -0.0008117852352302402,
+          "oldCapMaximumAboveGradeM": 0.006986855055044976,
+          "root": "root/05"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 3.0609538959492505e-10,
+          "newCapMaximumAboveGradeM": -0.0008054061470961677,
+          "oldCapMaximumAboveGradeM": 0.00014403037510919258,
+          "root": "root/00"
+        }
+      ],
+      "frame": 26.5,
+      "held": false
+    },
+    {
+      "actualFans": [
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9805967302713734,
+          "actualMinimumOrientationDot": 0.9736931358617802,
+          "actualOrientationHolds": 0,
+          "fan": 0
+        },
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9805807528747462,
+          "actualMinimumOrientationDot": 0.9736924057929288,
+          "actualOrientationHolds": 0,
+          "fan": 1
+        }
+      ],
+      "actualRootGrade": [
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 4.0999339080000086e-10,
+          "newCapMaximumAboveGradeM": -0.0008032754195946572,
+          "oldCapMaximumAboveGradeM": 0.004025792550100077,
+          "root": "root/04"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 7.469139503939182e-10,
+          "newCapMaximumAboveGradeM": -0.0008078568301754649,
+          "oldCapMaximumAboveGradeM": 0.007035052947361523,
+          "root": "root/05"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 3.5345357283361745e-10,
+          "newCapMaximumAboveGradeM": -0.0008036039997247012,
+          "oldCapMaximumAboveGradeM": 8.196476317188128e-05,
+          "root": "root/00"
+        }
+      ],
+      "frame": 27.0,
+      "held": false
+    },
+    {
+      "actualFans": [
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9812982135175737,
+          "actualMinimumOrientationDot": 0.9776733441661005,
+          "actualOrientationHolds": 0,
+          "fan": 0
+        },
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9812608678657693,
+          "actualMinimumOrientationDot": 0.9776727450668422,
+          "actualOrientationHolds": 0,
+          "fan": 1
+        }
+      ],
+      "actualRootGrade": [
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 4.853335910243173e-10,
+          "newCapMaximumAboveGradeM": -0.0008016377175017058,
+          "oldCapMaximumAboveGradeM": 0.004041102416834349,
+          "root": "root/04"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 8.055543987937896e-10,
+          "newCapMaximumAboveGradeM": -0.0008039283646527444,
+          "oldCapMaximumAboveGradeM": 0.007083251365807303,
+          "root": "root/05"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 3.6951769855769756e-10,
+          "newCapMaximumAboveGradeM": -0.0008018019997020628,
+          "oldCapMaximumAboveGradeM": 1.9899193060639937e-05,
+          "root": "root/00"
+        }
+      ],
+      "frame": 27.5,
+      "held": false
+    },
+    {
+      "actualFans": [
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.981504487220946,
+          "actualMinimumOrientationDot": 0.9811957100880636,
+          "actualOrientationHolds": 0,
+          "fan": 0
+        },
+        {
+          "actualChangedActiveOriginalTriangles": 4626,
+          "actualMinimumAreaRatio": 0.9814966421958164,
+          "actualMinimumOrientationDot": 0.9811952202381876,
+          "actualOrientationHolds": 0,
+          "fan": 1
+        }
+      ],
+      "actualRootGrade": [
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 1.0169785933517028e-10,
+          "newCapMaximumAboveGradeM": -0.000799999989851919,
+          "oldCapMaximumAboveGradeM": 0.004056412076294812,
+          "root": "root/04"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 7.416544938951275e-11,
+          "newCapMaximumAboveGradeM": -0.0007999999856882869,
+          "oldCapMaximumAboveGradeM": 0.007131450279771429,
+          "root": "root/05"
+        },
+        {
+          "actualMaximumCrossSectionRadiusDifferenceM": 8.100539987052069e-11,
+          "newCapMaximumAboveGradeM": -0.0007999999687459184,
+          "oldCapMaximumAboveGradeM": -4.2166433428586806e-05,
+          "root": "root/00"
+        }
+      ],
+      "frame": 28.0,
+      "held": false
+    }
+  ],
+  "actualStrictHalfdateCollisionHeld": true,
+  "kind": "Actual original f18\u201328 source interpolation 21 halfdates of root00/04/05 grade and active face orientation only; strict halfdate collision envelope held at 15s, no native.",
+  "nativeStarted": false,
+  "priorRoot01AndOtherChronologyHoldsUnchanged": true
+}

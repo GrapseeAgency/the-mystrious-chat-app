@@ -1,0 +1,20 @@
+{
+  "scope": "Fresh connected actual original provisional Jac lower 585/587/589 branch collars on already qualified583 source. All exact surviving original and prior refined583 vertices immutable. V2 orientation-aware line search of 12mm seam neighborhood refinement with cumulative movement max1.5mm, true closed union fillet candidate; global/changed strict contact audit pending, no optic/lifecycle/branch other junction claim.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-lower-living-branch-cohort-v1/jac-actual-lower-living-branch-cohort.npz": "c60ee5df74d794c6d7fba7b635d3b48677c55d1d5ac530b8a5b7b4e5776d3fa7",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-lower-living-branch-cohort-v1/jac-actual-lower-living-branch-cohort-receipt.json": "85e18b7af8defca7c268d0f4f21be13a9671e5fc0700cc1d2b255acbf081a465"
+  },
+  "actual_source_closed_collar_candidate": true,
+  "actual_old_exterior_vertices_exact_retained": 4789,
+  "actual_new_union_intersection_vertices": 74,
+  "actual_new_editable_vertices": 407,
+  "actual_accepted_local_line_search_steps": 1112,
+  "actual_vertices": 5325,
+  "actual_triangles": 10646,
+  "actual_changed_triangle_count": 1118,
+  "actual_max_displacement_m": 0.0015000000000000876,
+  "actual_min_triangle_area_m2": 2.4353576654531007e-08,
+  "actual_min_original_local_triangle_normal_dot": 0.7205317602358774,
+  "actual_archive_sha256": "5727f0bf01cde0393203afe713a2f6833fcbc7fb280e048f339914d1da9f66d1",
+  "actual_archive_bytes": 100212
+}

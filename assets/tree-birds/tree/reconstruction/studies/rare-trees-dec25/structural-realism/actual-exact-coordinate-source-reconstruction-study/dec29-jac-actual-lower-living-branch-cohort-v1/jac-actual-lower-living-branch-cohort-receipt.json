@@ -1,0 +1,443 @@
+{
+  "scope": "Provisional Jac actual original lower branch closed candidate apertures, exact old prior qualified583 smooth source and actual child coordinates preserved except actual enclosed interior old vertices. Newly inserted seams exact intersection-line points. Strict changed local triangle contacts and close collar sculpt, continuity/native/art held; original raw source intact.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-branch583-local-collar-v1/actual-jac-branch583-local-collar.npz": "8596314d7a1a546f8641b3e030ffa0e0a0475fba822b3f5ecec33203b73fde81",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-branch583-local-collar-contacts-v1/actual-jac-branch583-local-collar-contact-receipt.json": "3c8e10021fb617ae16c6021c8d4b2b020cc611fd4a58e57947e41d9e73aec96c",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-static-canopy-seasonal-v3/fresh-jac-mature-static-canopy-seasonal-source.npz": "5a66fdd6077f9d450cd1822ebb696dd606e4640fb386d7162f9f9ef002d96c5c"
+  },
+  "actual_closed_source_candidates": 3,
+  "actual_rows": [
+    {
+      "actual_seam_count": 24,
+      "actual_parent_retained": 4465,
+      "actual_child_retained": 99,
+      "actual_parent_removed_interior": 0,
+      "actual_child_removed_interior": 44,
+      "actual_topology": {
+        "open": 0,
+        "nonmanifold": 0,
+        "imbalance": 0,
+        "euler": 2,
+        "min_area": 5.656028171803157e-08,
+        "signed_volume": 0.36227660396160716
+      },
+      "actual_replaced_faces": [
+        [
+          0,
+          28,
+          20
+        ],
+        [
+          0,
+          31,
+          8
+        ],
+        [
+          4465,
+          66,
+          1
+        ],
+        [
+          4465,
+          67,
+          2
+        ],
+        [
+          4465,
+          68,
+          1
+        ],
+        [
+          4465,
+          69,
+          3
+        ],
+        [
+          4465,
+          70,
+          1
+        ],
+        [
+          4465,
+          71,
+          2
+        ],
+        [
+          4465,
+          72,
+          1
+        ],
+        [
+          4465,
+          73,
+          2
+        ],
+        [
+          4465,
+          74,
+          1
+        ],
+        [
+          4465,
+          75,
+          2
+        ],
+        [
+          4465,
+          76,
+          1
+        ],
+        [
+          4465,
+          77,
+          2
+        ],
+        [
+          4465,
+          78,
+          1
+        ],
+        [
+          4465,
+          79,
+          2
+        ],
+        [
+          4465,
+          80,
+          1
+        ],
+        [
+          4465,
+          81,
+          2
+        ],
+        [
+          4465,
+          82,
+          1
+        ],
+        [
+          4465,
+          83,
+          2
+        ],
+        [
+          4465,
+          84,
+          2
+        ],
+        [
+          4465,
+          85,
+          2
+        ],
+        [
+          4465,
+          86,
+          1
+        ],
+        [
+          4465,
+          87,
+          2
+        ]
+      ],
+      "actual_child_axis": 585
+    },
+    {
+      "actual_seam_count": 24,
+      "actual_parent_retained": 4588,
+      "actual_child_retained": 110,
+      "actual_parent_removed_interior": 0,
+      "actual_child_removed_interior": 33,
+      "actual_topology": {
+        "open": 0,
+        "nonmanifold": 0,
+        "imbalance": 0,
+        "euler": 2,
+        "min_area": 4.752213133928068e-08,
+        "signed_volume": 0.36249512499427866
+      },
+      "actual_replaced_faces": [
+        [
+          0,
+          86,
+          17
+        ],
+        [
+          0,
+          87,
+          11
+        ],
+        [
+          4588,
+          44,
+          1
+        ],
+        [
+          4588,
+          45,
+          2
+        ],
+        [
+          4588,
+          46,
+          1
+        ],
+        [
+          4588,
+          47,
+          2
+        ],
+        [
+          4588,
+          48,
+          1
+        ],
+        [
+          4588,
+          49,
+          2
+        ],
+        [
+          4588,
+          50,
+          1
+        ],
+        [
+          4588,
+          51,
+          3
+        ],
+        [
+          4588,
+          52,
+          1
+        ],
+        [
+          4588,
+          53,
+          2
+        ],
+        [
+          4588,
+          54,
+          1
+        ],
+        [
+          4588,
+          55,
+          2
+        ],
+        [
+          4588,
+          56,
+          1
+        ],
+        [
+          4588,
+          57,
+          2
+        ],
+        [
+          4588,
+          58,
+          1
+        ],
+        [
+          4588,
+          59,
+          3
+        ],
+        [
+          4588,
+          60,
+          1
+        ],
+        [
+          4588,
+          61,
+          2
+        ],
+        [
+          4588,
+          62,
+          1
+        ],
+        [
+          4588,
+          63,
+          2
+        ],
+        [
+          4588,
+          64,
+          1
+        ],
+        [
+          4588,
+          65,
+          2
+        ]
+      ],
+      "actual_child_axis": 587
+    },
+    {
+      "actual_seam_count": 26,
+      "actual_parent_retained": 4722,
+      "actual_child_retained": 115,
+      "actual_parent_removed_interior": 0,
+      "actual_child_removed_interior": 28,
+      "actual_topology": {
+        "open": 0,
+        "nonmanifold": 0,
+        "imbalance": 0,
+        "euler": 2,
+        "min_area": 3.9268096159800986e-08,
+        "signed_volume": 0.3627321510756171
+      },
+      "actual_replaced_faces": [
+        [
+          0,
+          116,
+          10
+        ],
+        [
+          0,
+          119,
+          20
+        ],
+        [
+          4722,
+          32,
+          1
+        ],
+        [
+          4722,
+          33,
+          1
+        ],
+        [
+          4722,
+          34,
+          1
+        ],
+        [
+          4722,
+          35,
+          3
+        ],
+        [
+          4722,
+          36,
+          1
+        ],
+        [
+          4722,
+          37,
+          2
+        ],
+        [
+          4722,
+          38,
+          1
+        ],
+        [
+          4722,
+          39,
+          2
+        ],
+        [
+          4722,
+          40,
+          1
+        ],
+        [
+          4722,
+          41,
+          2
+        ],
+        [
+          4722,
+          43,
+          1
+        ],
+        [
+          4722,
+          44,
+          1
+        ],
+        [
+          4722,
+          45,
+          2
+        ],
+        [
+          4722,
+          46,
+          1
+        ],
+        [
+          4722,
+          47,
+          2
+        ],
+        [
+          4722,
+          48,
+          1
+        ],
+        [
+          4722,
+          49,
+          2
+        ],
+        [
+          4722,
+          50,
+          2
+        ],
+        [
+          4722,
+          51,
+          2
+        ],
+        [
+          4722,
+          52,
+          1
+        ],
+        [
+          4722,
+          53,
+          2
+        ],
+        [
+          4722,
+          54,
+          2
+        ],
+        [
+          4722,
+          55,
+          2
+        ],
+        [
+          4722,
+          64,
+          2
+        ]
+      ],
+      "actual_child_axis": 589
+    }
+  ],
+  "actual_holds": [
+    [
+      591,
+      "actual local intersection not single edge-to-edge path"
+    ]
+  ],
+  "actual_archive_sha256": "c60ee5df74d794c6d7fba7b635d3b48677c55d1d5ac530b8a5b7b4e5776d3fa7",
+  "actual_archive_bytes": 241246
+}

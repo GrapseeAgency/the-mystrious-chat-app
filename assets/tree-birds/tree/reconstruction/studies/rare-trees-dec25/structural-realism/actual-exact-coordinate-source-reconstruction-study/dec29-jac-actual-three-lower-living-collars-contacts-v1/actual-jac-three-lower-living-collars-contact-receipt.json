@@ -1,0 +1,65 @@
+{
+  "scope": "Strict all three new connected original lower lateral collar changed triangles; exact old original and prior583 qualified collar preserved. Actual other original axes both triangulations and true leaf socket exclusion; global distal and continuous contacts and optic held.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-three-lower-living-collars-v1/actual-jac-three-lower-living-collars.npz": "5727f0bf01cde0393203afe713a2f6833fcbc7fb280e048f339914d1da9f66d1",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-three-lower-living-collars-v1/actual-jac-three-lower-living-collars-receipt.json": "ef04a72f30110c76558d5f489096fd74178427eea72033c956a7902894e13485",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-jac-fresh-mature-static-canopy-seasonal-v3/fresh-jac-mature-static-canopy-seasonal-source.npz": "5a66fdd6077f9d450cd1822ebb696dd606e4640fb386d7162f9f9ef002d96c5c",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-jac-actual-lower-living-branch-cohort-v1/jac-actual-lower-living-branch-cohort.npz": "c60ee5df74d794c6d7fba7b635d3b48677c55d1d5ac530b8a5b7b4e5776d3fa7",
+    "structural-realism/native-upper-cambium-source-study/native_changed_triangle_collision_kernel.py": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8"
+  },
+  "actual_changed_triangle_count": 1118,
+  "actual_self_broad_pairs": 41456,
+  "actual_nonincident_strict_self_contacts": 0,
+  "actual_first_self_pairs": [],
+  "actual_other_axes_rows": [
+    {
+      "actual_new_collar_axis": 585,
+      "fan": 0,
+      "actual_changed_triangles": 363,
+      "actual_old_parent_and_child_leaf_sockets_in_scope": 0,
+      "actual_other_original_axes_culled": 791,
+      "actual_other_source_rows": []
+    },
+    {
+      "actual_new_collar_axis": 585,
+      "fan": 1,
+      "actual_changed_triangles": 363,
+      "actual_old_parent_and_child_leaf_sockets_in_scope": 0,
+      "actual_other_original_axes_culled": 791,
+      "actual_other_source_rows": []
+    },
+    {
+      "actual_new_collar_axis": 587,
+      "fan": 0,
+      "actual_changed_triangles": 363,
+      "actual_old_parent_and_child_leaf_sockets_in_scope": 0,
+      "actual_other_original_axes_culled": 791,
+      "actual_other_source_rows": []
+    },
+    {
+      "actual_new_collar_axis": 587,
+      "fan": 1,
+      "actual_changed_triangles": 363,
+      "actual_old_parent_and_child_leaf_sockets_in_scope": 0,
+      "actual_other_original_axes_culled": 791,
+      "actual_other_source_rows": []
+    },
+    {
+      "actual_new_collar_axis": 589,
+      "fan": 0,
+      "actual_changed_triangles": 392,
+      "actual_old_parent_and_child_leaf_sockets_in_scope": 0,
+      "actual_other_original_axes_culled": 791,
+      "actual_other_source_rows": []
+    },
+    {
+      "actual_new_collar_axis": 589,
+      "fan": 1,
+      "actual_changed_triangles": 392,
+      "actual_old_parent_and_child_leaf_sockets_in_scope": 0,
+      "actual_other_original_axes_culled": 791,
+      "actual_other_source_rows": []
+    }
+  ],
+  "actual_local_collar_contacts_pass": true
+}
