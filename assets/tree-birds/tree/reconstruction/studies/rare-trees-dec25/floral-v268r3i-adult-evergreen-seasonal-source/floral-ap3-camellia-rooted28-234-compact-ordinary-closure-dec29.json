@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "bytes": 7642,
+      "path": "floral_ap3_camellia_rooted28_234_compact_dec29.py",
+      "sha256": "d836b7f796229d57ade7513db3d417009e3b418503285aca36b65f9221679299"
+    },
+    {
+      "bytes": 104715,
+      "path": "floral-ap3-camellia-rooted28-234-compact-dec29-proof.json",
+      "sha256": "76b2a0b6cbf78fe3cd1045e1b14c5138c7e11dbdff2522a6285acf37f36ad430"
+    },
+    {
+      "bytes": 947,
+      "path": "floral-ap3-camellia-crown-remaining-juvenile18-source-closure-dec29.json",
+      "sha256": "41212fc0a8184dda0575bce447fa524e176b6540329471cfcfb8c125efc98e3c"
+    },
+    {
+      "bytes": 1141,
+      "path": "floral-ap3-camellia-rooted28-225-compact-ordinary-closure-dec29.json",
+      "sha256": "01192db09c1b1812ff702491bb232bd6756c024984a56e9caef8f119220191dc"
+    }
+  ],
+  "scope": "Compact exact root28/234 source geometry, 291 original blades; prior225 raw64 unchanged, actual original nine physical young donors (including three evergreen terminal multi-leaf sprays); ten original held source geometry preserved, remaining75 visible original actors. Material recipe regenerates entire ordinary JSON in memory without large transfer. No native or whole crown acceptance."
+}

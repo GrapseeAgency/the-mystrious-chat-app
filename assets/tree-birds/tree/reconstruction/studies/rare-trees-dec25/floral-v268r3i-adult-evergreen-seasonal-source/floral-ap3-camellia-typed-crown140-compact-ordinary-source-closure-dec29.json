@@ -1,0 +1,45 @@
+{
+  "files": [
+    {
+      "bytes": 2987,
+      "path": "floral_ap3_camellia_typed_crown140_compact_exact_dec29.py",
+      "sha256": "ea987f14752dd923bf32c961a97c77c9b7ff0c0824764b60d16ddb39b772cdef"
+    },
+    {
+      "bytes": 31117,
+      "path": "floral-ap3-camellia-typed-crown140-compact-exact-dec29-proof.json",
+      "sha256": "55a386d892760598cf541eab5aabe22bee7f379bbfcba360253889fc2bd99188"
+    },
+    {
+      "bytes": 2759,
+      "path": "floral_ap3_camellia_typed_crown140_compact_material_dec29.py",
+      "sha256": "4540f3f9e58147ba34be7f7f438f94a73d60d7eae1f6558ef108bf7a7fa8cd68"
+    },
+    {
+      "bytes": 194395,
+      "path": "floral-ap3-camellia-typed-crown140-compact-material-dec29-proof.json",
+      "sha256": "270fcf475a445d23b776bb8209246dcbd6794e985daf8552469b7c19158fa5c2"
+    },
+    {
+      "bytes": 1184,
+      "path": "floral-ap3-camellia-typed-crown140-and-core-pioneer-original-holds-dec29.json",
+      "sha256": "43e621c24c0f30cbf6a288fd7e90379bfe4e1d97c1ece2d09afc502c3fc56791"
+    },
+    {
+      "bytes": 3097,
+      "path": "floral_ap3_camellia_typed_crown140_native_donor_material_dec29.py",
+      "sha256": "e6410ef9274b501f657ae3333b45e2e2030b094c76246b3f94523c2be5be8e05"
+    },
+    {
+      "bytes": 3262,
+      "path": "floral_ap3_camellia_typed_core_pioneer_group1_dec29.py",
+      "sha256": "0646101fc3577689a922fd28da149c7fa9d54f949dd341e07e2afd31f4cf8189"
+    },
+    {
+      "bytes": 3880,
+      "path": "audit_floral_ap3_camellia_typed_core_pioneer_group1_dec29.py",
+      "sha256": "c1baa76e336f6ae65b83728064c1a88a62edf32bec191c1671d6731c2194b683"
+    }
+  ],
+  "scope": "Distinct compact ordinary exact source reconstruction of qualified rooted28/140, all original donor world/face hashes and six new material field rows; previous 134 material rows exact. Original nested timeouts retained. No binary transfer/native acceptance."
+}

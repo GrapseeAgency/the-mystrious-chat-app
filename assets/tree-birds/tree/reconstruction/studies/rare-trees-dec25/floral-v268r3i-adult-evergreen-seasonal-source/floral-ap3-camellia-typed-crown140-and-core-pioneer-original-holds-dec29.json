@@ -1,0 +1,25 @@
+{
+  "attempts": [
+    {
+      "audit_sha256": null,
+      "complete_receipt_exists": false,
+      "exit": 124,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "floral-ap3-camellia-typed-crown140-native-donor-material-dec29",
+      "source_sha256": "e6410ef9274b501f657ae3333b45e2e2030b094c76246b3f94523c2be5be8e05",
+      "timeout_seconds": 150
+    },
+    {
+      "audit_sha256": "c1baa76e336f6ae65b83728064c1a88a62edf32bec191c1671d6731c2194b683",
+      "complete_receipt_exists": false,
+      "exit": 124,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "floral-ap3-camellia-typed-core-pioneer-group1-dec29",
+      "source_sha256": "0646101fc3577689a922fd28da149c7fa9d54f949dd341e07e2afd31f4cf8189",
+      "timeout_seconds": 150
+    }
+  ],
+  "scope": "Both original nested source operations held independently at unchanged 150s. No partial stage or contact acceptance, original exact source retained. Distinct compact reconstruction uses existing qualified mount receipts and original geometry; no rerun of held nested scope."
+}
