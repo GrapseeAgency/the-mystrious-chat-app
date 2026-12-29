@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/native_dec29_silk_mature_two_living_collars_author_stock_v1.py", line 67, in <module>
+    mode,out,ms,ars,permit=sys.argv[sys.argv.index('--')+1:];main(mode,Path(out).resolve(),ms,ars,permit)
+                                                             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/native_dec29_silk_mature_two_living_collars_author_stock_v1.py", line 63, in main
+    assert ms==ars=='0'*64 and not any(out.iterdir())and Path(bpy.data.filepath).resolve()==BM;assert N.verify(*old)==a['actual_stock_observations'];add(x,m);proof=verify(a,b,j,x,c,q,m,old);bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(master),compress=True,relative_remap=False);need(BM,BMS);ar.write_text(json.dumps(dict(scope='Actual measured mature local qualified basal source, previous source retained hidden. No native optic, continuity or art claim.',actual_fresh_native_author_pass=True,actual_master_sha256=sha(master),actual_master_bytes=master.stat().st_size,actual_root_source_sha256=HPS,actual_root_contact_receipt_sha256=CPS,actual_root_material_source_sha256=MPS,actual_stock_observations=proof),indent=2)+'\n')
+                                                                                                                                                                    ~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/native_dec29_silk_mature_two_living_collars_author_stock_v1.py", line 49, in verify
+    try:proof=N.verify(*old);assert proof==a['actual_stock_observations']==b['actual_stock_observations']
+              ~~~~~~~~^^^^^^
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/native_dec29_silk_mature_measured_root_shoulder_author_stock_v1.py", line 46, in verify
+    try:proof=N.verify(*old);assert proof==a['actual_stock_observations']==b['actual_stock_observations']
+              ~~~~~~~~^^^^^^
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/native_dec29_silk_mature_actual_bole_bark_author_stock_v1.py", line 53, in verify
+    old=N.verify(*x);assert old==a['actual_stock_observations']==b['actual_stock_observations']
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/native_dec28_silk_fresh_mature_crown_soil_groundsafe_author_stock_v1.py", line 56, in verify
+    try:old=N.verify(*X);assert old==A['actual_stock_observations']==B['actual_stock_observations']
+            ~~~~~~~~^^^^
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/native_dec28_silk_fresh_mature_habitat_whole_author_stock_v1.py", line 46, in verify
+    try:old=N.verify(*X);assert old==A['actual_stock_observations']==B['actual_stock_observations']
+            ~~~~~~~~^^^^
+  File "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/native_dec28_silk_fresh_mature_leafy_whole_diagnostic_author_stock_v1.py", line 73, in verify
+    a,b=C['actual_wood_ring_offsets'][i:i+2];o=bpy.data.objects[f'Actual wood axis {i:03d}'];exact(o,C['actual_wood_ring_world'][0,a:b],tube(int(nr),int(ns)));assert o.hide_render==(i<7) and o.hide_viewport==(i<7)
+                                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: '/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/native_dec29_silk_mature_two_living_collars_author_stock_v1.py', exiting.
+Blender 4.3.2
+Read blend: "/workspace/shared/rare-trees-dec25/structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-measured-root-shoulder-native-v1/Persian-Silk-Mature-Measured-Root-Shoulder-v1.blend"
+
+Blender quit

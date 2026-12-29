@@ -1,0 +1,76 @@
+{
+  "actual_canonical_both_runtime_manifest_sha256": "124714e4adf2c5488b1a69f4f24b7ec3b0ad43801f6fa95a046a874b25e75f44",
+  "actual_canonical_camera_bounds_ppb": [
+    [
+      -880000001,
+      -511162035
+    ],
+    [
+      721976734,
+      481118448
+    ]
+  ],
+  "actual_canonical_system_manifest_sha256": "124714e4adf2c5488b1a69f4f24b7ec3b0ad43801f6fa95a046a874b25e75f44",
+  "actual_native_held_before_scene_mutation": true,
+  "actual_native_held_guard_sha256": "19ac1731e2e74f656b26b6487ab0abd7e2d925b36892f234f90de4bb96b3b7d8",
+  "actual_native_held_log_sha256": "0d5eae45c079b5300b81197fcceb9e1ddce332861956ae929912cfc1ed0e5f1a",
+  "actual_original_wood_topology_material_actor_and_camera_location_exact": true,
+  "actual_prior_source_manifest_sha256": "4bbebbf321c5eafb55ea00ae8cf660e096d7fed79b561910067a4aebebde7b37",
+  "actual_runtime_observed_only_camera_float_differences": {
+    "actual_current_camera": {
+      "Python3.12_Numpy2.3.5": {
+        "actual_camera_location_m": [
+          4.6881079787939255,
+          -6.0902544151369336,
+          2.116564429878167
+        ],
+        "actual_camera_target_m": [
+          -0.03541356325149536,
+          -0.01715528964996338,
+          1.1887298412621021
+        ],
+        "actual_lens_mm": 52.0,
+        "actual_normalized_screen_bounds": [
+          [
+            -0.88,
+            -0.5111620346256853
+          ],
+          [
+            0.7219767333444848,
+            0.48111844714632823
+          ]
+        ],
+        "actual_sensor_fit": "VERTICAL",
+        "actual_sensor_height_mm": 36.0
+      },
+      "Python3.13_Numpy2.2.4": {
+        "actual_camera_location_m": [
+          4.6881079787939255,
+          -6.0902544151369336,
+          2.116564429878167
+        ],
+        "actual_camera_target_m": [
+          -0.03541356325149536,
+          -0.01715528964996338,
+          1.1887298412621021
+        ],
+        "actual_lens_mm": 52.0,
+        "actual_normalized_screen_bounds": [
+          [
+            -0.88,
+            -0.5111620346256854
+          ],
+          [
+            0.7219767333444846,
+            0.48111844714632823
+          ]
+        ],
+        "actual_sensor_fit": "VERTICAL",
+        "actual_sensor_height_mm": 36.0
+      }
+    }
+  },
+  "actual_system_python_prior_comparison_sha256": "a3579f48582a24b6bc0e393b47032e0027b08a5891a7ea2b53478b2f4ef89d25",
+  "schema": "anuxeve.ginkgo.dec29.actual_v7_0404_native_camera_canonical_runtime_comparison",
+  "scope": "Only diagnostic screen-bound coordinate ULP drift observed under Python/Numpy runtime replay. New outward-conservative integer billionth screen bounds byte-identical on both runtime versions. Original fixed strict physical projection predicate, exact camera location, geometry, all actor/field hashes unchanged. Prior failed native state immutable."
+}

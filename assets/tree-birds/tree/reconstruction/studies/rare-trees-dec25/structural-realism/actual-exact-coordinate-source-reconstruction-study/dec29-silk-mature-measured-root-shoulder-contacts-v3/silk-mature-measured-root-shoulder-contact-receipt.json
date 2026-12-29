@@ -1,0 +1,44 @@
+{
+  "scope": "Actual mature f451 changed basal physical candidate only, strict both-fan nonincident own geometry + all prior external original branch axes. No original old contact weakening. Actual terrain intentionally intersects buried roots and not included as unintended contact; full between-date/native/optic and previous integrated source and previous root holds preserved.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-measured-root-shoulder-v3/silk-mature-measured-root-shoulder.npz": "9b93a6db25ec4c7f6fa1b40cc4e8f490c0f337f16fd7ffee1d548db878b3a95a",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-measured-root-shoulder-v3/silk-mature-measured-root-shoulder-receipt.json": "1e2c679bf70d856f4738b1aa2440f5d8bfaad48768093722c70e6ce59887c39d",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-adult-canopy-original-terminal-recovery-v1/fresh-silk-adult-canopy-original-terminal-recovery.npz": "ace1c6a06327d3a08828ec56fd2bdae58639cfb405370f1bd6e9aaf5ff7d45b9",
+    "structural-realism/native-upper-cambium-source-study/native_changed_triangle_collision_kernel.py": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8"
+  },
+  "actual_changed_basal_scope_pass": true,
+  "actual_rows": [
+    {
+      "fan": 0,
+      "actual_changed_triangle_count": 8195,
+      "actual_self_nonincident_unique_candidate_pairs": 31901,
+      "actual_nonincident_strict_self_contacts": 0,
+      "actual_first_self_pairs": [],
+      "actual_old_other_axes_broad_culled": 568,
+      "actual_old_other_axis_rows": [
+        {
+          "actual_old_axis": 451,
+          "actual_broad_pairs": 0,
+          "actual_strict_contacts": 0,
+          "actual_first_pairs": []
+        }
+      ]
+    },
+    {
+      "fan": 1,
+      "actual_changed_triangle_count": 8195,
+      "actual_self_nonincident_unique_candidate_pairs": 33369,
+      "actual_nonincident_strict_self_contacts": 0,
+      "actual_first_self_pairs": [],
+      "actual_old_other_axes_broad_culled": 568,
+      "actual_old_other_axis_rows": [
+        {
+          "actual_old_axis": 451,
+          "actual_broad_pairs": 0,
+          "actual_strict_contacts": 0,
+          "actual_first_pairs": []
+        }
+      ]
+    }
+  ]
+}

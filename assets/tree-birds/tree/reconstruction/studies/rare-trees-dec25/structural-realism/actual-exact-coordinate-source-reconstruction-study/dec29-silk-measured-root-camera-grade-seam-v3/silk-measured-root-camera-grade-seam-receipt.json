@@ -1,0 +1,84 @@
+{
+  "scope": "Actual close camera geometric source raster root/true grade depth comparison, both actual triangulations. Physical source ray distances, not render pixel segmentation/lighting or material claim.",
+  "source_hashes": {
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec29-silk-mature-measured-root-shoulder-v3/silk-mature-measured-root-shoulder.npz": "9b93a6db25ec4c7f6fa1b40cc4e8f490c0f337f16fd7ffee1d548db878b3a95a",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/dec28-silk-fresh-complete-adult-seasonal-source-assembly-v3/fresh-silk-complete-adult-seasonal-source-assembly.npz": "2e07498581d99240b83be56bc81f0987ebae4f6ad33a14f9aeee4972164aff32",
+    "structural-realism/actual-exact-coordinate-source-reconstruction-study/DEC29-SILK-MATURE-ACTUAL-BOLE-BARK-CLOSE-CAMERA-v1.json": "4cab079689a3226f816225f775d7e13bf9364e11694e725bbe9f07e2d2090ec1"
+  },
+  "actual_source_camera_ortho_scale": 2.779759888750825,
+  "actual_source_resolution": [
+    384,
+    682
+  ],
+  "actual_source_pixel_size_m": 0.004075894265030535,
+  "actual_rows": [
+    {
+      "fan": 0,
+      "actual_visible_root_pixels": 52038,
+      "actual_bottom_silhouette_columns": 202,
+      "actual_grade_gap_depth_m_quantile": [
+        0.00020148933626540355,
+        0.0016482732498757536,
+        0.006996440579160712,
+        0.012872036416920097,
+        0.014968134364475638
+      ],
+      "actual_vertical_height_above_same_ray_ground_m_quantile": [
+        5.890978072736878e-05,
+        0.00048190845991505956,
+        0.0020455612591205492,
+        0.003763419230468077,
+        0.00437625896066072
+      ],
+      "actual_silhouette_columns_with_gt_10mm_vertical_gap": 0,
+      "actual_silhouette_columns_with_gt_30mm_vertical_gap": 0,
+      "actual_bottom_root_contact_world_bounds": [
+        [
+          -0.27353285450349496,
+          -0.30746173108357544,
+          -0.009649359620744313
+        ],
+        [
+          0.4024525275588253,
+          0.37461522074086995,
+          -0.0019527987007339487
+        ]
+      ]
+    },
+    {
+      "fan": 1,
+      "actual_visible_root_pixels": 52052,
+      "actual_bottom_silhouette_columns": 203,
+      "actual_grade_gap_depth_m_quantile": [
+        6.368647059495913e-06,
+        0.0015543834113765699,
+        0.007057690703844877,
+        0.012570568233289418,
+        0.014779487101944433
+      ],
+      "actual_vertical_height_above_same_ray_ground_m_quantile": [
+        1.862012197562265e-06,
+        0.00045445772777691075,
+        0.0020634690624889386,
+        0.0036752784637003083,
+        0.0043211038389231946
+      ],
+      "actual_silhouette_columns_with_gt_10mm_vertical_gap": 0,
+      "actual_silhouette_columns_with_gt_30mm_vertical_gap": 0,
+      "actual_bottom_root_contact_world_bounds": [
+        [
+          -0.2772790802079479,
+          -0.29144633988213675,
+          -0.009649223966178955
+        ],
+        [
+          0.4071865588036401,
+          0.3770423400296692,
+          -0.0023132065966724458
+        ]
+      ]
+    }
+  ],
+  "actual_archive_sha256": "4004409d28fe16a189be5959aefae2be04f0e4ce1eed5c6f6d0fd8cfd415f291",
+  "actual_archive_bytes": 12424
+}
