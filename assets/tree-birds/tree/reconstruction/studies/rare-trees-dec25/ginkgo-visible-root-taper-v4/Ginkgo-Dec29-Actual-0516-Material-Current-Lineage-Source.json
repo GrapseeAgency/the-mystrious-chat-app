@@ -1,0 +1,388 @@
+{
+  "actual_current_14_prior_actors_clear_ids": [
+    15,
+    16,
+    23,
+    27,
+    29,
+    30,
+    32,
+    33,
+    36,
+    37,
+    40,
+    43,
+    48,
+    53
+  ],
+  "actual_current_known_remaining_peer_hold_pairs": [],
+  "actual_current_known_remaining_wood_hold_ids": [
+    17
+  ],
+  "actual_current_peer_only_external_actor31_qualified": true,
+  "actual_current_source_changes": [
+    {
+      "actual_donor_source_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+      "actual_new_0516_host": 19530,
+      "actual_new_0516_rest": [
+        [
+          0.25362355009112086,
+          0.1559646180812687,
+          -0.9546466009712387
+        ],
+        [
+          -0.639657844522564,
+          0.7673664050508661,
+          -0.04457176617609351
+        ],
+        [
+          0.7256121117924663,
+          0.6219516366294675,
+          0.2943861832933116
+        ]
+      ],
+      "actual_new_world_bounds_m": [
+        [
+          0.9378358638857479,
+          -0.28227613204772356,
+          1.5864619006394536
+        ],
+        [
+          0.9638336697815967,
+          -0.18965570881607233,
+          1.6679344800397635
+        ]
+      ],
+      "actual_new_world_sha256": "b67337e129f3774da28b035bc2d8b8dc5fa81a7b198b7d21b0b3584540bf2007",
+      "actual_prior_0516_host": 19530,
+      "actual_true_source_ring": 10,
+      "actual_unchanged_current_weight": 0.8962032710428458,
+      "source_id": 48,
+      "source_receipt_sha256": "6e5d150a103d834df94b9f5d2800ae66093451224a24b4cdc88737c572b3715b"
+    },
+    {
+      "actual_donor_source_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+      "actual_new_0516_host": 18903,
+      "actual_new_0516_rest": [
+        [
+          -0.9221388382167777,
+          -0.3381732306350699,
+          -0.18787982630940184
+        ],
+        [
+          0.27514421810822975,
+          -0.9147083555646909,
+          0.2959802079561242
+        ],
+        [
+          -0.2719478300958152,
+          0.22124079719161005,
+          0.9365345094358234
+        ]
+      ],
+      "actual_new_world_bounds_m": [
+        [
+          0.7245783726794772,
+          0.24658267041914367,
+          1.6467427194436246
+        ],
+        [
+          0.8111832461681391,
+          0.35304646834391884,
+          1.6799030680692104
+        ]
+      ],
+      "actual_new_world_sha256": "3e374ff0c0203ea12bd78bcdcef0ccacc48746bdc9ec31572c0b4f815c95b653",
+      "actual_prior_0516_host": 18900,
+      "actual_true_source_ring": 10,
+      "actual_unchanged_current_weight": 0.980960361247913,
+      "source_id": 16,
+      "source_receipt_sha256": "4d78fd38348935994828eb8032936a214e1b47a217eb957ecc65e53b3e52521b"
+    },
+    {
+      "actual_donor_source_sha256": "d938499258ce605d29b6c89f562646a185fbdc525a8b06cdbc303af1cbea3100",
+      "actual_new_0516_host": 19113,
+      "actual_new_0516_rest": [
+        [
+          0.7465419047788941,
+          -0.6394917711004849,
+          -0.1836449267033156
+        ],
+        [
+          -0.42468455422999346,
+          -0.24553016261428176,
+          -0.871411480670915
+        ],
+        [
+          0.5121701024147868,
+          0.7285363504598582,
+          -0.4548808330222957
+        ]
+      ],
+      "actual_new_world_bounds_m": [
+        [
+          0.8391880675344708,
+          -0.4454662279318453,
+          1.6605972547678292
+        ],
+        [
+          0.9138070032627504,
+          -0.4101551303780982,
+          1.735375118088066
+        ]
+      ],
+      "actual_new_world_sha256": "dd4d8f4694162f1a672693c73ac3d0759987f65ae7051292c76515075c39122c",
+      "actual_prior_0516_host": 19111,
+      "actual_true_source_ring": 10,
+      "actual_unchanged_current_weight": 0.9664517650657583,
+      "source_id": 29,
+      "source_receipt_sha256": "8be4991015013b4b62337edbf9afa1279617081b0eb45b91df3f54cb3a57d35c"
+    },
+    {
+      "actual_donor_source_sha256": "ed43f5a3c619fcf59181633adea2055664b7584fecd3f5b32d0e6f700f54f7de",
+      "actual_new_0516_host": 19119,
+      "actual_new_0516_rest": [
+        [
+          0.4366352234858733,
+          0.21126674519093708,
+          -0.8744804423129602
+        ],
+        [
+          0.8889737000836215,
+          0.04790656967368636,
+          0.45544562918282194
+        ],
+        [
+          0.13811387392683488,
+          -0.9762537185376192,
+          -0.16689288442109906
+        ]
+      ],
+      "actual_new_world_bounds_m": [
+        [
+          0.9219816709755265,
+          -0.44290317243711813,
+          1.5578581400902896
+        ],
+        [
+          0.9559051842453519,
+          -0.3783423003003829,
+          1.6475766640288503
+        ]
+      ],
+      "actual_new_world_sha256": "f64614d9ab703b3b66481c310121491502f6d7e769a5d5b2cd3d3d7bbab3d976",
+      "actual_prior_0516_host": 19119,
+      "actual_true_source_ring": 10,
+      "actual_unchanged_current_weight": 0.8657209883484489,
+      "source_id": 30,
+      "source_receipt_sha256": "a872249fcf3c2fbae8c702158e54e2995ff96f01210426af81d158bf0045b414"
+    },
+    {
+      "actual_donor_source_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+      "actual_new_0516_host": 19120,
+      "actual_new_0516_rest": [
+        [
+          0.5587806195326787,
+          0.8257923878624075,
+          0.07636197602981895
+        ],
+        [
+          -0.23092616006364827,
+          0.06649707399217067,
+          0.9706962695656857
+        ],
+        [
+          0.7965157423635355,
+          -0.5600402407854118,
+          0.2278543413413121
+        ]
+      ],
+      "actual_new_world_bounds_m": [
+        [
+          0.9238272670770769,
+          -0.41722000046346897,
+          1.572952582208699
+        ],
+        [
+          1.015150979177312,
+          -0.3964276115591943,
+          1.649231831581581
+        ]
+      ],
+      "actual_new_world_sha256": "35d1c36103f3c080a3de479f62d195844b80a5090f16f856c9bc4110579597c1",
+      "actual_prior_0516_host": 19120,
+      "actual_true_source_ring": 10,
+      "actual_unchanged_current_weight": 0.860724861372084,
+      "source_id": 33,
+      "source_receipt_sha256": "30b2fbee9e405bf89483d91678d919aced446ed8222b68c8bef40079e9c75a50"
+    },
+    {
+      "actual_donor_source_sha256": "db99463071e0dd266e6ca3acac422ce498e7a5e149e8f8b06bc28327160b1476",
+      "actual_new_0516_host": 19323,
+      "actual_new_0516_rest": [
+        [
+          -0.06599211084075089,
+          0.08419143674546048,
+          -0.9942619590859938
+        ],
+        [
+          -0.7020067049966678,
+          -0.7120385640019902,
+          -0.013699252304626831
+        ],
+        [
+          -0.7091062173232615,
+          0.6970745192249673,
+          0.10609188093712456
+        ]
+      ],
+      "actual_new_world_bounds_m": [
+        [
+          0.9666841283529987,
+          0.14790530836226307,
+          1.5385318189156292
+        ],
+        [
+          0.9780140090403348,
+          0.23010280270473496,
+          1.6078355459560656
+        ]
+      ],
+      "actual_new_world_sha256": "6592627bd6e8e7561c9c3cc23a41dc673f25fa78b0896376060c3fb429cb6439",
+      "actual_prior_0516_host": 19329,
+      "actual_true_source_ring": 10,
+      "actual_unchanged_current_weight": 0.8658770480228903,
+      "source_id": 37,
+      "source_receipt_sha256": "cee64456d1b7b573293b5c1b03a6ac590bfc04815cc6f742591d61d5efe81d14"
+    },
+    {
+      "actual_donor_source_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+      "actual_new_0516_host": 19472,
+      "actual_new_0516_rest": [
+        [
+          0.45010885211021334,
+          0.8907267396663033,
+          -0.06330794970194294
+        ],
+        [
+          -0.8924942834591728,
+          0.44641241913934815,
+          -0.06457480956884615
+        ],
+        [
+          -0.02925705461463421,
+          0.08556767661677413,
+          0.9959027048229583
+        ]
+      ],
+      "actual_new_world_bounds_m": [
+        [
+          0.8422014078009747,
+          -0.22919677332872046,
+          1.531256192236883
+        ],
+        [
+          0.9484070133860119,
+          -0.1454552694130458,
+          1.5493184206348773
+        ]
+      ],
+      "actual_new_world_sha256": "f7717d9b70cb1219305a05e78943cccecc9a1c8ee45003beb3fe831308e8bf82",
+      "actual_prior_0516_host": 19482,
+      "actual_true_source_ring": 6,
+      "actual_unchanged_current_weight": 0.9616216138594073,
+      "source_id": 43,
+      "source_receipt_sha256": "af41cc06956ba84f148db7e8c89b41b0005204790e01cd0c64dee70fb5d3f897"
+    },
+    {
+      "actual_donor_source_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+      "actual_new_0516_host": 19117,
+      "actual_new_0516_rest": [
+        [
+          -0.4720955324735982,
+          -0.35253212290275304,
+          -0.807989424769995
+        ],
+        [
+          0.8156402195038365,
+          -0.5224098345373301,
+          -0.2486342637417715
+        ],
+        [
+          -0.3344500568787561,
+          -0.7764077969085302,
+          0.5341667271119004
+        ]
+      ],
+      "actual_new_world_bounds_m": [
+        [
+          0.8664092167625305,
+          -0.49897052390460106,
+          1.5580351568484303
+        ],
+        [
+          0.9182091930952516,
+          -0.4167569803528188,
+          1.6495440643635073
+        ]
+      ],
+      "actual_new_world_sha256": "44869e919878fd6d6bc10b68c4b3e959453fcfdb5b3280885bcaf298172c9e28",
+      "actual_prior_0516_host": 19121,
+      "actual_true_source_ring": 10,
+      "actual_unchanged_current_weight": 0.9727154683623311,
+      "source_id": 31,
+      "source_receipt_sha256": "a7deb1d24c4f579ddd182476956652f0c9e0ff59252896047bea62121690ee8f"
+    }
+  ],
+  "actual_exact_receipt_sha256s": [
+    "6e5d150a103d834df94b9f5d2800ae66093451224a24b4cdc88737c572b3715b",
+    "4d78fd38348935994828eb8032936a214e1b47a217eb957ecc65e53b3e52521b",
+    "8be4991015013b4b62337edbf9afa1279617081b0eb45b91df3f54cb3a57d35c",
+    "a872249fcf3c2fbae8c702158e54e2995ff96f01210426af81d158bf0045b414",
+    "8d52a7b0e07e90ab1da4d7c2c80fb404049787aca233ba7f83253f6ad7217856",
+    "30b2fbee9e405bf89483d91678d919aced446ed8222b68c8bef40079e9c75a50",
+    "cee64456d1b7b573293b5c1b03a6ac590bfc04815cc6f742591d61d5efe81d14",
+    "af41cc06956ba84f148db7e8c89b41b0005204790e01cd0c64dee70fb5d3f897",
+    "a7deb1d24c4f579ddd182476956652f0c9e0ff59252896047bea62121690ee8f"
+  ],
+  "actual_exact_source_wood_sha256": "b59009a1136c6983c89310b201c6d25b19a2d2998c24e24df6d9dd39e63aaf98",
+  "actual_original_actor_count": 1628,
+  "actual_prior_source_transport_sha256": "a5974ffd0178c1956ac3eefdff1c0c0081ad98ff451256d8b1c5ea04d1baee25",
+  "actual_prior_transferred_scope_ids": [
+    15,
+    16,
+    17,
+    23,
+    27,
+    29,
+    30,
+    32,
+    33,
+    36,
+    37,
+    40,
+    43,
+    48,
+    53
+  ],
+  "members": {
+    "ActorId.i32le": {
+      "bytes": 6512,
+      "sha256": "21a9ba70466bdc59333d8dd0c21322ea6e739b2c37dca67e9ae753b4c822dc8a"
+    },
+    "MaterialBounds.f32le": {
+      "bytes": 39072,
+      "sha256": "c4b2a9779ce14fed49c2058fa6ba1d1a0a3c875b1879220bb640082dd0b242af"
+    },
+    "MaterialHost.i32le": {
+      "bytes": 6512,
+      "sha256": "cf9122ee724b959e0e2ebf6d7293b84800d3c0fe5300b281988f042a593d4074"
+    },
+    "MaterialRest.f64le": {
+      "bytes": 117216,
+      "sha256": "5d93123ce76f18edc5907a0b87488d5f23eb92a8e5bda8af11e333e693eb191d"
+    }
+  },
+  "schema": "anuxeve.ginkgo.actual.0516.material.current.lineage",
+  "scope": "Actual original later .516 wood candidate stage (not distinct new V7 shortened/curved wood). All 15 transferred prior actors rechecked, 14 now exact scoped current physical clearance; one residual actor17 wood hold, all original scoped peer pairs resolved, external peer31 now physically qualified. Original donor anatomy/weights/clock identities stable. Global later contacts and native/artistic acceptance held."
+}

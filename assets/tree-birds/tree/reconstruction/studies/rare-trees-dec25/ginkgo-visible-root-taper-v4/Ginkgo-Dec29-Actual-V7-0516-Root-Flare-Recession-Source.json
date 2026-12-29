@@ -1,0 +1,322 @@
+{
+  "actual_held_source_stages": [],
+  "actual_later_full_orientation_source_sha256": "884f43dcf2e3af0052342cf644193e4edb97b171c61459ef37c3783451007340",
+  "actual_root_stage_rows": [
+    {
+      "actual_age": 0.516,
+      "actual_changed_root_vertices": 350,
+      "actual_local_contact_checks": [
+        {
+          "actual_added_pair_ids": [],
+          "actual_local_triangle_count": 3956,
+          "actual_new_strict_face_pairs": 0,
+          "actual_old_strict_face_pairs": 0,
+          "actual_removed_pair_ids": [],
+          "diag": 0
+        },
+        {
+          "actual_added_pair_ids": [],
+          "actual_local_triangle_count": 3956,
+          "actual_new_strict_face_pairs": 0,
+          "actual_old_strict_face_pairs": 0,
+          "actual_removed_pair_ids": [],
+          "diag": 1
+        }
+      ],
+      "actual_new_geometry_sha256": "8ebe4e01ecc3d7a9db9ed28c10247256dce7d1c8238702c6e289d050d6d0195d",
+      "actual_previous_geometry_sha256": "796ec1adfae0bcb33696bc7f822614cf669e714acd3c6e952ba9ebf8c0e28f62",
+      "actual_root_rows": [
+        {
+          "actual_proximal_median_radius_m": 0.07972625687466241,
+          "actual_root_grade_checks": [
+            {
+              "actual_new_exposed_centerline_reach_m": 0.11587352388758257,
+              "actual_new_exposed_ring_count": 3,
+              "actual_new_floating_rings": [],
+              "actual_new_tip_max_grade_m": -0.10501511110770355,
+              "actual_prior_exposed_centerline_reach_m": 0.23907725471322153,
+              "actual_prior_exposed_ring_count": 5,
+              "actual_prior_floating_rings": [],
+              "diag": 0
+            },
+            {
+              "actual_new_exposed_centerline_reach_m": 0.11587352388758257,
+              "actual_new_exposed_ring_count": 3,
+              "actual_new_floating_rings": [],
+              "actual_new_tip_max_grade_m": -0.10501511808944598,
+              "actual_prior_exposed_centerline_reach_m": 0.23907725471322153,
+              "actual_prior_exposed_ring_count": 5,
+              "actual_prior_floating_rings": [],
+              "diag": 1
+            }
+          ],
+          "actual_root_ring_recession_m": [
+            0.0,
+            0.013156406202136726,
+            0.026694446905134617,
+            0.023612144889928324,
+            0.012168653138938477,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_root_id": 1
+        },
+        {
+          "actual_proximal_median_radius_m": 0.06735878044018162,
+          "actual_root_grade_checks": [
+            {
+              "actual_new_exposed_centerline_reach_m": 0.11287725972177581,
+              "actual_new_exposed_ring_count": 4,
+              "actual_new_floating_rings": [],
+              "actual_new_tip_max_grade_m": -0.11500792511687126,
+              "actual_prior_exposed_centerline_reach_m": 0.11287725972177581,
+              "actual_prior_exposed_ring_count": 4,
+              "actual_prior_floating_rings": [],
+              "diag": 0
+            },
+            {
+              "actual_new_exposed_centerline_reach_m": 0.11287725972177581,
+              "actual_new_exposed_ring_count": 4,
+              "actual_new_floating_rings": [],
+              "actual_new_tip_max_grade_m": -0.11500798448238646,
+              "actual_prior_exposed_centerline_reach_m": 0.11287725972177581,
+              "actual_prior_exposed_ring_count": 4,
+              "actual_prior_floating_rings": [],
+              "diag": 1
+            }
+          ],
+          "actual_root_ring_recession_m": [
+            0.0,
+            0.0029049508048547973,
+            0.009264265470137267,
+            0.0065096275539780965,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_root_id": 2
+        },
+        {
+          "actual_proximal_median_radius_m": 0.06830511792892728,
+          "actual_root_grade_checks": [
+            {
+              "actual_new_exposed_centerline_reach_m": 0.0750836733398588,
+              "actual_new_exposed_ring_count": 2,
+              "actual_new_floating_rings": [],
+              "actual_new_tip_max_grade_m": -0.09892570379353646,
+              "actual_prior_exposed_centerline_reach_m": 0.30189113566813064,
+              "actual_prior_exposed_ring_count": 5,
+              "actual_prior_floating_rings": [],
+              "diag": 0
+            },
+            {
+              "actual_new_exposed_centerline_reach_m": 0.0750836733398588,
+              "actual_new_exposed_ring_count": 2,
+              "actual_new_floating_rings": [],
+              "actual_new_tip_max_grade_m": -0.09892581750370211,
+              "actual_prior_exposed_centerline_reach_m": 0.30189113566813064,
+              "actual_prior_exposed_ring_count": 5,
+              "actual_prior_floating_rings": [],
+              "diag": 1
+            }
+          ],
+          "actual_root_ring_recession_m": [
+            0.0,
+            0.02671360126945886,
+            0.03247335210177699,
+            0.021997832262297373,
+            0.008350119437209048,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_root_id": 3
+        },
+        {
+          "actual_proximal_median_radius_m": 0.04773428490776416,
+          "actual_root_grade_checks": [
+            {
+              "actual_new_exposed_centerline_reach_m": 0.04394395435983128,
+              "actual_new_exposed_ring_count": 2,
+              "actual_new_floating_rings": [],
+              "actual_new_tip_max_grade_m": -0.09539052864818601,
+              "actual_prior_exposed_centerline_reach_m": 0.13748356566400577,
+              "actual_prior_exposed_ring_count": 4,
+              "actual_prior_floating_rings": [],
+              "diag": 0
+            },
+            {
+              "actual_new_exposed_centerline_reach_m": 0.04394395435983128,
+              "actual_new_exposed_ring_count": 2,
+              "actual_new_floating_rings": [],
+              "actual_new_tip_max_grade_m": -0.09539084326611694,
+              "actual_prior_exposed_centerline_reach_m": 0.13748356566400577,
+              "actual_prior_exposed_ring_count": 4,
+              "actual_prior_floating_rings": [],
+              "diag": 1
+            }
+          ],
+          "actual_root_ring_recession_m": [
+            0.0,
+            0.014591811612839234,
+            0.019940561149294603,
+            0.012282426792458181,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_root_id": 4
+        },
+        {
+          "actual_proximal_median_radius_m": 0.07630829371925373,
+          "actual_root_grade_checks": [
+            {
+              "actual_new_exposed_centerline_reach_m": 0.13551836702388187,
+              "actual_new_exposed_ring_count": 3,
+              "actual_new_floating_rings": [],
+              "actual_new_tip_max_grade_m": -0.10589078256525564,
+              "actual_prior_exposed_centerline_reach_m": 0.2775561386781271,
+              "actual_prior_exposed_ring_count": 5,
+              "actual_prior_floating_rings": [],
+              "diag": 0
+            },
+            {
+              "actual_new_exposed_centerline_reach_m": 0.13551836702388187,
+              "actual_new_exposed_ring_count": 3,
+              "actual_new_floating_rings": [],
+              "actual_new_tip_max_grade_m": -0.10589079639242943,
+              "actual_prior_exposed_centerline_reach_m": 0.2775561386781271,
+              "actual_prior_exposed_ring_count": 5,
+              "actual_prior_floating_rings": [],
+              "diag": 1
+            }
+          ],
+          "actual_root_ring_recession_m": [
+            0.0,
+            0.021230314490218744,
+            0.03309576501231017,
+            0.026361454782407964,
+            0.011608204591230502,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_root_id": 5
+        },
+        {
+          "actual_proximal_median_radius_m": 0.06067454636634498,
+          "actual_root_grade_checks": [
+            {
+              "actual_new_exposed_centerline_reach_m": 0.08677245383063152,
+              "actual_new_exposed_ring_count": 3,
+              "actual_new_floating_rings": [],
+              "actual_new_tip_max_grade_m": -0.0972536472932143,
+              "actual_prior_exposed_centerline_reach_m": 0.13057660776387847,
+              "actual_prior_exposed_ring_count": 4,
+              "actual_prior_floating_rings": [],
+              "diag": 0
+            },
+            {
+              "actual_new_exposed_centerline_reach_m": 0.08677245383063152,
+              "actual_new_exposed_ring_count": 3,
+              "actual_new_floating_rings": [],
+              "actual_new_tip_max_grade_m": -0.09725385476657043,
+              "actual_prior_exposed_centerline_reach_m": 0.13057660776387847,
+              "actual_prior_exposed_ring_count": 4,
+              "actual_prior_floating_rings": [],
+              "diag": 1
+            }
+          ],
+          "actual_root_ring_recession_m": [
+            0.0,
+            0.01015162410786934,
+            0.01933990450693357,
+            0.015185568118518837,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_root_id": 6
+        },
+        {
+          "actual_proximal_median_radius_m": 0.08109794892250134,
+          "actual_root_grade_checks": [
+            {
+              "actual_new_exposed_centerline_reach_m": 0.15060054084168012,
+              "actual_new_exposed_ring_count": 5,
+              "actual_new_floating_rings": [],
+              "actual_new_tip_max_grade_m": -0.09517917399734219,
+              "actual_prior_exposed_centerline_reach_m": 0.15060054084168012,
+              "actual_prior_exposed_ring_count": 5,
+              "actual_prior_floating_rings": [],
+              "diag": 0
+            },
+            {
+              "actual_new_exposed_centerline_reach_m": 0.15060054084168012,
+              "actual_new_exposed_ring_count": 5,
+              "actual_new_floating_rings": [],
+              "actual_new_tip_max_grade_m": -0.09517920537891167,
+              "actual_prior_exposed_centerline_reach_m": 0.15060054084168012,
+              "actual_prior_exposed_ring_count": 5,
+              "actual_prior_floating_rings": [],
+              "diag": 1
+            }
+          ],
+          "actual_root_ring_recession_m": [
+            0.0,
+            0.0028345829418134974,
+            0.012470632727359491,
+            0.016150239248422748,
+            0.011086712921613267,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_root_id": 7
+        }
+      ]
+    }
+  ],
+  "actual_v7_source_sha256": "a2a569b72e2b844ed5869caed3269023bbdb9d665bb7f4783531ff224a0b0f6d",
+  "schema": "anuxeve.ginkgo.dec29.actual_v7_0516_root_flare_recession",
+  "scope": "Distinct .516 on exact actual later full V7 orientation-qualified source; more compact visible material recession beyond proximal flare. Each original root retains true socket/collars, exact distal and already-buried sections, original radius/cross-section, unchanged bole and crown. Actual contact/grade scoped, no native, continuous or whole-wood claim."
+}

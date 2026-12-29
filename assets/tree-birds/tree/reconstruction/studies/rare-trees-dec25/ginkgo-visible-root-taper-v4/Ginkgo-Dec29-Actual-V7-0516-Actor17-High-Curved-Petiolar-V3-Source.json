@@ -1,0 +1,724 @@
+{
+  "actual_accepted_source_rows": [
+    {
+      "actual_curve_axis": "z",
+      "actual_curve_tip_bend_degrees": -45.0,
+      "actual_donor_source_sha256": "ec548f9d05fa1d8e21025d2094aab2c040fa93d3409f07af504ef30e8154d4ce",
+      "actual_material_slope": -0.65,
+      "actual_material_twist": 0.0,
+      "actual_new_curved_donor_file": "Ginkgo-Short-Fan-V2-Petiole-z-m45.f64le",
+      "actual_new_curved_donor_sha256": "0b418883575ca71ffdd0b491bbf28b22bd8ede58a3d0c06662072fd81b275994",
+      "actual_new_host": 18908,
+      "actual_new_rest": [
+        [
+          -0.993670145272906,
+          -0.05412290481672166,
+          -0.09843959349531053
+        ],
+        [
+          0.10166240209024627,
+          -0.06041994917570226,
+          -0.9929824700078278
+        ],
+        [
+          0.047795380473043395,
+          -0.9967046407616477,
+          0.06553976418657108
+        ]
+      ],
+      "actual_new_source_world_bounds_m": [
+        [
+          0.7076243240831452,
+          0.35724330314545855,
+          1.7648536745345607
+        ],
+        [
+          0.7767945539987339,
+          0.3696343136278119,
+          1.8650734504456827
+        ]
+      ],
+      "actual_new_source_world_sha256": "4f2584a5de464ba64d71c8f18511801a9962c11a4ecbb24a62a423b5ccf0078a",
+      "actual_old_host": 18904,
+      "actual_original_birth": 0.28830895830171815,
+      "actual_original_phase": 0.8591295026015149,
+      "actual_same_original_ring": 10,
+      "actual_unchanged_weight": 0.9060104005433786,
+      "source_id": 17
+    }
+  ],
+  "actual_actual_known_peer_faces": 0,
+  "actual_candidate_attempts": [
+    {
+      "actual_curve_donor_sha256": "b48f110efbe15c507839d028707e5135f65ff8112c76b794f21ced60680cb1b0",
+      "actual_curve_file": "Ginkgo-Short-Fan-V2-Petiole-z-m60.f64le",
+      "actual_results": [
+        {
+          "actual_intentional_host_contact": 11,
+          "actual_peer_held": {
+            "2165": [
+              [
+                404,
+                295
+              ],
+              [
+                404,
+                737
+              ],
+              [
+                406,
+                292
+              ],
+              [
+                406,
+                295
+              ],
+              [
+                406,
+                734
+              ],
+              [
+                406,
+                737
+              ],
+              [
+                406,
+                11393
+              ],
+              [
+                406,
+                11394
+              ],
+              [
+                406,
+                11397
+              ],
+              [
+                406,
+                11398
+              ],
+              [
+                406,
+                11401
+              ],
+              [
+                406,
+                11402
+              ],
+              [
+                406,
+                11403
+              ],
+              [
+                406,
+                11404
+              ],
+              [
+                406,
+                11407
+              ],
+              [
+                406,
+                11408
+              ],
+              [
+                406,
+                11411
+              ],
+              [
+                406,
+                11412
+              ],
+              [
+                407,
+                295
+              ],
+              [
+                407,
+                737
+              ],
+              [
+                408,
+                292
+              ],
+              [
+                408,
+                734
+              ],
+              [
+                409,
+                292
+              ],
+              [
+                409,
+                734
+              ],
+              [
+                846,
+                295
+              ],
+              [
+                846,
+                737
+              ],
+              [
+                847,
+                294
+              ],
+              [
+                847,
+                295
+              ],
+              [
+                847,
+                737
+              ],
+              [
+                848,
+                292
+              ],
+              [
+                848,
+                734
+              ],
+              [
+                848,
+                11397
+              ],
+              [
+                848,
+                11398
+              ],
+              [
+                848,
+                11402
+              ],
+              [
+                848,
+                11404
+              ],
+              [
+                848,
+                11411
+              ],
+              [
+                848,
+                11412
+              ],
+              [
+                849,
+                292
+              ],
+              [
+                849,
+                295
+              ],
+              [
+                849,
+                734
+              ],
+              [
+                849,
+                737
+              ],
+              [
+                849,
+                11407
+              ],
+              [
+                849,
+                11408
+              ],
+              [
+                849,
+                11412
+              ],
+              [
+                851,
+                292
+              ],
+              [
+                851,
+                734
+              ],
+              [
+                851,
+                11397
+              ],
+              [
+                851,
+                11398
+              ],
+              [
+                851,
+                11402
+              ],
+              [
+                851,
+                11404
+              ],
+              [
+                851,
+                11407
+              ],
+              [
+                851,
+                11411
+              ],
+              [
+                851,
+                11412
+              ],
+              [
+                1024,
+                294
+              ],
+              [
+                1024,
+                295
+              ],
+              [
+                1024,
+                737
+              ],
+              [
+                1025,
+                295
+              ],
+              [
+                1025,
+                737
+              ],
+              [
+                1028,
+                292
+              ],
+              [
+                1028,
+                734
+              ],
+              [
+                1028,
+                11407
+              ],
+              [
+                1028,
+                11411
+              ],
+              [
+                1028,
+                11412
+              ],
+              [
+                1029,
+                292
+              ],
+              [
+                1029,
+                734
+              ],
+              [
+                1029,
+                11393
+              ],
+              [
+                1029,
+                11394
+              ],
+              [
+                1029,
+                11397
+              ],
+              [
+                1029,
+                11398
+              ],
+              [
+                1029,
+                11401
+              ],
+              [
+                1029,
+                11402
+              ],
+              [
+                1029,
+                11403
+              ],
+              [
+                1029,
+                11404
+              ],
+              [
+                1029,
+                11411
+              ]
+            ]
+          },
+          "actual_peer_pairs": 619,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 468,
+          "diag": 0
+        },
+        {
+          "actual_intentional_host_contact": 11,
+          "actual_peer_held": {
+            "2165": [
+              [
+                404,
+                295
+              ],
+              [
+                404,
+                737
+              ],
+              [
+                406,
+                292
+              ],
+              [
+                406,
+                295
+              ],
+              [
+                406,
+                734
+              ],
+              [
+                406,
+                737
+              ],
+              [
+                406,
+                11393
+              ],
+              [
+                406,
+                11394
+              ],
+              [
+                406,
+                11397
+              ],
+              [
+                406,
+                11398
+              ],
+              [
+                406,
+                11401
+              ],
+              [
+                406,
+                11402
+              ],
+              [
+                406,
+                11403
+              ],
+              [
+                406,
+                11404
+              ],
+              [
+                406,
+                11407
+              ],
+              [
+                406,
+                11408
+              ],
+              [
+                406,
+                11411
+              ],
+              [
+                406,
+                11412
+              ],
+              [
+                407,
+                295
+              ],
+              [
+                407,
+                737
+              ],
+              [
+                408,
+                292
+              ],
+              [
+                408,
+                734
+              ],
+              [
+                409,
+                292
+              ],
+              [
+                409,
+                734
+              ],
+              [
+                846,
+                295
+              ],
+              [
+                846,
+                737
+              ],
+              [
+                847,
+                294
+              ],
+              [
+                847,
+                295
+              ],
+              [
+                847,
+                737
+              ],
+              [
+                848,
+                292
+              ],
+              [
+                848,
+                734
+              ],
+              [
+                848,
+                11397
+              ],
+              [
+                848,
+                11398
+              ],
+              [
+                848,
+                11402
+              ],
+              [
+                848,
+                11404
+              ],
+              [
+                848,
+                11411
+              ],
+              [
+                848,
+                11412
+              ],
+              [
+                849,
+                292
+              ],
+              [
+                849,
+                295
+              ],
+              [
+                849,
+                734
+              ],
+              [
+                849,
+                737
+              ],
+              [
+                849,
+                11407
+              ],
+              [
+                849,
+                11408
+              ],
+              [
+                849,
+                11412
+              ],
+              [
+                851,
+                292
+              ],
+              [
+                851,
+                734
+              ],
+              [
+                851,
+                11397
+              ],
+              [
+                851,
+                11398
+              ],
+              [
+                851,
+                11402
+              ],
+              [
+                851,
+                11404
+              ],
+              [
+                851,
+                11407
+              ],
+              [
+                851,
+                11411
+              ],
+              [
+                851,
+                11412
+              ],
+              [
+                1024,
+                294
+              ],
+              [
+                1024,
+                295
+              ],
+              [
+                1024,
+                737
+              ],
+              [
+                1025,
+                295
+              ],
+              [
+                1025,
+                737
+              ],
+              [
+                1028,
+                292
+              ],
+              [
+                1028,
+                734
+              ],
+              [
+                1028,
+                11407
+              ],
+              [
+                1028,
+                11411
+              ],
+              [
+                1028,
+                11412
+              ],
+              [
+                1029,
+                292
+              ],
+              [
+                1029,
+                734
+              ],
+              [
+                1029,
+                11393
+              ],
+              [
+                1029,
+                11394
+              ],
+              [
+                1029,
+                11397
+              ],
+              [
+                1029,
+                11398
+              ],
+              [
+                1029,
+                11401
+              ],
+              [
+                1029,
+                11402
+              ],
+              [
+                1029,
+                11403
+              ],
+              [
+                1029,
+                11404
+              ],
+              [
+                1029,
+                11411
+              ]
+            ]
+          },
+          "actual_peer_pairs": 619,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 301,
+          "diag": 1
+        }
+      ],
+      "actual_slope": -0.65,
+      "actual_twist": 0.0,
+      "actual_witness_rank": [
+        0,
+        0,
+        5.185335997941759e-05,
+        0.08865033550689431
+      ],
+      "source_host": 18908
+    },
+    {
+      "actual_curve_donor_sha256": "0b418883575ca71ffdd0b491bbf28b22bd8ede58a3d0c06662072fd81b275994",
+      "actual_curve_file": "Ginkgo-Short-Fan-V2-Petiole-z-m45.f64le",
+      "actual_results": [
+        {
+          "actual_intentional_host_contact": 11,
+          "actual_peer_held": {},
+          "actual_peer_pairs": 0,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 103,
+          "diag": 0
+        },
+        {
+          "actual_intentional_host_contact": 11,
+          "actual_peer_held": {},
+          "actual_peer_pairs": 0,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 83,
+          "diag": 1
+        }
+      ],
+      "actual_slope": -0.65,
+      "actual_twist": 0.0,
+      "actual_witness_rank": [
+        0,
+        0,
+        5.8988479968516346e-05,
+        0.09015358438740206
+      ],
+      "source_host": 18908
+    }
+  ],
+  "actual_held": false,
+  "actual_original_current_host": 18904,
+  "actual_original_known_wood_face_pairs": 248,
+  "actual_prior_correction_sha256s": [],
+  "actual_prior_failed_source_sha256": "ff831ac920919463bc73022cfaad52512c7d38dc2a1b7a4a7d869c5c34247d35",
+  "actual_ranked_candidate_count": 2196,
+  "actual_source_bank_sha256": "e97aafde61f701de0242c66e63318070bdb867ec3fbe0a871ff895417d2fc79e",
+  "actual_source_branch": 32,
+  "actual_target_id": 17,
+  "schema": "anuxeve.ginkgo.actual.0516.v7.high_curved_petiolar_source_correction",
+  "scope": "Exact actual full current V7 later 1628 original source actors. New distinct actual current refined contact witness ranking of physical curved petiole donor root ring, section length/radius and rigid blade/veins preserve actual dimensions and original clocks. Distinct candidate search includes all prior actual new current contacts and excludes previously evaluated poses, notably actual own branch ring8-9 clash. Four full current peers/wood strict checks both diagonals, prior original holds preserved; no native or artistic acceptance."
+}

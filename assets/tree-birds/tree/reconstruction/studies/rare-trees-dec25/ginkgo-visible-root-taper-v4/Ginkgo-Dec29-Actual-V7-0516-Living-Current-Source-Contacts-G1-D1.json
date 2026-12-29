@@ -1,0 +1,159 @@
+{
+  "actual_all_actor_count": 1628,
+  "actual_peers": [
+    {
+      "a": 29,
+      "b": 2208,
+      "held": [],
+      "tested": 0
+    },
+    {
+      "a": 29,
+      "b": 2209,
+      "held": [],
+      "tested": 0
+    },
+    {
+      "a": 29,
+      "b": 2213,
+      "held": [],
+      "tested": 197
+    },
+    {
+      "a": 29,
+      "b": 2222,
+      "held": [],
+      "tested": 0
+    },
+    {
+      "a": 29,
+      "b": 57198,
+      "held": [],
+      "tested": 0
+    },
+    {
+      "a": 29,
+      "b": 57199,
+      "held": [],
+      "tested": 1187
+    },
+    {
+      "a": 30,
+      "b": 32,
+      "held": [],
+      "tested": 0
+    },
+    {
+      "a": 30,
+      "b": 33,
+      "held": [],
+      "tested": 83
+    },
+    {
+      "a": 30,
+      "b": 2219,
+      "held": [],
+      "tested": 0
+    },
+    {
+      "a": 31,
+      "b": 32,
+      "held": [],
+      "tested": 0
+    },
+    {
+      "a": 32,
+      "b": 33,
+      "held": [],
+      "tested": 0
+    },
+    {
+      "a": 32,
+      "b": 2231,
+      "held": [],
+      "tested": 0
+    },
+    {
+      "a": 33,
+      "b": 62,
+      "held": [],
+      "tested": 0
+    },
+    {
+      "a": 33,
+      "b": 2223,
+      "held": [],
+      "tested": 1230
+    },
+    {
+      "a": 33,
+      "b": 2227,
+      "held": [],
+      "tested": 0
+    },
+    {
+      "a": 33,
+      "b": 21663,
+      "held": [],
+      "tested": 0
+    },
+    {
+      "a": 33,
+      "b": 21664,
+      "held": [],
+      "tested": 0
+    }
+  ],
+  "actual_target_ids": [
+    29,
+    30,
+    32,
+    33,
+    36
+  ],
+  "actual_wood": [
+    {
+      "held": [],
+      "intentional": 11,
+      "source_id": 29,
+      "tested": 132290,
+      "wood_faces": 82
+    },
+    {
+      "held": [],
+      "intentional": 10,
+      "source_id": 30,
+      "tested": 46,
+      "wood_faces": 12
+    },
+    {
+      "held": [],
+      "intentional": 9,
+      "source_id": 32,
+      "tested": 56,
+      "wood_faces": 21
+    },
+    {
+      "held": [],
+      "intentional": 9,
+      "source_id": 33,
+      "tested": 67,
+      "wood_faces": 9
+    },
+    {
+      "held": [],
+      "intentional": 8,
+      "source_id": 36,
+      "tested": 71,
+      "wood_faces": 9
+    }
+  ],
+  "diag": 1,
+  "partition": 1,
+  "peer_held": [],
+  "schema": "anuxeve.ginkgo.actual.0516.v7.living.crown.contacts.partition",
+  "scope": "Exact current V7 .516 source all1628 actors and packed wood including seventeen terminal cap patches; unchanged strict predicate, local true-host petiole exemption only; every conservatively overlapping peer against each target including previously screened lower source IDs, deduped within this partition; both diagonals required. No native or artistic acceptance.",
+  "source_bank_sha256": "e97aafde61f701de0242c66e63318070bdb867ec3fbe0a871ff895417d2fc79e",
+  "source_native_sha256": "feed3e5c5bd545c805d5d13fc93086f709f14018057ee443ea7b0188d5087a78",
+  "wood_held": []
+}

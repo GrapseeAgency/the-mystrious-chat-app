@@ -1,0 +1,26 @@
+{
+  "actual_changed_wood_vertices": 528368,
+  "actual_current_candidate_source_sha256": "796ec1adfae0bcb33696bc7f822614cf669e714acd3c6e952ba9ebf8c0e28f62",
+  "actual_current_source_top_m": 4.497848987579346,
+  "actual_current_source_wood_vertices": 529990,
+  "actual_full_changed_face_count": 571226,
+  "actual_full_orientation_rows": [
+    {
+      "actual_changed_triangles": 1056776,
+      "actual_held_triangle_count": 0,
+      "actual_new_relative_normal_held_face_ids": [],
+      "diag": 0
+    },
+    {
+      "actual_changed_triangles": 1056776,
+      "actual_held_triangle_count": 0,
+      "actual_new_relative_normal_held_face_ids": [],
+      "diag": 1
+    }
+  ],
+  "actual_held": false,
+  "actual_old_source_top_m": 5.79714298248291,
+  "actual_previous_original_source_sha256": "b59009a1136c6983c89310b201c6d25b19a2d2998c24e24df6d9dd39e63aaf98",
+  "schema": "anuxeve.ginkgo.actual.0516.v7.full.material.orientation",
+  "scope": "Actual V7 chronological material leader development at next true age .516; exact all original wood source coordinates reviewed both source diagonals, old dormancy area predicate unchanged. Prior .460 source and untouched old .516 separately retained. No full strict collision/native or visual acceptance."
+}

@@ -1,0 +1,186 @@
+{
+  "actual_all_original_actor_count": 1628,
+  "actual_all_original_prior_material_hosts_preserved": true,
+  "actual_current_corrected_wood_key_sha256": "f80afaa8ff0c0b9da2f230b2292a92985e49c1d9c46e45ceecc499255da00e06",
+  "actual_current_full_crown_bounds_m": [
+    [
+      -1.5492976903915405,
+      -1.6532498598098755,
+      1.5621252059936523
+    ],
+    [
+      1.3777459859848022,
+      1.665168285369873,
+      4.072940826416016
+    ]
+  ],
+  "actual_current_v7_arch_source_sha256": "4a2e625b43fcfffdf15bc8d190fd01a3e75ce6928288e7711d57e8bd4813b63b",
+  "actual_current_wood_height_m": 4.497848987579346,
+  "actual_live_material_displacement_quantiles_m": [
+    0.16524739364149296,
+    0.18010070274823647,
+    0.20630096286949473,
+    0.23513932397197562,
+    0.31640737822531273
+  ],
+  "actual_own_ring_unresolved_ids": [],
+  "actual_prior_old_geometry_material_lineage_sha256": "0c4273a6bdec7029d13ad97a4166ff74ffc59680d4cae5c767226d164cab7e0c",
+  "actual_source_ring_frame_transport_count": 1628,
+  "actual_transported_prior_actor_donor_overrides": [
+    {
+      "actual_current_new_world_sha256": "f40420d895bb6883bb834132ed630723608796229870f993d61a6172e16df96e",
+      "actual_current_unchanged_source_weight": 0.8338914112462192,
+      "actual_new_source_contact_held": true,
+      "actual_old_scoped_physical_clear": true,
+      "actual_source_donor_key": "0140d07dd63ba89a8568212018d6348b45381e603beac3bc5fa3dd5df156eccd",
+      "actual_source_host": 18907,
+      "source_id": 15
+    },
+    {
+      "actual_current_new_world_sha256": "539e0afc60471aa4e840a5dcdeca8643210adc4df712c9a17dcd8b0ec12a50de",
+      "actual_current_unchanged_source_weight": 0.980960361247913,
+      "actual_new_source_contact_held": true,
+      "actual_old_scoped_physical_clear": true,
+      "actual_source_donor_key": "5759a7df36b42035b60a0e1cb953b9f1c0ba50731ec8ade988dd7737f07b3fe2",
+      "actual_source_host": 18903,
+      "source_id": 16
+    },
+    {
+      "actual_current_new_world_sha256": "0445b62708a5942b3c4d08cd75c8472cc6eae9b2351a0871318c18812850d1ef",
+      "actual_current_unchanged_source_weight": 0.9060104005433786,
+      "actual_new_source_contact_held": true,
+      "actual_old_scoped_physical_clear": false,
+      "actual_source_donor_key": "5759a7df36b42035b60a0e1cb953b9f1c0ba50731ec8ade988dd7737f07b3fe2",
+      "actual_source_host": 18904,
+      "source_id": 17
+    },
+    {
+      "actual_current_new_world_sha256": "4001d406215b5f9dda6be3262defdb88ae185daed42e827b024955b117f8c147",
+      "actual_current_unchanged_source_weight": 0.991396512628859,
+      "actual_new_source_contact_held": true,
+      "actual_old_scoped_physical_clear": true,
+      "actual_source_donor_key": "0140d07dd63ba89a8568212018d6348b45381e603beac3bc5fa3dd5df156eccd",
+      "actual_source_host": 19025,
+      "source_id": 23
+    },
+    {
+      "actual_current_new_world_sha256": "9730a08f765cd80a4fa8b18a5bf43c4185a07695f54b0c584140079ed66224a0",
+      "actual_current_unchanged_source_weight": 1.0042647793688302,
+      "actual_new_source_contact_held": true,
+      "actual_old_scoped_physical_clear": true,
+      "actual_source_donor_key": "5759a7df36b42035b60a0e1cb953b9f1c0ba50731ec8ade988dd7737f07b3fe2",
+      "actual_source_host": 19057,
+      "source_id": 27
+    },
+    {
+      "actual_current_new_world_sha256": "a4f1914e292805cfb944c635cef26e99f8984580cc4a7c8923764b745a08bddd",
+      "actual_current_unchanged_source_weight": 0.9664517650657583,
+      "actual_new_source_contact_held": true,
+      "actual_old_scoped_physical_clear": true,
+      "actual_source_donor_key": "0140d07dd63ba89a8568212018d6348b45381e603beac3bc5fa3dd5df156eccd",
+      "actual_source_host": 19113,
+      "source_id": 29
+    },
+    {
+      "actual_current_new_world_sha256": "56990f90eb554cbe532400a46f73f42b49238264f270533a380ade55ac1e16e8",
+      "actual_current_unchanged_source_weight": 0.8657209883484489,
+      "actual_new_source_contact_held": true,
+      "actual_old_scoped_physical_clear": true,
+      "actual_source_donor_key": "23f8d4760ccbafe34a4db08df6b6196a34426330a3bf9ba2f1b03d65ac63bc04",
+      "actual_source_host": 19119,
+      "source_id": 30
+    },
+    {
+      "actual_current_new_world_sha256": "23d8f9cb7a0374166139d260555df095f2d9401e2a9962bdc7004c7d654aa0ee",
+      "actual_current_unchanged_source_weight": 0.9218642618815558,
+      "actual_new_source_contact_held": true,
+      "actual_old_scoped_physical_clear": true,
+      "actual_source_donor_key": "23f8d4760ccbafe34a4db08df6b6196a34426330a3bf9ba2f1b03d65ac63bc04",
+      "actual_source_host": 19118,
+      "source_id": 32
+    },
+    {
+      "actual_current_new_world_sha256": "98f56669d5e8bbd9a8e65103aaefd7929b607ffc3344d088e78e7f8587ea40be",
+      "actual_current_unchanged_source_weight": 0.860724861372084,
+      "actual_new_source_contact_held": true,
+      "actual_old_scoped_physical_clear": true,
+      "actual_source_donor_key": "5759a7df36b42035b60a0e1cb953b9f1c0ba50731ec8ade988dd7737f07b3fe2",
+      "actual_source_host": 19120,
+      "source_id": 33
+    },
+    {
+      "actual_current_new_world_sha256": "cccbc654a7c593c33e0d5083c55b30db2bb49f0f8f99e40a4b5ae54a52f3ad44",
+      "actual_current_unchanged_source_weight": 1.0972728012719413,
+      "actual_new_source_contact_held": true,
+      "actual_old_scoped_physical_clear": true,
+      "actual_source_donor_key": "5759a7df36b42035b60a0e1cb953b9f1c0ba50731ec8ade988dd7737f07b3fe2",
+      "actual_source_host": 19244,
+      "source_id": 36
+    },
+    {
+      "actual_current_new_world_sha256": "7b983ab5b873e7246dc8a0cd6d7435b3cedf5fc7764c72a177d2a7fbca807ec1",
+      "actual_current_unchanged_source_weight": 0.8658770480228903,
+      "actual_new_source_contact_held": true,
+      "actual_old_scoped_physical_clear": true,
+      "actual_source_donor_key": "5e8994ced97cd55822b2c38a4a7b3723f32c83ba5822eac157892040d2477b93",
+      "actual_source_host": 19323,
+      "source_id": 37
+    },
+    {
+      "actual_current_new_world_sha256": "d3f0498b95982f0c9f567c6aab6af319f320ba1fc7180574247f68a8562552f9",
+      "actual_current_unchanged_source_weight": 0.9633451928239225,
+      "actual_new_source_contact_held": true,
+      "actual_old_scoped_physical_clear": true,
+      "actual_source_donor_key": "5759a7df36b42035b60a0e1cb953b9f1c0ba50731ec8ade988dd7737f07b3fe2",
+      "actual_source_host": 19457,
+      "source_id": 40
+    },
+    {
+      "actual_current_new_world_sha256": "a65e955af9e31b9c2405930ecb7db4562c5395d2f37cef45c1c102da91cdef5c",
+      "actual_current_unchanged_source_weight": 0.9616216138594073,
+      "actual_new_source_contact_held": true,
+      "actual_old_scoped_physical_clear": true,
+      "actual_source_donor_key": "5759a7df36b42035b60a0e1cb953b9f1c0ba50731ec8ade988dd7737f07b3fe2",
+      "actual_source_host": 19472,
+      "source_id": 43
+    },
+    {
+      "actual_current_new_world_sha256": "06f88896bf4a13059d279aaebcb734bc04fd0f9784cbf69e5719918347ab7bc8",
+      "actual_current_unchanged_source_weight": 0.8962032710428458,
+      "actual_new_source_contact_held": true,
+      "actual_old_scoped_physical_clear": true,
+      "actual_source_donor_key": "5759a7df36b42035b60a0e1cb953b9f1c0ba50731ec8ade988dd7737f07b3fe2",
+      "actual_source_host": 19530,
+      "source_id": 48
+    },
+    {
+      "actual_current_new_world_sha256": "d93b8c823a296c6ac32ff2a56e2c2f7172b19cb442b7286117c97e0f719cd9a9",
+      "actual_current_unchanged_source_weight": 0.9710421275129552,
+      "actual_new_source_contact_held": true,
+      "actual_old_scoped_physical_clear": true,
+      "actual_source_donor_key": "0140d07dd63ba89a8568212018d6348b45381e603beac3bc5fa3dd5df156eccd",
+      "actual_source_host": 19661,
+      "source_id": 53
+    }
+  ],
+  "members": {
+    "ActualId.i32le": {
+      "bytes": 6512,
+      "sha256": "21a9ba70466bdc59333d8dd0c21322ea6e739b2c37dca67e9ae753b4c822dc8a"
+    },
+    "ActualMaterialBodyBounds.f32le": {
+      "bytes": 39072,
+      "sha256": "8df3f4ff93c25751e2ea1817c411e1b2055c39fb4eb3a53ef37af23de087dfde"
+    },
+    "ActualMaterialHost.i32le": {
+      "bytes": 6512,
+      "sha256": "cf9122ee724b959e0e2ebf6d7293b84800d3c0fe5300b281988f042a593d4074"
+    },
+    "ActualMaterialRest.f64le": {
+      "bytes": 117216,
+      "sha256": "e9d20efebf289b0b587efc3b7faa343a0ca6c0c8be093d3f0dc89ff6edb1cc75"
+    }
+  },
+  "schema": "anuxeve.ginkgo.actual.0516.v7.living.anatomical.crown",
+  "scope": "Actual next age .516 corrected material growth, V7 chronological leader/root/primary branches, all1628 original physical short/long donor identities and actual old material seats preserved, actual current own-ring orientation rigid transfer (unmapped source held). Older source candidate scoped contacts NOT transferred to different current geometry; current stage full own/peer/wood contact and artistry held."
+}

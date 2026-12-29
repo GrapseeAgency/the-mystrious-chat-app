@@ -1,0 +1,95 @@
+{
+  "actual_accepted_source_rows": [
+    {
+      "actual_donor_source_sha256": "d938499258ce605d29b6c89f562646a185fbdc525a8b06cdbc303af1cbea3100",
+      "actual_material_slope": 0.65,
+      "actual_material_twist": 55.0,
+      "actual_new_host": 21010,
+      "actual_new_rest": [
+        [
+          0.3438696118623504,
+          -0.4541650049977736,
+          0.8218806715533641
+        ],
+        [
+          -0.3800810053100468,
+          0.7330336504214925,
+          0.5640922768060604
+        ],
+        [
+          -0.8586571605944605,
+          -0.5063554241687482,
+          0.07944850517628438
+        ]
+      ],
+      "actual_new_source_world_bounds_m": [
+        [
+          -0.23641363341629568,
+          0.950444412535565,
+          1.9597103614270444
+        ],
+        [
+          -0.1923440594951192,
+          1.0182819251236812,
+          2.022809833296873
+        ]
+      ],
+      "actual_new_source_world_sha256": "0c43124016ad808a285805e32f89473dcb380c0fd8236aa078ce2bbe0f29677a",
+      "actual_old_host": 21010,
+      "actual_original_birth": 0.31534728639702114,
+      "actual_original_phase": 0.12929985572180513,
+      "actual_same_original_ring": 10,
+      "actual_unchanged_weight": 0.8777768593590847,
+      "source_id": 122
+    }
+  ],
+  "actual_actual_known_peer_faces": 30,
+  "actual_candidate_attempts": [
+    {
+      "actual_results": [
+        {
+          "actual_intentional_host_contact": 10,
+          "actual_peer_held": {},
+          "actual_peer_pairs": 0,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 246,
+          "diag": 0
+        },
+        {
+          "actual_intentional_host_contact": 10,
+          "actual_peer_held": {},
+          "actual_peer_pairs": 0,
+          "actual_wood_held": [],
+          "actual_wood_pairs": 264,
+          "diag": 1
+        }
+      ],
+      "actual_slope": 0.65,
+      "actual_twist": 55.0,
+      "actual_witness_rank": [
+        0,
+        0,
+        1.8720040280520005e-05,
+        0.02256015433101753
+      ],
+      "source_host": 21010
+    }
+  ],
+  "actual_held": false,
+  "actual_original_current_host": 21010,
+  "actual_original_known_wood_face_pairs": 0,
+  "actual_prior_correction_sha256s": [
+    "19956dfa468e511ae6f5ed27b523cf61bb94325954508d52fac16ee661b4ddec",
+    "b6a1650233b67641b1c2fa72cd97723449d073a7c373752a58cee89c738961ab",
+    "91e2bc88ba70034c7178d317138a273d6691020ca7fdae303e4f1ca6388ef330",
+    "acac86a84a53b79970d34487509f3f6209ee97668c62d8c1757037fbed7fa75b",
+    "ba9ecc925e25817fb0e289e8025c40f595484e2e556ec9e21a223ccab581d8d3"
+  ],
+  "actual_prior_failed_source_sha256": null,
+  "actual_ranked_candidate_count": 250,
+  "actual_source_bank_sha256": "2dd26ca71ea7bed9d67dc0613015eb6bd66ea08b051a662d8c2457c30f8af53f",
+  "actual_source_branch": 42,
+  "actual_target_id": 122,
+  "schema": "anuxeve.ginkgo.actual.0460.curved_current_partition2_contact_radial_source_correction",
+  "scope": "Actual full later 747 material source prior world replay. Only same actual source ring material seat and rigid outward rest may change; full donor dimensions/clock/original IDs unchanged. Rank actual intersecting face witnesses, then only four full wood+all current peer narrow checks both diagonals. Original unresolved evidence retained, no native/lifecycle acceptance."
+}
