@@ -1,0 +1,20 @@
+{
+  "active_source_owner_and_clock_digest": "a1de4c06b37115bfbb87dca5672cec10a5b30a5e67cefd6d44d5dd4547d615ab",
+  "actual_active_original_source_owners": 308,
+  "actual_distal_axes_digest": "5f16931e7be14be0063138bd503c13d7c4cbcd0a7f5c4a787f9a480412b5419c",
+  "actual_rooted_core_sha256": "fcc93d568bfff36a2b4f189ccc56d099c3da11b69daba26c896a3e4dfa00074e",
+  "actual_source_axis_count": 2615,
+  "actual_source_site_count": 3811,
+  "actual_tissues": {
+    "foliage": 67,
+    "pioneer": 181,
+    "upper": 60
+  },
+  "actual_welded_core_faces": 35789,
+  "actual_welded_core_points": 35535,
+  "current_active_legacy_axis_count": 210,
+  "frame": 188,
+  "full_axis_clock_digest": "c609c28b0ba0cf23d38f6f960dd773cd22bbad0eaad749906db757de103d9d5e",
+  "scope": "Whole original AP3 stage source; physical global distal junction/full donor contacts, native, art and lifecycle acceptance not claimed",
+  "species": "camellia-japonica"
+}
