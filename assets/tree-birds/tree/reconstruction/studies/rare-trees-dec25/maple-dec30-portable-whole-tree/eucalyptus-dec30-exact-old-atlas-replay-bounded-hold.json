@@ -1,0 +1,13 @@
+{
+  "actual_exit_code": 124,
+  "actual_original_wall_limit_s": 240,
+  "actual_output_exists": false,
+  "actual_runtime": {
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "actual_source_sha256": "1a5545ee49b9d2de24ef12c1c45f23e722cdb673d8738fc48928a04d47422c73",
+  "actual_stdout_bytes": 0,
+  "no_same_route_retry": true,
+  "scope": "Actual unchanged prior E5 pure-source replay attempt, old atlas route. No native attempt, no recovered geometry/cache asserted. Tool returned exit 124 under original finite replay bound; no stdout and no output directory. Separate fresh artfield route replaces atlas generation only, intentionally not old atlas restoration."
+}

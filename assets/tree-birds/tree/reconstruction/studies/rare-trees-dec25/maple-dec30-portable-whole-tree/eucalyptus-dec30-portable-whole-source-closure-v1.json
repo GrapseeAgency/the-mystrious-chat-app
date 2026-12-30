@@ -1,0 +1,80 @@
+{
+  "original_preexisting_source_pins": [
+    {
+      "bytes": 8377,
+      "path": "Source/architecture.py",
+      "sha256": "b25ceef50e7249992529267097f3f036f58fc5a11651483354bd2942e215c181"
+    },
+    {
+      "bytes": 17412,
+      "path": "Source/bark_field_e3.py",
+      "sha256": "138df1e066019031b173f28efb249fc552a7002a78ee000e7e73e15177adf722"
+    },
+    {
+      "bytes": 13711,
+      "path": "Source/bark_field_e4.py",
+      "sha256": "78c95d2c8de082deffec9af72270041797ae8024fd847d23830873e00934896b"
+    },
+    {
+      "bytes": 20207,
+      "path": "Source/bark_field_e5.py",
+      "sha256": "7e980cfefdaae00dbecb5bc88328db7df696eb5e2408ab60e501c8cbee597737"
+    },
+    {
+      "bytes": 32585,
+      "path": "Source/build_tree.py",
+      "sha256": "b71212c0afa22dda6dd75beb627e0eb73657a6a476d567e74602622237819779"
+    },
+    {
+      "bytes": 17601,
+      "path": "Source/continuity_wood.py",
+      "sha256": "15f120ffa1245d9f5abb190dfb236c898b6f55a1da6be327552270e5fa7c2179"
+    },
+    {
+      "bytes": 7463,
+      "path": "Source/crown_modules.py",
+      "sha256": "36d5b275e19472d3f967622fbc037621898295ac797c266174e6e0549e736cbb"
+    },
+    {
+      "bytes": 1352,
+      "path": "Source/load_e5_cache.py",
+      "sha256": "157a2cbd7a524c620b525472c6042baeaf4ee2aa254e43d299b66b54deada81f"
+    },
+    {
+      "bytes": 4781,
+      "path": "Source/reopen_native.py",
+      "sha256": "b0097a52179eb8258c8479db8f2c901ae599a9296caf479a96d0040d9b69d932"
+    },
+    {
+      "bytes": 12494,
+      "path": "Source/root_ground.py",
+      "sha256": "2af72e7246b562cacf7464d62f3c6dc989edf90cf317cb08f4e2b0a886b04221"
+    },
+    {
+      "bytes": 8410,
+      "path": "Source/root_plate_e5.py",
+      "sha256": "dfe91c4bfa6bfd7f66c888482eb0c1aa43d4605b9c226a4a6b990f89be642746"
+    },
+    {
+      "bytes": 16787,
+      "path": "Source/verify_continuity.py",
+      "sha256": "2bf88adbc3e8a53920eec1c934395adcdfdd3b62338498eabba3336c77ba002e"
+    }
+  ],
+  "reference_main": "47deeecf44a86363aab8ff0331b9b2e54276dae0",
+  "scope": "Fresh distinct whole Eucalyptus portable source route with original E5 persistent axes, actual original 48 physical peeling sheets and rooted trunk source retained; new longitudinal material field and closed direct leaf donors. Pure source reconstruction in progress; native author/reopen and visual not performed. No historical binary recovery claimed. Prior original atlas replay bounded hold retained.",
+  "source_files": {
+    "eucalyptus_portable_broad_age_field.py": {
+      "bytes": 9035,
+      "sha256": "648c71f4084483e6c5cf8054f8d278f76e2bd56caac58293fdaf5f3cf0921923"
+    },
+    "native_eucalyptus_portable_whole_author.py": {
+      "bytes": 16232,
+      "sha256": "de0ff53aeafd86a10b0ca7450a0ef92f3044bd56e19edd61c61cb440cebfead4"
+    },
+    "replay_eucalyptus_portable_geometry_and_artfield.py": {
+      "bytes": 5278,
+      "sha256": "47e83659f3a255f0083e62eba1046f4629b28b90950def50bee65ab62d239b5f"
+    }
+  }
+}
