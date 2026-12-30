@@ -1,0 +1,94 @@
+{
+  "actual_original_inward_or_tangent_actor_count": 25295,
+  "all_visible_attached_material_radial_dot_above_half": true,
+  "all_visible_original_source_frames_valid": true,
+  "bias_sha256": "e927eff7728deac955f8d4cb9ab41901dd2ebd98f1555b9231f3ebe3e8f1b673",
+  "birth_phase_scale_sha256": "9190a911a08484af777725f3fc88492b64807883ddf7f63a1f2d0ea874af3810",
+  "donor_source_sha256": {
+    "0-False": "abaabbb365d61ba9ccd8d6479045d16a0a1ea79426a0df303101d04371ddcd92",
+    "0-True": "850b33546fc41e9a96f305ccb91fa09171cb1f1bc1163acabfbe96335183ddf5",
+    "1-False": "0b6525f9cc0fb3b207e96a95a11fe467e44ab954adee02d032cf6c41bcd45cd0",
+    "1-True": "e36e1452496ce583851deae6087819b1a5d31b7c3073f524fd7bc3900245ecac",
+    "2-False": "b3123bf45c464a640ec703cf32da2e94a8a8db67649d906a916111f69c07369b",
+    "2-True": "53c26b9673eeddd80c79f00cc2a4a7be1db39db1007c22d60015d7f57c8737a1",
+    "3-False": "7de7f0a15ebc4adaf6045e37ba9d514737ed53451fce831dfd2154aa5c2d5a40",
+    "3-True": "93655ee3ef22e9b241f6944494a762855a635095c012cc2fcb39ddbed7fbcab4"
+  },
+  "ground_individual_all_original_donor_vertices_supported": true,
+  "ground_max_individual_clearance_m": 0.0006000000000000102,
+  "ground_min_clearance_m": 0.0005999999999999964,
+  "ground_seat_euler_sha256": "831beb0246fe491290e2cab1210f4464c8ff920ac94674584ba670cecb711dce",
+  "ids_sha256": "4fb3bce8fd481aba5a33a804ec77b6b9365cfdcbd7332ec34946b71dddc6d33f",
+  "kind": "sweetgum",
+  "original_ids_and_clocks_retained": true,
+  "original_leaf_actor_count": 49737,
+  "original_reproductive_actor_count": 396,
+  "scope": "Whole original recovered source roster transported against actual physical cambial ring samples. Attached frame and individual ground clearance only; no whole body contact or native/artistic claim. Prior Dec29 local-generated native assets not claimed recovered. Distinct additive lifecycle source.",
+  "source_adapter_sha256": "328a655876a7485a604d4c7b11d61bc9293c9ce0eda42bdc48522abd5e617dc2",
+  "source_hashes": {
+    "author_rare_tree.py": "59ad1e8897685c020f8b39c54d7f86feae2d74509f81fd1c18c6961aa36a25d5",
+    "botanical_geometry.py": "f8a2cccd8f3057bb600c48934014ccfccf306254149ea4a5575ce2bb68e58dcf",
+    "botanical_nodes.py": "c96dc43a3639a5c87a79cb49212adb1eec776b8288ca36c549ee0d2e80e9d937",
+    "botanical_presets.py": "857d9d0ba8be609e428f0e7b53b145c8c76be55ffea6fd9bd1e078d9d45e2748",
+    "cambial_geometry.py": "c60c94e35358a8b8d5da2cf6ee58672907bb214e302c9bd2efac711069f3ec67"
+  },
+  "source_refs_sha256": "65bc50ecbbdaa17ebaa89883f99c15e3a7ccc2bdd39ad9e84114fdc3fe51582d",
+  "stages": [
+    {
+      "actual_outward_dot_median": 0.8762135618577636,
+      "actual_outward_dot_min": 0.822896863474873,
+      "age": 0.13,
+      "all_leaf_actors": 49737,
+      "frame_sha256": "76633a2201c037f5c68d5dc71896368da4eb42fd4d5af97f974cedb25a29ed35",
+      "visible_invalid_frame_count": 0,
+      "visible_source_actors": 10,
+      "visible_valid_frame_count": 10
+    },
+    {
+      "actual_outward_dot_median": 0.9043623695360561,
+      "actual_outward_dot_min": 0.8029343897743493,
+      "age": 0.345,
+      "all_leaf_actors": 49737,
+      "frame_sha256": "c0e693662a4f493edc576544f24eaf2293d7008d653480bbcf0af9fd6050513b",
+      "visible_invalid_frame_count": 0,
+      "visible_source_actors": 69,
+      "visible_valid_frame_count": 69
+    },
+    {
+      "actual_outward_dot_median": 0.8955848484044735,
+      "actual_outward_dot_min": 0.7906101856402952,
+      "age": 0.635,
+      "all_leaf_actors": 49737,
+      "frame_sha256": "797e2a77a880075d38789654a116dfaf9eea23b79824e656bfd984ae564fcd52",
+      "visible_invalid_frame_count": 0,
+      "visible_source_actors": 5744,
+      "visible_valid_frame_count": 5744
+    },
+    {
+      "actual_outward_dot_median": 0.8950694529277572,
+      "actual_outward_dot_min": 0.7885513097940924,
+      "age": 1.0,
+      "all_leaf_actors": 49737,
+      "frame_sha256": "ffc7c4a61d26b120da123e8014ca81eea2f008c9a26ba4acf849faa67fc9f000",
+      "visible_invalid_frame_count": 0,
+      "visible_source_actors": 48985,
+      "visible_valid_frame_count": 48985
+    }
+  ],
+  "whole_tree_contact_or_artistic_acceptance": false,
+  "witness": {
+    "axes": 5865,
+    "collar_vertices": 34866,
+    "faces": 308379,
+    "original_axis_count": 5865,
+    "removed_loose_ring_vertices": 67,
+    "removed_parent_cells": 9694,
+    "ring_vertices": 255648,
+    "root_axes": 7,
+    "stable_organ_indices_preserved": true,
+    "total_wood_vertices": 290447,
+    "trunk_rings": 87,
+    "trunk_sides": 42,
+    "welded_parent_sockets": 5864
+  }
+}
