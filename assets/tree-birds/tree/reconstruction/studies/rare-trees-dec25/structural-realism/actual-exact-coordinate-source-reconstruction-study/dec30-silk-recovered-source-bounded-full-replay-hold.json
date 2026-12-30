@@ -1,0 +1,12 @@
+{
+  "actual_current_source_probe_compatibility_sha256": "adcd13b9dcab9e246174ad1b7b9f965fcd5a268550cb196743339f780bfb096d",
+  "actual_exit": 124,
+  "actual_historical_full_receipt_sha256": "efcaf7792ead96e8f89d174111d38aa34e2e4ee97f78b06827e914ea62aa3f25",
+  "actual_log_bytes": 54,
+  "actual_log_sha256": "0358fad9ef7a2b76f815ef5814dd15ddb26e7d508d68067f653849d79ccd88ec",
+  "full_current_numeric_archive_created": false,
+  "no_same_route_retry": true,
+  "old_native_binary_recovered": false,
+  "original_wall_limit_seconds": 150,
+  "scope": "Source-only exact local mathutils reconstruction after cloud reset, actual full archive missing."
+}
